@@ -1,48 +1,27 @@
-use crate::doctor::{CheckItem, CheckStatus};
-use std::net::SocketAddr;
 use std::time::{Duration, Instant};
+
 use tokio::net::TcpStream;
 
-struct ServiceSpec {
-    name: &'static str,
-    port: u16,
-}
+use super::{elapsed_ms, CheckItem, CheckStatus};
 
-const SERVICES: &[ServiceSpec] = &[
-    ServiceSpec {
-        name: "izumi_hub",
-        port: 8700,
-    },
-    ServiceSpec {
-        name: "aivis_speech",
-        port: 10101,
-    },
-    ServiceSpec {
-        name: "textts",
-        port: 8000,
-    },
-    ServiceSpec {
-        name: "imeji_v2",
-        port: 8002,
-    },
-    ServiceSpec {
-        name: "lesson_jobs",
-        port: 8790,
-    },
-    ServiceSpec {
-        name: "ollama_aoi",
-        port: 11434,
-    },
-];
+pub async fn check_tcp_service(name: &str, port: u16, timeout_ms: u64) -> CheckItem {
+    let started = Instant::now();
+    let timed = tokio::time::timeout(
+        Duration::from_millis(timeout_ms),
+        TcpStream::connect(("127.0.0.1", port)),
+    )
+    .await;
+    let latency_ms = elapsed_ms(started);
 
-pub async fn check_tcp_port(name: &str, addr: SocketAddr, timeout: Duration) -> CheckItem {
-    let start = Instant::now();
-    let (status, detail) = match tokio::time::timeout(timeout, TcpStream::connect(addr)).await {
-        Ok(Ok(_stream)) => (CheckStatus::Ok, format!("{addr} reachable")),
-        Ok(Err(err)) => (CheckStatus::Warn, format!("{addr} unavailable ({err})")),
+    let (status, detail) = match timed {
+        Ok(Ok(_stream)) => (CheckStatus::Ok, format!("127.0.0.1:{port} reachable")),
+        Ok(Err(_)) => (
+            CheckStatus::Warn,
+            format!("127.0.0.1:{port} closed (service not running)"),
+        ),
         Err(_) => (
             CheckStatus::Warn,
-            format!("{addr} timed out after {} ms", timeout.as_millis()),
+            format!("127.0.0.1:{port} timed out after {timeout_ms} ms"),
         ),
     };
 
@@ -52,54 +31,44 @@ pub async fn check_tcp_port(name: &str, addr: SocketAddr, timeout: Duration) -> 
         status,
         required: false,
         detail,
-        latency_ms: start.elapsed().as_millis() as u64,
+        latency_ms,
     }
 }
 
-async fn check_service(spec: &ServiceSpec, timeout: Duration) -> CheckItem {
-    let addr = SocketAddr::from(([127, 0, 0, 1], spec.port));
-    check_tcp_port(spec.name, addr, timeout).await
-}
-
-pub async fn check_all_services(timeout: Duration) -> Vec<CheckItem> {
-    let (hub, aivis, textts, imeji, jobs, ollama) = tokio::join!(
-        check_service(&SERVICES[0], timeout),
-        check_service(&SERVICES[1], timeout),
-        check_service(&SERVICES[2], timeout),
-        check_service(&SERVICES[3], timeout),
-        check_service(&SERVICES[4], timeout),
-        check_service(&SERVICES[5], timeout),
+pub async fn check_all(timeout_ms: u64) -> Vec<CheckItem> {
+    let (hub, aivis, textts, imeji_v2, lesson_jobs, ollama) = tokio::join!(
+        check_tcp_service("izumi_hub", 8700, timeout_ms),
+        check_tcp_service("aivis_speech", 10101, timeout_ms),
+        check_tcp_service("textts", 8000, timeout_ms),
+        check_tcp_service("imeji_v2", 8002, timeout_ms),
+        check_tcp_service("lesson_jobs", 8790, timeout_ms),
+        check_tcp_service("ollama_aoi", 11434, timeout_ms),
     );
-    vec![hub, aivis, textts, imeji, jobs, ollama]
+
+    vec![hub, aivis, textts, imeji_v2, lesson_jobs, ollama]
 }
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use tokio::net::TcpListener;
 
-    #[tokio::test]
-    async fn tcp_port_check_succeeds_when_listening() {
-        let listener = TcpListener::bind("127.0.0.1:0")
-            .await
-            .expect("bind ephemeral port");
-        let addr = listener.local_addr().expect("local addr");
-
-        let item = check_tcp_port("test_svc", addr, Duration::from_millis(300)).await;
-        assert_eq!(item.status, CheckStatus::Ok);
-        assert!(!item.required);
-    }
+    use super::*;
 
     #[tokio::test]
-    async fn tcp_port_check_warns_when_closed() {
+    async fn detects_open_and_closed_tcp_ports() {
         let listener = TcpListener::bind("127.0.0.1:0")
             .await
-            .expect("bind ephemeral port");
-        let addr = listener.local_addr().expect("local addr");
+            .expect("bind local port");
+        let port = listener.local_addr().expect("local addr").port();
+
+        let open_res = check_tcp_service("test_open", port, 500).await;
+        assert_eq!(open_res.status, CheckStatus::Ok);
+        assert!(!open_res.required);
+
         drop(listener);
 
-        let item = check_tcp_port("closed_svc", addr, Duration::from_millis(100)).await;
-        assert_eq!(item.status, CheckStatus::Warn);
-        assert!(!item.required);
+        let closed_res = check_tcp_service("test_closed", port, 500).await;
+        assert_eq!(closed_res.status, CheckStatus::Warn);
+        assert!(!closed_res.required);
     }
 }

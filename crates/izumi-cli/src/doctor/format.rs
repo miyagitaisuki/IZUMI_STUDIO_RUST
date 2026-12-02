@@ -1,7 +1,8 @@
-use crate::doctor::{CheckStatus, DoctorReport};
 use std::fmt::Write;
 
-fn status_badge(status: CheckStatus) -> &'static str {
+use super::{CheckStatus, DoctorReport};
+
+fn status_badge(status: &CheckStatus) -> &'static str {
     match status {
         CheckStatus::Ok => "OK  ",
         CheckStatus::Warn => "WARN",
@@ -9,43 +10,37 @@ fn status_badge(status: CheckStatus) -> &'static str {
     }
 }
 
-pub fn render_json(report: &DoctorReport) -> serde_json::Result<String> {
-    serde_json::to_string_pretty(report)
-}
-
-pub fn render_table(report: &DoctorReport) -> String {
+pub fn format_human(report: &DoctorReport) -> String {
     let mut out = String::new();
     let _ = writeln!(
         out,
         "Izumi Doctor v{} ({}) | Root: {}",
         report.version, report.os, report.root_path
     );
-    let _ = writeln!(out, "{}", "-".repeat(88));
     let _ = writeln!(
         out,
-        "{:<6} {:<10} {:<16} {:<8} DETAIL",
-        "STATUS", "CATEGORY", "NAME", "TIME"
+        "Overall: {} | Total: {} ms",
+        status_badge(&report.overall).trim(),
+        report.total_ms
     );
-    let _ = writeln!(out, "{}", "-".repeat(88));
+    let _ = writeln!(out);
 
     for item in &report.checks {
-        let time_str = format!("{}ms", item.latency_ms);
+        let req_tag = if item.required { "req" } else { "opt" };
         let _ = writeln!(
             out,
-            "[{:<4}] {:<10} {:<16} {:<8} {}",
-            status_badge(item.status),
+            "[{}] {:<9} {:<15} ({req_tag}, {:>4} ms) - {}",
+            status_badge(&item.status),
             item.category,
             item.name,
-            time_str,
+            item.latency_ms,
             item.detail
         );
     }
 
-    let _ = writeln!(out, "{}", "-".repeat(88));
-    let _ = writeln!(
-        out,
-        "Overall: {:?} | Total time: {} ms",
-        report.overall, report.total_ms
-    );
     out
+}
+
+pub fn format_json(report: &DoctorReport) -> Result<String, serde_json::Error> {
+    serde_json::to_string_pretty(report)
 }

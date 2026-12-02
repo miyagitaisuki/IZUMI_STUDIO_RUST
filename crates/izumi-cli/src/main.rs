@@ -1,9 +1,11 @@
 mod doctor;
+mod hub_cmd;
 
-use anyhow::Context;
-use clap::{Parser, Subcommand};
 use std::path::PathBuf;
 use std::process::ExitCode;
+
+use clap::{Parser, Subcommand};
+use hub_cmd::HubCommands;
 
 #[derive(Debug, Parser)]
 #[command(name = "izumi", version, about = "Izumi Studio Rust CLI")]
@@ -14,66 +16,70 @@ struct Cli {
 
 #[derive(Debug, Subcommand)]
 enum Commands {
-    /// Diagnose local tools, GPU/VRAM, service ports, and workspace layout.
+    /// Diagnose local tools, GPU/VRAM, service ports, and workspace setup
     Doctor {
-        /// Print clean JSON output to stdout.
+        /// Output clean JSON report to stdout
         #[arg(long)]
         json: bool,
 
-        /// Project root path to inspect (defaults to IZUMI_ROOT or current working directory).
+        /// Project root directory to inspect (defaults to IZUMI_ROOT env or current dir)
         #[arg(long)]
         root: Option<PathBuf>,
 
-        /// Timeout in milliseconds per check.
-        #[arg(long, default_value_t = 800)]
+        /// Timeout per tool or service check in milliseconds (50..=30000)
+        #[arg(
+            long,
+            default_value_t = 800,
+            value_parser = clap::value_parser!(u64).range(50..=30000)
+        )]
         timeout_ms: u64,
+    },
+    /// Manage the local Izumi Hub server and GPU Lease
+    Hub {
+        #[command(subcommand)]
+        command: HubCommands,
     },
 }
 
-fn resolve_root(root: Option<PathBuf>) -> anyhow::Result<PathBuf> {
-    if let Some(path) = root {
-        return Ok(path);
+fn resolve_root(root_arg: Option<PathBuf>) -> PathBuf {
+    if let Some(path) = root_arg {
+        return path;
     }
-    if let Some(env_root) = std::env::var_os("IZUMI_ROOT")
-        && !env_root.is_empty()
-    {
-        return Ok(PathBuf::from(env_root));
+    if let Ok(env_root) = std::env::var("IZUMI_ROOT") {
+        if !env_root.trim().is_empty() {
+            return PathBuf::from(env_root);
+        }
     }
-    std::env::current_dir().context("failed to resolve current working directory")
+    std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."))
 }
 
-async fn run(cli: Cli) -> anyhow::Result<ExitCode> {
+#[tokio::main]
+async fn main() -> ExitCode {
+    let cli = Cli::parse();
+
     match cli.command {
         Commands::Doctor {
             json,
             root,
             timeout_ms,
         } => {
-            let root_path = resolve_root(root)?;
-            let report = doctor::run_doctor(&root_path, timeout_ms).await;
-            let code = doctor::exit_code(report.overall);
+            let root_path = resolve_root(root);
+            let report = doctor::run_doctor(root_path, timeout_ms).await;
 
             if json {
-                let text = doctor::format::render_json(&report)
-                    .context("failed to serialize doctor report")?;
-                println!("{text}");
+                match doctor::format::format_json(&report) {
+                    Ok(output) => println!("{output}"),
+                    Err(err) => {
+                        eprintln!("Failed to serialize doctor report: {err}");
+                        return ExitCode::from(1);
+                    }
+                }
             } else {
-                print!("{}", doctor::format::render_table(&report));
+                print!("{}", doctor::format::format_human(&report));
             }
 
-            Ok(ExitCode::from(code as u8))
+            ExitCode::from(doctor::exit_code_for(&report.overall))
         }
-    }
-}
-
-#[tokio::main]
-async fn main() -> ExitCode {
-    let cli = Cli::parse();
-    match run(cli).await {
-        Ok(code) => code,
-        Err(err) => {
-            eprintln!("Error: {err:#}");
-            ExitCode::from(1)
-        }
+        Commands::Hub { command } => hub_cmd::run_hub_command(command).await,
     }
 }

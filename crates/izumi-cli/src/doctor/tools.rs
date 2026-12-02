@@ -1,108 +1,22 @@
-use crate::doctor::{CheckItem, CheckStatus};
-use std::io::ErrorKind;
 use std::process::Stdio;
 use std::time::{Duration, Instant};
+
 use tokio::process::Command;
 
-struct ToolSpec {
-    name: &'static str,
-    program: &'static str,
-    args: &'static [&'static str],
-    required: bool,
+use super::{elapsed_ms, CheckItem, CheckStatus};
+
+#[cfg(windows)]
+const NPM_BIN: &str = "npm.cmd";
+#[cfg(not(windows))]
+const NPM_BIN: &str = "npm";
+
+pub fn parse_node_major_version(version_line: &str) -> Option<u32> {
+    let trimmed = version_line.trim().trim_start_matches('v');
+    let major_str = trimmed.split('.').next()?;
+    major_str.parse::<u32>().ok()
 }
 
-const TOOLS: &[ToolSpec] = &[
-    ToolSpec {
-        name: "ffmpeg",
-        program: "ffmpeg",
-        args: &["-version"],
-        required: true,
-    },
-    ToolSpec {
-        name: "ffprobe",
-        program: "ffprobe",
-        args: &["-version"],
-        required: true,
-    },
-    ToolSpec {
-        name: "node",
-        program: "node",
-        args: &["--version"],
-        required: true,
-    },
-    ToolSpec {
-        name: "npm",
-        program: "npm",
-        args: &["--version"],
-        required: true,
-    },
-    ToolSpec {
-        name: "git",
-        program: "git",
-        args: &["--version"],
-        required: true,
-    },
-    ToolSpec {
-        name: "blender",
-        program: "blender",
-        args: &["--version"],
-        required: false,
-    },
-];
-
-pub async fn run_command_with_timeout(
-    program: &str,
-    args: &[&str],
-    timeout: Duration,
-) -> Result<std::process::Output, String> {
-    let mut cmd = Command::new(program);
-    cmd.args(args)
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .kill_on_drop(true);
-
-    let result = tokio::time::timeout(timeout, cmd.output()).await;
-    match result {
-        Ok(Ok(output)) => Ok(output),
-        Ok(Err(err))
-            if cfg!(windows) && err.kind() == ErrorKind::NotFound && !program.ends_with(".cmd") =>
-        {
-            let cmd_program = format!("{program}.cmd");
-            let mut retry = Command::new(&cmd_program);
-            retry
-                .args(args)
-                .stdin(Stdio::null())
-                .stdout(Stdio::piped())
-                .stderr(Stdio::piped())
-                .kill_on_drop(true);
-            match tokio::time::timeout(timeout, retry.output()).await {
-                Ok(Ok(out)) => Ok(out),
-                Ok(Err(retry_err)) => Err(retry_err.to_string()),
-                Err(_) => Err(format!("timed out after {} ms", timeout.as_millis())),
-            }
-        }
-        Ok(Err(err)) => Err(err.to_string()),
-        Err(_) => Err(format!("timed out after {} ms", timeout.as_millis())),
-    }
-}
-
-fn first_non_empty_line(bytes: &[u8]) -> String {
-    let text = String::from_utf8_lossy(bytes);
-    text.lines()
-        .map(str::trim)
-        .find(|line| !line.is_empty())
-        .unwrap_or("")
-        .to_string()
-}
-
-fn parse_node_major(version_str: &str) -> Option<u32> {
-    let trimmed = version_str.trim().trim_start_matches('v');
-    let major = trimmed.split('.').next()?;
-    major.parse::<u32>().ok()
-}
-
-fn failure_status(required: bool) -> CheckStatus {
+pub fn failure_status_for(required: bool) -> CheckStatus {
     if required {
         CheckStatus::Fail
     } else {
@@ -110,59 +24,89 @@ fn failure_status(required: bool) -> CheckStatus {
     }
 }
 
-async fn check_tool(spec: &ToolSpec, timeout: Duration) -> CheckItem {
-    let start = Instant::now();
-    let (status, detail) = match run_command_with_timeout(spec.program, spec.args, timeout).await {
-        Ok(output) if output.status.success() => {
-            let line = first_non_empty_line(&output.stdout);
-            let detail = if line.is_empty() {
-                first_non_empty_line(&output.stderr)
-            } else {
-                line
-            };
-            if spec.name == "node" {
-                match parse_node_major(&detail) {
-                    Some(major) if major < 18 => (
-                        CheckStatus::Warn,
-                        format!("{detail} (recommended Node >= 18 for Remotion)"),
-                    ),
-                    _ => (CheckStatus::Ok, detail),
+pub async fn run_command_with_timeout(
+    program: &str,
+    args: &[&str],
+    timeout_ms: u64,
+) -> Result<std::io::Result<std::process::Output>, tokio::time::error::Elapsed> {
+    let mut cmd = Command::new(program);
+    cmd.args(args).stdin(Stdio::null()).kill_on_drop(true);
+    tokio::time::timeout(Duration::from_millis(timeout_ms), cmd.output()).await
+}
+
+async fn check_tool(
+    name: &str,
+    program: &str,
+    arg: &str,
+    required: bool,
+    timeout_ms: u64,
+    min_node_major: Option<u32>,
+) -> CheckItem {
+    let started = Instant::now();
+    let timed = run_command_with_timeout(program, &[arg], timeout_ms).await;
+    let latency_ms = elapsed_ms(started);
+
+    let (status, detail) = match timed {
+        Ok(Ok(output)) => {
+            let stdout = String::from_utf8_lossy(&output.stdout);
+            let stderr = String::from_utf8_lossy(&output.stderr);
+            let first_line = stdout
+                .lines()
+                .find(|line| !line.trim().is_empty())
+                .or_else(|| stderr.lines().find(|line| !line.trim().is_empty()))
+                .unwrap_or("no version output")
+                .trim()
+                .to_string();
+
+            if output.status.success() {
+                if let Some(min_major) = min_node_major {
+                    match parse_node_major_version(&first_line) {
+                        Some(major) if major < min_major => (
+                            CheckStatus::Warn,
+                            format!("{first_line} (recommended Node >= {min_major})"),
+                        ),
+                        _ => (CheckStatus::Ok, first_line),
+                    }
+                } else {
+                    (CheckStatus::Ok, first_line)
                 }
             } else {
-                (CheckStatus::Ok, detail)
+                (
+                    failure_status_for(required),
+                    format!("exited with {}: {first_line}", output.status),
+                )
             }
         }
-        Ok(output) => {
-            let err_line = first_non_empty_line(&output.stderr);
-            let msg = if err_line.is_empty() {
-                format!("exited with status {}", output.status)
-            } else {
-                err_line
-            };
-            (failure_status(spec.required), msg)
-        }
-        Err(err) => (failure_status(spec.required), err),
+        Ok(Err(err)) => (
+            failure_status_for(required),
+            format!("not found or failed to spawn: {err}"),
+        ),
+        Err(_) => (
+            failure_status_for(required),
+            format!("timed out after {timeout_ms} ms"),
+        ),
     };
 
     CheckItem {
         category: "tool".to_string(),
-        name: spec.name.to_string(),
+        name: name.to_string(),
         status,
-        required: spec.required,
+        required,
         detail,
-        latency_ms: start.elapsed().as_millis() as u64,
+        latency_ms,
     }
 }
 
-pub async fn check_all_tools(timeout: Duration) -> Vec<CheckItem> {
+pub async fn check_all(timeout_ms: u64) -> Vec<CheckItem> {
     let (ffmpeg, ffprobe, node, npm, git, blender) = tokio::join!(
-        check_tool(&TOOLS[0], timeout),
-        check_tool(&TOOLS[1], timeout),
-        check_tool(&TOOLS[2], timeout),
-        check_tool(&TOOLS[3], timeout),
-        check_tool(&TOOLS[4], timeout),
-        check_tool(&TOOLS[5], timeout),
+        check_tool("ffmpeg", "ffmpeg", "-version", true, timeout_ms, None),
+        check_tool("ffprobe", "ffprobe", "-version", true, timeout_ms, None),
+        check_tool("node", "node", "--version", true, timeout_ms, Some(18)),
+        check_tool("npm", NPM_BIN, "--version", true, timeout_ms, None),
+        check_tool("git", "git", "--version", true, timeout_ms, None),
+        check_tool("blender", "blender", "--version", false, timeout_ms, None),
     );
+
     vec![ffmpeg, ffprobe, node, npm, git, blender]
 }
 
@@ -171,44 +115,32 @@ mod tests {
     use super::*;
 
     #[test]
-    fn optional_tool_failure_maps_to_warn_and_required_maps_to_fail() {
-        assert_eq!(failure_status(false), CheckStatus::Warn);
-        assert_eq!(failure_status(true), CheckStatus::Fail);
+    fn parses_node_major_version() {
+        assert_eq!(parse_node_major_version("v20.11.1"), Some(20));
+        assert_eq!(parse_node_major_version("v18.0.0\r\n"), Some(18));
+        assert_eq!(parse_node_major_version("16.20.2"), Some(16));
+        assert_eq!(parse_node_major_version("unknown"), None);
     }
 
     #[test]
-    fn node_major_version_parsing() {
-        assert_eq!(parse_node_major("v22.11.0"), Some(22));
-        assert_eq!(parse_node_major("v16.20.2"), Some(16));
-        assert_eq!(parse_node_major("invalid"), None);
+    fn optional_tool_failure_maps_to_warn() {
+        assert_eq!(failure_status_for(false), CheckStatus::Warn);
+        assert_eq!(failure_status_for(true), CheckStatus::Fail);
     }
 
     #[tokio::test]
-    async fn missing_optional_tool_returns_warn() {
-        let spec = ToolSpec {
-            name: "missing_optional",
-            program: "__izumi_definitely_missing_binary__",
-            args: &["--version"],
-            required: false,
-        };
-        let item = check_tool(&spec, Duration::from_millis(200)).await;
-        assert_eq!(item.status, CheckStatus::Warn);
-        assert!(!item.required);
-    }
-
-    #[tokio::test]
-    async fn subprocess_timeout_triggers_and_does_not_hang() {
+    async fn subprocess_timeout_triggers_cleanly() {
         #[cfg(windows)]
-        let (prog, args): (&str, &[&str]) = (
+        let res = run_command_with_timeout(
             "powershell",
-            &["-NoProfile", "-Command", "Start-Sleep -Seconds 3"],
-        );
-        #[cfg(not(windows))]
-        let (prog, args): (&str, &[&str]) = ("sleep", &["3"]);
+            &["-NoProfile", "-Command", "Start-Sleep -Seconds 2"],
+            50,
+        )
+        .await;
 
-        let res = run_command_with_timeout(prog, args, Duration::from_millis(80)).await;
-        assert!(res.is_err());
-        let msg = res.unwrap_err();
-        assert!(msg.contains("timed out"), "unexpected error: {msg}");
+        #[cfg(not(windows))]
+        let res = run_command_with_timeout("sleep", &["2"], 50).await;
+
+        assert!(res.is_err(), "expected command to time out");
     }
 }

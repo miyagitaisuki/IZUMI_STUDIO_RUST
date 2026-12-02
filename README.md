@@ -61,7 +61,7 @@ IZUMI_STUDIO_RUST/
 
 ## 5. Lộ trình Migrate ("Mỗi ngày làm từng chút")
 
-* [ ] **Bước 1 — Khung & Hub:** Khởi tạo Cargo Workspace, dựng `izumi-hub` (`:8700`, GPU Lease) và lệnh `izumi doctor` kiểm tra môi trường (FFmpeg, Node/Remotion, port AI, GPU). (`SPEC_READY`: `SPEC-01` & `SPEC-02` đã được duyệt QC qua `@con-do`).
+* [x] **Bước 1 — Khung & Hub:** Khởi tạo Cargo Workspace, dựng `izumi-hub` (`:8700`, GPU Lease) và lệnh `izumi doctor` kiểm tra môi trường (FFmpeg, Node/Remotion, port AI, GPU). (`DONE`: `SPEC-01` & `SPEC-02` đã pass toàn bộ `fmt`, `clippy`, `19/19 tests` và test thực tế trên `:8701`).
 * [ ] **Bước 2 — Hệ thống Gate:** Viết `izumi-gate` thay `2_gate_director.py` và `3_gate_coder.py` (dùng `oxc_parser` kiểm tra `custom_scenes/*.tsx`, hash và tỷ lệ 50/50).
 * [ ] **Bước 3 — DB, Media & MCP:** Chuyển `opencut.db` (`izumi-db`), nâng cấp `izumi-media` (FFmpeg `-16 LUFS`, contact-sheet 3×2 cho Aoi) và `izumi-mcp`.
 * [ ] **Bước 4 — Pipeline & Remotion Bridge:** Viết `izumi-pipeline` thay `4_build.py`, nối API tới AivisSpeech, ComfyUI, Blender, WhisperX; chuyển `make_visuals` sang schema dữ liệu + `ts-rs`.
@@ -76,3 +76,4 @@ IZUMI_STUDIO_RUST/
 * **2026-12-02:** Khởi tạo `README.md` định hướng kiến trúc, phạm vi (scope) và lộ trình chuyển dịch dần từ `IMEJI_STUDIO` sang `IZUMI_STUDIO_RUST`.
 * **2026-12-03:** Hoàn thiện bộ khung phối hợp 3 trợ lý (Nagi × Izumi × Aoi), thiết lập cấu trúc thư mục Drive riêng cho nhánh Rust, và hoàn tất bản đặc tả Bước 0 + Bước 1 (`SPEC-01`, `SPEC-02`) đã qua vòng kiểm duyệt `@con-do`.
 * **2026-12-03:** Hoàn thành `SPEC-01` (Cargo Workspace gốc, `rust-toolchain.toml`, `rustfmt.toml`, stub `izumi-hub` và `izumi-cli` với lệnh `izumi doctor` + `--json`, pass `fmt`, `clippy -D warnings`, `cargo test` và chạy thực tế trong ~603ms).
+* **2026-12-03:** Đồng bộ và nghiệm thu hoàn chỉnh `SPEC-01 & SPEC-02` (`SPEC-02-izumi-hub-and-cli-v3.zip`: `izumi doctor`, `izumi-hub` `:8700` HTTP `axum` + GPU Lease state machine + CLI `izumi hub up/status/lease/release`, pass `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `19/19` tests và test thực tế trên `:8701`).
