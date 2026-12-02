@@ -75,3 +75,4 @@ IZUMI_STUDIO_RUST/
 
 * **2026-12-02:** Khởi tạo `README.md` định hướng kiến trúc, phạm vi (scope) và lộ trình chuyển dịch dần từ `IMEJI_STUDIO` sang `IZUMI_STUDIO_RUST`.
 * **2026-12-03:** Hoàn thiện bộ khung phối hợp 3 trợ lý (Nagi × Izumi × Aoi), thiết lập cấu trúc thư mục Drive riêng cho nhánh Rust, và hoàn tất bản đặc tả Bước 0 + Bước 1 (`SPEC-01`, `SPEC-02`) đã qua vòng kiểm duyệt `@con-do`.
+* **2026-12-03:** Hoàn thành `SPEC-01` (Cargo Workspace gốc, `rust-toolchain.toml`, `rustfmt.toml`, stub `izumi-hub` và `izumi-cli` với lệnh `izumi doctor` + `--json`, pass `fmt`, `clippy -D warnings`, `cargo test` và chạy thực tế trong ~603ms).

@@ -54,3 +54,6 @@ node_modules/
 # Bản sao lưu khi chuyển hẳn (izumi lessons relocate, data seed --move)
 .izumi-relocate-backup/
 *.izumi-old
+
+# Rust workspace build artifacts
+/target/
