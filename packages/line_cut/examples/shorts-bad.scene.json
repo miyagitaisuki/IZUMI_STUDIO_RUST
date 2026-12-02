@@ -1,0 +1,7 @@
+{
+  "format": "shorts",
+  "seconds": 4,
+  "inks": [
+    { "type": "write", "text": "Quá cao", "cue": 0, "x": 0.1, "y": 0.05, "size": 0.05 }
+  ]
+}

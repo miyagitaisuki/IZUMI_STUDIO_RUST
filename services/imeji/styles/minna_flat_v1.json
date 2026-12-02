@@ -1,0 +1,10 @@
+{
+  "id": "minna_flat_v1",
+  "version": 1,
+  "description": "Flat clean anime-inspired educational illustration for JLPT N5-N1 lessons and QBank",
+  "default_aspect_ratio": "16:9",
+  "supported_ratios": ["16:9", "1:1", "4:3"],
+  "prompt_prefix": "Clean flat educational anime illustration, soft pastel palette, crisp lineart, uncluttered background, centered subject in safe center zone",
+  "negative_prompt": "photorealistic, 3d render, heavy shadows, text, watermark, signature, cluttered background",
+  "safe_center_crop": true
+}

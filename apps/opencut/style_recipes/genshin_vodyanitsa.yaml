@@ -1,0 +1,17 @@
+recipe_id: genshin_vodyanitsa
+pacing:
+  avg_scene_duration_sec: 3.4
+  max_static_duration_sec: 6.0
+  hook_energy: high
+visual_rules:
+  preferred_components:
+    - eye_blink_intro
+    - noir_rim_spotlight
+    - luminous_ribbon
+    - white_flash_dissolve
+  text_density_limit: low
+  highlight_mechanism: color_shift_gold
+  outfit_switch_interval: 5
+audio_rhythm:
+  sfx_density: high
+  bgm_energy: orchestral_dramatic

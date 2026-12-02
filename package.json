@@ -1,0 +1,21 @@
+{
+  "name": "izumi-studio",
+  "private": true,
+  "description": "Bun workspace của repo gộp: OpenCut apps/intro dùng line_cut ngay trong repo (P1). esbuild: line_cut build (prepare) cần nhưng chưa khai báo.",
+  "workspaces": [
+    "apps/opencut/apps/intro",
+    "packages/line_cut"
+  ],
+  "overrides": {
+    "remotion": "4.0.540",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "@remotion/bundler": "4.0.540",
+    "@remotion/cli": "4.0.540",
+    "@remotion/renderer": "4.0.540",
+    "@types/react": "^19.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

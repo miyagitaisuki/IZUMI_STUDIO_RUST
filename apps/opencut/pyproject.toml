@@ -1,0 +1,48 @@
+[project]
+name = "opencut-imeji"
+version = "0.1.0"
+description = "Headless Japanese lesson video factory (OpenCut IMEJI)"
+readme = "README.md"
+requires-python = ">=3.10"
+# Core `scripts/` remains Python standard-library only (no mandatory runtime dependencies).
+dependencies = []
+
+[project.optional-dependencies]
+# Japanese NLP, Kana normalization, and mandatory faster-whisper pronunciation QC.
+nlp = [
+    "tzdata>=2026.6",  # zoneinfo trên Windows (lesson_jobs: lịch đăng theo múi giờ)
+    "faster-whisper>=1.1.0",
+    "fugashi>=1.3.2",
+    "unidic-lite>=1.0.8",
+    "sudachipy>=0.6.8",
+    "sudachidict-core>=20240409",
+]
+# 3-Gate AI Pipeline (pipeline/1_get_brief.py, 2_gate_director.py, 3_gate_coder.py) & layout QC.
+pipeline = [
+    "pydantic>=2.7.0",
+    "pyyaml>=6.0.1",
+    "pillow>=10.0.0",
+    "numpy>=1.26.0",  # lesson_qc (WCAG contrast), style_miner, ingest_source
+]
+# Media generation tools (tools/media_gen/ — Gemini Lyria BGM & Omni Flash B-roll).
+media-gen = [
+    "google-genai>=1.0.0",
+]
+# All optional extras in one unified `.venv` (`uv sync --python 3.12 --extra all`).
+all = [
+    "tzdata>=2026.6",  # zoneinfo trên Windows (lesson_jobs: lịch đăng theo múi giờ)
+    "faster-whisper>=1.1.0",
+    "fugashi>=1.3.2",
+    "unidic-lite>=1.0.8",
+    "sudachipy>=0.6.8",
+    "sudachidict-core>=20240409",
+    "pydantic>=2.7.0",
+    "pyyaml>=6.0.1",
+    "pillow>=10.0.0",
+    "numpy>=1.26.0",
+    "google-genai>=1.0.0",
+]
+
+[tool.uv]
+# Managed environment only — OpenCut scripts are invoked directly, not built as a wheel.
+package = false

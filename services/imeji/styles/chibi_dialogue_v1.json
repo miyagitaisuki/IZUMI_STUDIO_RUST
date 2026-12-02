@@ -1,0 +1,10 @@
+{
+  "id": "chibi_dialogue_v1",
+  "version": 1,
+  "description": "Cute 2-head-tall chibi dialogue character sprite (thin dark-brown lineart, glossy eyes, soft blush) on chroma green",
+  "default_aspect_ratio": "1:1",
+  "supported_ratios": ["1:1", "1432x2000"],
+  "prompt_prefix": "Ultra-cute chibi anime character (2-head-tall super-deformed proportions), thin dark-brown lineart, large glossy anime eyes, soft peach cheek blush, clean pastel cel shading, matching the exact art style and proportions of the style reference image while strictly keeping the character's hair, outfit, and features from the character reference, full body centered, solid pure chroma green (#00FF00) background with zero white gaps",
+  "negative_prompt": "realistic proportions, tall anime body, 3.5 head tall, background scenery, white background holes, props blocking face, cropped head, cropped shoes, multiple characters, text, watermark",
+  "background_mode": "chroma_green"
+}

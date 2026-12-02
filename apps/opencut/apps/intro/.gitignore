@@ -1,0 +1,14 @@
+node_modules/
+out/
+# made by `bun run speak` from each scene
+public/voices/
+scenes/*.props.json
+!scenes/sample.props.json
+
+# Chibi pose pictures are the teacher's own art (avatar.json stays).
+public/avatars/izumi/pose_*.png
+public/_lesson/
+public/_promo/
+
+# AI pictures made for a lesson (the user's own): kept local
+scenes/images/*.png

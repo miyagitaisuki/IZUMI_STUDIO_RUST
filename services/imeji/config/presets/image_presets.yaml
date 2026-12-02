@@ -1,0 +1,128 @@
+pixel_art_16bit:
+  prompt_prefix: "16-bit pixel art, crisp pixel grid, clean dark outline, centered game asset,"
+  prompt_suffix: "flat shading, readable silhouette"
+  negative_prompt: "blurry, anti-aliased gradients, photorealistic, text, watermark, frame"
+  default_width: 128
+  default_height: 128
+  gen_width: 384
+  gen_height: 384
+  downscale_method: "nearest"
+  palette_colors: 32
+  steps: 16
+  cfg_scale: 7.0
+  transparent_bg: true
+  bg_mode: "chroma_green"
+  chroma_bg_prompt: "solid bright chroma green #00FF00 background"
+  loras: []
+
+rpg_icon:
+  prompt_prefix: "stylized RPG game item icon, centered composition, clear silhouette,"
+  prompt_suffix: "vibrant colors, clean cel shading"
+  negative_prompt: "blurry, cropped, text, watermark, messy background, low contrast"
+  default_width: 128
+  default_height: 128
+  gen_width: 512
+  gen_height: 512
+  downscale_method: "lanczos"
+  palette_colors: null
+  steps: 18
+  cfg_scale: 7.0
+  transparent_bg: true
+  bg_mode: "chroma_green"
+  chroma_bg_prompt: "solid bright chroma green #00FF00 background"
+  loras: []
+
+ui_flat:
+  prompt_prefix: "flat vector style UI illustration, minimal clean shapes,"
+  prompt_suffix: "soft lighting, modern app icon aesthetic"
+  negative_prompt: "cluttered, noisy texture, photorealistic, text, watermark"
+  default_width: 256
+  default_height: 256
+  gen_width: 512
+  gen_height: 512
+  downscale_method: "lanczos"
+  palette_colors: null
+  steps: 18
+  cfg_scale: 6.5
+  transparent_bg: false
+  bg_mode: "none"
+  loras: []
+
+concept_mini:
+  prompt_prefix: "clean stylized concept art thumbnail,"
+  prompt_suffix: "balanced composition, clear focal point"
+  negative_prompt: "blurry, watermark, signature, text, deformed"
+  default_width: 256
+  default_height: 256
+  gen_width: 512
+  gen_height: 512
+  downscale_method: "lanczos"
+  palette_colors: null
+  steps: 20
+  cfg_scale: 7.5
+  transparent_bg: false
+  bg_mode: "none"
+  loras: []
+
+# Nhân vật có LoRA (base Illustrious-XL v1.1, kohya sd-scripts, dim 32 / alpha 16).
+# Thông số lấy từ notebook train trên Drive: LoRA 0.85, 28 bước, CFG 6.5, 1024x1024.
+# File LoRA đặt trong models/loras/ đúng tên `name` (+ .safetensors); nguồn Drive: README mục "LoRA nhân vật".
+# prompt_prefix chỉ giữ nhận diện (trigger + tóc/mắt); trang phục, hành động, bối cảnh ghi trong prompt của cảnh.
+char_izumi:
+  prompt_prefix: "izumi_char, 1girl, solo, brown hair, wavy hair, short hair, brown eyes,"
+  prompt_suffix: "comic illustration, masterpiece, best quality"
+  negative_prompt: "lowres, bad anatomy, bad hands, worst quality, low quality, monochrome, text, watermark, multiple views"
+  model: "illustrious_xl"
+  default_width: 1024
+  default_height: 1024
+  gen_width: 1024
+  gen_height: 1024
+  downscale_method: "lanczos"
+  palette_colors: null
+  steps: 28
+  cfg_scale: 6.5
+  transparent_bg: false
+  bg_mode: "none"
+  loras:
+    - name: "izumi_illustrious_v1-000004"
+      weight: 0.85
+
+char_nagi:
+  # trang phục: `cardigan_outfit` (cardigan kem, thẻ đeo) hoặc `blazer_outfit` (blazer be, váy bút chì xanh đậm)
+  prompt_prefix: "nagi_char, 1girl, solo, blonde hair, high ponytail, red bow, blue eyes,"
+  prompt_suffix: "masterpiece, best quality"
+  negative_prompt: "lowres, bad anatomy, bad hands, worst quality, low quality, monochrome, text, watermark, multiple views, comic"
+  model: "illustrious_xl"
+  default_width: 1024
+  default_height: 1024
+  gen_width: 1024
+  gen_height: 1024
+  downscale_method: "lanczos"
+  palette_colors: null
+  steps: 28
+  cfg_scale: 6.5
+  transparent_bg: false
+  bg_mode: "none"
+  loras:
+    - name: "nagi_illustrious_v1-000004"
+      weight: 0.85
+
+char_hana:
+  # trang phục: `uniform_outfit` (sơ mi kem, nơ hồng) hoặc `casual_outfit` (áo len be)
+  prompt_prefix: "hana_char, 1girl, solo, long dark brown hair, brown eyes, pink flower hair ornament,"
+  prompt_suffix: "masterpiece, best quality"
+  negative_prompt: "lowres, bad anatomy, bad hands, worst quality, low quality, monochrome, text, watermark, multiple views, comic"
+  model: "illustrious_xl"
+  default_width: 1024
+  default_height: 1024
+  gen_width: 1024
+  gen_height: 1024
+  downscale_method: "lanczos"
+  palette_colors: null
+  steps: 28
+  cfg_scale: 6.5
+  transparent_bg: false
+  bg_mode: "none"
+  loras:
+    - name: "hana_illustrious_v1"
+      weight: 0.85

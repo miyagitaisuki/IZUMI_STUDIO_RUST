@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>OpenCut - Quản lý &amp; Tự động đăng video</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --b: #d97757; --b-hover: #c4663f; --b-btn: #d97757; --b-btn-hover: #c4663f;
+    --line: #e2e8f0; --line-soft: #f1f5f9; --line-ctrl: #cbd5e1;
+    --bg: #f8fafc; --bg-page: #f1f5f9; --surface: #ffffff;
+    --bg-hover: #f1f5f9; --bg-row-hover: #fffaf7; --bg-foot: #fafbfc; --bg-active: #fdf3ee;
+    --ink: #0f172a; --ink-2: #334155; --ink-3: #475569; --mut: #64748b;
+    --err: #b91c1c; --err-bg: #fef2f2; --err-bd: #fecaca;
+    --ok: #15803d; --ok-bg: #dcfce7; --ok-ink: #14532d; --ok-bd: #86efac;
+    --warn: #b45309; --warn-bg: #fef3c7; --warn-ink: #92400e; --warn-bd: #fcd34d;
+    --info-bg: #fdf3ee; --info-fg: #a4502f; --info-bd: #f3c9b5;
+    --short-bg: #eef2ff; --short-fg: #4338ca; --short-bd: #c7d2fe;
+    --shadow-sm: 0 1px 2px rgba(15,23,42,.05);
+    --shadow-lg: 0 14px 36px rgba(15,23,42,.18);
+    accent-color: var(--b);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --b: #e8946f; --b-hover: #f0a886; --b-btn: #d97757; --b-btn-hover: #c4663f;
+      --line: #293548; --line-soft: #1e293b; --line-ctrl: #334155;
+      --bg: #182234; --bg-page: #0b1120; --surface: #111827;
+      --bg-hover: #1e293b; --bg-row-hover: #1b1a1f; --bg-foot: #0f172a; --bg-active: #2a1c16;
+      --ink: #f1f5f9; --ink-2: #cbd5e1; --ink-3: #94a3b8; --mut: #94a3b8;
+      --err: #fca5a5; --err-bg: #450a0a; --err-bd: #7f1d1d;
+      --ok: #4ade80; --ok-bg: #052e16; --ok-ink: #bbf7d0; --ok-bd: #166534;
+      --warn: #fbbf24; --warn-bg: #451a03; --warn-ink: #fde68a; --warn-bd: #92400e;
+      --info-bg: #2a1c16; --info-fg: #f3c9b5; --info-bd: #7c3d28;
+      --short-bg: #1e1b4b; --short-fg: #c7d2fe; --short-bd: #3730a3;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.35); --shadow-lg: 0 14px 36px rgba(0,0,0,.55);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --b: #e8946f; --b-hover: #f0a886; --b-btn: #d97757; --b-btn-hover: #c4663f;
+    --line: #293548; --line-soft: #1e293b; --line-ctrl: #334155;
+    --bg: #182234; --bg-page: #0b1120; --surface: #111827;
+    --bg-hover: #1e293b; --bg-row-hover: #1b1a1f; --bg-foot: #0f172a; --bg-active: #2a1c16;
+    --ink: #f1f5f9; --ink-2: #cbd5e1; --ink-3: #94a3b8; --mut: #94a3b8;
+    --err: #fca5a5; --err-bg: #450a0a; --err-bd: #7f1d1d;
+    --ok: #4ade80; --ok-bg: #052e16; --ok-ink: #bbf7d0; --ok-bd: #166534;
+    --warn: #fbbf24; --warn-bg: #451a03; --warn-ink: #fde68a; --warn-bd: #92400e;
+    --info-bg: #2a1c16; --info-fg: #f3c9b5; --info-bd: #7c3d28;
+    --short-bg: #1e1b4b; --short-fg: #c7d2fe; --short-bd: #3730a3;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.35); --shadow-lg: 0 14px 36px rgba(0,0,0,.55);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 13.5px/1.45 Inter, system-ui, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg-page); }
+
+  header { position: sticky; top: 0; z-index: 10; padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--surface); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .brand { font-size: 15px; font-weight: 800; letter-spacing: -.02em; display: inline-flex; align-items: center; gap: 6px; }
+  .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--b); display: inline-block; }
+  .quota-pill { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-foot); font-size: 12px; color: var(--ink-2); }
+  .qbar { width: 52px; height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .qbar > i { display: block; height: 100%; background: var(--ok); transition: width .3s ease; }
+  .qbar.warn > i { background: var(--warn); }
+  .qbar.high > i { background: var(--err); }
+  .hdr-right { margin-left: auto; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+  main { padding: 12px 16px; max-width: 1260px; margin: auto; display: grid; grid-template-columns: minmax(360px, 1.08fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-sm); overflow: hidden; }
+  .card-hd { font-size: 12px; font-weight: 700; margin: 0; padding: 8px 12px; border-bottom: 1px solid var(--line); color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .card-bd { padding: 12px; }
+  .detail-sticky { position: sticky; top: 56px; max-height: calc(100vh - 68px); overflow-y: auto; }
+  @media (max-width: 900px) { .detail-sticky { position: static; max-height: none; } }
+
+  input, select, textarea, button { font: inherit; padding: 5px 9px; border: 1px solid var(--line-ctrl); border-radius: 6px; background: var(--surface); color: var(--ink); }
+  textarea { resize: vertical; width: 100%; }
+  button { cursor: pointer; white-space: nowrap; transition: background .12s, border-color .12s; }
+  button:hover:not(:disabled) { background: var(--bg-hover); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.p { background: var(--b-btn); color: #fff; border-color: var(--b-btn); font-weight: 600; }
+  button.p:hover:not(:disabled) { background: var(--b-btn-hover); }
+  button.d { color: var(--err); }
+  button.sm { font-size: 12px; padding: 3px 8px; }
+  button.xs { font-size: 11px; padding: 2px 7px; border-radius: 999px; }
+  :focus-visible { outline: 2px solid var(--b); outline-offset: 2px; }
+
+  .toolbar { display: flex; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--line); align-items: center; }
+  .toolbar input { flex: 1; min-width: 110px; }
+  .counts { display: flex; gap: 5px; flex-wrap: wrap; padding: 6px 10px; border-bottom: 1px solid var(--line); background: var(--bg-foot); }
+  .counts button { font-size: 11.5px; padding: 2px 9px; border-radius: 999px; }
+  .counts button.on { background: var(--b-btn); color: #fff; border-color: var(--b-btn); font-weight: 600; }
+
+  .list-wrap { max-height: calc(100vh - 170px); overflow-y: auto; }
+  @media (max-width: 900px) { .list-wrap { max-height: 420px; } }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 7px 10px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+  tr.row { cursor: pointer; }
+  tr.row:hover { background: var(--bg-row-hover); }
+  tr.row.on { background: var(--bg-active); }
+  .job-title { font-weight: 600; font-size: 13px; color: var(--ink); line-height: 1.3; }
+  .job-sub { font-size: 11.5px; color: var(--mut); margin-top: 2px; display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+
+  .chip { display: inline-block; white-space: nowrap; padding: 1px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 600; border: 1px solid var(--line-ctrl); color: var(--ink-3); background: var(--bg-hover); }
+  .chip.running, .chip.publishing, .chip.queued, .chip.queued_publish, .chip.queued_finish, .chip.waiting_quota { color: var(--info-fg); background: var(--info-bg); border-color: var(--info-bd); }
+  .chip.awaiting_approval, .chip.quarantine { color: var(--warn-ink); background: var(--warn-bg); border-color: var(--warn-bd); }
+  .chip.planned { color: var(--ink-2); background: var(--bg-foot); border-color: var(--line-ctrl); }
+  .chip.done { color: var(--ok-ink); background: var(--ok-bg); border-color: var(--ok-bd); }
+  .chip.failed, .chip.cancelled { color: var(--err); background: var(--err-bg); border-color: var(--err-bd); }
+  .fmt-tag { font-size: 10px; font-weight: 700; padding: 0 5px; border-radius: 4px; border: 1px solid var(--line-ctrl); color: var(--ink-3); background: var(--bg-foot); }
+  .fmt-tag.short { color: var(--short-fg); background: var(--short-bg); border-color: var(--short-bd); }
+  .plat { display: inline-block; padding: 0 4px; border-radius: 4px; font-size: 10px; font-weight: 700; border: 1px solid var(--line-ctrl); color: var(--mut); }
+  .plat.ok { color: var(--ok-ink); background: var(--ok-bg); border-color: var(--ok-bd); }
+
+  .d-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .d-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .stage-strip { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 10px; }
+  .stage-pill { font-size: 11px; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg-foot); color: var(--mut); }
+  .stage-pill.done { color: var(--ok-ink); background: var(--ok-bg); border-color: var(--ok-bd); }
+  .stage-pill.running { color: var(--info-fg); background: var(--info-bg); border-color: var(--info-bd); }
+  .stage-pill.failed { color: var(--err); background: var(--err-bg); border-color: var(--err-bd); }
+
+  .sched-box { margin-top: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-foot); display: flex; flex-direction: column; gap: 6px; }
+  .sched-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .sched-row label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+
+  .link-row { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .link-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--ok-bd); background: var(--ok-bg); font-size: 12px; }
+  .link-pill a { color: var(--ok-ink); text-decoration: none; font-weight: 600; }
+  .link-pill a:hover { text-decoration: underline; }
+
+  .notice { margin-top: 8px; padding: 7px 10px; border-radius: 8px; font-size: 12.5px; background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-bd); white-space: pre-wrap; }
+  .info-box { margin-top: 8px; padding: 7px 10px; border-radius: 8px; font-size: 12px; background: var(--info-bg); color: var(--info-fg); border: 1px solid var(--info-bd); }
+  .err { margin-top: 8px; padding: 7px 10px; border-radius: 8px; font-size: 12.5px; background: var(--err-bg); color: var(--err); border: 1px solid var(--err-bd); white-space: pre-wrap; }
+
+  details.fold { margin-top: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-foot); }
+  details.fold summary { cursor: pointer; padding: 7px 10px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); user-select: none; }
+  details.fold .fold-bd { padding: 8px 10px 10px; border-top: 1px solid var(--line); }
+  pre.log { margin: 0; max-height: 250px; overflow: auto; font: 11.5px/1.45 ui-monospace, Consolas, monospace; color: var(--ink-2); white-space: pre-wrap; }
+
+  .empty { color: var(--mut); padding: 28px 12px; text-align: center; font-size: 13px; }
+  .mut { color: var(--mut); }
+
+  /* Native modal <dialog> */
+  dialog { padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 32px); }
+  dialog:modal { overscroll-behavior: contain; }
+  dialog::backdrop { background: rgba(15, 23, 42, .48); backdrop-filter: blur(2px); overflow: hidden; overscroll-behavior: contain; }
+  .dlg-hd { display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+  .dlg-hd h1 { margin: 0; font-size: 15px; font-weight: 700; }
+  .dlg-bd { padding: 14px 16px; overflow-y: auto; max-height: calc(100vh - 144px); display: flex; flex-direction: column; gap: 10px; }
+  .dlg-ft { padding: 10px 16px; border-top: 1px solid var(--line); background: var(--bg-foot); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .dlg-ft-r { display: flex; gap: 8px; margin-left: auto; }
+
+  .fg { display: flex; flex-direction: column; gap: 4px; }
+  .fg label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .fg-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .fg-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 600px) { .fg-row, .fg-row-3 { grid-template-columns: 1fr; } }
+  .chk { display: flex; align-items: center; gap: 7px; font-size: 12.5px; cursor: pointer; }
+  .chk input { width: auto; margin: 0; }
+  .hint { font-size: 11.5px; color: var(--mut); }
+
+  .scan-list { border: 1px solid var(--line); border-radius: 8px; max-height: 280px; overflow-y: auto; }
+  .scan-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 7px 10px; border-bottom: 1px solid var(--line-soft); }
+  .scan-row:last-child { border-bottom: 0; }
+  .scan-row.dim { opacity: .55; }
+
+  .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  .tabs button { font-size: 12.5px; padding: 4px 12px; border-radius: 999px; }
+  .tabs button.on { background: var(--b-btn); color: #fff; border-color: var(--b-btn); font-weight: 600; }
+
+  /* Main view switcher & YouTube Channel manager */
+  .nav-seg { display: inline-flex; padding: 2px; border-radius: 8px; background: var(--bg-foot); border: 1px solid var(--line); gap: 2px; }
+  .nav-seg button { border: 0; background: transparent; padding: 4px 11px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); border-radius: 6px; }
+  .nav-seg button.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+  .yt-wrap { padding: 12px 16px; max-width: 1260px; margin: auto; }
+  .ch-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 8px 12px; margin-bottom: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-sm); font-size: 12.5px; }
+  .ch-stat { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-2); }
+  .ch-stat b { color: var(--ink); }
+  .yt-grid { display: grid; grid-template-columns: minmax(360px, 1.08fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+  @media (max-width: 900px) { .yt-grid { grid-template-columns: 1fr; } }
+  .yt-thumb { position: relative; width: 76px; height: 43px; border-radius: 6px; overflow: hidden; background: #0f172a; flex-shrink: 0; }
+  .yt-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .yt-dur { position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.78); color: #fff; font-size: 10px; font-weight: 600; padding: 0 4px; border-radius: 3px; line-height: 1.4; }
+  .yt-row-in { display: flex; gap: 8px; align-items: center; }
+  .bulk-bar { display: none; gap: 6px; align-items: center; flex-wrap: wrap; padding: 7px 10px; border-bottom: 1px solid var(--info-bd); background: var(--info-bg); font-size: 12px; }
+  .bulk-bar.show { display: flex; }
+
+  #toast { position: fixed; right: 16px; bottom: 16px; z-index: 99; background: var(--ink); color: var(--surface); padding: 9px 14px; border-radius: 8px; box-shadow: var(--shadow-lg); display: none; max-width: 420px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="brand"><span class="brand-dot"></span>OpenCut</span>
+  <div class="nav-seg" role="tablist" aria-label="Chế độ xem">
+    <button id="nav-queue" class="on" type="button" role="tab" aria-selected="true">Hàng đợi</button>
+    <button id="nav-yt" type="button" role="tab" aria-selected="false">Kênh YouTube</button>
+  </div>
+  <select id="active-yt-acc" title="Tài khoản YouTube đang chọn (viet / eng)" aria-label="Tài khoản YouTube" style="font-size:12px;font-weight:600;max-width:170px"></select>
+  <span class="quota-pill" id="quota-pill" title="Hạn mức YouTube API hôm nay (giờ Pacific)">
+    <span id="quota-text">Quota: ...</span>
+    <span class="qbar" id="qbar"><i style="width:0%"></i></span>
+  </span>
+  <div class="hdr-right">
+    <span class="chip planned" id="aw-pill" title="Trạng thái tự quét thư mục lessons/">Auto-Watch: TẮT</span>
+    <button id="open-single" class="p" type="button">+ Đăng lẻ</button>
+    <button id="open-scan" type="button" title="Quét video *.final.mp4 đã dựng sẵn trong lessons/ để lên lịch hàng loạt">Quét bài sẵn</button>
+    <button id="publish-ready" type="button" style="display:none"></button>
+    <button id="open-plan" type="button">Kế hoạch tuần</button>
+    <button id="open-settings" type="button">Cài đặt</button>
+    <button id="theme" type="button" title="Đổi giao diện sáng/tối">☀/🌙</button>
+  </div>
+</header>
+
+<main id="queue-view">
+  <section class="card">
+    <div class="card-hd">
+      <span>Hàng đợi bài giảng <span class="mut" id="count"></span></span>
+      <span class="mut" id="stamp" style="font-weight:400;text-transform:none;letter-spacing:0"></span>
+    </div>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Tìm bài..." aria-label="Tìm bài">
+      <select id="fmt-filter" aria-label="Lọc định dạng" style="font-size:12px">
+        <option value="all">Tất cả</option>
+        <option value="long">16:9 Dài</option>
+        <option value="shorts">9:16 Shorts</option>
+      </select>
+      <button id="sel-resched" class="sm" type="button" title="Chọn nhanh các bài đang chờ để rải lại lịch">Chọn chờ lịch</button>
+      <button id="clear-finished" class="sm" type="button" title="Xóa các bài đã xong, lỗi hoặc đã hủy khỏi danh sách">Dọn xong</button>
+    </div>
+    <div id="q-bulk-bar" class="bulk-bar">
+      <span class="hint" id="q-bulk-count" style="font-weight:700;color:var(--ink)">0 bài</span>
+      <label for="q-bulk-start" class="hint">Từ ngày:</label>
+      <input id="q-bulk-start" type="date" min="2025-01-01" max="2035-12-31" style="font-size:12px;padding:2px 6px">
+      <button id="q-bulk-resched" class="p sm" type="button">Rải lại lịch (3-5-7 / 2-4-6)</button>
+      <button id="q-bulk-clear" class="sm" type="button">Bỏ chọn</button>
+    </div>
+    <div class="counts" id="counts"></div>
+    <div class="list-wrap">
+      <table><tbody id="jobs"></tbody></table>
+      <div class="empty" id="empty" style="display:none">Chưa có bài nào.</div>
+    </div>
+  </section>
+
+  <section class="card detail-sticky" id="detail-card">
+    <div class="card-hd">
+      <span id="detail-title">Chi tiết bài giảng</span>
+      <span class="mut" id="detail-id" style="font-weight:400;text-transform:none;letter-spacing:0"></span>
+    </div>
+    <div class="card-bd" id="detail"><div class="empty">Chọn một bài bên trái để xem, đổi lịch hoặc cập nhật YouTube.</div></div>
+  </section>
+</main>
+
+<!-- YouTube Channel Video Manager View -->
+<section id="yt-view" class="yt-wrap" style="display:none">
+  <div class="ch-bar">
+    <span class="ch-stat" id="yt-ch-name"><b>Kênh YouTube</b></span>
+    <span class="ch-stat" id="yt-ch-stats"></span>
+    <span class="ch-stat" id="yt-ch-audit"></span>
+    <div style="margin-left:auto;display:flex;gap:6px;align-items:center">
+      <button id="yt-refresh" class="sm" type="button" title="Tải lại danh sách từ YouTube (4 quota units)">↻ Tải lại (4u)</button>
+    </div>
+  </div>
+  <div class="yt-grid">
+    <section class="card">
+      <div class="card-hd">
+        <span>Video trên kênh <span class="mut" id="yt-count"></span></span>
+        <span class="mut" style="font-weight:400;text-transform:none;letter-spacing:0">Tick nhiều video để sửa hàng loạt</span>
+      </div>
+      <div class="toolbar">
+        <input id="yt-q" type="search" placeholder="Tìm tiêu đề hoặc video ID..." aria-label="Tìm video YouTube">
+        <select id="yt-fmt" aria-label="Lọc định dạng YouTube" style="font-size:12px">
+          <option value="all">Tất cả</option>
+          <option value="long">16:9 Dài</option>
+          <option value="shorts">Shorts</option>
+        </select>
+      </div>
+      <div class="counts" id="yt-filters"></div>
+      <div class="bulk-bar" id="yt-bulk-bar">
+        <b id="yt-bulk-count">0 đã chọn</b>
+        <select id="yt-bulk-pl" style="font-size:12px;max-width:170px"><option value="">-- Chọn Playlist --</option></select>
+        <button id="yt-bulk-add-pl" class="sm" type="button">+ Gắn Playlist</button>
+        <select id="yt-bulk-priv" style="font-size:12px">
+          <option value="public">Công khai</option>
+          <option value="unlisted">Không công khai</option>
+          <option value="private">Riêng tư</option>
+        </select>
+        <button id="yt-bulk-set-priv" class="sm" type="button">Đổi quyền</button>
+        <button id="yt-bulk-clear" class="xs" type="button" style="margin-left:auto">Bỏ chọn</button>
+      </div>
+      <div class="list-wrap">
+        <table><tbody id="yt-list"></tbody></table>
+        <div class="empty" id="yt-empty" style="display:none">Chưa có dữ liệu video.</div>
+        <div id="yt-more-wrap" style="padding:8px;text-align:center;display:none">
+          <button id="yt-load-more" class="sm" type="button">Tải thêm 50 video (3u)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card detail-sticky">
+      <div class="card-hd">
+        <span id="yt-ed-heading">Chỉnh sửa video YouTube</span>
+        <span class="mut" id="yt-ed-id" style="font-weight:400;text-transform:none;letter-spacing:0"></span>
+      </div>
+      <div class="card-bd" id="yt-editor"><div class="empty">Chọn một video bên trái để sửa tiêu đề, mô tả, lịch đăng, thumbnail hoặc phụ đề .srt.</div></div>
+    </section>
+  </div>
+</section>
+
+<!-- Modal 1: Single Video Upload & Custom Schedule -->
+<dialog id="single-dlg" closedby="any" aria-labelledby="single-title">
+  <div class="dlg-hd">
+    <h1 id="single-title">Đăng 1 video lẻ (lịch tùy ý)</h1>
+    <button type="button" class="sm" data-close-dlg="single-dlg" aria-label="Đóng">✕</button>
+  </div>
+  <form id="single-form">
+    <div class="dlg-bd">
+      <div class="fg">
+        <label for="sv-pick">Chọn nhanh từ lessons/ (tự điền tiêu đề &amp; kiểm tra asset)</label>
+        <select id="sv-pick"><option value="">-- Đang quét video... --</option></select>
+      </div>
+      <div class="fg">
+        <label for="sv-path">Đường dẫn file .mp4 *</label>
+        <input id="sv-path" required placeholder="vd: lessons/minna-18/minna-18.final.mp4 hoặc D:\Videos\clip.mp4" autofocus>
+        <span class="hint" id="sv-asset-hint">Hệ thống tự động sinh mô tả chuẩn + chèn link bài dài vào Shorts nếu thiếu file .description.txt.</span>
+      </div>
+      <div class="fg">
+        <label for="sv-title">Tiêu đề video *</label>
+        <input id="sv-title" required placeholder="Nhập tiêu đề YouTube / Facebook">
+      </div>
+      <div class="fg-row">
+        <div class="fg">
+          <label for="sv-account">Kênh YouTube</label>
+          <select id="sv-account"></select>
+        </div>
+        <div class="fg">
+          <label for="sv-targets">Nền tảng</label>
+          <select id="sv-targets">
+            <option value="youtube,facebook">YouTube + Facebook</option>
+            <option value="youtube">Chỉ YouTube</option>
+            <option value="facebook">Chỉ Facebook</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg-row">
+        <div class="fg">
+          <label for="sv-format">Định dạng</label>
+          <select id="sv-format">
+            <option value="long">16:9 (Video dài)</option>
+            <option value="shorts">9:16 (Shorts / Reels)</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="sv-privacy">Quyền riêng tư</label>
+          <select id="sv-privacy">
+            <option value="public">Công khai</option>
+            <option value="unlisted">Không công khai</option>
+            <option value="private">Riêng tư</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fg-row">
+        <div class="fg">
+          <label for="sv-sched-mode">Thời điểm đăng</label>
+          <select id="sv-sched-mode">
+            <option value="schedule">Hẹn giờ tùy ý</option>
+            <option value="now">Đăng ngay lập tức</option>
+          </select>
+        </div>
+        <div class="fg" id="sv-dt-wrap">
+          <label for="sv-date">Ngày &amp; giờ hẹn</label>
+          <div style="display:flex;gap:4px;align-items:center">
+            <input id="sv-date" type="date" min="2025-01-01" max="2035-12-31" style="flex:1;min-width:128px">
+            <button type="button" class="sm" data-open-picker="sv-date" title="Mở lịch chọn ngày">📅</button>
+            <input id="sv-time" type="time" style="width:102px">
+          </div>
+          <div style="display:flex;gap:4px;margin-top:3px;flex-wrap:wrap">
+            <button type="button" class="xs" data-preset="1h" data-target="sv">+1 giờ</button>
+            <button type="button" class="xs" data-preset="19h" data-target="sv">Tối nay 19:00</button>
+            <button type="button" class="xs" data-preset="tom8" data-target="sv">Mai 08:00</button>
+            <button type="button" class="xs" data-preset="tom19" data-target="sv">Mai 19:00</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label for="sv-desc">Mô tả (để trống = tự lấy .description.txt hoặc tự sinh từ visuals.json)</label>
+        <textarea id="sv-desc" rows="2" placeholder="Để trống để hệ thống tự lấy/tự sinh mô tả chuẩn IMEJI..."></textarea>
+      </div>
+
+      <details class="fold" style="margin-top:0">
+        <summary>Tùy chọn nâng cao (Playlist, Tags, Thumbnail, Phụ đề .srt, QC)</summary>
+        <div class="fold-bd" style="display:flex;flex-direction:column;gap:8px">
+          <div class="fg-row">
+            <div class="fg"><label for="sv-playlist">Playlist YouTube</label><input id="sv-playlist" placeholder="Để trống = không gán hoặc tự gợi ý"></div>
+            <div class="fg"><label for="sv-tags">Tags</label><input id="sv-tags" placeholder="日本語,JLPT"></div>
+          </div>
+          <div class="fg"><label for="sv-thumb">Thumbnail riêng (trống = tự lấy .thumb.png)</label><input id="sv-thumb" placeholder="lessons/minna-18/minna-18.thumb.png"></div>
+          <div class="fg-row">
+            <div class="fg"><label for="sv-captions">Phụ đề .srt/.vtt (trống = tự lấy .srt cạnh video)</label><input id="sv-captions" placeholder="lessons/minna-18/minna-18.srt"></div>
+            <div class="fg">
+              <label for="sv-caption-lang">Ngôn ngữ phụ đề</label>
+              <select id="sv-caption-lang"><option value="ja">ja (Tiếng Nhật)</option><option value="vi">vi (Tiếng Việt)</option><option value="en">en (Tiếng Anh)</option></select>
+            </div>
+          </div>
+          <label class="chk"><input type="checkbox" id="sv-skip-qc" checked> Đã tự kiểm tra video (bỏ qua QC tự động nếu chưa có file QC)</label>
+          <label class="chk"><input type="checkbox" id="sv-allow-desc"> Cho phép mô tả tự do (bỏ kiểm tra mẫu chuẩn IMEJI)</label>
+        </div>
+      </details>
+    </div>
+    <div class="dlg-ft">
+      <span class="hint">Tự dời lịch nếu chờ quota qua ngày mới</span>
+      <div class="dlg-ft-r">
+        <button type="button" data-close-dlg="single-dlg">Hủy</button>
+        <button type="submit" class="p" id="sv-submit">Đưa vào hàng đợi</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Modal 2: Batch Scan & Import Local Videos -->
+<dialog id="scan-dlg" closedby="any" aria-labelledby="scan-title" style="width:min(740px, calc(100vw - 24px))">
+  <div class="dlg-hd">
+    <h1 id="scan-title">Quét bài đã dựng sẵn trong lessons/</h1>
+    <button type="button" class="sm" data-close-dlg="scan-dlg" aria-label="Đóng">✕</button>
+  </div>
+  <div class="dlg-bd">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <label class="chk"><input type="checkbox" id="scan-only-new" checked> Chỉ hiện video chưa đăng / chưa xếp hàng</label>
+        <button type="button" class="xs" id="scan-sel-all">Chọn hết</button>
+        <button type="button" class="xs" id="scan-sel-none">Bỏ chọn</button>
+      </div>
+      <span class="hint" id="scan-summary"></span>
+    </div>
+    <div class="scan-list" id="scan-list"><div class="empty">Đang quét thư mục lessons/...</div></div>
+    <div class="fg-row">
+      <div class="fg"><label for="scan-account">Kênh YouTube</label><select id="scan-account"></select></div>
+      <div class="fg">
+        <label for="scan-targets">Nền tảng</label>
+        <select id="scan-targets">
+          <option value="youtube,facebook">YouTube + Facebook</option>
+          <option value="youtube">Chỉ YouTube</option>
+          <option value="facebook">Chỉ Facebook</option>
+        </select>
+      </div>
+    </div>
+    <div class="fg-row">
+      <div class="fg">
+        <label for="scan-mode">Cách lên lịch</label>
+        <select id="scan-mode">
+          <option value="auto_slots">Tự rải lịch 3-5-7 / 2-4-6</option>
+          <option value="draft">Đưa vào Chờ duyệt (chưa đăng)</option>
+          <option value="now">Đăng ngay lập tức</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label for="scan-playlist">Playlist YouTube chung (để trống = tự gợi ý từng bài)</label>
+        <input id="scan-playlist" value="" placeholder="Tự gợi ý theo bài (Minna / TRY! N2 / Thương mại)">
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg-foot)">
+      <span class="hint" id="scan-sync-info">Lịch kênh YouTube: chưa đồng bộ</span>
+      <button type="button" class="sm" id="scan-sync-btn" title="Lấy lịch hẹn trên kênh YouTube để tránh trùng giờ (~4 quota units)">↻ Đồng bộ lịch kênh (4u)</button>
+    </div>
+  </div>
+  <div class="dlg-ft">
+    <span class="hint">Thiếu .description.txt sẽ tự sinh chuẩn IMEJI; có .srt sẽ tự gắn kèm</span>
+    <div class="dlg-ft-r">
+      <button type="button" data-close-dlg="scan-dlg">Đóng</button>
+      <button type="button" class="p" id="scan-submit">Nạp &amp; Lên lịch đã chọn</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Modal 3: Update Published YouTube Video (SRT / Thumbnail / Description) -->
+<dialog id="yt-upd-dlg" closedby="any" aria-labelledby="yt-upd-title" style="width:min(540px, calc(100vw - 24px))">
+  <div class="dlg-hd">
+    <h1 id="yt-upd-title">Cập nhật video đã đăng trên YouTube</h1>
+    <button type="button" class="sm" data-close-dlg="yt-upd-dlg" aria-label="Đóng">✕</button>
+  </div>
+  <form id="yt-upd-form">
+    <div class="dlg-bd">
+      <div class="info-box" id="yt-upd-info">Đang kiểm tra file sẵn có...</div>
+      <label class="chk"><input type="checkbox" id="yu-caps"> <b>Đăng bù phụ đề .srt/.vtt</b> <span class="hint">(+400 quota)</span></label>
+      <div class="fg-row" id="yu-caps-row">
+        <div class="fg"><input id="yu-caps-path" placeholder="Để trống = dùng .srt tự động tìm thấy"></div>
+        <div class="fg">
+          <select id="yu-caps-lang"><option value="ja">ja (Tiếng Nhật)</option><option value="vi">vi (Tiếng Việt)</option><option value="en">en (Tiếng Anh)</option></select>
+        </div>
+      </div>
+      <label class="chk"><input type="checkbox" id="yu-thumb"> <b>Cập nhật Thumbnail (.thumb.png)</b> <span class="hint">(+50 quota)</span></label>
+      <div class="fg" id="yu-thumb-row" style="display:none"><input id="yu-thumb-path" placeholder="Để trống = dùng .thumb.png tự động tìm thấy"></div>
+      <label class="chk"><input type="checkbox" id="yu-desc"> <b>Cập nhật mô tả &amp; mốc chương (.description.txt)</b> <span class="hint">(+50 quota)</span></label>
+      <div class="fg" id="yu-desc-row" style="display:none">
+        <input id="yu-title" placeholder="Đổi tiêu đề mới (để trống = giữ nguyên tiêu đề hiện tại)">
+        <textarea id="yu-desc-text" rows="3" placeholder="Để trống = đọc từ file .description.txt"></textarea>
+      </div>
+    </div>
+    <div class="dlg-ft">
+      <span class="hint" id="yu-cost">Ước tính: 0 quota units</span>
+      <div class="dlg-ft-r">
+        <button type="button" data-close-dlg="yt-upd-dlg">Đóng</button>
+        <button type="submit" class="p" id="yu-submit">Cập nhật ngay</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Modal 4: Compact Weekly Plan (3 Tabs) -->
+<dialog id="plan-dlg" closedby="any" aria-labelledby="plan-title" style="width:min(680px, calc(100vw - 24px))">
+  <div class="dlg-hd">
+    <h1 id="plan-title">Kế hoạch tuần (Dài 3-5-7 · Shorts 2-4-6)</h1>
+    <button type="button" class="sm" data-close-dlg="plan-dlg" aria-label="Đóng">✕</button>
+  </div>
+  <div class="dlg-bd">
+    <div class="fg-row-3">
+      <div class="fg"><label for="wp-history">Tuần đã lưu</label><select id="wp-history"><option value="">-- Mới --</option></select></div>
+      <div class="fg"><label for="wp-start-date">Thứ 2 đầu tuần</label><input id="wp-start-date" type="date"></div>
+      <div class="fg"><label for="wp-playlist">Playlist (trống = tự gợi ý)</label><input id="wp-playlist" value="" placeholder="Tự gợi ý theo tên bài"></div>
+    </div>
+    <div class="fg-row-3">
+      <div class="fg"><label for="wp-account">Kênh YouTube</label><select id="wp-account"></select></div>
+      <div class="fg"><label for="wp-hour">Giờ video dài (0–23)</label><input id="wp-hour" type="number" min="0" max="23" value="19"></div>
+      <div class="fg"><label for="wp-offset">Múi giờ</label><input id="wp-offset" value="+07:00"></div>
+    </div>
+    <div><button id="wp-refresh-assets" class="sm" type="button">Quét lại Asset</button>
+      <button id="wp-sync-asset-docs" class="sm" type="button" title="Ghi danh sách thư mục asset trên máy này vào .claude/skills/soan-bai-video/SKILL.md">Cập nhật SKILL.md</button></div>
+    <div class="tabs" id="wp-tabs" role="tablist">
+      <button type="button" class="on" data-wtab="0">Bài 1 (Thứ 3)</button>
+      <button type="button" data-wtab="1">Bài 2 (Thứ 5)</button>
+      <button type="button" data-wtab="2">Bài 3 (Thứ 7)</button>
+    </div>
+    <div id="wp-lessons"></div>
+  </div>
+  <div class="dlg-ft">
+    <div class="dlg-ft-r">
+      <button type="button" data-close-dlg="plan-dlg">Đóng</button>
+      <button type="button" id="wp-submit" class="p">Tạo hàng đợi tuần</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Modal 5: Unified Settings -->
+<dialog id="settings-dlg" closedby="any" aria-labelledby="settings-title">
+  <div class="dlg-hd">
+    <h1 id="settings-title">Cài đặt kết nối &amp; đăng bài</h1>
+    <button type="button" class="sm" data-close-dlg="settings-dlg" aria-label="Đóng">✕</button>
+  </div>
+  <form id="settings-form">
+    <div class="dlg-bd">
+      <div class="fg">
+        <label for="cfg-targets">Nền tảng đăng mặc định</label>
+        <select id="cfg-targets">
+          <option value="youtube,facebook">YouTube + Facebook</option>
+          <option value="youtube">Chỉ YouTube</option>
+          <option value="facebook">Chỉ Facebook</option>
+        </select>
+      </div>
+      <div class="fg"><label for="cfg-yt">File OAuth YouTube mặc định (client_secret.json)</label><input id="cfg-yt" placeholder=".cache\youtube\client_secret.json"></div>
+      <div style="border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg-foot);display:flex;flex-direction:column;gap:8px">
+        <b style="font-size:12.5px">Tài khoản YouTube (đa kênh: viet, eng, ...)</b>
+        <div id="cfg-acc-list" style="display:flex;flex-direction:column;gap:6px"></div>
+        <div class="fg-row-3" style="margin-top:4px">
+          <input id="new-acc-id" placeholder="Mã acc (vd: eng, jp)">
+          <input id="new-acc-label" placeholder="Tên kênh (vd: Kênh Anh)">
+          <input id="new-acc-client" placeholder="client_secret.json riêng (trống = chung)">
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <span class="hint">Dùng client_secret.json riêng từ Google Cloud Project khác sẽ có 10.000 quota riêng/ngày.</span>
+          <button type="button" id="add-acc-btn" class="sm">+ Thêm / Cập nhật acc</button>
+        </div>
+      </div>
+      <div class="fg">
+        <label for="cfg-fb">File Facebook Page JSON (page_id &amp; access_token)</label>
+        <input id="cfg-fb" placeholder="C:\Users\...\facebook_page.json">
+        <span class="hint" id="cfg-fb-status"></span>
+      </div>
+      <div class="fg-row">
+        <div class="fg"><label for="cfg-webhook">Webhook cảnh báo (Discord / Slack)</label><input id="cfg-webhook" placeholder="https://discord.com/api/webhooks/..."></div>
+        <div class="fg"><label for="cfg-warn-pct">Cảnh báo ở % Quota (1–100)</label><input id="cfg-warn-pct" type="number" min="1" max="100" value="80"></div>
+      </div>
+      <div><button type="button" id="cfg-test-webhook" class="sm">Gửi thử Webhook</button></div>
+      <div style="border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg-foot);display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <label class="chk"><input type="checkbox" id="cfg-aw-enabled"> <b>Tự động quét &amp; nạp bài mới trong lessons/ (Auto-Watch)</b></label>
+          <button type="button" id="cfg-aw-now" class="sm">Quét &amp; nạp ngay</button>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label for="cfg-aw-interval">Chu kỳ quét (giây, tối thiểu 15)</label><input id="cfg-aw-interval" type="number" min="15" max="3600" value="60"></div>
+          <div class="fg"><label for="cfg-default-playlist">Playlist mặc định khi không khớp quy tắc</label><input id="cfg-default-playlist" placeholder="Để trống = không tự gán"></div>
+        </div>
+        <span class="hint">Chỉ tự nạp video mới có sẵn .srt/.vtt hoặc .description.txt và chưa từng nằm trong hàng đợi.</span>
+      </div>
+      <div style="border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg-foot);display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <b style="font-size:12.5px">Quy tắc gợi ý Playlist &amp; Tags (khớp từ khóa trong tên thư mục/file)</b>
+          <button type="button" id="add-rule-btn" class="sm">+ Thêm quy tắc</button>
+        </div>
+        <div id="cfg-rules-list" style="display:flex;flex-direction:column;gap:6px"></div>
+      </div>
+    </div>
+    <div class="dlg-ft">
+      <div class="dlg-ft-r">
+        <button type="button" data-close-dlg="settings-dlg">Đóng</button>
+        <button type="submit" class="p">Lưu cài đặt</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast"></div>
+
+<script>
+const STAGES = ["tts", "scenes", "render", "mix", "qc", "publish"];
+const LABEL = {
+  planned: "Kế hoạch", queued: "Chờ", running: "Đang chạy", quarantine: "Cần duyệt",
+  awaiting_approval: "Chờ duyệt đăng", publishing: "Đang đăng", queued_publish: "Chờ đăng",
+  queued_finish: "Chờ hoàn tất", waiting_quota: "Chờ hạn mức",
+  done: "Xong", failed: "Lỗi", cancelled: "Đã hủy",
+};
+const FINISHED = ["done", "failed", "cancelled"];
+const RESCHEDULABLE = ["planned", "awaiting_approval", "failed", "waiting_quota", "quarantine", "queued_publish"];
+
+let selected = null;
+let jobs = [];
+let statusFilter = "all";
+let fmtFilter = "all";
+let lastJobsSig = "";
+// Job list sync: one full (lite) load, then only the jobs changed since the newest `updated` seen
+// (GET /jobs?since=...). A full resync every 60 s, and after a delete, drops jobs removed elsewhere.
+let jobsSince = null;
+let jobsVersion = 0;
+let lastFullSync = 0;
+const FULL_SYNC_MS = 60000;
+
+async function syncJobs(full) {
+  const now = Date.now();
+  if (full || jobsSince === null || now - lastFullSync > FULL_SYNC_MS) {
+    jobs = await api("GET", "/jobs?lite=1");
+    lastFullSync = now;
+    jobsVersion++;
+  } else {
+    const changed = await api("GET", `/jobs?since=${encodeURIComponent(jobsSince)}`);
+    const byId = new Map(jobs.map((j) => [j.id, j]));
+    let dirty = false;
+    for (const j of changed) {
+      const old = byId.get(j.id);
+      if (!old || old.updated !== j.updated || old.status !== j.status) { byId.set(j.id, j); dirty = true; }
+    }
+    if (dirty) {
+      jobs = [...byId.values()].sort((a, b) => (b.created || 0) - (a.created || 0));
+      jobsVersion++;
+    }
+  }
+  jobsSince = jobs.reduce((m, j) => Math.max(m, j.updated || 0), 0);
+}
+let lastDetailSig = "";
+let currentConfig = {};
+let activeYtAccount = localStorage.getItem("opencut_yt_account") || "";
+let localVideos = [];
+let ytUpdJobId = null;
+let qChecked = new Set();
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const chip = (status) => `<span class="chip ${esc(status)}">${esc(LABEL[status] || status)}</span>`;
+const shortTime = (iso) => {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (isNaN(d)) return "";
+  const wd = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"][d.getDay()];
+  return `${wd} ${d.toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}`;
+};
+
+function dateParts(isoOrDate) {
+  const d = isoOrDate ? new Date(isoOrDate) : new Date(Date.now() + 3600 * 1000);
+  if (isNaN(d)) return { date: "", time: "" };
+  const pad = (n) => String(n).padStart(2, "0");
+  return {
+    date: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
+    time: `${pad(d.getHours())}:${pad(d.getMinutes())}`,
+  };
+}
+function setDateTimePair(prefix, isoOrDate) {
+  const dEl = $(`${prefix}-date`), tEl = $(`${prefix}-time`);
+  if (!dEl || !tEl) return;
+  if (isoOrDate === "") { dEl.value = ""; tEl.value = ""; return; }
+  const p = dateParts(isoOrDate);
+  dEl.value = p.date;
+  tEl.value = p.time;
+}
+function readDateTimePairISO(prefix) {
+  const dVal = $(`${prefix}-date`)?.value || "";
+  const tVal = $(`${prefix}-time`)?.value || "19:00";
+  if (!dVal) return "";
+  const yr = Number(dVal.slice(0, 4));
+  if (!yr || yr < 2025 || yr > 2035) throw new Error(`Ngày không hợp lệ (${dVal}) — vui lòng chọn lại từ lịch 📅`);
+  const d = new Date(`${dVal}T${tVal}:00`);
+  if (isNaN(d)) throw new Error("Ngày giờ hẹn đăng không hợp lệ");
+  const off = -d.getTimezoneOffset();
+  const sign = off >= 0 ? "+" : "-";
+  const ah = String(Math.floor(Math.abs(off) / 60)).padStart(2, "0");
+  const am = String(Math.abs(off) % 60).padStart(2, "0");
+  return `${dVal}T${tVal}:00${sign}${ah}:${am}`;
+}
+function presetDate(kind) {
+  const d = new Date();
+  if (kind === "1h") { d.setMinutes(d.getMinutes() + 65); return d; }
+  if (kind === "19h") { d.setHours(19, 0, 0, 0); if (d <= new Date()) d.setDate(d.getDate() + 1); return d; }
+  if (kind === "tom19") { d.setDate(d.getDate() + 1); d.setHours(19, 0, 0, 0); return d; }
+  d.setDate(d.getDate() + 1); d.setHours(8, 0, 0, 0); return d;
+}
+
+function toast(text) {
+  const el = $("toast");
+  el.textContent = text;
+  el.style.display = "block";
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => (el.style.display = "none"), 4200);
+}
+
+// Fallback light-dismiss for browsers without native <dialog closedby="any">
+if (!("closedBy" in HTMLDialogElement.prototype)) {
+  const outside = (e, dlg) => {
+    const r = dlg.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  document.querySelectorAll('dialog[closedby="any"]').forEach((dlg) => {
+    let pressedOutside = false;
+    dlg.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, dlg); });
+    dlg.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e, dlg)) dlg.close(); });
+  });
+}
+document.querySelectorAll("[data-close-dlg]").forEach((b) =>
+  b.addEventListener("click", () => $(b.dataset.closeDlg)?.close())
+);
+document.addEventListener("click", (e) => {
+  const op = e.target.closest?.("[data-open-picker]");
+  if (op) {
+    const inp = $(op.dataset.openPicker);
+    if (inp) { inp.focus(); try { inp.showPicker?.(); } catch (err) {} }
+    return;
+  }
+  const p = e.target.closest?.("[data-preset]");
+  if (p) {
+    setDateTimePair(p.dataset.target, presetDate(p.dataset.preset));
+  }
+  const cp = e.target.closest?.("[data-copy]");
+  if (cp && navigator.clipboard) {
+    navigator.clipboard.writeText(cp.dataset.copy).then(() => toast("Đã copy link!"));
+  }
+});
+
+async function api(method, path, body) {
+  const headers = { "Content-Type": "application/json" };
+  const token = sessionStorage.getItem("lessonJobsToken");
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const res = await fetch(path, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined });
+  const text = await res.text();
+  let data = text;
+  try { data = JSON.parse(text); } catch (e) {}
+  if (res.status === 401 && method !== "GET") {
+    const entered = prompt("Token của job server (LESSON_JOBS_TOKEN):");
+    if (entered) { sessionStorage.setItem("lessonJobsToken", entered); return api(method, path, body); }
+  }
+  if (!res.ok) throw new Error(data && data.error ? data.error : `HTTP ${res.status}`);
+  return data;
+}
+
+function matches(job, query) {
+  if (statusFilter !== "all" && job.status !== statusFilter) return false;
+  if (fmtFilter !== "all") {
+    const isShort = job.spec?.format === "shorts";
+    if (fmtFilter === "shorts" && !isShort) return false;
+    if (fmtFilter === "long" && isShort) return false;
+  }
+  if (!query) return true;
+  return [job.spec?.title, job.spec?.name, job.id].join(" ").toLowerCase().includes(query);
+}
+
+function renderCounts() {
+  const counts = {};
+  jobs.forEach((j) => { counts[j.status] = (counts[j.status] || 0) + 1; });
+  const allBtn = `<button type="button" data-filter="all" class="${statusFilter === "all" ? "on" : ""}">Tất cả ${jobs.length}</button>`;
+  const rest = Object.keys(LABEL).filter((k) => counts[k]).map((k) =>
+    `<button type="button" data-filter="${k}" class="${statusFilter === k ? "on" : ""}">${esc(LABEL[k])} ${counts[k]}</button>`
+  ).join("");
+  $("counts").innerHTML = jobs.length ? allBtn + rest : `<span class="mut" style="font-size:12px">Chưa có bài nào</span>`;
+  $("counts").querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => {
+    statusFilter = b.dataset.filter;
+    loadJobs(true);
+  }));
+  $("clear-finished").disabled = !jobs.some((j) => FINISHED.includes(j.status));
+  const readyCount = counts.awaiting_approval || 0;
+  $("publish-ready").style.display = readyCount ? "inline-block" : "none";
+  $("publish-ready").textContent = `Duyệt đạt QC (${readyCount})`;
+}
+
+function syncAccountSelectors() {
+  const accs = currentConfig.youtube_accounts || [{ id: "viet", label: "Kênh Việt (viet)", logged_in: true, is_default: true }];
+  if (!activeYtAccount || !accs.some((a) => a.id === activeYtAccount)) {
+    activeYtAccount = currentConfig.default_youtube_account || accs[0].id;
+  }
+  const opts = accs.map((a) =>
+    `<option value="${esc(a.id)}">${esc(a.label)}${a.logged_in ? " ✓" : " (chưa đăng nhập)"}</option>`
+  ).join("");
+  ["active-yt-acc", "sv-account", "scan-account", "wp-account"].forEach((id) => {
+    const el = $(id);
+    if (!el) return;
+    const prev = id === "active-yt-acc" ? activeYtAccount : (el.value || activeYtAccount);
+    el.innerHTML = opts;
+    el.value = accs.some((a) => a.id === prev) ? prev : activeYtAccount;
+  });
+}
+
+function renderAccountsSettings() {
+  const box = $("cfg-acc-list");
+  if (!box) return;
+  const accs = currentConfig.youtube_accounts || [];
+  box.innerHTML = accs.map((a) => `
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface)">
+      <b>${esc(a.label)}</b>
+      <span class="mut" style="font-size:11.5px">(${esc(a.id)})</span>
+      <span class="chip ${a.logged_in ? "done" : "quarantine"}">${a.logged_in ? "Đã đăng nhập" : "Chưa đăng nhập"}</span>
+      ${a.is_default ? `<span class="chip">Mặc định</span>` : `<button type="button" class="xs" data-acc-def="${esc(a.id)}">Đặt mặc định</button>`}
+      ${a.client ? `<span class="hint" title="${esc(a.client)}">· OAuth riêng</span>` : ""}
+      <div style="margin-left:auto;display:flex;gap:4px">
+        <button type="button" class="sm ${a.logged_in ? "" : "p"}" data-acc-login="${esc(a.id)}">${a.logged_in ? "Đăng nhập lại" : "Đăng nhập Google"}</button>
+        ${accs.length > 1 ? `<button type="button" class="d sm" data-acc-del="${esc(a.id)}" title="Xóa tài khoản">×</button>` : ""}
+      </div>
+    </div>`).join("");
+  box.querySelectorAll("[data-acc-login]").forEach((b) => b.addEventListener("click", () => triggerYoutubeLogin(b.dataset.accLogin, b)));
+  box.querySelectorAll("[data-acc-def]").forEach((b) => b.addEventListener("click", async () => {
+    try {
+      await api("POST", "/config", { default_youtube_account: b.dataset.accDef });
+      toast(`Đã đặt ${b.dataset.accDef} làm kênh mặc định`);
+      await refreshMeta();
+      renderAccountsSettings();
+    } catch (err) { toast("Lỗi: " + err.message); }
+  }));
+  box.querySelectorAll("[data-acc-del]").forEach((b) => b.addEventListener("click", async () => {
+    const id = b.dataset.accDel;
+    if (!confirm(`Xóa tài khoản YouTube "${id}" (và token đăng nhập của nó)?`)) return;
+    try {
+      await api("DELETE", `/youtube/accounts/${encodeURIComponent(id)}`);
+      toast(`Đã xóa tài khoản ${id}`);
+      await refreshMeta();
+      renderAccountsSettings();
+    } catch (err) { toast("Lỗi xóa: " + err.message); }
+  }));
+}
+
+async function triggerYoutubeLogin(accId, btn) {
+  if (btn) { btn.disabled = true; btn.textContent = "Đang mở trình duyệt..."; }
+  toast(`Đang mở Google OAuth cho tài khoản "${accId}" — hãy chọn đúng tài khoản Google trên trình duyệt...`);
+  try {
+    const res = await api("POST", `/youtube/accounts/${encodeURIComponent(accId)}/login`, {});
+    toast(`Đã kết nối thành công ${accId}` + (res.channel_title ? ` (${res.channel_title})` : "") + "!");
+    await refreshMeta();
+    renderAccountsSettings();
+    if ($("yt-view").style.display !== "none" && activeYtAccount === accId) fetchYoutubeChannel(false);
+  } catch (err) {
+    toast("Lỗi đăng nhập OAuth: " + err.message);
+  } finally {
+    if (btn) { btn.disabled = false; renderAccountsSettings(); }
+  }
+}
+
+$("active-yt-acc").addEventListener("change", (e) => {
+  activeYtAccount = e.target.value;
+  localStorage.setItem("opencut_yt_account", activeYtAccount);
+  syncAccountSelectors();
+  refreshMeta();
+  if ($("yt-view").style.display !== "none") {
+    ytSelectedId = null;
+    fetchYoutubeChannel(false);
+  }
+});
+
+async function refreshMeta() {
+  try {
+    currentConfig = await api("GET", "/config");
+    syncAccountSelectors();
+    const tVal = (currentConfig.publish_targets || ["youtube"]).join(",");
+    ["sv-targets", "scan-targets", "cfg-targets"].forEach((id) => {
+      const sel = $(id);
+      if (sel && [...sel.options].some((o) => o.value === tVal)) sel.value = tVal;
+    });
+    const awPill = $("aw-pill");
+    if (awPill) {
+      const on = Boolean(currentConfig.auto_watch_enabled);
+      awPill.textContent = on ? `Auto-Watch: BẬT (${currentConfig.auto_watch_interval_sec || 60}s)` : "Auto-Watch: TẮT";
+      awPill.className = `chip ${on ? "done" : "planned"}`;
+    }
+  } catch (e) {}
+  try {
+    const q = await api("GET", `/quota?account=${encodeURIComponent(activeYtAccount || "viet")}`);
+    const pct = Math.min(100, Math.round((q.used * 100) / Math.max(1, q.limit)));
+    const approx = Math.floor(q.remaining / 1750);
+    $("quota-text").textContent = `Quota ${q.used.toLocaleString("vi-VN")}/${q.limit.toLocaleString("vi-VN")} (~${approx} bài)`;
+    const bar = $("qbar");
+    bar.className = "qbar" + (pct >= 85 ? " high" : pct >= 65 ? " warn" : "");
+    bar.firstElementChild.style.width = `${pct}%`;
+    $("quota-pill").title = `Tài khoản ${q.account}: còn ${q.remaining.toLocaleString("vi-VN")} units hôm nay (giờ Pacific ${q.day})`;
+  } catch (e) {}
+}
+
+function updateQueueBulkBar() {
+  const n = qChecked.size;
+  $("q-bulk-bar").classList.toggle("show", n > 0);
+  $("q-bulk-count").textContent = `${n} bài đã chọn`;
+}
+
+async function loadJobs(force = false, full = false) {
+  try {
+    await syncJobs(full);
+  } catch (e) {
+    toast("Không kết nối được server: " + e.message);
+    return;
+  }
+  $("stamp").textContent = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const liveReschedIds = new Set(jobs.filter((j) => RESCHEDULABLE.includes(j.status)).map((j) => j.id));
+  qChecked = new Set([...qChecked].filter((id) => liveReschedIds.has(id)));
+  const query = $("q").value.trim().toLowerCase();
+  const sig = JSON.stringify([jobsVersion, statusFilter, fmtFilter, query, selected, [...qChecked]]);
+  if (!force && sig === lastJobsSig) return;
+  lastJobsSig = sig;
+  $("count").textContent = `(${jobs.length})`;
+  renderCounts();
+  const shown = jobs.filter((j) => matches(j, query));
+  $("empty").style.display = shown.length ? "none" : "block";
+  $("empty").textContent = jobs.length ? "Không có bài khớp bộ lọc." : "Chưa có bài nào. Bấm “Quét bài sẵn” hoặc “+ Đăng lẻ”.";
+  $("jobs").innerHTML = shown.map((j) => {
+    const isShort = j.spec?.format === "shorts";
+    const pub = shortTime(j.spec?.publish?.publish_at);
+    const waitNote = j.status === "waiting_quota" && j.outputs?.quota_retry_after ? `Chờ ${shortTime(j.outputs.quota_retry_after)}` : "";
+    const linkNote = j.outputs?.pending_parent_link ? "⏳ Chờ gắn link bài dài" : (j.outputs?.parent_link_synced ? "✓ Link bài dài" : "");
+    const canResched = RESCHEDULABLE.includes(j.status);
+    const canDel = [...FINISHED, "planned"].includes(j.status);
+    const delBtn = canDel ? `<button type="button" class="d sm" data-del="${esc(j.id)}" title="Xóa khỏi danh sách" style="margin-left:4px;padding:1px 6px">×</button>` : "";
+    return `
+      <tr class="row ${j.id === selected ? "on" : ""}" data-id="${esc(j.id)}" tabindex="0">
+        <td style="width:24px;padding-right:0">${canResched ? `<input type="checkbox" class="jq-chk" data-qjid="${esc(j.id)}" ${qChecked.has(j.id) ? "checked" : ""}>` : ""}</td>
+        <td>
+          <div class="job-title">${esc(j.spec?.title || j.spec?.name || j.id)}</div>
+          <div class="job-sub">
+            <span class="fmt-tag ${isShort ? "short" : ""}">${isShort ? "Short" : "Dài"}</span>
+            <span>${esc(j.spec?.name || "")}</span>
+            ${pub ? `<span>· ${esc(pub)}</span>` : ""}
+            ${waitNote ? `<span style="color:var(--info-fg)">· ${esc(waitNote)}</span>` : ""}
+            ${linkNote ? `<span style="color:var(--info-fg)">· ${esc(linkNote)}</span>` : ""}
+            <span class="plat ${j.outputs?.youtube ? "ok" : ""}">YT${j.spec?.publish?.youtube_account ? "·" + esc(j.spec.publish.youtube_account) : ""}</span>
+            <span class="plat ${j.outputs?.facebook ? "ok" : ""}">FB</span>
+          </div>
+        </td>
+        <td style="text-align:right;white-space:nowrap">${chip(j.status)}${delBtn}</td>
+      </tr>`;
+  }).join("");
+  document.querySelectorAll(".jq-chk").forEach((c) => {
+    c.addEventListener("click", (e) => e.stopPropagation());
+    c.addEventListener("change", () => {
+      if (c.checked) qChecked.add(c.dataset.qjid);
+      else qChecked.delete(c.dataset.qjid);
+      updateQueueBulkBar();
+    });
+  });
+  updateQueueBulkBar();
+  document.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", async (e) => {
+    e.stopPropagation();
+    const id = b.dataset.del;
+    if (!confirm("Xóa bài này khỏi danh sách? File trong lessons/ vẫn được giữ.")) return;
+    try {
+      await api("DELETE", `/jobs/${id}`);
+      if (selected === id) selected = null;
+      toast("Đã xóa khỏi danh sách");
+      loadJobs(true, true);
+    } catch (err) { toast("Lỗi xóa: " + err.message); }
+  }));
+  document.querySelectorAll("tr.row").forEach((tr) => {
+    tr.addEventListener("click", () => { selected = tr.dataset.id; lastDetailSig = ""; loadJobs(true); });
+    tr.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selected = tr.dataset.id; lastDetailSig = ""; loadJobs(true); } });
+  });
+  if (selected) renderDetail(force);
+}
+
+async function renderDetail(force = false) {
+  const job = jobs.find((j) => j.id === selected);
+  if (!job) {
+    lastDetailSig = "";
+    $("detail-title").textContent = "Chi tiết bài giảng";
+    $("detail-id").textContent = "";
+    $("detail").innerHTML = '<div class="empty">Chọn một bài bên trái để xem, đổi lịch hoặc cập nhật YouTube.</div>';
+    return;
+  }
+  const dSig = JSON.stringify(job);
+  if (!force && dSig === lastDetailSig) return;
+  lastDetailSig = dSig;
+  $("detail-title").textContent = job.spec?.title || job.spec?.name || job.id;
+  $("detail-id").textContent = job.spec?.format === "shorts" ? "9:16 Shorts" : "16:9 Dài";
+
+  const actions = [
+    job.status === "quarantine" ? `<button type="button" class="p sm" data-act="accept">Đã duyệt, tiếp tục</button>` : "",
+    job.status === "awaiting_approval" ? `<button type="button" class="p sm" data-act="publish">Duyệt đăng</button>` : "",
+    ["failed", "cancelled", "quarantine"].includes(job.status) ? `<button type="button" class="p sm" data-act="retry">Chạy lại</button>` : "",
+    ["failed", "quarantine"].includes(job.status) ? `<button type="button" class="sm" data-act="force">Chạy từ đầu</button>` : "",
+    job.outputs?.youtube ? `<button type="button" class="sm" data-act="yt-update">Cập nhật YouTube (.srt/Thumb)</button>` : "",
+    job.status === "done" && !job.outputs?.facebook && job.outputs?.final ? `<button type="button" class="p sm" data-act="publish-fb">Đăng bổ sung FB</button>` : "",
+    ["planned", "queued", "running", "queued_publish", "queued_finish", "waiting_quota", "quarantine", "awaiting_approval"].includes(job.status) ? `<button type="button" class="d sm" data-act="cancel">Hủy</button>` : "",
+    [...FINISHED, "planned"].includes(job.status) ? `<button type="button" class="d sm" data-act="delete">Xóa</button>` : "",
+  ].filter(Boolean).join("");
+
+  const pubAtISO = job.spec?.publish?.publish_at || "";
+  const dp = dateParts(pubAtISO || null);
+  const schedBox = RESCHEDULABLE.includes(job.status) ? `
+    <div class="sched-box">
+      <div class="sched-row">
+        <label for="d-sched-date">Lịch đăng:</label>
+        <input id="d-sched-date" type="date" min="2025-01-01" max="2035-12-31" value="${esc(dp.date)}" style="font-size:12.5px">
+        <button type="button" class="sm" data-open-picker="d-sched-date" title="Mở lịch chọn ngày">📅</button>
+        <input id="d-sched-time" type="time" value="${esc(dp.time)}" style="font-size:12.5px;width:96px">
+        <button type="button" class="sm" data-act="save-sched">Lưu giờ</button>
+        ${pubAtISO ? `<button type="button" class="sm" data-act="clear-sched">Đăng ngay</button>` : ""}
+      </div>
+      <div class="sched-row">
+        <span class="hint">Chọn nhanh:</span>
+        <button type="button" class="xs" data-preset="1h" data-target="d-sched">+1 giờ</button>
+        <button type="button" class="xs" data-preset="19h" data-target="d-sched">Tối nay 19:00</button>
+        <button type="button" class="xs" data-preset="tom8" data-target="d-sched">Mai 08:00</button>
+        <button type="button" class="xs" data-preset="tom19" data-target="d-sched">Mai 19:00</button>
+      </div>
+    </div>` : (pubAtISO ? `<div class="hint" style="margin-top:6px">Lịch đăng: <b>${esc(new Date(pubAtISO).toLocaleString("vi-VN"))}</b></div>` : "");
+
+  const shifted = job.outputs?.auto_shifted
+    ? `<div class="info-box">Đã tự dời lịch quá hạn sang <b>${esc(shortTime(job.outputs.auto_shifted.to))}</b></div>` : "";
+
+  const links = [
+    job.outputs?.youtube ? `<span class="link-pill"><a href="${esc(job.outputs.youtube)}" target="_blank" rel="noopener">↗ YouTube</a><button type="button" class="xs" data-copy="${esc(job.outputs.youtube)}">Copy</button></span>` : "",
+    job.outputs?.facebook ? `<span class="link-pill"><a href="${esc(job.outputs.facebook)}" target="_blank" rel="noopener">↗ Facebook</a><button type="button" class="xs" data-copy="${esc(job.outputs.facebook)}">Copy</button></span>` : "",
+  ].filter(Boolean).join("");
+
+  const stageStrip = STAGES.map((s) => `<span class="stage-pill ${esc(job.stages?.[s]?.status || "pending")}">${esc(s)}</span>`).join("");
+  const startBox = job.status === "planned" ? `
+    <div class="sched-box"><div class="sched-row">
+      <input id="start-script-path" placeholder="Đường dẫn script (vd: lessons/minna-19/...)" style="flex:1;min-width:180px">
+      <button type="button" class="p sm" data-act="start">Bắt đầu dựng</button>
+    </div></div>` : "";
+  const error = job.error ? `<div class="err">${esc(job.error)}</div>` : "";
+  const warnings = (job.outputs?.warnings || []).map((w) => `<div class="notice">${esc(w)}</div>`).join("");
+  const preview = (job.outputs?.final || job.outputs?.video) ? `
+    <details class="fold">
+      <summary>Xem trước video</summary>
+      <div class="fold-bd"><video controls preload="none" src="/jobs/${esc(job.id)}/video" style="width:100%;max-height:280px;border-radius:6px;background:#000"></video></div>
+    </details>` : "";
+
+  $("detail").innerHTML = `
+    <div class="d-top">
+      <div>${chip(job.status)} <span class="mut" style="font-size:12px;margin-left:6px">${esc(job.spec?.name || "")}</span></div>
+      ${job.outputs?.qc_status ? `<span class="hint">QC: <b>${esc(job.outputs.qc_status)}</b></span>` : ""}
+    </div>
+    <div class="d-actions">${actions}</div>
+    ${links ? `<div class="link-row">${links}</div>` : ""}
+    ${schedBox}${shifted}
+    <div class="stage-strip">${stageStrip}</div>
+    ${startBox}${error}${warnings}
+    <div id="review"></div>
+    ${preview}
+    <details class="fold" id="log-fold">
+      <summary>Nhật ký chạy (Log)</summary>
+      <div class="fold-bd"><pre class="log" id="log">Đang tải...</pre></div>
+    </details>`;
+
+  document.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", () => act(b.dataset.act, job)));
+  $("log-fold")?.addEventListener("toggle", async (e) => {
+    if (!e.target.open) return;
+    const res = await fetch(`/jobs/${job.id}/log`);
+    $("log").textContent = (await res.text()).slice(-20000) || "(Chưa có log)";
+  });
+  loadReview(job);
+}
+
+async function loadReview(job) {
+  const box = $("review");
+  let data;
+  try { data = await api("GET", `/jobs/${job.id}/review`); } catch (e) { box.innerHTML = ""; return; }
+  if (!data.lines.length && !data.taught.length) { box.innerHTML = ""; return; }
+  const lines = data.lines.map((l) => `
+    <div style="border:1px solid var(--line);border-radius:6px;padding:8px;margin-bottom:6px;background:var(--surface)">
+      <b>${esc(l.id)}</b> <span class="hint">(khớp ${esc(l.score)})</span>
+      <div>${esc(l.display)}</div>
+      <div class="hint">Nghe thành: ${esc(l.heard)}</div>
+      <audio controls preload="none" src="/jobs/${esc(job.id)}/clip/${esc(l.id)}" style="margin-top:4px;width:100%"></audio>
+      <div class="d-actions" style="margin-top:4px">
+        <input placeholder="từ (vd: 日本)" data-w="${esc(l.id)}" style="width:110px">
+        <input placeholder="đọc (vd: にほん)" data-r="${esc(l.id)}" style="width:130px">
+        <button type="button" class="sm" data-teach="${esc(l.id)}">Dạy đọc</button>
+      </div>
+    </div>`).join("");
+  const taught = data.taught.length ? `<div class="hint">Đã dạy: ${data.taught.map((t) => `${esc(t.word)}=${esc(t.reading)}`).join(", ")}</div>` : "";
+  box.innerHTML = `<details class="fold" open><summary>Đoạn cần nghe lại (${data.lines.length})</summary><div class="fold-bd">${lines}${taught}</div></details>`;
+  box.querySelectorAll("[data-teach]").forEach((b) => b.addEventListener("click", async () => {
+    const id = b.dataset.teach;
+    try {
+      await api("POST", `/jobs/${job.id}/readings`, { word: box.querySelector(`[data-w="${id}"]`).value, reading: box.querySelector(`[data-r="${id}"]`).value });
+      toast("Đã lưu cách đọc mới");
+      loadJobs(true);
+    } catch (e) { toast("Lỗi: " + e.message); }
+  }));
+}
+
+async function act(name, job) {
+  try {
+    if (name === "yt-update") return openYtUpdateModal(job);
+    if (name === "save-sched") {
+      const iso = readDateTimePairISO("d-sched");
+      if (!iso) return toast("Chọn ngày giờ muốn hẹn đăng");
+      await api("POST", `/jobs/${job.id}/schedule`, { publish_at: iso });
+      toast("Đã cập nhật giờ hẹn đăng");
+      return loadJobs(true);
+    }
+    if (name === "clear-sched") {
+      await api("POST", `/jobs/${job.id}/schedule`, { publish_at: "" });
+      toast("Đã bỏ hẹn giờ — sẽ đăng ngay khi chạy");
+      return loadJobs(true);
+    }
+    if (name === "start") {
+      const script_path = $("start-script-path")?.value.trim();
+      if (!script_path) return toast("Nhập đường dẫn script trước khi dựng");
+      await api("POST", `/jobs/${job.id}/start`, { script_path });
+    }
+    if (name === "accept") await api("POST", `/jobs/${job.id}/accept`, {});
+    if (name === "retry") await api("POST", `/jobs/${job.id}/retry`, {});
+    if (name === "force") { if (!confirm("Chạy lại toàn bộ các bước từ đầu?")) return; await api("POST", `/jobs/${job.id}/retry`, { force: true }); }
+    if (name === "cancel") { if (!confirm("Hủy bài này?")) return; await api("POST", `/jobs/${job.id}/cancel`, {}); }
+    if (name === "delete") { if (!confirm("Xóa bài này khỏi danh sách? File trong lessons/ vẫn được giữ.")) return; await api("DELETE", `/jobs/${job.id}`); selected = null; }
+    if (name === "publish") {
+      const targets = currentConfig.publish_targets || ["youtube"];
+      const publish_at = $("d-sched-date")?.value ? readDateTimePairISO("d-sched") : undefined;
+      if (!confirm(`Đăng bài này lên ${targets.join(" + ")}?`)) return;
+      await api("POST", `/jobs/${job.id}/publish`, { targets, ...(publish_at ? { publish_at } : {}) });
+    }
+    if (name === "publish-fb") {
+      if (!confirm("Đăng bổ sung video này lên Facebook Page?")) return;
+      await api("POST", `/jobs/${job.id}/publish`, { targets: ["facebook"] });
+    }
+    toast("Đã gửi yêu cầu");
+    refreshMeta();
+    loadJobs(true);
+  } catch (e) { toast("Lỗi: " + e.message); }
+}
+
+// Modal 1: Single Video Upload
+async function fillSingleFromVideo(v) {
+  if (!v) return;
+  $("sv-path").value = v.path;
+  $("sv-title").value = v.suggested_title || v.name;
+  $("sv-format").value = v.format;
+  $("sv-playlist").value = v.suggested_playlist || currentConfig.default_playlist || "";
+  $("sv-tags").value = v.suggested_tags || (v.format === "shorts" ? "日本語,JLPT,Shorts" : "日本語,JLPT");
+  $("sv-thumb").value = v.thumbnail_path || "";
+  $("sv-captions").value = v.captions_path || "";
+  $("sv-caption-lang").value = (v.captions_path || "").toLowerCase().includes(".vi.") ? "vi" : "ja";
+  $("sv-asset-hint").textContent = [
+    v.has_description ? "✓ Đã nạp mô tả" : "✦ Tự sinh mô tả chuẩn",
+    v.has_thumbnail ? "✓ Đã điền thumb" : "Chưa có thumb",
+    v.has_captions ? "✓ Đã điền .srt" : "Chưa có .srt",
+  ].join(" · ");
+  if (v.description_path) {
+    try {
+      const res = await api("GET", `/local-text?path=${encodeURIComponent(v.description_path)}`);
+      $("sv-desc").value = (res.text || "").trim();
+    } catch (e) {}
+  } else {
+    $("sv-desc").value = "";
+  }
+}
+
+$("open-single").addEventListener("click", async () => {
+  setDateTimePair("sv", presetDate("1h"));
+  $("sv-sched-mode").value = "schedule";
+  $("sv-dt-wrap").style.display = "flex";
+  $("sv-playlist").value = currentConfig.default_playlist || "";
+  $("sv-playlist").placeholder = "Để trống = tự gợi ý hoặc không gán";
+  if (!$("sv-tags").value.trim()) $("sv-tags").value = "日本語,JLPT";
+  $("sv-asset-hint").textContent = "Chọn video ở trên để tự điền tiêu đề, mô tả, playlist, tags, thumbnail và .srt.";
+  $("single-dlg").showModal();
+  try {
+    localVideos = await api("GET", "/local-videos");
+    $("sv-pick").innerHTML = `<option value="">-- Chọn từ ${localVideos.length} video trong lessons/ (hoặc dán đường dẫn) --</option>` +
+      localVideos.map((v, i) => {
+        const tag = v.already_uploaded ? " [Đã đăng]" : v.in_queue ? " [Trong hàng đợi]" : " [Mới]";
+        return `<option value="${i}">${esc(v.name)} (${v.format === "shorts" ? "Short" : "Dài"})${tag}</option>`;
+      }).join("");
+  } catch (e) { $("sv-pick").innerHTML = `<option value="">-- Nhập đường dẫn .mp4 bên dưới --</option>`; }
+});
+$("sv-pick").addEventListener("change", (e) => {
+  const v = localVideos[Number(e.target.value)];
+  if (v) fillSingleFromVideo(v);
+});
+$("sv-path").addEventListener("change", () => {
+  const raw = $("sv-path").value.trim().replace(/^["']|["']$/g, "").replace(/\\/g, "/").toLowerCase();
+  const match = localVideos.find((v) => raw.endsWith(v.path.toLowerCase()));
+  if (match) fillSingleFromVideo(match);
+});
+$("sv-format").addEventListener("change", () => {
+  const isShort = $("sv-format").value === "shorts";
+  const tags = $("sv-tags").value.split(",").map((s) => s.trim()).filter(Boolean);
+  if (isShort && !tags.some((t) => t.toLowerCase() === "shorts")) tags.push("Shorts");
+  if (!isShort) $("sv-tags").value = tags.filter((t) => t.toLowerCase() !== "shorts").join(",") || "日本語,JLPT";
+  else $("sv-tags").value = tags.join(",");
+});
+$("sv-sched-mode").addEventListener("change", (e) => { $("sv-dt-wrap").style.display = e.target.value === "schedule" ? "flex" : "none"; });
+$("single-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = $("sv-submit");
+  btn.disabled = true;
+  const mode = $("sv-sched-mode").value;
+  let publish_at = "";
+  try {
+    publish_at = mode === "schedule" ? readDateTimePairISO("sv") : "";
+  } catch (err) {
+    btn.disabled = false;
+    return toast(err.message);
+  }
+  if (mode === "schedule" && !publish_at) { btn.disabled = false; return toast("Chọn ngày giờ hẹn đăng"); }
+  try {
+    const job = await api("POST", "/jobs/upload-single", {
+      video_path: $("sv-path").value.trim(), title: $("sv-title").value.trim(), format: $("sv-format").value,
+      youtube_account: $("sv-account").value || activeYtAccount,
+      targets: $("sv-targets").value.split(",").filter(Boolean), privacy: $("sv-privacy").value,
+      publish_at: publish_at || undefined, description: $("sv-desc").value.trim() || undefined,
+      playlist: $("sv-playlist").value.trim(), tags: $("sv-tags").value.trim() || undefined,
+      thumbnail_path: $("sv-thumb").value.trim() || undefined, captions_path: $("sv-captions").value.trim() || undefined,
+      caption_lang: $("sv-caption-lang").value || "ja", skip_qc: $("sv-skip-qc").checked,
+      allow_nonstandard_description: $("sv-allow-desc").checked,
+      as_draft: false, // the person clicking this button is the approval (the API defaults to a draft)
+    });
+    $("single-dlg").close();
+    $("single-form").reset();
+    selected = job.id;
+    toast("Đã đưa video vào hàng đợi đăng!");
+    refreshMeta();
+    loadJobs(true);
+  } catch (err) { toast("Lỗi: " + err.message); }
+  finally { btn.disabled = false; }
+});
+
+// Modal 2: Batch Scan & Import
+function renderScanList() {
+  const onlyNew = $("scan-only-new").checked;
+  const list = localVideos.filter((v) => !onlyNew || (!v.already_uploaded && !v.in_queue));
+  $("scan-summary").textContent = `${list.length} / ${localVideos.length} video`;
+  if (!list.length) {
+    $("scan-list").innerHTML = `<div class="empty">${onlyNew ? "Tất cả video trong lessons/ đều đã đăng hoặc đang trong hàng đợi!" : "Không tìm thấy file *.final.mp4 nào."}</div>`;
+    return;
+  }
+  $("scan-list").innerHTML = list.map((v, idx) => {
+    const st = v.already_uploaded ? `<span class="chip done">Đã đăng</span>` : v.in_queue ? `<span class="chip queued">Đang chờ</span>` : `<span class="chip awaiting_approval">Mới</span>`;
+    const meta = [v.has_captions ? "✓.srt" : "", v.has_thumbnail ? "✓thumb" : "", v.has_description ? "✓mô tả" : "✦tự sinh mô tả"].filter(Boolean).join(" · ");
+    const checked = !v.already_uploaded && !v.in_queue ? "checked" : "";
+    return `
+      <div class="scan-row ${v.already_uploaded ? "dim" : ""}" data-sidx="${idx}">
+        <input type="checkbox" class="sc-chk" data-path="${esc(v.path)}" data-fmt="${esc(v.format)}" ${checked}>
+        <div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <input class="sc-title" value="${esc(v.suggested_title || v.name)}" style="flex:1;min-width:0;font-size:12.5px;padding:3px 7px">
+            <input class="sc-playlist" value="${esc(v.suggested_playlist || "")}" title="Playlist gợi ý cho bài này" placeholder="Playlist" style="width:168px;font-size:12px;padding:3px 7px">
+          </div>
+          <div class="job-sub"><span class="fmt-tag ${v.format === "shorts" ? "short" : ""}">${v.format === "shorts" ? "Short" : "Dài"}</span><span>${esc(v.path)}</span><span>· ${esc(meta)}</span></div>
+        </div>
+        <div>${st}</div>
+      </div>`;
+  }).join("");
+}
+async function refreshScanSyncInfo() {
+  const acct = $("scan-account").value || activeYtAccount || "viet";
+  try {
+    const c = await api("GET", `/youtube/schedule-cache?account=${encodeURIComponent(acct)}`);
+    $("scan-sync-info").textContent = c.synced_at
+      ? `Lịch kênh "${c.account}": ${c.count} video đang hẹn · đồng bộ lúc ${shortTime(c.synced_at)}${c.stale ? " (đã cũ > 6h)" : ""}`
+      : `Lịch kênh "${c.account}": chưa đồng bộ cache`;
+  } catch (e) {
+    $("scan-sync-info").textContent = "Lịch kênh: chưa có cache";
+  }
+}
+$("open-scan").addEventListener("click", async () => {
+  $("scan-dlg").showModal();
+  $("scan-list").innerHTML = '<div class="empty">Đang quét thư mục lessons/...</div>';
+  refreshScanSyncInfo();
+  try { localVideos = await api("GET", "/local-videos"); renderScanList(); }
+  catch (e) { $("scan-list").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+});
+$("scan-account").addEventListener("change", refreshScanSyncInfo);
+$("scan-sync-btn").addEventListener("click", async () => {
+  const btn = $("scan-sync-btn");
+  btn.disabled = true;
+  try {
+    const res = await api("POST", "/youtube/sync-schedule", { account: $("scan-account").value || activeYtAccount, force: true });
+    toast(`Đã đồng bộ ${res.count} video hẹn giờ trên kênh "${res.account}"`);
+    await refreshScanSyncInfo();
+    refreshMeta();
+  } catch (e) { toast("Lỗi đồng bộ: " + e.message); }
+  finally { btn.disabled = false; }
+});
+$("scan-only-new").addEventListener("change", renderScanList);
+$("scan-sel-all").addEventListener("click", () => $("scan-list").querySelectorAll(".sc-chk").forEach((c) => (c.checked = true)));
+$("scan-sel-none").addEventListener("click", () => $("scan-list").querySelectorAll(".sc-chk").forEach((c) => (c.checked = false)));
+$("scan-submit").addEventListener("click", async () => {
+  const globalPl = $("scan-playlist").value.trim();
+  const items = [];
+  $("scan-list").querySelectorAll(".scan-row").forEach((row) => {
+    const chk = row.querySelector(".sc-chk");
+    if (chk?.checked) {
+      const itemPl = globalPl || row.querySelector(".sc-playlist")?.value.trim() || "";
+      items.push({
+        video_path: chk.dataset.path,
+        format: chk.dataset.fmt,
+        title: row.querySelector(".sc-title").value.trim(),
+        playlist: itemPl,
+      });
+    }
+  });
+  if (!items.length) return toast("Chọn ít nhất 1 video để nạp");
+  const mode = $("scan-mode").value;
+  const btn = $("scan-submit");
+  btn.disabled = true;
+  try {
+    const res = await api("POST", "/jobs/import-local", {
+      items,
+      schedule_mode: mode === "now" ? "now" : "auto_slots",
+      as_draft: mode === "draft",
+      youtube_account: $("scan-account").value || activeYtAccount,
+      targets: $("scan-targets").value.split(",").filter(Boolean),
+      playlist: globalPl,
+      privacy: "public", // explicit: the API now defaults to private
+      skip_qc: true,
+    });
+    toast(`Đã nạp ${res.count} video` + (res.errors?.length ? ` (${res.errors.length} lỗi)` : " vào hàng đợi!"));
+    $("scan-dlg").close();
+    refreshMeta();
+    loadJobs(true);
+  } catch (e) { toast("Lỗi: " + e.message); }
+  finally { btn.disabled = false; }
+});
+
+// Modal 3: Update Published YouTube Video
+function syncYtUpdCost() {
+  const cost = ($("yu-caps").checked ? 400 : 0) + ($("yu-thumb").checked ? 50 : 0) + ($("yu-desc").checked ? 50 : 0);
+  $("yu-cost").textContent = `Ước tính: ${cost} quota units`;
+  $("yu-caps-row").style.display = $("yu-caps").checked ? "grid" : "none";
+  $("yu-thumb-row").style.display = $("yu-thumb").checked ? "flex" : "none";
+  $("yu-desc-row").style.display = $("yu-desc").checked ? "flex" : "none";
+  $("yu-submit").disabled = cost === 0;
+}
+["yu-caps", "yu-thumb", "yu-desc"].forEach((id) => $(id).addEventListener("change", syncYtUpdCost));
+
+async function openYtUpdateModal(job) {
+  ytUpdJobId = job.id;
+  $("yt-upd-form").reset();
+  $("yt-upd-info").textContent = "Đang kiểm tra file sẵn có...";
+  $("yt-upd-dlg").showModal();
+  try {
+    const info = await api("GET", `/jobs/${job.id}/publish-assets`);
+    $("yu-caps").checked = info.caption_files.length > 0;
+    $("yu-thumb").checked = false;
+    $("yu-desc").checked = false;
+    $("yt-upd-info").innerHTML = `<b>${esc(job.spec?.name || "")}</b> · <a href="${esc(info.youtube)}" target="_blank" rel="noopener">${esc(info.youtube)}</a><br>` +
+      `Phụ đề: <b>${info.caption_files.length ? esc(info.caption_files[0].split(/[\\/]/).pop()) : "Chưa thấy"}</b> · ` +
+      `Thumb: <b>${info.thumbnail_file ? "Có" : "Không"}</b> · ` +
+      `Mô tả: <b>${info.description_file ? "Có" : "Không"}</b>`;
+    syncYtUpdCost();
+  } catch (e) { $("yt-upd-info").textContent = "Lỗi kiểm tra asset: " + e.message; }
+}
+$("yt-upd-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = $("yu-submit");
+  btn.disabled = true;
+  btn.textContent = "Đang cập nhật...";
+  try {
+    const res = await api("POST", `/jobs/${ytUpdJobId}/youtube-update`, {
+      upload_captions: $("yu-caps").checked,
+      captions_path: $("yu-caps-path").value.trim() || undefined,
+      caption_lang: $("yu-caps-lang").value || "ja",
+      update_thumbnail: $("yu-thumb").checked,
+      thumbnail_path: $("yu-thumb-path").value.trim() || undefined,
+      update_description: $("yu-desc").checked,
+      title: $("yu-title").value.trim() || undefined,
+      description: $("yu-desc-text").value.trim() || undefined,
+    });
+    toast(`Đã cập nhật YouTube xong (-${res.units} quota)!`);
+    $("yt-upd-dlg").close();
+    refreshMeta();
+    loadJobs(true);
+  } catch (err) { toast("Lỗi cập nhật YouTube: " + err.message); }
+  finally { btn.textContent = "Cập nhật ngay"; syncYtUpdCost(); }
+});
+
+// Modal 4: Weekly Plan (3 Tabs)
+$("wp-lessons").innerHTML = [1, 2, 3].map((i) => `
+  <div class="plan-box" data-idx="${i}" style="${i === 1 ? "" : "display:none"}">
+    <div class="fg-row">
+      <div class="fg"><label>Ngày đăng</label><input type="date" class="wp-date"></div>
+      <div class="fg"><label>Mã bài (slug)</label><input class="wp-name" placeholder="vd: minna-19"></div>
+    </div>
+    <div class="fg" style="margin-top:8px"><label>Tiêu đề</label><input class="wp-title" placeholder="vd: Bài 19: Thể た"></div>
+    <div class="fg-row" style="margin-top:8px">
+      <div class="fg"><label>Chủ đề / Bối cảnh</label><input class="wp-setting" placeholder="vd: Ở quán ăn"></div>
+      <div class="fg"><label>Script path (nếu có)</label><input class="wp-script" placeholder="lessons/minna-19/..."></div>
+    </div>
+    <div class="fg-row" style="margin-top:8px">
+      <div class="fg"><label>Bộ Izumi</label><select class="wp-izumi"></select></div>
+      <div class="fg"><label>Thư mục nền</label><select class="wp-bg-theme"></select></div>
+    </div>
+    <div class="fg" style="margin-top:8px">
+      <label>Điểm ngữ pháp cho Shorts (mỗi dòng 1 điểm, tối đa 5)</label>
+      <textarea class="wp-gp" rows="3" placeholder="～たことがあります&#10;～たり～たりします"></textarea>
+    </div>
+  </div>`).join("");
+$("wp-tabs").querySelectorAll("[data-wtab]").forEach((btn) => btn.addEventListener("click", () => {
+  const idx = Number(btn.dataset.wtab);
+  $("wp-tabs").querySelectorAll("[data-wtab]").forEach((b, i) => b.classList.toggle("on", i === idx));
+  document.querySelectorAll(".plan-box").forEach((box, i) => { box.style.display = i === idx ? "block" : "none"; });
+}));
+const DRAFT_KEY = "opencut_weekly_draft";
+let savedPlans = [];
+function nextMondayISO() { const d = new Date(); d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); return d.toISOString().slice(0, 10); }
+function addDaysISO(iso, days) {
+  if (!iso) return "";
+  const d = new Date(iso + "T00:00:00"); d.setDate(d.getDate() + days);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function syncDatesFromStart() {
+  const start = $("wp-start-date").value;
+  if (!start) return;
+  [1, 3, 5].forEach((off, idx) => { const b = document.querySelectorAll(".plan-box")[idx]; if (b) b.querySelector(".wp-date").value = addDaysISO(start, off); });
+}
+function collectPlanDraft() {
+  const lessons = [...document.querySelectorAll(".plan-box")].map((b) => ({
+    publish_date: b.querySelector(".wp-date").value, name: b.querySelector(".wp-name").value,
+    title: b.querySelector(".wp-title").value, setting: b.querySelector(".wp-setting").value,
+    izumi_theme: b.querySelector(".wp-izumi").value, background_theme: b.querySelector(".wp-bg-theme").value,
+    script_path: b.querySelector(".wp-script").value, grammar_points: b.querySelector(".wp-gp").value.split(/\r?\n/),
+  }));
+  return { start_date: $("wp-start-date").value, playlist: $("wp-playlist").value, long_hour: Number($("wp-hour").value || 19), utc_offset: $("wp-offset").value, lessons };
+}
+function applyPlanToForm(plan) {
+  if (!plan) return;
+  if (plan.start_date) $("wp-start-date").value = plan.start_date;
+  if (plan.playlist !== undefined) $("wp-playlist").value = plan.playlist;
+  if (plan.long_hour !== undefined) $("wp-hour").value = plan.long_hour;
+  if (plan.utc_offset !== undefined) $("wp-offset").value = plan.utc_offset;
+  const boxes = document.querySelectorAll(".plan-box");
+  (plan.lessons || []).forEach((l, idx) => {
+    const b = boxes[idx]; if (!b) return;
+    if (l.publish_date) b.querySelector(".wp-date").value = l.publish_date;
+    b.querySelector(".wp-name").value = l.name || ""; b.querySelector(".wp-title").value = l.title || "";
+    b.querySelector(".wp-setting").value = l.setting || "";
+    if (l.izumi_theme) b.querySelector(".wp-izumi").value = l.izumi_theme;
+    if (l.background_theme) b.querySelector(".wp-bg-theme").value = l.background_theme;
+    b.querySelector(".wp-script").value = l.script_path || "";
+    b.querySelector(".wp-gp").value = Array.isArray(l.grammar_points) ? l.grammar_points.map((g) => (typeof g === "string" ? g : g.title || "")).join("\n") : "";
+  });
+}
+function saveDraft() { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(collectPlanDraft())); } catch (e) {} }
+async function loadPlanHistory() {
+  try {
+    savedPlans = await api("GET", "/weekly-plans");
+    $("wp-history").innerHTML = `<option value="">-- Mới (${savedPlans.length} tuần đã lưu) --</option>` +
+      savedPlans.map((p, idx) => `<option value="${idx}">${esc(p.start_date || p.week_label)} (${(p.lessons || []).length} bài)</option>`).join("");
+  } catch (e) {}
+}
+async function refreshAssets(notify = false) {
+  try {
+    const data = await api("GET", "/assets");
+    const izOpts = (data.izumi || []).map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("") || `<option value="">(chưa có)</option>`;
+    const bgOpts = (data.backgrounds || []).map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("") || `<option value="">(chưa có)</option>`;
+    document.querySelectorAll(".wp-izumi").forEach((s) => { const p = s.value; s.innerHTML = izOpts; if (p && (data.izumi || []).includes(p)) s.value = p; });
+    document.querySelectorAll(".wp-bg-theme").forEach((s) => { const p = s.value; s.innerHTML = bgOpts; if (p && (data.backgrounds || []).includes(p)) s.value = p; });
+    if (notify) toast(`Đã quét ${(data.izumi || []).length} bộ Izumi, ${(data.backgrounds || []).length} bộ nền`);
+  } catch (e) { if (notify) toast("Lỗi quét asset: " + e.message); }
+}
+$("wp-start-date").value = nextMondayISO(); syncDatesFromStart();
+$("wp-start-date").addEventListener("change", () => { syncDatesFromStart(); saveDraft(); });
+$("plan-dlg").addEventListener("input", saveDraft); $("plan-dlg").addEventListener("change", saveDraft);
+$("wp-history").addEventListener("change", (e) => { const p = savedPlans[Number(e.target.value)]; if (e.target.value !== "" && p) { applyPlanToForm(p); saveDraft(); toast("Đã nạp kế hoạch tuần"); } });
+$("open-plan").addEventListener("click", () => { $("plan-dlg").showModal(); refreshAssets(false); loadPlanHistory(); });
+$("wp-refresh-assets").addEventListener("click", () => refreshAssets(true));
+$("wp-sync-asset-docs").addEventListener("click", async () => {
+  if (!confirm("Ghi danh sách thư mục asset trên máy này vào SKILL.md (file trong git)?")) return;
+  try {
+    const res = (await api("POST", "/assets/sync-docs", {})).doc_sync || {};
+    const warn = (res.warnings || []).join("; ");
+    toast(res.updated ? "Đã cập nhật SKILL.md" : (warn ? "Không đổi SKILL.md: " + warn : "SKILL.md đã đúng, không đổi"));
+  } catch (e) { toast("Lỗi cập nhật SKILL.md: " + e.message); }
+});
+$("wp-submit").addEventListener("click", async () => {
+  const lessons = [];
+  document.querySelectorAll(".plan-box").forEach((b) => {
+    const name = b.querySelector(".wp-name").value.trim(), title = b.querySelector(".wp-title").value.trim(), setting = b.querySelector(".wp-setting").value.trim();
+    if (name || title || setting) {
+      const item = {
+        name: name || undefined, title: title || undefined, setting, publish_date: b.querySelector(".wp-date").value || undefined,
+        izumi_theme: b.querySelector(".wp-izumi").value, background_theme: b.querySelector(".wp-bg-theme").value,
+        grammar_points: b.querySelector(".wp-gp").value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).slice(0, 5),
+      };
+      const sp = b.querySelector(".wp-script").value.trim(); if (sp) item.script_path = sp;
+      lessons.push(item);
+    }
+  });
+  if (!lessons.length) return toast("Nhập ít nhất 1 bài trong kế hoạch");
+  const btn = $("wp-submit"); btn.disabled = true;
+  try {
+    const res = await api("POST", "/weekly-plan", {
+      start_date: $("wp-start-date").value || undefined, playlist: $("wp-playlist").value.trim(),
+      youtube_account: $("wp-account").value || activeYtAccount,
+      long_hour: Number($("wp-hour").value || 19), utc_offset: $("wp-offset").value.trim() || "+07:00", lessons,
+    });
+    toast(`Đã tạo ${res.count} job cho tuần`); $("plan-dlg").close(); loadJobs(true);
+  } catch (e) { toast("Lỗi: " + e.message); }
+  finally { btn.disabled = false; }
+});
+
+// Modal 5: Settings
+function addRuleRow(rule = { pattern: "", playlist: "", tags: "" }) {
+  const row = document.createElement("div");
+  row.className = "cfg-rule-row";
+  row.style.cssText = "display:grid;grid-template-columns:1fr 1.1fr 1.2fr auto;gap:6px;align-items:center";
+  row.innerHTML = `
+    <input class="cr-pat" value="${esc(rule.pattern || "")}" placeholder="Từ khóa (vd: n4,minna)">
+    <input class="cr-pl" value="${esc(rule.playlist || "")}" placeholder="Tên Playlist">
+    <input class="cr-tags" value="${esc(rule.tags || "")}" placeholder="Tags mặc định">
+    <button type="button" class="d sm cr-del" title="Xóa quy tắc">×</button>
+  `;
+  row.querySelector(".cr-del").addEventListener("click", () => row.remove());
+  $("cfg-rules-list").appendChild(row);
+}
+function renderPlaylistRulesSettings(rules) {
+  $("cfg-rules-list").innerHTML = "";
+  (rules || []).forEach((r) => addRuleRow(r));
+}
+function collectPlaylistRulesSettings() {
+  const out = [];
+  $("cfg-rules-list").querySelectorAll(".cfg-rule-row").forEach((row) => {
+    const pattern = row.querySelector(".cr-pat").value.trim();
+    const playlist = row.querySelector(".cr-pl").value.trim();
+    const tags = row.querySelector(".cr-tags").value.trim();
+    if (pattern && (playlist || tags)) out.push({ pattern, playlist, tags });
+  });
+  return out;
+}
+$("add-rule-btn").addEventListener("click", () => addRuleRow());
+
+$("open-settings").addEventListener("click", async () => {
+  try {
+    currentConfig = await api("GET", "/config");
+    const tVal = (currentConfig.publish_targets || ["youtube"]).join(",");
+    if ([...$("cfg-targets").options].some((o) => o.value === tVal)) $("cfg-targets").value = tVal;
+    $("cfg-yt").value = currentConfig.youtube_client || "";
+    $("cfg-fb").value = currentConfig.facebook_credentials || "";
+    $("cfg-webhook").value = currentConfig.webhook_url || "";
+    $("cfg-warn-pct").value = currentConfig.quota_warn_pct || 80;
+    $("cfg-aw-enabled").checked = Boolean(currentConfig.auto_watch_enabled);
+    $("cfg-aw-interval").value = currentConfig.auto_watch_interval_sec || 60;
+    $("cfg-default-playlist").value = currentConfig.default_playlist || "";
+    renderPlaylistRulesSettings(currentConfig.playlist_rules || []);
+    $("cfg-fb-status").textContent = currentConfig.facebook_ready ? "Đang kiểm tra token Facebook..." : "Chưa cấu hình Facebook Page";
+    renderAccountsSettings();
+    $("settings-dlg").showModal();
+    if (currentConfig.facebook_ready) {
+      api("GET", "/facebook/verify").then((v) => {
+        $("cfg-fb-status").textContent = v.ok ? `✓ Đã kết nối Page: ${v.name || v.id}` : `⚠ Lỗi token: ${v.error}`;
+      }).catch(() => {});
+    }
+  } catch (e) { toast("Lỗi đọc cấu hình: " + e.message); }
+});
+$("settings-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    await api("POST", "/config", {
+      publish_targets: $("cfg-targets").value.split(",").filter(Boolean),
+      youtube_client: $("cfg-yt").value.trim(), facebook_credentials: $("cfg-fb").value.trim(),
+      webhook_url: $("cfg-webhook").value.trim(), quota_warn_pct: Number($("cfg-warn-pct").value || 80),
+      auto_watch_enabled: $("cfg-aw-enabled").checked,
+      auto_watch_interval_sec: Number($("cfg-aw-interval").value || 60),
+      default_playlist: $("cfg-default-playlist").value.trim(),
+      playlist_rules: collectPlaylistRulesSettings(),
+    });
+    $("settings-dlg").close(); toast("Đã lưu cài đặt"); refreshMeta();
+  } catch (err) { toast("Lỗi lưu cài đặt: " + err.message); }
+});
+$("cfg-aw-now").addEventListener("click", async () => {
+  const btn = $("cfg-aw-now");
+  btn.disabled = true;
+  try {
+    const res = await api("POST", "/auto-watch/scan", {});
+    toast(res.imported ? `Đã nạp ${res.imported} bài mới vào hàng đợi!` : `Không có bài mới đủ điều kiện (${res.found} sẵn).`);
+    loadJobs(true);
+  } catch (err) { toast("Lỗi quét bài: " + err.message); }
+  finally { btn.disabled = false; }
+});
+$("sel-resched").addEventListener("click", () => {
+  const query = $("q").value.trim().toLowerCase();
+  const candidates = jobs.filter((j) => matches(j, query) && RESCHEDULABLE.includes(j.status));
+  if (!candidates.length) return toast("Không có bài nào đang chờ khớp bộ lọc");
+  [...candidates].reverse().forEach((j) => qChecked.add(j.id));
+  loadJobs(true);
+});
+$("q-bulk-clear").addEventListener("click", () => { qChecked.clear(); loadJobs(true); });
+$("q-bulk-resched").addEventListener("click", async () => {
+  const ids = [...qChecked];
+  if (!ids.length) return;
+  const start_date = $("q-bulk-start").value || undefined;
+  if (!confirm(`Rải lại lịch nối tiếp (3-5-7 / 2-4-6) cho ${ids.length} bài đã chọn${start_date ? " từ " + start_date : ""}?`)) return;
+  const btn = $("q-bulk-resched");
+  btn.disabled = true;
+  try {
+    const res = await api("POST", "/jobs/reschedule-batch", { job_ids: ids, start_date, utc_offset: "+07:00", long_hour: 19 });
+    qChecked.clear();
+    toast(`Đã rải lại lịch cho ${res.count} bài!`);
+    loadJobs(true);
+  } catch (err) { toast("Lỗi rải lịch: " + err.message); }
+  finally { btn.disabled = false; }
+});
+$("cfg-test-webhook").addEventListener("click", async () => {
+  try { await api("POST", "/webhook/test", { webhook_url: $("cfg-webhook").value.trim() }); toast("Đã gửi Webhook test thành công!"); }
+  catch (err) { toast("Lỗi Webhook: " + err.message); }
+});
+$("add-acc-btn").addEventListener("click", async () => {
+  const id = $("new-acc-id").value.trim();
+  if (!id) return toast("Nhập mã tài khoản (vd: eng, jp)");
+  try {
+    await api("POST", "/youtube/accounts", {
+      id,
+      label: $("new-acc-label").value.trim() || id,
+      client: $("new-acc-client").value.trim(),
+    });
+    $("new-acc-id").value = ""; $("new-acc-label").value = ""; $("new-acc-client").value = "";
+    toast(`Đã lưu tài khoản YouTube "${id}"`);
+    await refreshMeta();
+    renderAccountsSettings();
+  } catch (err) { toast("Lỗi lưu tài khoản: " + err.message); }
+});
+
+// Batch approve, filters, theme
+$("publish-ready").addEventListener("click", async () => {
+  const ready = jobs.filter((j) => j.status === "awaiting_approval");
+  if (!ready.length) return;
+  const targets = currentConfig.publish_targets || ["youtube"];
+  if (!confirm(`Duyệt và hẹn giờ đăng ${ready.length} bài đạt QC lên ${targets.join(" + ")}?`)) return;
+  try {
+    const res = await api("POST", "/jobs/publish-ready", { targets, utc_offset: "+07:00", long_hour: 19 });
+    toast(`Đã đưa ${res.queued.length} bài vào hàng đợi đăng`);
+    loadJobs(true);
+  } catch (e) { toast("Lỗi: " + e.message); }
+});
+$("q").addEventListener("input", () => loadJobs());
+$("fmt-filter").addEventListener("change", (e) => { fmtFilter = e.target.value; loadJobs(true); });
+$("clear-finished").addEventListener("click", async () => {
+  const targets = jobs.filter((j) => FINISHED.includes(j.status));
+  if (!targets.length || !confirm(`Xóa ${targets.length} bài đã kết thúc khỏi danh sách?`)) return;
+  let done = 0;
+  for (const j of targets) { try { await api("DELETE", `/jobs/${j.id}`); done++; } catch (e) {} }
+  if (targets.some((j) => j.id === selected)) selected = null;
+  toast(`Đã xóa ${done}/${targets.length} bài`); loadJobs(true, true);
+});
+
+function applyTheme(mode) { document.documentElement.dataset.theme = mode; localStorage.setItem("color-scheme", mode); }
+$("theme").addEventListener("click", () => {
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const now = document.documentElement.dataset.theme || (dark ? "dark" : "light");
+  applyTheme(now === "dark" ? "light" : "dark");
+});
+const savedTheme = localStorage.getItem("color-scheme");
+if (savedTheme === "light" || savedTheme === "dark") applyTheme(savedTheme);
+
+refreshMeta();
+refreshAssets(false).then(() => { try { const raw = localStorage.getItem(DRAFT_KEY); if (raw) applyPlanToForm(JSON.parse(raw)); } catch (e) {} });
+loadJobs();
+setInterval(() => { loadJobs(); refreshMeta(); }, 5000);
+
+// === YouTube Channel Video Manager Tab ===
+let ytLoaded = false;
+let ytVideos = [];
+let ytPlaylists = [];
+let ytNextPage = null;
+let ytLicenseBlock = "";
+let ytSelectedId = null;
+let ytStatusFilter = "all";
+let ytChecked = new Set();
+
+function switchView(view) {
+  const isYt = view === "yt";
+  $("queue-view").style.display = isYt ? "none" : "grid";
+  $("yt-view").style.display = isYt ? "block" : "none";
+  $("nav-queue").classList.toggle("on", !isYt);
+  $("nav-yt").classList.toggle("on", isYt);
+  $("nav-queue").setAttribute("aria-selected", String(!isYt));
+  $("nav-yt").setAttribute("aria-selected", String(isYt));
+  if (isYt && !ytLoaded) fetchYoutubeChannel(false);
+}
+$("nav-queue").addEventListener("click", () => switchView("queue"));
+$("nav-yt").addEventListener("click", () => switchView("yt"));
+
+async function fetchYoutubeChannel(append = false) {
+  const btn = $("yt-refresh");
+  btn.disabled = true;
+  const acct = activeYtAccount || "viet";
+  if (!append) $("yt-list").innerHTML = `<tr><td class="empty">Đang tải danh sách video của tài khoản "${esc(acct)}"...</td></tr>`;
+  try {
+    const params = new URLSearchParams({ account: acct });
+    if (append && ytNextPage) params.set("page_token", ytNextPage);
+    const data = await api("GET", `/youtube/videos?${params.toString()}`);
+    ytLoaded = true;
+    ytNextPage = data.next_page_token || null;
+    if (data.license_block) ytLicenseBlock = data.license_block;
+    if (append) {
+      const seen = new Set(ytVideos.map((v) => v.id));
+      (data.videos || []).forEach((v) => { if (!seen.has(v.id)) ytVideos.push(v); });
+    } else {
+      ytVideos = data.videos || [];
+      ytPlaylists = data.playlists || [];
+      ytChecked.clear();
+      const plOpts = `<option value="">-- Chọn Playlist --</option>` +
+        ytPlaylists.map((p) => `<option value="${esc(p.title)}">${esc(p.title)} (${p.count})</option>`).join("");
+      $("yt-bulk-pl").innerHTML = plOpts;
+    }
+    if (data.channel) {
+      $("yt-ch-name").innerHTML = `<b>${esc(data.channel.title)}</b> <span class="chip">${esc(acct)}</span>`;
+      $("yt-ch-stats").innerHTML = `<b>${data.channel.total_videos.toLocaleString("vi-VN")}</b> video · <b>${data.channel.total_views.toLocaleString("vi-VN")}</b> lượt xem · <b>${data.channel.subs.toLocaleString("vi-VN")}</b> đăng ký`;
+    }
+    renderYoutubeList();
+    renderYoutubeEditor();
+    refreshMeta();
+  } catch (err) {
+    ytVideos = [];
+    $("yt-list").innerHTML = "";
+    $("yt-ch-name").innerHTML = `<b>Kênh YouTube (${esc(acct)})</b>`;
+    $("yt-ch-stats").textContent = "";
+    $("yt-ch-audit").textContent = "";
+    $("yt-empty").style.display = "block";
+    if (String(err.message).includes("chưa đăng nhập")) {
+      $("yt-empty").innerHTML = `<div style="margin-bottom:8px">${esc(err.message)}</div><button type="button" class="p" id="yt-inline-login">Đăng nhập Google cho acc "${esc(acct)}"</button>`;
+      $("yt-inline-login")?.addEventListener("click", (e) => triggerYoutubeLogin(acct, e.target));
+    } else {
+      $("yt-empty").textContent = "Lỗi tải kênh YouTube: " + err.message;
+      toast("Lỗi YouTube: " + err.message);
+    }
+    renderYoutubeEditor();
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function ytPrivacyBadge(v) {
+  if (v.publish_at) return `<span class="chip queued_publish">Hẹn ${esc(shortTime(v.publish_at))}</span>`;
+  if (v.privacy === "public") return `<span class="chip done">Công khai</span>`;
+  if (v.privacy === "unlisted") return `<span class="chip awaiting_approval">Không công khai</span>`;
+  return `<span class="chip planned">Riêng tư</span>`;
+}
+
+function updateBulkBar() {
+  const n = ytChecked.size;
+  $("yt-bulk-bar").classList.toggle("show", n > 0);
+  $("yt-bulk-count").textContent = `${n} video đã chọn`;
+}
+
+function renderYoutubeList() {
+  const scheduledCnt = ytVideos.filter((v) => v.publish_at).length;
+  const issueCnt = ytVideos.filter((v) => (v.desc_issues || []).length > 0).length;
+  $("yt-ch-audit").innerHTML = `Hẹn giờ: <b>${scheduledCnt}</b> · Thiếu chuẩn mô tả: <b style="color:${issueCnt ? "var(--warn)" : "var(--ok)"}">${issueCnt}</b>`;
+  $("yt-count").textContent = `(${ytVideos.length})`;
+  $("yt-more-wrap").style.display = ytNextPage ? "block" : "none";
+
+  const counts = {
+    all: ytVideos.length,
+    scheduled: scheduledCnt,
+    public: ytVideos.filter((v) => v.privacy === "public" && !v.publish_at).length,
+    unlisted: ytVideos.filter((v) => v.privacy === "unlisted").length,
+    private: ytVideos.filter((v) => v.privacy === "private" && !v.publish_at).length,
+    issues: issueCnt,
+  };
+  const labels = { all: "Tất cả", scheduled: "Đang hẹn giờ", public: "Công khai", unlisted: "Không công khai", private: "Riêng tư", issues: "⚠ Thiếu chuẩn mô tả" };
+  $("yt-filters").innerHTML = Object.entries(labels).filter(([k]) => k === "all" || counts[k] > 0).map(([k, lbl]) =>
+    `<button type="button" data-yfilt="${k}" class="${ytStatusFilter === k ? "on" : ""}">${lbl} ${counts[k]}</button>`
+  ).join("");
+  $("yt-filters").querySelectorAll("[data-yfilt]").forEach((b) => b.addEventListener("click", () => {
+    ytStatusFilter = b.dataset.yfilt;
+    renderYoutubeList();
+  }));
+
+  const q = $("yt-q").value.trim().toLowerCase();
+  const fmt = $("yt-fmt").value;
+  const shown = ytVideos.filter((v) => {
+    if (ytStatusFilter === "scheduled" && !v.publish_at) return false;
+    if (ytStatusFilter === "public" && !(v.privacy === "public" && !v.publish_at)) return false;
+    if (ytStatusFilter === "unlisted" && v.privacy !== "unlisted") return false;
+    if (ytStatusFilter === "private" && !(v.privacy === "private" && !v.publish_at)) return false;
+    if (ytStatusFilter === "issues" && !(v.desc_issues || []).length) return false;
+    if (fmt === "shorts" && !v.is_short) return false;
+    if (fmt === "long" && v.is_short) return false;
+    if (q && ![v.title, v.id, v.local_name].join(" ").toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  $("yt-empty").style.display = shown.length ? "none" : "block";
+  if (!shown.length) $("yt-empty").textContent = ytVideos.length ? "Không có video khớp bộ lọc." : "Kênh chưa có video nào.";
+  $("yt-list").innerHTML = shown.map((v) => {
+    const warn = (v.desc_issues || []).length ? `<span class="chip quarantine" title="${esc(v.desc_issues.join("; "))}">⚠ Mô tả</span>` : "";
+    return `
+      <tr class="row ${v.id === ytSelectedId ? "on" : ""}" data-vid="${esc(v.id)}">
+        <td style="width:26px;padding-right:0"><input type="checkbox" class="yt-chk" data-cvid="${esc(v.id)}" ${ytChecked.has(v.id) ? "checked" : ""}></td>
+        <td>
+          <div class="yt-row-in">
+            <div class="yt-thumb">${v.thumbnail ? `<img src="${esc(v.thumbnail)}" alt="" loading="lazy">` : ""}${v.duration ? `<span class="yt-dur">${esc(v.duration)}</span>` : ""}</div>
+            <div style="min-width:0;flex:1">
+              <div class="job-title">${esc(v.title)}</div>
+              <div class="job-sub">
+                <span class="fmt-tag ${v.is_short ? "short" : ""}">${v.is_short ? "Short" : "Dài"}</span>
+                <span>👁 ${v.views.toLocaleString("vi-VN")}</span>
+                <span>👍 ${v.likes.toLocaleString("vi-VN")}</span>
+                ${v.local_name ? `<span>· ${esc(v.local_name)}</span>` : ""}
+              </div>
+            </div>
+          </div>
+        </td>
+        <td style="text-align:right;white-space:nowrap">${ytPrivacyBadge(v)}${warn ? `<div style="margin-top:3px">${warn}</div>` : ""}</td>
+      </tr>`;
+  }).join("");
+
+  $("yt-list").querySelectorAll(".yt-chk").forEach((c) => {
+    c.addEventListener("click", (e) => e.stopPropagation());
+    c.addEventListener("change", () => {
+      if (c.checked) ytChecked.add(c.dataset.cvid);
+      else ytChecked.delete(c.dataset.cvid);
+      updateBulkBar();
+    });
+  });
+  $("yt-list").querySelectorAll("tr.row").forEach((tr) => tr.addEventListener("click", () => {
+    ytSelectedId = tr.dataset.vid;
+    renderYoutubeList();
+    renderYoutubeEditor();
+  }));
+  updateBulkBar();
+}
+
+function renderYoutubeEditor() {
+  const v = ytVideos.find((x) => x.id === ytSelectedId);
+  if (!v) {
+    $("yt-ed-heading").textContent = "Chỉnh sửa video YouTube";
+    $("yt-ed-id").textContent = "";
+    $("yt-editor").innerHTML = '<div class="empty">Chọn một video bên trái để sửa tiêu đề, mô tả, lịch đăng, thumbnail hoặc phụ đề .srt.</div>';
+    return;
+  }
+  $("yt-ed-heading").textContent = v.local_name ? `Sửa: ${v.local_name}` : "Chỉnh sửa video YouTube";
+  $("yt-ed-id").textContent = `${v.id} · ${v.duration || ""}`;
+
+  const plOptions = `<option value="">-- Không thêm Playlist --</option>` +
+    ytPlaylists.map((p) => `<option value="${esc(p.title)}">${esc(p.title)} (${p.count})</option>`).join("");
+  const issueAlert = (v.desc_issues || []).length
+    ? `<div class="notice">⚠ Mô tả chưa đạt chuẩn IMEJI: ${esc(v.desc_issues.join("; "))}</div>` : "";
+  const localDescBtn = v.local_description_file
+    ? `<button type="button" class="xs" id="ye-load-local" data-path="${esc(v.local_description_file)}">Nạp từ .description.txt</button>` : "";
+
+  $("yt-editor").innerHTML = `
+    <div class="link-row" style="margin-top:0;justify-content:space-between">
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="link-pill"><a href="${esc(v.url)}" target="_blank" rel="noopener">↗ Xem YouTube</a><button type="button" class="xs" data-copy="${esc(v.url)}">Copy</button></span>
+        <span class="link-pill"><a href="${esc(v.studio_url)}" target="_blank" rel="noopener">↗ YouTube Studio</a></span>
+      </div>
+      <button type="button" class="d sm" id="ye-delete">Xóa video</button>
+    </div>
+    ${issueAlert}
+    <form id="ye-form" style="display:flex;flex-direction:column;gap:9px;margin-top:10px">
+      <div class="fg">
+        <label for="ye-title">Tiêu đề <span class="hint" id="ye-title-len">(${v.title.length}/100)</span></label>
+        <input id="ye-title" maxlength="100" required value="${esc(v.title)}">
+      </div>
+      <div class="fg-row">
+        <div class="fg">
+          <label for="ye-privacy">Quyền riêng tư</label>
+          <select id="ye-privacy">
+            <option value="public" ${v.privacy === "public" && !v.publish_at ? "selected" : ""}>Công khai (Public)</option>
+            <option value="unlisted" ${v.privacy === "unlisted" ? "selected" : ""}>Không công khai (Unlisted)</option>
+            <option value="private" ${v.privacy === "private" || v.publish_at ? "selected" : ""}>Riêng tư / Hẹn giờ</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="ye-date">Giờ hẹn đăng (để trống = không hẹn)</label>
+          <div style="display:flex;gap:4px;align-items:center">
+            <input id="ye-date" type="date" min="2025-01-01" max="2035-12-31" value="${esc(v.publish_at ? dateParts(v.publish_at).date : "")}" style="flex:1;min-width:120px">
+            <button type="button" class="sm" data-open-picker="ye-date" title="Mở lịch chọn ngày">📅</button>
+            <input id="ye-time" type="time" value="${esc(v.publish_at ? dateParts(v.publish_at).time : "")}" style="width:94px">
+          </div>
+          <div style="display:flex;gap:4px;margin-top:3px;flex-wrap:wrap">
+            <button type="button" class="xs" data-preset="1h" data-target="ye">+1h</button>
+            <button type="button" class="xs" data-preset="19h" data-target="ye">19:00</button>
+            <button type="button" class="xs" data-preset="tom8" data-target="ye">Mai 8h</button>
+            <button type="button" class="xs" id="ye-clear-dt">Bỏ hẹn</button>
+          </div>
+        </div>
+      </div>
+      <div class="fg">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+          <label for="ye-desc">Mô tả</label>
+          <div style="display:flex;gap:4px">${localDescBtn}<button type="button" class="xs" id="ye-add-lic">+ Chèn Giấy phép IMEJI</button></div>
+        </div>
+        <textarea id="ye-desc" rows="6">${esc(v.description)}</textarea>
+      </div>
+      <div class="fg-row">
+        <div class="fg"><label for="ye-tags">Tags (dấu phẩy)</label><input id="ye-tags" value="${esc((v.tags || []).join(", "))}"></div>
+        <div class="fg"><label for="ye-pl">Thêm vào Playlist (+50u)</label><select id="ye-pl">${plOptions}</select></div>
+      </div>
+      <details class="fold" style="margin-top:0">
+        <summary>Đổi Thumbnail (+50u) &amp; Đăng phụ đề .srt (+400u)</summary>
+        <div class="fold-bd" style="display:flex;flex-direction:column;gap:8px">
+          <div class="fg">
+            <label for="ye-thumb">Đường dẫn Thumbnail mới ${v.local_thumbnail_file ? `<button type="button" class="xs" id="ye-use-thumb">Dùng file bài học</button>` : ""}</label>
+            <input id="ye-thumb" placeholder="Để trống nếu không đổi thumbnail">
+          </div>
+          <div class="fg-row">
+            <div class="fg">
+              <label for="ye-cap">File phụ đề .srt/.vtt ${v.local_caption_file ? `<button type="button" class="xs" id="ye-use-cap">Dùng .srt bài học</button>` : ""}</label>
+              <input id="ye-cap" placeholder="Để trống nếu không đăng phụ đề">
+            </div>
+            <div class="fg">
+              <label for="ye-cap-lang">Ngôn ngữ phụ đề</label>
+              <select id="ye-cap-lang"><option value="ja">ja (Tiếng Nhật)</option><option value="vi">vi (Tiếng Việt)</option><option value="en">en (Tiếng Anh)</option></select>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <button type="button" class="xs" id="ye-check-caps">Kiểm tra phụ đề đã có trên YouTube (50u)</button>
+            <span class="hint" id="ye-caps-info"></span>
+          </div>
+        </div>
+      </details>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;border-top:1px solid var(--line)">
+        <span class="hint" id="ye-cost">Ước tính: 50 quota units</span>
+        <button type="submit" class="p" id="ye-save">Lưu thay đổi lên YouTube</button>
+      </div>
+    </form>`;
+
+  const syncCost = () => {
+    const cost = 50 + ($("ye-pl").value ? 50 : 0) + ($("ye-thumb").value.trim() ? 50 : 0) + ($("ye-cap").value.trim() ? 400 : 0);
+    $("ye-cost").textContent = `Ước tính: ${cost} quota units`;
+  };
+  $("ye-title").addEventListener("input", () => { $("ye-title-len").textContent = `(${$("ye-title").value.length}/100)`; });
+  ["ye-pl", "ye-thumb", "ye-cap"].forEach((id) => $(id).addEventListener("input", syncCost));
+  $("ye-pl").addEventListener("change", syncCost);
+  $("ye-clear-dt").addEventListener("click", () => { setDateTimePair("ye", ""); if ($("ye-privacy").value === "private") $("ye-privacy").value = "public"; });
+  $("ye-add-lic").addEventListener("click", () => {
+    const cur = $("ye-desc").value.trim();
+    if (cur.includes("Giấy phép và ghi công")) return toast("Mô tả đã có mục Giấy phép và ghi công");
+    $("ye-desc").value = (cur ? cur + "\n\n" : "") + "Dự án: dạy tiếng Nhật bằng tiếng Nhật cho người Việt (OpenCut IMEJI).\n\n" + ytLicenseBlock;
+    toast("Đã chèn khối Giấy phép IMEJI");
+  });
+  $("ye-load-local")?.addEventListener("click", async (e) => {
+    try {
+      const res = await api("GET", `/local-text?path=${encodeURIComponent(e.target.dataset.path)}`);
+      $("ye-desc").value = res.text.trim();
+      toast("Đã nạp nội dung từ file .description.txt");
+    } catch (err) { toast("Lỗi đọc file: " + err.message); }
+  });
+  $("ye-use-thumb")?.addEventListener("click", () => { $("ye-thumb").value = v.local_thumbnail_file; syncCost(); });
+  $("ye-use-cap")?.addEventListener("click", () => { $("ye-cap").value = v.local_caption_file; syncCost(); });
+  $("ye-check-caps").addEventListener("click", async () => {
+    $("ye-caps-info").textContent = "Đang kiểm tra...";
+    try {
+      const list = await api("GET", `/youtube/videos/${v.id}/captions?account=${encodeURIComponent(activeYtAccount || "viet")}`);
+      $("ye-caps-info").textContent = list.length ? "Đang có: " + list.map((c) => `${c.language} (${c.track_kind})`).join(", ") : "Chưa có phụ đề nào.";
+      refreshMeta();
+    } catch (err) { $("ye-caps-info").textContent = "Lỗi: " + err.message; }
+  });
+  $("ye-delete").addEventListener("click", async () => {
+    if (!confirm(`XÓA VĨNH VIỄN video "${v.title}" khỏi YouTube? Hành động này không thể hoàn tác!`)) return;
+    try {
+      await api("DELETE", `/youtube/videos/${v.id}?account=${encodeURIComponent(activeYtAccount || "viet")}`);
+      ytVideos = ytVideos.filter((x) => x.id !== v.id);
+      ytSelectedId = null;
+      toast("Đã xóa video khỏi YouTube");
+      renderYoutubeList();
+      renderYoutubeEditor();
+      refreshMeta();
+    } catch (err) { toast("Lỗi xóa video: " + err.message); }
+  });
+  $("ye-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = $("ye-save");
+    btn.disabled = true; btn.textContent = "Đang lưu...";
+    let publish_at = "";
+    try {
+      publish_at = $("ye-date").value ? readDateTimePairISO("ye") : "";
+    } catch (err) {
+      btn.disabled = false; btn.textContent = "Lưu thay đổi lên YouTube";
+      return toast(err.message);
+    }
+    try {
+      const res = await api("POST", `/youtube/videos/${v.id}/update`, {
+        account: activeYtAccount || "viet",
+        title: $("ye-title").value.trim(),
+        description: $("ye-desc").value,
+        tags: $("ye-tags").value,
+        privacy: publish_at ? "private" : $("ye-privacy").value,
+        publish_at: publish_at || undefined,
+        clear_schedule: !publish_at && Boolean(v.publish_at),
+        playlist: $("ye-pl").value || undefined,
+        thumbnail_path: $("ye-thumb").value.trim() || undefined,
+        captions_path: $("ye-cap").value.trim() || undefined,
+        caption_lang: $("ye-cap-lang").value || "ja",
+      });
+      v.title = $("ye-title").value.trim();
+      v.description = $("ye-desc").value;
+      v.tags = $("ye-tags").value.split(",").map((s) => s.trim()).filter(Boolean);
+      v.privacy = publish_at ? "private" : $("ye-privacy").value;
+      v.publish_at = publish_at;
+      v.desc_issues = v.description.includes("Giấy phép và ghi công") ? [] : ["thiếu Giấy phép và ghi công"];
+      $("ye-thumb").value = ""; $("ye-cap").value = ""; $("ye-pl").value = "";
+      toast(`Đã cập nhật YouTube (${res.actions.join(", ")}, -${res.units}u)!`);
+      renderYoutubeList();
+      renderYoutubeEditor();
+      refreshMeta();
+    } catch (err) { toast("Lỗi lưu: " + err.message); }
+    finally { btn.disabled = false; btn.textContent = "Lưu thay đổi lên YouTube"; }
+  });
+}
+
+$("yt-refresh").addEventListener("click", () => fetchYoutubeChannel(false));
+$("yt-load-more").addEventListener("click", () => fetchYoutubeChannel(true));
+$("yt-q").addEventListener("input", renderYoutubeList);
+$("yt-fmt").addEventListener("change", renderYoutubeList);
+$("yt-bulk-clear").addEventListener("click", () => { ytChecked.clear(); renderYoutubeList(); });
+$("yt-bulk-add-pl").addEventListener("click", async () => {
+  const playlist = $("yt-bulk-pl").value;
+  if (!playlist) return toast("Chọn Playlist cần gắn");
+  const ids = [...ytChecked];
+  if (!confirm(`Thêm ${ids.length} video vào playlist "${playlist}" (~${ids.length * 50} quota units)?`)) return;
+  try {
+    const res = await api("POST", "/youtube/videos/bulk", { account: activeYtAccount || "viet", video_ids: ids, action: "playlist", playlist });
+    toast(`Đã thêm ${res.ok.length}/${ids.length} video vào "${playlist}" (-${res.units}u)`);
+    ytChecked.clear(); renderYoutubeList(); refreshMeta();
+  } catch (err) { toast("Lỗi bulk: " + err.message); }
+});
+$("yt-bulk-set-priv").addEventListener("click", async () => {
+  const privacy = $("yt-bulk-priv").value;
+  const ids = [...ytChecked];
+  if (!confirm(`Đổi quyền riêng tư ${ids.length} video sang "${privacy}" (~${ids.length * 50} quota units)?`)) return;
+  try {
+    const res = await api("POST", "/youtube/videos/bulk", { account: activeYtAccount || "viet", video_ids: ids, action: "privacy", privacy });
+    res.ok.forEach((id) => { const v = ytVideos.find((x) => x.id === id); if (v) { v.privacy = privacy; if (privacy !== "private") v.publish_at = ""; } });
+    toast(`Đã đổi quyền ${res.ok.length}/${ids.length} video (-${res.units}u)`);
+    ytChecked.clear(); renderYoutubeList(); renderYoutubeEditor(); refreshMeta();
+  } catch (err) { toast("Lỗi bulk: " + err.message); }
+});
+</script>
+</body>
+</html>

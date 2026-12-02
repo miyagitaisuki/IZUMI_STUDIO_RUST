@@ -1,0 +1,18 @@
+{
+  "_doc": "Ví dụ Option 1: Bối cảnh 2.5D + đồ vật minh họa 3D (tách cà phê, sách) + ánh sáng ban mai & hoa anh đào.",
+  "resolution": [1920, 1080],
+  "fps": 24,
+  "duration": 2.5,
+  "character_fps": 12,
+  "format": "mp4",
+  "background": {"image": "../../../apps/opencut/apps/intro/public/scenes/background/modern_japanese_office_interior_b299132a.png", "depth": 14, "cover": 1.35},
+  "layers": [
+    {"name": "hana", "image": "../../../apps/opencut/apps/intro/public/hana-vn/hana_office/O01_happy.png", "depth": 5.5, "x": -0.32, "bottom": -0.15, "height": 1.0, "breathe": 0.012, "speaking": true}
+  ],
+  "props": [
+    {"name": "coffee_mug", "kind": "mug", "color": [0.95, 0.45, 0.58], "depth": 3.2, "x": 0.45, "y": -0.18, "scale": 0.75, "rotation": [15, -8, -30], "spin": 45, "bob": 0.03},
+    {"name": "textbook", "kind": "book", "color": [0.22, 0.52, 0.88], "depth": 3.8, "x": 0.22, "y": 0.12, "scale": 0.65, "rotation": [12, 10, 20], "spin": -35, "bob": 0.025}
+  ],
+  "atmosphere": {"preset": "morning", "particles": "sakura", "count": 28},
+  "camera": {"preset": "dolly_in", "dof": {"focus_layer": "hana", "fstop": 2.4}}
+}

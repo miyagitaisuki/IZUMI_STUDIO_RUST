@@ -1,0 +1,26 @@
+# Hướng dẫn cho phiên làm việc trong repo này
+
+1. **Đọc [README.md](README.md) trước**, cả mục "Lịch sử thay đổi" và "Trạng thái nhập".
+2. **Sau mỗi thay đổi, ghi vào "Lịch sử thay đổi" trong README.md**: ngày, nội dung, commit (không ghi "Chưa commit": ghi hash sau khi commit). **Mọi PR trước khi push và merge BẮT BUỘC phải cập nhật mục "Lịch sử thay đổi" (kèm hash/tóm tắt) trong `README.md` gốc (và `apps/opencut/README.md` nếu có thay đổi trong OpenCut).** **Đồng bộ lên Google Drive (`IZUMI-STUDIO-GEMINI`):** sau mọi thay đổi liên quan đến rule, preset, mẫu bài hoặc quy trình video (cho Nagi (Gemini App)), chạy `workspace/gemini-drive-pack/build_pack.ps1` rồi `workspace/gemini-drive-pack/upload_pack.ps1 -Update` để đẩy lên Drive ngay.
+3. Không commit, push, merge hay publish khi người dùng chưa yêu cầu rõ.
+4. **Thư mục còn đồng bộ từ repo cũ: không sửa ở đây** (`packages/line_cut/`). Sửa ở repo cũ
+   (`D:\AI\LINE_OPEN\line_cut`) rồi chạy `python tools/import_repos.py`.
+   **Đã chuyển hẳn, sửa trực tiếp ở đây:** `hub/` (P0), `apps/opencut/`, `services/imeji/` và `services/textts/`
+   (2026-11-25, `CUTOVER.md`). Repo cũ `D:\AI\OPENCUT`, `D:\AI\IMEJI`, `D:\AI\IMEJI_IZUMI`, `D:\AI\ttts\textts`
+   đã đóng băng: không sửa ở đó.
+5. Mỗi thư mục đã nhập vẫn có `README.md`/`CLAUDE.md` riêng: khi làm việc trong thư mục nào thì đọc và
+   theo quy tắc của thư mục đó.
+6. `hub/` và `tools/` chỉ dùng thư viện chuẩn của Python (ngoại lệ có tên: `tools/qwen_mcp_server.py` cần gói `mcp`).
+   Luật ai được gọi ai giữa các tầng (`services` không import hub, `apps` không import code dịch vụ, `apps` chỉ gọi hub
+   qua `izumi_client.py`) và bảng core/beta/lab/deprecated: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). CI kiểm
+   bằng `tools/test_architecture.py`.
+7. Thư viện JS/TS cài một lần ở gốc repo (`bun install`, bun workspace: `apps/opencut/apps/intro` +
+   `packages/line_cut`, một bản `remotion`/`react`). Không chạy `bun install` hay `npm install` trong thư mục con.
+8. Chạy dịch vụ qua Izumi (`hub\izumi.cmd up`), để mọi dịch vụ nhận đúng biến `*_URL` và đường dẫn dùng chung.
+9. **Danh mục lệnh (P4):** mọi chức năng của dịch vụ là một lệnh. Tìm bằng `hub\izumi.cmd commands -q <từ>`, chạy
+   bằng `hub\izumi.cmd call <lệnh> ...`; script OpenCut gọi `izumi_client.call("<lệnh>", {...})`, không viết client
+   HTTP mới. Thêm endpoint FastAPI thì ghi `summary=` (mô tả cho AI) rồi `izumi commands --write-skill`;
+   `izumi contracts` phải 0 lệch. QBank là app ngoài, không thuộc Izumi.
+10. **Video bài giảng mới: phân vai Nagi (Gemini App) & Izumi:** Nagi (Gemini App) đảm nhiệm vai **Director** và **Coder** trên Drive (`IZUMI-STUDIO-GEMINI`). **Izumi (Antigravity)** chỉ kéo bài về, chạy gate, render, QC (`apps/opencut/pipeline/4_build.py`), **upload backup video lên Drive `youtube` (`python scripts/backup_videos_drive.py lessons/<ten>`)**, rồi mới xác nhận đăng YouTube / Facebook sau khi thầy duyệt. Không viết thẳng `make_visuals.py` từ giáo trình. Chi tiết: `apps/opencut/.agent/rules/video-pipeline.md`.
+11. **Không tạo pipeline mới khi người dùng chưa cho phép rõ.** Pipeline gồm: quy trình, workflow, skill hay tài liệu các bước thứ hai, script/lệnh dựng video mới, hoặc đường render đi vòng qua `pipeline/4_build.py`. Thiếu bước thì nêu ra và xin phép; không tự viết đường khác. Quy trình duy nhất: `apps/opencut/.agent/rules/video-pipeline.md`.
+12. **Trợ lý cục bộ Aoi (Ollama / RTX 5060 Ti 16GB, PC 16GB RAM):** MCP `qwen-local` (`tools/qwen_mcp_server.py`) cung cấp `qwen_ask`, `qwen_inspect_image`, `qwen_unload` và `qwen_status` (placeholder `Qwen 3.8 27B IQ3_XXS`, `num_ctx 8192–16384`, `think="low"`, KV cache `q8_0`). Trước khi chạy `pipeline/4_build.py` hoặc Blender, luôn ưu tiên CLI (`agy`), tắt `imeji_v2` và gọi `qwen_unload` (`keep_alive=0`) để nhường trọn 16GB VRAM + 16GB RAM cho render. Không dùng model local thay cho bước 2/3 hay kiểm định JLPT.

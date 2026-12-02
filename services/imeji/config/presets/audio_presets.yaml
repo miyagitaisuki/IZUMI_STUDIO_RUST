@@ -1,0 +1,53 @@
+ui_click:
+  kind: "sfx"
+  prompt_prefix: "crisp clean UI sound effect,"
+  negative_prompt: "music, voice, reverb, long tail, distortion"
+  override_provider: "dsp_synth"
+  default_duration_sec: 0.25
+  trim_silence: true
+  normalize_lufs: -14.0
+
+sfx_combat:
+  kind: "sfx"
+  prompt_prefix: "punchy arcade game sound effect,"
+  negative_prompt: "music, singing, speech, muffled, low quality"
+  default_duration_sec: 2.5
+  steps: 28
+  trim_silence: true
+  normalize_lufs: -14.0
+
+sfx_ambient:
+  kind: "sfx"
+  prompt_prefix: "seamless natural ambient atmosphere,"
+  negative_prompt: "speech, sudden loud bang, music, distortion"
+  default_duration_sec: 4.5
+  steps: 30
+  trim_silence: false
+  normalize_lufs: -16.0
+
+bgm_fantasy:
+  kind: "music"
+  prompt_prefix: "melodic indie RPG fantasy background music loop,"
+  default_duration_sec: 15.0
+  loopable: true
+  crossfade_ms: 1500
+  guidance_scale: 3.0
+  normalize_lufs: -14.0
+
+bgm_battle:
+  kind: "music"
+  prompt_prefix: "energetic rhythmic game battle background loop, driving percussion,"
+  default_duration_sec: 15.0
+  loopable: true
+  crossfade_ms: 1500
+  guidance_scale: 3.2
+  normalize_lufs: -14.0
+
+bgm_ambient:
+  kind: "music"
+  prompt_prefix: "calm atmospheric menu background music loop, soft pads,"
+  default_duration_sec: 16.0
+  loopable: true
+  crossfade_ms: 1500
+  guidance_scale: 2.8
+  normalize_lufs: -16.0

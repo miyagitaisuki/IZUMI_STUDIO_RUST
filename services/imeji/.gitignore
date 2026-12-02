@@ -1,0 +1,48 @@
+# Raw & heavy working files (kept local / OneDrive only)
+raw/
+*.psd
+*.psb
+*.tmp
+
+# Local SQLite database & WAL files
+imeji.db
+imeji.db-wal
+imeji.db-shm
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+*.spec
+imeji_bg.vbs
+.pytest_cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local SD WebUI runtime & portable binaries
+.sd_webui.log
+.sd_webui.pid
+tools/
+
+# IMEJI v2 isolated audio venv, model weights, DB & generated runtime cache
+.venv-audio/
+models/
+assets/cache/
+assets/images/
+assets/audio/
+assets/thumbnails/
+assets/metadata/

@@ -1,0 +1,6 @@
+# Cấu hình riêng từng máy (đường dẫn repo, python) và trạng thái chạy
+izumi.json
+.izumi/
+__pycache__/
+*.pyc
+*.egg-info/

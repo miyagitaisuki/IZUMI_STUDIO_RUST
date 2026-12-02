@@ -1,0 +1,204 @@
+{
+  "meta": {
+    "source_url": "https://www.youtube.com/watch?v=m7UYTPzsED8",
+    "section_range": null,
+    "fps": 60,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "duration_sec": 85.517,
+    "duration_ms": 85517,
+    "total_frames": 5131,
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 44100,
+      "channels": 2,
+      "has_bgm": true,
+      "ducking_db": -6.0
+    }
+  },
+  "layout": {
+    "safe_zone": {
+      "top_pct": 0.06,
+      "bottom_pct": 0.08,
+      "left_pct": 0.05,
+      "right_pct": 0.05
+    },
+    "regions": {
+      "background": {
+        "normalized": { "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0 },
+        "pixels": { "x": 0, "y": 0, "w": 1920, "h": 1080 },
+        "z_index": 0
+      },
+      "content_area": {
+        "normalized": { "x": 0.08, "y": 0.1, "w": 0.84, "h": 0.78 },
+        "pixels": { "x": 154, "y": 108, "w": 1612, "h": 842 },
+        "z_index": 20
+      },
+      "title": {
+        "normalized": { "x": 0.12, "y": 0.38, "w": 0.76, "h": 0.22 },
+        "pixels": { "x": 230, "y": 410, "w": 1460, "h": 238 },
+        "z_index": 35
+      },
+      "subtitle": {
+        "normalized": { "x": 0.12, "y": 0.85, "w": 0.76, "h": 0.08 },
+        "pixels": { "x": 230, "y": 918, "w": 1460, "h": 86 },
+        "z_index": 40
+      }
+    }
+  },
+  "typography_and_colors": {
+    "palette": {
+      "background": "#1E1B4B",
+      "primary": "#4F46E5",
+      "secondary": "#F472B6",
+      "accent": "#38BDF8",
+      "text": "#FFFFFF",
+      "highlight": "#FBBF24"
+    },
+    "fonts": {
+      "heading": "Be Vietnam Pro",
+      "body": "Be Vietnam Pro",
+      "subtitle": "Be Vietnam Pro",
+      "accent_jp_or_mono": "Noto Sans JP"
+    },
+    "text_styles": {
+      "magazine_title": {
+        "font_size_px": 68,
+        "font_weight": 800,
+        "line_height": 1.15,
+        "letter_spacing_px": 2.0,
+        "stroke_px": 0,
+        "stroke_color": null,
+        "shadow": "0 4px 18px rgba(30, 27, 75, 0.45)",
+        "text_align": "center"
+      },
+      "polaroid_caption": {
+        "font_size_px": 32,
+        "font_weight": 700,
+        "line_height": 1.3,
+        "letter_spacing_px": 0.5,
+        "stroke_px": 0,
+        "stroke_color": null,
+        "shadow": null,
+        "text_align": "center"
+      }
+    },
+    "keyword_emphasis": [
+      {
+        "style": "box",
+        "color": "#FBBF24",
+        "duration_ms": 217,
+        "duration_frames": 13,
+        "spring": { "damping": 14, "stiffness": 240, "mass": 0.7, "overshootClamping": false }
+      },
+      {
+        "style": "pop_in",
+        "color": "#38BDF8",
+        "duration_ms": 200,
+        "duration_frames": 12,
+        "spring": { "damping": 13, "stiffness": 260, "mass": 0.65, "overshootClamping": false }
+      }
+    ]
+  },
+  "transitions": [
+    {
+      "id": "trans_shutter_flash_mask",
+      "type": "wipe",
+      "start_ms": 22000,
+      "start_frame": 1320,
+      "duration_ms": 267,
+      "duration_frames": 16,
+      "easing": "ease-out",
+      "direction": "out",
+      "cubic_bezier": [0.16, 1.0, 0.3, 1.0],
+      "spring_config": null,
+      "sfx": "camera_shutter"
+    },
+    {
+      "id": "trans_vertical_strip_portal",
+      "type": "wipe",
+      "start_ms": 57583,
+      "start_frame": 3455,
+      "duration_ms": 300,
+      "duration_frames": 18,
+      "easing": "cubic-bezier",
+      "direction": "out",
+      "cubic_bezier": [0.22, 1.0, 0.36, 1.0],
+      "spring_config": null,
+      "sfx": "soft_slide_whoosh"
+    }
+  ],
+  "effects_and_motion": [
+    {
+      "id": "fx_camera_viewfinder",
+      "type": "motion_graphic",
+      "target_region": "content_area",
+      "start_ms": 19350,
+      "start_frame": 1161,
+      "duration_ms": 2717,
+      "duration_frames": 163,
+      "params": { "corner_color": "#FFFFFF", "glow_color": "#38BDF8" },
+      "sfx_sync": { "offset_ms": 1500, "offset_frame": 90, "sfx_kind": "camera_beep" }
+    },
+    {
+      "id": "fx_magazine_collage_panels",
+      "type": "motion_graphic",
+      "target_region": "content_area",
+      "start_ms": 58483,
+      "start_frame": 3509,
+      "duration_ms": 10000,
+      "duration_frames": 600,
+      "params": { "panel_bg": "#4F46E5", "split_count": 3 }
+    },
+    {
+      "id": "fx_polaroid_snapshot_stack",
+      "type": "scale_pop",
+      "target_region": "content_area",
+      "start_ms": 72000,
+      "start_frame": 4320,
+      "duration_ms": 13517,
+      "duration_frames": 811,
+      "params": { "tilt_deg": -3.5, "border_px": 18, "flash_sec": 0.2 },
+      "sfx_sync": { "offset_ms": 0, "offset_frame": 0, "sfx_kind": "camera_shutter" }
+    }
+  ],
+  "scenes": [
+    {
+      "scene_index": 0,
+      "role": "intro",
+      "start_ms": 0,
+      "end_ms": 22067,
+      "start_frame": 0,
+      "end_frame": 1324,
+      "duration_ms": 22067,
+      "duration_frames": 1324,
+      "pacing_note": "Khung ngắm máy ảnh Viewfinder 4 góc -> chớp trắng -> thẻ nghiêng Halftone vàng/tím.",
+      "keyframe_files": ["keyframes/kf_0001.png", "keyframes/kf_0003.png", "keyframes/kf_0004.png", "keyframes/kf_0005.png"]
+    },
+    {
+      "scene_index": 1,
+      "role": "split_screen",
+      "start_ms": 51300,
+      "end_ms": 70000,
+      "start_frame": 3078,
+      "end_frame": 4200,
+      "duration_ms": 18700,
+      "duration_frames": 1122,
+      "pacing_note": "Vertical Strip Portal mở từ dải giữa -> Magazine Collage 2-3 ô trượt chồng lớp nền Indigo.",
+      "keyframe_files": ["keyframes/kf_0009.png", "keyframes/kf_0012.png", "keyframes/kf_0016.png", "keyframes/kf_0020.png"]
+    },
+    {
+      "scene_index": 2,
+      "role": "outro",
+      "start_ms": 70000,
+      "end_ms": 85517,
+      "start_frame": 4200,
+      "end_frame": 5131,
+      "duration_ms": 15517,
+      "duration_frames": 931,
+      "pacing_note": "Chụp ảnh -> Chớp flash trắng -> Xếp chồng ảnh Polaroid viền trắng nghiêng nhẹ.",
+      "keyframe_files": ["keyframes/kf_0023.png", "keyframes/kf_0024.png", "keyframes/kf_0025.png", "keyframes/kf_0028.png"]
+    }
+  ]
+}

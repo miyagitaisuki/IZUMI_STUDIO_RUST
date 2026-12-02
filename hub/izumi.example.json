@@ -1,0 +1,64 @@
+{
+  "workspace": "D:/AI",
+  "python": "python",
+  "hub": {
+    "host": "127.0.0.1",
+    "port": 8700
+  },
+  "repos": {
+    "opencut": "D:/AI/OPENCUT",
+    "imeji": "D:/AI/IMEJI",
+    "textts": "D:/AI/textts",
+    "demix": "D:/AI/demix",
+    "line_cut": "D:/AI/line_cut"
+  },
+  "services": {
+    "textts": {
+      "python": "D:/AI/textts/.venv/Scripts/python.exe"
+    },
+    "lesson_jobs": {
+      "env": {
+        "OPENCUT_TAGGER_PYTHON": "C:/Python310/python.exe"
+      }
+    },
+    "qbank": {
+      "enabled": true
+    }
+  },
+  "mcp": {
+    "deny": [
+      "*publish*",
+      "*upload*"
+    ],
+    "profiles": {
+      "video": {
+        "services": [
+          "opencut",
+          "textts",
+          "imeji",
+          "qbank"
+        ],
+        "allow": {
+          "qbank": [
+            "list_*",
+            "get_*",
+            "find_*",
+            "bank_stats"
+          ]
+        }
+      }
+    }
+  },
+  "logs": {
+    "max_mb": 10,
+    "keep": 5
+  },
+  "limits": {
+    "jobs_total": 2000,
+    "overview_ms": 300,
+    "mcp_tools": 120,
+    "git_mb": 1024,
+    "data_gb": 200,
+    "disk_free_pct": 15
+  }
+}

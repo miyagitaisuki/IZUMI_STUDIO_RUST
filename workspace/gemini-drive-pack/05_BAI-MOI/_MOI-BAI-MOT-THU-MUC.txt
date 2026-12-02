@@ -1,0 +1,1 @@
+﻿Mỗi bài mới: thư mục <ten-bai>/ chứa y-tuong.md, storyboard.json, <ten>.script.vi.txt, make_visuals.py, doi-chieu.md. Lỗi gate dán vào loi-gate.md.

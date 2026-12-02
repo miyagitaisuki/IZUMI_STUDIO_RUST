@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+cache/
+output/
+*.part
+gui/node_modules/
+gui/dist/
+recordings/
+gui/release/
+gui/python-runtime/
+.vite/

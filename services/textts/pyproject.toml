@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "textts"
+version = "0.1.0"
+description = "Japanese TTS, AivisSpeech bridge, LUFS audio normalization, and pronunciation QC service."
+readme = "README.md"
+requires-python = ">=3.10"
+# Independent manifest: keeps numpy<2.0.0 for pyopenjtalk/pyloudnorm without blocking imeji_v2 CUDA/PyTorch upgrades.
+# Run `uv lock` inside `services/textts/` on Windows to pin platform wheels.
+dependencies = [
+    "pydub>=0.25.1",
+    "numpy>=1.24,<2.0.0",
+    "pyloudnorm>=0.1.1",
+    "audioop-lts>=0.2.1; python_version >= '3.13'",
+    "pydantic>=2.0",
+    "tenacity>=8.2",
+    "pyyaml>=6.0",
+    "pyopenjtalk>=0.4.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0",
+    "httpx>=0.27.0",
+    "aiohttp>=3.9",
+    "faster-whisper>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.uv]
+package = false

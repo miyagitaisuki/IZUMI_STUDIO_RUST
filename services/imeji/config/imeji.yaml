@@ -1,0 +1,86 @@
+# IMEJI v2 — Headless Local Asset Generation Engine Configuration
+# Target Primary Hardware: AMD Radeon RX 6600 8GB | Intel i5-11400F | 16GB RAM | Windows 10/11
+
+server:
+  host: "127.0.0.1"
+  port: 8002
+  uvicorn_workers: 1         # HARD REQUIREMENT: >1 worker breaks in-process VRAMManager & JobScheduler
+  mount_in_v1: false         # Reserved opt-in flag (v2 runs standalone on port 8002, v1 untouched)
+
+hardware:
+  profile: "rx6600_8gb_windows"
+  vram_budget_mb: 7400
+  ram_soft_limit_mb: 12000
+  idle_unload_ttl_sec: 120
+  audio_device: "auto"       # Windows: directml -> cpu fallback (Linux: cuda/rocm -> cpu)
+  audio_dtype: "auto"        # auto (fp16 on GPU with automatic cpu/fp32 fallback), float16, or float32
+  rocm_hsa_override_gfx: "10.3.0"
+  miopen_cache_dir: "assets/cache/miopen"
+
+scheduler:
+  max_queue_size: 50
+  gpu_workers: 1
+  cpu_postprocess_workers: 2
+  transient_retries: 1
+
+storage:
+  assets_root: "assets"
+  db_path: "assets/metadata/imeji_v2.db"
+  cache_max_mb: 2048
+  cache_raw_intermediates: false   # Off by default to avoid doubling SSD usage; enable only for re-postprocess debugging
+  semantic_reuse_default: false
+  semantic_threshold: 0.90
+
+providers:
+  default_image: "sd_cpp_vulkan"
+  default_sfx: "audioldm2_local"
+  default_music: "acestep_vulkan"
+  sd_cpp_vulkan:
+    mode: "server"           # "server" (persistent sd-server.exe) or "cli" (sd-cli.exe)
+    server_binary: "tools/sd_cpp/sd-server.exe"
+    cli_binary: "tools/sd_cpp/sd-cli.exe"
+    listen_port: 8188
+    startup_timeout_sec: 60
+    request_timeout_sec: 120
+    models_dir: "models/image"
+    loras_dir: "models/loras"
+    models:
+      sd15_fp16: "dreamshaper_8.safetensors"
+      sd15_base: "v1-5-pruned-emaonly.safetensors"
+      sdxl_turbo: "sdxl_turbo_q8_0.gguf"
+      flux_schnell_q4: "flux1-schnell-q4_k_s.gguf"
+      illustrious_xl: "Illustrious-XL-v1.1.safetensors"   # base của LoRA nhân vật (char_*)
+    model_vram_mb:
+      sd15_fp16: 2600
+      sd15_base: 4400
+      sdxl_turbo: 6400
+      flux_schnell_q4: 7200
+      illustrious_xl: 7600
+  acestep_vulkan:
+    server_binary: "tools/acestep_cpp/ace-server.exe"
+    models_dir: "models/acestep"
+    adapters_dir: "models/acestep_adapters"
+    device: "Vulkan0"        # Vulkan0 (RX 6600), CUDA0, MTL0, CPU, or "" (auto)
+    listen_port: 8189
+    keep_loaded: false       # STRICT mode: 1 GPU module resident at a time (~2.5-3.5 GB peak VRAM on RX 6600)
+    vae_chunk: 1024
+    vae_overlap: 64
+    lm_model: "acestep-5Hz-lm-1.7B-Q8_0.gguf"
+    synth_model: "acestep-v15-turbo-Q8_0.gguf"
+    use_cot_caption: false
+    inference_steps: 8       # turbo DiT = 8 steps
+    guidance_scale: 1.0
+    shift: 3.0
+    vram_estimate_mb: 3600
+    startup_timeout_sec: 60
+    request_timeout_sec: 180
+  audio_local:               # Optional PyTorch worker (only needed for audioldm2_local AI SFX or legacy musicgen_small)
+    python_exe: ".venv-audio/Scripts/python.exe"
+    hf_cache_dir: "models/audio"
+    musicgen_model: "facebook/musicgen-small"
+    audioldm2_model: "cvssp/audioldm2"
+    musicgen_max_tokens: 1200
+    audioldm2_max_sec: 10.0
+    low_cpu_mem_usage: true
+    startup_timeout_sec: 120
+    request_timeout_sec: 180

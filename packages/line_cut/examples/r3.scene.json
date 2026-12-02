@@ -1,0 +1,8 @@
+{
+  "format": "landscape",
+  "fps": 30,
+  "seconds": 1,
+  "inks": [
+    { "type": "write", "text": "Chữ Việt và 日本語", "cue": 0, "duration": 0.5, "x": 0.1, "y": 0.36, "size": 0.14, "style": { "tool": "pen", "seed": 3 } }
+  ]
+}

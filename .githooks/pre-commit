@@ -1,0 +1,4 @@
+#!/bin/sh
+# Block commits that leave an asset half-wired (must stay executable: mode 100755). Enable once per clone: git config core.hooksPath .githooks
+cd "$(git rev-parse --show-toplevel)/apps/opencut" || exit 1
+PYTHONUTF8=1 exec python scripts/test_assets.py

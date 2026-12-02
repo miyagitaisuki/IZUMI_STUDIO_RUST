@@ -1,0 +1,28 @@
+【Minna no Nihongo】第20課 普通形・親しい会話（どうするの？） | Tiếng Nhật cho người Việt
+
+Xin chào các bạn, mình là cô giáo Izumi.
+Trong bài này, cùng hai bạn Fumi và Hana, chúng ta sẽ học cách đổi sang thể thường (普通形) cho động từ, tính từ い/な và danh từ, nắm quy tắc trò chuyện thân mật như người Nhật (bỏ 「か」 và 「だ」 khi hỏi, trả lời 「うん／ううん」, lược trợ từ, 「〜けど」, 「〜の？」) và biết cách chọn đúng đối tượng giao tiếp, kết hợp luyện Hội thoại 3 bước (Nghe trọn vẹn → Nhắc lại → Đóng vai) và 3 câu trắc nghiệm JLPT N5.
+
+Video được giảng hoàn toàn bằng tiếng Nhật, có phụ đề và lời dịch tiếng Việt, để các bạn vừa nghe vừa hiểu dần cách người Nhật nói.
+
+Cách học hiệu quả:
+- Đọc to theo ở phần Luyện hội thoại Bước 2 (Nhắc lại) để luyện ngữ điệu lên giọng ở câu hỏi thân mật, và tự trả lời trong 5 giây ở Bước 3 (Đóng vai).
+- Dừng video khi có phần luyện tập trắc nghiệm và tự chọn đáp án trước khi xem giải thích.
+- Thử tự viết 2 câu kể kế hoạch cuối tuần hoặc kỳ nghỉ bằng thể thường (普通形) dưới phần bình luận nhé.
+
+Dự án: dạy tiếng Nhật bằng tiếng Nhật cho người Việt (OpenCut IMEJI).
+Nếu bạn thấy bài học hữu ích, hãy đăng ký kênh để xem các bài tiếp theo nhé.
+
+――― Những việc không nên làm ―――
+- Không tự ý dùng thể thường (タメ口) với thầy cô, tiền bối, người lớn tuổi hoặc người mới gặp lần đầu (chỉ chuyển sang thể thường khi người trên cho phép 「タメ口でいいよ」).
+- Không gắn nhầm 「だ」 sau tính từ đuôi い (ví dụ 「高いだ」 ❌) hoặc giữ 「だ」 trong câu hỏi thân mật (ví dụ 「暇だ？」 ❌ → phải nói 「暇？」 ⭕).
+- Không bỏ qua phần hội thoại 3 bước và phần luyện tập; đây là phần giúp bạn phản xạ nhanh nhất.
+- Không tải lại, cắt ghép, đăng lại hoặc bán lại video dưới bất kỳ hình thức nào khi chưa được phép.
+- Không dùng nội dung bài giảng cho mục đích thương mại hoặc đăng lên kênh khác dưới tên của mình.
+- Không sao chép hình ảnh, nhân vật cô Izumi hoặc nhạc nền ra khỏi bối cảnh bài học.
+
+――― Giấy phép và ghi công ―――
+- Nhạc nền: Track nhạc không lời từ kho BGM chính thức OpenCut IMEJI (Google Lyria).
+- Âm thanh hiệu ứng (chuông chương, tiếng chuyển cảnh, SFX): Giấy phép CC0 1.0 (phạm vi công cộng), tạo riêng cho dự án.
+- Mã nguồn dự án: Giấy phép MIT (xem file LICENSE trong repo).
+- Nhân vật cô Izumi, hình minh họa và sprite: thuộc về tác giả dự án; không sử dụng lại khi chưa được phép.

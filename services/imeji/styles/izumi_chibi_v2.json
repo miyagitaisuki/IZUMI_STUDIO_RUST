@@ -1,0 +1,10 @@
+{
+  "id": "izumi_chibi_v2",
+  "version": 2,
+  "description": "Izumi visual novel / chibi sprite preset for 1432x2000 character outfits and expressions",
+  "default_aspect_ratio": "1432x2000",
+  "supported_ratios": ["1432x2000", "1:1"],
+  "prompt_prefix": "Chibi anime visual novel character sprite (3.5-head-tall body ratio), thin dark-brown lineart, soft cheek blush, clean cel shading, strictly matching reference face, hair, and proportions, solid pure chroma green (#00FF00) background with zero white gaps in hair",
+  "negative_prompt": "realistic proportions, tall anime body, background scenery, white background holes, props blocking face, cropped head, cropped shoes, multiple characters, text, watermark",
+  "background_mode": "chroma_green"
+}

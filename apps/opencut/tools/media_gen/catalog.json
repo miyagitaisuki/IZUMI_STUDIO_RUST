@@ -1,0 +1,97 @@
+{
+  "bgm": [
+    {
+      "id": "upbeat_school_lively",
+      "model": "lyria-3.5",
+      "mood": "upbeat_lively_long",
+      "filename": "lyria_upbeat_school_lively.mp3",
+      "prompt": "Cheerful, lively, upbeat instrumental background music inspired by Japanese slice-of-life anime, bright bouncy piano, crisp strummed acoustic guitar, playful marimba and glockenspiel accents, light energetic pop drums and warm bass, sunny morning energy, clean mix leaving midrange clear for voiceover, instrumental only, no vocals, no singing, no lyrics."
+    },
+    {
+      "id": "vn_school_afternoon",
+      "model": "lyria-3.5",
+      "mood": "visual_novel_school_long",
+      "filename": "lyria_vn_school_afternoon.mp3",
+      "prompt": "Japanese high school visual novel everyday background music, warm expressive upright piano melody, gentle acoustic guitar strumming, delicate celesta and bell chimes, soft supportive strings, light steady tambourine and soft snare brush groove, bright nostalgic sunlit classroom atmosphere, clean uncluttered mix for narration, instrumental only, no vocals, no singing, no lyrics."
+    },
+    {
+      "id": "vn_school_clubroom",
+      "model": "lyria-3.5",
+      "mood": "visual_novel_clubroom_long",
+      "filename": "lyria_vn_school_clubroom.mp3",
+      "prompt": "Cozy cheerful Japanese school visual novel clubroom BGM, light playful electric piano and acoustic guitar duet, soft pizzicato strings, warm upright bass, gentle shaker rhythm, friendly after-school conversation atmosphere, clean mix for voiceover, instrumental only, no vocals, no singing."
+    },
+    {
+      "id": "upbeat_quiz_30s",
+      "model": "lyria-3-clip-preview",
+      "mood": "upbeat_quiz_shorts_30s",
+      "filename": "lyria_upbeat_quiz_30s.mp3",
+      "prompt": "Lively cheerful Japanese school quiz instrumental loop, bright bouncy piano, crisp marimba, snappy light pop percussion, playful upbeat energy for short-form video, 116 BPM, clean mix, instrumental only, no vocals, no singing."
+    },
+    {
+      "id": "vn_school_shorts_30s",
+      "model": "lyria-3-clip-preview",
+      "mood": "visual_novel_shorts_30s",
+      "filename": "lyria_vn_school_shorts_30s.mp3",
+      "prompt": "Bright Japanese school visual novel 30-second instrumental loop, sparkling piano chords, gentle acoustic guitar, soft glockenspiel, light cheerful beat, sunny campus vibe, instrumental only, no vocals."
+    },
+    {
+      "id": "energetic_hook_30s",
+      "model": "lyria-3-clip-preview",
+      "mood": "lively_hook_intro_30s",
+      "filename": "lyria_energetic_hook_30s.mp3",
+      "prompt": "Fresh lively J-pop anime-style instrumental intro track, bright piano riff, shimmering synth bells, crisp clap groove, joyful energetic lesson opening vibe, 120 BPM, instrumental only, no vocals, no lyrics."
+    }
+  ],
+  "video": [
+    {
+      "id": "hook_tokyo_morning_commute",
+      "kind": "hooks",
+      "duration": 4,
+      "topic": "commute_time_n5",
+      "prompt": "Cinematic smooth tracking shot of a sunny Tokyo train station platform in the morning, commuters walking past sleek Japanese commuter train, warm golden morning sunlight, crisp realistic photography, no text or subtitles on screen."
+    },
+    {
+      "id": "hook_izakaya_lanterns",
+      "kind": "hooks",
+      "duration": 4,
+      "topic": "food_ordering_n5",
+      "prompt": "Warm cinematic evening shot of a cozy traditional Japanese street alley with glowing paper lanterns and wooden izakaya storefronts, gentle shallow depth of field, inviting atmosphere, realistic 4K film look, no text on screen."
+    },
+    {
+      "id": "hook_classroom_desk",
+      "kind": "hooks",
+      "duration": 4,
+      "topic": "study_grammar_n5_n4",
+      "prompt": "Slow smooth push-in shot on a clean sunlit wooden study desk in Japan with an open blank notebook, fountain pen, and a steaming ceramic cup of green tea, soft morning window light, calm aesthetic, no readable text."
+    },
+    {
+      "id": "broll_konbini_aisle",
+      "kind": "broll",
+      "duration": 6,
+      "topic": "shopping_counters_n5",
+      "prompt": "Smooth slow dolly shot moving along a bright clean Japanese convenience store aisle filled with colorful snacks, bottled green tea, and bento boxes, soft natural store lighting, realistic B-roll, no readable brand text."
+    },
+    {
+      "id": "broll_train_station_platform",
+      "kind": "broll",
+      "duration": 6,
+      "topic": "directions_travel_n5_n4",
+      "prompt": "Steady eye-level B-roll shot of a modern Japanese train arriving smoothly at an elevated urban station overlooking Tokyo buildings under clear blue sky, realistic motion, no text overlays."
+    },
+    {
+      "id": "broll_cafe_study",
+      "kind": "broll",
+      "duration": 6,
+      "topic": "daily_routine_n5",
+      "prompt": "Gentle handheld-stabilized B-roll shot inside a quiet minimalist Japanese cafe, warm wooden interior, sunlight streaming onto a table with iced coffee and notebook, peaceful study mood, no text on screen."
+    },
+    {
+      "id": "broll_ramen_shop",
+      "kind": "broll",
+      "duration": 6,
+      "topic": "restaurant_requests_n5_n4",
+      "prompt": "Close-up cinematic B-roll of steam rising gently from a freshly served bowl of rich Japanese ramen on a wooden counter, warm ambient restaurant lighting, appetizing realistic detail, no text on screen."
+    }
+  ]
+}

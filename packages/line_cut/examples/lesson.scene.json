@@ -1,0 +1,46 @@
+{
+  "format": "landscape",
+  "fps": 30,
+  "seconds": 6,
+  "inks": [
+    {
+      "type": "write",
+      "text": "Chữ Việt",
+      "cue": 0.2,
+      "x": 0.1,
+      "y": 0.3,
+      "size": 0.14,
+      "style": {
+        "tool": "chalk",
+        "seed": 3
+      },
+      "sound": true
+    },
+    {
+      "type": "kanji",
+      "text": "日",
+      "cue": 1.5,
+      "x": 0.1,
+      "y": 0.6,
+      "size": 0.2,
+      "furigana": "ひ",
+      "style": {
+        "tool": "pen",
+        "seed": 5
+      },
+      "sound": true
+    },
+    {
+      "type": "draw",
+      "svg": "arrow.svg",
+      "cue": 3,
+      "x": 0.5,
+      "y": 0.6,
+      "size": 0.25,
+      "style": {
+        "tool": "marker",
+        "seed": 7
+      }
+    }
+  ]
+}

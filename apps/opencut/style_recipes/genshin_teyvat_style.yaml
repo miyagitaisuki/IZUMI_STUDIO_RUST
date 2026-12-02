@@ -1,0 +1,17 @@
+recipe_id: genshin_teyvat_style
+pacing:
+  avg_scene_duration_sec: 2.6
+  max_static_duration_sec: 4.5
+  hook_energy: high
+visual_rules:
+  preferred_components:
+    - camera_viewfinder
+    - vertical_strip_portal
+    - magazine_collage_panel
+    - polaroid_snapshot_card
+  text_density_limit: medium
+  highlight_mechanism: halftone_tilted_card
+  outfit_switch_interval: 3
+audio_rhythm:
+  sfx_density: medium
+  bgm_energy: bright_summer_pop

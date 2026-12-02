@@ -1,0 +1,23 @@
+version: 1
+lesson: try-n2-48-52
+title: 'TRY! N2 第6課（48〜52）苦労した5年間 (1)'
+profile: grammar
+level: N2
+style_recipe: default
+outfit: izumi_casual
+preferred_components:
+- grammar
+- chalkboard
+- kaiwa
+annotation_rules:
+  focus_underline: pin_grammar_slot
+  red_circled: accent_primary_structure
+short_strategy: pinned_top
+pedagogy:
+  furigana: true
+  max_chars_per_line: 36
+  aivis_speed: 1.02
+  kaiwa_frequency: medium
+audio:
+  engine: aivis
+  speed_scale: 1.02

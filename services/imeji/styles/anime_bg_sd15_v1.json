@@ -1,0 +1,17 @@
+{
+  "id": "anime_bg_sd15_v1",
+  "version": 2,
+  "backend": "local_sd",
+  "description": "Local Stable Diffusion 1.5 (MeinaMix) + 2x Real-ESRGAN for 0-VND 16:9 clean pastel anime lesson backgrounds",
+  "sd_checkpoint": "meinamix_v12Final.safetensors",
+  "sd_sampler": "DPM++ 2M",
+  "sd_steps": 28,
+  "sd_cfg_scale": 7.5,
+  "upscale_scale": 2,
+  "upscale_model": "realesr-animevideov3",
+  "default_aspect_ratio": "16:9",
+  "supported_ratios": ["16:9", "4:3"],
+  "prompt_prefix": "clean pastel anime background illustration, masterpiece, best quality, intricate detailed scenery, soft warm sunlight beams, gentle golden hour pastel palette, crisp clean lineart, depth of field, cozy Japanese aesthetic, no humans, nobody",
+  "negative_prompt": "human, person, girl, boy, character, crowd, people, nsfw, photorealistic, 3d render, text, watermark, signature, ugly, blurry, deformed, plain, low detail, dark, gloomy",
+  "safe_center_crop": true
+}

@@ -1,0 +1,28 @@
+【TRY! N2】第6課（48〜52）苦労した5年間 (1) | Ngữ pháp & Hội thoại N2
+
+Xin chào các bạn, mình là cô giáo Izumi.
+Trong bài này, chúng ta sẽ học 5 mẫu ngữ pháp quan trọng đầu Bài 6 giáo trình TRY! N2 (mẫu 48 đến 52): 「〜ばかりに」「〜ことはない」「〜に比べて」「〜ものか／〜もんか」「〜というものだ」, qua các đoạn hội thoại tung hứng 3 nhân vật (Izumi, Fumi, Hana), độc thoại thực tế và phần luyện tập trắc nghiệm chuẩn N2.
+
+Video được giảng hoàn toàn bằng tiếng Nhật ở tốc độ tự nhiên N2, có phụ đề furigana và lời dịch tiếng Việt để các bạn vừa luyện nghe vừa nắm chắc sắc thái sử dụng trong giao tiếp thật.
+
+Cách học hiệu quả:
+- Đọc to theo cô và hai bạn Fumi, Hana sau mỗi câu để quen nhịp nói tự nhiên trình độ N2.
+- Dừng video khi có phần trắc nghiệm và thử thách giao tiếp cuối bài, tự trả lời trước khi xem đáp án.
+- Chú ý phân biệt sắc thái trang trọng hay thân mật (như 「〜もんか」 và 「〜ことはない」) để dùng đúng đối tượng giao tiếp.
+
+Dự án: dạy tiếng Nhật bằng tiếng Nhật cho người Việt (OpenCut IMEJI).
+Nếu bạn thấy bài học hữu ích, hãy đăng ký kênh để xem các bài tiếp theo nhé.
+
+――― Những việc không nên làm ―――
+- Không dùng 「〜ばかりに」 cho kết quả tích cực, tốt đẹp (khi muốn nói kết quả tốt hãy dùng 「〜おかげで」).
+- Không dùng 「〜もんか」 hay 「〜ことはない」 với cấp trên, thầy cô vì dễ gây cảm giác thất lễ hoặc lên lớp.
+- Không bỏ qua phần luyện tập và phần đọc theo; đây là phần giúp bạn phản xạ nhanh nhất.
+- Không tải lại, cắt ghép, đăng lại hoặc bán lại video dưới bất kỳ hình thức nào khi chưa được phép.
+- Không dùng nội dung bài giảng cho mục đích thương mại hoặc đăng lên kênh khác dưới tên của mình.
+- Không sao chép hình ảnh, nhân vật cô Izumi hoặc nhạc nền ra khỏi bối cảnh bài học.
+
+――― Giấy phép và ghi công ―――
+- Nhạc nền: Track nhạc không lời từ kho BGM chính thức OpenCut IMEJI (Google Lyria).
+- Âm thanh hiệu ứng (chuông chương, tiếng chuyển cảnh, SFX): Giấy phép CC0 1.0 (phạm vi công cộng), tạo riêng cho dự án.
+- Mã nguồn dự án: Giấy phép MIT (xem file LICENSE trong repo).
+- Nhân vật cô Izumi, hình minh họa và sprite: thuộc về tác giả dự án; không sử dụng lại khi chưa được phép.

@@ -1,0 +1,17 @@
+recipe_id: fast_kenji_style
+pacing:
+  avg_scene_duration_sec: 3.2
+  max_static_duration_sec: 4.5
+  hook_energy: high
+visual_rules:
+  preferred_components:
+    - title
+    - compare
+    - chalk
+    - cards
+  text_density_limit: low
+  highlight_mechanism: line_cut
+  outfit_switch_interval: 4
+audio_rhythm:
+  sfx_density: high
+  bgm_energy: upbeat

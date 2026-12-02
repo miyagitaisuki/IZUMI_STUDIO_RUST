@@ -1,0 +1,9 @@
+{
+  "format": "landscape",
+  "fps": 30,
+  "seconds": 6,
+  "inks": [
+    { "type": "write", "text": "今日から学校はお休みになる。遊びたいだけ遊んで", "cue": 0.2, "x": 0.05, "y": 0.4, "size": 0.06, "style": { "tool": "chalk", "seed": 11 } },
+    { "type": "write", "text": "Từ hôm nay trường được nghỉ. Chơi thoải thích", "cue": 2.0, "x": 0.05, "y": 0.6, "size": 0.06, "style": { "tool": "chalk", "seed": 12 } }
+  ]
+}

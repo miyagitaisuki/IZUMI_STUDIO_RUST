@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+members = [
+  'apps/cli',
+  'crates/*',
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+opencut-media = { path = "crates/media" }
+opencut-project = { path = "crates/project" }
+opencut-render = { path = "crates/render" }

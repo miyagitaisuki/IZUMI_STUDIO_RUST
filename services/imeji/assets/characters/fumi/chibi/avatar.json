@@ -1,0 +1,13 @@
+{
+  "name": "Fumi",
+  "size": [
+    1024,
+    1024
+  ],
+  "poses": {
+    "neutral_smile": "neutral_smile.png",
+    "thinking": "thinking.png",
+    "surprised": "surprised.png",
+    "happy_cheer": "happy_cheer.png"
+  }
+}

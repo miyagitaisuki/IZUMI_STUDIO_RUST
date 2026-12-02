@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "imeji": {
+      "command": "python",
+      "args": [
+        "-m",
+        "imeji.mcp_server"
+      ],
+      "env": {
+        "PYTHONPATH": "D:\\AI\\izumi-studio\\services\\imeji",
+        "IMEJI_BASE_DIR": "D:\\AI\\izumi-studio\\services\\imeji",
+        "IMEJI_V2_URL": "http://127.0.0.1:8002",
+        "IMEJI_V2_URL": "http://127.0.0.1:8002"
+      }
+    }
+  }
+}

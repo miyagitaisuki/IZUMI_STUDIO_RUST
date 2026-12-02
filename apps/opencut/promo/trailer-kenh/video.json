@@ -1,0 +1,108 @@
+{
+  "art": "illustrations/character_art/trailer",
+  "music": { "file": "assets/audio/bgm/lyria_upbeat_school_lively.mp3", "db": -7 },
+  "people": {
+    "izumi": { "kanji": "泉{いずみ}", "romaji": "IZUMI", "role": "Cô giáo", "accent": "#f472b6", "voice": "1431611904" },
+    "fumi": { "kanji": "文{ふみ}", "romaji": "FUMI", "role": "Đàn anh công sở", "accent": "#60a5fa", "voice": "606865152" },
+    "hana": { "kanji": "花音{はな}", "romaji": "HANA", "role": "Hậu bối", "accent": "#fb923c", "voice": "1325133120" }
+  },
+  "shots": [
+    {
+      "type": "art", "id": "01-mo", "seconds": 8, "file": "trio_library.jpg", "face": [0.42, 0.65], "seed": "mo", "leak": 0.45, "review": [1.5, 6],
+      "camera": [
+        { "t": 0, "x": 0.42, "y": 0.62, "s": 2.45 },
+        { "t": 2.2, "x": 0.42, "y": 0.62, "s": 2.25 },
+        { "t": 4.4, "x": 0.5, "y": 0.5, "s": 1 },
+        { "t": 8, "x": 0.5, "y": 0.48, "s": 1.07 }
+      ],
+      "text": { "kind": "title-bottom", "at": 4.4, "title": "Ba người bạn học tiếng Nhật", "sub": "IZUMI · FUMI · HANA" }
+    },
+    {
+      "type": "art", "id": "02-izumi-lop", "seconds": 8, "file": "izumi_classroom_board.png", "face": [0.41, 0.28], "seed": "izumi-1", "leak": 0.4, "review": [1.6, 6.4],
+      "camera": [
+        { "t": 0, "x": 0.41, "y": 0.3, "s": 2.5 },
+        { "t": 2.6, "x": 0.41, "y": 0.3, "s": 2.3 },
+        { "t": 4.8, "x": 0.5, "y": 0.5, "s": 1 },
+        { "t": 8, "x": 0.48, "y": 0.46, "s": 1.07 }
+      ],
+      "text": { "kind": "name", "who": "izumi", "at": 4.2, "corner": ["right", "bottom"] }
+    },
+    {
+      "type": "art", "id": "03-izumi-thu-phap", "seconds": 8, "file": "izumi_calligraphy.jpg", "face": [0.53, 0.25], "seed": "izumi-2", "review": [3.8, 7.2],
+      "camera": [
+        { "t": 0, "x": 0.4, "y": 0.76, "s": 2.1 },
+        { "t": 1.4, "x": 0.4, "y": 0.76, "s": 2.05 },
+        { "t": 3.4, "x": 0.53, "y": 0.28, "s": 2.5 },
+        { "t": 4.8, "x": 0.53, "y": 0.28, "s": 2.35 },
+        { "t": 6.6, "x": 0.5, "y": 0.5, "s": 1 },
+        { "t": 8, "x": 0.5, "y": 0.48, "s": 1.03 }
+      ],
+      "text": { "kind": "trait", "who": "izumi", "at": 5.8, "corner": ["left", "top"], "big": "Chu đáo, kiên nhẫn", "small": "Ngữ pháp · luyện đề JLPT · sửa lỗi" }
+    },
+    {
+      "type": "quote", "id": "04-izumi-cau", "seconds": 8, "who": "izumi", "back": "izumi_calligraphy.jpg", "cutout": "izumi_fullbody.png", "review": [1.2, 5],
+      "jp": "「分{わ}かるまで、何度{なんど}でも一緒{いっしょ}に練習{れんしゅう}しましょう！」",
+      "vi": "Mình cùng luyện đến khi thật hiểu mới thôi nhé!"
+    },
+    {
+      "type": "art", "id": "05-fumi-kiem-dao", "seconds": 11, "file": "fumi_kendo.jpg", "face": [0.48, 0.24], "seed": "fumi-1", "leak": 0.35, "cuts": [1.3], "review": [4.4, 9],
+      "camera": [
+        { "t": 0, "x": 0.76, "y": 0.36, "s": 2.3 },
+        { "t": 1.3, "x": 0.62, "y": 0.55, "s": 2.3, "cut": true },
+        { "t": 2.2, "x": 0.62, "y": 0.55, "s": 2.3 },
+        { "t": 3.6, "x": 0.48, "y": 0.26, "s": 2.65 },
+        { "t": 5.8, "x": 0.48, "y": 0.26, "s": 2.45 },
+        { "t": 7.8, "x": 0.5, "y": 0.5, "s": 1 },
+        { "t": 11, "x": 0.5, "y": 0.46, "s": 1.07 }
+      ],
+      "text": { "kind": "name", "who": "fumi", "at": 7.2, "corner": ["left", "bottom"], "more": "Tiếng Nhật công sở · kính ngữ · email" }
+    },
+    {
+      "type": "quote", "id": "06-fumi-cau", "seconds": 11, "who": "fumi", "back": "fumi_kendo.jpg", "cutout": "fumi_fullbody.png", "review": [1.2, 5],
+      "jp": "「相手{あいて}への気遣{きづか}いが、いい仕事{しごと}を作{つく}るんだ。」",
+      "vi": "Biết nghĩ cho người đối diện thì công việc mới tốt."
+    },
+    {
+      "type": "art", "id": "07-hana-chieu", "seconds": 7, "file": "hana_sunset_walk.jpg", "face": [0.48, 0.37], "seed": "hana-1", "leak": 0.45, "review": [1.5, 5.5],
+      "camera": [
+        { "t": 0, "x": 0.48, "y": 0.36, "s": 2.2 },
+        { "t": 2.4, "x": 0.48, "y": 0.36, "s": 2.0 },
+        { "t": 4.2, "x": 0.5, "y": 0.5, "s": 1 },
+        { "t": 7, "x": 0.48, "y": 0.46, "s": 1.07 }
+      ],
+      "text": { "kind": "name", "who": "hana", "at": 3.6, "corner": ["right", "bottom"], "more": "Hội thoại đời sống" }
+    },
+    {
+      "type": "art", "id": "08-hana-ngu-quen", "seconds": 7, "file": "hana_library_nap.jpg", "face": [0.46, 0.47], "seed": "hana-2", "review": [1.5, 5.8],
+      "camera": [
+        { "t": 0, "x": 0.46, "y": 0.47, "s": 2.5 },
+        { "t": 3, "x": 0.46, "y": 0.47, "s": 2.3 },
+        { "t": 5, "x": 0.5, "y": 0.5, "s": 1 },
+        { "t": 7, "x": 0.5, "y": 0.48, "s": 1.04 }
+      ],
+      "text": { "kind": "trait", "who": "hana", "at": 4.6, "corner": ["right", "bottom"], "big": "Đôi lúc hậu đậu", "small": "Vướng đúng những chỗ bạn hay vướng" }
+    },
+    {
+      "type": "quote", "id": "09-hana-cau", "seconds": 8, "who": "hana", "back": "hana_sunset_walk.jpg", "cutout": "hana_fullbody.png", "review": [1.2, 5],
+      "jp": "「間違{まちが}えても大丈夫{だいじょうぶ}！一歩{いっぽ}ずつ上手{じょうず}になろう！」",
+      "vi": "Sai một chút cũng không sao, mình giỏi lên từng bước nhé!"
+    },
+    {
+      "type": "art", "id": "10-ket", "seconds": 14, "file": "trio_festival.jpg", "face": [[0, 0.34, 0.25], [1.2, 0.66, 0.24], [2.4, 0.5, 0.34]], "seed": "ket", "cuts": [1.2, 2.4], "endScreen": true, "review": [0.8, 10],
+      "camera": [
+        { "t": 0, "x": 0.34, "y": 0.27, "s": 2.8 },
+        { "t": 1.2, "x": 0.66, "y": 0.26, "s": 2.8, "cut": true },
+        { "t": 2.4, "x": 0.5, "y": 0.35, "s": 2.8, "cut": true },
+        { "t": 3.6, "x": 0.5, "y": 0.35, "s": 2.65 },
+        { "t": 5.8, "x": 0.5, "y": 0.5, "s": 1 },
+        { "t": 14, "x": 0.5, "y": 0.46, "s": 1.05 }
+      ],
+      "text": { "kind": "title-top", "at": 5.8, "title": "Học cùng tụi mình nhé!", "channel": "Tiếng Nhật cùng cô Izumi" },
+      "chibi": {
+        "at": 7.4,
+        "caption": "Trong bài học, tụi mình thế này",
+        "sprites": ["cast/fumi/fumi_office/O01_happy.png", "izumi-vn/izumi_teacher/O01_clap.png", "cast/hana/hana_office/O01_happy.png"]
+      }
+    }
+  ]
+}

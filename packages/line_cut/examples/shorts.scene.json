@@ -1,0 +1,9 @@
+{
+  "format": "shorts",
+  "fps": 30,
+  "seconds": 4,
+  "inks": [
+    { "type": "write", "text": "Bài học", "cue": 0.2, "x": 0.1, "y": 0.4, "size": 0.06, "style": { "tool": "chalk", "seed": 2 } },
+    { "type": "mark", "kind": "underline", "target": { "x": 0.1, "y": 0.4, "w": 0.6, "h": 0.06 }, "cue": 1.5, "style": { "tool": "marker", "preset": "chalk-yellow" } }
+  ]
+}

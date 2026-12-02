@@ -1,0 +1,14 @@
+pydub>=0.25.1
+numpy>=1.24,<2.0.0
+pyloudnorm>=0.1.1   # chuẩn hóa LUFS (core/audio.py)
+audioop-lts>=0.2.1; python_version >= "3.13"
+pydantic>=2.0
+tenacity>=8.2
+pyyaml>=6.0
+pyopenjtalk>=0.4.0   # gợi ý cách đọc kanji (MIT, offline)
+pytest>=8.0
+fastapi>=0.110.0
+uvicorn>=0.28.0
+httpx>=0.27.0
+aiohttp>=3.9
+faster-whisper>=1.0   # tự kiểm tra phát âm (core/qc.py); mô hình ~460 MB tải lần đầu dùng

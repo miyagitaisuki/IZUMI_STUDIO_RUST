@@ -1,0 +1,147 @@
+{
+  "character": "izumi",
+  "version": "2.0.0",
+  "canvas": {
+    "width": 1432,
+    "height": 2000,
+    "foot_anchor_y": 1980
+  },
+  "layer_order": [
+    "body",
+    "outfit",
+    "eyes",
+    "eyebrows",
+    "mouth"
+  ],
+  "slots": {
+    "body": {
+      "description": "Blank-face base bodies across outfits and gestures (1432x2000)",
+      "anchor": [
+        0,
+        0
+      ],
+      "size": [
+        1432,
+        2000
+      ],
+      "variants": [
+        "default",
+        "beach",
+        "school",
+        "tradition",
+        "teacher_pointing",
+        "teacher_clap",
+        "school_neutral",
+        "school_wave",
+        "winter_neutral",
+        "winter_cheer",
+        "casual_pointing",
+        "baito_welcome",
+        "tradition_bow",
+        "library_book",
+        "apron_cooking",
+        "bare_neutral",
+        "bare_pointing",
+        "bare_wave"
+      ]
+    },
+    "outfit": {
+      "description": "Optional separate outfit overlay (anchor [0,0], use 'none' when body already includes outfit)",
+      "anchor": [
+        0,
+        0
+      ],
+      "size": [
+        1432,
+        2000
+      ],
+      "variants": [
+        "none"
+      ]
+    },
+    "eyes": {
+      "description": "Anime blink and gaze states aligned to Izumi 1432x2000 3/4 head region",
+      "anchor": [
+        439,
+        468
+      ],
+      "size": [
+        500,
+        185
+      ],
+      "states": {
+        "open": "eyes/open.png",
+        "half": "eyes/half.png",
+        "closed": "eyes/closed.png",
+        "smile": "eyes/smile.png"
+      },
+      "blink_rule": {
+        "interval_ms_min": 2800,
+        "interval_ms_max": 5200,
+        "duration_ms": 140
+      }
+    },
+    "eyebrows": {
+      "description": "Anime expression eyebrow overlays aligned to Izumi 3/4 head",
+      "anchor": [
+        439,
+        385
+      ],
+      "size": [
+        500,
+        95
+      ],
+      "states": {
+        "neutral": "eyebrows/neutral.png",
+        "happy": "eyebrows/happy.png",
+        "thinking": "eyebrows/thinking.png",
+        "surprised": "eyebrows/surprised.png"
+      }
+    },
+    "mouth": {
+      "description": "Anime Japanese vowel visemes aligned to Izumi 3/4 mouth region",
+      "anchor": [
+        565,
+        645
+      ],
+      "size": [
+        190,
+        115
+      ],
+      "visemes": {
+        "closed": "mouth/closed.png",
+        "a": "mouth/a.png",
+        "i": "mouth/i.png",
+        "u": "mouth/u.png",
+        "e": "mouth/e.png",
+        "o": "mouth/o.png"
+      }
+    }
+  },
+  "body_offsets": {
+    "apron_cooking": [
+      2,
+      16
+    ],
+    "baito_welcome": [
+      18,
+      24
+    ],
+    "casual_pointing": [
+      12,
+      26
+    ],
+    "school_wave": [
+      -4,
+      8
+    ],
+    "tradition_bow": [
+      9,
+      18
+    ],
+    "winter_cheer": [
+      19,
+      -6
+    ]
+  }
+}

@@ -1,0 +1,575 @@
+{
+  "lesson_id": "try-n2-48-52",
+  "level": "N2",
+  "profile": "grammar",
+  "aspect": "16:9",
+  "style_recipe": "default",
+  "title": "TRY! N2 第{だい}6課{か}（48〜52）苦労{くろう}した5年間{ごねんかん} (1)",
+  "outfit": "izumi_casual",
+  "bgm": "lyria_vn_school_afternoon.mp3",
+  "intro": {
+    "title": "TRY! N2 第{だい}6課{か}（48〜52）",
+    "subtitle": "苦労{くろう}した5年間{ごねんかん} (1)｜Ngữ pháp & Hội thoại N2",
+    "text": "急{いそ}いで送{おく}ったばかりに…こんな後悔{こうかい}、日本語{にほんご}でどう言{い}うでしょうか？",
+    "translation": "'Chỉ tại vội vàng gửi đi mà...' — Nỗi hối tiếc và cách động viên bạn bè trong tiếng Nhật nói thế nào nhỉ?",
+    "video_bg": "scenes/intro/camera_moving_across_study_desk_b0533230.mp4"
+  },
+  "outro": {
+    "title": "Ôn tập nối tiếp 53〜59 nhé!",
+    "subtitle": "TRY! N2 Bài 6 phần (1) hoàn tất",
+    "text": "今日{きょう}の48番{ばん}から52番{ばん}、ぜひ会話{かいわ}で声{こえ}に出{だ}して使{つか}ってみてくださいね！",
+    "translation": "Hãy thử nói to và áp dụng ngay 5 mẫu ngữ pháp 48 đến 52 hôm nay vào hội thoại nhé!"
+  },
+  "short": "Làm 1 Short dọc quanh `s03_grammar_48` (`u06..u07`) và các câu ví dụ cốt lõi của mẫu 48 「〜ばかりに」: nối `start` từ tình huống gửi nhầm tin nhắn (`u02`), `grammar` chốt công thức `[普通形・なAな・Nな] + ばかりに` (Chỉ vì ~ mà kết quả xấu), kèm 2 ví dụ đối chiếu (`ゼロを多{おお}く打{う}ったばかりに…` và bẫy `合格{ごうかく}したばかりに ❌`).",
+  "general_notes": "Thống nhất 1 trang phục `izumi_casual` cho cô Izumi từ Intro, toàn bộ 28 cảnh đến Outro (sprite trong `izumi-vn/izumi_casual/`: cheer, clap, confident, dizzy, happy, listening, pointing, shy, smile, surprised, thinking, wave). Fumi dùng `cast/fumi/fumi_casual/`, Hana dùng `cast/hana/hana_casual/`. Cảnh cô Izumi giảng một mình (`s03`, `s05`, `s07`, `s13`, `s15`, `s16`, `s19`, `s22`, `s23`, `s25`, `s26`) chỉ hiện duy nhất cô Izumi, không chèn Fumi/Hana đứng sau. Cảnh `s24_dialogue_summary` (`dialogue`) tuyệt đối không hiện cô Izumi. Ngôn ngữ màn hình theo DESIGN.md 2.6: tiêu đề cảnh, phụ đề, giải thích (`explain`), ghi chú (`note`, `meaning`), nhãn cột so sánh dùng tiếng Việt (mẫu Nhật đặt trong 「」 kèm furigana); câu ví dụ, công thức, hội thoại, từ vựng và quiz giữ tiếng Nhật có furigana `漢字{かんじ}`. Chạy `4_build.py lessons/try-n2-48-52 --level N2` để giữ tốc độ đọc tự nhiên N2 (`1.0`).",
+  "script": "try-n2-48-52.script.vi.txt",
+  "scenes": [
+    {
+      "scene_id": "s01_title_hook",
+      "background": "scenes/background/modern_japanese_office_interior___072c8801.webp",
+      "main_component": "title_card",
+      "overlay": [
+        "impact_flash",
+        "sfx:impact_flash_hit"
+      ],
+      "text_lines": [
+        "Bài 6 (1): 48〜52"
+      ],
+      "notes": "Thẻ tiêu đề mở bài (`title_card` có badge='TRY! N2' <= 16 ký tự): title='Bài 6 (1): 48〜52', subtitle='Kể chuyện khó khăn & động viên bạn bè', badge='TRY! N2'. Mở màn tấu hài: Hana (3) hốt hoảng vì gửi nhầm tin nhắn cho trưởng phòng, Fumi (2) trêu lại ở `u01`. Đặt `accent='badge_sweat'` tại `u00`, `accent_duration=2.2`.",
+      "cue_start": 0,
+      "cue_end": 1,
+      "outfit": "izumi_casual",
+      "anchor": "u00..u01",
+      "accent": "badge_sweat",
+      "accent_anchor": "u00",
+      "accent_duration": 2.2
+    },
+    {
+      "scene_id": "s02_kaiwa_intro",
+      "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+      "main_component": "kaiwa",
+      "overlay": [
+        "sunbeam_diagonal",
+        "sfx:whoosh"
+      ],
+      "text_lines": [
+        "Tình huống mở bài: 3 nhân vật"
+      ],
+      "notes": "Bảng `kaiwa` 4 lượt (`u02..u05`): Hana than vội gửi nhầm (`〜ばかりに`, thề `〜もんか`), Fumi động viên không cần lo (`〜ことはない`), cô Izumi (1) xuất hiện ở `u04` cười nhận xét mới mấy câu đã dùng hết ngữ pháp Bài 6 và giới thiệu phạm vi 48〜52 học qua 3 tình huống mỗi mẫu. Đặt `accent='badge_aha'` tại `u04`, `accent_duration=2.4`.",
+      "cue_start": 2,
+      "cue_end": 5,
+      "outfit": "izumi_casual",
+      "anchor": "u02..u05",
+      "accent": "badge_aha",
+      "accent_anchor": "u04",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s03_grammar_48",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "main_component": "grammar",
+      "overlay": [
+        "god_ray",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "Mẫu 48: Chỉ vì ~ 「～ばかりに」"
+      ],
+      "notes": "Cảnh `grammar` (`god_ray` làm rõ công thức & sắc thái hối tiếc): title='Mẫu 48: Chỉ vì ~ (kết quả xấu)', parts=[('普通形{ふつうけい}', 'Thể thường', 'pink'), ('なAな／Nな', 'Danh/Tính na', 'sky'), ('ばかりに', 'Chỉ vì...', 'sun')], join='+', result=('悪{わる}い結果{けっか}', 'Hối tiếc đáng tiếc'), note='Nặng sắc thái hối tiếc hơn 「～せいで」.'. Đặt `accent='badge_sparkle'` tại `u07`, `accent_duration=2.4`.",
+      "cue_start": 6,
+      "cue_end": 7,
+      "outfit": "izumi_casual",
+      "anchor": "u06..u07",
+      "accent": "badge_sparkle",
+      "accent_anchor": "u07",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s04_vn_48_1",
+      "background": "scenes/background/cozy_japanese_cafe_interior_illu__66a2b50f.webp",
+      "main_component": "vn",
+      "overlay": [
+        "camera_viewfinder",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "Tình huống 1: Đặt nhầm 100 hộp sữa"
+      ],
+      "notes": "Cảnh `vn` + `board.kaiwa` Tình huống 1 mẫu 48 (5 câu hội thoại Fumi & Hana ở quán cà phê làm thêm + cô Izumi chốt cấu tạo ở `u14`). Gắn `danmaku` 3s tại `u10`: word='倉庫{そうこ}', meaning='Nhà kho' (tại `u09`) và word='三昧{ざんまい}', meaning='Thỏa thích / ngập tràn' (tại `u11`). Đặt `accent='badge_exclaim'` tại `u10`, `accent_duration=2.4`.",
+      "cue_start": 8,
+      "cue_end": 14,
+      "outfit": "izumi_casual",
+      "anchor": "u08..u14",
+      "accent": "badge_exclaim",
+      "accent_anchor": "u10",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s05_chalk_48_2",
+      "background": "scenes/background/school_library_background_illust__32b81220.webp",
+      "main_component": "chalkboard",
+      "overlay": [
+        "dust_particles",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "Tình huống 2: Bẫy kết quả tốt"
+      ],
+      "notes": "Bảng `chalkboard` (cô Izumi giảng + Hana hỏi bẫy tại `u19`): title='Mẫu 48: Tình huống 2 & Lưu ý', formula='寝坊{ねぼう}した[[ばかりに]]、聴解{ちょうかい}を逃{のが}した。', meaning='Chỉ vì ngủ quên mà lỡ mất phần nghe hiểu.', note='Cấm dùng cho kết quả tốt: 「合格{ごうかく}したばかりに」 ❌'. Gắn `danmaku` tại `u17`: word='聴解{ちょうかい}', meaning='Nghe hiểu'. Đặt `accent='stamp_ng'` tại `u20`, `accent_duration=2.4`.",
+      "cue_start": 15,
+      "cue_end": 20,
+      "outfit": "izumi_casual",
+      "anchor": "u15..u20",
+      "accent": "stamp_ng",
+      "accent_anchor": "u20",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s06_kaiwa_48_3",
+      "background": "scenes/background/rainy_japanese_street_illustration_45b6d544.webp",
+      "main_component": "kaiwa",
+      "overlay": [
+        "line_badge",
+        "sfx:whoosh"
+      ],
+      "text_lines": [
+        "Tình huống 3: Trời mưa hủy lịch chụp"
+      ],
+      "notes": "Bảng `kaiwa` Tình huống 3 mẫu 48 (Fumi & Hana than trời mưa bão hủy buổi chụp ảnh + cô chốt dạng văn viết 「～であるばかりに」 ở `u27`). Gắn `danmaku` tại `u22`: word='土砂降{どしゃぶ}り', meaning='Mưa như trút nước'. Đặt `accent='badge_sigh'` tại `u24`, `accent_duration=2.2`.",
+      "cue_start": 21,
+      "cue_end": 27,
+      "outfit": "izumi_casual",
+      "anchor": "u21..u27",
+      "accent": "badge_sigh",
+      "accent_anchor": "u24",
+      "accent_duration": 2.2
+    },
+    {
+      "scene_id": "s07_vn_49_intro",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "main_component": "vn",
+      "overlay": [
+        "white_flash",
+        "sfx:whoosh"
+      ],
+      "text_lines": [
+        "Mẫu 49: Không cần 「～ことはない」"
+      ],
+      "notes": "Cảnh `vn` + `board` giới thiệu mẫu 49 (cô Izumi nối từ mẫu 48: khi bạn buồn vì sai lầm, ta khuyên thế nào?). Hiện công thức `V辞書形{じしょけい} + [[ことはない／こともない]]` và nghĩa tiếng Việt 'Không cần thiết phải ~ / Không làm ~ cũng được'. Đặt `accent='badge_question'` tại `u28`, `accent_duration=2.2`.",
+      "cue_start": 28,
+      "cue_end": 29,
+      "outfit": "izumi_casual",
+      "anchor": "u28..u29",
+      "accent": "badge_question",
+      "accent_anchor": "u28",
+      "accent_duration": 2.2
+    },
+    {
+      "scene_id": "s08_kaiwa_49_1",
+      "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+      "main_component": "kaiwa",
+      "overlay": [
+        "bokeh_warm",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "Tình huống 1: Động viên trước giờ thi"
+      ],
+      "notes": "Bảng `kaiwa` Tình huống 1 mẫu 49 (Hana lo lắng trước buổi thuyết trình, Fumi động viên 「おびえることはない」「完璧{かんぺき}を目{め}指{ざ}すことはない」 + cô chốt cụm 「心配{しんぱい}することはない」 ở `u36`). Gắn `danmaku` tại `u32`: word='おびえる', meaning='Sợ hãi, run sợ'. Đặt `accent='badge_heart'` tại `u34`, `accent_duration=2.4`.",
+      "cue_start": 30,
+      "cue_end": 36,
+      "outfit": "izumi_casual",
+      "anchor": "u30..u36",
+      "accent": "badge_heart",
+      "accent_anchor": "u34",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s09_vn_49_2",
+      "background": "scenes/background/bg_japanese_bookstore.webp",
+      "main_component": "vn",
+      "overlay": [
+        "grid_notebook",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "Tình huống 2: Núi sách ở hiệu sách"
+      ],
+      "notes": "Cảnh `vn` + `board.kaiwa` Tình huống 2 mẫu 49 tại hiệu sách (Hana định mua cả kệ sách, Fumi khuyên 「そんなに買{か}うこともないよ」 + cô giảng sắc thái mềm mại hơn của 「～こともない」 tại `u42`). Gắn `danmaku` tại `u38`: word='山盛{やまも}り', meaning='Chất cao như núi'. Đặt `accent='badge_surprised'`? Không có `badge_surprised`, dùng `badge_exclaim` tại `u38`, `accent_duration=2.2`.",
+      "cue_start": 37,
+      "cue_end": 42,
+      "outfit": "izumi_casual",
+      "anchor": "u37..u42",
+      "accent": "badge_exclaim",
+      "accent_anchor": "u38",
+      "accent_duration": 2.2
+    },
+    {
+      "scene_id": "s10_compare_49_3",
+      "background": "scenes/background/modern_workspace_illustration_4e302e95.webp",
+      "main_component": "compare",
+      "overlay": [
+        "white_flash",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "Phân biệt 「ことはない」 vs 「なくてもいい」"
+      ],
+      "notes": "Bảng `compare` 2 cột (<= 3 mục/cột, KHÔNG phủ hạt): Cột trái title='「～ことはない」': 'Khuyên nhủ, động viên bạn bè', 'Sắc thái nhẹ nhàng, an ủi', 'Tránh nói với cấp trên'; Cột phải title='「～なくてもいい」': 'Cho phép, miễn nghĩa vụ', 'Khách quan, trung tính', 'Dùng được rộng hơn'. Tình huống 3 lời khuyên radio (`u44..u45`), Hana hỏi so sánh tại `u46`, cô chốt tại `u47..u48`. Đặt `accent='swap_arrows'` tại `u47`, `accent_duration=2.4`.",
+      "cue_start": 43,
+      "cue_end": 48,
+      "outfit": "izumi_casual",
+      "anchor": "u43..u48",
+      "accent": "swap_arrows",
+      "accent_anchor": "u47",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s11_grammar_50",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "main_component": "grammar",
+      "overlay": [
+        "next_stop_hud",
+        "sfx:whoosh"
+      ],
+      "text_lines": [
+        "Mẫu 50: So với ~ 「～に比{くら}べて」"
+      ],
+      "notes": "Cảnh `grammar` giới thiệu mẫu 50 (`next_stop_hud` báo hiệu sang mẫu 50): title='Mẫu 50: So sánh mức độ', parts=[('名詞{めいし}', 'Danh từ mốc', 'pink'), ('に比{くら}べて', 'So với...', 'sky')], join='+', result=('違{ちが}いを対比{たいひ}', 'So sánh chênh lệch'), note='Giống 「～より」 nhưng đối chiếu rõ 2 đối tượng hơn.'. Đặt `accent='badge_sparkle'` tại `u50`, `accent_duration=2.2`.",
+      "cue_start": 49,
+      "cue_end": 50,
+      "outfit": "izumi_casual",
+      "anchor": "u49..u50",
+      "accent": "badge_sparkle",
+      "accent_anchor": "u50",
+      "accent_duration": 2.2
+    },
+    {
+      "scene_id": "s12_kaiwa_50_1",
+      "background": "scenes/background/bg_school_hallway.webp",
+      "main_component": "kaiwa",
+      "overlay": [
+        "sunbeam_diagonal",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "Tình huống 1: Tiến bộ so với năm ngoái"
+      ],
+      "notes": "Bảng `kaiwa` Tình huống 1 mẫu 50 (Fumi khen Hana nghe tin tức giỏi lên so với năm ngoái, trêu lại chuyện xưa cứ 3 từ lại hỏi 1 lần khiến Hana dỗi nhẹ). Gắn `danmaku` tại `u53`: word='語彙{ごい}', meaning='Vốn từ vựng'; tại `u56`: word='上達{じょうたつ}', meaning='Tiến bộ, giỏi lên'. Đặt `accent='badge_shy'` tại `u55`, `accent_duration=2.2`.",
+      "cue_start": 51,
+      "cue_end": 57,
+      "outfit": "izumi_casual",
+      "anchor": "u51..u57",
+      "accent": "badge_shy",
+      "accent_anchor": "u55",
+      "accent_duration": 2.2
+    },
+    {
+      "scene_id": "s13_chart_50_2",
+      "background": "scenes/background/modern_japanese_office_lounge_il__884ba68c.webp",
+      "main_component": "chart",
+      "overlay": [
+        "bokeh_cool",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "Tình huống 2: Tokyo vs Địa phương"
+      ],
+      "notes": "Biểu đồ `chart` (`kind='bar'`) trực quan hóa Tình huống 2 mẫu 50 (cô Izumi thuyết minh so sánh Tokyo vs Quê nhà): 4 cột minh họa 'Tiền nhà Tokyo' (85), 'Tiền nhà Quê' (40), 'Tiện ích giao thông Tokyo' (95), 'Giao thông Quê' (45). Cô chốt dạng văn viết 「～に比べ」 ở `u62`. Gắn `danmaku` tại `u60`: word='充実{じゅうじつ}', meaning='Đầy đủ, phong phú'. Đặt `accent='star'` tại `u62`, `accent_duration=2.2`.",
+      "cue_start": 58,
+      "cue_end": 62,
+      "outfit": "izumi_casual",
+      "anchor": "u58..u62",
+      "accent": "star",
+      "accent_anchor": "u62",
+      "accent_duration": 2.2
+    },
+    {
+      "scene_id": "s14_compare_50_3",
+      "background": "scenes/background/bg_japanese_ramen_shop.webp",
+      "main_component": "compare",
+      "overlay": [
+        "line_badge",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "Phân biệt 「に比{くら}べて」 vs 「に対{たい}して」"
+      ],
+      "notes": "Bảng `compare` 2 cột (<= 3 mục/cột, KHÔNG phủ hạt): Tình huống 3 quán ramen mùa đông (`u64..u66`), Hana hỏi bẫy tại `u67`, cô phân biệt tại `u68..u69`. Cột trái title='「～に比{くら}べて」': 'So sánh mức độ hơn/kém', 'Đi với danh từ mốc so sánh', '例：去年{きょねん}に比べて暖{あたた}かい'; Cột phải title='「～に対{たい}して」': 'Đối lập hai mặt / hướng tới', 'Không nhất thiết so hơn kém', 'Tránh nhầm 「～によって」 (tùy theo)'. Đặt `accent='badge_aha'` tại `u68`, `accent_duration=2.4`.",
+      "cue_start": 63,
+      "cue_end": 69,
+      "outfit": "izumi_casual",
+      "anchor": "u63..u69",
+      "accent": "badge_aha",
+      "accent_anchor": "u68",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s15_vn_51_intro",
+      "background": "scenes/background/bg_school_rooftop.webp",
+      "main_component": "vn",
+      "overlay": [
+        "speedlines",
+        "sfx:anime_speed_whoosh"
+      ],
+      "text_lines": [
+        "Mẫu 51: Quyết không 「～ものか・もんか」"
+      ],
+      "notes": "Cảnh `vn` + `board` mở mẫu 51 (`speedlines` tạo khí thế mạnh mẽ): giới thiệu 「～ものか／～もんか」 — câu hỏi tu từ mang nghĩa quyết tâm 'quyết không!' hoặc bác bỏ 'làm gì có chuyện!'. Đặt `accent='badge_question'` tại `u70`, `accent_duration=2.2`.",
+      "cue_start": 70,
+      "cue_end": 71,
+      "outfit": "izumi_casual",
+      "anchor": "u70..u71",
+      "accent": "badge_question",
+      "accent_anchor": "u70",
+      "accent_duration": 2.2
+    },
+    {
+      "scene_id": "s16_chalk_51_1",
+      "background": "scenes/background/school_library_illustration_3735c31f.webp",
+      "main_component": "chalkboard",
+      "overlay": [
+        "dust_particles",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "Tình huống 1: Quyết tâm thi thử N2"
+      ],
+      "notes": "Bảng `chalkboard` Tình huống 1 mẫu 51 (độc thoại khí thế trước kỳ thi thử `u72..u75`, cô chốt công thức ở `u76..u77`): formula='Vる・いA / なAな・Nな ＋ [[ものか／もんか]]', meaning='Quyết không ~ / Làm gì có chuyện ~!', note='Ghi nhớ chèn 「な」 sau tính từ 「な」 và danh từ.'. Gắn `danmaku` tại `u74`: word='諦{あきら}める', meaning='Từ bỏ, bỏ cuộc'. Đặt `accent='badge_sparkle'` tại `u74`, `accent_duration=2.4`.",
+      "cue_start": 72,
+      "cue_end": 77,
+      "outfit": "izumi_casual",
+      "anchor": "u72..u77",
+      "accent": "badge_sparkle",
+      "accent_anchor": "u74",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s17_kaiwa_51_2",
+      "background": "scenes/background/bg_konbini_interior.webp",
+      "main_component": "kaiwa",
+      "overlay": [
+        "impact_flash",
+        "sfx:impact_flash_hit"
+      ],
+      "text_lines": [
+        "Tình huống 2: Phản pháo 「楽{らく}なもんか！」"
+      ],
+      "notes": "Bảng `kaiwa` Tình huống 2 mẫu 51 (Fumi trêu làm thêm xếp bánh chắc nhàn, Hana phản pháo cực gắt 「楽{らく}なもんか！1日{いちにち}500箱{はこ}！」 làm Fumi phải xin lỗi). Gắn `danmaku` tại `u79`: word='詰{つ}める', meaning='Đóng gói, xếp vào'. Đặt `accent='badge_angry'` tại `u80`, `accent_duration=2.4`.",
+      "cue_start": 78,
+      "cue_end": 84,
+      "outfit": "izumi_casual",
+      "anchor": "u78..u84",
+      "accent": "badge_angry",
+      "accent_anchor": "u80",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s18_vn_51_3",
+      "background": "scenes/background/daytime_japanese_shopping_street__d8b2ad45.webp",
+      "main_component": "vn",
+      "overlay": [
+        "grid_notebook",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "Tình huống 3: 「もんか」 vs 「もんですか」"
+      ],
+      "notes": "Cảnh `vn` + `board.kaiwa` Tình huống 3 mẫu 51 (quán ăn nhầm đơn 3 lần -> Fumi thề 「二度{にど}と来{く}るもんか！」, Hana hỏi dạng lịch sự `〜ものですか`, cô Izumi chốt khẩu ngữ vs lịch sự ở `u89..u90`). Gắn `danmaku` tại `u87`: word='二度{にど}と', meaning='Không bao giờ nữa'. Đặt `accent='badge_exclaim'` tại `u89`, `accent_duration=2.4`.",
+      "cue_start": 85,
+      "cue_end": 90,
+      "outfit": "izumi_casual",
+      "anchor": "u85..u90",
+      "accent": "badge_exclaim",
+      "accent_anchor": "u89",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s19_grammar_52",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "main_component": "grammar",
+      "overlay": [
+        "luminous_ribbon",
+        "sfx:whoosh"
+      ],
+      "text_lines": [
+        "Mẫu 52: Lẽ thường 「～というものだ」"
+      ],
+      "notes": "Cảnh `grammar` giới thiệu mẫu 52: title='Mẫu 52: Vốn dĩ là vậy', parts=[('N / 普通形{ふつうけい}', 'Danh từ / Thể thường', 'pink'), ('というものだ', 'Đó mới là...', 'mint')], join='+', result=('一般{いっぱん}的{てき}な本質{ほんしつ}', 'Chân lý, lẽ thường'), note='Không phải ý kiến cá nhân mà là nhận định chung.'. Đặt `accent='star'` tại `u92`, `accent_duration=2.2`.",
+      "cue_start": 91,
+      "cue_end": 92,
+      "outfit": "izumi_casual",
+      "anchor": "u91..u92",
+      "accent": "star",
+      "accent_anchor": "u92",
+      "accent_duration": 2.2
+    },
+    {
+      "scene_id": "s20_kaiwa_52_1",
+      "background": "scenes/background/bg_family_restaurant.webp",
+      "main_component": "kaiwa",
+      "overlay": [
+        "bokeh_warm",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "Tình huống 1: Giúp nhau mới là đồng đội"
+      ],
+      "notes": "Bảng `kaiwa` Tình huống 1 mẫu 52 (Hana cảm ơn Fumi cho mượn vở, Fumi nói 「それが仲間{なかま}というものだよ」, hai bạn đùa chuyện mời cơm rồi thống nhất chia đôi 割り勘). Gắn `danmaku` tại `u98`: word='割り勘{わりかん}', meaning='Chia đều tiền ăn'. Đặt `accent='badge_heart'` tại `u95`, `accent_duration=2.4`.",
+      "cue_start": 93,
+      "cue_end": 99,
+      "outfit": "izumi_casual",
+      "anchor": "u93..u99",
+      "accent": "badge_heart",
+      "accent_anchor": "u95",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s21_vn_52_2",
+      "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+      "main_component": "vn",
+      "overlay": [
+        "white_flash",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "Tình huống 2: Kỳ vọng quá đà rồi!"
+      ],
+      "notes": "Cảnh `vn` + `board.kaiwa` Tình huống 2 mẫu 52 (Hana đòi ôn 1 tuần đỗ điểm tuyệt đối, Fumi chỉnh 「期待{きたい}しすぎというものだよ」 và khuyên giải đề cũ từng bước). Gắn `danmaku` tại `u103`: word='正論{せいろん}', meaning='Lẽ phải, lời chí lý'. Đặt `accent='badge_sweat'` tại `u103`, `accent_duration=2.2`.",
+      "cue_start": 100,
+      "cue_end": 105,
+      "outfit": "izumi_casual",
+      "anchor": "u100..u105",
+      "accent": "badge_sweat",
+      "accent_anchor": "u103",
+      "accent_duration": 2.2
+    },
+    {
+      "scene_id": "s22_compare_52_3",
+      "background": "scenes/background/bg_riverside_sunset.webp",
+      "main_component": "compare",
+      "overlay": [
+        "light_leak_warm",
+        "sfx:ethereal_swell"
+      ],
+      "text_lines": [
+        "Phân biệt 「というものだ」 vs 「と思{おも}う」"
+      ],
+      "notes": "Bảng `compare` 2 cột (<= 3 mục/cột, KHÔNG phủ hạt) cho Tình huống 3 chiêm nghiệm 5 năm (`u106..u111`): Cột trái title='「～というものだ」': 'Nhận định chung, lẽ thường', 'Không mang tính ý kiến riêng', 'Hợp câu chiêm nghiệm, châm ngôn'; Cột phải title='「～と思{おも}う」': 'Cảm nghĩ, ý kiến cá nhân', 'Có thể khác với số đông', 'Dùng tự do trong hội thoại'. Đặt `accent='badge_aha'` tại `u110`, `accent_duration=2.4`.",
+      "cue_start": 106,
+      "cue_end": 111,
+      "outfit": "izumi_casual",
+      "anchor": "u106..u111",
+      "accent": "badge_aha",
+      "accent_anchor": "u110",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s23_vn_lead_dialogue",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "main_component": "vn",
+      "overlay": [
+        "line_badge",
+        "sfx:whoosh"
+      ],
+      "text_lines": [
+        "Hội thoại tổng hợp: Trước kỳ thi N2"
+      ],
+      "notes": "Cảnh dẫn 1 câu (`u112`) sang hội thoại tổng hợp đủ 5 mẫu 48〜52. Cô Izumi đứng một mình với bảng tiêu đề nhỏ giới thiệu tình huống thư viện.",
+      "cue_start": 112,
+      "cue_end": 112,
+      "outfit": "izumi_casual",
+      "anchor": "u112"
+    },
+    {
+      "scene_id": "s24_dialogue_summary",
+      "background": "scenes/background/school_library_background_illust__32b81220.webp",
+      "main_component": "dialogue",
+      "overlay": [
+        "bokeh_warm",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "Hội thoại: Ôn tập trước kỳ thi"
+      ],
+      "notes": "Cảnh `dialogue` 8 lượt (`u113..u120`, tự phân trang 2 câu/trang, avatar tròn Fumi & Hana, TUYỆT ĐỐI KHÔNG hiện cô Izumi). Nội dung lồng đủ cả 5 mẫu: 「忘{わす}れたばかりに」 (`u115`), 「落ち込{おちこ}むことはない」「先月{せんげつ}に比{くら}べて」 (`u116`), 「負{ま}けるもんか！」 (`u117`), 「証拠{しょうこ}というものだよ」 (`u118`).",
+      "cue_start": 113,
+      "cue_end": 120,
+      "outfit": "izumi_casual",
+      "anchor": "u113..u120"
+    },
+    {
+      "scene_id": "s25_vn_lead_practice",
+      "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+      "main_component": "vn",
+      "overlay": [
+        "next_stop_hud",
+        "sfx:whoosh"
+      ],
+      "text_lines": [
+        "Kiểm tra nhanh trình độ N2"
+      ],
+      "notes": "Cảnh dẫn 1 câu (`u121`) vào 3 câu trắc nghiệm N2. Cô Izumi đứng một mình.",
+      "cue_start": 121,
+      "cue_end": 121,
+      "outfit": "izumi_casual",
+      "anchor": "u121"
+    },
+    {
+      "scene_id": "s26_practice_quiz",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "main_component": "practice",
+      "overlay": [
+        "sfx:ting"
+      ],
+      "text_lines": [
+        "Trắc nghiệm JLPT N2: 48〜52"
+      ],
+      "notes": "3 câu trắc nghiệm chuẩn N2 (`think=5`, `delay=round(L.audio.utterance(q_cue).duration_s, 1)`, `explain` viết tiếng Việt theo DESIGN.md 2.6, không phủ hạt). Câu 1 (`u122..u123`): question='急{いそ}いで家{いえ}を出{で}た（　）、スマホを忘{わす}れてしまった。', options=['おかげで', 'ばかりに', 'ことに', 'ものの'], answer=1, explain='Dẫn ra kết quả đáng tiếc (quên điện thoại): dùng 「ばかりに」.'. Câu 2 (`u124..u125`): question='この町{まち}は5年前{ごねんまえ}（　）、緑{みどり}がとても増{ふ}えましたね。', options=['に比{くら}べて', 'に対{たい}して', 'について', 'にとって'], answer=0, explain='So sánh sự thay đổi của thị trấn với mốc 5 năm trước: dùng 「に比べて」.'. Câu 3 (`u126..u127`): question='そんな小{ちい}さなミス、気{き}に（　）よ。次{つぎ}がんばろう！', options=['するばかりだ', 'するものか', 'することはない', 'というものだ'], answer=2, explain='Khuyên nhủ động viên \"không cần phải bận tâm\": dùng 「することはない」.'.",
+      "cue_start": 122,
+      "cue_end": 127,
+      "outfit": "izumi_casual",
+      "anchor": "u122..u127"
+    },
+    {
+      "scene_id": "s27_cards_register",
+      "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+      "main_component": "cards",
+      "overlay": [
+        "washi_paper",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "Lưu ý văn phong N2 (48〜52)"
+      ],
+      "notes": "3 thẻ `cards` (tối đa 6 thẻ, JP <= 23, VI <= 30) kết hợp màn tung hứng 3 vai (`u128..u131`, Hana định nói 「忘れるもんか！」 với thầy cô -> Fumi ngăn -> cô chốt): (1) 「～もんか」 — Chỉ dùng với bạn thân; (2) 「～ことはない」 — Tránh dùng với người trên; (3) 「～ばかりに」 — Chỉ dùng cho kết quả xấu. Đặt `accent='stamp_ng'` tại `u129`, `accent_duration=2.4`.",
+      "cue_start": 128,
+      "cue_end": 131,
+      "outfit": "izumi_casual",
+      "anchor": "u128..u131",
+      "accent": "stamp_ng",
+      "accent_anchor": "u129",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s28_vn_challenge_outro",
+      "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+      "main_component": "vn",
+      "overlay": [
+        "sparkle_dust",
+        "sfx:confetti_pop"
+      ],
+      "text_lines": [
+        "Thử thách giao tiếp & Tổng kết"
+      ],
+      "notes": "Cảnh `vn` cuối bài: 2 câu thử thách tự đặt câu (`u132..u136`, Fumi gợi ý vui tại `u134`, Hana gợi ý tại `u136`, khoảng nghỉ `[pause=5000]`) + tổng kết 48〜52 và nhắc ôn nối tiếp phần 53〜59 (`u137..u138`). Đặt `accent='confetti_burst'` tại `u137`, `accent_duration=2.6`.",
+      "cue_start": 132,
+      "cue_end": 138,
+      "outfit": "izumi_casual",
+      "anchor": "u132..u138",
+      "accent": "confetti_burst",
+      "accent_anchor": "u137",
+      "accent_duration": 2.6
+    }
+  ]
+}

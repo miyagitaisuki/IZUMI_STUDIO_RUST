@@ -1,0 +1,9 @@
+# Lint for every Python file in the repo (CI job `lint`). Run locally: `ruff check .`
+# Only error-class rules: code that fails at run time, not style.
+#   E9  syntax / IO errors        F63 invalid comparisons (`is` with literals, ...)
+#   F7  misplaced return/yield/break/continue
+#   F82 undefined names (`F821`): the 14 NameErrors in `_lesson_jobs` after the monolith split were this
+target-version = "py310"
+
+[lint]
+select = ["E9", "F63", "F7", "F82"]

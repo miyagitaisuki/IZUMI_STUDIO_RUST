@@ -1,0 +1,15 @@
+{
+  "id": "irasutoya_sd15_v1",
+  "version": 1,
+  "backend": "local_sd",
+  "description": "Local Stable Diffusion 1.5 (MeinaMix + Irasutoya LoRA) for 0-VND JLPT lesson illustrations",
+  "sd_checkpoint": "meinamix_v12Final.safetensors",
+  "sd_sampler": "Euler a",
+  "sd_steps": 22,
+  "sd_cfg_scale": 7.0,
+  "default_aspect_ratio": "16:9",
+  "supported_ratios": ["16:9", "1:1", "4:3", "3:4"],
+  "prompt_prefix": "irasutoya style, clean flat anime illustration, soft pastel colors, simple bright background, centered subject, crisp lineart, <lora:Irasutoya:0.8>",
+  "negative_prompt": "nsfw, nude, photorealistic, 3d render, dark shadows, text, watermark, signature, ugly, deformed, extra limbs, extra fingers, cluttered background",
+  "safe_center_crop": true
+}

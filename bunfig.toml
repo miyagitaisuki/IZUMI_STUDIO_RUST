@@ -1,0 +1,4 @@
+[install]
+minimumReleaseAge = 604800 # 7d (giống apps/opencut/bunfig.toml)
+# Một bản remotion/react cho cả workspace: line_cut (peerDependencies) phải dùng chung bản với apps/intro.
+linker = "hoisted"

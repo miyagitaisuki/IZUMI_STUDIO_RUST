@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.skills/1-clone-all/blueprint_schema.json",
+  "title": "Video Style Reverse-Engineering Blueprint",
+  "description": "Schema chuẩn cho bản phân tích kỹ thuật video (layout, typography, transitions, effects, pacing) quy đổi sẵn theo ms và frame.",
+  "type": "object",
+  "required": [
+    "meta",
+    "layout",
+    "typography_and_colors",
+    "transitions",
+    "effects_and_motion",
+    "scenes"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "source_url",
+        "fps",
+        "width",
+        "height",
+        "aspect_ratio",
+        "duration_ms",
+        "total_frames"
+      ],
+      "properties": {
+        "source_url": { "type": "string" },
+        "section_range": { "type": ["string", "null"], "description": "VD: 00:15-01:00" },
+        "fps": { "type": "number", "minimum": 1 },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "aspect_ratio": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "1:1", "4:5", "other"]
+        },
+        "duration_sec": { "type": "number", "minimum": 0 },
+        "duration_ms": { "type": "integer", "minimum": 0 },
+        "total_frames": { "type": "integer", "minimum": 0 },
+        "audio": {
+          "type": "object",
+          "properties": {
+            "codec": { "type": ["string", "null"] },
+            "sample_rate": { "type": ["integer", "null"] },
+            "channels": { "type": ["integer", "null"] },
+            "has_bgm": { "type": "boolean" },
+            "ducking_db": { "type": ["number", "null"] }
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "required": ["safe_zone", "regions"],
+      "properties": {
+        "safe_zone": {
+          "type": "object",
+          "required": ["top_pct", "bottom_pct", "left_pct", "right_pct"],
+          "properties": {
+            "top_pct": { "type": "number", "minimum": 0, "maximum": 1 },
+            "bottom_pct": { "type": "number", "minimum": 0, "maximum": 1 },
+            "left_pct": { "type": "number", "minimum": 0, "maximum": 1 },
+            "right_pct": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "regions": {
+          "type": "object",
+          "description": "Các vùng bố cục chính: background, content_area, title, subtitle, character_overlay, badge",
+          "additionalProperties": {
+            "$ref": "#/$defs/regionBox"
+          }
+        }
+      }
+    },
+    "typography_and_colors": {
+      "type": "object",
+      "required": ["palette", "fonts", "text_styles", "keyword_emphasis"],
+      "properties": {
+        "palette": {
+          "type": "object",
+          "required": ["background", "primary", "text", "accent"],
+          "properties": {
+            "background": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6,8}$" },
+            "primary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6,8}$" },
+            "secondary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6,8}$" },
+            "accent": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6,8}$" },
+            "text": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6,8}$" },
+            "highlight": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6,8}$" }
+          },
+          "additionalProperties": { "type": "string" }
+        },
+        "fonts": {
+          "type": "object",
+          "properties": {
+            "heading": { "type": "string" },
+            "body": { "type": "string" },
+            "subtitle": { "type": "string" },
+            "accent_jp_or_mono": { "type": ["string", "null"] }
+          }
+        },
+        "text_styles": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "font_size_px": { "type": "number" },
+              "font_weight": { "type": ["integer", "string"] },
+              "line_height": { "type": "number" },
+              "letter_spacing_px": { "type": "number" },
+              "stroke_px": { "type": "number" },
+              "stroke_color": { "type": ["string", "null"] },
+              "shadow": { "type": ["string", "null"] },
+              "text_align": { "type": "string", "enum": ["left", "center", "right"] }
+            }
+          }
+        },
+        "keyword_emphasis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["style", "color"],
+            "properties": {
+              "style": {
+                "type": "string",
+                "enum": ["highlight_bg", "box", "underline", "pop_in", "color_shift", "scale_pulse"]
+              },
+              "color": { "type": "string" },
+              "duration_ms": { "type": "integer", "minimum": 0 },
+              "duration_frames": { "type": "integer", "minimum": 0 },
+              "spring": { "$ref": "#/$defs/springConfig" }
+            }
+          }
+        }
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "start_ms", "start_frame", "duration_ms", "duration_frames", "easing"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["cut", "fade", "slide", "wipe", "zoom", "whip_pan", "blur_dissolve", "other"]
+          },
+          "start_ms": { "type": "integer", "minimum": 0 },
+          "start_frame": { "type": "integer", "minimum": 0 },
+          "duration_ms": { "type": "integer", "minimum": 0 },
+          "duration_frames": { "type": "integer", "minimum": 0 },
+          "direction": {
+            "type": ["string", "null"],
+            "enum": ["left", "right", "up", "down", "in", "out", null]
+          },
+          "easing": {
+            "type": "string",
+            "enum": ["linear", "ease-in", "ease-out", "ease-in-out", "cubic-bezier", "spring"]
+          },
+          "cubic_bezier": {
+            "type": ["array", "null"],
+            "items": { "type": "number" },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "spring_config": { "$ref": "#/$defs/springConfig" },
+          "sfx": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "effects_and_motion": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "start_ms", "start_frame", "duration_ms", "duration_frames"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": [
+              "ken_burns",
+              "zoom_pan",
+              "scale_pop",
+              "blur_backdrop",
+              "motion_graphic",
+              "camera_shake",
+              "parallax",
+              "other"
+            ]
+          },
+          "target_region": { "type": "string" },
+          "start_ms": { "type": "integer", "minimum": 0 },
+          "start_frame": { "type": "integer", "minimum": 0 },
+          "duration_ms": { "type": "integer", "minimum": 0 },
+          "duration_frames": { "type": "integer", "minimum": 0 },
+          "params": { "type": "object" },
+          "sfx_sync": {
+            "type": ["object", "null"],
+            "properties": {
+              "offset_ms": { "type": "integer" },
+              "offset_frame": { "type": "integer" },
+              "sfx_kind": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scene_index", "role", "start_ms", "end_ms", "start_frame", "end_frame", "duration_frames"],
+        "properties": {
+          "scene_index": { "type": "integer", "minimum": 0 },
+          "role": {
+            "type": "string",
+            "enum": ["intro", "main_content", "split_screen", "callout", "outro", "other"]
+          },
+          "start_ms": { "type": "integer", "minimum": 0 },
+          "end_ms": { "type": "integer", "minimum": 0 },
+          "start_frame": { "type": "integer", "minimum": 0 },
+          "end_frame": { "type": "integer", "minimum": 0 },
+          "duration_ms": { "type": "integer", "minimum": 0 },
+          "duration_frames": { "type": "integer", "minimum": 0 },
+          "pacing_note": { "type": "string" },
+          "keyframe_files": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "regionBox": {
+      "type": "object",
+      "required": ["normalized", "pixels"],
+      "properties": {
+        "normalized": {
+          "type": "object",
+          "required": ["x", "y", "w", "h"],
+          "properties": {
+            "x": { "type": "number", "minimum": 0, "maximum": 1 },
+            "y": { "type": "number", "minimum": 0, "maximum": 1 },
+            "w": { "type": "number", "minimum": 0, "maximum": 1 },
+            "h": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "pixels": {
+          "type": "object",
+          "required": ["x", "y", "w", "h"],
+          "properties": {
+            "x": { "type": "integer" },
+            "y": { "type": "integer" },
+            "w": { "type": "integer" },
+            "h": { "type": "integer" }
+          }
+        },
+        "z_index": { "type": "integer" }
+      }
+    },
+    "springConfig": {
+      "type": ["object", "null"],
+      "properties": {
+        "damping": { "type": "number" },
+        "stiffness": { "type": "number" },
+        "mass": { "type": "number" },
+        "overshootClamping": { "type": "boolean" }
+      }
+    }
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "character": "Izumi",
+  "anchor": "assets/source/7.png",
+  "spec": {
+    "generation_canvas": "1024x1024",
+    "generation_background": "#FFFFFF",
+    "output_canvas": "1024x700",
+    "output_format": "PNG (RGBA)",
+    "crop_y_from_top": 700,
+    "head_alignment": {
+      "target_top_y": 60,
+      "target_center_x": 511,
+      "target_head_width": 558
+    }
+  },
+  "prompt_template": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: {EXPRESSION}.\nHand gesture: hands at sides, relaxed.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+  "sprites": [
+    {
+      "filename": "O01_E01_G01.png",
+      "outfit": "O01",
+      "expression_id": "E01",
+      "gesture": "G01",
+      "expression": "neutral, mouth closed, calm eyes",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: neutral, mouth closed, calm eyes.\nHand gesture: hands at sides, relaxed.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 1.0,
+      "offset_xy": [
+        0,
+        1
+      ],
+      "qc_status": "pass"
+    },
+    {
+      "filename": "O01_E02_G01.png",
+      "outfit": "O01",
+      "expression_id": "E02",
+      "gesture": "G01",
+      "expression": "gentle smile, closed mouth in a small ω shape",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: gentle smile, closed mouth in a small ω shape.\nHand gesture: hands at sides, relaxed.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 1.0,
+      "offset_xy": [
+        0,
+        0
+      ],
+      "qc_status": "pass"
+    },
+    {
+      "filename": "O01_E03_G01.png",
+      "outfit": "O01",
+      "expression_id": "E03",
+      "gesture": "G01",
+      "expression": "happy, open-mouth smile, sparkling bright eyes",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: happy, open-mouth smile, sparkling bright eyes.\nHand gesture: hands at sides, relaxed.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 1.0,
+      "offset_xy": [
+        0,
+        0
+      ],
+      "qc_status": "pass_with_note",
+      "qc_note": "Waist-up crop ends at sleeve cuffs so hands are below the crop; retry hit 429 quota."
+    },
+    {
+      "filename": "O01_E04_G01.png",
+      "outfit": "O01",
+      "expression_id": "E04",
+      "gesture": "G01",
+      "expression": "angry, furrowed brows, sharp eyes, lips pressed together",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: angry, furrowed brows, sharp eyes, lips pressed together.\nHand gesture: hands at sides, relaxed.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 0.744,
+      "offset_xy": [
+        114,
+        27
+      ],
+      "qc_status": "pass_aligned",
+      "qc_note": "Raw generation was scaled larger (~1.34x) and shifted; rescaled and aligned to anchor head frame."
+    },
+    {
+      "filename": "O01_E05_G01.png",
+      "outfit": "O01",
+      "expression_id": "E05",
+      "gesture": "G01",
+      "expression": "sad, brows drooping, sad downturned eyes",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: sad, brows drooping, sad downturned eyes.\nHand gesture: hands at sides, relaxed.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 0.871,
+      "offset_xy": [
+        66,
+        10
+      ],
+      "qc_status": "pass_aligned",
+      "qc_note": "Raw generation was scaled larger (~1.15x); rescaled and aligned to anchor head frame."
+    },
+    {
+      "filename": "O01_E06_G01.png",
+      "outfit": "O01",
+      "expression_id": "E06",
+      "gesture": "G01",
+      "expression": "shy, blushing cheeks, eyes looking to the side",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: shy, blushing cheeks, eyes looking to the side.\nHand gesture: hands at sides, relaxed.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 1.0,
+      "offset_xy": [
+        0,
+        0
+      ],
+      "qc_status": "pass"
+    },
+    {
+      "filename": "O01_E07_G01.png",
+      "outfit": "O01",
+      "expression_id": "E07",
+      "gesture": "G01",
+      "expression": "surprised, eyes wide open, small round mouth",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: surprised, eyes wide open, small round mouth.\nHand gesture: hands at sides, relaxed.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 1.0,
+      "offset_xy": [
+        0,
+        -1
+      ],
+      "qc_status": "pass"
+    },
+    {
+      "filename": "O01_E08_G01.png",
+      "outfit": "O01",
+      "expression_id": "E08",
+      "gesture": "G01",
+      "expression": "worried, slightly furrowed brows, uneasy eyes",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: worried, slightly furrowed brows, uneasy eyes.\nHand gesture: hands at sides, relaxed.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 1.0,
+      "offset_xy": [
+        0,
+        0
+      ],
+      "qc_status": "pass"
+    },
+    {
+      "filename": "O01_E09_G01.png",
+      "outfit": "O01",
+      "expression_id": "E09",
+      "gesture": "G01",
+      "expression": "thinking, eyes clearly looking upward, lips slightly pressed",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: thinking, eyes clearly looking upward, lips slightly pressed.\nHand gesture: hands at sides, relaxed.\nOutfit: navy blazer uniform with white shirt collar and lapels (NOT sailor collar), blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: sailor collar, sailor uniform, legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 0.899,
+      "offset_xy": [
+        44,
+        15
+      ],
+      "qc_status": "pass_aligned",
+      "qc_note": "Regenerated with navy blazer & white shirt lapels (no sailor collar) and upward gaze; aligned to anchor head frame."
+    },
+    {
+      "filename": "O01_E10_G01.png",
+      "outfit": "O01",
+      "expression_id": "E10",
+      "gesture": "G01",
+      "expression": "winking, one eye closed, the other open, small smile",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: winking, one eye closed, the other open, small smile.\nHand gesture: hands at sides, relaxed.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 1.0,
+      "offset_xy": [
+        0,
+        1
+      ],
+      "qc_status": "pass",
+      "qc_note": "Regenerated at exact anchor scale & centered frame; cropped cleanly at y=700 with no legs."
+    },
+    {
+      "filename": "O01_E04_G02.png",
+      "outfit": "O01",
+      "expression_id": "E04",
+      "gesture": "G02",
+      "expression": "angry, furrowed brows, sharp eyes, lips pressed together",
+      "gesture_desc": "arms crossed in front of chest",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: angry, furrowed brows, sharp eyes, lips pressed together.\nHand gesture: arms crossed in front of chest.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 0.745,
+      "offset_xy": [
+        120,
+        22
+      ],
+      "qc_status": "pass_aligned"
+    },
+    {
+      "filename": "O01_E03_G03.png",
+      "outfit": "O01",
+      "expression_id": "E03",
+      "gesture": "G03",
+      "expression": "happy, open-mouth smile, sparkling bright eyes",
+      "gesture_desc": "one hand raised waving cheerfully, other hand relaxed at side",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: happy, open-mouth smile, sparkling bright eyes.\nHand gesture: one hand raised waving cheerfully, other hand relaxed at side.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 0.806,
+      "offset_xy": [
+        84,
+        13
+      ],
+      "qc_status": "pass_aligned"
+    },
+    {
+      "filename": "O01_E02_G04.png",
+      "outfit": "O01",
+      "expression_id": "E02",
+      "gesture": "G04",
+      "expression": "gentle smile, closed mouth in a small ω shape",
+      "gesture_desc": "hugging a red book in front of chest, same as reference",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: gentle smile, closed mouth in a small ω shape.\nHand gesture: hugging a red book in front of chest, same as reference.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 1.0,
+      "offset_xy": [
+        0,
+        0
+      ],
+      "qc_status": "pass"
+    },
+    {
+      "filename": "O01_E02_G06.png",
+      "outfit": "O01",
+      "expression_id": "E02",
+      "gesture": "G06",
+      "expression": "gentle smile, closed mouth in a small ω shape",
+      "gesture_desc": "one index finger pointing upward (idea/important point gesture), other hand relaxed at side",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: gentle smile, closed mouth in a small ω shape.\nHand gesture: one index finger pointing upward (idea/important point gesture), other hand relaxed at side.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 0.771,
+      "offset_xy": [
+        104,
+        13
+      ],
+      "qc_status": "pass_aligned"
+    },
+    {
+      "filename": "O01_E02_G07.png",
+      "outfit": "O01",
+      "expression_id": "E02",
+      "gesture": "G07",
+      "expression": "gentle smile, closed mouth in a small ω shape",
+      "gesture_desc": "one arm extended pointing to the side (presenting gesture), other hand relaxed at side",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: gentle smile, closed mouth in a small ω shape.\nHand gesture: one arm extended pointing to the side (presenting gesture), other hand relaxed at side.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 1.0,
+      "offset_xy": [
+        0,
+        0
+      ],
+      "qc_status": "pass"
+    },
+    {
+      "filename": "O01_E03_G08.png",
+      "outfit": "O01",
+      "expression_id": "E03",
+      "gesture": "G08",
+      "expression": "happy, open-mouth smile, sparkling bright eyes",
+      "gesture_desc": "one hand giving a thumbs up gesture, other hand relaxed at side",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: happy, open-mouth smile, sparkling bright eyes.\nHand gesture: one hand giving a thumbs up gesture, other hand relaxed at side.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 0.794,
+      "offset_xy": [
+        90,
+        15
+      ],
+      "qc_status": "pass_aligned"
+    },
+    {
+      "filename": "O01_E06_G09.png",
+      "outfit": "O01",
+      "expression_id": "E06",
+      "gesture": "G09",
+      "expression": "shy, blushing cheeks, eyes looking to the side",
+      "gesture_desc": "one hand resting gently over her heart, other hand relaxed at side",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: shy, blushing cheeks, eyes looking to the side.\nHand gesture: one hand resting gently over her heart, other hand relaxed at side.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 1.0,
+      "offset_xy": [
+        0,
+        1
+      ],
+      "qc_status": "pass"
+    },
+    {
+      "filename": "O01_E08_G10.png",
+      "outfit": "O01",
+      "expression_id": "E08",
+      "gesture": "G10",
+      "expression": "worried, slightly furrowed brows, uneasy eyes",
+      "gesture_desc": "shrugging with both hands open at sides",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: worried, slightly furrowed brows, uneasy eyes.\nHand gesture: shrugging with both hands open at sides.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 1.0,
+      "offset_xy": [
+        0,
+        2
+      ],
+      "qc_status": "pass"
+    },
+    {
+      "filename": "O01_E03_G11.png",
+      "outfit": "O01",
+      "expression_id": "E03",
+      "gesture": "G11",
+      "expression": "happy, open-mouth smile, sparkling bright eyes",
+      "gesture_desc": "both hands clapping together in front of chest",
+      "prompt": "Same chibi anime girl as the reference image: same face, same brown wavy shoulder-length hair, same big brown eyes, same proportions and head size.\nUpper body only, cropped at the waist. No legs visible.\nExpression: happy, open-mouth smile, sparkling bright eyes.\nHand gesture: both hands clapping together in front of chest.\nOutfit: navy blazer uniform with white collar, blue striped tie, navy skirt hidden below the waist.\nFlat clean anime style, soft colors, thin dark-brown outline, plain white background, centered, same scale as reference.\nNegative prompt: legs, feet, shoes, text, watermark, extra fingers, distorted hands, different hair, different face, cropped head, full body",
+      "scale_applied": 0.756,
+      "offset_xy": [
+        112,
+        38
+      ],
+      "qc_status": "pass_aligned"
+    }
+  ]
+}

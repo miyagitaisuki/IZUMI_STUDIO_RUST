@@ -1,0 +1,63 @@
+{
+  "_doc": "Preset 5: Chuyển chương năng động — whip_pan + bảng chỉ dẫn 3D + confetti.",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "duration": 2.0,
+  "character_fps": 12,
+  "format": "mp4",
+  "background": {
+    "image": "../../../apps/opencut/apps/intro/public/scenes/background/modern_japanese_office_interior_b299132a.png",
+    "depth": 14,
+    "cover": 1.35
+  },
+  "layers": [
+    {
+      "name": "hana",
+      "image": "../../../apps/opencut/apps/intro/public/hana-vn/hana_office/O01_happy.png",
+      "depth": 5.2,
+      "x": -0.25,
+      "bottom": -0.15,
+      "height": 1.02,
+      "breathe": 0.012,
+      "speaking": true
+    }
+  ],
+  "props": [
+    {
+      "name": "chapter_sign",
+      "kind": "sign",
+      "color": [
+        0.95,
+        0.55,
+        0.22
+      ],
+      "depth": 3.5,
+      "x": 0.36,
+      "y": 0.08,
+      "scale": 0.72,
+      "rotation": [
+        5,
+        -15,
+        0
+      ],
+      "spin": 20,
+      "bob": 0.025
+    }
+  ],
+  "atmosphere": {
+    "preset": "morning",
+    "particles": "confetti",
+    "count": 30
+  },
+  "camera": {
+    "preset": "whip_pan",
+    "motion_blur": 0.5,
+    "dof": {
+      "focus_layer": "hana",
+      "fstop": 2.6
+    }
+  }
+}

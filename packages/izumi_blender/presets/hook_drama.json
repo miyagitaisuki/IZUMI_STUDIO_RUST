@@ -1,0 +1,45 @@
+{
+  "_doc": "Preset 3: Hook/Drama mở đầu cao trào — góc nghiêng dutch_tilt + motion_blur.",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "duration": 2.5,
+  "character_fps": 12,
+  "format": "mp4",
+  "background": {
+    "image": "../../../apps/opencut/apps/intro/public/scenes/background/modern_japanese_office_interior_b299132a.png",
+    "depth": 14,
+    "cover": 1.35
+  },
+  "layers": [
+    {
+      "name": "fumi",
+      "image": "../../../apps/opencut/apps/intro/public/fumi-vn/fumi_office/O01_neutral.png",
+      "depth": 6.5,
+      "x": 0.42,
+      "bottom": -0.12,
+      "height": 1.0,
+      "breathe": 0.01
+    },
+    {
+      "name": "hana",
+      "image": "../../../apps/opencut/apps/intro/public/hana-vn/hana_office/O01_happy.png",
+      "depth": 5.0,
+      "x": -0.35,
+      "bottom": -0.15,
+      "height": 1.05,
+      "breathe": 0.012,
+      "speaking": true
+    }
+  ],
+  "camera": {
+    "preset": "dutch_tilt",
+    "motion_blur": 0.65,
+    "dof": {
+      "focus_layer": "hana",
+      "fstop": 2.2
+    }
+  }
+}

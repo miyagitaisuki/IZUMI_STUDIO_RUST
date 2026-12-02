@@ -1,0 +1,270 @@
+{
+  "meta": {
+    "source_url": "https://youtu.be/KoCfaCxDTp0?si=iINw5iVpBjRTITnX",
+    "section_range": null,
+    "fps": 23.976,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "duration_sec": 96.054,
+    "duration_ms": 96054,
+    "total_frames": 2303,
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 44100,
+      "channels": 2,
+      "has_bgm": true,
+      "ducking_db": -6.0
+    }
+  },
+  "layout": {
+    "safe_zone": {
+      "top_pct": 0.05,
+      "bottom_pct": 0.08,
+      "left_pct": 0.06,
+      "right_pct": 0.06
+    },
+    "regions": {
+      "background": {
+        "normalized": { "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0 },
+        "pixels": { "x": 0, "y": 0, "w": 1920, "h": 1080 },
+        "z_index": 0
+      },
+      "title_center": {
+        "normalized": { "x": 0.15, "y": 0.43, "w": 0.7, "h": 0.14 },
+        "pixels": { "x": 288, "y": 464, "w": 1344, "h": 152 },
+        "z_index": 30
+      },
+      "lyric_subtitle": {
+        "normalized": { "x": 0.15, "y": 0.88, "w": 0.7, "h": 0.07 },
+        "pixels": { "x": 288, "y": 950, "w": 1344, "h": 76 },
+        "z_index": 25
+      },
+      "kanji_watermark": {
+        "normalized": { "x": 0.03, "y": 0.78, "w": 0.45, "h": 0.2 },
+        "pixels": { "x": 58, "y": 842, "w": 864, "h": 216 },
+        "z_index": 10
+      },
+      "character_focus": {
+        "normalized": { "x": 0.18, "y": 0.1, "w": 0.64, "h": 0.85 },
+        "pixels": { "x": 346, "y": 108, "w": 1228, "h": 918 },
+        "z_index": 5
+      }
+    }
+  },
+  "typography_and_colors": {
+    "palette": {
+      "background": "#071A2B",
+      "primary": "#00A8E8",
+      "secondary": "#F48FB1",
+      "accent": "#64FFDA",
+      "text": "#FFFFFF",
+      "highlight": "#A5F3FC",
+      "paper_white": "#FFFFFF",
+      "sunset_amber": "#FFB74D"
+    },
+    "fonts": {
+      "heading": "Noto Serif JP, Kaisei Decol, serif",
+      "body": "Be Vietnam Pro, Noto Sans JP, sans-serif",
+      "subtitle": "Noto Serif JP, Be Vietnam Pro, serif",
+      "accent_jp_or_mono": "Noto Serif JP, serif"
+    },
+    "text_styles": {
+      "title_wide": {
+        "font_size_px": 28,
+        "font_weight": 400,
+        "line_height": 1.4,
+        "letter_spacing_px": 18,
+        "stroke_px": 0,
+        "stroke_color": null,
+        "shadow": "0 2px 12px rgba(0,0,0,0.12)",
+        "text_align": "center"
+      },
+      "lyric_bottom": {
+        "font_size_px": 34,
+        "font_weight": 500,
+        "line_height": 1.35,
+        "letter_spacing_px": 2.5,
+        "stroke_px": 0,
+        "stroke_color": null,
+        "shadow": "0 2px 10px rgba(0,0,0,0.75)",
+        "text_align": "center"
+      },
+      "kanji_watermark": {
+        "font_size_px": 96,
+        "font_weight": 600,
+        "line_height": 1.1,
+        "letter_spacing_px": 4,
+        "stroke_px": 0,
+        "stroke_color": null,
+        "shadow": null,
+        "text_align": "left"
+      }
+    },
+    "keyword_emphasis": [
+      {
+        "style": "color_shift",
+        "color": "#A5F3FC",
+        "duration_ms": 500,
+        "duration_frames": 12,
+        "spring": { "damping": 20, "stiffness": 120, "mass": 1 }
+      },
+      {
+        "style": "pop_in",
+        "color": "#64FFDA",
+        "duration_ms": 334,
+        "duration_frames": 8,
+        "spring": { "damping": 16, "stiffness": 180, "mass": 0.9 }
+      }
+    ]
+  },
+  "transitions": [
+    {
+      "id": "t_flash_white_intro",
+      "type": "fade",
+      "start_ms": 17434,
+      "start_frame": 418,
+      "duration_ms": 250,
+      "duration_frames": 6,
+      "direction": null,
+      "easing": "ease-out",
+      "cubic_bezier": [0.16, 1, 0.3, 1],
+      "sfx": "chime"
+    },
+    {
+      "id": "t_watercolor_reveal",
+      "type": "wipe",
+      "start_ms": 17850,
+      "start_frame": 428,
+      "duration_ms": 1200,
+      "duration_frames": 29,
+      "direction": "right",
+      "easing": "cubic-bezier",
+      "cubic_bezier": [0.22, 1, 0.36, 1],
+      "sfx": "whoosh"
+    },
+    {
+      "id": "t_deep_sea_drop",
+      "type": "cut",
+      "start_ms": 22814,
+      "start_frame": 547,
+      "duration_ms": 42,
+      "duration_frames": 1,
+      "direction": null,
+      "easing": "linear",
+      "sfx": "impact"
+    },
+    {
+      "id": "t_rapid_whip_montage",
+      "type": "whip_pan",
+      "start_ms": 43460,
+      "start_frame": 1042,
+      "duration_ms": 167,
+      "duration_frames": 4,
+      "direction": "left",
+      "easing": "spring",
+      "spring_config": { "damping": 18, "stiffness": 240, "mass": 0.8 },
+      "sfx": "whoosh"
+    }
+  ],
+  "effects_and_motion": [
+    {
+      "id": "fx_ken_burns_drift",
+      "type": "ken_burns",
+      "target_region": "background",
+      "start_ms": 0,
+      "start_frame": 0,
+      "duration_ms": 17434,
+      "duration_frames": 418,
+      "params": { "scale_from": 1.0, "scale_to": 1.06, "pan_y_px": -18 }
+    },
+    {
+      "id": "fx_bokeh_ribbons",
+      "type": "motion_graphic",
+      "target_region": "background",
+      "start_ms": 0,
+      "start_frame": 0,
+      "duration_ms": 17434,
+      "duration_frames": 418,
+      "params": { "particle_count": 18, "blur_px": 2, "opacity": 0.55 }
+    },
+    {
+      "id": "fx_lyric_glow_fade",
+      "type": "scale_pop",
+      "target_region": "lyric_subtitle",
+      "start_ms": 24107,
+      "start_frame": 578,
+      "duration_ms": 500,
+      "duration_frames": 12,
+      "params": { "opacity_from": 0.0, "opacity_to": 1.0, "y_offset_px": 8 }
+    },
+    {
+      "id": "fx_match_cut_rhythm",
+      "type": "zoom_pan",
+      "target_region": "character_focus",
+      "start_ms": 55000,
+      "start_frame": 1319,
+      "duration_ms": 1500,
+      "duration_frames": 36,
+      "params": { "scale_from": 1.04, "scale_to": 1.0 },
+      "sfx_sync": { "offset_ms": 0, "offset_frame": 0, "sfx_kind": "beat_cut" }
+    }
+  ],
+  "scenes": [
+    {
+      "scene_index": 0,
+      "role": "intro",
+      "start_ms": 0,
+      "end_ms": 17434,
+      "start_frame": 0,
+      "end_frame": 418,
+      "duration_ms": 17434,
+      "duration_frames": 418,
+      "pacing_note": "Mở màn chậm, sáng rực, tracking chữ rộng trên nền trời biển"
+    },
+    {
+      "scene_index": 1,
+      "role": "callout",
+      "start_ms": 17434,
+      "end_ms": 22814,
+      "start_frame": 418,
+      "end_frame": 547,
+      "duration_ms": 5380,
+      "duration_frames": 129,
+      "pacing_note": "Flash trắng tinh -> loang màu nước pastel quanh logo trung tâm"
+    },
+    {
+      "scene_index": 2,
+      "role": "main_content",
+      "start_ms": 22814,
+      "end_ms": 43460,
+      "start_frame": 547,
+      "end_frame": 1042,
+      "duration_ms": 20646,
+      "duration_frames": 495,
+      "pacing_note": "Verse trầm đáy biển, cắt cảnh đều 1.5s-2.2s, lyric Serif + Kanji watermark"
+    },
+    {
+      "scene_index": 3,
+      "role": "main_content",
+      "start_ms": 43460,
+      "end_ms": 88000,
+      "start_frame": 1042,
+      "end_frame": 2110,
+      "duration_ms": 44540,
+      "duration_frames": 1068,
+      "pacing_note": "Cao trào whip-pan + montage ký ức ấm áp + match-cut bước chân"
+    },
+    {
+      "scene_index": 4,
+      "role": "outro",
+      "start_ms": 88000,
+      "end_ms": 96054,
+      "start_frame": 2110,
+      "end_frame": 2303,
+      "duration_ms": 8054,
+      "duration_frames": 193,
+      "pacing_note": "Extreme close-up mắt -> vệt khói tên lửa vút trời xanh -> kết"
+    }
+  ]
+}

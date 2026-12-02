@@ -1,0 +1,61 @@
+{
+  "name": "line_cut",
+  "version": "0.1.0",
+  "description": "Nét vẽ tay (write/mark) trên video bài giảng: chữ Nhật + chữ Việt, font Yomogi.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./src/core.ts",
+      "default": "./dist/core.js"
+    },
+    "./node": {
+      "types": "./src/node.ts",
+      "default": "./dist/node.js"
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts src/core.ts src/node.ts --bundle --format=esm --platform=node --packages=external --outdir=dist --jsx=automatic",
+    "prepare": "npm run build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "demo:layout": "tsx preview/make-layout.ts",
+    "demo:still": "remotion still preview/Root.tsx InkDemo out/demo.png --frame=269",
+    "check": "tsx src/cli.ts check",
+    "render": "tsx src/cli.ts render",
+    "strokes": "python3 scripts/font_strokes.py fonts/EMSAllure.svg",
+    "demo:studio": "remotion studio src/demo/index.ts",
+    "demo:render": "remotion render src/demo/index.ts StrokeDemo out/xin-chao.mp4"
+  },
+  "dependencies": {
+    "@fontsource/kaisei-decol": "^5.3.1",
+    "@fontsource/yomogi": "5.3.0",
+    "opentype.js": "^2.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "remotion": ">=4.0.0"
+  },
+  "devDependencies": {
+    "@remotion/bundler": "^4.0.545",
+    "@remotion/cli": "^4.0.545",
+    "@remotion/renderer": "^4.0.545",
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.545",
+    "tsx": "^4.23.15",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  },
+  "bin": {
+    "line-cut": "src/cli.ts"
+  }
+}

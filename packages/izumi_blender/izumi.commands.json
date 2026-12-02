@@ -1,0 +1,26 @@
+{
+  "_doc": "Lệnh Blender headless trong danh mục Izumi (nguồn 'cli', dịch vụ 'blender'). Đường dẫn 'format: path' tương đối với packages/izumi_blender hoặc tuyệt đối. Tài liệu: docs/BLENDER-MO-RONG.md.",
+  "commands": [
+    {
+      "name": "check",
+      "description": "Kiểm Blender headless: phiên bản, engine render, add-on VRM đã bật chưa, đường dẫn blender.exe đang dùng.",
+      "argv": ["{python}", "cli.py", "check"],
+      "params": {},
+      "readonly": true,
+      "timeout": 180
+    },
+    {
+      "name": "shot",
+      "description": "Dựng một shot 2.5D từ spec JSON (ảnh nền + nhân vật trên các lớp độ sâu, máy quay đẩy/lia mượt, xóa phông, nhân vật cử động on twos theo character_fps) và render bằng EEVEE ra MP4 hoặc chuỗi PNG RGBA. still=0..1: chỉ một ảnh PNG để kiểm bố cục. In IZUMI_RESULT kèm giây/khung.",
+      "argv": ["{python}", "cli.py", "shot", {"opt": "--spec", "param": "spec"}, {"opt": "--out", "param": "out"}, {"opt": "--still", "param": "still"}, {"opt": "--timeout", "param": "timeout"}],
+      "params": {
+        "spec": {"type": "string", "format": "path", "description": "spec shot JSON (xem blender/shot.py, ví dụ examples/b0_office.json)"},
+        "out": {"type": "string", "format": "path", "description": "file .mp4/.png, hoặc thư mục khi format=png"},
+        "still": {"type": "number", "description": "chỉ render một ảnh ở vị trí 0..1 của shot"},
+        "timeout": {"type": "number", "description": "giây tối đa (mặc định 3600)"}
+      },
+      "required": ["spec", "out"],
+      "timeout": 3700
+    }
+  ]
+}

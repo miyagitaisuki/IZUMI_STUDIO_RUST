@@ -1,0 +1,31 @@
+【ビジネス日本語】第4章 ② メールの文例（連絡・お礼・お知らせ） | Tiếng Nhật cho người Việt
+
+Xin chào các bạn, mình là cô giáo Izumi.
+Bài này học ba mẫu email thương mại hay gặp nhất: email liên lạc và xác nhận lịch họp (関係者各位, ご都合の悪い時間帯, hạn trả lời ghi cả thứ và giờ, 取り急ぎ用件のみにて失礼いたします), email cảm ơn khi nhận hàng mẫu (確かに受け取りました, 早々にお送りいただき, 以上、取り急ぎお礼まで) và email thông báo sản phẩm mới (平素よりご愛顧, このたび弊社では, ghi nơi liên hệ, không quảng cáo quá đà); kèm biến thể xin đổi lịch, bảng so sánh câu thường và câu trong email, và hai câu quiz.
+
+Video được giảng hoàn toàn bằng tiếng Nhật, có phụ đề và lời dịch tiếng Việt, để các bạn vừa nghe vừa hiểu dần cách người Nhật viết email công việc.
+
+Cách học hiệu quả:
+- Đọc to theo cô 「ご都合の悪い時間帯をお知らせいただけますでしょうか」 và 「本日確かに受け取りました」.
+- Dừng video ở phần quiz và tự trả lời trước khi xem đáp án.
+- Viết lại một email hẹn họp của chính bạn, nhớ ghi hạn trả lời có cả thứ và giờ.
+
+Tham khảo: Maki Okumura, Takako Yasukouchi, 「日本語ビジネス文書マニュアル」; bản tiếng Việt "Sổ tay tiếng Nhật thương mại" (Cao Lê Dung Chi dịch, NXB Đại học Sư phạm TP.HCM). Ví dụ, nhân vật và tình huống trong video do kênh tự soạn.
+
+Dự án: dạy tiếng Nhật bằng tiếng Nhật cho người Việt (OpenCut IMEJI).
+Nếu bạn thấy bài học hữu ích, hãy đăng ký kênh để xem các bài tiếp theo nhé.
+
+――― Những việc không nên làm ―――
+- Không gửi email hẹn lịch mà thiếu giờ họp và hạn trả lời.
+- Không viết 「もらいました」 trong email cảm ơn đối tác; dùng 「確かに受け取りました」.
+- Không quảng cáo quá đà trong email thông báo, và đừng quên ghi nơi liên hệ.
+- Không bỏ qua phần luyện tập và phần đọc theo; đây là phần giúp bạn phản xạ nhanh nhất.
+- Không tải lại, cắt ghép, đăng lại hoặc bán lại video dưới bất kỳ hình thức nào khi chưa được phép.
+- Không dùng nội dung bài giảng cho mục đích thương mại hoặc đăng lên kênh khác dưới tên của mình.
+- Không sao chép hình ảnh, nhân vật cô Izumi hoặc nhạc nền ra khỏi bối cảnh bài học.
+
+――― Giấy phép và ghi công ―――
+- Nhạc nền: nhạc không lời do dự án tự tạo (OpenCut IMEJI).
+- Âm thanh hiệu ứng (tiếng chuyển cảnh, tiếng pop, tiếng phấn): Giấy phép CC0 1.0 (phạm vi công cộng), tự tạo.
+- Mã nguồn dự án: Giấy phép MIT (xem file LICENSE trong repo).
+- Nhân vật cô Izumi, Fumi, Hana, hình minh họa và sprite: thuộc về tác giả dự án; không sử dụng lại khi chưa được phép.

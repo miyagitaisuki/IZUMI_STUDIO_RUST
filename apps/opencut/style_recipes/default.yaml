@@ -1,0 +1,17 @@
+recipe_id: default
+pacing:
+  avg_scene_duration_sec: 5.0
+  max_static_duration_sec: 7.0
+  hook_energy: medium
+visual_rules:
+  preferred_components:
+    - grammar
+    - chalkboard
+    - kaiwa
+    - cards
+  text_density_limit: medium
+  highlight_mechanism: line_cut
+  outfit_switch_interval: 6
+audio_rhythm:
+  sfx_density: medium
+  bgm_energy: moderate

@@ -1,0 +1,49 @@
+{
+  "_doc": "Preset 6: Cao trào cảm xúc / văn hóa — dolly_zoom + hoa anh đào rơi nhẹ.",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "duration": 3.5,
+  "character_fps": 12,
+  "format": "mp4",
+  "background": {
+    "image": "../../../apps/opencut/apps/intro/public/scenes/background/modern_japanese_office_interior_b299132a.png",
+    "depth": 14,
+    "cover": 1.4
+  },
+  "layers": [
+    {
+      "name": "fumi",
+      "image": "../../../apps/opencut/apps/intro/public/fumi-vn/fumi_office/O01_neutral.png",
+      "depth": 6.2,
+      "x": 0.36,
+      "bottom": -0.12,
+      "height": 1.0,
+      "breathe": 0.01
+    },
+    {
+      "name": "hana",
+      "image": "../../../apps/opencut/apps/intro/public/hana-vn/hana_office/O01_happy.png",
+      "depth": 4.8,
+      "x": -0.34,
+      "bottom": -0.15,
+      "height": 1.05,
+      "breathe": 0.012,
+      "speaking": true
+    }
+  ],
+  "atmosphere": {
+    "preset": "morning",
+    "particles": "sakura",
+    "count": 24
+  },
+  "camera": {
+    "preset": "dolly_zoom",
+    "dof": {
+      "focus_layer": "hana",
+      "fstop": 2.2
+    }
+  }
+}

@@ -1,0 +1,17 @@
+recipe_id: atri_pv
+pacing:
+  avg_scene_duration_sec: 1.9
+  max_static_duration_sec: 4.5
+  hook_energy: high
+visual_rules:
+  preferred_components:
+    - title_wide
+    - watercolor_reveal
+    - lyric_watermark
+    - match_cut_montage
+  text_density_limit: low
+  highlight_mechanism: serif_accent_glow
+  outfit_switch_interval: 4
+audio_rhythm:
+  sfx_density: high
+  bgm_energy: emotional_upbeat

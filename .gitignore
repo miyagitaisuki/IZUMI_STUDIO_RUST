@@ -1,0 +1,56 @@
+# Ảnh/video/âm thanh của IMEJI nằm ngoài git (đã lọc khỏi lịch sử khi nhập).
+# Đồng bộ bằng hub (danh sách dữ liệu), không commit lại.
+services/imeji/assets/**/*.png
+services/imeji/assets/**/*.webp
+services/imeji/assets/**/*.jpg
+services/imeji/assets/**/*.jpeg
+services/imeji/assets/**/*.gif
+services/imeji/assets/**/*.mp4
+services/imeji/assets/**/*.webm
+services/imeji/assets/**/*.mov
+services/imeji/assets/**/*.psd
+services/imeji/assets/**/*.vrm
+services/imeji/assets/**/*.vroid
+services/imeji/assets/**/*.wav
+services/imeji/assets/**/*.mp3
+services/imeji/assets/**/*.ogg
+
+# Junction do `izumi link` tạo (trỏ sang ảnh IMEJI, video OpenCut): git đi theo junction như thư mục
+# thường, nên phải chặn để không commit nhầm ảnh.
+/apps/opencut/apps/intro/public/izumi-vn
+/apps/opencut/apps/intro/public/fumi-vn
+/apps/opencut/apps/intro/public/hana-vn
+/apps/opencut/apps/intro/public/izumi-layers
+/apps/opencut/apps/intro/public/video
+/apps/opencut/apps/intro/public/cast/
+/apps/opencut/apps/intro/public/illustrations
+/apps/opencut/apps/intro/public/imeji-images
+/apps/opencut/apps/intro/public/imeji-audio
+/apps/opencut/apps/intro/public/backgrounds
+/apps/opencut/apps/intro/public/scenes
+/apps/opencut/apps/intro/public/avatars/chibi-dialogue
+/apps/opencut/apps/intro/public/avatars/fumi
+/apps/opencut/apps/intro/public/avatars/hana
+/apps/opencut/apps/intro/public/izumi-thumbs
+/apps/opencut/apps/intro/public/hana-thumbs
+
+# Asset 3D của Blender nằm ngoài git (tránh phình lịch sử git)
+packages/izumi_blender/assets/**/*.glb
+packages/izumi_blender/assets/**/*.gltf
+packages/izumi_blender/assets/**/*.obj
+packages/izumi_blender/assets/**/*.fbx
+packages/izumi_blender/assets/**/*.blend
+
+# Dữ liệu chạy máy, không vào git
+/data/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+
+# Sinh bằng `hub\izumi.cmd mcp-config --write` (đường dẫn tuyệt đối theo máy)
+/.mcp.json
+
+# Bản sao lưu khi chuyển hẳn (izumi lessons relocate, data seed --move)
+.izumi-relocate-backup/
+*.izumi-old

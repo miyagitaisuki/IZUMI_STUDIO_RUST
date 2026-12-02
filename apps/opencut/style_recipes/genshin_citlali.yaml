@@ -1,0 +1,17 @@
+recipe_id: genshin_citlali
+pacing:
+  avg_scene_duration_sec: 1.8
+  max_static_duration_sec: 3.5
+  hook_energy: high
+visual_rules:
+  preferred_components:
+    - pop_window_pullback
+    - striped_iris_wipe
+    - speedlines_overlay
+    - synthwave_neon_grid
+  text_density_limit: medium
+  highlight_mechanism: pop_box_cyan_yellow
+  outfit_switch_interval: 4
+audio_rhythm:
+  sfx_density: high
+  bgm_energy: synthwave_upbeat

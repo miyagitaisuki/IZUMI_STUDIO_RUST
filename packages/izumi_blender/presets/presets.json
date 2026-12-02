@@ -1,0 +1,73 @@
+[
+  {
+    "name": "office_dialogue",
+    "title": "Hội thoại văn phòng 2.5D (dolly_in nhẹ, xóa phông nền)",
+    "safe_zone": "bottom_subtitle_180px",
+    "mood_packs": [
+      "classroom_warm"
+    ],
+    "duration": 4.0,
+    "camera_preset": "dolly_in",
+    "template": "packages/izumi_blender/presets/office_dialogue.json"
+  },
+  {
+    "name": "cafe_morning_props",
+    "title": "Góc ban mai + đạo cụ 3D cà phê & sách + hoa anh đào",
+    "safe_zone": "bottom_subtitle_180px",
+    "mood_packs": [
+      "classroom_warm",
+      "storybook_watercolor"
+    ],
+    "duration": 2.5,
+    "camera_preset": "dolly_in",
+    "template": "packages/izumi_blender/presets/cafe_morning_props.json"
+  },
+  {
+    "name": "hook_drama",
+    "title": "Mở đầu cao trào / tình huống bất ngờ (dutch_tilt + motion_blur)",
+    "safe_zone": "center_upper_title",
+    "mood_packs": [
+      "anime_dynamic",
+      "comic_pop"
+    ],
+    "duration": 2.5,
+    "camera_preset": "dutch_tilt",
+    "template": "packages/izumi_blender/presets/hook_drama.json"
+  },
+  {
+    "name": "grammar_focus_book",
+    "title": "Nhấn điểm ngữ pháp với sách & đồng hồ 3D (low_angle + sparkle)",
+    "safe_zone": "right_panel_640px",
+    "mood_packs": [
+      "classroom_warm",
+      "comic_pop"
+    ],
+    "duration": 3.0,
+    "camera_preset": "low_angle",
+    "template": "packages/izumi_blender/presets/grammar_focus_book.json"
+  },
+  {
+    "name": "chapter_whip_transition",
+    "title": "Chuyển chương tốc độ cao (whip_pan + bảng 3D + confetti)",
+    "safe_zone": "center_title_band",
+    "mood_packs": [
+      "anime_dynamic",
+      "comic_pop"
+    ],
+    "duration": 2.0,
+    "camera_preset": "whip_pan",
+    "template": "packages/izumi_blender/presets/chapter_whip_transition.json"
+  },
+  {
+    "name": "emotional_story_zoom",
+    "title": "Cao trào cảm xúc / văn hóa Nhật (dolly_zoom + hoa anh đào)",
+    "safe_zone": "bottom_subtitle_180px",
+    "mood_packs": [
+      "storybook_watercolor",
+      "anime_dynamic"
+    ],
+    "duration": 3.5,
+    "camera_preset": "dolly_zoom",
+    "template": "packages/izumi_blender/presets/emotional_story_zoom.json"
+  }
+]
