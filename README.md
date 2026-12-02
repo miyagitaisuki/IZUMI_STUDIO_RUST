@@ -7,11 +7,8 @@ Phiên bản tái cấu trúc (migration) lõi điều phối của **Izumi Stud
 ## 1. Mục tiêu & Nguyên tắc thiết kế
 
 * **Diệt tận gốc lỗi môi trường Python:** Không còn `venv`, xung đột thư viện, hay lỗi encoding `cp1252` trên Windows. Cả team chỉ cần một file `izumi.exe`.
-
 * **Chặn lỗi ngay lúc biên dịch:** Toàn bộ schema bài giảng, cấu trúc JSON, tham số GPU và giao dịch SQLite đều được `rustc` và `serde` kiểm tra chặt chẽ trước khi chạy.
-
 * **Tối ưu cho AI Coder:** Kiến trúc chia crate rõ ràng, ưu tiên code đơn giản (`anyhow`, `thiserror`, `serde`, `tokio`), hạn chế lifetime phức tạp để AI (Nagi, Izumi, Aoi) dễ viết, dễ tự sửa lỗi qua `cargo check`.
-
 * **Giữ nguyên hệ sinh thái mở bên ngoài:** Không phát minh lại bánh xe — tiếp tục sử dụng **Remotion** (render `<ruby>` Furigana, KanjiVG, CSS layout), **ComfyUI (`imeji_v2`)**, **Blender**, **AivisSpeech**, **faster-whisper / WhisperX**, **Ollama (Aoi)** và **FFmpeg**.
 
 ## 2. Phạm vi chuyển đổi (Migration Scope)
@@ -27,6 +24,8 @@ Phiên bản tái cấu trúc (migration) lõi điều phối của **Izumi Stud
 ```
 IZUMI_STUDIO_RUST/
 ├── Cargo.toml                  # Workspace root
+├── rust-toolchain.toml         # Rust toolchain pinning
+├── rustfmt.toml                # Formatting rules
 ├── crates/
 │   ├── izumi-cli/              # Binary chính `izumi.exe` (clap) + lệnh `izumi doctor`
 │   ├── izumi-hub/              # HTTP Hub (:8700, axum) & GPU Lease / VRAM guard
@@ -45,13 +44,9 @@ IZUMI_STUDIO_RUST/
 ### Bộ Crate khuyến nghị (Thân thiện với AI Coder)
 
 * **Async & HTTP:** `tokio`, `axum`, `reqwest`
-
 * **CLI & Schema:** `clap` (derive), `serde`, `serde_json`, `toml`, `ts-rs` (sinh `.d.ts` cho Remotion)
-
 * **Parse TSX/JS cho Gate 3:** `oxc_parser` (hoặc `swc_ecma_parser`) + `sha2`
-
 * **Database:** `rusqlite` (bundled) hoặc `sqlx` (SQLite)
-
 * **Error Handling:** `thiserror` (cho thư viện/crate lõi), `anyhow` (cho tầng CLI/pipeline)
 
 ## 4. Rủi ro & Trường hợp biên cần kiểm soát
@@ -66,16 +61,17 @@ IZUMI_STUDIO_RUST/
 
 ## 5. Lộ trình Migrate ("Mỗi ngày làm từng chút")
 
-* [ ] **Bước 1 — Khung & Hub:** Khởi tạo Cargo Workspace, dựng `izumi-hub` (`:8700`, GPU Lease) và lệnh `izumi doctor` kiểm tra môi trường (FFmpeg, Node/Remotion, port AI, GPU).
-
+* [ ] **Bước 1 — Khung & Hub:** Khởi tạo Cargo Workspace, dựng `izumi-hub` (`:8700`, GPU Lease) và lệnh `izumi doctor` kiểm tra môi trường (FFmpeg, Node/Remotion, port AI, GPU). (`SPEC_READY`: `SPEC-01` & `SPEC-02` đã được duyệt QC qua `@con-do`).
 * [ ] **Bước 2 — Hệ thống Gate:** Viết `izumi-gate` thay `2_gate_director.py` và `3_gate_coder.py` (dùng `oxc_parser` kiểm tra `custom_scenes/*.tsx`, hash và tỷ lệ 50/50).
-
 * [ ] **Bước 3 — DB, Media & MCP:** Chuyển `opencut.db` (`izumi-db`), nâng cấp `izumi-media` (FFmpeg `-16 LUFS`, contact-sheet 3×2 cho Aoi) và `izumi-mcp`.
-
 * [ ] **Bước 4 — Pipeline & Remotion Bridge:** Viết `izumi-pipeline` thay `4_build.py`, nối API tới AivisSpeech, ComfyUI, Blender, WhisperX; chuyển `make_visuals` sang schema dữ liệu + `ts-rs`.
-
 * [ ] **Bước 5 — Tối ưu vận hành (Tùy chọn):** Đóng gói thêm giao diện Desktop siêu nhẹ bằng **Tauri** trên nền các crate đã ổn định cho team 2–3 người.
+
+### Quy chuẩn phối hợp
+
+* **Kênh trao đổi & đặc tả:** Sử dụng thư mục Google Drive `IZUMI_STUDIO_RUST` dành riêng cho nhánh Rust (cách ly hoàn toàn với thư mục sản xuất video `IZUMI-STUDIO-GEMINI`).
 
 ## 6. Lịch sử thay đổi
 
 * **2026-12-02:** Khởi tạo `README.md` định hướng kiến trúc, phạm vi (scope) và lộ trình chuyển dịch dần từ `IMEJI_STUDIO` sang `IZUMI_STUDIO_RUST`.
+* **2026-12-03:** Hoàn thiện bộ khung phối hợp 3 trợ lý (Nagi × Izumi × Aoi), thiết lập cấu trúc thư mục Drive riêng cho nhánh Rust, và hoàn tất bản đặc tả Bước 0 + Bước 1 (`SPEC-01`, `SPEC-02`) đã qua vòng kiểm duyệt `@con-do`.
