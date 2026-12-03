@@ -1,0 +1,166 @@
+name: python-js-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Python lint (ruff, error-class rules)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ruff
+        run: python -m pip install --disable-pip-version-check "ruff==0.17.6"
+      - name: ruff check (rules in ruff.toml)
+        run: ruff check --output-format github .
+
+  hub-tests:
+    name: Hub stdlib tests & contracts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python test dependencies
+        run: python -m pip install --disable-pip-version-check pyyaml
+      - name: Run Hub unittest suite (86+ tests)
+        env:
+          PYTHONUTF8: "1"
+          PYTHONPATH: ${{ github.workspace }}/hub
+        run: python -m unittest discover -s hub/tests -t hub -p "test_*.py" -v
+      - name: Verify Hub service contracts
+        env:
+          PYTHONUTF8: "1"
+          PYTHONPATH: ${{ github.workspace }}/hub
+        run: python -m izumi contracts
+      - name: Run Drive handoff optimistic-lock tests
+        run: python -m unittest discover -s workspace/gemini-drive-pack -p "test_*.py" -v
+      - name: Run OpenCut asset manifest & DB transaction tests
+        run: |
+          python -m unittest apps/opencut/scripts/test_assets.py -v
+          python -m unittest apps/opencut/scripts/test_opencut_db_tx.py -v
+          python -m unittest apps/opencut/scripts/test_4_build_hardening.py -v
+          python -m unittest apps/opencut/scripts/test_phase5a.py -v
+          python -m unittest apps/opencut/scripts/test_phase5b.py -v
+      - name: Run OpenCut lesson_jobs, publish & stdlib-only script tests (hermetic, no Remotion/textts)
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          python -m unittest apps/opencut/scripts/test_lesson_jobs.py -v
+          python -m unittest apps/opencut/scripts/test_publish_slots.py -v
+          python -m unittest apps/opencut/scripts/test_publish_facebook.py -v
+          python -m unittest apps/opencut/scripts/test_publish_youtube.py -v
+          python -m unittest apps/opencut/scripts/test_izumi_client.py -v
+          python -m unittest tools/test_architecture.py -v
+          python -m unittest apps/opencut/scripts/test_youtube_quota.py -v
+          python -m unittest apps/opencut/scripts/test_pron_review.py -v
+          python -m unittest apps/opencut/scripts/test_homograph_suggest.py -v
+          python -m unittest apps/opencut/scripts/test_line_qc_cache.py -v
+          python -m unittest apps/opencut/scripts/test_scene_spec.py -v
+          python -m unittest apps/opencut/scripts/test_audit_fixes.py -v
+          python -m unittest apps/opencut/scripts/test_phase3.py -v
+      - name: Run OpenCut promo build tests
+        working-directory: apps/opencut/promo
+        env:
+          PYTHONUTF8: "1"
+        run: python -m unittest test_build -v
+
+  opencut-media:
+    name: OpenCut tests needing libraries, ffmpeg & Remotion
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: oven-sh/setup-bun@v2
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - name: Install Python libraries (pyproject extra `pipeline` + test-only)
+        run: >-
+          python -m pip install --disable-pip-version-check
+          pyyaml pydantic pillow numpy sudachipy sudachidict-core python-docx pymupdf
+      - name: Install workspace dependencies
+        run: bun install --frozen-lockfile
+      - name: Run OpenCut tests (gates, vislib, style miner, line_cut, Remotion DOM audit)
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          python -m unittest apps/opencut/scripts/test_phase2a.py -v
+          python -m unittest apps/opencut/scripts/test_phase2b.py -v
+          python -m unittest apps/opencut/scripts/test_phase4.py -v
+          python -m unittest apps/opencut/scripts/test_lesson_tools.py -v
+          python -m unittest apps/opencut/scripts/test_custom_scene_gate.py -v
+          python -m unittest apps/opencut/scripts/test_vislib.py -v
+          python -m unittest apps/opencut/scripts/test_line_cut_ptc.py -v
+          python -m unittest apps/opencut/scripts/test_vislib_v2_short.py -v
+          python -m unittest apps/opencut/scripts/test_lesson_qc_video.py -v
+          python -m unittest apps/opencut/scripts/test_gate2_structure.py -v
+
+  services:
+    name: textts & IMEJI service tests (uv.lock)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: astral-sh/setup-uv@v6
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - name: textts tests
+        working-directory: services/textts
+        env:
+          PYTHONUTF8: "1"
+        # [tool.uv] package = false (pyproject): textts chạy như script, không phải gói cài được.
+        run: |
+          uv sync --frozen --extra dev --python 3.12
+          uv run --frozen --no-sync python -m pytest -q
+      - name: IMEJI tests
+        working-directory: services/imeji
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          uv sync --frozen --extra dev --python 3.12
+          uv run --frozen --no-sync python -m pytest -q
+
+  js-workspace:
+    name: Remotion & line_cut (Bun)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: oven-sh/setup-bun@v2
+      - name: Install workspace dependencies
+        run: bun install --frozen-lockfile
+      - name: Build, typecheck & test packages/line_cut (read-only)
+        working-directory: packages/line_cut
+        run: |
+          bun run build
+          bun run typecheck
+          bun run test
+      - name: Test apps/opencut/apps/intro
+        working-directory: apps/opencut/apps/intro
+        run: bun test
