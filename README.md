@@ -71,6 +71,19 @@ IZUMI_STUDIO_RUST/
 
 * **Kênh trao đổi & đặc tả:** Sử dụng thư mục Google Drive `IZUMI_STUDIO_RUST` dành riêng cho nhánh Rust (cách ly hoàn toàn với thư mục sản xuất video `IZUMI-STUDIO-GEMINI`).
 
+### Việc tiếp theo (chốt 2026-12-03, làm ở phiên sau)
+
+Chưa có mục nào dưới đây được bắt đầu. Mỗi mục cần người dùng chọn hướng trước khi làm.
+
+1. **Khoảng lệch gate Director Rust ↔ Python (ưu tiên cao nhất).** Test parity (`crates/izumi-gate/tests/parity_python.rs`) ghi nhận 8/10 ca lệch, kể cả bài mẫu thật `try-n2-48-52` (Python FAIL 8 overlay bị cấm, Rust PASS). Chọn một:
+   * **B (khuyến nghị):** chuyển dần luật từ `apps/opencut/pipeline/2_gate_director.py` sang Rust (overlay bị cấm, `scene_id` trùng, neo thời gian `anchor`/`cue_start`, danh sách `main_component`, tối thiểu 2 cảnh, `lane=factory`). Mỗi luật xong thì xoá một dòng khỏi `KNOWN_DIVERGENCES`. Đổi hành vi gate thật, cần duyệt riêng.
+   * **C:** chốt hai gate chủ ý khác nhau (Rust cho `director_plan`, Python cho `storyboard.json`), ghi vào `docs/ARCHITECTURE.md`, bỏ ý định parity.
+   * Sinh lại golden khi thêm ca hoặc đổi luật Python: `python tools/gen_gate_parity_golden.py` (cần `pydantic`), rồi xem diff `python_golden.json`.
+2. **Gói CI (Option D):** `deny.toml` + job `cargo deny`, kiểm tra kiến trúc Rust (script đọc `cargo metadata`), gộp `rust.yml` và `ci.yml` (hai workflow Rust trùng việc trên Windows), bật branch protection và auto-merge sau khi người duyệt (cần quyền admin repo). Chỉ báo cáo, không chặn: độ phủ dòng thay đổi (`cargo-llvm-cov`), `cargo-machete`, `cargo-mutants --in-diff` theo lịch. Bỏ `udeps`; chưa đặt cổng benchmark; AI reviewer chỉ tư vấn; không auto-merge theo chỉ số. Chưa đo được độ phủ baseline (cài `cargo-llvm-cov` bị chặn trong container).
+3. **`run_build` mới là khung:** chưa gọi AivisSpeech, ComfyUI, Remotion. Làm từng bước thật, bắt đầu từ AivisSpeech kèm mock server.
+4. **Tài liệu:** `CLAUDE.md` và `AGENTS.md` còn tham chiếu đường dẫn repo cũ; viết lại cho repo Rust.
+5. **Nợ kỹ thuật nhỏ:** vài handler CLI async còn I/O đồng bộ nhỏ (vd `is_dir()` trong `run_pipeline_command`); `spawn_blocking` không huỷ được giữa chừng; cảnh báo RUSTSEC-2026-0543 (`chrono` unmaintained, không chặn).
+
 ## 6. Lịch sử thay đổi
 
 * **2026-12-02 (`61a81d8`):** Khởi tạo `README.md` định hướng kiến trúc, phạm vi (scope) và lộ trình chuyển dịch dần từ `IMEJI_STUDIO` sang `IZUMI_STUDIO_RUST`.
@@ -93,3 +106,4 @@ IZUMI_STUDIO_RUST/
 * **2026-12-03 (`295c43b`):** Khôi phục các job CI Python/JS (`lint`, `hub-tests`, `opencut-media`, `services`, `js-workspace`) thành `.github/workflows/python-js.yml` (giữ nguyên nội dung từ `dd55725`): `cd16a72` đã ghi đè `ci.yml` bằng workflow chỉ có Rust nên `main` ngừng chạy test của `hub/`, `apps/opencut/`, `services/`, `packages/line_cut`. Kiểm cục bộ: `test_architecture` 10 OK, bộ test hub 106 OK, `izumi contracts` 0 lệch.
 * **2026-12-03 (`bdfa2d7`):** Xóa job `security-audit` (`rustsec/audit-check`) khỏi `.github/workflows/ci.yml`: job đỏ trên `main` vì thiếu quyền `checks: write` (`Resource not accessible by integration`) dù cuộc audit không tìm thấy lỗ hổng; `continue-on-error` nên không chặn gì, và trùng việc với `rust-audit.yml` (quét cả `Cargo.lock` gốc lẫn `apps/izumi-ui/src-tauri/Cargo.lock` khi lock đổi, hằng tuần hoặc bấm tay).
 * **2026-12-03 (`91e96ac`):** Thêm lớp kiểm thử hành vi cho `izumi-gate` (Option 1): `insta` (8 snapshot `GateReport`/vi phạm TSX), `proptest` (7 property: hash BOM/CRLF, `strip_bom`, `validate_short_order` so với oracle độc lập, gate/TSX không panic), và test parity Rust↔Python với golden từ gate Python (`tools/gen_gate_parity_golden.py`) cùng cơ chế bánh cóc `KNOWN_DIVERGENCES`. **Phát hiện:** gate Director Rust đang lệch gate Python ở 8/10 ca (kể cả bài mẫu thật `try-n2-48-52`: Python FAIL 8 lỗi overlay bị cấm, Rust PASS); khoảng lệch được ghi nhận, chưa sửa. Không đổi code chạy thật; fmt, clippy `-D warnings`, doc và toàn bộ test xanh, `cargo audit` không có lỗ hổng mới.
+* **2026-12-03 (`87da65b`):** Ghi lại "Việc tiếp theo" cho phiên sau vào mục 5 (khoảng lệch gate Director Rust↔Python: chọn B hoặc C; gói CI; `run_build` còn là khung; tài liệu còn tham chiếu repo cũ; nợ kỹ thuật nhỏ). Chỉ đổi tài liệu.
