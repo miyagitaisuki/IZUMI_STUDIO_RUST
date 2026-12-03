@@ -1,0 +1,24 @@
+---
+source: crates/izumi-gate/tests/snapshots.rs
+expression: "check_tsx_source(\"custom_scenes/Broken.tsx\",\n\"export const Broken = () => <div><span></div>;\")"
+---
+[
+  {
+    "code": "CODER_TSX_SYNTAX",
+    "severity": "error",
+    "file": "custom_scenes/Broken.tsx",
+    "line": 1,
+    "column": 42,
+    "message": "TSX syntax error: Expected corresponding JSX closing tag for 'span'.",
+    "hint": "Fix TypeScript/JSX syntax before running Gate 3"
+  },
+  {
+    "code": "CODER_TSX_SYNTAX",
+    "severity": "error",
+    "file": "custom_scenes/Broken.tsx",
+    "line": 1,
+    "column": 46,
+    "message": "TSX syntax error: Unexpected token",
+    "hint": "Fix TypeScript/JSX syntax before running Gate 3"
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "deprecated_overlay": {
+    "ok": false,
+    "errors": [
+      "[scenes.1] deprecated overlay 'bokeh_warm' is forbidden"
+    ]
+  },
+  "duplicate_scene_id": {
+    "ok": false,
+    "errors": [
+      "[storyboard] scenes[1] (s00): duplicate scene_id"
+    ]
+  },
+  "factory_lane_valid": {
+    "ok": true,
+    "errors": []
+  },
+  "forbidden_time_key": {
+    "ok": false,
+    "errors": [
+      "[scenes.1] forbidden hardcoded timing key 'start_s' (use Audio-First `anchor` or `cue_start` instead)"
+    ]
+  },
+  "invalid_json": {
+    "ok": false,
+    "errors": [
+      "invalid JSON in storyboard.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+    ]
+  },
+  "missing_anchor": {
+    "ok": false,
+    "errors": [
+      "[scenes.1] must provide `anchor` (e.g. 'u00..u02') or `cue_start` — never omit timing anchor"
+    ]
+  },
+  "real_try_n2_48_52": {
+    "ok": false,
+    "errors": [
+      "[scenes.1] deprecated overlay 'sunbeam_diagonal' is forbidden",
+      "[scenes.7] deprecated overlay 'bokeh_warm' is forbidden",
+      "[scenes.11] deprecated overlay 'sunbeam_diagonal' is forbidden",
+      "[scenes.12] deprecated overlay 'bokeh_cool' is forbidden",
+      "[scenes.19] deprecated overlay 'bokeh_warm' is forbidden",
+      "[scenes.21] deprecated overlay 'light_leak_warm' is forbidden",
+      "[scenes.23] deprecated overlay 'bokeh_warm' is forbidden",
+      "[scenes.27] deprecated overlay 'sparkle_dust' is forbidden"
+    ]
+  },
+  "single_scene": {
+    "ok": false,
+    "errors": [
+      "[scenes] List should have at least 2 items after validation, not 1"
+    ]
+  },
+  "unknown_component": {
+    "ok": false,
+    "errors": [
+      "[scenes.1.main_component] Input should be 'cards', 'doc', 'chalkboard', 'kaiwa', 'drills', 'compare', 'email', 'grammar', 'chart', 'title_card', 'image_scene', 'practice', 'dialogue', 'vn' or 'custom_scene'"
+    ]
+  },
+  "valid_minimal": {
+    "ok": true,
+    "errors": []
+  }
+}

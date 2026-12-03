@@ -1,0 +1,48 @@
+---
+source: crates/izumi-gate/tests/snapshots.rs
+expression: report
+---
+{
+  "gate": "coder",
+  "lesson_dir": "[lesson_dir]",
+  "passed": false,
+  "error_count": 3,
+  "warning_count": 0,
+  "duration_ms": 0,
+  "metrics": {
+    "total_scenes": 2,
+    "vislib_scenes": 1,
+    "custom_scenes": 1,
+    "custom_ratio": 0.5,
+    "hash_ok": null
+  },
+  "violations": [
+    {
+      "code": "CODER_INVALID_OVERLAY",
+      "severity": "error",
+      "file": "scenes.json",
+      "line": null,
+      "column": null,
+      "message": "Unknown presets.OVERLAY constant 'unknown_overlay_xyz'",
+      "hint": "Use one of the 17 allowlisted presets.OVERLAY constants"
+    },
+    {
+      "code": "CODER_UNSAFE_IMPORT",
+      "severity": "error",
+      "file": "custom_scenes/Bad.tsx",
+      "line": 1,
+      "column": 16,
+      "message": "Import 'node:fs' is not in the Gate 3 allowlist",
+      "hint": "Only react, remotion, ./custom-kit, ./sketch-kit, and local scene helpers"
+    },
+    {
+      "code": "CODER_UNSAFE_API",
+      "severity": "error",
+      "file": "custom_scenes/Bad.tsx",
+      "line": 2,
+      "column": 32,
+      "message": "Forbidden unsafe identifier 'eval' used in custom scene",
+      "hint": "Remove network/eval/unsafe DOM APIs from Remotion scenes"
+    }
+  ]
+}

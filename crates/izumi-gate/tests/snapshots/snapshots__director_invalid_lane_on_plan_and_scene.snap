@@ -1,0 +1,39 @@
+---
+source: crates/izumi-gate/tests/snapshots.rs
+expression: report
+---
+{
+  "gate": "director",
+  "lesson_dir": "[lesson_dir]",
+  "passed": false,
+  "error_count": 2,
+  "warning_count": 0,
+  "duration_ms": 0,
+  "metrics": {
+    "total_scenes": 1,
+    "vislib_scenes": 0,
+    "custom_scenes": 0,
+    "custom_ratio": 0.0,
+    "hash_ok": null
+  },
+  "violations": [
+    {
+      "code": "DIR_INVALID_LANE",
+      "severity": "error",
+      "file": "director_plan.json",
+      "line": null,
+      "column": null,
+      "message": "Plan lane must be 'creative', found 'factory'",
+      "hint": "Set lane: creative for all automated Director sessions"
+    },
+    {
+      "code": "DIR_INVALID_LANE",
+      "severity": "error",
+      "file": "director_plan.json",
+      "line": null,
+      "column": null,
+      "message": "Scene[0] lane must be 'creative', found 'factory'",
+      "hint": "Set lane: creative"
+    }
+  ]
+}

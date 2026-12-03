@@ -1,0 +1,30 @@
+---
+source: crates/izumi-gate/tests/snapshots.rs
+expression: report
+---
+{
+  "gate": "director",
+  "lesson_dir": "[lesson_dir]",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 1,
+  "duration_ms": 0,
+  "metrics": {
+    "total_scenes": 1,
+    "vislib_scenes": 0,
+    "custom_scenes": 0,
+    "custom_ratio": 0.0,
+    "hash_ok": null
+  },
+  "violations": [
+    {
+      "code": "DIR_SPEED_MISMATCH",
+      "severity": "warning",
+      "file": "project.yaml",
+      "line": null,
+      "column": null,
+      "message": "Speech speed 1.2 differs from series standard 1",
+      "hint": "Use 1.02 for TRY! N2 / Business Japanese, 1.0 for Minna no Nihongo"
+    }
+  ]
+}

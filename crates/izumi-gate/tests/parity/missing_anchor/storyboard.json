@@ -1,0 +1,31 @@
+{
+  "lesson_id": "parity",
+  "level": "N5",
+  "profile": "grammar",
+  "aspect": "16:9",
+  "scenes": [
+    {
+      "scene_id": "s00",
+      "background": "bg_office",
+      "main_component": "title_card",
+      "overlay": [
+        "dust_particles"
+      ],
+      "anchor": "u00",
+      "text_lines": [
+        "Bài 0"
+      ]
+    },
+    {
+      "scene_id": "s01",
+      "background": "bg_office",
+      "main_component": "cards",
+      "overlay": [
+        "dust_particles"
+      ],
+      "text_lines": [
+        "Bài 1"
+      ]
+    }
+  ]
+}

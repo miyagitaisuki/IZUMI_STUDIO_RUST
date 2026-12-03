@@ -1,0 +1,51 @@
+---
+source: crates/izumi-gate/tests/snapshots.rs
+expression: "check_tsx_source(\"custom_scenes/Bad.tsx\", source)"
+---
+[
+  {
+    "code": "CODER_UNSAFE_IMPORT",
+    "severity": "error",
+    "file": "custom_scenes/Bad.tsx",
+    "line": 1,
+    "column": 16,
+    "message": "Import 'node:fs' is not in the Gate 3 allowlist",
+    "hint": "Only react, remotion, ./custom-kit, ./sketch-kit, and local scene helpers"
+  },
+  {
+    "code": "CODER_UNSAFE_REQUIRE",
+    "severity": "error",
+    "file": "custom_scenes/Bad.tsx",
+    "line": 2,
+    "column": 11,
+    "message": "CommonJS require() is forbidden in custom scenes",
+    "hint": "Remove require() and use allowlisted static imports"
+  },
+  {
+    "code": "CODER_UNSAFE_API",
+    "severity": "error",
+    "file": "custom_scenes/Bad.tsx",
+    "line": 4,
+    "column": 3,
+    "message": "Forbidden unsafe identifier 'eval' used in custom scene",
+    "hint": "Remove network/eval/unsafe DOM APIs from Remotion scenes"
+  },
+  {
+    "code": "CODER_UNSAFE_API",
+    "severity": "error",
+    "file": "custom_scenes/Bad.tsx",
+    "line": 5,
+    "column": 15,
+    "message": "Forbidden JSX attribute 'dangerouslySetInnerHTML' used in custom scene",
+    "hint": "Render safe React/JSX elements instead of raw HTML injection"
+  },
+  {
+    "code": "CODER_RAW_FURIGANA",
+    "severity": "error",
+    "file": "custom_scenes/Bad.tsx",
+    "line": 5,
+    "column": 51,
+    "message": "Raw furigana '来{き}' leaked outside <RubyText />",
+    "hint": "Render Japanese ruby text using <RubyText text=\"...\" />"
+  }
+]
