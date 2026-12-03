@@ -102,7 +102,7 @@ fn check_project_yaml(lesson_dir: &Path, violations: &mut Vec<GateViolation>) {
         return;
     };
 
-    let parsed: ProjectYaml = match serde_yml::from_str(strip_bom(&raw)) {
+    let parsed: ProjectYaml = match serde_saphyr::from_str(strip_bom(&raw)) {
         Ok(val) => val,
         Err(err) => {
             violations.push(GateViolation::error(
@@ -172,7 +172,7 @@ fn load_director_plan(lesson_dir: &Path) -> Result<(String, DirectorPlan), GateV
                 None,
             )
         })?;
-        let plan = serde_yml::from_str::<DirectorPlan>(strip_bom(&raw)).map_err(|err| {
+        let plan = serde_saphyr::from_str::<DirectorPlan>(strip_bom(&raw)).map_err(|err| {
             GateViolation::error(
                 "DIR_PLAN_SCHEMA",
                 Some("director_plan.yaml".to_string()),
