@@ -71,6 +71,19 @@ IZUMI_STUDIO_RUST/
 
 * **Kênh trao đổi & đặc tả:** Sử dụng thư mục Google Drive `IZUMI_STUDIO_RUST` dành riêng cho nhánh Rust (cách ly hoàn toàn với thư mục sản xuất video `IZUMI-STUDIO-GEMINI`).
 
+### Việc tiếp theo (chốt 2026-12-03, làm ở phiên sau)
+
+Chưa có mục nào dưới đây được bắt đầu. Mỗi mục cần người dùng chọn hướng trước khi làm.
+
+1. **Khoảng lệch gate Director Rust ↔ Python (ưu tiên cao nhất).** Test parity (`crates/izumi-gate/tests/parity_python.rs`) ghi nhận 8/10 ca lệch, kể cả bài mẫu thật `try-n2-48-52` (Python FAIL 8 overlay bị cấm, Rust PASS). Chọn một:
+   * **B (khuyến nghị):** chuyển dần luật từ `apps/opencut/pipeline/2_gate_director.py` sang Rust (overlay bị cấm, `scene_id` trùng, neo thời gian `anchor`/`cue_start`, danh sách `main_component`, tối thiểu 2 cảnh, `lane=factory`). Mỗi luật xong thì xoá một dòng khỏi `KNOWN_DIVERGENCES`. Đổi hành vi gate thật, cần duyệt riêng.
+   * **C:** chốt hai gate chủ ý khác nhau (Rust cho `director_plan`, Python cho `storyboard.json`), ghi vào `docs/ARCHITECTURE.md`, bỏ ý định parity.
+   * Sinh lại golden khi thêm ca hoặc đổi luật Python: `python tools/gen_gate_parity_golden.py` (cần `pydantic`), rồi xem diff `python_golden.json`.
+2. **Gói CI (Option D):** `deny.toml` + job `cargo deny`, kiểm tra kiến trúc Rust (script đọc `cargo metadata`), gộp `rust.yml` và `ci.yml` (hai workflow Rust trùng việc trên Windows), bật branch protection và auto-merge sau khi người duyệt (cần quyền admin repo). Chỉ báo cáo, không chặn: độ phủ dòng thay đổi (`cargo-llvm-cov`), `cargo-machete`, `cargo-mutants --in-diff` theo lịch. Bỏ `udeps`; chưa đặt cổng benchmark; AI reviewer chỉ tư vấn; không auto-merge theo chỉ số. Chưa đo được độ phủ baseline (cài `cargo-llvm-cov` bị chặn trong container).
+3. **`run_build` mới là khung:** chưa gọi AivisSpeech, ComfyUI, Remotion. Làm từng bước thật, bắt đầu từ AivisSpeech kèm mock server.
+4. **Tài liệu:** `CLAUDE.md` và `AGENTS.md` còn tham chiếu đường dẫn repo cũ; viết lại cho repo Rust.
+5. **Nợ kỹ thuật nhỏ:** vài handler CLI async còn I/O đồng bộ nhỏ (vd `is_dir()` trong `run_pipeline_command`); `spawn_blocking` không huỷ được giữa chừng; cảnh báo RUSTSEC-2026-0543 (`chrono` unmaintained, không chặn).
+
 ## 6. Lịch sử thay đổi
 
 * **2026-12-02 (`61a81d8`):** Khởi tạo `README.md` định hướng kiến trúc, phạm vi (scope) và lộ trình chuyển dịch dần từ `IMEJI_STUDIO` sang `IZUMI_STUDIO_RUST`.
