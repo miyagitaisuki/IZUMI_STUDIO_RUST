@@ -3,15 +3,55 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use thiserror::Error;
+
+/// Matches `BRAND_INTRO_SECONDS` in `4_build.py`.
+pub const BRAND_INTRO_SECONDS: u64 = 6;
+/// Matches `MICRO_LESSON_THRESHOLD_S` in `4_build.py`.
+pub const MICRO_LESSON_THRESHOLD_S: f64 = 120.0;
 
 /// Build stage matching `4_build.py --stage`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum BuildStage {
+    #[serde(alias = "all")]
     Full,
     Preview,
     AudioOnly,
+}
+
+/// Runtime paths and executables used to construct a `BuildPlan`.
+#[derive(Debug, Clone)]
+pub struct PlanEnv {
+    pub repo_dir: PathBuf,
+    pub python_bin: String,
+    pub bun_bin: String,
+    pub node_bin: String,
+}
+
+impl PlanEnv {
+    pub fn intro_app_dir(&self) -> PathBuf {
+        self.repo_dir.join("apps").join("intro")
+    }
+}
+
+/// Options for `build_lesson_plan`.
+#[derive(Debug, Clone)]
+pub struct PlanOptions {
+    pub stage: BuildStage,
+    pub title_override: Option<String>,
+    pub level: String,
+}
+
+impl Default for PlanOptions {
+    fn default() -> Self {
+        Self {
+            stage: BuildStage::Full,
+            title_override: None,
+            level: "N5".to_string(),
+        }
+    }
 }
 
 /// A single executable step in a lesson build plan (Chặng 1 · Mục 1.1).
@@ -24,7 +64,7 @@ pub struct Step {
     pub cwd: PathBuf,
     #[serde(default)]
     pub needs_gpu: bool,
-    /// Per-step timeout in seconds (defaults to 900s if omitted in legacy plan JSON).
+    /// Per-step timeout in seconds (defaults to 900s if omitted).
     #[serde(default = "default_step_timeout_s")]
     pub timeout_s: u64,
     #[serde(default)]
@@ -77,6 +117,687 @@ pub enum PlanError {
     StepNotFound(String),
 }
 
+/// Wire schema produced by `python pipeline/4_build.py --plan-json`.
+#[derive(Debug, Deserialize)]
+struct PythonGoldenPlan {
+    lesson: String,
+    stage: BuildStage,
+    steps: Vec<PythonGoldenStep>,
+}
+
+#[derive(Debug, Deserialize)]
+struct PythonGoldenStep {
+    label: String,
+    cmd: Vec<String>,
+    cwd: PathBuf,
+    needs_gpu: bool,
+}
+
+/// Matches `_step_timeout_s` in `4_build.py`.
+pub fn step_timeout_s(label: &str) -> u64 {
+    let low = label.to_ascii_lowercase();
+    if low.starts_with("blender ")
+        || low.contains("render")
+        || low.contains("remotion")
+        || low.contains("mix")
+    {
+        2400
+    } else {
+        900
+    }
+}
+
+fn read_json_file(path: &Path) -> Option<Value> {
+    let raw = fs::read_to_string(path).ok()?;
+    let clean = raw.strip_prefix('\u{FEFF}').unwrap_or(&raw);
+    serde_json::from_str::<Value>(clean).ok()
+}
+
+/// Matches `_title` in `4_build.py`.
+pub fn read_lesson_title(lesson_dir: &Path, lesson_name: &str) -> String {
+    let sb = lesson_dir.join("storyboard.json");
+    if let Some(val) = read_json_file(&sb) {
+        if let Some(title) = val.get("title").and_then(Value::as_str) {
+            if !title.is_empty() {
+                return title.to_string();
+            }
+        }
+    }
+    lesson_name.to_string()
+}
+
+/// Matches `_has_imeji_prompts` in `4_build.py`.
+pub fn has_imeji_prompts(lesson_dir: &Path) -> bool {
+    let Some(data) = read_json_file(&lesson_dir.join("storyboard.json")) else {
+        return false;
+    };
+    let is_truthy_prompt = |obj: &Value| -> bool {
+        ["image_prompt", "image_prompts", "sfx_prompts"]
+            .iter()
+            .any(|k| match obj.get(*k) {
+                Some(Value::String(s)) => !s.is_empty(),
+                Some(Value::Array(a)) => !a.is_empty(),
+                Some(Value::Object(m)) => !m.is_empty(),
+                Some(Value::Bool(b)) => *b,
+                Some(Value::Number(_)) => true,
+                _ => false,
+            })
+    };
+    if is_truthy_prompt(&data) {
+        return true;
+    }
+    data.get("scenes")
+        .and_then(Value::as_array)
+        .is_some_and(|scenes| scenes.iter().any(is_truthy_prompt))
+}
+
+/// Matches `_bgm_mood` in `4_build.py`.
+pub fn read_bgm_mood(lesson_dir: &Path) -> String {
+    let Some(data) = read_json_file(&lesson_dir.join("storyboard.json")) else {
+        return "long".to_string();
+    };
+    if let Some(bgm) = data.get("bgm").and_then(Value::as_str) {
+        let trimmed = bgm.trim();
+        if !trimmed.is_empty() && !trimmed.contains(' ') && trimmed.chars().count() <= 48 {
+            return trimmed.to_string();
+        }
+    }
+    "long".to_string()
+}
+
+/// Matches `_is_micro_lesson` in `4_build.py` (reads `project.yaml` and audio/timeline JSON).
+pub fn is_micro_lesson(lesson_dir: &Path, lesson_name: &str) -> bool {
+    let proj_path = lesson_dir.join("project.yaml");
+    if let Ok(raw) = fs::read_to_string(&proj_path) {
+        let clean = raw.strip_prefix('\u{FEFF}').unwrap_or(&raw);
+        for line in clean.lines() {
+            let trimmed = line.trim();
+            if trimmed.starts_with('#') || trimmed.is_empty() {
+                continue;
+            }
+            if let Some((k, v)) = trimmed.split_once(':') {
+                let key = k.trim();
+                let val = v.trim().trim_matches('"').trim_matches('\'');
+                if key == "skip_brand_intro" && val.eq_ignore_ascii_case("true") {
+                    return true;
+                }
+                if key == "target_duration_s" {
+                    if let Ok(dur) = val.parse::<f64>() {
+                        if dur > 0.0 && dur < MICRO_LESSON_THRESHOLD_S {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    for suffix in [".audio_manifest.json", ".timeline.json"] {
+        let cand = lesson_dir.join(format!("{lesson_name}{suffix}"));
+        if let Some(data) = read_json_file(&cand) {
+            let total = data
+                .get("total_duration_s")
+                .and_then(Value::as_f64)
+                .or_else(|| data.get("duration_s").and_then(Value::as_f64));
+            if let Some(dur) = total {
+                if dur > 0.0 && dur < MICRO_LESSON_THRESHOLD_S {
+                    return true;
+                }
+            }
+        }
+    }
+    false
+}
+
+/// Matches `_blender_shots` in `4_build.py`.
+pub fn find_blender_shots(lesson_dir: &Path) -> Vec<PathBuf> {
+    let dir = lesson_dir.join("blender_shots");
+    let Ok(entries) = fs::read_dir(&dir) else {
+        return Vec::new();
+    };
+    let mut shots: Vec<PathBuf> = entries
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.is_file() && p.extension().and_then(|e| e.to_str()) == Some("json"))
+        .collect();
+    shots.sort();
+    shots
+}
+
+/// Matches `_short_cue` in `4_build.py`: returns `cue` of first scene with `template == "grammar"`.
+pub fn read_short_grammar_cue(short_visuals: &Path) -> Result<Option<i64>, PlanError> {
+    let raw = fs::read_to_string(short_visuals).map_err(|source| PlanError::Io {
+        path: short_visuals.to_path_buf(),
+        source,
+    })?;
+    let clean = raw.strip_prefix('\u{FEFF}').unwrap_or(&raw);
+    let data: Value = serde_json::from_str(clean).map_err(|source| PlanError::Json {
+        path: short_visuals.to_path_buf(),
+        source,
+    })?;
+    let found = data
+        .get("scenes")
+        .and_then(Value::as_array)
+        .and_then(|scenes| {
+            scenes.iter().find_map(|sc| {
+                if sc.get("template").and_then(Value::as_str) == Some("grammar") {
+                    sc.get("cue").and_then(Value::as_i64)
+                } else {
+                    None
+                }
+            })
+        });
+    Ok(found)
+}
+
+/// Ports `_existing_only` from `4_build.py`: drops optional mix flags whose target file is absent.
+pub fn filter_existing_mix_args(step: &Step) -> Step {
+    if step.label != "mix" {
+        // CLONE_REASON: trả về Step sở hữu đồng nhất kiểu với nhánh lọc mix
+        return step.clone();
+    }
+    let mut filtered = Vec::with_capacity(step.args.len());
+    let mut idx = 0;
+    while idx < step.args.len() {
+        let arg = &step.args[idx];
+        let is_opt_flag = matches!(arg.as_str(), "--markers" | "--ink-events" | "--sfx-events");
+        if is_opt_flag && idx + 1 < step.args.len() {
+            if Path::new(&step.args[idx + 1]).is_file() {
+                // CLONE_REASON: giữ lại cặp cờ hợp lệ vào Vec<String> mới
+                filtered.push(arg.clone());
+                // CLONE_REASON: giữ lại giá trị đường dẫn vào Vec<String> mới
+                filtered.push(step.args[idx + 1].clone());
+            }
+            idx += 2;
+        } else {
+            // CLONE_REASON: sao chép tham số còn lại sang Vec<String> mới
+            filtered.push(arg.clone());
+            idx += 1;
+        }
+    }
+    Step {
+        // CLONE_REASON: Step sở hữu các trường metadata
+        label: step.label.clone(),
+        // CLONE_REASON: Step sở hữu program
+        program: step.program.clone(),
+        args: filtered,
+        // CLONE_REASON: Step sở hữu cwd
+        cwd: step.cwd.clone(),
+        needs_gpu: step.needs_gpu,
+        timeout_s: step.timeout_s,
+        // CLONE_REASON: Step sở hữu inputs
+        inputs: step.inputs.clone(),
+        // CLONE_REASON: Step sở hữu outputs
+        outputs: step.outputs.clone(),
+    }
+}
+
+fn push_step(
+    steps: &mut Vec<Step>,
+    label: impl Into<String>,
+    program: &str,
+    args: Vec<String>,
+    cwd: &Path,
+    needs_gpu: bool,
+) {
+    let label_str = label.into();
+    let timeout_s = step_timeout_s(&label_str);
+    steps.push(Step {
+        label: label_str,
+        program: program.to_string(),
+        args,
+        cwd: cwd.to_path_buf(),
+        needs_gpu,
+        timeout_s,
+        inputs: Vec::new(),
+        outputs: Vec::new(),
+    });
+}
+
+fn script_args(repo_dir: &Path, relative: &str, extra: &[String]) -> Vec<String> {
+    let mut out = Vec::with_capacity(1 + extra.len());
+    let mut script_path = repo_dir.to_path_buf();
+    for part in relative.split('/') {
+        script_path.push(part);
+    }
+    out.push(script_path.display().to_string());
+    out.extend(extra.iter().cloned());
+    out
+}
+
+/// Port of `_build_steps_meta` from `apps/opencut/pipeline/4_build.py` (Chặng 1 · Mục 1.1).
+pub fn build_lesson_plan(
+    lesson_dir: &Path,
+    env: &PlanEnv,
+    opts: &PlanOptions,
+) -> Result<BuildPlan, PlanError> {
+    let name = lesson_dir
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .filter(|s| !s.is_empty())
+        .ok_or_else(|| PlanError::Validation("lesson_dir has no valid folder name".to_string()))?;
+
+    let title = opts
+        .title_override
+        .as_deref()
+        .filter(|t| !t.is_empty())
+        .map(ToString::to_string)
+        .unwrap_or_else(|| read_lesson_title(lesson_dir, &name));
+
+    let at = |suffix: &str| {
+        lesson_dir
+            .join(format!("{name}{suffix}"))
+            .display()
+            .to_string()
+    };
+    let repo = &env.repo_dir;
+    let intro_app = env.intro_app_dir();
+    let py = env.python_bin.as_str();
+    let bun = env.bun_bin.as_str();
+    let node = env.node_bin.as_str();
+
+    let ptc_base = script_args(
+        repo,
+        "scripts/opencut_ptc.py",
+        &[
+            "lesson".to_string(),
+            "--out".to_string(),
+            lesson_dir.display().to_string(),
+            "--name".to_string(),
+            // CLONE_REASON: phần tử lệnh Vec<String> sở hữu tên bài
+            name.clone(),
+            "--title".to_string(),
+            // CLONE_REASON: phần tử lệnh Vec<String> sở hữu tiêu đề
+            title.clone(),
+            "--level".to_string(),
+            // CLONE_REASON: phần tử lệnh Vec<String> sở hữu cấp độ
+            opts.level.clone(),
+            "--script".to_string(),
+            at(".script.vi.txt"),
+            "--visuals".to_string(),
+            at(".visuals.json"),
+            "--karaoke".to_string(),
+        ],
+    );
+
+    let micro = is_micro_lesson(lesson_dir, &name);
+    let intro_clip = if micro {
+        at(".intro.mp4")
+    } else {
+        at(".brand-intro.mp4")
+    };
+    let bgm_delay_str = if micro {
+        "0".to_string()
+    } else {
+        BRAND_INTRO_SECONDS.to_string()
+    };
+    let clips = [
+        "--intro".to_string(),
+        intro_clip,
+        "--outro".to_string(),
+        at(".outro.mp4"),
+    ];
+
+    let mut steps = Vec::with_capacity(22);
+
+    // 1. gate coder
+    push_step(
+        &mut steps,
+        "gate coder",
+        py,
+        script_args(
+            repo,
+            "pipeline/3_gate_coder.py",
+            &[lesson_dir.join("make_visuals.py").display().to_string()],
+        ),
+        repo,
+        false,
+    );
+
+    // Optional: imeji assets
+    if has_imeji_prompts(lesson_dir) {
+        push_step(
+            &mut steps,
+            "imeji assets",
+            py,
+            script_args(
+                repo,
+                "pipeline/2b_gen_assets.py",
+                &[lesson_dir.display().to_string()],
+            ),
+            repo,
+            true,
+        );
+    }
+
+    // Optional: blender shots
+    let blender_cli = repo
+        .parent()
+        .and_then(Path::parent)
+        .unwrap_or(repo)
+        .join("packages")
+        .join("izumi_blender")
+        .join("cli.py");
+    for spec_path in find_blender_shots(lesson_dir) {
+        let stem = spec_path
+            .file_stem()
+            .map(|s| s.to_string_lossy().into_owned())
+            .unwrap_or_else(|| "shot".to_string());
+        let out_mp4 = intro_app
+            .join("public")
+            .join("blender-shots")
+            .join(&name)
+            .join(format!("{stem}.mp4"));
+        push_step(
+            &mut steps,
+            format!("blender {stem}"),
+            py,
+            vec![
+                blender_cli.display().to_string(),
+                "shot".to_string(),
+                "--spec".to_string(),
+                spec_path.display().to_string(),
+                "--out".to_string(),
+                out_mp4.display().to_string(),
+            ],
+            repo,
+            true,
+        );
+    }
+
+    // 2. make_visuals
+    push_step(
+        &mut steps,
+        "make_visuals",
+        py,
+        vec![lesson_dir.join("make_visuals.py").display().to_string()],
+        repo,
+        false,
+    );
+
+    // 3. tts
+    // CLONE_REASON: ptc_base dùng chung cho 3 bước tts, scenes và render
+    let mut tts_args = ptc_base.clone();
+    tts_args.push("--stage".to_string());
+    tts_args.push("tts".to_string());
+    push_step(&mut steps, "tts", py, tts_args, repo, false);
+
+    // 4-7. intro & outro voice + render
+    for kind in ["intro", "outro"] {
+        push_step(
+            &mut steps,
+            format!("{kind} voice"),
+            bun,
+            vec![
+                "run".to_string(),
+                "scripts/speak.ts".to_string(),
+                at(&format!(".{kind}.json")),
+            ],
+            &intro_app,
+            false,
+        );
+        push_step(
+            &mut steps,
+            format!("{kind} render"),
+            bun,
+            vec![
+                "run".to_string(),
+                "scripts/render.ts".to_string(),
+                format!("scenes/{name}.{kind}.props.json"),
+                "-o".to_string(),
+                at(&format!(".{kind}.mp4")),
+            ],
+            &intro_app,
+            true,
+        );
+    }
+
+    // 8. brand intro (non-micro lessons only)
+    if !micro {
+        push_step(
+            &mut steps,
+            "brand intro",
+            py,
+            script_args(
+                repo,
+                "scripts/brand_intro.py",
+                &[
+                    "concat".to_string(),
+                    at(".intro.mp4"),
+                    "-o".to_string(),
+                    at(".brand-intro.mp4"),
+                ],
+            ),
+            repo,
+            false,
+        );
+    }
+
+    // 9. scenes
+    // CLONE_REASON: ptc_base dùng chung cho bước scenes và render
+    let mut scenes_args = ptc_base.clone();
+    scenes_args.extend(clips.iter().cloned());
+    scenes_args.push("--stage".to_string());
+    scenes_args.push("scenes".to_string());
+    push_step(&mut steps, "scenes", py, scenes_args, repo, false);
+
+    // 10. dom audit
+    push_step(
+        &mut steps,
+        "dom audit",
+        node,
+        vec![
+            "scripts/lesson.ts".to_string(),
+            "check".to_string(),
+            at(".visuals.json"),
+            at(".project.json"),
+            "--audit-mode".to_string(),
+        ],
+        &intro_app,
+        false,
+    );
+
+    // 11. preview
+    push_step(
+        &mut steps,
+        "preview",
+        node,
+        vec![
+            "scripts/lesson.ts".to_string(),
+            "preview".to_string(),
+            at(".visuals.json"),
+            at(".project.json"),
+            "--sample".to_string(),
+            "-o".to_string(),
+            lesson_dir.join("_preview").display().to_string(),
+        ],
+        &intro_app,
+        true,
+    );
+
+    if opts.stage == BuildStage::Preview {
+        return Ok(BuildPlan {
+            lesson_id: name,
+            stage: opts.stage,
+            steps,
+        });
+    }
+
+    // 12. render
+    let mut render_args = ptc_base;
+    render_args.extend(clips);
+    render_args.push("--render".to_string());
+    render_args.push("--scene-cache".to_string());
+    push_step(&mut steps, "render", py, render_args, repo, true);
+
+    // 13. mix
+    let mood = read_bgm_mood(lesson_dir);
+    let mix_args = script_args(
+        repo,
+        "scripts/lesson_audio.py",
+        &[
+            "mix".to_string(),
+            at(".mp4"),
+            "--mood".to_string(),
+            mood,
+            "--bgm-delay".to_string(),
+            bgm_delay_str,
+            "--markers".to_string(),
+            at(".markers.json"),
+            "--ink-events".to_string(),
+            at(".ink-events.json"),
+            "--sfx-events".to_string(),
+            at(".sfx-events.json"),
+            "-o".to_string(),
+            at(".mixed.mp4"),
+        ],
+    );
+    push_step(&mut steps, "mix", py, mix_args, repo, false);
+
+    // 14. corner logo
+    push_step(
+        &mut steps,
+        "corner logo",
+        py,
+        script_args(
+            repo,
+            "scripts/brand_intro.py",
+            &[
+                "apply".to_string(),
+                at(".mixed.mp4"),
+                "-o".to_string(),
+                at(".final.mp4"),
+            ],
+        ),
+        repo,
+        false,
+    );
+
+    // 15. qc video
+    push_step(
+        &mut steps,
+        "qc video",
+        py,
+        script_args(
+            repo,
+            "scripts/lesson_qc.py",
+            &["video".to_string(), at(".final.mp4")],
+        ),
+        repo,
+        false,
+    );
+
+    // 16. thumbnail
+    push_step(
+        &mut steps,
+        "thumbnail",
+        py,
+        script_args(
+            repo,
+            "scripts/opencut_ptc.py",
+            &[
+                "thumbnail".to_string(),
+                "--out".to_string(),
+                lesson_dir.display().to_string(),
+                "--name".to_string(),
+                // CLONE_REASON: tên bài cần giữ lại cho nhánh Short và BuildPlan
+                name.clone(),
+                "--title".to_string(),
+                title,
+            ],
+        ),
+        repo,
+        false,
+    );
+
+    // 17-20. Optional Short pipeline
+    let short_path = lesson_dir.join(format!("{name}.short.visuals.json"));
+    if short_path.is_file() {
+        let Some(cue) = read_short_grammar_cue(&short_path)? else {
+            return Err(PlanError::Validation(format!(
+                "{}: missing grammar scene cue for Short",
+                short_path.display()
+            )));
+        };
+        push_step(
+            &mut steps,
+            "short render",
+            node,
+            vec![
+                "scripts/lesson.ts".to_string(),
+                "short".to_string(),
+                short_path.display().to_string(),
+                at(".project.json"),
+                "--grammar".to_string(),
+                cue.to_string(),
+                "-o".to_string(),
+                at(".short.mp4"),
+            ],
+            &intro_app,
+            true,
+        );
+        push_step(
+            &mut steps,
+            "short mix",
+            py,
+            script_args(
+                repo,
+                "scripts/lesson_audio.py",
+                &[
+                    "mix".to_string(),
+                    at(".short.mp4"),
+                    "--mood".to_string(),
+                    "shorts".to_string(),
+                    "-o".to_string(),
+                    at(".short.mixed.mp4"),
+                ],
+            ),
+            repo,
+            false,
+        );
+        push_step(
+            &mut steps,
+            "short logo",
+            py,
+            script_args(
+                repo,
+                "scripts/brand_intro.py",
+                &[
+                    "apply".to_string(),
+                    at(".short.mixed.mp4"),
+                    "-o".to_string(),
+                    at(".short.final.mp4"),
+                    "--short".to_string(),
+                ],
+            ),
+            repo,
+            false,
+        );
+        push_step(
+            &mut steps,
+            "short qc",
+            py,
+            script_args(
+                repo,
+                "scripts/lesson_qc.py",
+                &[
+                    "video".to_string(),
+                    at(".short.final.mp4"),
+                    "--short".to_string(),
+                ],
+            ),
+            repo,
+            false,
+        );
+    }
+
+    Ok(BuildPlan {
+        lesson_id: name,
+        stage: opts.stage,
+        steps,
+    })
+}
+
 impl BuildPlan {
     pub fn load_from_json(path: &Path) -> Result<Self, PlanError> {
         let raw = fs::read_to_string(path).map_err(|source| PlanError::Io {
@@ -88,6 +809,46 @@ impl BuildPlan {
             path: path.to_path_buf(),
             source,
         })?;
+        plan.validate()?;
+        Ok(plan)
+    }
+
+    /// Load a golden `plan.<stage>.json` emitted by `python pipeline/4_build.py --plan-json`.
+    pub fn load_python_golden(path: &Path) -> Result<Self, PlanError> {
+        let raw = fs::read_to_string(path).map_err(|source| PlanError::Io {
+            path: path.to_path_buf(),
+            source,
+        })?;
+        let clean = raw.strip_prefix('\u{FEFF}').unwrap_or(&raw);
+        let parsed: PythonGoldenPlan =
+            serde_json::from_str(clean).map_err(|source| PlanError::Json {
+                path: path.to_path_buf(),
+                source,
+            })?;
+        let mut steps = Vec::with_capacity(parsed.steps.len());
+        for g_step in parsed.steps {
+            let mut iter = g_step.cmd.into_iter();
+            let program = iter.next().ok_or_else(|| {
+                PlanError::Validation(format!("golden step '{}' has empty cmd", g_step.label))
+            })?;
+            let args: Vec<String> = iter.collect();
+            let timeout_s = step_timeout_s(&g_step.label);
+            steps.push(Step {
+                label: g_step.label,
+                program,
+                args,
+                cwd: g_step.cwd,
+                needs_gpu: g_step.needs_gpu,
+                timeout_s,
+                inputs: Vec::new(),
+                outputs: Vec::new(),
+            });
+        }
+        let plan = Self {
+            lesson_id: parsed.lesson,
+            stage: parsed.stage,
+            steps,
+        };
         plan.validate()?;
         Ok(plan)
     }
@@ -182,6 +943,14 @@ impl BuildPlan {
                     actual: format!("{:?}", a.args),
                 });
             }
+            if g.cwd != a.cwd {
+                diffs.push(PlanDiff {
+                    step_index: idx,
+                    field: "cwd",
+                    golden: g.cwd.display().to_string(),
+                    actual: a.cwd.display().to_string(),
+                });
+            }
             if g.needs_gpu != a.needs_gpu {
                 diffs.push(PlanDiff {
                     step_index: idx,
@@ -264,5 +1033,40 @@ mod tests {
         assert_eq!(diffs.len(), 2);
         assert_eq!(diffs[0].field, "needs_gpu");
         assert_eq!(diffs[1].field, "args");
+    }
+
+    #[test]
+    fn build_lesson_plan_handles_micro_lesson_and_short() {
+        let tmp = std::env::temp_dir().join(format!("izumi_plan_micro_{}", std::process::id()));
+        let lesson = tmp.join("micro-demo");
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&lesson).expect("mkdir");
+        fs::write(lesson.join("project.yaml"), "target_duration_s: 90\n").expect("yaml");
+        fs::write(
+            lesson.join("storyboard.json"),
+            r#"{"title":"Micro Demo","bgm":"upbeat","scenes":[]}"#,
+        )
+        .expect("sb");
+        fs::write(
+            lesson.join("micro-demo.short.visuals.json"),
+            r#"{"scenes":[{"template":"grammar","cue":5}]}"#,
+        )
+        .expect("short");
+
+        let env = PlanEnv {
+            repo_dir: tmp.clone(),
+            python_bin: "python".to_string(),
+            bun_bin: "bun".to_string(),
+            node_bin: "node".to_string(),
+        };
+        let plan = build_lesson_plan(&lesson, &env, &PlanOptions::default()).expect("plan");
+        // Micro lesson skips brand intro -> 19 steps (15 main + 4 short)
+        assert!(!plan.steps.iter().any(|s| s.label == "brand intro"));
+        assert_eq!(plan.steps.len(), 19);
+        let mix = plan.steps.iter().find(|s| s.label == "mix").expect("mix");
+        assert!(mix.args.contains(&"upbeat".to_string()));
+        assert!(mix.args.contains(&"0".to_string()));
+
+        let _ = fs::remove_dir_all(&tmp);
     }
 }

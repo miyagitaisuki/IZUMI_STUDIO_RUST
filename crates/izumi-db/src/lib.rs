@@ -38,6 +38,18 @@ pub struct SceneCacheEntry {
     pub updated_at: String,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct JobStepRecord {
+    pub job_id: String,
+    pub step_label: String,
+    pub status: String,
+    pub exit_code: Option<i32>,
+    pub duration_ms: Option<i64>,
+    pub log_path: Option<String>,
+    pub started_at: String,
+    pub finished_at: Option<String>,
+}
+
 pub struct IzumiDb {
     /// Một kết nối SQLite dùng chung.
     ///
@@ -90,7 +102,19 @@ impl IzumiDb {
                  output_path TEXT NOT NULL,
                  updated_at TEXT NOT NULL
              );
-             CREATE INDEX IF NOT EXISTS idx_scene_cache_lesson ON scene_cache(lesson_code);",
+             CREATE INDEX IF NOT EXISTS idx_scene_cache_lesson ON scene_cache(lesson_code);
+             CREATE TABLE IF NOT EXISTS job_steps (
+                 job_id TEXT NOT NULL,
+                 step_label TEXT NOT NULL,
+                 status TEXT NOT NULL,
+                 exit_code INTEGER,
+                 duration_ms INTEGER,
+                 log_path TEXT,
+                 started_at TEXT NOT NULL,
+                 finished_at TEXT,
+                 PRIMARY KEY (job_id, step_label)
+             );
+             CREATE INDEX IF NOT EXISTS idx_job_steps_job ON job_steps(job_id);",
         )?;
         Ok(Self {
             conn: Mutex::new(conn),
@@ -307,6 +331,96 @@ impl IzumiDb {
             Ok(deleted)
         })
     }
+
+    pub fn record_step_start(
+        &self,
+        job_id: &str,
+        step_label: &str,
+    ) -> Result<JobStepRecord, DbError> {
+        if job_id.trim().is_empty() || step_label.trim().is_empty() {
+            return Err(DbError::InvalidInput(
+                "job_id and step_label must not be empty".to_string(),
+            ));
+        }
+        let now = Utc::now().to_rfc3339();
+        let rec = JobStepRecord {
+            job_id: job_id.to_string(),
+            step_label: step_label.to_string(),
+            status: "running".to_string(),
+            exit_code: None,
+            duration_ms: None,
+            log_path: None,
+            started_at: now,
+            finished_at: None,
+        };
+        self.write_tx(|tx| {
+            tx.execute(
+                "INSERT INTO job_steps (
+                     job_id, step_label, status, exit_code, duration_ms,
+                     log_path, started_at, finished_at
+                 ) VALUES (?1, ?2, ?3, NULL, NULL, NULL, ?4, NULL)
+                 ON CONFLICT(job_id, step_label) DO UPDATE SET
+                   status = excluded.status,
+                   exit_code = NULL,
+                   duration_ms = NULL,
+                   log_path = NULL,
+                   started_at = excluded.started_at,
+                   finished_at = NULL",
+                params![rec.job_id, rec.step_label, rec.status, rec.started_at],
+            )?;
+            Ok(())
+        })?;
+        Ok(rec)
+    }
+
+    pub fn record_step_finish(
+        &self,
+        job_id: &str,
+        step_label: &str,
+        status: &str,
+        exit_code: Option<i32>,
+        duration_ms: u64,
+        log_path: Option<&str>,
+    ) -> Result<bool, DbError> {
+        let now = Utc::now().to_rfc3339();
+        let dur_i64 = i64::try_from(duration_ms).unwrap_or(i64::MAX);
+        self.write_tx(|tx| {
+            let changed = tx.execute(
+                "UPDATE job_steps
+                 SET status = ?1, exit_code = ?2, duration_ms = ?3,
+                     log_path = ?4, finished_at = ?5
+                 WHERE job_id = ?6 AND step_label = ?7",
+                params![status, exit_code, dur_i64, log_path, now, job_id, step_label],
+            )?;
+            Ok(changed > 0)
+        })
+    }
+
+    pub fn list_job_steps(&self, job_id: &str) -> Result<Vec<JobStepRecord>, DbError> {
+        let conn = self.lock_conn();
+        let mut stmt = conn.prepare(
+            "SELECT job_id, step_label, status, exit_code, duration_ms,
+                    log_path, started_at, finished_at
+             FROM job_steps WHERE job_id = ?1 ORDER BY started_at ASC",
+        )?;
+        let rows = stmt.query_map(params![job_id], |row| {
+            Ok(JobStepRecord {
+                job_id: row.get(0)?,
+                step_label: row.get(1)?,
+                status: row.get(2)?,
+                exit_code: row.get(3)?,
+                duration_ms: row.get(4)?,
+                log_path: row.get(5)?,
+                started_at: row.get(6)?,
+                finished_at: row.get(7)?,
+            })
+        })?;
+        let mut out = Vec::new();
+        for row in rows {
+            out.push(row?);
+        }
+        Ok(out)
+    }
 }
 
 #[cfg(test)]
@@ -367,5 +481,38 @@ mod tests {
         });
         assert!(res.is_err());
         assert!(db.get_job("j-rollback").expect("query").is_none());
+    }
+
+    #[test]
+    fn job_steps_records_start_finish_and_rerun() {
+        let db = IzumiDb::open_in_memory().expect("open in-memory db");
+        assert!(db.record_step_start("", "tts").is_err());
+
+        let started = db.record_step_start("job-99", "tts").expect("start step");
+        assert_eq!(started.status, "running");
+
+        let updated = db
+            .record_step_finish(
+                "job-99",
+                "tts",
+                "done",
+                Some(0),
+                1250,
+                Some("_logs/tts.log"),
+            )
+            .expect("finish step");
+        assert!(updated);
+
+        let steps = db.list_job_steps("job-99").expect("list steps");
+        assert_eq!(steps.len(), 1);
+        assert_eq!(steps[0].status, "done");
+        assert_eq!(steps[0].exit_code, Some(0));
+        assert_eq!(steps[0].duration_ms, Some(1250));
+
+        // Re-running via --from resets status back to running cleanly
+        db.record_step_start("job-99", "tts").expect("rerun step");
+        let after = db.list_job_steps("job-99").expect("list after rerun");
+        assert_eq!(after[0].status, "running");
+        assert!(after[0].finished_at.is_none());
     }
 }
