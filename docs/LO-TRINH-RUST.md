@@ -257,7 +257,7 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 
 | Chặng | Mục | Trạng thái | Commit / PR | Ghi chú |
 |---|---|---|---|---|
-| 0 | 0.1–0.5 | DONE | `4ae4ef4`, `9c1c025` | Đã xong `0.1`–`0.5`: `tests/golden_lessons/README.md` (4 bài chuẩn + fixture `short-blender-sample`), `--plan-json` + `_build_timing.json` (có `peak_vram_mb`/`peak_ram_mb`) trong `4_build.py` ở cả hai repo, đã sinh `plan.*.json` + `metrics.json`, và `izumi parity lesson` chạy tự khớp 0 lệch (`11/11`, `11/11`, `2/2` PASS). (`_build_timing.json` chạy thực tế chờ Hub hết lỗi `Registry.env_exports`). |
+| 0 | 0.1–0.5 | DONE | `4ae4ef4`, `9c1c025`, `428b6a5` | Đã xong `0.1`–`0.5`: `tests/golden_lessons/README.md` (4 bài chuẩn + fixture `short-blender-sample`), `--plan-json` + `_build_timing.json` (có `peak_vram_mb`/`peak_ram_mb`) trong `4_build.py` ở cả hai repo, đã sinh `plan.*.json` + `metrics.json`, và `izumi parity lesson` chạy tự khớp 0 lệch (`11/11`, `11/11`, `2/2` PASS). (`_build_timing.json` chạy thực tế chờ Hub hết lỗi `Registry.env_exports`). |
 | 0 | 0.6 (parity Coder, `project.yaml`) | DONE | `aa76ee6` | Đã port kế thừa `level/profile/aspect` từ `project.yaml` + 4 test mới (`storyboard.rs`, `gate_tests.rs`) và 25 ca parity Gate Coder (`tests/parity_coder.rs`) |
 | 0 | 0.7 (gói CI) | DONE | `aa76ee6` | Đã gộp `rust.yml` vào `ci.yml` (xóa `rust.yml`), tích hợp `check_rust_arch.py` + job `cargo-deny` (`deny.toml`); `fmt`, `clippy -D warnings`, `strict clippy`, `cargo test`, `cargo doc -D warnings`, `check_rust_arch.py` đều PASS (`cargo-deny` chạy trên CI do máy local chưa cài) |
 | 1–8 | | Chưa bắt đầu | | |
