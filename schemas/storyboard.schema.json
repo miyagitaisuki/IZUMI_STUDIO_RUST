@@ -1,0 +1,353 @@
+{
+  "$defs": {
+    "StoryboardScene": {
+      "additionalProperties": true,
+      "properties": {
+        "accent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "accent_anchor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "accent_duration": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "accent_pos": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "anchor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Audio-First anchor e.g. 'u00..u02' or 'u04'"
+        },
+        "background": {
+          "description": "Layer 1: background preset or path",
+          "minLength": 1,
+          "type": "string"
+        },
+        "creative_direction": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cue_end": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cue_start": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "custom_component": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "PascalCase TSX component for main_component='custom_scene'"
+        },
+        "image_prompt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "image_prompts": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "main_component": {
+          "description": "Layer 2: primary vislib component or custom_scene",
+          "enum": [
+            "cards",
+            "doc",
+            "chalkboard",
+            "kaiwa",
+            "drills",
+            "compare",
+            "email",
+            "grammar",
+            "chart",
+            "title_card",
+            "image_scene",
+            "practice",
+            "dialogue",
+            "vn",
+            "custom_scene"
+          ],
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        },
+        "outfit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "overlay": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Layer 3: overlay/SFX/danmaku/ink layer"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "enum": [
+                "hook",
+                "content",
+                "quiz",
+                "recap",
+                "cta"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Vai cảnh trong cấu trúc bài: hook/content/quiz/recap/cta"
+        },
+        "scene_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sfx_prompts": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mã nguồn giáo trình, vd 'MNN-L12-p3'"
+        },
+        "text_lines": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "scene_id",
+        "background",
+        "main_component"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://izumi-studio.local/schemas/storyboard.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "aspect": {
+      "default": "16:9",
+      "enum": [
+        "16:9",
+        "9:16"
+      ],
+      "type": "string"
+    },
+    "bgm": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "creative_direction": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "lane": {
+      "default": "creative",
+      "enum": [
+        "creative",
+        "factory"
+      ],
+      "type": "string"
+    },
+    "lesson_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "level": {
+      "default": "N5",
+      "enum": [
+        "N5",
+        "N4",
+        "N3",
+        "N2",
+        "N1"
+      ],
+      "type": "string"
+    },
+    "profile": {
+      "default": "grammar",
+      "type": "string"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/StoryboardScene"
+      },
+      "minItems": 2,
+      "type": "array"
+    },
+    "style_recipe": {
+      "default": "default",
+      "type": "string"
+    }
+  },
+  "required": [
+    "lesson_id",
+    "scenes"
+  ],
+  "type": "object"
+}
