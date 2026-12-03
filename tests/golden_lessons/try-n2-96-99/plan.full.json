@@ -1,0 +1,339 @@
+{
+  "lesson": "try-n2-96-99",
+  "stage": "all",
+  "level": "N5",
+  "micro_lesson": false,
+  "steps": [
+    {
+      "index": 1,
+      "label": "gate coder",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\pipeline\\3_gate_coder.py",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\make_visuals.py"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 2,
+      "label": "make_visuals",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\make_visuals.py"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 3,
+      "label": "tts",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\scripts\\opencut_ptc.py",
+        "lesson",
+        "--out",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99",
+        "--name",
+        "try-n2-96-99",
+        "--title",
+        "TRY! N2 第10課（96〜99）満員電車 (2)",
+        "--level",
+        "N5",
+        "--script",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.script.vi.txt",
+        "--visuals",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.visuals.json",
+        "--karaoke",
+        "--stage",
+        "tts"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 4,
+      "label": "intro voice",
+      "cmd": [
+        "C:\\Users\\miyag\\.proto\\bin\\bun.EXE",
+        "run",
+        "scripts/speak.ts",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.intro.json"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut\\apps\\intro",
+      "needs_gpu": false
+    },
+    {
+      "index": 5,
+      "label": "intro render",
+      "cmd": [
+        "C:\\Users\\miyag\\.proto\\bin\\bun.EXE",
+        "run",
+        "scripts/render.ts",
+        "scenes/try-n2-96-99.intro.props.json",
+        "-o",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.intro.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut\\apps\\intro",
+      "needs_gpu": true
+    },
+    {
+      "index": 6,
+      "label": "outro voice",
+      "cmd": [
+        "C:\\Users\\miyag\\.proto\\bin\\bun.EXE",
+        "run",
+        "scripts/speak.ts",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.outro.json"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut\\apps\\intro",
+      "needs_gpu": false
+    },
+    {
+      "index": 7,
+      "label": "outro render",
+      "cmd": [
+        "C:\\Users\\miyag\\.proto\\bin\\bun.EXE",
+        "run",
+        "scripts/render.ts",
+        "scenes/try-n2-96-99.outro.props.json",
+        "-o",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.outro.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut\\apps\\intro",
+      "needs_gpu": true
+    },
+    {
+      "index": 8,
+      "label": "brand intro",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\scripts\\brand_intro.py",
+        "concat",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.intro.mp4",
+        "-o",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.brand-intro.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 9,
+      "label": "scenes",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\scripts\\opencut_ptc.py",
+        "lesson",
+        "--out",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99",
+        "--name",
+        "try-n2-96-99",
+        "--title",
+        "TRY! N2 第10課（96〜99）満員電車 (2)",
+        "--level",
+        "N5",
+        "--script",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.script.vi.txt",
+        "--visuals",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.visuals.json",
+        "--karaoke",
+        "--intro",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.brand-intro.mp4",
+        "--outro",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.outro.mp4",
+        "--stage",
+        "scenes"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 10,
+      "label": "dom audit",
+      "cmd": [
+        "node",
+        "scripts/lesson.ts",
+        "check",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.visuals.json",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.project.json",
+        "--audit-mode"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut\\apps\\intro",
+      "needs_gpu": false
+    },
+    {
+      "index": 11,
+      "label": "preview",
+      "cmd": [
+        "node",
+        "scripts/lesson.ts",
+        "preview",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.visuals.json",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.project.json",
+        "--sample",
+        "-o",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\_preview"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut\\apps\\intro",
+      "needs_gpu": true
+    },
+    {
+      "index": 12,
+      "label": "render",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\scripts\\opencut_ptc.py",
+        "lesson",
+        "--out",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99",
+        "--name",
+        "try-n2-96-99",
+        "--title",
+        "TRY! N2 第10課（96〜99）満員電車 (2)",
+        "--level",
+        "N5",
+        "--script",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.script.vi.txt",
+        "--visuals",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.visuals.json",
+        "--karaoke",
+        "--intro",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.brand-intro.mp4",
+        "--outro",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.outro.mp4",
+        "--render",
+        "--scene-cache"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut",
+      "needs_gpu": true
+    },
+    {
+      "index": 13,
+      "label": "mix",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\scripts\\lesson_audio.py",
+        "mix",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.mp4",
+        "--mood",
+        "upbeat",
+        "--bgm-delay",
+        "6",
+        "--markers",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.markers.json",
+        "--ink-events",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.ink-events.json",
+        "--sfx-events",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.sfx-events.json",
+        "-o",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.mixed.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 14,
+      "label": "corner logo",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\scripts\\brand_intro.py",
+        "apply",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.mixed.mp4",
+        "-o",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.final.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 15,
+      "label": "qc video",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\scripts\\lesson_qc.py",
+        "video",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.final.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 16,
+      "label": "thumbnail",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\scripts\\opencut_ptc.py",
+        "thumbnail",
+        "--out",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99",
+        "--name",
+        "try-n2-96-99",
+        "--title",
+        "TRY! N2 第10課（96〜99）満員電車 (2)"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 17,
+      "label": "short render",
+      "cmd": [
+        "node",
+        "scripts/lesson.ts",
+        "short",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.short.visuals.json",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.project.json",
+        "--grammar",
+        "24",
+        "-o",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.short.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut\\apps\\intro",
+      "needs_gpu": true
+    },
+    {
+      "index": 18,
+      "label": "short mix",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\scripts\\lesson_audio.py",
+        "mix",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.short.mp4",
+        "--mood",
+        "shorts",
+        "-o",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.short.mixed.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 19,
+      "label": "short logo",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\scripts\\brand_intro.py",
+        "apply",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.short.mixed.mp4",
+        "-o",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.short.final.mp4",
+        "--short"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 20,
+      "label": "short qc",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\scripts\\lesson_qc.py",
+        "video",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.short.final.mp4",
+        "--short"
+      ],
+      "cwd": "D:\\AI\\izumi-studio\\apps\\opencut",
+      "needs_gpu": false
+    }
+  ]
+}

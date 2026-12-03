@@ -96,7 +96,7 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                 hub_url,
                 ..PipelineConfig::default()
             };
-            match izumi_pipeline::orchestrator::run_build(&lesson_dir, &cfg, conn, dry_run).await {
+            match izumi_pipeline::orchestrator::run_build(&lesson_dir, &cfg, &conn, dry_run).await {
                 Ok(summary) => {
                     if let Ok(out) = serde_json::to_string_pretty(&summary) {
                         println!("{out}");
