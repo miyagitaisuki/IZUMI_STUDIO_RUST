@@ -2,6 +2,7 @@ mod doctor;
 mod gate_cmd;
 mod hub_cmd;
 mod step3_cmd;
+mod step4_cmd;
 
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -10,6 +11,7 @@ use clap::{Parser, Subcommand};
 use gate_cmd::GateCommands;
 use hub_cmd::HubCommands;
 use step3_cmd::{DbCommands, McpCommands, MediaCommands};
+use step4_cmd::{PipelineCommands, SyncCommands};
 
 #[derive(Debug, Parser)]
 #[command(name = "izumi", version, about = "Izumi Studio Rust CLI")]
@@ -63,6 +65,16 @@ enum Commands {
         #[command(subcommand)]
         command: McpCommands,
     },
+    /// Validate SceneBundle, export ts-rs bindings, and orchestrate lesson builds
+    Pipeline {
+        #[command(subcommand)]
+        command: PipelineCommands,
+    },
+    /// Pack and verify Drive handoff manifests (handoff.json)
+    Sync {
+        #[command(subcommand)]
+        command: SyncCommands,
+    },
 }
 
 fn resolve_root(root_arg: Option<PathBuf>) -> PathBuf {
@@ -109,5 +121,7 @@ async fn main() -> ExitCode {
         Commands::Db { command } => step3_cmd::run_db_command(command),
         Commands::Media { command } => step3_cmd::run_media_command(command).await,
         Commands::Mcp { command } => step3_cmd::run_mcp_command(command).await,
+        Commands::Pipeline { command } => step4_cmd::run_pipeline_command(command).await,
+        Commands::Sync { command } => step4_cmd::run_sync_command(command),
     }
 }
