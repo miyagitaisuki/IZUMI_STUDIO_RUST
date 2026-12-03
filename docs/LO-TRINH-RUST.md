@@ -257,7 +257,7 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 
 | Chặng | Mục | Trạng thái | Commit / PR | Ghi chú |
 |---|---|---|---|---|
-| 0 | 0.1–0.5 | Đang làm | `4ae4ef4` | Đã xong `0.1`–`0.4` phần code (`--plan-json`, `_build_timing.json` trong `4_build.py`, fixture `short-blender-sample`, đã sinh `plan.*.json` & `metrics.json` cho các bài chuẩn); còn chạy 1 build thật lấy `_build_timing.json` và viết `0.5` (`izumi parity lesson`) |
+| 0 | 0.1–0.5 | Đang làm | `4ae4ef4`, `9c1c025` | Đã xong `0.1`–`0.4` phần code (`--plan-json`, `_build_timing.json` trong `4_build.py`, fixture `short-blender-sample`, đã sinh `plan.*.json` & `metrics.json` cho các bài chuẩn); còn chạy 1 build thật lấy `_build_timing.json` và viết `0.5` (`izumi parity lesson`) |
 | 0 | 0.6 (parity Coder, `project.yaml`) | Chưa bắt đầu | | Chuyển Nagi làm tiếp |
 | 0 | 0.7 (gói CI) | Đang làm | `4ae4ef4` | Đã có `deny.toml` + `check_rust_arch.py` (8/8 crate OK, 5/5 test OK); còn gộp `rust.yml` vào `ci.yml` |
 | 1–8 | | Chưa bắt đầu | | |
