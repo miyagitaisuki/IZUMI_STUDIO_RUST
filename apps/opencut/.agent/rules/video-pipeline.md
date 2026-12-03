@@ -91,7 +91,7 @@ Thử nghiệm làm trong `workspace/style_clones/`, không làm trong `apps/int
 ## Kỷ luật bộ nhớ & đồng bộ Drive (`handoff.json`)
 
 - **Chế độ mặc định `lane: creative` (tỷ lệ 50/50):** kết hợp ~50% template `vislib` và ~50% `L.custom_scene(...)` + `lessons/<ten>/custom_scenes/<Component>.tsx` (chỉ khóa bảng màu `DESIGN.md`/`custom-kit.ts` và bố cục Visual Novel; bài cũ khai báo `lane: factory` giữ nguyên). Overlay mới có thể mở rộng trong `presets.py`, cấm tên cũ (`bokeh_*`, `sunbeam_diagonal`, `light_leak_warm`, `sparkle_dust`).
-- **Kỷ luật PC 16GB RAM:** ưu tiên chạy Antigravity qua CLI (`agy`). Trước khi chạy `4_build.py` hoặc Blender, luôn tắt/unload `imeji_v2` và gọi `qwen_unload` (`4_build.py` cũng tự dọn best-effort).
+- **Kỷ luật PC 16GB RAM:** ưu tiên chạy Antigravity qua CLI (`agy`). Trước khi chạy `4_build.py` hoặc Blender, luôn tắt/unload `imeji_v2` (đã bỏ Aoi/Ollama theo `Q5`).
 - **Đồng bộ Drive qua `handoff.json`:** dùng `workspace/gemini-drive-pack/drive_handoff.py` (`TODO` → `READY_FOR_CODER` → `READY_FOR_GATE` → `IN_LOCAL_BUILD` → `DONE` / `NEEDS_CLOUD_FIX`). Tự sửa tại chỗ tối đa 2 vòng (`local_fix_rounds <= 2`) và phải copy ngược file sửa lên Drive trước khi đổi trạng thái; quá 2 vòng thì xuất `loi-gate.md` và chuyển `NEEDS_CLOUD_FIX`.
 - **Nhật ký duyệt (`history` trong `handoff.json`):** mỗi lần đổi trạng thái tự ghi một dòng (ai, làm gì, lúc nào, hash `y-tuong.md`/`storyboard.json`/`make_visuals.py`). Khi thầy duyệt thì Izumi ghi `python workspace/gemini-drive-pack/drive_handoff.py approve <Ma_Bai> --step y-tuong|kich-ban|video|dang-bai [--note "..."]`; xem bằng `drive_handoff.py log <Ma_Bai>`. Không sửa hay xóa dòng cũ.
 

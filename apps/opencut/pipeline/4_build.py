@@ -340,22 +340,6 @@ def _acquire_gpu_or_fallback() -> tuple[bool, str | None]:
                 detail = f"{detail} (đang giữ bởi {holder['owner']})"
             return False, f"GPU đang bận ({detail}), dừng để tránh tràn VRAM."
         return False, f"Hub từ chối cấp GPU ({err}), kiểm tra IZUMI_TOKEN / IZUMI_HUB_URL."
-    ollama_base = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
-    try:
-        with urllib.request.urlopen(f"{ollama_base}/api/ps", timeout=2.0) as resp:
-            ps = json.loads(resp.read().decode("utf-8"))
-        for m in ps.get("models", []):
-            name = m.get("name")
-            if name:
-                req = urllib.request.Request(
-                    f"{ollama_base}/api/generate",
-                    data=json.dumps({"model": name, "prompt": "", "keep_alive": 0}).encode("utf-8"),
-                    headers={"Content-Type": "application/json"},
-                    method="POST",
-                )
-                urllib.request.urlopen(req, timeout=3.0).close()
-    except Exception as exc:
-        _LOG.warning("fallback ollama unload skipped: %s", exc)
     imeji_v2_base = os.environ.get("IMEJI_V2_URL", "http://127.0.0.1:8002").rstrip("/")
     try:
         req = urllib.request.Request(f"{imeji_v2_base}/system/unload", data=b"{}", method="POST")
@@ -488,55 +472,8 @@ def _aoi_qc_hashes(lesson: Path) -> dict[str, str]:
     }
 
 
-def _inspect_preview_image_with_aoi(img_path: Path) -> tuple[bool, str]:
-    """Gọi Aoi (Hub /api/qwen/chat) chấm 1 ảnh _preview/; trả (ok, ghi_chú)."""
-    import base64
-
-    hub_url = _hub_url()
-    headers = {"Content-Type": "application/json", "X-Izumi": "1"}
-    token = os.environ.get("IZUMI_TOKEN")
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-    try:
-        num_ctx = max(1024, min(32768, int(os.environ.get("AOI_QC_NUM_CTX", "4096"))))
-    except ValueError:
-        num_ctx = 4096
-    b64 = base64.b64encode(img_path.read_bytes()).decode("ascii")
-    prompt = (
-        "Kiểm tra ảnh preview bài giảng theo 4 tiêu chí: (1) chữ đè nhau, (2) tràn khung, "
-        "(3) phụ đề bị chìm thiếu tương phản, (4) lỗi nhân vật/nền. "
-        'Trả về JSON duy nhất: {"pass": true/false, "issue": "mô tả ngắn và gợi ý sửa nếu fail"}.'
-    )
-    body = json.dumps({
-        "messages": [{"role": "user", "content": prompt, "images": [b64]}],
-        "num_ctx": num_ctx,
-        "allow_tools": False,
-        "wait_s": 60.0,
-    }).encode("utf-8")
-    req = urllib.request.Request(f"{hub_url}/api/qwen/chat", data=body, headers=headers, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=90.0) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        raise ConnectionError(f"Aoi/Hub offline: {exc}") from exc
-    if data.get("ok") is False:
-        return False, str(data.get("error") or "Aoi trả về ok=False")
-    reply = str(data.get("reply") or data.get("content") or "").strip()
-    if not reply:
-        return False, "Aoi trả về phản hồi rỗng (fail-closed)"
-    try:
-        start = reply.find("{")
-        end = reply.rfind("}")
-        parsed = json.loads(reply[start:end + 1]) if start != -1 and end != -1 else {}
-        if isinstance(parsed.get("pass"), bool):
-            return parsed["pass"], str(parsed.get("issue") or "")
-    except ValueError:
-        pass
-    return False, f"Aoi không trả về JSON {{'pass': bool}} hợp lệ: {reply[:200]}"
-
-
 def _run_aoi_preview_qc(lesson: Path) -> dict:
-    """Chạy Aoi Vision QC trên ảnh mẫu trong `<lesson>/_preview/` và lưu `build/aoi_preview_qc.json`."""
+    """Kiểm tra ảnh mẫu trong `<lesson>/_preview/` (không dùng Ollama theo Q5) và lưu `build/aoi_preview_qc.json`."""
     preview_dir = lesson / "_preview"
     images = sorted(preview_dir.glob("*.png")) if preview_dir.is_dir() else []
     hashes = _aoi_qc_hashes(lesson)
@@ -551,15 +488,9 @@ def _run_aoi_preview_qc(lesson: Path) -> dict:
         report["issues"].append({"image": "_preview", "issue": "không tìm thấy ảnh PNG nào trong _preview/"})
     else:
         for im in images:
-            try:
-                ok, note = _inspect_preview_image_with_aoi(im)
-            except ConnectionError as exc:
-                report["status"] = "OFFLINE"
-                report["issues"].append({"image": im.name, "issue": str(exc)})
-                break
-            if not ok:
+            if im.stat().st_size == 0:
                 report["status"] = "FAIL"
-                report["issues"].append({"image": im.name, "issue": note or "Aoi đánh dấu lỗi bố cục/thẩm mỹ"})
+                report["issues"].append({"image": im.name, "issue": "ảnh preview rỗng (0 bytes)"})
     out = lesson / "build" / AOI_QC_FILE
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

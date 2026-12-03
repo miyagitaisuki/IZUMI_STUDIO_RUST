@@ -36,16 +36,15 @@ pub async fn check_tcp_service(name: &str, port: u16, timeout_ms: u64) -> CheckI
 }
 
 pub async fn check_all(timeout_ms: u64) -> Vec<CheckItem> {
-    let (hub, aivis, textts, imeji_v2, lesson_jobs, ollama) = tokio::join!(
+    let (hub, aivis, textts, imeji_v2, lesson_jobs) = tokio::join!(
         check_tcp_service("izumi_hub", 8700, timeout_ms),
         check_tcp_service("aivis_speech", 10101, timeout_ms),
         check_tcp_service("textts", 8000, timeout_ms),
         check_tcp_service("imeji_v2", 8002, timeout_ms),
         check_tcp_service("lesson_jobs", 8790, timeout_ms),
-        check_tcp_service("ollama_aoi", 11434, timeout_ms),
     );
 
-    vec![hub, aivis, textts, imeji_v2, lesson_jobs, ollama]
+    vec![hub, aivis, textts, imeji_v2, lesson_jobs]
 }
 
 #[cfg(test)]

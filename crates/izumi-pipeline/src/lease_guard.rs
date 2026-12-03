@@ -104,15 +104,11 @@ pub async fn evict_ollama_aoi(ollama_url: &str) {
 /// Returns `Err(LeaseError::Busy)` when hub is reachable and actively rejects due to contention.
 pub async fn acquire_gpu_or_fallback(
     hub_url: &str,
-    ollama_url: Option<&str>,
+    _ollama_url: Option<&str>, // Q5: Aoi/Ollama removed; kept temporarily for caller compatibility
     holder: &str,
     ttl_sec: u64,
     min_vram_mb: u64,
 ) -> Result<Option<GpuLeaseGuard>, LeaseError> {
-    if let Some(url) = ollama_url {
-        evict_ollama_aoi(url).await;
-    }
-
     let client = HubLeaseClient::new(hub_url);
     match client.acquire(holder, ttl_sec, min_vram_mb).await {
         Ok(lease_id) => Ok(Some(GpuLeaseGuard::new(hub_url, lease_id))),

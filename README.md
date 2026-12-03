@@ -2,14 +2,14 @@
 
 Phiên bản tái cấu trúc (migration) lõi điều phối của **Izumi Studio** (`IMEJI_STUDIO`) sang ngôn ngữ **Rust**, hướng tới mục tiêu **Zero-Python Runtime**, đóng gói gọn thành một file thực thi duy nhất (`izumi.exe`), loại bỏ lỗi vặt lúc chạy (runtime) và vấn đề quản lý môi trường trên Windows.
 
-> **Trạng thái:** Đang chuyển dịch dần từ `IMEJI_STUDIO` (không làm gián đoạn dây chuyền sản xuất video hiện tại). **Đối tượng vận hành:** Team nội bộ (2–3 người) cùng hệ thống trợ lý AI (**Nagi**, **Izumi**, **Aoi**).
+> **Trạng thái:** Đang chuyển dịch dần từ `IMEJI_STUDIO` (không làm gián đoạn dây chuyền sản xuất video hiện tại). **Đối tượng vận hành:** Team nội bộ (2–3 người) cùng hệ thống trợ lý AI (**Nagi**, **Izumi**). *(Đã bỏ Aoi / Ollama theo quyết định `Q5` ngày 2026-12-03).*
 
 ## 1. Mục tiêu & Nguyên tắc thiết kế
 
 * **Diệt tận gốc lỗi môi trường Python:** Không còn `venv`, xung đột thư viện, hay lỗi encoding `cp1252` trên Windows. Cả team chỉ cần một file `izumi.exe`.
 * **Chặn lỗi ngay lúc biên dịch:** Toàn bộ schema bài giảng, cấu trúc JSON, tham số GPU và giao dịch SQLite đều được `rustc` và `serde` kiểm tra chặt chẽ trước khi chạy.
 * **Tối ưu cho AI Coder:** Kiến trúc chia crate rõ ràng, ưu tiên code đơn giản (`anyhow`, `thiserror`, `serde`, `tokio`), hạn chế lifetime phức tạp để AI (Nagi, Izumi, Aoi) dễ viết, dễ tự sửa lỗi qua `cargo check`.
-* **Giữ nguyên hệ sinh thái mở bên ngoài:** Không phát minh lại bánh xe — tiếp tục sử dụng **Remotion** (render `<ruby>` Furigana, KanjiVG, CSS layout), **ComfyUI (`imeji_v2`)**, **Blender**, **AivisSpeech**, **faster-whisper / WhisperX**, **Ollama (Aoi)** và **FFmpeg**.
+* **Giữ nguyên hệ sinh thái mở bên ngoài:** Không phát minh lại bánh xe — tiếp tục sử dụng **Remotion** (render `<ruby>` Furigana, KanjiVG, CSS layout), **ComfyUI (`imeji_v2`)**, **Blender**, **AivisSpeech**, **faster-whisper / WhisperX** và **FFmpeg**.
 
 ## 2. Phạm vi chuyển đổi (Migration Scope)
 
@@ -56,7 +56,7 @@ IZUMI_STUDIO_RUST/
 | **Schema Rust ↔ TS** | Sửa struct dữ liệu ở Rust nhưng quên cập nhật bên Remotion. | Dùng `ts-rs` tự động xuất file `types.generated.ts` mỗi khi build/test Rust. |
 | **AI viết Rust** | AI vướng lỗi lifetime hoặc viết quá trừu tượng khiến compile chậm. | Quy ước dùng `Arc`/owned types hợp lý trong nội bộ crate, tách hàm nhỏ, ưu tiên `cargo check` trước mỗi bước. |
 | **Khóa SQLite** | Nhiều tiến trình ghi cùng lúc vào `opencut.db`. | Bật chế độ `WAL` và bọc mọi thao tác ghi qua helper `write_tx` (`BEGIN IMMEDIATE`). |
-| **VRAM GPU** | `imeji_v2`, Blender, WhisperX và Aoi tranh chấp VRAM (RTX 5060 Ti 16GB). | Tập trung toàn bộ cơ chế **GPU Lease** vào `izumi-hub`, bắt buộc giải phóng Aoi (`keep_alive=0`) trước tác vụ nặng. |
+| **VRAM GPU** | `imeji_v2`, Blender, WhisperX tranh chấp VRAM (8GB RX 6600 / 16GB RTX 5060 Ti). | Tập trung cơ chế **GPU Lease** vào `izumi-hub`, tắt `imeji_v2` trước khi render (đã bỏ Aoi/Ollama theo `Q5`). |
 | **Windows Paths** | Lỗi dấu gạch chéo `\` vs `/` hoặc đường dẫn chứa ký tự Unicode. | Dùng `std::path::PathBuf` chuẩn của Rust và chuẩn hóa UTF-8 xuyên suốt. |
 
 ## 5. Lộ trình Migrate ("Mỗi ngày làm từng chút")

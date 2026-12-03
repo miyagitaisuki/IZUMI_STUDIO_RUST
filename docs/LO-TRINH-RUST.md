@@ -13,7 +13,7 @@
 |---|---|---|---|
 | Gate Director | `2_gate_director.py` (599 dòng) | `izumi-gate` (`storyboard.rs`, `director.rs`), parity **70/70** | Còn kế thừa `project.yaml`, đối chiếu `validate.ts` |
 | Gate Coder | `3_gate_coder.py` (438) | `izumi-gate::coder` (oxc) | **Chưa có ca parity** nào cho Coder |
-| Nhạc trưởng build | `4_build.py` (707): ~22 bước subprocess, GPU lease, timeout, `--from`, Aoi QC | `izumi-pipeline::run_build`: gate + ghi `scene_bundle.json` + job DB | Mới là khung (`skeleton_ok`) |
+| Nhạc trưởng build | `4_build.py` (707): ~22 bước subprocess, GPU lease, timeout, `--from`, preview QC | `izumi-pipeline::run_build`: gate + ghi `scene_bundle.json` + job DB | Mới là khung (`skeleton_ok`) |
 | Giọng, cảnh, render | `opencut_ptc.py` (1605), `scene_cache.py` (761), Remotion `lesson.ts`, CLI Rust `opencut` | `TextTtsClient::synthesize_wav` (chưa dùng) | Gần như chưa có |
 | Dựng hình (Coder) | `make_visuals.py` từng bài + `vislib` (~4.400 dòng: `timelock` 1090, `layout_solver` 783...) | `SceneBundle` + `ts-rs` | Chưa có schema tương đương `visuals.json` |
 | Âm thanh, logo, QC | `lesson_audio.py` (324), `brand_intro.py` (329), `lesson_qc.py` (1117) | `izumi-media` (LUFS, contact-sheet) | Thiếu mix ducking, logo, QC video |
@@ -92,9 +92,9 @@ Tổng ước lượng: **22–26 tuần** với team 2–3 người + trợ lý
 |---|---|---|
 | 1.1 | `izumi-pipeline::plan` | Port `_build_steps_meta`: `struct Step { label, program, args, cwd, needs_gpu, inputs: Vec<PathBuf>, outputs: Vec<PathBuf> }`. Logic micro-lesson, `brand intro`, Short (`_short_cue`), Blender shots (`_shot_key`, `_shot_is_current`), `_has_imeji_prompts`, `_bgm_mood`. **Test:** plan Rust == `plan.<stage>.json` golden của 4 bài |
 | 1.2 | `izumi-pipeline::runner` | Chạy tiến trình con với timeout theo bước (`_step_timeout_s`), **diệt cả cây tiến trình** (Windows Job Object; Unix process group), stream log ra file `<bai>/_logs/<step>.log`, mã thoát |
-| 1.3 | GPU lease + nhường VRAM | Trước bước `needs_gpu`: `qwen_unload` (keep_alive=0), lease qua `izumi-hub`, fallback khi hub tắt như `_acquire_gpu_or_fallback`; `Drop` guard để luôn release kể cả khi panic/Ctrl+C |
+| 1.3 | GPU lease + nhường VRAM | Trước bước `needs_gpu`: lease qua `izumi-hub`, fallback khi hub tắt như `_acquire_gpu_or_fallback`; `Drop` guard để luôn release kể cả khi panic/Ctrl+C (đã bỏ `evict_ollama_aoi` theo `Q5`) |
 | 1.4 | Trạng thái & tiếp tục | Mỗi bước ghi `job_steps` (started/finished/exit/thời gian) vào `izumi-db`; `--from <step>`, `--stage preview`, `--dry-run` (in plan) |
-| 1.5 | Aoi preview QC | Port `_run_aoi_preview_qc`/`_verify_aoi_preview_gate` (hash ảnh preview, override có lý do) |
+| 1.5 | Preview & DOM gate | Bỏ Aoi/Ollama (`Q5`): kiểm `layout_report.json` 0 lỗi + đủ ảnh `_preview/*.png` (hoặc contact-sheet 3×2 cho người duyệt) |
 | 1.6 | Chạy song song "bóng" (shadow) | 5 bài thật dựng bằng cả hai; `izumi parity lesson` phải 0 lệch |
 | 1.7 | Đổi lối vào trong `video-pipeline.md` | **Cần thầy duyệt** (quy tắc 11): không phải pipeline mới, chỉ đổi lệnh gọi `4_build.py` → `izumi build`; giữ `4_build.py` làm đường lui |
 
@@ -185,7 +185,7 @@ Rust chỉ cần nấu lại đúng từng thao tác đã ghi, và món ăn ph�
 | 6.2 | Registry + supervisor | Bật/tắt dịch vụ theo thứ tự, cấp biến `*_URL`, health check, log pump |
 | 6.3 | Danh mục lệnh (P4) + `contracts` | `izumi commands -q`, `izumi call`, `izumi contracts` 0 lệch; `--write-skill` |
 | 6.4 | `lesson_jobs` (8790) | Hàng đợi vào `izumi-db` (WAL, `write_tx`) |
-| 6.5 | Dashboard + MCP gateway | Dashboard tĩnh do axum phục vụ; gộp `izumi-mcp` + `tools/qwen_mcp_server.py` |
+| 6.5 | Dashboard + MCP gateway | Dashboard tĩnh do axum phục vụ; dùng `izumi-mcp` (không gộp `qwen_mcp_server.py` theo `Q5`) |
 | 6.6 | Shadow rồi cắt | Hub Rust chạy `:8701` song song, so đáp ứng `/commands`, `/health`; sổ tay cắt kiểu `CUTOVER.md` + đường lui |
 
 **Tiêu chí xong:** một tuần sản xuất chỉ dùng hub Rust; `izumi contracts` 0 lệch.
@@ -238,6 +238,7 @@ Rust chỉ cần nấu lại đúng từng thao tác đã ghi, và món ăn ph�
 | Q2 | Cách chuyển `make_visuals.py` | **Ghi ops rồi phát lại** (4.2–4.4) | Chặng 4 bắt đầu bằng chế độ ghi trong `vislib.builder`, kiểm trên toàn kho bài cũ |
 | Q3 | Hai workspace Rust | **Gộp ở Chặng 5** (mục 5.1) | Chặng 0–4 không đụng `apps/opencut/crates`; Rust gọi CLI `opencut` như hiện nay |
 | Q4 | Đổi lối vào `4_build.py` → `izumi build` (1.7) | **Xin thầy duyệt khi Chặng 1 shadow đạt 0 lệch** | Tới lúc đó `4_build.py` vẫn là lối vào chính thức; `izumi build` chỉ chạy shadow |
+| Q5 | Aoi / Ollama (`qwen-local`) | **Bỏ hẳn Aoi/Ollama khỏi dự án** (chốt 2026-12-03) | Bỏ `evict_ollama_aoi` / `OllamaEvictor`, bỏ check `:11434` ở `izumi doctor`, thay Aoi preview QC (`1.5`) bằng kiểm tra `dom audit` + `_preview/*.png` |
 
 ## 6. Báo cáo tiến độ (bắt buộc với mọi AI)
 
