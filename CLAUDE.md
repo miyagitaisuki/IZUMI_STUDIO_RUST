@@ -30,3 +30,4 @@
     * Hàm chọn bộ luật (vd `looks_like_storyboard`) không được rơi về đường lỏng hơn khi thư mục có thêm file khác (vd `director_plan.*`): vi phạm của các bộ luật được cộng lại.
     * Hằng số chép tay từ Python phải có test drift so với `python_constants.json`.
     * CI chạy `python tools/gen_gate_parity_golden.py --check` và đỏ nếu golden đã commit lệch gate Python.
+    * **Schema chung:** `schemas/storyboard.schema.json` được xuất từ Pydantic bằng `python tools/gen_storyboard_schema.py` (không sửa tay; CI chạy `--check`). Đổi mô hình `Storyboard`/`StoryboardScene` thì sinh lại schema. Test `crates/izumi-gate/tests/schema_bridge.rs` buộc Rust không bao giờ lỏng hơn schema (thêm trường mới thì gõ kiểu cho nó trong `SceneSpec`/`StoryboardFile`, đừng nhét vào `extra`). Schema chỉ diễn đạt cấu trúc; luật liên trường vẫn do gate và parity giữ.

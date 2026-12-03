@@ -44,6 +44,10 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: python tools/gen_gate_parity_golden.py --check
+      - name: schemas/storyboard.schema.json phải khớp mô hình Pydantic hiện tại
+        env:
+          PYTHONUTF8: "1"
+        run: python tools/gen_storyboard_schema.py --check
 
   hub-tests:
     name: Hub stdlib tests & contracts

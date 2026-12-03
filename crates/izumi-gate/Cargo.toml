@@ -15,4 +15,5 @@ walkdir.workspace = true
 
 [dev-dependencies]
 insta.workspace = true
+jsonschema.workspace = true
 proptest.workspace = true

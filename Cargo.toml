@@ -24,6 +24,7 @@ clap = { version = "4", features = ["derive"] }
 hex = "0.4"
 http-body-util = "0.1"
 insta = { version = "1", features = ["json", "redactions"] }
+jsonschema = { version = "0.64", default-features = false }
 oxc = { version = "0.160", features = ["ast_visit"] }
 proptest = "1"
 regex = "1"
