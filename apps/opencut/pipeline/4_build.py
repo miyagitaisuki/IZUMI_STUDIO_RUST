@@ -602,6 +602,47 @@ def _resolve_from_step(steps: list[tuple[str, list[str], Path]], from_step: str)
     return None
 
 
+def _sample_vram_mb() -> int | None:
+    """Đọc VRAM đang dùng (MiB) qua nvidia-smi (best-effort, không lỗi nếu thiếu GPU)."""
+    try:
+        out = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
+            text=True, timeout=3, stderr=subprocess.DEVNULL,
+        )
+        vals = [int(x.strip()) for x in out.splitlines() if x.strip().isdigit()]
+        return max(vals) if vals else None
+    except Exception:
+        return None
+
+
+def _sample_ram_used_mb() -> int | None:
+    """Đọc RAM hệ thống đang dùng (MiB) bằng stdlib (Windows GlobalMemoryStatusEx / /proc/meminfo)."""
+    if os.name == "nt":
+        try:
+            import ctypes
+
+            class _MemStat(ctypes.Structure):
+                _fields_ = [
+                    ("dwLength", ctypes.c_ulong),
+                    ("dwMemoryLoad", ctypes.c_ulong),
+                    ("ullTotalPhys", ctypes.c_ulonglong),
+                    ("ullAvailPhys", ctypes.c_ulonglong),
+                    ("ullTotalPageFile", ctypes.c_ulonglong),
+                    ("ullAvailPageFile", ctypes.c_ulonglong),
+                    ("ullTotalVirtual", ctypes.c_ulonglong),
+                    ("ullAvailVirtual", ctypes.c_ulonglong),
+                    ("ullAvailExtendedVirtual", ctypes.c_ulonglong),
+                ]
+
+            stat = _MemStat()
+            stat.dwLength = ctypes.sizeof(_MemStat)
+            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(stat)):
+                return int((stat.ullTotalPhys - stat.ullAvailPhys) // (1024 * 1024))
+        except Exception:
+            return None
+    return None
+
+
 def _build_plan_payload(lesson: Path, stage: str, title: str | None, level: str) -> dict:
     """Sinh cấu trúc JSON danh sách bước để đối chiếu golden (mục 0.2)."""
     steps_meta = _build_steps_meta(lesson, stage, title, level)
@@ -623,15 +664,17 @@ def _build_plan_payload(lesson: Path, stage: str, title: str | None, level: str)
     }
 
 
-def _write_build_timing(lesson: Path, stage: str, level: str,
-                        step_timings: list[dict], total_elapsed_s: float) -> Path:
-    """Ghi baseline thời gian từng bước vào `<bai>/_build_timing.json` (mục 0.3)."""
+def _write_build_timing(lesson: Path, stage: str, level: str, step_timings: list[dict],
+                        total_elapsed_s: float, peak_vram_mb: int | None, peak_ram_mb: int | None) -> Path:
+    """Ghi baseline thời gian từng bước + đỉnh VRAM/RAM vào `<bai>/_build_timing.json` (mục 0.3)."""
     out = lesson / "_build_timing.json"
     payload = {
         "lesson": lesson.name,
         "stage": stage,
         "level": level,
         "total_elapsed_s": round(total_elapsed_s, 3),
+        "peak_vram_mb": peak_vram_mb,
+        "peak_ram_mb": peak_ram_mb,
         "steps": step_timings,
     }
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -701,6 +744,8 @@ def main(argv: list[str] | None = None) -> int:
     done = 0 if not ran_gate_for_from else start_idx
     build_t0 = time.perf_counter()
     step_timings: list[dict] = []
+    peak_vram_mb = _sample_vram_mb()
+    peak_ram_mb = _sample_ram_used_mb()
     try:
         while True:
             steps_meta = _build_steps_meta(lesson, args.stage, args.title, args.level)
@@ -723,12 +768,8 @@ def main(argv: list[str] | None = None) -> int:
             if not args.dry_run and is_shot and _shot_is_current(lesson, spec):
                 print(f"[4_build] bỏ qua '{label}': file mô tả không đổi", flush=True)
                 step_timings.append({
-                    "index": done + 1,
-                    "label": label,
-                    "needs_gpu": step_needs_gpu,
-                    "skipped": True,
-                    "exit_code": 0,
-                    "elapsed_s": 0.0,
+                    "index": done + 1, "label": label, "needs_gpu": step_needs_gpu,
+                    "skipped": True, "exit_code": 0, "elapsed_s": 0.0,
                 })
             elif not args.dry_run:
                 if is_shot:
@@ -737,13 +778,17 @@ def main(argv: list[str] | None = None) -> int:
                 step_env.setdefault("IZUMI_GPU_LEASE_OWNER", "render")
                 step_t0 = time.perf_counter()
                 code = _run_step_with_timeout(command, cwd=cwd, env=step_env, timeout_s=_step_timeout_s(label))
+                vram_now = _sample_vram_mb()
+                ram_now = _sample_ram_used_mb()
+                if vram_now is not None:
+                    peak_vram_mb = vram_now if peak_vram_mb is None else max(peak_vram_mb, vram_now)
+                if ram_now is not None:
+                    peak_ram_mb = ram_now if peak_ram_mb is None else max(peak_ram_mb, ram_now)
                 step_timings.append({
-                    "index": done + 1,
-                    "label": label,
-                    "needs_gpu": step_needs_gpu,
-                    "skipped": False,
-                    "exit_code": code,
+                    "index": done + 1, "label": label, "needs_gpu": step_needs_gpu,
+                    "skipped": False, "exit_code": code,
                     "elapsed_s": round(time.perf_counter() - step_t0, 3),
+                    "vram_mb": vram_now, "ram_mb": ram_now,
                 })
                 if code:
                     print(f"[4_build] bước '{label}' lỗi (exit {code}), dừng.", file=sys.stderr)
@@ -762,7 +807,8 @@ def main(argv: list[str] | None = None) -> int:
                     lease_held = False
     finally:
         if not args.dry_run and step_timings:
-            _write_build_timing(lesson, args.stage, args.level, step_timings, time.perf_counter() - build_t0)
+            _write_build_timing(lesson, args.stage, args.level, step_timings,
+                                time.perf_counter() - build_t0, peak_vram_mb, peak_ram_mb)
         if lease_held:
             _release_gpu_lease_after_render(True)
 

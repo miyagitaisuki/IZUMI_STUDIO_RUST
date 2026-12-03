@@ -63,6 +63,17 @@ IZUMI_STUDIO_RUST/
 
 > **Lộ trình chi tiết tiếp theo (Chặng 0–8, tới chạy sản xuất bằng `izumi.exe`):** [docs/LO-TRINH-RUST.md](docs/LO-TRINH-RUST.md). Các bước dưới đây mới dựng khung crate.
 
+### Baseline Chặng 0 (đo ngày 2026-12-03, `tests/golden_lessons/`)
+
+| Bài chuẩn | Thời lượng | Số bước (`full`/`preview`) | LUFS / True Peak | Trạng thái golden & parity |
+| --- | --- | --- | --- | --- |
+| `try-n2-48-52` | `870.50s` (26.115 frames) | `20` / `11` | `-16.0` / `-1.4 dBTP` | `plan.*.json` + `metrics.json` (`izumi parity`: 11/11 PASS) |
+| `try-n2-1-8` | `1482.23s` (44.467 frames) | `20` / `11` | `-16.0` / `-1.5 dBTP` | `plan.*.json` + `metrics.json` (`izumi parity`: 11/11 PASS) |
+| `channel-intro-vn` | `88.1s` (`< 120s`) | — | — | `metrics.json` partial (`izumi parity`: 2/2 PASS) |
+| `short-blender-sample` | Fixture (`blender_shots` + Short) | `20` / `11` | — | `plan.*.json` (`blender b0_office` + `short ...`) |
+
+> Ghi chú `_build_timing.json`: `4_build.py` (cả `izumi-studio-rust` và `D:\AI\izumi-studio`) đã gắn đo thời gian từng bước + đỉnh VRAM/RAM (`nvidia-smi` + `GlobalMemoryStatusEx`); lượt chạy thử trên Windows tạm dừng tại bước cấp GPU của Hub đang chạy (`AttributeError: 'Registry' object has no attribute 'env_exports'`), sẽ ghi số đo wall-time/VRAM từng bước ngay khi dựng bài mới qua Hub sạch.
+
 * [x] **Bước 1 — Khung & Hub:** Khởi tạo Cargo Workspace, dựng `izumi-hub` (`:8700`, GPU Lease) và lệnh `izumi doctor` kiểm tra môi trường (FFmpeg, Node/Remotion, port AI, GPU). (`DONE`: `SPEC-01` & `SPEC-02` đã pass toàn bộ `fmt`, `clippy`, `19/19 tests` và test thực tế trên `:8701`).
 * [x] **Bước 2 — Hệ thống Gate:** Viết `izumi-gate` thay `2_gate_director.py` và `3_gate_coder.py` (dùng `oxc_parser` kiểm tra `custom_scenes/*.tsx`, hash và tỷ lệ 50/50). (`DONE`: `SPEC-03` đã pass `fmt`, `clippy`, `28/28 tests` và chạy thử trên `try-n2-1-8` trong 82ms).
 * [x] **Bước 3 — DB, Media & MCP:** Chuyển `opencut.db` (`izumi-db`), nâng cấp `izumi-media` (FFmpeg `-16 LUFS`, contact-sheet 3×2 cho Aoi) và `izumi-mcp`. (`DONE`: `SPEC-04` đã pass `fmt`, `clippy`, `36/36 tests` và smoke test `db init`/`db jobs`).

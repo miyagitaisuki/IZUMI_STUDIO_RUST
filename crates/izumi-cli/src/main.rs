@@ -1,6 +1,7 @@
 mod doctor;
 mod gate_cmd;
 mod hub_cmd;
+mod parity_cmd;
 mod step3_cmd;
 mod step4_cmd;
 
@@ -10,6 +11,7 @@ use std::process::ExitCode;
 use clap::{Parser, Subcommand};
 use gate_cmd::GateCommands;
 use hub_cmd::HubCommands;
+use parity_cmd::ParityCommands;
 use step3_cmd::{DbCommands, McpCommands, MediaCommands};
 use step4_cmd::{PipelineCommands, SyncCommands};
 
@@ -50,6 +52,11 @@ enum Commands {
         #[command(subcommand)]
         command: GateCommands,
     },
+    /// Compare built lesson metrics against golden baselines
+    Parity {
+        #[command(subcommand)]
+        command: ParityCommands,
+    },
     /// Manage SQLite WAL database (lesson_jobs & scene_cache)
     Db {
         #[command(subcommand)]
@@ -77,7 +84,7 @@ enum Commands {
     },
 }
 
-fn resolve_root(root_arg: Option<PathBuf>) -> PathBuf {
+pub(crate) fn resolve_root(root_arg: Option<PathBuf>) -> PathBuf {
     if let Some(path) = root_arg {
         return path;
     }
@@ -118,6 +125,7 @@ async fn main() -> ExitCode {
         }
         Commands::Hub { command } => hub_cmd::run_hub_command(command).await,
         Commands::Gate { command } => gate_cmd::run_gate_command(command),
+        Commands::Parity { command } => parity_cmd::run_parity_command(command),
         Commands::Db { command } => step3_cmd::run_db_command(command),
         Commands::Media { command } => step3_cmd::run_media_command(command).await,
         Commands::Mcp { command } => step3_cmd::run_mcp_command(command).await,
