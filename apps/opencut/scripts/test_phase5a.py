@@ -107,9 +107,8 @@ class Phase5ATests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("aoi_preview_qc.json", msg)
 
-        # Chạy Aoi QC PASS -> mở khóa
-        with mock.patch.object(b4, "_inspect_preview_image_with_aoi", return_value=(True, "")):
-            rep = b4._run_aoi_preview_qc(ldir)
+        # Chạy preview QC PASS -> mở khóa
+        rep = b4._run_aoi_preview_qc(ldir)
         self.assertEqual(rep["status"], "PASS")
         ok2, _ = b4._verify_aoi_preview_gate(ldir)
         self.assertTrue(ok2)

@@ -2,6 +2,8 @@
 name = "izumi-mcp"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
+publish = false
 
 [dependencies]
 izumi-db = { path = "../izumi-db" }

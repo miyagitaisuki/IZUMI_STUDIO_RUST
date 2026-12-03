@@ -15,6 +15,7 @@ exclude = ["apps/izumi-ui/src-tauri"]
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
+license = "MIT"
 
 [workspace.dependencies]
 async-trait = "0.1"
