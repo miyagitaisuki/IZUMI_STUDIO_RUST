@@ -185,13 +185,38 @@ fn load_director_plan(lesson_dir: &Path) -> Result<(String, DirectorPlan), GateV
         return Ok(("director_plan.yaml".to_string(), plan));
     }
 
+    let storyboard_path = lesson_dir.join("storyboard.json");
+    if storyboard_path.is_file() {
+        let raw = fs::read_to_string(&storyboard_path).map_err(|err| {
+            GateViolation::error(
+                "DIR_PLAN_READ",
+                Some("storyboard.json".to_string()),
+                None,
+                None,
+                format!("Failed to read storyboard.json: {err}"),
+                None,
+            )
+        })?;
+        let plan = serde_json::from_str::<DirectorPlan>(strip_bom(&raw)).map_err(|err| {
+            GateViolation::error(
+                "DIR_PLAN_SCHEMA",
+                Some("storyboard.json".to_string()),
+                None,
+                None,
+                format!("Invalid storyboard.json schema: {err}"),
+                None,
+            )
+        })?;
+        return Ok(("storyboard.json".to_string(), plan));
+    }
+
     Err(GateViolation::error(
         "DIR_PLAN_MISSING",
         None,
         None,
         None,
-        "Missing director_plan.json or director_plan.yaml in lesson directory",
-        Some("Generate director plan before running Gate 2"),
+        "Missing director_plan.json, director_plan.yaml, or storyboard.json in lesson directory",
+        Some("Generate director plan or storyboard.json before running Gate 2"),
     ))
 }
 

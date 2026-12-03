@@ -173,3 +173,24 @@ fn director_gate_checks_creative_lane_and_cue_coverage() {
     assert!(report.passed, "expected pass, got: {:?}", report.violations);
     let _ = fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn director_gate_accepts_storyboard_json_fallback() {
+    let dir = temp_test_dir("storyboard_fallback");
+    fs::write(
+        dir.join("storyboard.json"),
+        r#"{
+  "lane": "creative",
+  "short": "Legacy prose short description",
+  "scenes": [
+    { "lane": "creative", "cues": [0, 1] }
+  ]
+}"#,
+    )
+    .expect("write storyboard.json");
+
+    let report = run_director_gate(&dir, false);
+    assert!(report.passed, "expected pass, got: {:?}", report.violations);
+    assert_eq!(report.metrics.total_scenes, 1);
+    let _ = fs::remove_dir_all(&dir);
+}
