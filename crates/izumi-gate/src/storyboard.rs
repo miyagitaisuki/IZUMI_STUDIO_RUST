@@ -1,0 +1,792 @@
+//! Luật gate Director cho `storyboard.json` theo schema của gate Python
+//! (`apps/opencut/pipeline/2_gate_director.py`, Pydantic `Storyboard` / `StoryboardScene`).
+//!
+//! Luật gate Director cho `storyboard.json` theo schema của gate Python
+//! (`apps/opencut/pipeline/2_gate_director.py`, Pydantic `Storyboard` / `StoryboardScene`).
+//!
+//! Đã port: enum (component, level, aspect, lane), overlay bị cấm, `scene_id` trùng, khoá thời gian cứng,
+//! neo `anchor`/`cue_start`, định dạng `source`, `bgm`, tối thiểu 2 cảnh, luật lane `factory`,
+//! `accent` (theo danh sách Lottie trên đĩa), độ dài dòng/furigana theo cấp JLPT và luật bài 4/8.
+//!
+//! Chưa port: kế thừa `level/profile/aspect` từ `project.yaml` (Python làm khi thiếu trường trong storyboard).
+
+use std::collections::HashSet;
+use std::path::{Path, PathBuf};
+use std::sync::LazyLock;
+
+use regex::Regex;
+use serde::Deserialize;
+use serde_json::{Map, Value};
+
+use crate::hash::strip_bom;
+use crate::jp_text::{
+    bare_lesson_number, has_broken_furigana, has_unannotated_kanji, is_vietnamese, ruby_bases,
+    strip_furigana,
+};
+use crate::report::GateViolation;
+
+const FILE: &str = "storyboard.json";
+
+/// Thành phần chính cho phép (`ComponentName` bên Python).
+pub const ALLOWED_COMPONENTS: &[&str] = &[
+    "cards",
+    "doc",
+    "chalkboard",
+    "kaiwa",
+    "drills",
+    "compare",
+    "email",
+    "grammar",
+    "chart",
+    "title_card",
+    "image_scene",
+    "practice",
+    "dialogue",
+    "vn",
+    "custom_scene",
+];
+
+/// Overlay đã bỏ. Khớp `DEPRECATED_OVERLAY_KINDS` trong `apps/opencut/scripts/vislib/guardrails.py`;
+/// nếu sửa bên Python phải sửa cả ở đây (parity test sẽ báo khi lệch).
+const DEPRECATED_OVERLAY_KINDS: &[&str] = &["sunbeam_diagonal", "light_leak_warm", "sparkle_dust"];
+
+/// Khoá thời gian cứng bị cấm, khớp `FORBIDDEN_TIME_KEYS` bên Python.
+const FORBIDDEN_TIME_KEYS: &[&str] = &[
+    "start_s",
+    "end_s",
+    "duration_s",
+    "duration",
+    "start_sec",
+    "end_sec",
+];
+
+const LANES: &[&str] = &["creative", "factory"];
+const LEVELS: &[&str] = &["N5", "N4", "N3", "N2", "N1"];
+const ASPECTS: &[&str] = &["16:9", "9:16"];
+const BGM_MAX_CHARS: usize = 48;
+
+/// `LEVEL_PRESETS` trong `scripts/vislib/profiles.py`: (giới hạn ký tự mỗi dòng, có bắt buộc furigana).
+/// Python chỉ bắt buộc furigana khi `furigana is True` (N5, N4, N3); N2/N1 chỉ cần với Kanji hiếm.
+fn level_preset(level: &str) -> (usize, bool) {
+    match level {
+        "N5" | "N4" => (25, true),
+        "N3" => (30, true),
+        _ => (36, false),
+    }
+}
+
+/// `VI_TITLE_MAX` trong `scripts/vislib/guardrails.py`: giới hạn dòng tiêu đề tiếng Việt.
+const VI_TITLE_MAX: usize = 42;
+/// Các tiền tố accent cần `accent_pos` (Python: `arrow_`, `underline_`, `circle_`).
+const POINTER_PREFIXES: &[&str] = &["arrow_", "underline_", "circle_"];
+
+/// Khớp `SOURCE_RE` bên Python: `<SÁCH>-<bài>[-<trang/mục>]`, vd `MNN-L12-p3`.
+static SOURCE_RE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^[A-Z][A-Z0-9]*(-[A-Za-z0-9]+){1,3}$").expect("regex hằng hợp lệ")
+});
+
+/// `overlay` là chuỗi hoặc danh sách chuỗi (Python: `str | list[str] | None`).
+#[derive(Debug, Deserialize)]
+#[serde(untagged)]
+pub enum Overlay {
+    One(String),
+    Many(Vec<String>),
+}
+
+#[derive(Debug, Deserialize)]
+pub struct SceneSpec {
+    #[serde(default)]
+    pub scene_id: String,
+    #[serde(default)]
+    pub background: String,
+    #[serde(default)]
+    pub main_component: String,
+    #[serde(default)]
+    pub overlay: Option<Overlay>,
+    #[serde(default)]
+    pub anchor: Option<String>,
+    #[serde(default)]
+    pub cue_start: Option<i64>,
+    #[serde(default)]
+    pub cue_end: Option<i64>,
+    #[serde(default)]
+    pub source: Option<String>,
+    #[serde(default)]
+    pub accent: Option<String>,
+    #[serde(default)]
+    pub accent_pos: Option<Value>,
+    #[serde(default)]
+    pub text_lines: Vec<String>,
+    /// Các trường khác (Python `extra="allow"`), dùng để tìm khoá thời gian cứng.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct StoryboardFile {
+    #[serde(default)]
+    pub lesson_id: Option<String>,
+    #[serde(default)]
+    pub lane: Option<String>,
+    #[serde(default)]
+    pub level: Option<String>,
+    #[serde(default)]
+    pub aspect: Option<String>,
+    #[serde(default)]
+    pub bgm: Option<Value>,
+    pub scenes: Vec<SceneSpec>,
+}
+
+/// `true` khi JSON có dạng schema Python (để chọn luật Python thay vì luật kế hoạch Director cũ).
+pub fn looks_like_storyboard(raw: &Value) -> bool {
+    let Some(obj) = raw.as_object() else {
+        return false;
+    };
+    if obj.contains_key("lesson_id") {
+        return true;
+    }
+    obj.get("scenes")
+        .and_then(Value::as_array)
+        .is_some_and(|scenes| {
+            scenes
+                .iter()
+                .any(|sc| sc.get("scene_id").is_some() || sc.get("main_component").is_some())
+        })
+}
+
+/// Đọc `storyboard.json` theo schema Python. Trả về số cảnh và danh sách vi phạm.
+pub fn validate_storyboard_text(
+    raw: &str,
+    accents: Option<&HashSet<String>>,
+) -> (usize, Vec<GateViolation>) {
+    let file = match serde_json::from_str::<StoryboardFile>(strip_bom(raw)) {
+        Ok(file) => file,
+        Err(err) => {
+            return (
+                0,
+                vec![schema_error(format!(
+                    "Invalid storyboard.json schema: {err}"
+                ))],
+            );
+        }
+    };
+    let scene_count = file.scenes.len();
+    (scene_count, validate_storyboard(&file, accents))
+}
+
+fn schema_error(message: impl Into<String>) -> GateViolation {
+    GateViolation::error(
+        "DIR_SB_SCHEMA",
+        Some(FILE.to_string()),
+        None,
+        None,
+        message,
+        Some("Sửa storyboard.json theo schema của 2_gate_director.py"),
+    )
+}
+
+fn field_error(
+    code: &'static str,
+    message: impl Into<String>,
+    hint: Option<&str>,
+) -> GateViolation {
+    GateViolation::error(code, Some(FILE.to_string()), None, None, message, hint)
+}
+
+fn is_deprecated_overlay(item: &str) -> bool {
+    let low = item.trim().to_lowercase();
+    low.starts_with("bokeh_") || DEPRECATED_OVERLAY_KINDS.contains(&low.as_str())
+}
+
+fn check_overlay(idx: usize, overlay: Option<&Overlay>, out: &mut Vec<GateViolation>) {
+    match overlay {
+        None => {}
+        Some(Overlay::One(text)) => {
+            if text.trim().is_empty() {
+                out.push(field_error(
+                    "DIR_SB_OVERLAY",
+                    format!("scenes[{idx}]: layer 3 `overlay` phải khác rỗng"),
+                    Some("vd 'dust_particles', 'danmaku', 'sfx:whoosh'"),
+                ));
+            } else if is_deprecated_overlay(text) {
+                out.push(field_error(
+                    "DIR_SB_OVERLAY",
+                    format!("scenes[{idx}]: overlay '{text}' đã bỏ và bị cấm"),
+                    None,
+                ));
+            }
+        }
+        Some(Overlay::Many(items)) => {
+            let non_empty: Vec<&String> = items.iter().filter(|s| !s.trim().is_empty()).collect();
+            if non_empty.is_empty() {
+                out.push(field_error(
+                    "DIR_SB_OVERLAY",
+                    format!("scenes[{idx}]: danh sách `overlay` phải có ít nhất một mục khác rỗng"),
+                    None,
+                ));
+            }
+            for item in non_empty {
+                if is_deprecated_overlay(item) {
+                    out.push(field_error(
+                        "DIR_SB_OVERLAY",
+                        format!("scenes[{idx}]: overlay '{item}' đã bỏ và bị cấm"),
+                        None,
+                    ));
+                }
+            }
+        }
+    }
+}
+
+/// Tên accent hợp lệ, đọc từ `apps/intro/public/lottie/*.json` (Python: `ACCENTS`).
+/// Trả về `None` nếu không tìm thấy thư mục (khi đó luật accent không chạy, có cảnh báo).
+/// Tìm theo tổ tiên của thư mục bài, hoặc biến môi trường `IZUMI_LOTTIE_DIR`.
+pub fn load_accent_names(lesson_dir: &Path) -> Option<HashSet<String>> {
+    let dir = std::env::var_os("IZUMI_LOTTIE_DIR")
+        .map(PathBuf::from)
+        .filter(|p| p.is_dir())
+        .or_else(|| {
+            let start =
+                std::fs::canonicalize(lesson_dir).unwrap_or_else(|_| lesson_dir.to_path_buf());
+            start.ancestors().find_map(|anc| {
+                [
+                    anc.join("apps/intro/public/lottie"),
+                    anc.join("apps/opencut/apps/intro/public/lottie"),
+                ]
+                .into_iter()
+                .find(|p| p.is_dir())
+            })
+        })?;
+    let entries = std::fs::read_dir(dir).ok()?;
+    Some(
+        entries
+            .filter_map(Result::ok)
+            .filter_map(|e| {
+                let name = e.file_name().to_string_lossy().into_owned();
+                name.strip_suffix(".json").map(str::to_string)
+            })
+            .collect(),
+    )
+}
+
+/// Python `if not self.accent_pos`: thiếu, rỗng hoặc falsy.
+fn is_falsy(v: Option<&Value>) -> bool {
+    match v {
+        None | Some(Value::Null) | Some(Value::Bool(false)) => true,
+        Some(Value::String(s)) => s.is_empty(),
+        Some(Value::Array(a)) => a.is_empty(),
+        Some(Value::Object(o)) => o.is_empty(),
+        Some(Value::Number(n)) => n.as_f64() == Some(0.0),
+        Some(_) => false,
+    }
+}
+
+fn check_accent(
+    idx: usize,
+    sc: &SceneSpec,
+    accents: Option<&HashSet<String>>,
+    out: &mut Vec<GateViolation>,
+) {
+    let Some(accent) = sc.accent.as_deref() else {
+        return;
+    };
+    let Some(known) = accents else {
+        // Không có danh sách Lottie: không kiểm được, nên báo cảnh báo (không chặn).
+        out.push(GateViolation::warning(
+            "DIR_SB_ACCENT_UNCHECKED",
+            Some(FILE.to_string()),
+            None,
+            None,
+            format!("scenes[{idx}]: không tìm thấy apps/intro/public/lottie nên chưa kiểm được accent '{accent}'"),
+            Some("Đặt IZUMI_LOTTIE_DIR hoặc chạy gate trong repo IZUMI_STUDIO_RUST"),
+        ));
+        return;
+    };
+    if !known.contains(accent) {
+        out.push(field_error(
+            "DIR_SB_ACCENT",
+            format!(
+                "scenes[{idx}] ({}): accent '{accent}' không có trong lottie",
+                sc.scene_id
+            ),
+            Some("Xem danh sách trong apps/opencut/apps/intro/public/lottie"),
+        ));
+    } else if POINTER_PREFIXES.iter().any(|p| accent.starts_with(p))
+        && is_falsy(sc.accent_pos.as_ref())
+    {
+        out.push(field_error(
+            "DIR_SB_ACCENT",
+            format!(
+                "scenes[{idx}] ({}): accent con trỏ '{accent}' cần `accent_pos` để trỏ vào mục trên bảng",
+                sc.scene_id
+            ),
+            None,
+        ));
+    }
+}
+
+/// Luật độ dài dòng, furigana bắt buộc (N5–N3), furigana gãy và luật bài 4/8 (Python `Storyboard`).
+fn check_text_lines(idx: usize, sc: &SceneSpec, level: &str, out: &mut Vec<GateViolation>) {
+    let (max_chars, require_furi) = level_preset(level);
+    for (li, raw_line) in sc.text_lines.iter().enumerate() {
+        let plain = strip_furigana(raw_line);
+        let limit = if is_vietnamese(raw_line) {
+            VI_TITLE_MAX
+        } else {
+            max_chars
+        };
+        let len = plain.chars().count();
+        if len > limit {
+            out.push(field_error(
+                "DIR_SB_TEXT",
+                format!("scenes[{idx}].text_lines[{li}]: dài {len} ký tự, vượt giới hạn {level} ({limit})"),
+                None,
+            ));
+        }
+        if require_furi && has_unannotated_kanji(raw_line) {
+            out.push(field_error(
+                "DIR_SB_FURIGANA",
+                format!("scenes[{idx}].text_lines[{li}]: cấp {level} cần furigana cho Kanji: '{raw_line}'"),
+                Some("Viết `漢字{かな}` hoặc `{漢字|かな}`"),
+            ));
+        }
+        if has_broken_furigana(raw_line) {
+            out.push(field_error(
+                "DIR_SB_FURIGANA",
+                format!("scenes[{idx}].text_lines[{li}]: furigana gãy sau kana: '{raw_line}'"),
+                Some("Đặt {cách đọc} ngay sau Kanji"),
+            ));
+        }
+        if bare_lesson_number(&ruby_bases(raw_line)) {
+            out.push(field_error(
+                "DIR_SB_TEXT",
+                format!("scenes[{idx}].text_lines[{li}]: số bài không có '第' trong '{raw_line}'"),
+                Some("Thêm '第' trước số bài (第四課), nếu không AivisTTS đọc sai"),
+            ));
+        }
+    }
+}
+
+fn check_scene(
+    idx: usize,
+    sc: &SceneSpec,
+    level: &str,
+    accents: Option<&HashSet<String>>,
+    out: &mut Vec<GateViolation>,
+) {
+    check_text_lines(idx, sc, level, out);
+    check_accent(idx, sc, accents, out);
+    if sc.scene_id.trim().is_empty() {
+        out.push(field_error(
+            "DIR_SB_FIELD",
+            format!("scenes[{idx}]: `scene_id` phải khác rỗng"),
+            None,
+        ));
+    }
+    if sc.background.trim().is_empty() {
+        out.push(field_error(
+            "DIR_SB_FIELD",
+            format!(
+                "scenes[{idx}] ({}): `background` phải khác rỗng",
+                sc.scene_id
+            ),
+            None,
+        ));
+    }
+    if !ALLOWED_COMPONENTS.contains(&sc.main_component.as_str()) {
+        out.push(field_error(
+            "DIR_SB_COMPONENT",
+            format!(
+                "scenes[{idx}] ({}): main_component '{}' không nằm trong danh sách cho phép",
+                sc.scene_id, sc.main_component
+            ),
+            Some("Dùng một component trong vislib hoặc custom_scene"),
+        ));
+    }
+
+    check_overlay(idx, sc.overlay.as_ref(), out);
+
+    for key in FORBIDDEN_TIME_KEYS {
+        if sc.extra.get(*key).is_some_and(|v| !v.is_null()) {
+            out.push(GateViolation::error(
+                "DIR_SB_TIMING",
+                Some(FILE.to_string()),
+                None,
+                None,
+                format!(
+                    "scenes[{idx}] ({}): khoá thời gian cứng '{key}' bị cấm",
+                    sc.scene_id
+                ),
+                Some("Dùng neo `anchor` hoặc `cue_start` thay cho số giây"),
+            ));
+        }
+    }
+    let has_anchor = sc.anchor.as_deref().is_some_and(|a| !a.is_empty());
+    if !has_anchor && sc.cue_start.is_none() {
+        out.push(GateViolation::error(
+            "DIR_SB_TIMING",
+            Some(FILE.to_string()),
+            None,
+            None,
+            format!(
+                "scenes[{idx}] ({}): phải có `anchor` hoặc `cue_start`",
+                sc.scene_id
+            ),
+            Some("vd anchor 'u00..u02'"),
+        ));
+    }
+    if let Some(start) = sc.cue_start.filter(|v| *v < 0) {
+        out.push(field_error(
+            "DIR_SB_TIMING",
+            format!(
+                "scenes[{idx}] ({}): `cue_start` ({start}) phải >= 0",
+                sc.scene_id
+            ),
+            None,
+        ));
+    }
+    if let Some(end) = sc.cue_end.filter(|v| *v < 0) {
+        out.push(field_error(
+            "DIR_SB_TIMING",
+            format!(
+                "scenes[{idx}] ({}): `cue_end` ({end}) phải >= 0",
+                sc.scene_id
+            ),
+            None,
+        ));
+    }
+    if let (Some(start), Some(end)) = (sc.cue_start, sc.cue_end) {
+        if end < start {
+            out.push(field_error(
+                "DIR_SB_TIMING",
+                format!(
+                    "scenes[{idx}] ({}): `cue_end` ({end}) < `cue_start` ({start})",
+                    sc.scene_id
+                ),
+                None,
+            ));
+        }
+    }
+
+    if let Some(source) = sc.source.as_deref() {
+        if !SOURCE_RE.is_match(source.trim()) {
+            out.push(field_error(
+                "DIR_SB_SOURCE",
+                format!("scenes[{idx}]: `source` '{source}' sai định dạng"),
+                Some("<SÁCH>-<bài>[-<trang/mục>], vd 'MNN-L12-p3'"),
+            ));
+        }
+    }
+}
+
+/// Kiểm tra toàn bộ storyboard. Khi thiếu `lesson_id`, Python lấy tên thư mục bài; Rust không cần kiểm
+/// nên bỏ qua trường đó (chỉ báo lỗi khi `lesson_id` có mặt nhưng rỗng).
+pub fn validate_storyboard(
+    sb: &StoryboardFile,
+    accents: Option<&HashSet<String>>,
+) -> Vec<GateViolation> {
+    let mut out = Vec::new();
+
+    if let Some(id) = sb.lesson_id.as_deref() {
+        if id.is_empty() {
+            out.push(field_error(
+                "DIR_SB_FIELD",
+                "`lesson_id` phải khác rỗng",
+                None,
+            ));
+        }
+    }
+
+    let lane = sb.lane.as_deref().unwrap_or("creative");
+    if !LANES.contains(&lane) {
+        out.push(field_error(
+            "DIR_SB_FIELD",
+            format!("`lane` '{lane}' không hợp lệ (creative | factory)"),
+            None,
+        ));
+    }
+    let level = sb.level.as_deref().unwrap_or("N5");
+    if !LEVELS.contains(&level) {
+        out.push(field_error(
+            "DIR_SB_FIELD",
+            format!("`level` '{level}' không hợp lệ"),
+            None,
+        ));
+    }
+    let aspect = sb.aspect.as_deref().unwrap_or("16:9");
+    if !ASPECTS.contains(&aspect) {
+        out.push(field_error(
+            "DIR_SB_FIELD",
+            format!("`aspect` '{aspect}' không hợp lệ"),
+            None,
+        ));
+    }
+
+    check_bgm(sb.bgm.as_ref(), &mut out);
+
+    if sb.scenes.len() < 2 {
+        out.push(schema_error(format!(
+            "`scenes` cần tối thiểu 2 cảnh, hiện có {}",
+            sb.scenes.len()
+        )));
+    }
+
+    let mut seen_ids: HashSet<&str> = HashSet::new();
+    for (idx, sc) in sb.scenes.iter().enumerate() {
+        check_scene(idx, sc, level, accents, &mut out);
+        if !seen_ids.insert(sc.scene_id.as_str()) {
+            out.push(field_error(
+                "DIR_SB_DUPLICATE_ID",
+                format!("scenes[{idx}] ({}): scene_id bị trùng", sc.scene_id),
+                Some("Mỗi cảnh cần một scene_id riêng"),
+            ));
+        }
+    }
+
+    if lane == "factory" {
+        check_factory_lane(&sb.scenes, &mut out);
+    }
+    out
+}
+
+fn check_bgm(bgm: Option<&Value>, out: &mut Vec<GateViolation>) {
+    let msg = |detail: &str| {
+        field_error(
+            "DIR_SB_BGM",
+            format!("bgm: {detail}"),
+            Some("Nhạc nền dùng Google Lyria (`assets/audio/bgm/lyria_*.mp3`): ghi tên mood/track, không ghi prompt"),
+        )
+    };
+    match bgm {
+        None | Some(Value::Null) => {}
+        Some(Value::Object(_)) => out.push(msg("không dùng dict/prompt AI cho BGM")),
+        Some(Value::String(s)) => {
+            let trimmed = s.trim();
+            if trimmed.contains(' ') || trimmed.chars().count() > BGM_MAX_CHARS {
+                out.push(msg(
+                    "chuỗi BGM phải là tên mood/track ngắn, không phải prompt",
+                ));
+            }
+        }
+        Some(_) => out.push(msg("kiểu dữ liệu không hợp lệ (chỉ chuỗi)")),
+    }
+}
+
+/// Luật riêng của lane `factory`: cấm `custom_scene`, bắt buộc overlay, không lặp component liền nhau,
+/// và đa dạng component tối thiểu.
+fn check_factory_lane(scenes: &[SceneSpec], out: &mut Vec<GateViolation>) {
+    for (idx, sc) in scenes.iter().enumerate() {
+        if sc.main_component == "custom_scene" {
+            out.push(field_error(
+                "DIR_SB_FACTORY",
+                format!(
+                    "scenes[{idx}] ({}): custom_scene bị cấm trong lane='factory'",
+                    sc.scene_id
+                ),
+                None,
+            ));
+        }
+        if sc.overlay.is_none() {
+            out.push(field_error(
+                "DIR_SB_FACTORY",
+                format!(
+                    "scenes[{idx}] ({}): lane='factory' bắt buộc có layer 3 `overlay`",
+                    sc.scene_id
+                ),
+                None,
+            ));
+        }
+        if idx > 0 && sc.main_component == scenes[idx - 1].main_component {
+            out.push(field_error(
+                "DIR_SB_FACTORY",
+                format!(
+                    "scenes[{idx}] ({}): lặp main_component '{}' liền với scenes[{}]",
+                    sc.scene_id,
+                    sc.main_component,
+                    idx - 1
+                ),
+                Some("Đổi component để tạo nhịp thị giác"),
+            ));
+        }
+    }
+
+    let distinct: HashSet<&str> = scenes.iter().map(|s| s.main_component.as_str()).collect();
+    let n = scenes.len();
+    if n >= 6 && distinct.len() < 3 {
+        out.push(field_error(
+            "DIR_SB_DIVERSITY",
+            format!(
+                "lane='factory': chỉ {} component khác nhau trên {n} cảnh (cần >= 3)",
+                distinct.len()
+            ),
+            None,
+        ));
+    } else if n >= 4 && distinct.len() < 2 {
+        out.push(field_error(
+            "DIR_SB_DIVERSITY",
+            format!(
+                "lane='factory': chỉ {} component khác nhau trên {n} cảnh (cần >= 2)",
+                distinct.len()
+            ),
+            None,
+        ));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn run(json: &str) -> Vec<String> {
+        let (_, violations) = validate_storyboard_text(json, None);
+        violations.into_iter().map(|v| v.code).collect()
+    }
+
+    fn scene(id: &str, comp: &str, overlay: &str) -> String {
+        format!(
+            r#"{{"scene_id":"{id}","background":"bg","main_component":"{comp}","overlay":"{overlay}","anchor":"u00"}}"#
+        )
+    }
+
+    #[test]
+    fn valid_minimal_passes() {
+        let json = format!(
+            r#"{{"lesson_id":"x","scenes":[{},{}]}}"#,
+            scene("s0", "title_card", "dust_particles"),
+            scene("s1", "cards", "dust_particles")
+        );
+        assert!(run(&json).is_empty());
+    }
+
+    #[test]
+    fn deprecated_and_bokeh_overlays_are_rejected() {
+        let json = format!(
+            r#"{{"lesson_id":"x","scenes":[{},{}]}}"#,
+            scene("s0", "cards", "bokeh_warm"),
+            scene("s1", "cards", "sparkle_dust")
+        );
+        assert_eq!(run(&json), vec!["DIR_SB_OVERLAY", "DIR_SB_OVERLAY"]);
+    }
+
+    #[test]
+    fn single_scene_and_duplicate_ids_are_rejected() {
+        assert_eq!(
+            run(&format!(
+                r#"{{"lesson_id":"x","scenes":[{}]}}"#,
+                scene("s0", "cards", "dust_particles")
+            )),
+            vec!["DIR_SB_SCHEMA"]
+        );
+        let json = format!(
+            r#"{{"lesson_id":"x","scenes":[{},{}]}}"#,
+            scene("s0", "cards", "dust_particles"),
+            scene("s0", "cards", "dust_particles")
+        );
+        assert_eq!(run(&json), vec!["DIR_SB_DUPLICATE_ID"]);
+    }
+
+    #[test]
+    fn hardcoded_time_and_missing_anchor_are_rejected() {
+        let json = r#"{"lesson_id":"x","scenes":[
+            {"scene_id":"s0","background":"bg","main_component":"cards","overlay":"dust_particles","start_s":1.0,"anchor":"u00"},
+            {"scene_id":"s1","background":"bg","main_component":"cards","overlay":"dust_particles"}
+        ]}"#;
+        assert_eq!(run(json), vec!["DIR_SB_TIMING", "DIR_SB_TIMING"]);
+    }
+
+    #[test]
+    fn factory_lane_rules_apply_only_to_factory() {
+        let json = r#"{"lesson_id":"x","lane":"factory","scenes":[
+            {"scene_id":"s0","background":"bg","main_component":"cards","overlay":"dust_particles","anchor":"u00"},
+            {"scene_id":"s1","background":"bg","main_component":"cards","overlay":"dust_particles","anchor":"u01"}
+        ]}"#;
+        assert_eq!(run(json), vec!["DIR_SB_FACTORY"]);
+
+        let creative = json.replace("\"factory\"", "\"creative\"");
+        assert!(run(&creative).is_empty());
+    }
+
+    #[test]
+    fn unknown_component_and_bad_source_are_rejected() {
+        let json = r#"{"lesson_id":"x","scenes":[
+            {"scene_id":"s0","background":"bg","main_component":"wat","overlay":"dust_particles","anchor":"u00"},
+            {"scene_id":"s1","background":"bg","main_component":"cards","overlay":"dust_particles","anchor":"u01","source":"bad source"}
+        ]}"#;
+        assert_eq!(run(json), vec!["DIR_SB_COMPONENT", "DIR_SB_SOURCE"]);
+    }
+
+    fn one_scene(extra: &str) -> String {
+        format!(
+            r#"{{"lesson_id":"x","level":"N5","scenes":[{{"scene_id":"s0","background":"bg","main_component":"cards","overlay":"dust_particles","anchor":"u00"{extra}}},{}]}}"#,
+            scene("s1", "cards", "dust_particles")
+        )
+    }
+
+    #[test]
+    fn text_length_and_furigana_by_level() {
+        // N5 giới hạn 25 ký tự; Kanji chưa có furigana bị lỗi.
+        let long = "あ".repeat(26);
+        assert_eq!(
+            run(&one_scene(&format!(r#","text_lines":["{long}"]"#))),
+            vec!["DIR_SB_TEXT"]
+        );
+        assert_eq!(
+            run(&one_scene(r#","text_lines":["漢字です"]"#)),
+            vec!["DIR_SB_FURIGANA"]
+        );
+        assert!(run(&one_scene(r#","text_lines":["漢字{かんじ}です"]"#)).is_empty());
+        // Tiếng Việt cho phép tới 42 ký tự.
+        // 27 ký tự: vượt giới hạn N5 (25) nhưng trong giới hạn tiêu đề tiếng Việt (42).
+        let vi = "Bài học về chào hỏi hôm nay";
+        assert!(run(&one_scene(&format!(r#","text_lines":["{vi}"]"#))).is_empty());
+    }
+
+    #[test]
+    fn n2_does_not_require_furigana() {
+        let json = one_scene(r#","text_lines":["漢字です"]"#).replace("\"N5\"", "\"N2\"");
+        assert!(run(&json).is_empty());
+    }
+
+    #[test]
+    fn bare_lesson_number_is_rejected() {
+        // Câu này cũng thiếu furigana nên có thêm DIR_SB_FURIGANA; chỉ cần kiểm có lỗi số bài.
+        assert!(run(&one_scene(r#","text_lines":["四課 あいさつ"]"#))
+            .iter()
+            .any(|c| c == "DIR_SB_TEXT"));
+        assert!(!run(&one_scene(r#","text_lines":["第四課 あいさつ"]"#))
+            .iter()
+            .any(|c| c == "DIR_SB_TEXT"));
+    }
+
+    #[test]
+    fn accent_checked_against_lottie_list() {
+        let accents: HashSet<String> = ["sparkle", "arrow_up"]
+            .iter()
+            .map(|s| s.to_string())
+            .collect();
+        let check = |extra: &str| {
+            let (_, v) = validate_storyboard_text(&one_scene(extra), Some(&accents));
+            v.into_iter().map(|x| x.code).collect::<Vec<_>>()
+        };
+        assert!(check(r#","accent":"sparkle""#).is_empty());
+        assert_eq!(check(r#","accent":"nope""#), vec!["DIR_SB_ACCENT"]);
+        assert_eq!(check(r#","accent":"arrow_up""#), vec!["DIR_SB_ACCENT"]);
+        assert!(check(r#","accent":"arrow_up","accent_pos":{"x":1}"#).is_empty());
+        // Không có danh sách Lottie: chỉ cảnh báo, không chặn.
+        let (_, v) = validate_storyboard_text(&one_scene(r#","accent":"nope""#), None);
+        assert_eq!(v.len(), 1);
+        assert_eq!(v[0].severity, crate::report::Severity::Warning);
+    }
+
+    #[test]
+    fn plan_style_fallback_is_not_detected_as_storyboard() {
+        let plan: Value = serde_json::from_str(
+            r#"{"lane":"creative","scenes":[{"lane":"creative","cues":[0]}]}"#,
+        )
+        .expect("json hợp lệ");
+        assert!(!looks_like_storyboard(&plan));
+        let sb: Value =
+            serde_json::from_str(r#"{"lesson_id":"x","scenes":[]}"#).expect("json hợp lệ");
+        assert!(looks_like_storyboard(&sb));
+    }
+}

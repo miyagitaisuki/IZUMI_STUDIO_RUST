@@ -1,8 +1,10 @@
 pub mod coder;
 pub mod director;
 pub mod hash;
+pub mod jp_text;
 pub mod presets;
 pub mod report;
+pub mod storyboard;
 pub mod tsx_ast;
 
 use std::path::Path;

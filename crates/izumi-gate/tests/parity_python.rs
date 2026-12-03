@@ -4,9 +4,8 @@
 //! các ca trong `parity/<ca>/storyboard.json`. Test này chạy gate Rust trên đúng các ca đó và so **kết luận
 //! đạt/không đạt**.
 //!
-//! Hai gate hiện KHÔNG cùng bộ luật (Python kiểm `storyboard.json` bằng Pydantic: 3 lớp hình, overlay bị cấm,
-//! neo thời gian, v.v.; Rust kiểm kế hoạch Director: lane, phủ cue, thứ tự short). Các ca lệch đã biết nằm trong
-//! `KNOWN_DIVERGENCES` kèm lý do. Test chạy như một "bánh cóc":
+//! Rust kiểm `storyboard.json` theo luật Python đã port (`src/storyboard.rs`); các file kế hoạch Director cũ
+//! (`director_plan.*`) vẫn theo luật kế hoạch riêng. Ca lệch đã biết nằm trong `KNOWN_DIVERGENCES` kèm lý do. Test chạy như một "bánh cóc":
 //!   - ca lệch mà KHÔNG nằm trong danh sách  -> fail (hồi quy mới);
 //!   - ca nằm trong danh sách nhưng nay đã khớp -> fail (hãy xoá khỏi danh sách, khoảng cách đã thu hẹp).
 
@@ -24,40 +23,10 @@ struct PythonVerdict {
 }
 
 /// (tên ca, lý do Rust và Python đang cho kết luận khác nhau).
-const KNOWN_DIVERGENCES: &[(&str, &str)] = &[
-    (
-        "deprecated_overlay",
-        "Python cấm overlay bokeh_*/DEPRECATED_OVERLAY_KINDS; Rust director gate không kiểm overlay của storyboard",
-    ),
-    (
-        "duplicate_scene_id",
-        "Python yêu cầu scene_id không trùng; Rust không kiểm scene_id",
-    ),
-    (
-        "factory_lane_valid",
-        "Python cho phép lane=factory; Rust bắt buộc lane=creative (DIR_INVALID_LANE)",
-    ),
-    (
-        "forbidden_time_key",
-        "Python cấm khoá thời gian cứng (start_s, ...); Rust không kiểm",
-    ),
-    (
-        "missing_anchor",
-        "Python bắt buộc anchor hoặc cue_start cho mỗi cảnh; Rust không kiểm",
-    ),
-    (
-        "real_try_n2_48_52",
-        "Bài mẫu thật trong gói Drive: Python báo 8 overlay bị cấm, Rust cho đạt",
-    ),
-    (
-        "single_scene",
-        "Python yêu cầu tối thiểu 2 cảnh; Rust chấp nhận 1 cảnh",
-    ),
-    (
-        "unknown_component",
-        "Python giới hạn main_component trong danh sách cho phép; Rust không kiểm",
-    ),
-];
+/// Lát cắt B đã port luật `storyboard.json` (xem `src/storyboard.rs`), nên các ca lệch trước đây nay đều khớp.
+/// Accent, độ dài dòng, furigana và luật bài 4/8 đã port; chưa có ca golden nào cho các luật này,
+/// được kiểm bằng unit test trong `src/storyboard.rs` và so với các bài thật trong `workspace/gemini-drive-pack`.
+const KNOWN_DIVERGENCES: &[(&str, &str)] = &[];
 
 fn parity_dir() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/parity")
