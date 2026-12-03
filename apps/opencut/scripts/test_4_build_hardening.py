@@ -24,67 +24,32 @@ def _load_4_build():
 
 
 class Test4BuildHardening(unittest.TestCase):
-    def test_hub_url_defaults_to_8700_even_for_aoi_qc(self):
+    def test_hub_url_defaults_to_8700_and_preview_qc_needs_no_ollama(self):
         b4 = _load_4_build()
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("IZUMI_HUB_URL", None)
             self.assertEqual(b4._hub_url(), "http://127.0.0.1:8700")
 
         with tempfile.TemporaryDirectory() as tmp:
-            img = Path(tmp) / "p1.png"
-            img.write_bytes(b"png")
-            seen_urls: list[str] = []
-            seen_bodies: list[dict] = []
+            lesson = Path(tmp) / "bai-1"
+            (lesson / "_preview").mkdir(parents=True)
+            (lesson / "make_visuals.py").write_text("print('ok')\n", encoding="utf-8")
+            (lesson / "_preview" / "p1.png").write_bytes(b"png")
+            rep = b4._run_aoi_preview_qc(lesson)
+            self.assertEqual(rep["status"], "PASS")
+            self.assertEqual(rep["checked_images"], ["p1.png"])
 
-            class _Resp:
-                def __enter__(self):
-                    return self
-
-                def __exit__(self, *a):
-                    return False
-
-                def read(self):
-                    return json.dumps({"ok": True, "reply": '{"pass": true, "issue": ""}'}).encode("utf-8")
-
-            def _fake_urlopen(req, timeout=0):
-                seen_urls.append(req.full_url)
-                seen_bodies.append(json.loads(req.data.decode("utf-8")))
-                return _Resp()
-
-            with mock.patch.dict(os.environ, {"AOI_QC_NUM_CTX": "8192"}, clear=False):
-                os.environ.pop("IZUMI_HUB_URL", None)
-                with mock.patch.object(b4.urllib.request, "urlopen", side_effect=_fake_urlopen):
-                    ok, note = b4._inspect_preview_image_with_aoi(img)
-            self.assertTrue(ok, note)
-            self.assertEqual(seen_urls, ["http://127.0.0.1:8700/api/qwen/chat"])
-            self.assertEqual(seen_bodies[0]["num_ctx"], 8192)
-
-    def test_aoi_num_ctx_invalid_falls_back_to_4096(self):
+    def test_preview_qc_fails_on_zero_byte_or_missing_png(self):
         b4 = _load_4_build()
         with tempfile.TemporaryDirectory() as tmp:
-            img = Path(tmp) / "p1.png"
-            img.write_bytes(b"png")
-            seen_bodies: list[dict] = []
+            lesson = Path(tmp) / "bai-2"
+            (lesson / "_preview").mkdir(parents=True)
+            rep_empty = b4._run_aoi_preview_qc(lesson)
+            self.assertEqual(rep_empty["status"], "FAIL")
 
-            class _Resp:
-                def __enter__(self):
-                    return self
-
-                def __exit__(self, *a):
-                    return False
-
-                def read(self):
-                    return json.dumps({"ok": True, "reply": '{"pass": true, "issue": ""}'}).encode("utf-8")
-
-            def _fake_urlopen(req, timeout=0):
-                seen_bodies.append(json.loads(req.data.decode("utf-8")))
-                return _Resp()
-
-            with mock.patch.dict(os.environ, {"AOI_QC_NUM_CTX": "not-a-number"}, clear=False):
-                with mock.patch.object(b4.urllib.request, "urlopen", side_effect=_fake_urlopen):
-                    ok, _ = b4._inspect_preview_image_with_aoi(img)
-            self.assertTrue(ok)
-            self.assertEqual(seen_bodies[0]["num_ctx"], 4096)
+            (lesson / "_preview" / "p1.png").write_bytes(b"")
+            rep_zero = b4._run_aoi_preview_qc(lesson)
+            self.assertEqual(rep_zero["status"], "FAIL")
 
     def test_409_gpu_busy_aborts_main_without_running_steps(self):
         b4 = _load_4_build()

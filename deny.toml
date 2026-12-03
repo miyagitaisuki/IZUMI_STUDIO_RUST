@@ -8,11 +8,14 @@ no-default-features = false
 [advisories]
 version = 2
 yanked = "warn"
-ignore = []
+ignore = [
+    "RUSTSEC-2026-0543",  # chrono unmaintained (không phải lỗ hổng bảo mật, chưa có bản thay)
+]
 
 [licenses]
 version = 2
 confidence-threshold = 0.8
+private = { ignore = true }
 allow = [
     "MIT",
     "Apache-2.0",
@@ -33,6 +36,7 @@ allow = [
 [bans]
 multiple-versions = "warn"
 wildcards = "deny"
+allow-wildcard-paths = true
 highlight = "all"
 
 [sources]

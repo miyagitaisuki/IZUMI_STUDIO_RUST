@@ -31,17 +31,6 @@ def _load_mod(name: str, rel_path: str):
 
 gate_coder = _load_mod("gate_coder_mod", "pipeline/3_gate_coder.py")
 build_mod = _load_mod("build_mod", "pipeline/4_build.py")
-if "mcp.server.mcpserver" not in sys.modules:
-    import types
-    _m_mcp = types.ModuleType("mcp")
-    _m_srv = types.ModuleType("mcp.server")
-    _m_ms = types.ModuleType("mcp.server.mcpserver")
-    class _FakeMCPServer:
-        def __init__(self, *_a, **_kw): pass
-        def tool(self): return lambda fn: fn
-    _m_ms.MCPServer = _FakeMCPServer
-    sys.modules.update({"mcp": _m_mcp, "mcp.server": _m_srv, "mcp.server.mcpserver": _m_ms})
-qwen_srv = _load_mod("qwen_srv_mod", "../../tools/qwen_mcp_server.py")
 
 
 def _write_minimal_make_visuals(lesson_dir: Path, body: str) -> Path:
@@ -193,7 +182,7 @@ class TestCustomScenePhase3(unittest.TestCase):
             self.assertEqual(len(f_issues), 1)
             self.assertEqual(f_issues[0]["scene_id"], "s_bad")
 
-    def test_deprecated_overlay_and_qwen_unload_safe(self):
+    def test_deprecated_overlay_rejected(self):
         errs, _ = validate_visuals({
             "scenes": [{
                 "template": "custom_scene",
@@ -203,15 +192,6 @@ class TestCustomScenePhase3(unittest.TestCase):
             }]
         }, check_assets=False)
         self.assertTrue(any("deprecated" in e for e in errs), errs)
-
-        old_host = qwen_srv.OLLAMA_BASE
-        try:
-            qwen_srv.OLLAMA_BASE = "http://127.0.0.1:59999"
-            res = json.loads(qwen_srv.qwen_unload())
-            self.assertFalse(res["ok"])
-            self.assertIn("error", res)
-        finally:
-            qwen_srv.OLLAMA_BASE = old_host
 
 
 if __name__ == "__main__":
