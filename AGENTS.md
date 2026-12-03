@@ -17,7 +17,18 @@ Mọi agent làm việc trong repo này theo **cùng một bộ luật**, dù ch
 
 <!-- BEGIN:CLAUDE-RULES (sinh từ CLAUDE.md bằng tools/sync_agent_rules.py, không sửa tay) -->
 
-1. **Đọc [README.md](README.md) trước**, cả mục "Lịch sử thay đổi" và "Trạng thái nhập".
+**Repo này là gì:** `IZUMI_STUDIO_RUST` — lõi điều phối Izumi Studio viết lại bằng Rust (mục tiêu: một file `izumi.exe`, không cần Python runtime cho lõi). Đang chuyển dần từ `IMEJI_STUDIO`; dây chuyền sản xuất video hiện tại vẫn chạy được trong lúc chuyển.
+
+**Ranh giới hiện tại:**
+- **Rust (Cargo workspace, `crates/`):** `izumi-cli` (binary `izumi`), `izumi-hub` (:8700, GPU Lease), `izumi-gate` (gate Director & Coder), `izumi-pipeline` (nhạc trưởng build, `ts-rs`), `izumi-db` (SQLite WAL), `izumi-media` (FFmpeg), `izumi-mcp`, `izumi-sync` (Drive). Thêm `apps/izumi-ui` (Tauri v2).
+- **Python / JS còn sống, sửa trực tiếp ở đây:** `hub/`, `apps/opencut/` (Remotion, `pipeline/`), `services/imeji/`, `services/textts/` (xem quy tắc 4).
+- **Lộ trình và trạng thái:** `docs/LO-TRINH-RUST.md` (9 chặng, bảng "Tiến độ"), `README.md` (mục "Việc tiếp theo").
+
+**Lệnh Rust chuẩn** (chạy từ gốc repo; Windows có thể dùng `tools/review.ps1`):
+`cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`,
+`RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps`, `cargo deny check`. Toolchain ghim ở `rust-toolchain.toml` (1.98.1).
+
+1. **Đọc [README.md](README.md) trước**, cả mục "Lịch sử thay đổi", "Trạng thái nhập" và "Việc tiếp theo".
 2. **Sau mỗi thay đổi, ghi vào "Lịch sử thay đổi" trong README.md**: ngày, nội dung, commit (không ghi "Chưa commit": ghi hash sau khi commit). **Mọi PR trước khi push và merge BẮT BUỘC phải cập nhật mục "Lịch sử thay đổi" (kèm hash/tóm tắt) trong `README.md` gốc (và `apps/opencut/README.md` nếu có thay đổi trong OpenCut).** **Đồng bộ lên Google Drive (`IZUMI-STUDIO-GEMINI`):** sau mọi thay đổi liên quan đến rule, preset, mẫu bài hoặc quy trình video (cho Nagi (Gemini App)), chạy `workspace/gemini-drive-pack/build_pack.ps1` rồi `workspace/gemini-drive-pack/upload_pack.ps1 -Update` để đẩy lên Drive ngay.
 3. Không commit, push, merge hay publish khi người dùng chưa yêu cầu rõ.
 4. **Thư mục còn đồng bộ từ repo cũ: không sửa ở đây** (`packages/line_cut/`). Sửa ở repo cũ
@@ -38,14 +49,14 @@ Mọi agent làm việc trong repo này theo **cùng một bộ luật**, dù ch
    bằng `hub\izumi.cmd call <lệnh> ...`; script OpenCut gọi `izumi_client.call("<lệnh>", {...})`, không viết client
    HTTP mới. Thêm endpoint FastAPI thì ghi `summary=` (mô tả cho AI) rồi `izumi commands --write-skill`;
    `izumi contracts` phải 0 lệch. QBank là app ngoài, không thuộc Izumi.
-10. **Video bài giảng mới: phân vai Nagi (Gemini App) & Izumi:** Nagi (Gemini App) đảm nhiệm vai **Director** và **Coder** trên Drive (`IZUMI-STUDIO-GEMINI`). **Izumi (Antigravity)** chỉ kéo bài về, chạy gate, render, QC (`apps/opencut/pipeline/4_build.py`), **upload backup video lên Drive `youtube` (`python scripts/backup_videos_drive.py lessons/<ten>`)**, rồi mới xác nhận đăng YouTube / Facebook sau khi thầy duyệt. Không viết thẳng `make_visuals.py` từ giáo trình. Chi tiết: `apps/opencut/.agent/rules/video-pipeline.md`.
+10. **Video bài giảng mới: phân vai Nagi (Gemini App) & Izumi:** Nagi (Gemini App) đảm nhiệm vai **Director** và **Coder** trên Drive (`IZUMI-STUDIO-GEMINI`). **Izumi (Antigravity)** chỉ kéo bài về, chạy gate, render, QC (`apps/opencut/pipeline/4_build.py`), **upload backup video lên Drive `youtube` (chạy trong `apps/opencut`: `python scripts/backup_videos_drive.py lessons/<ten>`)**, rồi mới xác nhận đăng YouTube / Facebook sau khi thầy duyệt. Không viết thẳng `make_visuals.py` từ giáo trình. Chi tiết: `apps/opencut/.agent/rules/video-pipeline.md`.
 11. **Không tạo pipeline mới khi người dùng chưa cho phép rõ.** Pipeline gồm: quy trình, workflow, skill hay tài liệu các bước thứ hai, script/lệnh dựng video mới, hoặc đường render đi vòng qua `pipeline/4_build.py`. Thiếu bước thì nêu ra và xin phép; không tự viết đường khác. Quy trình duy nhất: `apps/opencut/.agent/rules/video-pipeline.md`.
 12. **Quản lý VRAM & 16GB RAM (không dùng Aoi / Ollama):** Dự án đã bỏ trợ lý cục bộ Aoi / Ollama (`Q5`). Trước khi chạy `pipeline/4_build.py` hoặc Blender, luôn ưu tiên CLI (`agy`) và tắt `imeji_v2` để nhường trọn VRAM + 16GB RAM cho render. Không chạy model local song song với render.
 13. **Port hoặc đồng bộ luật giữa Python và Rust (gate Director và tương tự):**
     * Viết ca parity trước (`crates/izumi-gate/tests/parity/<ca>/storyboard.json`), sinh lại golden bằng `python tools/gen_gate_parity_golden.py`, rồi mới viết code Rust. Golden do gate Python sinh, không tự tay sửa.
     * Không nới test cho khớp code. Đổi kỳ vọng của test phải có đối chiếu với Python và ghi lý do trong PR.
     * Hàm chọn bộ luật (vd `looks_like_storyboard`) không được rơi về đường lỏng hơn khi thư mục có thêm file khác (vd `director_plan.*`): vi phạm của các bộ luật được cộng lại.
-    * Hằng số chép tay từ Python phải có test drift so với `python_constants.json`.
+    * Hằng số chép tay từ Python phải có test drift so với `crates/izumi-gate/tests/parity/python_constants.json`.
     * CI chạy `python tools/gen_gate_parity_golden.py --check` và đỏ nếu golden đã commit lệch gate Python.
     * **Schema chung:** `schemas/storyboard.schema.json` được xuất từ Pydantic bằng `python tools/gen_storyboard_schema.py` (không sửa tay; CI chạy `--check`). Đổi mô hình `Storyboard`/`StoryboardScene` thì sinh lại schema. Test `crates/izumi-gate/tests/schema_bridge.rs` buộc Rust không bao giờ lỏng hơn schema (thêm trường mới thì gõ kiểu cho nó trong `SceneSpec`/`StoryboardFile`, đừng nhét vào `extra`). Schema chỉ diễn đạt cấu trúc; luật liên trường vẫn do gate và parity giữ.
 14. **Mọi agent theo cùng một bộ luật (Claude, Antigravity, Codex...):** `AGENTS.md` (Antigravity/Codex tự đọc) chứa phần "Quy tắc repo" được **sinh từ file này**, kèm quy tắc Rust R1–R13 và quy trình làm việc chuẩn. Sửa `CLAUDE.md` xong phải chạy `python tools/sync_agent_rules.py` rồi commit cả `AGENTS.md`; CI chạy `--check` và đỏ nếu lệch. Luật mới áp dụng cho mọi agent thì ghi vào `CLAUDE.md` (nếu là quy tắc repo) hoặc phần Rust/quy trình của `AGENTS.md`, không chỉ nói miệng trong một cuộc trò chuyện.
