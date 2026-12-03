@@ -132,16 +132,22 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                 db,
                 hub_url,
             } = *args;
-            if !lesson_dir.is_dir() {
+            // I/O không đồng bộ: tránh chặn runtime tokio bằng is_dir()/is_file()/canonicalize.
+            let is_dir = tokio::fs::metadata(&lesson_dir)
+                .await
+                .map(|m| m.is_dir())
+                .unwrap_or(false);
+            if !is_dir {
                 eprintln!("Lesson directory not found: {}", lesson_dir.display());
                 return ExitCode::from(2);
             }
 
+            let has_make_visuals = tokio::fs::metadata(lesson_dir.join("make_visuals.py"))
+                .await
+                .map(|m| m.is_file())
+                .unwrap_or(false);
             let use_lesson_plan = !bundle_only
-                && (lesson_dir.join("make_visuals.py").is_file()
-                    || plan_json
-                    || list_steps
-                    || from_step.is_some());
+                && (has_make_visuals || plan_json || list_steps || from_step.is_some());
 
             if use_lesson_plan {
                 let parsed_stage = match parse_build_stage(&stage) {
@@ -151,7 +157,9 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                         return ExitCode::from(2);
                     }
                 };
-                let abs_lesson = std::fs::canonicalize(&lesson_dir).unwrap_or(lesson_dir);
+                let abs_lesson = tokio::fs::canonicalize(&lesson_dir)
+                    .await
+                    .unwrap_or(lesson_dir);
                 let opencut_root = repo_dir.unwrap_or_else(|| infer_opencut_repo_dir(&abs_lesson));
                 let env = PlanEnv {
                     repo_dir: opencut_root,
