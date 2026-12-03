@@ -38,7 +38,7 @@ def run_python_gate(case_dir: Path) -> dict[str, object]:
         lesson = Path(tmp) / "lesson"
         shutil.copytree(case_dir, lesson)
         proc = subprocess.run(
-            [sys.executable, "-I", str(GATE), str(lesson / "storyboard.json")],
+            [sys.executable, str(GATE), str(lesson / "storyboard.json")],
             cwd=REPO / "apps" / "opencut",
             capture_output=True,
             text=True,
@@ -80,7 +80,7 @@ print(json.dumps({
 
 def dump_python_constants() -> dict[str, object]:
     proc = subprocess.run(
-        [sys.executable, "-I", "-c", _CONSTANTS_CODE],
+        [sys.executable, "-c", _CONSTANTS_CODE],
         cwd=REPO / "apps" / "opencut",
         capture_output=True,
         text=True,
