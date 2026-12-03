@@ -7,6 +7,7 @@ use serde::Deserialize;
 
 use crate::hash::strip_bom;
 use crate::report::{GateMetrics, GateReport, GateViolation};
+use crate::storyboard::{load_accent_names, looks_like_storyboard, validate_storyboard_text};
 
 #[derive(Debug, Deserialize)]
 struct ProjectYaml {
@@ -220,12 +221,41 @@ fn load_director_plan(lesson_dir: &Path) -> Result<(String, DirectorPlan), GateV
     ))
 }
 
+/// Đọc `storyboard.json` nếu nó có dạng schema Python và không có `director_plan.*` đi kèm.
+/// Trả về `Some(raw)` khi nên dùng luật `storyboard` (xem `storyboard.rs`).
+fn storyboard_schema_text(lesson_dir: &Path) -> Option<String> {
+    if lesson_dir.join("director_plan.json").is_file()
+        || lesson_dir.join("director_plan.yaml").is_file()
+    {
+        return None;
+    }
+    let raw = fs::read_to_string(lesson_dir.join("storyboard.json")).ok()?;
+    let value = serde_json::from_str::<serde_json::Value>(strip_bom(&raw)).ok()?;
+    looks_like_storyboard(&value).then_some(raw)
+}
+
 pub fn run_director_gate(lesson_dir: &Path, strict: bool) -> GateReport {
     let started = Instant::now();
     let mut violations = Vec::new();
     let mut metrics = GateMetrics::default();
 
     check_project_yaml(lesson_dir, &mut violations);
+
+    if let Some(raw) = storyboard_schema_text(lesson_dir) {
+        let accents = load_accent_names(lesson_dir);
+        let (scene_count, found) = validate_storyboard_text(&raw, accents.as_ref());
+        metrics.total_scenes = scene_count;
+        violations.extend(found);
+        let duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+        return GateReport::build(
+            "director",
+            lesson_dir.display().to_string(),
+            strict,
+            duration_ms,
+            metrics,
+            violations,
+        );
+    }
 
     match load_director_plan(lesson_dir) {
         Ok((file_name, plan)) => {
