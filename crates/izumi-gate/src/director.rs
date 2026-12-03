@@ -221,14 +221,10 @@ fn load_director_plan(lesson_dir: &Path) -> Result<(String, DirectorPlan), GateV
     ))
 }
 
-/// Đọc `storyboard.json` nếu nó có dạng schema Python và không có `director_plan.*` đi kèm.
-/// Trả về `Some(raw)` khi nên dùng luật `storyboard` (xem `storyboard.rs`).
+/// Đọc `storyboard.json` nếu nó có dạng schema Python.
+/// Trả về `Some(raw)` khi phải áp luật `storyboard` (xem `storyboard.rs`). Luật này chạy bất kể
+/// có `director_plan.*` đi kèm hay không: sự có mặt của một file khác không được làm gate lỏng đi.
 fn storyboard_schema_text(lesson_dir: &Path) -> Option<String> {
-    if lesson_dir.join("director_plan.json").is_file()
-        || lesson_dir.join("director_plan.yaml").is_file()
-    {
-        return None;
-    }
     let raw = fs::read_to_string(lesson_dir.join("storyboard.json")).ok()?;
     let value = serde_json::from_str::<serde_json::Value>(strip_bom(&raw)).ok()?;
     looks_like_storyboard(&value).then_some(raw)
@@ -241,11 +237,19 @@ pub fn run_director_gate(lesson_dir: &Path, strict: bool) -> GateReport {
 
     check_project_yaml(lesson_dir, &mut violations);
 
+    let has_plan_file = lesson_dir.join("director_plan.json").is_file()
+        || lesson_dir.join("director_plan.yaml").is_file();
+    let mut storyboard_checked = false;
     if let Some(raw) = storyboard_schema_text(lesson_dir) {
         let accents = load_accent_names(lesson_dir);
         let (scene_count, found) = validate_storyboard_text(&raw, accents.as_ref());
         metrics.total_scenes = scene_count;
         violations.extend(found);
+        storyboard_checked = true;
+    }
+    // Chỉ khi không có file kế hoạch riêng thì storyboard là nguồn duy nhất; ngược lại luật kế hoạch
+    // (lane, phủ cue, thứ tự short) chạy thêm và vi phạm của hai bộ luật được cộng lại.
+    if storyboard_checked && !has_plan_file {
         let duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
         return GateReport::build(
             "director",

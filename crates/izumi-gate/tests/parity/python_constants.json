@@ -1,0 +1,95 @@
+{
+  "allowed_components": [
+    "cards",
+    "doc",
+    "chalkboard",
+    "kaiwa",
+    "drills",
+    "compare",
+    "email",
+    "grammar",
+    "chart",
+    "title_card",
+    "image_scene",
+    "practice",
+    "dialogue",
+    "vn",
+    "custom_scene"
+  ],
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "component_literal": [
+    "cards",
+    "doc",
+    "chalkboard",
+    "kaiwa",
+    "drills",
+    "compare",
+    "email",
+    "grammar",
+    "chart",
+    "title_card",
+    "image_scene",
+    "practice",
+    "dialogue",
+    "vn",
+    "custom_scene"
+  ],
+  "deprecated_overlay_kinds": [
+    "sunbeam_diagonal",
+    "light_leak_warm",
+    "sparkle_dust"
+  ],
+  "forbidden_time_keys": [
+    "start_s",
+    "end_s",
+    "duration_s",
+    "duration",
+    "start_sec",
+    "end_sec"
+  ],
+  "lanes": [
+    "creative",
+    "factory"
+  ],
+  "level_presets": {
+    "N1": {
+      "furigana_required": false,
+      "max_chars_per_line": 36
+    },
+    "N2": {
+      "furigana_required": false,
+      "max_chars_per_line": 36
+    },
+    "N3": {
+      "furigana_required": true,
+      "max_chars_per_line": 30
+    },
+    "N4": {
+      "furigana_required": true,
+      "max_chars_per_line": 25
+    },
+    "N5": {
+      "furigana_required": true,
+      "max_chars_per_line": 25
+    }
+  },
+  "levels": [
+    "N5",
+    "N4",
+    "N3",
+    "N2",
+    "N1"
+  ],
+  "roles": [
+    "hook",
+    "content",
+    "quiz",
+    "recap",
+    "cta"
+  ],
+  "source_re": "^[A-Z][A-Z0-9]*(-[A-Za-z0-9]+){1,3}$",
+  "vi_title_max": 42
+}

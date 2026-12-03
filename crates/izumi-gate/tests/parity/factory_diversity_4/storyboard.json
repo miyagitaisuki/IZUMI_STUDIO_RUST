@@ -1,0 +1,57 @@
+{
+  "lesson_id": "x",
+  "level": "N2",
+  "profile": "grammar",
+  "aspect": "16:9",
+  "lane": "factory",
+  "scenes": [
+    {
+      "scene_id": "s00",
+      "background": "bg",
+      "main_component": "cards",
+      "overlay": [
+        "dust_particles"
+      ],
+      "anchor": "u00",
+      "text_lines": [
+        "Bài 0"
+      ]
+    },
+    {
+      "scene_id": "s01",
+      "background": "bg",
+      "main_component": "cards",
+      "overlay": [
+        "dust_particles"
+      ],
+      "anchor": "u01",
+      "text_lines": [
+        "Bài 1"
+      ]
+    },
+    {
+      "scene_id": "s02",
+      "background": "bg",
+      "main_component": "cards",
+      "overlay": [
+        "dust_particles"
+      ],
+      "anchor": "u02",
+      "text_lines": [
+        "Bài 2"
+      ]
+    },
+    {
+      "scene_id": "s03",
+      "background": "bg",
+      "main_component": "cards",
+      "overlay": [
+        "dust_particles"
+      ],
+      "anchor": "u03",
+      "text_lines": [
+        "Bài 3"
+      ]
+    }
+  ]
+}
