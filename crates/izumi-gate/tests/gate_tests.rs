@@ -194,3 +194,115 @@ fn director_gate_accepts_storyboard_json_fallback() {
     assert_eq!(report.metrics.total_scenes, 1);
     let _ = fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn director_gate_parses_director_plan_yaml_with_bom_and_flow_sequences() {
+    let dir = temp_test_dir("director_yaml");
+    // BOM + block/flow sequences + tuple `start` + nested mapping: các dạng YAML thật của bài học.
+    let yaml = format!(
+        "\u{feff}{}",
+        r#"lane: creative
+total_cues: 2
+scenes:
+  - lane: creative
+    cues: [0, 1]
+shorts:
+  - start: [0, 0]
+    grammar: { cue: 1 }
+    examples: []
+"#
+    );
+    fs::write(dir.join("director_plan.yaml"), &yaml).expect("write yaml plan");
+
+    let report = run_director_gate(&dir, false);
+    assert!(report.passed, "expected pass, got: {:?}", report.violations);
+    assert_eq!(report.metrics.total_scenes, 1);
+    let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn director_gate_reports_invalid_director_plan_yaml_without_panicking() {
+    let dir = temp_test_dir("director_yaml_bad");
+    fs::write(
+        dir.join("director_plan.yaml"),
+        "lane: creative\nscenes: [unclosed\n  - : :\n",
+    )
+    .expect("write bad yaml");
+
+    let report = run_director_gate(&dir, false);
+    assert!(!report.passed);
+    assert!(report
+        .violations
+        .iter()
+        .any(|v| v.code == "DIR_PLAN_SCHEMA" && v.severity == Severity::Error));
+    let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn director_gate_checks_project_yaml_speed_against_series() {
+    let dir = temp_test_dir("project_yaml");
+    fs::write(
+        dir.join("director_plan.json"),
+        r#"{"lane":"creative","scenes":[{"lane":"creative","cues":[0]}]}"#,
+    )
+    .expect("write plan");
+    // Minna no Nihongo chuẩn 1.0, nhưng project.yaml khai 1.2 -> phải cảnh báo.
+    fs::write(
+        dir.join("project.yaml"),
+        "series: \"Minna no Nihongo\"\naivis_speed: 1.2\n",
+    )
+    .expect("write project.yaml");
+
+    let report = run_director_gate(&dir, false);
+    assert!(report
+        .violations
+        .iter()
+        .any(|v| v.code == "DIR_SPEED_MISMATCH" && v.severity == Severity::Warning));
+
+    // speed_scale thay cho aivis_speed, đúng chuẩn TRY! N2 -> không cảnh báo.
+    fs::write(
+        dir.join("project.yaml"),
+        "series: TRY! N2\nspeed_scale: 1.02\n",
+    )
+    .expect("rewrite project.yaml");
+    let report = run_director_gate(&dir, false);
+    assert!(!report
+        .violations
+        .iter()
+        .any(|v| v.code == "DIR_SPEED_MISMATCH"));
+    let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn director_gate_accepts_real_project_yaml_samples() {
+    // Mẫu project.yaml thật trong gói Drive: bộ parse YAML mới không được từ chối chúng.
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../workspace/gemini-drive-pack");
+    let mut checked = 0;
+    for entry in walkdir::WalkDir::new(&root)
+        .into_iter()
+        .filter_map(Result::ok)
+        .filter(|e| e.file_name() == "project.yaml")
+    {
+        let dir = temp_test_dir(&format!("real_project_yaml_{checked}"));
+        fs::copy(entry.path(), dir.join("project.yaml")).expect("copy sample");
+        fs::write(
+            dir.join("director_plan.json"),
+            r#"{"lane":"creative","scenes":[{"lane":"creative","cues":[0]}]}"#,
+        )
+        .expect("write plan");
+
+        let report = run_director_gate(&dir, false);
+        assert!(
+            !report
+                .violations
+                .iter()
+                .any(|v| v.code == "DIR_PROJECT_YAML_SCHEMA"),
+            "{} rejected: {:?}",
+            entry.path().display(),
+            report.violations
+        );
+        let _ = fs::remove_dir_all(&dir);
+        checked += 1;
+    }
+    assert!(checked >= 1, "no project.yaml samples found under {root:?}");
+}

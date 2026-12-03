@@ -102,7 +102,7 @@ fn check_project_yaml(lesson_dir: &Path, violations: &mut Vec<GateViolation>) {
         return;
     };
 
-    let parsed: ProjectYaml = match serde_yml::from_str(strip_bom(&raw)) {
+    let parsed: ProjectYaml = match serde_saphyr::from_str(strip_bom(&raw)) {
         Ok(val) => val,
         Err(err) => {
             violations.push(GateViolation::error(
@@ -172,7 +172,7 @@ fn load_director_plan(lesson_dir: &Path) -> Result<(String, DirectorPlan), GateV
                 None,
             )
         })?;
-        let plan = serde_yml::from_str::<DirectorPlan>(strip_bom(&raw)).map_err(|err| {
+        let plan = serde_saphyr::from_str::<DirectorPlan>(strip_bom(&raw)).map_err(|err| {
             GateViolation::error(
                 "DIR_PLAN_SCHEMA",
                 Some("director_plan.yaml".to_string()),
@@ -235,7 +235,7 @@ pub fn run_director_gate(lesson_dir: &Path, strict: bool) -> GateReport {
                 if lane != "creative" {
                     violations.push(GateViolation::error(
                         "DIR_INVALID_LANE",
-                        Some(file_name.clone()),
+                        Some(file_name.clone()), // CLONE_REASON: GateViolation sở hữu tên file; file_name còn dùng cho các vi phạm sau
                         None,
                         None,
                         format!("Plan lane must be 'creative', found '{lane}'"),
@@ -250,7 +250,7 @@ pub fn run_director_gate(lesson_dir: &Path, strict: bool) -> GateReport {
                     if lane != "creative" {
                         violations.push(GateViolation::error(
                             "DIR_INVALID_LANE",
-                            Some(file_name.clone()),
+                            Some(file_name.clone()), // CLONE_REASON: GateViolation sở hữu tên file; file_name còn dùng cho các vi phạm sau
                             None,
                             None,
                             format!("Scene[{idx}] lane must be 'creative', found '{lane}'"),
@@ -268,7 +268,7 @@ pub fn run_director_gate(lesson_dir: &Path, strict: bool) -> GateReport {
                     if !covered_cues.contains(&cue_idx) {
                         violations.push(GateViolation::error(
                             "DIR_CUE_COVERAGE",
-                            Some(file_name.clone()),
+                            Some(file_name.clone()), // CLONE_REASON: GateViolation sở hữu tên file; file_name còn dùng cho các vi phạm sau
                             None,
                             None,
                             format!("Cue {cue_idx} is not covered by any scene"),

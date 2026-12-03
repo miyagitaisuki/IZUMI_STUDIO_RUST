@@ -39,6 +39,16 @@ pub struct SceneCacheEntry {
 }
 
 pub struct IzumiDb {
+    /// Một kết nối SQLite dùng chung.
+    ///
+    /// - Vì sao cần shared mutable state: `rusqlite::Connection` là `Send` nhưng không `Sync`;
+    ///   `Mutex` cho phép nhiều luồng dùng chung một kết nối (WAL + `BEGIN IMMEDIATE` lo phần
+    ///   ghi nhiều tiến trình).
+    /// - Vì sao không dùng channel: mọi lời gọi cần kết quả đồng bộ và lỗi cụ thể; thêm một luồng
+    ///   chủ sở hữu kết nối chỉ thêm một lớp mà vẫn phải tuần tự hóa.
+    /// - Nguy cơ deadlock: `std::sync::Mutex` không tái nhập. Closure đưa vào `write_tx` KHÔNG
+    ///   được gọi lại bất kỳ phương thức nào của `IzumiDb` (sẽ tự khóa chính mình). Không giữ
+    ///   guard qua `.await`; gọi từ async phải qua `spawn_blocking`.
     conn: Mutex<Connection>,
 }
 
@@ -124,7 +134,7 @@ impl IzumiDb {
             status: status.to_string(),
             payload_json: payload_json.map(ToString::to_string),
             error_msg: None,
-            created_at: now.clone(),
+            created_at: now.clone(), // CLONE_REASON: created_at và updated_at là hai trường String sở hữu riêng
             updated_at: now,
         };
         self.write_tx(|tx| {

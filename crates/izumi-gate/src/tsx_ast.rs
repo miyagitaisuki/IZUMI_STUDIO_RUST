@@ -46,6 +46,7 @@ fn furigana_regex() -> &'static Regex {
             r"[\u{4E00}-\u{9FFF}\u{3400}-\u{4DBF}々〆ヵヶ]",
             r"\{[\u{3040}-\u{309F}\u{30A0}-\u{30FF}ー]+\}"
         );
+        // expect: `pat` là hằng ghép từ literal; chỉ lỗi nếu sửa sai mẫu và test tsx_ast phủ hàm này.
         Regex::new(pat).expect("valid furigana regex")
     })
 }
@@ -100,7 +101,7 @@ impl<'src> TsxVisitor<'src> {
         let (line, col) = offset_to_line_col(self.source, offset);
         self.violations.push(GateViolation::error(
             code,
-            Some(self.file.clone()),
+            Some(self.file.clone()), // CLONE_REASON: GateViolation sở hữu tên file; self chỉ được mượn (&mut self)
             Some(line),
             Some(col),
             message,
