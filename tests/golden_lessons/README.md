@@ -10,10 +10,10 @@ Thư mục này lưu **dấu vân tay golden** (`plan.<stage>.json`, `_build_tim
 
 | # | Mã bài (`lesson_id`) | Vai trò kiểm thử | Lý do chọn | Trạng thái golden |
 | :-: | :--- | :--- | :--- | :-: |
-| 1 | `try-n2-48-52` | Bài thật có overlay | Bài sản xuất đầy đủ, kiểm tra overlay/timeline thực tế và cảnh nhiều lớp | `TODO` (chạy trên Windows) |
-| 2 | `try-n2-1-8` | Bài chuẩn `lane: creative` 50/50 | 40 cảnh (20 `custom_scene` / 20 `vislib`), 6 TSX trong `custom_scenes/`, có `handoff.json` | `TODO` (chạy trên Windows) |
-| 3 | `channel-intro-vn` | Micro-lesson (< 120s) | Thời lượng ~88.1s (`< 120s`), kích hoạt nhánh rẽ micro-lesson trong `4_build.py`, chạy nhanh khi lặp phát triển | `TODO` (chạy trên Windows) |
-| 4 | `biz-mail-ch4-2` | Bài có Short + Blender shot | Đã có Short thật (`profile: business_email`, `short_strategy: focus_zoom`); hiện chưa có bài nào có `blender_shots/` trên máy — cần gắn thêm 1 Blender shot mẫu hoặc đổi mã bài khi có bài Blender thật | `TODO` (chạy trên Windows) |
+| 1 | `try-n2-48-52` | Bài thật có overlay | Bài sản xuất đầy đủ, kiểm tra overlay/timeline thực tế và cảnh nhiều lớp | `PARTIAL` (có `plan.*.json` + `metrics.json`) |
+| 2 | `try-n2-1-8` | Bài chuẩn `lane: creative` 50/50 | 40 cảnh (20 `custom_scene` / 20 `vislib`), 6 TSX trong `custom_scenes/`, có `handoff.json` | `PARTIAL` (có `plan.*.json` + `metrics.json`) |
+| 3 | `channel-intro-vn` | Micro-lesson (< 120s) | Thời lượng ~88.1s (`< 120s`), kích hoạt nhánh rẽ micro-lesson trong `4_build.py`, chạy nhanh khi lặp phát triển | `PARTIAL` (có `metrics.json` partial) |
+| 4 | `short-blender-sample` | Bài có Short + Blender shot | Fixture tại `tests/golden_lessons/fixtures/short-blender-sample/` (`*.short.visuals.json` có cảnh `grammar` + `blender_shots/b0_office.json`), kiểm tra nhánh cắt Short (`_short_cue`) và cache/lease Blender shot (`_shot_key`) | `PARTIAL` (có `plan.*.json` từ fixture) |
 
 ## 2. Cấu trúc thư mục mỗi bài
 

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import shutil
 import subprocess
@@ -11,8 +12,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import capture_lesson_golden as clg  # noqa: E402
+_CLG_PATH = Path(__file__).resolve().parents[1] / "capture_lesson_golden.py"
+_CLG_SPEC = importlib.util.spec_from_file_location("capture_lesson_golden", _CLG_PATH)
+assert _CLG_SPEC and _CLG_SPEC.loader
+clg = importlib.util.module_from_spec(_CLG_SPEC)
+sys.modules["capture_lesson_golden"] = clg
+_CLG_SPEC.loader.exec_module(clg)
 
 
 class TestCanonicalJson(unittest.TestCase):

@@ -1,0 +1,181 @@
+{
+  "lesson": "try-n2-1-8",
+  "stage": "preview",
+  "level": "N5",
+  "micro_lesson": false,
+  "steps": [
+    {
+      "index": 1,
+      "label": "gate coder",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio-rust\\apps\\opencut\\pipeline\\3_gate_coder.py",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\make_visuals.py"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 2,
+      "label": "make_visuals",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\make_visuals.py"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 3,
+      "label": "tts",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\opencut_ptc.py",
+        "lesson",
+        "--out",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8",
+        "--name",
+        "try-n2-1-8",
+        "--title",
+        "TRY! N2 第{だい}1課{か}（1〜8）スタッフ募集{ぼしゅう}のお知{し}らせ",
+        "--level",
+        "N5",
+        "--script",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\try-n2-1-8.script.vi.txt",
+        "--visuals",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\try-n2-1-8.visuals.json",
+        "--karaoke",
+        "--stage",
+        "tts"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 4,
+      "label": "intro voice",
+      "cmd": [
+        "C:\\Users\\miyag\\.proto\\bin\\bun.EXE",
+        "run",
+        "scripts/speak.ts",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\try-n2-1-8.intro.json"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut\\apps\\intro",
+      "needs_gpu": false
+    },
+    {
+      "index": 5,
+      "label": "intro render",
+      "cmd": [
+        "C:\\Users\\miyag\\.proto\\bin\\bun.EXE",
+        "run",
+        "scripts/render.ts",
+        "scenes/try-n2-1-8.intro.props.json",
+        "-o",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\try-n2-1-8.intro.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut\\apps\\intro",
+      "needs_gpu": true
+    },
+    {
+      "index": 6,
+      "label": "outro voice",
+      "cmd": [
+        "C:\\Users\\miyag\\.proto\\bin\\bun.EXE",
+        "run",
+        "scripts/speak.ts",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\try-n2-1-8.outro.json"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut\\apps\\intro",
+      "needs_gpu": false
+    },
+    {
+      "index": 7,
+      "label": "outro render",
+      "cmd": [
+        "C:\\Users\\miyag\\.proto\\bin\\bun.EXE",
+        "run",
+        "scripts/render.ts",
+        "scenes/try-n2-1-8.outro.props.json",
+        "-o",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\try-n2-1-8.outro.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut\\apps\\intro",
+      "needs_gpu": true
+    },
+    {
+      "index": 8,
+      "label": "brand intro",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\brand_intro.py",
+        "concat",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\try-n2-1-8.intro.mp4",
+        "-o",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\try-n2-1-8.brand-intro.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 9,
+      "label": "scenes",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\opencut_ptc.py",
+        "lesson",
+        "--out",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8",
+        "--name",
+        "try-n2-1-8",
+        "--title",
+        "TRY! N2 第{だい}1課{か}（1〜8）スタッフ募集{ぼしゅう}のお知{し}らせ",
+        "--level",
+        "N5",
+        "--script",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\try-n2-1-8.script.vi.txt",
+        "--visuals",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\try-n2-1-8.visuals.json",
+        "--karaoke",
+        "--intro",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\try-n2-1-8.brand-intro.mp4",
+        "--outro",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\try-n2-1-8.outro.mp4",
+        "--stage",
+        "scenes"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 10,
+      "label": "dom audit",
+      "cmd": [
+        "node",
+        "scripts/lesson.ts",
+        "check",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\try-n2-1-8.visuals.json",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\try-n2-1-8.project.json",
+        "--audit-mode"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut\\apps\\intro",
+      "needs_gpu": false
+    },
+    {
+      "index": 11,
+      "label": "preview",
+      "cmd": [
+        "node",
+        "scripts/lesson.ts",
+        "preview",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\try-n2-1-8.visuals.json",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\try-n2-1-8.project.json",
+        "--sample",
+        "-o",
+        "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-1-8\\_preview"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut\\apps\\intro",
+      "needs_gpu": true
+    }
+  ]
+}

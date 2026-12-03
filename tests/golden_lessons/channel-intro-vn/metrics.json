@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "lesson_id": "channel-intro-vn",
+  "captured_at_utc": "2026-12-03T08:13:49Z",
+  "json_hashes": {
+    "visuals": null,
+    "project": {
+      "file": "channel-intro-vn.project.json",
+      "sha256": "1f3e81975e4ef8ba9c5cc7d4e2855274216e8413524b31e5103153770467eaf2",
+      "canonical_bytes": 5508
+    },
+    "markers": {
+      "file": "channel-intro-vn.markers.json",
+      "sha256": "5ba2c744aef219d51ae0dc87ea1b38530767f601ea55a9ac3afae610df608872",
+      "canonical_bytes": 455
+    }
+  },
+  "media": null,
+  "loudness": null,
+  "frame_samples": [],
+  "lesson_qc": null,
+  "missing_optional": [
+    "visuals",
+    "video",
+    "qc_report"
+  ]
+}

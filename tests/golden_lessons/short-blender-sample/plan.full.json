@@ -1,0 +1,354 @@
+{
+  "lesson": "short-blender-sample",
+  "stage": "all",
+  "level": "N5",
+  "micro_lesson": false,
+  "steps": [
+    {
+      "index": 1,
+      "label": "gate coder",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio-rust\\apps\\opencut\\pipeline\\3_gate_coder.py",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\make_visuals.py"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 2,
+      "label": "blender b0_office",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio-rust\\packages\\izumi_blender\\cli.py",
+        "shot",
+        "--spec",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\blender_shots\\b0_office.json",
+        "--out",
+        "D:\\AI\\izumi-studio-rust\\apps\\opencut\\apps\\intro\\public\\blender-shots\\short-blender-sample\\b0_office.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": true
+    },
+    {
+      "index": 3,
+      "label": "make_visuals",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\make_visuals.py"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 4,
+      "label": "tts",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\opencut_ptc.py",
+        "lesson",
+        "--out",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample",
+        "--name",
+        "short-blender-sample",
+        "--title",
+        "short-blender-sample",
+        "--level",
+        "N5",
+        "--script",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.script.vi.txt",
+        "--visuals",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.visuals.json",
+        "--karaoke",
+        "--stage",
+        "tts"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 5,
+      "label": "intro voice",
+      "cmd": [
+        "C:\\Users\\miyag\\.proto\\bin\\bun.EXE",
+        "run",
+        "scripts/speak.ts",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.intro.json"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut\\apps\\intro",
+      "needs_gpu": false
+    },
+    {
+      "index": 6,
+      "label": "intro render",
+      "cmd": [
+        "C:\\Users\\miyag\\.proto\\bin\\bun.EXE",
+        "run",
+        "scripts/render.ts",
+        "scenes/short-blender-sample.intro.props.json",
+        "-o",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.intro.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut\\apps\\intro",
+      "needs_gpu": true
+    },
+    {
+      "index": 7,
+      "label": "outro voice",
+      "cmd": [
+        "C:\\Users\\miyag\\.proto\\bin\\bun.EXE",
+        "run",
+        "scripts/speak.ts",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.outro.json"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut\\apps\\intro",
+      "needs_gpu": false
+    },
+    {
+      "index": 8,
+      "label": "outro render",
+      "cmd": [
+        "C:\\Users\\miyag\\.proto\\bin\\bun.EXE",
+        "run",
+        "scripts/render.ts",
+        "scenes/short-blender-sample.outro.props.json",
+        "-o",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.outro.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut\\apps\\intro",
+      "needs_gpu": true
+    },
+    {
+      "index": 9,
+      "label": "brand intro",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\brand_intro.py",
+        "concat",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.intro.mp4",
+        "-o",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.brand-intro.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 10,
+      "label": "scenes",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\opencut_ptc.py",
+        "lesson",
+        "--out",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample",
+        "--name",
+        "short-blender-sample",
+        "--title",
+        "short-blender-sample",
+        "--level",
+        "N5",
+        "--script",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.script.vi.txt",
+        "--visuals",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.visuals.json",
+        "--karaoke",
+        "--intro",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.brand-intro.mp4",
+        "--outro",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.outro.mp4",
+        "--stage",
+        "scenes"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 11,
+      "label": "dom audit",
+      "cmd": [
+        "node",
+        "scripts/lesson.ts",
+        "check",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.visuals.json",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.project.json",
+        "--audit-mode"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut\\apps\\intro",
+      "needs_gpu": false
+    },
+    {
+      "index": 12,
+      "label": "preview",
+      "cmd": [
+        "node",
+        "scripts/lesson.ts",
+        "preview",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.visuals.json",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.project.json",
+        "--sample",
+        "-o",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\_preview"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut\\apps\\intro",
+      "needs_gpu": true
+    },
+    {
+      "index": 13,
+      "label": "render",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\opencut_ptc.py",
+        "lesson",
+        "--out",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample",
+        "--name",
+        "short-blender-sample",
+        "--title",
+        "short-blender-sample",
+        "--level",
+        "N5",
+        "--script",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.script.vi.txt",
+        "--visuals",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.visuals.json",
+        "--karaoke",
+        "--intro",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.brand-intro.mp4",
+        "--outro",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.outro.mp4",
+        "--render",
+        "--scene-cache"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": true
+    },
+    {
+      "index": 14,
+      "label": "mix",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\lesson_audio.py",
+        "mix",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.mp4",
+        "--mood",
+        "long",
+        "--bgm-delay",
+        "6",
+        "--markers",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.markers.json",
+        "--ink-events",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.ink-events.json",
+        "--sfx-events",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.sfx-events.json",
+        "-o",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.mixed.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 15,
+      "label": "corner logo",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\brand_intro.py",
+        "apply",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.mixed.mp4",
+        "-o",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.final.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 16,
+      "label": "qc video",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\lesson_qc.py",
+        "video",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.final.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 17,
+      "label": "thumbnail",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\opencut_ptc.py",
+        "thumbnail",
+        "--out",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample",
+        "--name",
+        "short-blender-sample",
+        "--title",
+        "short-blender-sample"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 18,
+      "label": "short render",
+      "cmd": [
+        "node",
+        "scripts/lesson.ts",
+        "short",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.short.visuals.json",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.project.json",
+        "--grammar",
+        "1",
+        "-o",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.short.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut\\apps\\intro",
+      "needs_gpu": true
+    },
+    {
+      "index": 19,
+      "label": "short mix",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\lesson_audio.py",
+        "mix",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.short.mp4",
+        "--mood",
+        "shorts",
+        "-o",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.short.mixed.mp4"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 20,
+      "label": "short logo",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\brand_intro.py",
+        "apply",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.short.mixed.mp4",
+        "-o",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.short.final.mp4",
+        "--short"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": false
+    },
+    {
+      "index": 21,
+      "label": "short qc",
+      "cmd": [
+        "C:\\Python315\\python.exe",
+        "D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\lesson_qc.py",
+        "video",
+        "D:\\AI\\izumi-studio-rust\\tests\\golden_lessons\\fixtures\\short-blender-sample\\short-blender-sample.short.final.mp4",
+        "--short"
+      ],
+      "cwd": "D:\\AI\\izumi-studio-rust\\apps\\opencut",
+      "needs_gpu": false
+    }
+  ]
+}

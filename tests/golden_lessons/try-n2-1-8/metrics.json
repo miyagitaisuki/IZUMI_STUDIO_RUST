@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "lesson_id": "try-n2-1-8",
+  "captured_at_utc": "2026-12-03T08:13:41Z",
+  "json_hashes": {
+    "visuals": {
+      "file": "try-n2-1-8.visuals.json",
+      "sha256": "5d38fb9d598f8039555f7e2f81ce6b25cbf10327144605a17050ff0364ee476b",
+      "canonical_bytes": 101457
+    },
+    "project": {
+      "file": "try-n2-1-8.project.json",
+      "sha256": "f495ea7224a1aa6d50a0992094f621c1da61cb67d7fe55935c459d9c22af0cf4",
+      "canonical_bytes": 69370
+    },
+    "markers": {
+      "file": "try-n2-1-8.markers.json",
+      "sha256": "7ec8b9a7874bab5ab527226ce0cc6f75f910d3a002ee6e685422b582971995f9",
+      "canonical_bytes": 1306
+    }
+  },
+  "media": {
+    "file": "try-n2-1-8.mp4",
+    "duration_sec": 1482.233333,
+    "fps": 30.0,
+    "nb_frames": 44467,
+    "width": 1920,
+    "height": 1080,
+    "video_codec": "h264",
+    "has_audio": true,
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000
+  },
+  "loudness": {
+    "integrated_lufs": -16.0,
+    "lra_lu": 5.7,
+    "true_peak_dbtp": -1.5
+  },
+  "frame_samples": [
+    {
+      "percent": 10,
+      "timestamp_sec": 148.223,
+      "sha256_rgb24": "ac4feac33877af8ebe080ce0c5d8bf6de7da4b6b53c15de45abe1603e08012c7",
+      "bytes": 6220800
+    },
+    {
+      "percent": 50,
+      "timestamp_sec": 741.117,
+      "sha256_rgb24": "985b3cd71bcb05eddfb45927e81f4ec7690cc280f01a298c9e5eddb0c5412699",
+      "bytes": 6220800
+    },
+    {
+      "percent": 90,
+      "timestamp_sec": 1334.01,
+      "sha256_rgb24": "5677bdf06b207c2761fda0d9132e9eb42e0e290b05341ac38cb78a96f55c72fd",
+      "bytes": 6220800
+    }
+  ],
+  "lesson_qc": null,
+  "missing_optional": [
+    "qc_report"
+  ]
+}

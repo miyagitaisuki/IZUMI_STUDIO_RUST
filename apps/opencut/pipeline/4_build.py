@@ -602,6 +602,42 @@ def _resolve_from_step(steps: list[tuple[str, list[str], Path]], from_step: str)
     return None
 
 
+def _build_plan_payload(lesson: Path, stage: str, title: str | None, level: str) -> dict:
+    """Sinh cấu trúc JSON danh sách bước để đối chiếu golden (mục 0.2)."""
+    steps_meta = _build_steps_meta(lesson, stage, title, level)
+    return {
+        "lesson": lesson.name,
+        "stage": stage,
+        "level": level,
+        "micro_lesson": _is_micro_lesson(lesson),
+        "steps": [
+            {
+                "index": idx,
+                "label": label,
+                "cmd": cmd,
+                "cwd": str(cwd),
+                "needs_gpu": needs_gpu,
+            }
+            for idx, (label, cmd, cwd, needs_gpu) in enumerate(steps_meta, start=1)
+        ],
+    }
+
+
+def _write_build_timing(lesson: Path, stage: str, level: str,
+                        step_timings: list[dict], total_elapsed_s: float) -> Path:
+    """Ghi baseline thời gian từng bước vào `<bai>/_build_timing.json` (mục 0.3)."""
+    out = lesson / "_build_timing.json"
+    payload = {
+        "lesson": lesson.name,
+        "stage": stage,
+        "level": level,
+        "total_elapsed_s": round(total_elapsed_s, 3),
+        "steps": step_timings,
+    }
+    out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("lesson_dir", type=Path)
@@ -609,6 +645,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--title")
     parser.add_argument("--level", default="N5")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--plan-json", action="store_true",
+                        help="In danh sách bước (label, cmd, cwd, needs_gpu) thành JSON rồi thoát, không chạy")
     parser.add_argument("--from", dest="from_step", default="",
                         help="Bắt đầu chạy lại từ tên bước chỉ định (cổng 3 luôn tự chạy đầu tiên; xem bằng --list-steps)")
     parser.add_argument("--list-steps", action="store_true",
@@ -621,6 +659,11 @@ def main(argv: list[str] | None = None) -> int:
     if not (lesson / "make_visuals.py").is_file():
         print(f"[4_build] thiếu {lesson / 'make_visuals.py'} (vai coder viết trước)", file=sys.stderr)
         return 2
+
+    if args.plan_json:
+        print(json.dumps(_build_plan_payload(lesson, args.stage, args.title, args.level),
+                         ensure_ascii=False, indent=2))
+        return 0
 
     initial_steps = build_steps(lesson, args.stage, args.title, args.level)
     if args.list_steps:
@@ -656,6 +699,8 @@ def main(argv: list[str] | None = None) -> int:
     # Cổng 3 (gate coder, index 0) luôn chạy đầu tiên kể cả khi dùng --from để không đi vòng qua cổng.
     ran_gate_for_from = start_idx == 0
     done = 0 if not ran_gate_for_from else start_idx
+    build_t0 = time.perf_counter()
+    step_timings: list[dict] = []
     try:
         while True:
             steps_meta = _build_steps_meta(lesson, args.stage, args.title, args.level)
@@ -670,19 +715,36 @@ def main(argv: list[str] | None = None) -> int:
                         return 2
                     print(f"[4_build] Aoi Preview QC PASS ({len(rep['checked_images'])} ảnh)", flush=True)
                 return 0
-            label, command, cwd, _ = steps_meta[done]
+            label, command, cwd, step_needs_gpu = steps_meta[done]
             command = command if args.dry_run else _existing_only(command)
             print(f"[4_build] {done + 1}. {label}: {subprocess.list2cmdline(command)}", flush=True)
             spec = lesson / "blender_shots" / f"{label.removeprefix('blender ')}.json"
             is_shot = label.startswith("blender ")
             if not args.dry_run and is_shot and _shot_is_current(lesson, spec):
                 print(f"[4_build] bỏ qua '{label}': file mô tả không đổi", flush=True)
+                step_timings.append({
+                    "index": done + 1,
+                    "label": label,
+                    "needs_gpu": step_needs_gpu,
+                    "skipped": True,
+                    "exit_code": 0,
+                    "elapsed_s": 0.0,
+                })
             elif not args.dry_run:
                 if is_shot:
                     _shot_output(lesson, spec).parent.mkdir(parents=True, exist_ok=True)
                 step_env = os.environ.copy()
                 step_env.setdefault("IZUMI_GPU_LEASE_OWNER", "render")
+                step_t0 = time.perf_counter()
                 code = _run_step_with_timeout(command, cwd=cwd, env=step_env, timeout_s=_step_timeout_s(label))
+                step_timings.append({
+                    "index": done + 1,
+                    "label": label,
+                    "needs_gpu": step_needs_gpu,
+                    "skipped": False,
+                    "exit_code": code,
+                    "elapsed_s": round(time.perf_counter() - step_t0, 3),
+                })
                 if code:
                     print(f"[4_build] bước '{label}' lỗi (exit {code}), dừng.", file=sys.stderr)
                     return code
@@ -699,6 +761,8 @@ def main(argv: list[str] | None = None) -> int:
                     _release_gpu_lease_after_render(True)
                     lease_held = False
     finally:
+        if not args.dry_run and step_timings:
+            _write_build_timing(lesson, args.stage, args.level, step_timings, time.perf_counter() - build_t0)
         if lease_held:
             _release_gpu_lease_after_render(True)
 
