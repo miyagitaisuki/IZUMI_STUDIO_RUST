@@ -257,7 +257,7 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 
 | Chặng | Mục | Trạng thái | Commit / PR | Ghi chú |
 |---|---|---|---|---|
-| 0 | 0.1–0.5 | Đang làm | | Đã có `tests/golden_lessons/README.md` (4 bài: `try-n2-48-52`, `try-n2-1-8`, `channel-intro-vn`, `biz-mail-ch4-2`) và `tools/capture_lesson_golden.py` (5/5 test OK); còn 0.2, 0.3, 0.5 và chạy capture trên Windows |
+| 0 | 0.1–0.5 | Đang làm | `4ae4ef4` | Đã có `tests/golden_lessons/README.md` (4 bài: `try-n2-48-52`, `try-n2-1-8`, `channel-intro-vn`, `biz-mail-ch4-2`) và `tools/capture_lesson_golden.py` (5/5 test OK); còn 0.2, 0.3, 0.5 và chạy capture trên Windows |
 | 0 | 0.6 (parity Coder, `project.yaml`) | Chưa bắt đầu | | Chuyển Nagi làm tiếp |
-| 0 | 0.7 (gói CI) | Đang làm | | Đã có `deny.toml` + `check_rust_arch.py` (8/8 crate OK, 5/5 test OK); còn gộp `rust.yml` vào `ci.yml` |
+| 0 | 0.7 (gói CI) | Đang làm | `4ae4ef4` | Đã có `deny.toml` + `check_rust_arch.py` (8/8 crate OK, 5/5 test OK); còn gộp `rust.yml` vào `ci.yml` |
 | 1–8 | | Chưa bắt đầu | | |
