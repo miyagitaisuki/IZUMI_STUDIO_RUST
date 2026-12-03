@@ -1,0 +1,12 @@
+{
+  "scenes": [
+    {
+      "kind": "vislib",
+      "overlay": "camera_viewfinder"
+    },
+    {
+      "kind": "custom_scene",
+      "overlay": "striped_iris_wipe"
+    }
+  ]
+}

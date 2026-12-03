@@ -395,3 +395,165 @@ fn storyboard_with_zero_scenes_is_reported_not_silently_passed() {
     assert!(!report.passed, "got: {:?}", report.violations);
     let _ = fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn director_gate_inherits_level_n2_from_project_yaml_for_storyboard() {
+    let dir = temp_test_dir("sb_inherit_n2");
+    fs::write(
+        dir.join("project.yaml"),
+        "lesson: try-n2-demo\nprofile: grammar\nlevel: N2\nresolution:\n  width: 1920\n  height: 1080\n",
+    )
+    .expect("write project.yaml");
+    fs::write(
+        dir.join("storyboard.json"),
+        serde_json::json!({
+            "lesson_id": "try-n2-demo",
+            "scenes": [
+                {
+                    "scene_id": "s00",
+                    "background": "bg",
+                    "main_component": "title_card",
+                    "overlay": ["dust_particles"],
+                    "anchor": "u00"
+                },
+                {
+                    "scene_id": "s01",
+                    "background": "bg",
+                    "main_component": "cards",
+                    "overlay": ["dust_particles"],
+                    "anchor": "u01",
+                    "text_lines": ["日本語の勉強を続ける"]
+                }
+            ]
+        })
+        .to_string(),
+    )
+    .expect("write storyboard.json");
+
+    let report = run_director_gate(&dir, false);
+    assert!(
+        report.passed,
+        "expected pass with inherited N2, got: {:?}",
+        report.violations
+    );
+    let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn director_gate_storyboard_level_overrides_project_yaml() {
+    let dir = temp_test_dir("sb_override_level");
+    fs::write(dir.join("project.yaml"), "level: N2\nprofile: grammar\n")
+        .expect("write project.yaml");
+    fs::write(
+        dir.join("storyboard.json"),
+        serde_json::json!({
+            "lesson_id": "override-demo",
+            "level": "N5",
+            "scenes": [
+                {
+                    "scene_id": "s00",
+                    "background": "bg",
+                    "main_component": "title_card",
+                    "overlay": ["dust_particles"],
+                    "anchor": "u00"
+                },
+                {
+                    "scene_id": "s01",
+                    "background": "bg",
+                    "main_component": "cards",
+                    "overlay": ["dust_particles"],
+                    "anchor": "u01",
+                    "text_lines": ["日本語"]
+                }
+            ]
+        })
+        .to_string(),
+    )
+    .expect("write storyboard.json");
+
+    let report = run_director_gate(&dir, false);
+    assert!(!report.passed);
+    assert!(report
+        .violations
+        .iter()
+        .any(|v| v.code == "DIR_SB_FURIGANA"));
+    let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn director_gate_inherits_invalid_aspect_from_project_yaml() {
+    let dir = temp_test_dir("sb_bad_aspect");
+    fs::write(dir.join("project.yaml"), "level: N2\naspect: \"4:3\"\n")
+        .expect("write project.yaml");
+    fs::write(
+        dir.join("storyboard.json"),
+        serde_json::json!({
+            "lesson_id": "bad-aspect",
+            "scenes": [
+                {
+                    "scene_id": "s00",
+                    "background": "bg",
+                    "main_component": "title_card",
+                    "overlay": ["dust_particles"],
+                    "anchor": "u00"
+                },
+                {
+                    "scene_id": "s01",
+                    "background": "bg",
+                    "main_component": "cards",
+                    "overlay": ["dust_particles"],
+                    "anchor": "u01"
+                }
+            ]
+        })
+        .to_string(),
+    )
+    .expect("write storyboard.json");
+
+    let report = run_director_gate(&dir, false);
+    assert!(!report.passed);
+    assert!(report.violations.iter().any(|v| v.code == "DIR_SB_FIELD"));
+    let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn director_gate_infers_aspect_from_project_yaml_resolution() {
+    let dir = temp_test_dir("sb_infer_aspect");
+    fs::write(
+        dir.join("project.yaml"),
+        "level: N2\nresolution:\n  width: 1080\n  height: 1920\n",
+    )
+    .expect("write project.yaml");
+    fs::write(
+        dir.join("storyboard.json"),
+        serde_json::json!({
+            "lesson_id": "short-vertical",
+            "scenes": [
+                {
+                    "scene_id": "s00",
+                    "background": "bg",
+                    "main_component": "title_card",
+                    "overlay": ["dust_particles"],
+                    "anchor": "u00"
+                },
+                {
+                    "scene_id": "s01",
+                    "background": "bg",
+                    "main_component": "cards",
+                    "overlay": ["dust_particles"],
+                    "anchor": "u01"
+                }
+            ]
+        })
+        .to_string(),
+    )
+    .expect("write storyboard.json");
+
+    let report = run_director_gate(&dir, false);
+    assert!(
+        report.passed,
+        "expected pass with inferred 9:16, got: {:?}",
+        report.violations
+    );
+    let _ = fs::remove_dir_all(&dir);
+}

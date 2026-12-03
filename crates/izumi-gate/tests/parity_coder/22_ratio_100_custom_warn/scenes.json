@@ -1,0 +1,12 @@
+{
+  "scenes": [
+    {
+      "kind": "custom_scene",
+      "overlay": "dust_particles"
+    },
+    {
+      "kind": "custom_scene",
+      "overlay": "god_ray"
+    }
+  ]
+}

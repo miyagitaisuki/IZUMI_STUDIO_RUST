@@ -1,0 +1,12 @@
+{
+  "scenes": [
+    {
+      "kind": "vislib",
+      "overlay": "sparkle_dust"
+    },
+    {
+      "kind": "custom_scene",
+      "overlay": "dust_particles"
+    }
+  ]
+}

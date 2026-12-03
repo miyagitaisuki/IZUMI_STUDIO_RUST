@@ -1,10 +1,13 @@
-name: Izumi Studio Rust CI Guardrails
+name: Izumi Studio Rust CI
 
 on:
   push:
     branches: ["main"]
   # Không giới hạn nhánh đích: PR xếp chồng (base không phải main) cũng phải qua guardrails.
   pull_request:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -16,7 +19,7 @@ env:
 
 jobs:
   core-guardrails:
-    name: Core Workspace (fmt, clippy, guardrails, test, ts-rs)
+    name: Core Workspace (fmt, clippy, guardrails, arch, test, doc, ts-rs)
     runs-on: windows-latest
     steps:
       - name: Checkout repository
@@ -24,21 +27,21 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup Rust toolchain (from rust-toolchain.toml)
-        uses: dtolnay/rust-toolchain@stable
+      - name: Setup Rust toolchain (pinned 1.98.1)
+        uses: dtolnay/rust-toolchain@1.98.1
         with:
           components: rustfmt, clippy
 
       - name: Cache Cargo dependencies
         uses: Swatinem/rust-cache@v2
 
-      - name: "[1/6] Check rustfmt"
+      - name: "[1/8] Check rustfmt"
         run: cargo fmt --all -- --check
 
-      - name: "[2/6] Clippy workspace (all targets, -D warnings)"
+      - name: "[2/8] Clippy workspace (all targets, -D warnings)"
         run: cargo clippy --workspace --all-targets -- -D warnings
 
-      - name: "[2b/6] Strict unwrap/panic/todo/unimplemented guardrail on production code (lib & bins)"
+      - name: "[3/8] Strict unwrap/panic/todo/unimplemented guardrail on production code (lib & bins)"
         run: >
           cargo clippy --workspace --lib --bins --
           -D warnings
@@ -47,45 +50,83 @@ jobs:
           -D clippy::todo
           -D clippy::unimplemented
 
-      - name: "[3/6] Senior Rust policy guardrails (SAFETY, CLONE_REASON, README PR rule)"
+      - name: "[4/8] Senior Rust policy guardrails (SAFETY, CLONE_REASON, README PR rule)"
         shell: pwsh
         run: |
           $isPr = "${{ github.event_name }}" -eq "pull_request"
           $baseRef = if ("${{ github.base_ref }}") { "${{ github.base_ref }}" } else { "main" }
           & .github/scripts/check_rust_guardrails.ps1 -IsPullRequest:$isPr -BaseRef $baseRef
 
-      - name: "[4/6] Run workspace tests"
-        run: cargo test --workspace
-
-      - name: "[5/6] Verify ts-rs TypeScript export contract"
+      - name: "[5/8] Verify Rust workspace architecture layering (cargo metadata)"
         shell: pwsh
         run: |
-          Remove-Item -Recurse -Force -ErrorAction SilentlyContinue "target/ci-ts"
-          cargo run -p izumi-cli -- pipeline export-ts target/ci-ts
-          if ($LASTEXITCODE -ne 0) {
-            exit $LASTEXITCODE
-          }
-          if (-not (Test-Path "target/ci-ts/SceneBundle.ts")) {
-            Write-Error "ts-rs failed to generate target/ci-ts/SceneBundle.ts"
-            exit 1
+          python .github/scripts/check_rust_arch.py
+
+      - name: "[6/8] Run workspace tests"
+        run: cargo test --workspace
+
+      - name: "[7/8] Build documentation (RUSTDOCFLAGS=-D warnings)"
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --workspace --no-deps
+
+      - name: "[8/8] Verify ts-rs TypeScript bindings contract"
+        shell: pwsh
+        run: |
+          $genDir = "apps/opencut/apps/intro/src/types/generated"
+          if (Test-Path $genDir) {
+            cargo run -p izumi-cli -- pipeline export-ts $genDir
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            git diff --exit-code -- $genDir
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $untracked = git status --porcelain -- $genDir
+            if ($untracked) {
+              Write-Error "Generated TypeScript bindings have uncommitted changes:`n$untracked"
+              exit 1
+            }
+          } else {
+            Remove-Item -Recurse -Force -ErrorAction SilentlyContinue "target/ci-ts"
+            cargo run -p izumi-cli -- pipeline export-ts target/ci-ts
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            if (-not (Test-Path "target/ci-ts/SceneBundle.ts")) {
+              Write-Error "ts-rs failed to generate target/ci-ts/SceneBundle.ts"
+              exit 1
+            }
           }
 
   tauri-ui-check:
-    name: "[6/6] Tauri v2 Desktop UI check & test"
+    name: Tauri v2 Desktop UI (check & test)
     runs-on: windows-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
-      - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+      - name: Setup Rust toolchain (pinned 1.98.1)
+        uses: dtolnay/rust-toolchain@1.98.1
 
       - name: Cache Tauri Cargo dependencies
         uses: Swatinem/rust-cache@v2
         with:
-          workspaces: apps/izumi-ui/src-tauri
+          workspaces: "apps/izumi-ui/src-tauri -> target"
 
-      - name: Check & test apps/izumi-ui
-        run: |
-          cargo check --manifest-path apps/izumi-ui/src-tauri/Cargo.toml
-          cargo test --manifest-path apps/izumi-ui/src-tauri/Cargo.toml
+      - name: Check Tauri app
+        run: cargo check --manifest-path apps/izumi-ui/src-tauri/Cargo.toml
+
+      - name: Test Tauri app
+        run: cargo test --manifest-path apps/izumi-ui/src-tauri/Cargo.toml
+
+  cargo-deny:
+    name: Cargo Deny (licenses, bans, sources, advisories)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Check dependencies with cargo-deny
+        uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check

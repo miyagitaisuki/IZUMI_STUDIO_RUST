@@ -1,0 +1,190 @@
+{
+  "01_valid_balanced_50_50": {
+    "ok": true,
+    "strict_ok": true,
+    "expected_codes": [],
+    "description": "Balanced 50/50 scenes.json + matching SHA256 + clean TSX with RubyText"
+  },
+  "02_valid_bare_kit_imports": {
+    "ok": true,
+    "strict_ok": true,
+    "expected_codes": [],
+    "description": "Bare allowlisted imports: custom-kit, sketch-kit, CustomSceneShell"
+  },
+  "03_valid_relative_helper_import": {
+    "ok": true,
+    "strict_ok": true,
+    "expected_codes": [],
+    "description": "Local relative ./helper import without parent traversal"
+  },
+  "04_valid_parse_ruby_helper": {
+    "ok": true,
+    "strict_ok": true,
+    "expected_codes": [],
+    "description": "Raw furigana string inside parseRuby() call is allowed"
+  },
+  "05_valid_py_mode_balanced": {
+    "ok": true,
+    "strict_ok": true,
+    "expected_codes": [],
+    "description": "Transitional make_visuals.py static scan: 50/50 ratio + valid overlay + matching hash"
+  },
+  "06_valid_bom_crlf_hash": {
+    "ok": true,
+    "strict_ok": true,
+    "expected_codes": [],
+    "description": "UTF-8 BOM + CRLF in script file normalizes to identical SHA256"
+  },
+  "07_import_node_fs": {
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_UNSAFE_IMPORT"
+    ],
+    "description": "Forbidden node:fs import"
+  },
+  "08_import_external_pkg": {
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_UNSAFE_IMPORT"
+    ],
+    "description": "Forbidden third-party package import (axios)"
+  },
+  "09_import_parent_traversal": {
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_UNSAFE_IMPORT"
+    ],
+    "description": "Forbidden parent directory traversal import"
+  },
+  "10_export_from_unsafe": {
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_UNSAFE_IMPORT"
+    ],
+    "description": "Forbidden re-export from node:path"
+  },
+  "11_export_all_unsafe": {
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_UNSAFE_IMPORT"
+    ],
+    "description": "Forbidden export * from external package"
+  },
+  "12_dynamic_import": {
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_DYNAMIC_IMPORT"
+    ],
+    "description": "Forbidden dynamic import() expression"
+  },
+  "13_cjs_require": {
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_UNSAFE_REQUIRE"
+    ],
+    "description": "Forbidden CommonJS require()"
+  },
+  "14_unsafe_eval_and_fetch": {
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_UNSAFE_API"
+    ],
+    "description": "Forbidden eval() and fetch() identifiers"
+  },
+  "15_unsafe_global_prop": {
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_UNSAFE_API"
+    ],
+    "description": "Forbidden window.open and globalThis['eval'] access"
+  },
+  "16_unsafe_dangerously_set_html": {
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_UNSAFE_API"
+    ],
+    "description": "Forbidden JSX dangerouslySetInnerHTML attribute"
+  },
+  "17_raw_furigana_jsx_text": {
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_RAW_FURIGANA"
+    ],
+    "description": "Raw furigana leaked into JSX without RubyText"
+  },
+  "18_tsx_syntax_error": {
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_TSX_SYNTAX"
+    ],
+    "description": "Malformed TSX reports CODER_TSX_SYNTAX without panicking"
+  },
+  "19_hash_mismatch_manifest": {
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_HASH_MISMATCH"
+    ],
+    "description": "scenes.json expected_script_hash does not match script file"
+  },
+  "20_hash_script_missing": {
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_SCRIPT_MISSING"
+    ],
+    "description": "scenes.json references non-existent script_file"
+  },
+  "21_hash_unsafe_script_path": {
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_UNSAFE_PATH"
+    ],
+    "description": "scenes.json script_file attempts path traversal with '..'"
+  },
+  "22_ratio_100_custom_warn": {
+    "ok": true,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_BALANCE_RATIO"
+    ],
+    "description": "100% custom_scene triggers CODER_BALANCE_RATIO warning (passes non-strict, fails strict)"
+  },
+  "23_ratio_0_custom_warn": {
+    "ok": true,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_BALANCE_RATIO"
+    ],
+    "description": "0% custom_scene (100% vislib) triggers CODER_BALANCE_RATIO warning"
+  },
+  "24_invalid_overlay_manifest": {
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_INVALID_OVERLAY"
+    ],
+    "description": "Unknown overlay preset rejected in scenes.json"
+  },
+  "25_empty_lesson_dir": {
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_EMPTY_SCENES"
+    ],
+    "description": "Empty lesson directory returns CODER_EMPTY_SCENES without NaN"
+  }
+}

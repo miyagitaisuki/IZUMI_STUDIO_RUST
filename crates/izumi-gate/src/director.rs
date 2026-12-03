@@ -7,13 +7,26 @@ use serde::Deserialize;
 
 use crate::hash::strip_bom;
 use crate::report::{GateMetrics, GateReport, GateViolation};
-use crate::storyboard::{load_accent_names, looks_like_storyboard, validate_storyboard_text};
+use crate::storyboard::{
+    load_accent_names, looks_like_storyboard, validate_storyboard_text_with_defaults,
+    ProjectDefaults,
+};
+
+#[derive(Debug, Deserialize)]
+struct ProjectResolution {
+    width: Option<u32>,
+    height: Option<u32>,
+}
 
 #[derive(Debug, Deserialize)]
 struct ProjectYaml {
     series: Option<String>,
     aivis_speed: Option<f64>,
     speed_scale: Option<f64>,
+    level: Option<String>,
+    profile: Option<String>,
+    aspect: Option<String>,
+    resolution: Option<ProjectResolution>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -45,6 +58,18 @@ struct DirectorPlan {
     scenes: Vec<DirectorScene>,
     #[serde(default)]
     shorts: Vec<ShortSpec>,
+}
+
+fn infer_aspect_from_resolution(res: &ProjectResolution) -> Option<String> {
+    let (w, h) = (res.width?, res.height?);
+    if w == 0 || h == 0 {
+        return None;
+    }
+    if w < h {
+        Some("9:16".to_string())
+    } else {
+        Some("16:9".to_string())
+    }
 }
 
 pub fn validate_short_order(short: &ShortSpec, index: usize, file: &str) -> Vec<GateViolation> {
@@ -85,10 +110,13 @@ pub fn validate_short_order(short: &ShortSpec, index: usize, file: &str) -> Vec<
     violations
 }
 
-fn check_project_yaml(lesson_dir: &Path, violations: &mut Vec<GateViolation>) {
+fn check_project_yaml(
+    lesson_dir: &Path,
+    violations: &mut Vec<GateViolation>,
+) -> Option<ProjectDefaults> {
     let yaml_path = lesson_dir.join("project.yaml");
     if !yaml_path.is_file() {
-        return;
+        return None;
     }
 
     let Ok(raw) = fs::read_to_string(&yaml_path) else {
@@ -100,7 +128,7 @@ fn check_project_yaml(lesson_dir: &Path, violations: &mut Vec<GateViolation>) {
             "Could not read project.yaml",
             None,
         ));
-        return;
+        return None;
     };
 
     let parsed: ProjectYaml = match serde_saphyr::from_str(strip_bom(&raw)) {
@@ -114,7 +142,7 @@ fn check_project_yaml(lesson_dir: &Path, violations: &mut Vec<GateViolation>) {
                 format!("Invalid project.yaml schema: {err}"),
                 None,
             ));
-            return;
+            return None;
         }
     };
 
@@ -133,6 +161,19 @@ fn check_project_yaml(lesson_dir: &Path, violations: &mut Vec<GateViolation>) {
             ));
         }
     }
+
+    let aspect = parsed.aspect.or_else(|| {
+        parsed
+            .resolution
+            .as_ref()
+            .and_then(infer_aspect_from_resolution)
+    });
+
+    Some(ProjectDefaults {
+        level: parsed.level,
+        profile: parsed.profile,
+        aspect,
+    })
 }
 
 fn load_director_plan(lesson_dir: &Path) -> Result<(String, DirectorPlan), GateViolation> {
@@ -235,14 +276,18 @@ pub fn run_director_gate(lesson_dir: &Path, strict: bool) -> GateReport {
     let mut violations = Vec::new();
     let mut metrics = GateMetrics::default();
 
-    check_project_yaml(lesson_dir, &mut violations);
+    let project_defaults = check_project_yaml(lesson_dir, &mut violations);
 
     let has_plan_file = lesson_dir.join("director_plan.json").is_file()
         || lesson_dir.join("director_plan.yaml").is_file();
     let mut storyboard_checked = false;
     if let Some(raw) = storyboard_schema_text(lesson_dir) {
         let accents = load_accent_names(lesson_dir);
-        let (scene_count, found) = validate_storyboard_text(&raw, accents.as_ref());
+        let (scene_count, found) = validate_storyboard_text_with_defaults(
+            &raw,
+            accents.as_ref(),
+            project_defaults.as_ref(),
+        );
         metrics.total_scenes = scene_count;
         violations.extend(found);
         storyboard_checked = true;

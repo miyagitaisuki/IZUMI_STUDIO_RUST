@@ -1,0 +1,14 @@
+{
+  "expected_script_hash": "98ee76125a3ee1124d4cddf0ca9a6aa7b5902a63db7cc943e775fb63044b670b",
+  "script_file": "../escape.script.txt",
+  "scenes": [
+    {
+      "kind": "vislib",
+      "overlay": "camera_viewfinder"
+    },
+    {
+      "kind": "custom_scene",
+      "overlay": "striped_iris_wipe"
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 //! luật lane `factory`,
 //! `accent` (theo danh sách Lottie trên đĩa), độ dài dòng/furigana theo cấp JLPT và luật bài 4/8.
 //!
-//! Chưa port: kế thừa `level/profile/aspect` từ `project.yaml` (Python làm khi thiếu trường trong storyboard).
+//! Đã port kế thừa `level/profile/aspect` từ `project.yaml` khi thiếu trường trong storyboard.
 
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
@@ -209,10 +209,27 @@ pub fn looks_like_storyboard(raw: &Value) -> bool {
         })
 }
 
+/// Giá trị mặc định kế thừa từ `project.yaml` khi `storyboard.json` không khai báo tường minh.
+#[derive(Debug, Default, PartialEq, Eq)]
+pub struct ProjectDefaults {
+    pub level: Option<String>,
+    pub profile: Option<String>,
+    pub aspect: Option<String>,
+}
+
 /// Đọc `storyboard.json` theo schema Python. Trả về số cảnh và danh sách vi phạm.
 pub fn validate_storyboard_text(
     raw: &str,
     accents: Option<&HashSet<String>>,
+) -> (usize, Vec<GateViolation>) {
+    validate_storyboard_text_with_defaults(raw, accents, None)
+}
+
+/// Đọc `storyboard.json` theo schema Python kèm giá trị kế thừa từ `project.yaml`.
+pub fn validate_storyboard_text_with_defaults(
+    raw: &str,
+    accents: Option<&HashSet<String>>,
+    defaults: Option<&ProjectDefaults>,
 ) -> (usize, Vec<GateViolation>) {
     let file = match serde_json::from_str::<StoryboardFile>(strip_bom(raw)) {
         Ok(file) => file,
@@ -226,7 +243,10 @@ pub fn validate_storyboard_text(
         }
     };
     let scene_count = file.scenes.len();
-    (scene_count, validate_storyboard(&file, accents))
+    (
+        scene_count,
+        validate_storyboard_with_defaults(&file, accents, defaults),
+    )
 }
 
 fn schema_error(message: impl Into<String>) -> GateViolation {
@@ -555,6 +575,14 @@ pub fn validate_storyboard(
     sb: &StoryboardFile,
     accents: Option<&HashSet<String>>,
 ) -> Vec<GateViolation> {
+    validate_storyboard_with_defaults(sb, accents, None)
+}
+
+pub fn validate_storyboard_with_defaults(
+    sb: &StoryboardFile,
+    accents: Option<&HashSet<String>>,
+    defaults: Option<&ProjectDefaults>,
+) -> Vec<GateViolation> {
     let mut out = Vec::new();
 
     if let Some(id) = sb.lesson_id.as_deref() {
@@ -575,7 +603,11 @@ pub fn validate_storyboard(
             None,
         ));
     }
-    let level = sb.level.as_deref().unwrap_or("N5");
+    let level = sb
+        .level
+        .as_deref()
+        .or_else(|| defaults.and_then(|d| d.level.as_deref()))
+        .unwrap_or("N5");
     if !LEVELS.contains(&level) {
         out.push(field_error(
             "DIR_SB_FIELD",
@@ -583,13 +615,30 @@ pub fn validate_storyboard(
             None,
         ));
     }
-    let aspect = sb.aspect.as_deref().unwrap_or("16:9");
+    let aspect = sb
+        .aspect
+        .as_deref()
+        .or_else(|| defaults.and_then(|d| d.aspect.as_deref()))
+        .unwrap_or("16:9");
     if !ASPECTS.contains(&aspect) {
         out.push(field_error(
             "DIR_SB_FIELD",
             format!("`aspect` '{aspect}' không hợp lệ"),
             None,
         ));
+    }
+    if let Some(profile) = sb
+        .profile
+        .as_deref()
+        .or_else(|| defaults.and_then(|d| d.profile.as_deref()))
+    {
+        if profile.trim().is_empty() {
+            out.push(field_error(
+                "DIR_SB_FIELD",
+                "`profile` phải khác rỗng",
+                None,
+            ));
+        }
     }
 
     check_bgm(sb.bgm.as_ref(), &mut out);
@@ -864,6 +913,60 @@ mod tests {
         let sb: Value =
             serde_json::from_str(r#"{"lesson_id":"x","scenes":[]}"#).expect("json hợp lệ");
         assert!(looks_like_storyboard(&sb));
+    }
+
+    #[test]
+    fn inherits_level_aspect_and_profile_from_project_defaults() {
+        let json = format!(
+            r#"{{"lesson_id":"x","scenes":[{},{{"scene_id":"s1","background":"bg","main_component":"cards","overlay":"dust_particles","anchor":"u01","text_lines":["日本語の勉強"]}}]}}"#,
+            scene("s0", "title_card", "dust_particles"),
+        );
+        // Không có defaults -> mặc định N5 -> báo lỗi thiếu furigana.
+        assert!(run(&json).contains(&"DIR_SB_FURIGANA".to_string()));
+
+        // Kế thừa level N2 từ project.yaml -> Kanji trần hợp lệ.
+        let defaults = ProjectDefaults {
+            level: Some("N2".to_string()),
+            profile: Some("grammar".to_string()),
+            aspect: Some("16:9".to_string()),
+        };
+        let (_, violations) = validate_storyboard_text_with_defaults(&json, None, Some(&defaults));
+        assert!(violations.is_empty(), "got: {violations:?}");
+    }
+
+    #[test]
+    fn storyboard_fields_override_project_defaults() {
+        let json = format!(
+            r#"{{"lesson_id":"x","level":"N5","scenes":[{},{{"scene_id":"s1","background":"bg","main_component":"cards","overlay":"dust_particles","anchor":"u01","text_lines":["日本語"]}}]}}"#,
+            scene("s0", "title_card", "dust_particles"),
+        );
+        let defaults = ProjectDefaults {
+            level: Some("N2".to_string()),
+            profile: None,
+            aspect: Some("9:16".to_string()),
+        };
+        let (_, violations) = validate_storyboard_text_with_defaults(&json, None, Some(&defaults));
+        assert!(
+            violations.iter().any(|v| v.code == "DIR_SB_FURIGANA"),
+            "storyboard level N5 phải ghi đè defaults N2, got: {violations:?}"
+        );
+    }
+
+    #[test]
+    fn invalid_inherited_aspect_and_empty_profile_are_rejected() {
+        let json = format!(
+            r#"{{"lesson_id":"x","scenes":[{},{}]}}"#,
+            scene("s0", "title_card", "dust_particles"),
+            scene("s1", "cards", "dust_particles"),
+        );
+        let defaults = ProjectDefaults {
+            level: Some("N2".to_string()),
+            profile: Some("   ".to_string()),
+            aspect: Some("4:3".to_string()),
+        };
+        let (_, violations) = validate_storyboard_text_with_defaults(&json, None, Some(&defaults));
+        let codes: Vec<&str> = violations.iter().map(|v| v.code.as_str()).collect();
+        assert_eq!(codes.iter().filter(|&&c| c == "DIR_SB_FIELD").count(), 2);
     }
 }
 
