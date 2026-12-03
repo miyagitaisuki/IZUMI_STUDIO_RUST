@@ -10,6 +10,7 @@ members = [
     "crates/izumi-pipeline",
     "crates/izumi-sync",
 ]
+exclude = ["apps/izumi-ui/src-tauri"]
 
 [workspace.package]
 version = "0.1.0"
