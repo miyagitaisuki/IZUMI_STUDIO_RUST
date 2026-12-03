@@ -1,0 +1,17 @@
+# Các file định nghĩa luật làm việc, CI và bộ kiểm tra: mọi thay đổi cần chủ repo duyệt.
+# Lưu ý: CODEOWNERS chỉ ràng buộc khi bật branch protection "Require review from Code Owners"
+# (Settings > Branches). Nếu PR do chính tài khoản chủ repo mở thì cần người duyệt khác hoặc quyền admin bypass.
+
+/CLAUDE.md @miyagitaisuki
+/AGENTS.md @miyagitaisuki
+/apps/opencut/CLAUDE.md @miyagitaisuki
+/.claude/ @miyagitaisuki
+/.github/ @miyagitaisuki
+/tools/test_architecture.py @miyagitaisuki
+/docs/ARCHITECTURE.md @miyagitaisuki
+
+# Golden, snapshot và danh sách lệch đã biết của gate Rust: đổi chúng là đổi "đáp án", không phải đổi code.
+/crates/izumi-gate/tests/parity/ @miyagitaisuki
+/crates/izumi-gate/tests/parity_python.rs @miyagitaisuki
+/crates/izumi-gate/tests/snapshots/ @miyagitaisuki
+/tools/gen_gate_parity_golden.py @miyagitaisuki
