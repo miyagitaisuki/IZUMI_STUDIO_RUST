@@ -42,7 +42,7 @@ impl LeaseRecord {
         let expires_in_sec = (self.expires_at - now).num_seconds().max(0);
         LeaseStatusView {
             lease_id: self.lease_id,
-            holder: self.holder.clone(),
+            holder: self.holder.clone(), // CLONE_REASON: view trả ra ngoài phải sở hữu; self chỉ được mượn
             acquired_at: self.acquired_at,
             expires_at: self.expires_at,
             expires_in_sec,
@@ -59,6 +59,16 @@ pub enum GpuLeaseState {
 
 pub struct HubState {
     started_at: Instant,
+    /// Trạng thái lease GPU duy nhất của cả máy.
+    ///
+    /// - Vì sao cần shared mutable state: mọi request HTTP đồng thời (acquire/heartbeat/release)
+    ///   phải thấy và đổi cùng một trạng thái để bảo đảm tối đa một người giữ GPU.
+    /// - Vì sao không dùng channel: cần kiểm tra-và-đổi trạng thái nguyên tử và trả kết quả đồng
+    ///   bộ cho từng request; actor + channel sẽ thêm độ trễ và một vòng phản hồi mà không đổi
+    ///   được ngữ nghĩa (vẫn phải tuần tự hóa).
+    /// - Nguy cơ deadlock: dùng `std::sync::Mutex` chỉ trong hàm đồng bộ ngắn, không bao giờ giữ
+    ///   guard qua `.await` và không lấy khóa thứ hai khi đang giữ khóa này. `lock_lease` bỏ qua
+    ///   poison vì trạng thái luôn hợp lệ sau mỗi bước ghi.
     lease: Mutex<GpuLeaseState>,
     pub clock: Arc<dyn Clock>,
     pub vram_probe: Arc<dyn VramProbe>,
@@ -130,12 +140,12 @@ impl HubState {
             GpuLeaseState::Acquiring {
                 holder: current, ..
             } => Err(HubError::GpuAcquiring {
-                holder: current.clone(),
+                holder: current.clone(), // CLONE_REASON: lỗi trả ra phải sống lâu hơn MutexGuard đang mượn current
             }),
             GpuLeaseState::Held(record) => {
                 let expires_in_sec = (record.expires_at - now).num_seconds().max(0);
                 Err(HubError::GpuBusy {
-                    holder: record.holder.clone(),
+                    holder: record.holder.clone(), // CLONE_REASON: lỗi trả ra phải sống lâu hơn MutexGuard đang mượn record
                     expires_in_sec,
                 })
             }
@@ -190,7 +200,7 @@ impl AcquireGuard {
         let ttl = i64::try_from(ttl_sec).unwrap_or(300);
         let record = LeaseRecord {
             lease_id: Uuid::new_v4(),
-            holder: self.holder.clone(),
+            holder: self.holder.clone(), // CLONE_REASON: AcquireGuard implement Drop nên không move được trường ra khỏi self
             acquired_at: now,
             expires_at: now + Duration::seconds(ttl),
         };

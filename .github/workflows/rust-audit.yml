@@ -1,13 +1,13 @@
 name: rust-audit
 
 # Tách khỏi rust-ci: một cảnh báo bảo mật mới từ bên ngoài không được làm đỏ mọi PR.
-# Chạy khi Cargo.lock đổi, hằng tuần, hoặc bấm tay.
+# Quét cả Cargo.lock gốc và Cargo.lock của app Tauri (workspace riêng). Chạy khi lock đổi, hằng tuần, hoặc bấm tay.
 on:
   push:
     branches: [main]
-    paths: ["Cargo.lock", ".github/workflows/rust-audit.yml"]
+    paths: ["Cargo.lock", "apps/izumi-ui/src-tauri/Cargo.lock", ".github/workflows/rust-audit.yml"]
   pull_request:
-    paths: ["Cargo.lock", ".github/workflows/rust-audit.yml"]
+    paths: ["Cargo.lock", "apps/izumi-ui/src-tauri/Cargo.lock", ".github/workflows/rust-audit.yml"]
   schedule:
     - cron: "17 3 * * 1"
   workflow_dispatch:
@@ -33,5 +33,7 @@ jobs:
           cache-bin: true
       - name: Install cargo-audit (cached after first run)
         run: command -v cargo-audit >/dev/null || cargo install --locked cargo-audit
-      - name: cargo audit
+      - name: cargo audit (workspace gốc)
         run: cargo audit
+      - name: cargo audit (app Tauri, workspace riêng)
+        run: cargo audit --file apps/izumi-ui/src-tauri/Cargo.lock

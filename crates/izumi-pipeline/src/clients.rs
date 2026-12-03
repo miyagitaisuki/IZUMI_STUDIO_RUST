@@ -76,7 +76,7 @@ impl HubLeaseClient {
             .send()
             .await
             .map_err(|source| ClientError::Http {
-                endpoint: endpoint.clone(),
+                endpoint: endpoint.clone(), // CLONE_REASON: closure map_err chỉ chạy ở đường lỗi; endpoint còn dùng ở nhánh Status phía sau
                 source,
             })?;
 
@@ -108,7 +108,7 @@ impl HubLeaseClient {
             .send()
             .await
             .map_err(|source| ClientError::Http {
-                endpoint: endpoint.clone(),
+                endpoint: endpoint.clone(), // CLONE_REASON: closure map_err chỉ chạy ở đường lỗi; endpoint còn dùng ở nhánh Status phía sau
                 source,
             })?;
         let status = resp.status();
@@ -152,7 +152,7 @@ impl AivisClient {
             .send()
             .await
             .map_err(|source| ClientError::Http {
-                endpoint: query_url.clone(),
+                endpoint: query_url.clone(), // CLONE_REASON: closure map_err chỉ chạy ở đường lỗi; query_url còn dùng ở nhánh Status phía sau
                 source,
             })?;
         let q_status = q_resp.status();
@@ -180,7 +180,7 @@ impl AivisClient {
             .send()
             .await
             .map_err(|source| ClientError::Http {
-                endpoint: synth_url.clone(),
+                endpoint: synth_url.clone(), // CLONE_REASON: closure map_err chỉ chạy ở đường lỗi; synth_url còn dùng ở nhánh Status phía sau
                 source,
             })?;
         let s_status = s_resp.status();
