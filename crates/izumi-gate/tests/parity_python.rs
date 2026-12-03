@@ -48,8 +48,13 @@ fn case_dirs() -> Vec<(String, PathBuf)> {
     cases
 }
 
+/// Chạy gate Rust trên một bản sao của ca. Bản sao nằm trong cây repo (`<repo>/target/izumi-parity`) để
+/// `load_accent_names` tìm thấy `apps/opencut/apps/intro/public/lottie` qua thư mục tổ tiên, như khi chạy
+/// bài thật; nếu để ở thư mục tạm của hệ điều hành thì luật accent âm thầm tụt thành cảnh báo.
 fn rust_verdict(case: &str, case_dir: &Path) -> bool {
-    let lesson = std::env::temp_dir().join(format!("izumi_parity_{case}_{}", std::process::id()));
+    let lesson = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../target/izumi-parity")
+        .join(format!("{case}_{}", std::process::id()));
     let _ = fs::remove_dir_all(&lesson);
     fs::create_dir_all(&lesson).expect("create temp lesson");
     fs::copy(

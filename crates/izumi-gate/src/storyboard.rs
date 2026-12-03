@@ -1,11 +1,9 @@
 //! Luật gate Director cho `storyboard.json` theo schema của gate Python
 //! (`apps/opencut/pipeline/2_gate_director.py`, Pydantic `Storyboard` / `StoryboardScene`).
 //!
-//! Luật gate Director cho `storyboard.json` theo schema của gate Python
-//! (`apps/opencut/pipeline/2_gate_director.py`, Pydantic `Storyboard` / `StoryboardScene`).
-//!
 //! Đã port: enum (component, level, aspect, lane), overlay bị cấm, `scene_id` trùng, khoá thời gian cứng,
-//! neo `anchor`/`cue_start`, định dạng `source`, `bgm`, tối thiểu 2 cảnh, luật lane `factory`,
+//! neo `anchor`/`cue_start`, định dạng `source`, `bgm`, `role`, `accent_duration` > 0, tối thiểu 2 cảnh,
+//! luật lane `factory`,
 //! `accent` (theo danh sách Lottie trên đĩa), độ dài dòng/furigana theo cấp JLPT và luật bài 4/8.
 //!
 //! Chưa port: kế thừa `level/profile/aspect` từ `project.yaml` (Python làm khi thiếu trường trong storyboard).
@@ -63,6 +61,8 @@ const FORBIDDEN_TIME_KEYS: &[&str] = &[
 const LANES: &[&str] = &["creative", "factory"];
 const LEVELS: &[&str] = &["N5", "N4", "N3", "N2", "N1"];
 const ASPECTS: &[&str] = &["16:9", "9:16"];
+/// `SceneRole` bên Python: vai của cảnh trong cấu trúc bài.
+const ROLES: &[&str] = &["hook", "content", "quiz", "recap", "cta"];
 const BGM_MAX_CHARS: usize = 48;
 
 /// `LEVEL_PRESETS` trong `scripts/vislib/profiles.py`: (giới hạn ký tự mỗi dòng, có bắt buộc furigana).
@@ -115,6 +115,11 @@ pub struct SceneSpec {
     pub accent: Option<String>,
     #[serde(default)]
     pub accent_pos: Option<Value>,
+    /// Python: `accent_duration: float | None` với `gt=0`.
+    #[serde(default)]
+    pub accent_duration: Option<f64>,
+    #[serde(default)]
+    pub role: Option<String>,
     #[serde(default)]
     pub text_lines: Vec<String>,
     /// Các trường khác (Python `extra="allow"`), dùng để tìm khoá thời gian cứng.
@@ -405,6 +410,28 @@ fn check_scene(
     }
 
     check_overlay(idx, sc.overlay.as_ref(), out);
+
+    if let Some(role) = sc.role.as_deref().filter(|r| !ROLES.contains(r)) {
+        out.push(field_error(
+            "DIR_SB_FIELD",
+            format!(
+                "scenes[{idx}] ({}): `role` '{role}' không hợp lệ (hook | content | quiz | recap | cta)",
+                sc.scene_id
+            ),
+            None,
+        ));
+    }
+    // JSON không biểu diễn được NaN nên `<= 0.0` là đủ.
+    if let Some(duration) = sc.accent_duration.filter(|d| *d <= 0.0) {
+        out.push(field_error(
+            "DIR_SB_FIELD",
+            format!(
+                "scenes[{idx}] ({}): `accent_duration` ({duration}) phải > 0",
+                sc.scene_id
+            ),
+            None,
+        ));
+    }
 
     for key in FORBIDDEN_TIME_KEYS {
         if sc.extra.get(*key).is_some_and(|v| !v.is_null()) {
@@ -749,13 +776,19 @@ mod tests {
 
     #[test]
     fn bare_lesson_number_is_rejected() {
-        // Câu này cũng thiếu furigana nên có thêm DIR_SB_FURIGANA; chỉ cần kiểm có lỗi số bài.
-        assert!(run(&one_scene(r#","text_lines":["四課 あいさつ"]"#))
-            .iter()
-            .any(|c| c == "DIR_SB_TEXT"));
-        assert!(!run(&one_scene(r#","text_lines":["第四課 あいさつ"]"#))
-            .iter()
-            .any(|c| c == "DIR_SB_TEXT"));
+        // N2 không bắt furigana, nên chỉ còn đúng một lỗi: số bài thiếu '第'.
+        let n2 = |line: &str| {
+            run(&one_scene(&format!(r#","text_lines":["{line}"]"#)).replace("\"N5\"", "\"N2\""))
+        };
+        assert_eq!(n2("四課 あいさつ"), vec!["DIR_SB_TEXT"]);
+        assert_eq!(n2("八課 あいさつ"), vec!["DIR_SB_TEXT"]);
+        assert_eq!(n2("4課 あいさつ"), vec!["DIR_SB_TEXT"]);
+        assert!(n2("第四課 あいさつ").is_empty());
+        assert!(n2("18課 あいさつ").is_empty());
+        // N5 bắt furigana: cùng câu này có thêm lỗi furigana. Kiểm chính xác cả danh sách mã lỗi.
+        let mut n5 = run(&one_scene(r#","text_lines":["四課 あいさつ"]"#));
+        n5.sort_unstable();
+        assert_eq!(n5, vec!["DIR_SB_FURIGANA", "DIR_SB_TEXT"]);
     }
 
     #[test]
@@ -788,5 +821,86 @@ mod tests {
         let sb: Value =
             serde_json::from_str(r#"{"lesson_id":"x","scenes":[]}"#).expect("json hợp lệ");
         assert!(looks_like_storyboard(&sb));
+    }
+}
+
+/// So hằng số Rust (chép tay) với hằng số thật của gate Python, được xuất bởi
+/// `tools/gen_gate_parity_golden.py` vào `tests/parity/python_constants.json`.
+#[cfg(test)]
+mod constants_drift_tests {
+    use super::*;
+
+    fn golden() -> Value {
+        serde_json::from_str(include_str!("../tests/parity/python_constants.json"))
+            .expect("python_constants.json hợp lệ")
+    }
+
+    fn strings(v: &Value, key: &str) -> Vec<String> {
+        let mut out: Vec<String> = v[key]
+            .as_array()
+            .unwrap_or_else(|| panic!("thiếu mảng '{key}' trong golden"))
+            .iter()
+            .map(|x| x.as_str().unwrap_or_default().to_string())
+            .collect();
+        out.sort();
+        out
+    }
+
+    fn sorted(items: &[&str]) -> Vec<String> {
+        let mut out: Vec<String> = items.iter().map(|s| (*s).to_string()).collect();
+        out.sort();
+        out
+    }
+
+    #[test]
+    fn list_constants_match_python() {
+        let g = golden();
+        assert_eq!(
+            sorted(ALLOWED_COMPONENTS),
+            strings(&g, "allowed_components")
+        );
+        assert_eq!(sorted(ALLOWED_COMPONENTS), strings(&g, "component_literal"));
+        assert_eq!(
+            sorted(DEPRECATED_OVERLAY_KINDS),
+            strings(&g, "deprecated_overlay_kinds")
+        );
+        assert_eq!(
+            sorted(FORBIDDEN_TIME_KEYS),
+            strings(&g, "forbidden_time_keys")
+        );
+        assert_eq!(sorted(ROLES), strings(&g, "roles"));
+        assert_eq!(sorted(LANES), strings(&g, "lanes"));
+        assert_eq!(sorted(LEVELS), strings(&g, "levels"));
+        assert_eq!(sorted(ASPECTS), strings(&g, "aspects"));
+    }
+
+    #[test]
+    fn scalar_constants_match_python() {
+        let g = golden();
+        assert_eq!(g["vi_title_max"].as_u64(), Some(VI_TITLE_MAX as u64));
+        assert_eq!(g["source_re"].as_str(), Some(SOURCE_RE.as_str()));
+    }
+
+    #[test]
+    fn level_presets_match_python() {
+        let g = golden();
+        let presets = g["level_presets"].as_object().expect("level_presets");
+        assert_eq!(presets.len(), LEVELS.len(), "số cấp độ lệch Python");
+        for level in LEVELS {
+            let p = presets
+                .get(*level)
+                .unwrap_or_else(|| panic!("Python thiếu cấp độ {level}"));
+            let (max_chars, require_furi) = level_preset(level);
+            assert_eq!(
+                p["max_chars_per_line"].as_u64(),
+                Some(max_chars as u64),
+                "{level}: giới hạn ký tự lệch"
+            );
+            assert_eq!(
+                p["furigana_required"].as_bool(),
+                Some(require_furi),
+                "{level}: yêu cầu furigana lệch"
+            );
+        }
     }
 }

@@ -306,3 +306,92 @@ fn director_gate_accepts_real_project_yaml_samples() {
     }
     assert!(checked >= 1, "no project.yaml samples found under {root:?}");
 }
+
+fn storyboard_json(overlay: &str) -> String {
+    serde_json::json!({
+        "lesson_id": "bypass",
+        "level": "N2",
+        "scenes": [
+            { "scene_id": "s00", "background": "bg", "main_component": "title_card",
+              "overlay": ["dust_particles"], "anchor": "u00" },
+            { "scene_id": "s01", "background": "bg", "main_component": "cards",
+              "overlay": [overlay], "anchor": "u01" }
+        ]
+    })
+    .to_string()
+}
+
+#[test]
+fn director_plan_file_does_not_disable_storyboard_rules() {
+    // Hồi quy: thêm một director_plan.json hợp lệ từng làm gate bỏ qua toàn bộ luật storyboard.
+    let dir = temp_test_dir("plan_does_not_bypass");
+    fs::write(dir.join("storyboard.json"), storyboard_json("sparkle_dust")).expect("write sb");
+
+    let without_plan = run_director_gate(&dir, false);
+    assert!(without_plan
+        .violations
+        .iter()
+        .any(|v| v.code == "DIR_SB_OVERLAY"));
+
+    fs::write(
+        dir.join("director_plan.json"),
+        r#"{"lane":"creative","scenes":[{"lane":"creative","cues":[0]}]}"#,
+    )
+    .expect("write plan");
+    let with_plan = run_director_gate(&dir, false);
+    assert!(!with_plan.passed, "got: {:?}", with_plan.violations);
+    assert!(with_plan
+        .violations
+        .iter()
+        .any(|v| v.code == "DIR_SB_OVERLAY"));
+    let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn storyboard_and_plan_violations_are_combined() {
+    let dir = temp_test_dir("sb_and_plan_combined");
+    fs::write(dir.join("storyboard.json"), storyboard_json("sparkle_dust")).expect("write sb");
+    fs::write(
+        dir.join("director_plan.json"),
+        r#"{"lane":"factory","scenes":[{"lane":"creative","cues":[0]}]}"#,
+    )
+    .expect("write plan");
+
+    let report = run_director_gate(&dir, false);
+    let codes: Vec<&str> = report.violations.iter().map(|v| v.code.as_str()).collect();
+    assert!(codes.contains(&"DIR_SB_OVERLAY"), "got: {codes:?}");
+    assert!(codes.contains(&"DIR_INVALID_LANE"), "got: {codes:?}");
+    let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn clean_storyboard_with_clean_plan_passes() {
+    let dir = temp_test_dir("sb_and_plan_clean");
+    fs::write(
+        dir.join("storyboard.json"),
+        storyboard_json("dust_particles"),
+    )
+    .expect("write sb");
+    fs::write(
+        dir.join("director_plan.json"),
+        r#"{"lane":"creative","scenes":[{"lane":"creative","cues":[0]}]}"#,
+    )
+    .expect("write plan");
+
+    let report = run_director_gate(&dir, false);
+    assert!(report.passed, "got: {:?}", report.violations);
+    let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn storyboard_with_zero_scenes_is_reported_not_silently_passed() {
+    let dir = temp_test_dir("sb_zero_scenes");
+    fs::write(
+        dir.join("storyboard.json"),
+        r#"{"lesson_id":"x","scenes":[]}"#,
+    )
+    .expect("write sb");
+    let report = run_director_gate(&dir, false);
+    assert!(!report.passed, "got: {:?}", report.violations);
+    let _ = fs::remove_dir_all(&dir);
+}

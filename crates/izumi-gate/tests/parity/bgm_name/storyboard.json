@@ -1,0 +1,33 @@
+{
+  "lesson_id": "x",
+  "level": "N2",
+  "profile": "grammar",
+  "aspect": "16:9",
+  "bgm": "upbeat",
+  "scenes": [
+    {
+      "scene_id": "s00",
+      "background": "bg",
+      "main_component": "title_card",
+      "overlay": [
+        "dust_particles"
+      ],
+      "anchor": "u00",
+      "text_lines": [
+        "Bài 0"
+      ]
+    },
+    {
+      "scene_id": "s01",
+      "background": "bg",
+      "main_component": "cards",
+      "overlay": [
+        "dust_particles"
+      ],
+      "anchor": "u01",
+      "text_lines": [
+        "Bài 1"
+      ]
+    }
+  ]
+}
