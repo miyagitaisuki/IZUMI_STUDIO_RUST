@@ -50,7 +50,7 @@ pub async fn check_all(timeout_ms: u64) -> Vec<CheckItem> {
 
 #[cfg(test)]
 mod tests {
-    use tokio::net::TcpListener;
+    use tokio::net::{TcpListener, TcpSocket};
 
     use super::*;
 
@@ -59,16 +59,23 @@ mod tests {
         let listener = TcpListener::bind("127.0.0.1:0")
             .await
             .expect("bind local port");
-        let port = listener.local_addr().expect("local addr").port();
+        let open_port = listener.local_addr().expect("local addr").port();
 
-        let open_res = check_tcp_service("test_open", port, 500).await;
+        let open_res = check_tcp_service("test_open", open_port, 500).await;
         assert_eq!(open_res.status, CheckStatus::Ok);
         assert!(!open_res.required);
 
-        drop(listener);
+        // Bind a socket without calling listen() so the OS reserves the port exclusively
+        // and any connect attempt deterministically receives ConnectionRefused.
+        let reserved = TcpSocket::new_v4().expect("create v4 socket");
+        reserved
+            .bind("127.0.0.1:0".parse().expect("valid addr"))
+            .expect("bind reserved port");
+        let closed_port = reserved.local_addr().expect("reserved addr").port();
 
-        let closed_res = check_tcp_service("test_closed", port, 500).await;
+        let closed_res = check_tcp_service("test_closed", closed_port, 500).await;
         assert_eq!(closed_res.status, CheckStatus::Warn);
         assert!(!closed_res.required);
+        drop(reserved);
     }
 }

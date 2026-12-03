@@ -75,7 +75,7 @@ pub async fn run_build(
         let _ = lease_client.release(&lease_id).await;
     }
 
-    let final_status = if dry_run { "dry_run_ok" } else { "done" };
+    let final_status = if dry_run { "dry_run_ok" } else { "skeleton_ok" };
     db.update_job_status(&job_id, final_status, None)?;
 
     Ok(BuildSummary {
