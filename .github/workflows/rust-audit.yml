@@ -1,0 +1,37 @@
+name: rust-audit
+
+# Tách khỏi rust-ci: một cảnh báo bảo mật mới từ bên ngoài không được làm đỏ mọi PR.
+# Chạy khi Cargo.lock đổi, hằng tuần, hoặc bấm tay.
+on:
+  push:
+    branches: [main]
+    paths: ["Cargo.lock", ".github/workflows/rust-audit.yml"]
+  pull_request:
+    paths: ["Cargo.lock", ".github/workflows/rust-audit.yml"]
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cargo-audit:
+    name: cargo-audit (Cargo.lock)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: dtolnay/rust-toolchain@1.98.1
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-bin: true
+      - name: Install cargo-audit (cached after first run)
+        run: command -v cargo-audit >/dev/null || cargo install --locked cargo-audit
+      - name: cargo audit
+        run: cargo audit

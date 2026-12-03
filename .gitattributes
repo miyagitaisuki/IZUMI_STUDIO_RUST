@@ -1,1 +1,3 @@
 .githooks/* text eol=lf
+# ts-rs luôn ghi LF; ép LF khi checkout để CI Windows (autocrlf) không báo lệch giả.
+apps/opencut/apps/intro/src/types/generated/** text eol=lf

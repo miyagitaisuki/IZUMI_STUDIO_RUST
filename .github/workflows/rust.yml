@@ -37,10 +37,6 @@ jobs:
         env:
           RUSTDOCFLAGS: -D warnings
         run: cargo doc --workspace --no-deps
-      - name: Security audit (cargo-audit)
-        run: |
-          cargo install --locked cargo-audit
-          cargo audit
       - name: Verify ts-rs bindings are up to date
         shell: pwsh
         run: |
