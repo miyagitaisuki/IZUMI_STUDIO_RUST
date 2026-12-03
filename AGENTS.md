@@ -1,8 +1,98 @@
-# Hướng dẫn cho mọi agent (Antigravity, Codex...)
+# Hướng dẫn cho mọi agent (Antigravity, Codex, Claude...)
 
-- Repo làm việc là `D:\AI\izumi-studio`. `D:\AI\OPENCUT`, `D:\AI\IMEJI` đã đóng băng: không đọc để lấy quy trình,
-  không sửa.
-- Đọc `CLAUDE.md` (quy tắc chung của repo).
+Mọi agent làm việc trong repo này theo **cùng một bộ luật**, dù chạy bằng công cụ nào. Phần "Quy tắc repo" bên dưới
+được sinh từ `CLAUDE.md` (nguồn sự thật); các phần còn lại áp dụng cho mọi agent. Hai bên có mâu thuẫn thì theo
+`CLAUDE.md`.
+
+- Repo làm việc là thư mục chứa file này (`IZUMI_STUDIO_RUST`). Các repo cũ (`OPENCUT`, `IMEJI`, `IMEJI_IZUMI`,
+  `textts`, `line_cut`) đã đóng băng hoặc chỉ nhập một chiều: xem quy tắc 4 bên dưới, không đọc để lấy quy trình.
+- **Việc đầu tiên của mỗi phiên:** đọc `README.md` (mục "Lịch sử thay đổi", "Trạng thái nhập", "Việc tiếp theo").
+- Làm việc trong thư mục nào thì đọc `README.md`/`CLAUDE.md`/`AGENTS.md` của thư mục đó.
 - **Làm video bài giảng:** chỉ theo `apps/opencut/.agent/rules/video-pipeline.md`.
-- **Không tạo pipeline mới khi người dùng chưa cho phép rõ.** Pipeline gồm: quy trình, workflow, skill hay tài liệu các bước thứ hai, script/lệnh dựng video mới, hoặc đường render đi vòng qua `pipeline/4_build.py`. Thiếu bước thì nêu ra và xin phép; không tự viết đường khác. Quy trình duy nhất: `apps/opencut/.agent/rules/video-pipeline.md`.
-- **Xong việc phải báo cáo tiến độ và bước tiếp theo** theo mẫu ở `docs/LO-TRINH-RUST.md` mục 6, rồi cập nhật bảng "Tiến độ" (mục 7) (quy tắc 14 của `CLAUDE.md`).
+- **Không tạo pipeline mới khi người dùng chưa cho phép rõ.** Pipeline gồm: quy trình, workflow, skill hay tài liệu các
+  bước thứ hai, script/lệnh dựng video mới, hoặc đường render đi vòng qua `pipeline/4_build.py`. Thiếu bước thì nêu ra và
+  xin phép; không tự viết đường khác. Quy trình duy nhất: `apps/opencut/.agent/rules/video-pipeline.md`.
+
+## Quy tắc repo
+
+<!-- BEGIN:CLAUDE-RULES (sinh từ CLAUDE.md bằng tools/sync_agent_rules.py, không sửa tay) -->
+
+1. **Đọc [README.md](README.md) trước**, cả mục "Lịch sử thay đổi" và "Trạng thái nhập".
+2. **Sau mỗi thay đổi, ghi vào "Lịch sử thay đổi" trong README.md**: ngày, nội dung, commit (không ghi "Chưa commit": ghi hash sau khi commit). **Mọi PR trước khi push và merge BẮT BUỘC phải cập nhật mục "Lịch sử thay đổi" (kèm hash/tóm tắt) trong `README.md` gốc (và `apps/opencut/README.md` nếu có thay đổi trong OpenCut).** **Đồng bộ lên Google Drive (`IZUMI-STUDIO-GEMINI`):** sau mọi thay đổi liên quan đến rule, preset, mẫu bài hoặc quy trình video (cho Nagi (Gemini App)), chạy `workspace/gemini-drive-pack/build_pack.ps1` rồi `workspace/gemini-drive-pack/upload_pack.ps1 -Update` để đẩy lên Drive ngay.
+3. Không commit, push, merge hay publish khi người dùng chưa yêu cầu rõ.
+4. **Thư mục còn đồng bộ từ repo cũ: không sửa ở đây** (`packages/line_cut/`). Sửa ở repo cũ
+   (`D:\AI\LINE_OPEN\line_cut`) rồi chạy `python tools/import_repos.py`.
+   **Đã chuyển hẳn, sửa trực tiếp ở đây:** `hub/` (P0), `apps/opencut/`, `services/imeji/` và `services/textts/`
+   (2026-11-25, `CUTOVER.md`). Repo cũ `D:\AI\OPENCUT`, `D:\AI\IMEJI`, `D:\AI\IMEJI_IZUMI`, `D:\AI\ttts\textts`
+   đã đóng băng: không sửa ở đó.
+5. Mỗi thư mục đã nhập vẫn có `README.md`/`CLAUDE.md` riêng: khi làm việc trong thư mục nào thì đọc và
+   theo quy tắc của thư mục đó.
+6. `hub/` và `tools/` chỉ dùng thư viện chuẩn của Python (ngoại lệ có tên: `tools/qwen_mcp_server.py` cần gói `mcp`).
+   Luật ai được gọi ai giữa các tầng (`services` không import hub, `apps` không import code dịch vụ, `apps` chỉ gọi hub
+   qua `izumi_client.py`) và bảng core/beta/lab/deprecated: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). CI kiểm
+   bằng `tools/test_architecture.py`.
+7. Thư viện JS/TS cài một lần ở gốc repo (`bun install`, bun workspace: `apps/opencut/apps/intro` +
+   `packages/line_cut`, một bản `remotion`/`react`). Không chạy `bun install` hay `npm install` trong thư mục con.
+8. Chạy dịch vụ qua Izumi (`hub\izumi.cmd up`), để mọi dịch vụ nhận đúng biến `*_URL` và đường dẫn dùng chung.
+9. **Danh mục lệnh (P4):** mọi chức năng của dịch vụ là một lệnh. Tìm bằng `hub\izumi.cmd commands -q <từ>`, chạy
+   bằng `hub\izumi.cmd call <lệnh> ...`; script OpenCut gọi `izumi_client.call("<lệnh>", {...})`, không viết client
+   HTTP mới. Thêm endpoint FastAPI thì ghi `summary=` (mô tả cho AI) rồi `izumi commands --write-skill`;
+   `izumi contracts` phải 0 lệch. QBank là app ngoài, không thuộc Izumi.
+10. **Video bài giảng mới: phân vai Nagi (Gemini App) & Izumi:** Nagi (Gemini App) đảm nhiệm vai **Director** và **Coder** trên Drive (`IZUMI-STUDIO-GEMINI`). **Izumi (Antigravity)** chỉ kéo bài về, chạy gate, render, QC (`apps/opencut/pipeline/4_build.py`), **upload backup video lên Drive `youtube` (`python scripts/backup_videos_drive.py lessons/<ten>`)**, rồi mới xác nhận đăng YouTube / Facebook sau khi thầy duyệt. Không viết thẳng `make_visuals.py` từ giáo trình. Chi tiết: `apps/opencut/.agent/rules/video-pipeline.md`.
+11. **Không tạo pipeline mới khi người dùng chưa cho phép rõ.** Pipeline gồm: quy trình, workflow, skill hay tài liệu các bước thứ hai, script/lệnh dựng video mới, hoặc đường render đi vòng qua `pipeline/4_build.py`. Thiếu bước thì nêu ra và xin phép; không tự viết đường khác. Quy trình duy nhất: `apps/opencut/.agent/rules/video-pipeline.md`.
+12. **Trợ lý cục bộ Aoi (Ollama / RTX 5060 Ti 16GB, PC 16GB RAM):** MCP `qwen-local` (`tools/qwen_mcp_server.py`) cung cấp `qwen_ask`, `qwen_inspect_image`, `qwen_unload` và `qwen_status` (placeholder `Qwen 3.8 27B IQ3_XXS`, `num_ctx 8192–16384`, `think="low"`, KV cache `q8_0`). Trước khi chạy `pipeline/4_build.py` hoặc Blender, luôn ưu tiên CLI (`agy`), tắt `imeji_v2` và gọi `qwen_unload` (`keep_alive=0`) để nhường trọn 16GB VRAM + 16GB RAM cho render. Không dùng model local thay cho bước 2/3 hay kiểm định JLPT.
+13. **Port hoặc đồng bộ luật giữa Python và Rust (gate Director và tương tự):**
+    * Viết ca parity trước (`crates/izumi-gate/tests/parity/<ca>/storyboard.json`), sinh lại golden bằng `python tools/gen_gate_parity_golden.py`, rồi mới viết code Rust. Golden do gate Python sinh, không tự tay sửa.
+    * Không nới test cho khớp code. Đổi kỳ vọng của test phải có đối chiếu với Python và ghi lý do trong PR.
+    * Hàm chọn bộ luật (vd `looks_like_storyboard`) không được rơi về đường lỏng hơn khi thư mục có thêm file khác (vd `director_plan.*`): vi phạm của các bộ luật được cộng lại.
+    * Hằng số chép tay từ Python phải có test drift so với `python_constants.json`.
+    * CI chạy `python tools/gen_gate_parity_golden.py --check` và đỏ nếu golden đã commit lệch gate Python.
+    * **Schema chung:** `schemas/storyboard.schema.json` được xuất từ Pydantic bằng `python tools/gen_storyboard_schema.py` (không sửa tay; CI chạy `--check`). Đổi mô hình `Storyboard`/`StoryboardScene` thì sinh lại schema. Test `crates/izumi-gate/tests/schema_bridge.rs` buộc Rust không bao giờ lỏng hơn schema (thêm trường mới thì gõ kiểu cho nó trong `SceneSpec`/`StoryboardFile`, đừng nhét vào `extra`). Schema chỉ diễn đạt cấu trúc; luật liên trường vẫn do gate và parity giữ.
+14. **Mọi agent theo cùng một bộ luật (Claude, Antigravity, Codex...):** `AGENTS.md` (Antigravity/Codex tự đọc) chứa phần "Quy tắc repo" được **sinh từ file này**, kèm quy tắc Rust R1–R13 và quy trình làm việc chuẩn. Sửa `CLAUDE.md` xong phải chạy `python tools/sync_agent_rules.py` rồi commit cả `AGENTS.md`; CI chạy `--check` và đỏ nếu lệch. Luật mới áp dụng cho mọi agent thì ghi vào `CLAUDE.md` (nếu là quy tắc repo) hoặc phần Rust/quy trình của `AGENTS.md`, không chỉ nói miệng trong một cuộc trò chuyện.
+15. **Báo cáo khi xong việc (mọi AI: Claude Code, Izumi/Antigravity, Nagi, Codex...).** Khi xong một việc, một PR hoặc
+    hết phiên, báo cáo cho thầy theo mẫu ở `docs/LO-TRINH-RUST.md` mục 6: chặng/mục, đã xong, kiểm chứng (lệnh và kết
+    quả thật), chưa xong/lệch, **bước tiếp theo** (1–3 việc cụ thể, đánh dấu ⚠️ việc cần thầy duyệt). Cập nhật bảng
+    "Tiến độ" (mục 7) của file đó trong cùng PR. Lộ trình chuyển sang Rust: `docs/LO-TRINH-RUST.md`.
+
+<!-- END:CLAUDE-RULES -->
+
+## Quy tắc viết Rust R1–R13 (áp dụng cho mọi mã Rust mới và mọi câu trả lời về Rust)
+
+R1. **Không bịa API.** Không chắc một hàm, kiểu hay thuộc tính có tồn tại thì viết đúng câu `KHÔNG CHẮC API NÀY TỒN TẠI`
+   và kiểm bằng cách biên dịch hoặc đọc tài liệu, không đoán.
+R2. **Luôn đưa đủ `Cargo.toml`** (mục dependencies cần thiết, kèm feature) khi thêm hoặc đổi thư viện.
+R3. **Không `unwrap()`, `expect()`, `panic!`, `todo!`, `unimplemented!` trong code production** (`src/` của lib/bin).
+   Ngoại lệ phải có lý do ghi bên cạnh (vd regex hằng đã biết hợp lệ). Test thì được dùng. CI chạy clippy
+   `-D clippy::unwrap_used -D clippy::panic -D clippy::todo -D clippy::unimplemented` trên lib/bin.
+R4. **Mỗi `.clone()` trong `src/` phải có `// CLONE_REASON: <vì sao không mượn được>`.** CI (`check_rust_guardrails.ps1`)
+   đỏ nếu thiếu.
+R5. Ưu tiên `&str`, `&[T]` thay cho `String`, `Vec<T>` khi chỉ đọc; soát lại các chỗ cấp phát.
+R6. **Báo cáo sở hữu cho từng hàm mới:** Ownership / Borrowing / Allocation / Clone / Độ phức tạp.
+R7. Lỗi dùng `Result` với `thiserror` (thư viện) hoặc `anyhow` (bin); không dùng `String` làm kiểu lỗi.
+R8. **Không `std::thread::sleep` hay I/O chặn trong async.** Việc chặn chạy qua `tokio::task::spawn_blocking` và nói rõ
+   vì sao. CI chặn `thread::sleep` trong `src/`.
+R9. **Chỉ dùng `Arc<Mutex<_>>` khi giải thích được:** vì sao cần trạng thái chia sẻ, vì sao không dùng channel, rủi ro
+   deadlock và cách tránh.
+R10. **Mỗi `unsafe` phải có `// SAFETY:`** nêu điều kiện đảm bảo an toàn (CI kiểm).
+R11. **Test đơn vị kèm ca biên:** rỗng, một phần tử, lớn, không hợp lệ. Sửa lỗi thì thêm test tái hiện lỗi trước.
+R12. **Tự soát 3 vòng trước khi giao,** rồi sửa: (1) logic, (2) ownership/borrow, (3) hiệu năng/cấp phát/clone.
+R13. **Định dạng câu trả lời khi viết mã:** Thiết kế / Cargo.toml / Code / Tests / Ownership Report / Self Review /
+    Phiên bản cuối.
+
+## Quy trình làm việc chuẩn (mọi agent làm giống nhau)
+
+- **Đừng tự commit, push, merge hay publish.** Chỉ làm khi người dùng yêu cầu rõ (quy tắc repo 3). Một lần cho phép push
+  không có nghĩa là được merge.
+- **Trước khi báo xong,** chạy đủ và báo trung thực kết quả (đỏ thì nói đỏ, bước nào bỏ qua thì nói bỏ qua):
+  `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`,
+  `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps`; Python: `ruff check .`, `python tools/test_architecture.py`.
+  Trên Windows có thể chạy gọn bằng `tools/review.ps1`.
+- **Sau khi commit,** ghi hash vào "Lịch sử thay đổi" của `README.md` (quy tắc repo 2); không ghi "Chưa commit".
+- **PR:** mở bản nháp (draft), điền mẫu `.github/pull_request_template.md`, merge bằng merge commit (không squash) để hash
+  trong README còn đúng. PR xếp chồng thì ghi rõ thứ tự merge.
+- **Không nới test cho khớp code.** Đổi kỳ vọng của test phải đối chiếu với nguồn (vd gate Python) và ghi lý do trong PR
+  (quy tắc repo 13: parity Rust ↔ Python).
+- **Đổi mô hình `Storyboard` bên Python thì sinh lại schema** (`python tools/gen_storyboard_schema.py`) và golden
+  (`python tools/gen_gate_parity_golden.py`); CI kiểm `--check`.
+- **Sửa `CLAUDE.md` thì chạy `python tools/sync_agent_rules.py`** để cập nhật phần "Quy tắc repo" ở trên.
+- Cần thứ chỉ máy người dùng có (GPU, AivisSpeech, ComfyUI, Drive) thì nói rõ cần gì, đừng giả lập kết quả.

@@ -85,6 +85,34 @@ static SOURCE_RE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"^[A-Z][A-Z0-9]*(-[A-Za-z0-9]+){1,3}$").expect("regex hằng hợp lệ")
 });
 
+/// Chuỗi hoặc đối tượng JSON (Python: `str | dict`). Dùng cho các trường mô tả tự do như `image_prompt`.
+#[derive(Debug, Deserialize)]
+#[serde(untagged)]
+pub enum StringOrObject {
+    Text(String),
+    Object(Map<String, Value>),
+}
+
+impl StringOrObject {
+    /// Python `not value`: chuỗi rỗng hoặc dict rỗng.
+    fn is_falsy(&self) -> bool {
+        match self {
+            Self::Text(s) => s.is_empty(),
+            Self::Object(o) => o.is_empty(),
+        }
+    }
+}
+
+/// Dùng với `#[serde(default, deserialize_with = "present")]`: trường vắng mặt thì là `None`,
+/// nhưng trường có mặt mà là `null` hoặc sai kiểu thì LỖI (Pydantic không cho `null` ở trường không `Optional`).
+fn present<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
+where
+    D: serde::Deserializer<'de>,
+    T: Deserialize<'de>,
+{
+    T::deserialize(deserializer).map(Some)
+}
+
 /// `overlay` là chuỗi hoặc danh sách chuỗi (Python: `str | list[str] | None`).
 #[derive(Debug, Deserialize)]
 #[serde(untagged)]
@@ -114,7 +142,23 @@ pub struct SceneSpec {
     #[serde(default)]
     pub accent: Option<String>,
     #[serde(default)]
-    pub accent_pos: Option<Value>,
+    pub accent_pos: Option<StringOrObject>,
+    #[serde(default)]
+    pub accent_anchor: Option<String>,
+    #[serde(default)]
+    pub custom_component: Option<String>,
+    #[serde(default)]
+    pub outfit: Option<String>,
+    #[serde(default)]
+    pub creative_direction: Option<StringOrObject>,
+    #[serde(default)]
+    pub image_prompt: Option<StringOrObject>,
+    #[serde(default)]
+    pub image_prompts: Vec<StringOrObject>,
+    #[serde(default)]
+    pub sfx_prompts: Vec<StringOrObject>,
+    #[serde(default, deserialize_with = "present")]
+    pub notes: Option<String>,
     /// Python: `accent_duration: float | None` với `gt=0`.
     #[serde(default)]
     pub accent_duration: Option<f64>,
@@ -129,14 +173,20 @@ pub struct SceneSpec {
 
 #[derive(Debug, Deserialize)]
 pub struct StoryboardFile {
-    #[serde(default)]
+    #[serde(default, deserialize_with = "present")]
     pub lesson_id: Option<String>,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "present")]
     pub lane: Option<String>,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "present")]
     pub level: Option<String>,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "present")]
     pub aspect: Option<String>,
+    #[serde(default, deserialize_with = "present")]
+    pub profile: Option<String>,
+    #[serde(default, deserialize_with = "present")]
+    pub style_recipe: Option<String>,
+    #[serde(default)]
+    pub creative_direction: Option<Map<String, Value>>,
     #[serde(default)]
     pub bgm: Option<Value>,
     pub scenes: Vec<SceneSpec>,
@@ -275,15 +325,8 @@ pub fn load_accent_names(lesson_dir: &Path) -> Option<HashSet<String>> {
 }
 
 /// Python `if not self.accent_pos`: thiếu, rỗng hoặc falsy.
-fn is_falsy(v: Option<&Value>) -> bool {
-    match v {
-        None | Some(Value::Null) | Some(Value::Bool(false)) => true,
-        Some(Value::String(s)) => s.is_empty(),
-        Some(Value::Array(a)) => a.is_empty(),
-        Some(Value::Object(o)) => o.is_empty(),
-        Some(Value::Number(n)) => n.as_f64() == Some(0.0),
-        Some(_) => false,
-    }
+fn is_falsy(v: Option<&StringOrObject>) -> bool {
+    v.is_none_or(StringOrObject::is_falsy)
 }
 
 fn check_accent(
