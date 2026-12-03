@@ -63,7 +63,7 @@ IZUMI_STUDIO_RUST/
 
 * [x] **Bước 1 — Khung & Hub:** Khởi tạo Cargo Workspace, dựng `izumi-hub` (`:8700`, GPU Lease) và lệnh `izumi doctor` kiểm tra môi trường (FFmpeg, Node/Remotion, port AI, GPU). (`DONE`: `SPEC-01` & `SPEC-02` đã pass toàn bộ `fmt`, `clippy`, `19/19 tests` và test thực tế trên `:8701`).
 * [x] **Bước 2 — Hệ thống Gate:** Viết `izumi-gate` thay `2_gate_director.py` và `3_gate_coder.py` (dùng `oxc_parser` kiểm tra `custom_scenes/*.tsx`, hash và tỷ lệ 50/50). (`DONE`: `SPEC-03` đã pass `fmt`, `clippy`, `28/28 tests` và chạy thử trên `try-n2-1-8` trong 82ms).
-* [ ] **Bước 3 — DB, Media & MCP:** Chuyển `opencut.db` (`izumi-db`), nâng cấp `izumi-media` (FFmpeg `-16 LUFS`, contact-sheet 3×2 cho Aoi) và `izumi-mcp`.
+* [x] **Bước 3 — DB, Media & MCP:** Chuyển `opencut.db` (`izumi-db`), nâng cấp `izumi-media` (FFmpeg `-16 LUFS`, contact-sheet 3×2 cho Aoi) và `izumi-mcp`. (`DONE`: `SPEC-04` đã pass `fmt`, `clippy`, `36/36 tests` và smoke test `db init`/`db jobs`).
 * [ ] **Bước 4 — Pipeline & Remotion Bridge:** Viết `izumi-pipeline` thay `4_build.py`, nối API tới AivisSpeech, ComfyUI, Blender, WhisperX; chuyển `make_visuals` sang schema dữ liệu + `ts-rs`.
 * [ ] **Bước 5 — Tối ưu vận hành (Tùy chọn):** Đóng gói thêm giao diện Desktop siêu nhẹ bằng **Tauri** trên nền các crate đã ổn định cho team 2–3 người.
 
@@ -78,3 +78,4 @@ IZUMI_STUDIO_RUST/
 * **2026-12-03:** Hoàn thành `SPEC-01` (Cargo Workspace gốc, `rust-toolchain.toml`, `rustfmt.toml`, stub `izumi-hub` và `izumi-cli` với lệnh `izumi doctor` + `--json`, pass `fmt`, `clippy -D warnings`, `cargo test` và chạy thực tế trong ~603ms).
 * **2026-12-03:** Đồng bộ và nghiệm thu hoàn chỉnh `SPEC-01 & SPEC-02` (`SPEC-02-izumi-hub-and-cli-v3.zip`: `izumi doctor`, `izumi-hub` `:8700` HTTP `axum` + GPU Lease state machine + CLI `izumi hub up/status/lease/release`, pass `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `19/19` tests và test thực tế trên `:8701`).
 * **2026-12-03:** Hoàn thành Bước 2 `SPEC-03: izumi-gate` (Gate 2 Director + Gate 3 Coder dùng `oxc 0.160` + CLI `izumi gate`, vá tương thích `JSXElementName::IdentifierReference` và `OxcDiagnostic.labels`, pass `fmt`, `clippy -D warnings`, `28/28` tests và kiểm thử thực tế trên `try-n2-1-8`).
+* **2026-12-03:** Hoàn thành Bước 3 `SPEC-04: izumi-db, izumi-media, izumi-mcp` (SQLite WAL + `write_tx`, FFmpeg `-16 LUFS` & contact-sheet 3×2, MCP stdio JSON-RPC + CLI `db`/`media`/`mcp`, pass `fmt`, `clippy -D warnings`, `36/36` tests và smoke test `db init`/`db jobs`).

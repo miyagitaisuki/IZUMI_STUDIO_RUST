@@ -1,0 +1,10 @@
+[package]
+name = "izumi-db"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+chrono.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+thiserror.workspace = true

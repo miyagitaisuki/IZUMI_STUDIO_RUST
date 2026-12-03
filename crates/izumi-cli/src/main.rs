@@ -1,6 +1,7 @@
 mod doctor;
 mod gate_cmd;
 mod hub_cmd;
+mod step3_cmd;
 
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -8,6 +9,7 @@ use std::process::ExitCode;
 use clap::{Parser, Subcommand};
 use gate_cmd::GateCommands;
 use hub_cmd::HubCommands;
+use step3_cmd::{DbCommands, McpCommands, MediaCommands};
 
 #[derive(Debug, Parser)]
 #[command(name = "izumi", version, about = "Izumi Studio Rust CLI")]
@@ -45,6 +47,21 @@ enum Commands {
     Gate {
         #[command(subcommand)]
         command: GateCommands,
+    },
+    /// Manage SQLite WAL database (lesson_jobs & scene_cache)
+    Db {
+        #[command(subcommand)]
+        command: DbCommands,
+    },
+    /// Run FFmpeg media helpers (contact-sheet 3x2, -16 LUFS loudnorm)
+    Media {
+        #[command(subcommand)]
+        command: MediaCommands,
+    },
+    /// Run native Rust MCP server over UTF-8 stdio
+    Mcp {
+        #[command(subcommand)]
+        command: McpCommands,
     },
 }
 
@@ -89,5 +106,8 @@ async fn main() -> ExitCode {
         }
         Commands::Hub { command } => hub_cmd::run_hub_command(command).await,
         Commands::Gate { command } => gate_cmd::run_gate_command(command),
+        Commands::Db { command } => step3_cmd::run_db_command(command),
+        Commands::Media { command } => step3_cmd::run_media_command(command).await,
+        Commands::Mcp { command } => step3_cmd::run_mcp_command(command).await,
     }
 }

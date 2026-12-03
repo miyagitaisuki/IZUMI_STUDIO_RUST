@@ -1,0 +1,11 @@
+[package]
+name = "izumi-mcp"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+izumi-db = { path = "../izumi-db" }
+izumi-gate = { path = "../izumi-gate" }
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
