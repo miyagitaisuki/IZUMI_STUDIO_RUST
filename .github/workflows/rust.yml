@@ -1,0 +1,53 @@
+name: rust-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust-workspace:
+    name: Rust workspace (fmt, clippy, test, ts-rs)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Check formatting
+        run: cargo fmt --check
+      - name: Run clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Run workspace tests
+        run: cargo test --workspace
+      - name: Verify ts-rs binding export
+        run: cargo run -p izumi-cli -- pipeline export-ts target/ci-generated-ts
+
+  rust-tauri-ui:
+    name: Tauri v2 desktop app (check & test)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "apps/izumi-ui/src-tauri -> target"
+      - name: Check Tauri app
+        run: cargo check --manifest-path apps/izumi-ui/src-tauri/Cargo.toml
+      - name: Test Tauri app
+        run: cargo test --manifest-path apps/izumi-ui/src-tauri/Cargo.toml
