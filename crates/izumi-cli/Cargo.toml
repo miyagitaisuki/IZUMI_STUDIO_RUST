@@ -9,6 +9,7 @@ path = "src/main.rs"
 
 [dependencies]
 clap.workspace = true
+izumi-gate = { path = "../izumi-gate" }
 izumi-hub = { path = "../izumi-hub" }
 reqwest.workspace = true
 serde.workspace = true

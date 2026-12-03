@@ -1,10 +1,12 @@
 mod doctor;
+mod gate_cmd;
 mod hub_cmd;
 
 use std::path::PathBuf;
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
+use gate_cmd::GateCommands;
 use hub_cmd::HubCommands;
 
 #[derive(Debug, Parser)]
@@ -38,6 +40,11 @@ enum Commands {
     Hub {
         #[command(subcommand)]
         command: HubCommands,
+    },
+    /// Run Director (Gate 2) and Coder (Gate 3) quality checks
+    Gate {
+        #[command(subcommand)]
+        command: GateCommands,
     },
 }
 
@@ -81,5 +88,6 @@ async fn main() -> ExitCode {
             ExitCode::from(doctor::exit_code_for(&report.overall))
         }
         Commands::Hub { command } => hub_cmd::run_hub_command(command).await,
+        Commands::Gate { command } => gate_cmd::run_gate_command(command),
     }
 }

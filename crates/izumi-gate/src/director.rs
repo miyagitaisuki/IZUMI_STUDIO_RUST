@@ -1,0 +1,272 @@
+use std::collections::HashSet;
+use std::fs;
+use std::path::Path;
+use std::time::Instant;
+
+use serde::Deserialize;
+
+use crate::hash::strip_bom;
+use crate::report::{GateMetrics, GateReport, GateViolation};
+
+#[derive(Debug, Deserialize)]
+struct ProjectYaml {
+    series: Option<String>,
+    aivis_speed: Option<f64>,
+    speed_scale: Option<f64>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct ShortSpec {
+    pub start: (usize, usize),
+    pub grammar: CueRef,
+    #[serde(default)]
+    pub examples: Vec<CueRef>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct CueRef {
+    pub cue: usize,
+}
+
+#[derive(Debug, Deserialize)]
+struct DirectorScene {
+    lane: Option<String>,
+    #[serde(default)]
+    cues: Vec<usize>,
+}
+
+#[derive(Debug, Deserialize)]
+struct DirectorPlan {
+    lane: Option<String>,
+    #[serde(default)]
+    total_cues: Option<usize>,
+    #[serde(default)]
+    scenes: Vec<DirectorScene>,
+    #[serde(default)]
+    shorts: Vec<ShortSpec>,
+}
+
+pub fn validate_short_order(short: &ShortSpec, index: usize, file: &str) -> Vec<GateViolation> {
+    let mut violations = Vec::new();
+    let (a, b) = short.start;
+    if a > b || b >= short.grammar.cue {
+        violations.push(GateViolation::error(
+            "DIR_CUE_ORDER",
+            Some(file.to_string()),
+            None,
+            None,
+            format!(
+                "short[{index}] start=({a}, {b}) violates a <= b < grammar.cue ({})",
+                short.grammar.cue
+            ),
+            Some("Ensure short start tuple ends strictly before grammar.cue"),
+        ));
+    }
+
+    let mut prev = short.grammar.cue;
+    for (ex_idx, ex) in short.examples.iter().enumerate() {
+        if ex.cue <= prev {
+            violations.push(GateViolation::error(
+                "DIR_CUE_ORDER",
+                Some(file.to_string()),
+                None,
+                None,
+                format!(
+                    "short[{index}].examples[{ex_idx}].cue ({}) must be > previous ({prev})",
+                    ex.cue
+                ),
+                Some("Order example cues strictly ascending after grammar.cue"),
+            ));
+        }
+        prev = ex.cue;
+    }
+
+    violations
+}
+
+fn check_project_yaml(lesson_dir: &Path, violations: &mut Vec<GateViolation>) {
+    let yaml_path = lesson_dir.join("project.yaml");
+    if !yaml_path.is_file() {
+        return;
+    }
+
+    let Ok(raw) = fs::read_to_string(&yaml_path) else {
+        violations.push(GateViolation::warning(
+            "DIR_PROJECT_YAML_UNREADABLE",
+            Some("project.yaml".to_string()),
+            None,
+            None,
+            "Could not read project.yaml",
+            None,
+        ));
+        return;
+    };
+
+    let parsed: ProjectYaml = match serde_yml::from_str(strip_bom(&raw)) {
+        Ok(val) => val,
+        Err(err) => {
+            violations.push(GateViolation::error(
+                "DIR_PROJECT_YAML_SCHEMA",
+                Some("project.yaml".to_string()),
+                None,
+                None,
+                format!("Invalid project.yaml schema: {err}"),
+                None,
+            ));
+            return;
+        }
+    };
+
+    let speed = parsed.aivis_speed.or(parsed.speed_scale);
+    if let (Some(series), Some(spd)) = (parsed.series.as_deref(), speed) {
+        let lower = series.to_lowercase();
+        let expected = if lower.contains("minna") { 1.0 } else { 1.02 };
+        if (spd - expected).abs() > 0.005 {
+            violations.push(GateViolation::warning(
+                "DIR_SPEED_MISMATCH",
+                Some("project.yaml".to_string()),
+                None,
+                None,
+                format!("Speech speed {spd} differs from series standard {expected}"),
+                Some("Use 1.02 for TRY! N2 / Business Japanese, 1.0 for Minna no Nihongo"),
+            ));
+        }
+    }
+}
+
+fn load_director_plan(lesson_dir: &Path) -> Result<(String, DirectorPlan), GateViolation> {
+    let json_path = lesson_dir.join("director_plan.json");
+    if json_path.is_file() {
+        let raw = fs::read_to_string(&json_path).map_err(|err| {
+            GateViolation::error(
+                "DIR_PLAN_READ",
+                Some("director_plan.json".to_string()),
+                None,
+                None,
+                format!("Failed to read director_plan.json: {err}"),
+                None,
+            )
+        })?;
+        let plan = serde_json::from_str::<DirectorPlan>(strip_bom(&raw)).map_err(|err| {
+            GateViolation::error(
+                "DIR_PLAN_SCHEMA",
+                Some("director_plan.json".to_string()),
+                None,
+                None,
+                format!("Invalid director_plan.json schema: {err}"),
+                None,
+            )
+        })?;
+        return Ok(("director_plan.json".to_string(), plan));
+    }
+
+    let yaml_path = lesson_dir.join("director_plan.yaml");
+    if yaml_path.is_file() {
+        let raw = fs::read_to_string(&yaml_path).map_err(|err| {
+            GateViolation::error(
+                "DIR_PLAN_READ",
+                Some("director_plan.yaml".to_string()),
+                None,
+                None,
+                format!("Failed to read director_plan.yaml: {err}"),
+                None,
+            )
+        })?;
+        let plan = serde_yml::from_str::<DirectorPlan>(strip_bom(&raw)).map_err(|err| {
+            GateViolation::error(
+                "DIR_PLAN_SCHEMA",
+                Some("director_plan.yaml".to_string()),
+                None,
+                None,
+                format!("Invalid director_plan.yaml schema: {err}"),
+                None,
+            )
+        })?;
+        return Ok(("director_plan.yaml".to_string(), plan));
+    }
+
+    Err(GateViolation::error(
+        "DIR_PLAN_MISSING",
+        None,
+        None,
+        None,
+        "Missing director_plan.json or director_plan.yaml in lesson directory",
+        Some("Generate director plan before running Gate 2"),
+    ))
+}
+
+pub fn run_director_gate(lesson_dir: &Path, strict: bool) -> GateReport {
+    let started = Instant::now();
+    let mut violations = Vec::new();
+    let mut metrics = GateMetrics::default();
+
+    check_project_yaml(lesson_dir, &mut violations);
+
+    match load_director_plan(lesson_dir) {
+        Ok((file_name, plan)) => {
+            metrics.total_scenes = plan.scenes.len();
+
+            if let Some(ref lane) = plan.lane {
+                if lane != "creative" {
+                    violations.push(GateViolation::error(
+                        "DIR_INVALID_LANE",
+                        Some(file_name.clone()),
+                        None,
+                        None,
+                        format!("Plan lane must be 'creative', found '{lane}'"),
+                        Some("Set lane: creative for all automated Director sessions"),
+                    ));
+                }
+            }
+
+            let mut covered_cues = HashSet::new();
+            for (idx, scene) in plan.scenes.iter().enumerate() {
+                if let Some(ref lane) = scene.lane {
+                    if lane != "creative" {
+                        violations.push(GateViolation::error(
+                            "DIR_INVALID_LANE",
+                            Some(file_name.clone()),
+                            None,
+                            None,
+                            format!("Scene[{idx}] lane must be 'creative', found '{lane}'"),
+                            Some("Set lane: creative"),
+                        ));
+                    }
+                }
+                for &cue in &scene.cues {
+                    covered_cues.insert(cue);
+                }
+            }
+
+            if let Some(total) = plan.total_cues {
+                for cue_idx in 0..total {
+                    if !covered_cues.contains(&cue_idx) {
+                        violations.push(GateViolation::error(
+                            "DIR_CUE_COVERAGE",
+                            Some(file_name.clone()),
+                            None,
+                            None,
+                            format!("Cue {cue_idx} is not covered by any scene"),
+                            Some("Map every script cue into at least one scene"),
+                        ));
+                    }
+                }
+            }
+
+            for (idx, short) in plan.shorts.iter().enumerate() {
+                violations.extend(validate_short_order(short, idx, &file_name));
+            }
+        }
+        Err(violation) => violations.push(violation),
+    }
+
+    let duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+    GateReport::build(
+        "director",
+        lesson_dir.display().to_string(),
+        strict,
+        duration_ms,
+        metrics,
+        violations,
+    )
+}

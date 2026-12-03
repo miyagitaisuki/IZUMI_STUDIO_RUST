@@ -1,0 +1,332 @@
+use std::collections::HashSet;
+use std::fs;
+use std::path::{Component, Path};
+use std::sync::OnceLock;
+use std::time::Instant;
+
+use regex::Regex;
+use serde::Deserialize;
+use walkdir::WalkDir;
+
+use crate::hash::{sha256_normalized, strip_bom};
+use crate::presets::load_overlay_presets;
+use crate::report::{GateMetrics, GateReport, GateViolation};
+use crate::tsx_ast::check_tsx_source;
+
+#[derive(Debug, Deserialize)]
+struct SceneManifest {
+    expected_script_hash: Option<String>,
+    script_file: Option<String>,
+    #[serde(default)]
+    scenes: Vec<ManifestScene>,
+}
+
+#[derive(Debug, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+enum SceneKind {
+    Vislib,
+    CustomScene,
+}
+
+#[derive(Debug, Deserialize)]
+struct ManifestScene {
+    kind: SceneKind,
+    overlay: Option<String>,
+}
+
+fn is_safe_relative_path(rel: &str) -> bool {
+    let path = Path::new(rel);
+    if path.is_absolute() {
+        return false;
+    }
+    !path.components().any(|c| {
+        matches!(
+            c,
+            Component::ParentDir | Component::RootDir | Component::Prefix(_)
+        )
+    })
+}
+
+fn overlay_py_regex() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| Regex::new(r"presets\.OVERLAY\.([A-Za-z0-9_]+)").expect("valid regex"))
+}
+
+fn script_hash_py_regex() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| {
+        Regex::new(r#"(?:SCRIPT_HASH\s*=\s*["']|sha256:\s*)([0-9a-fA-F]{64})"#)
+            .expect("valid hash regex")
+    })
+}
+
+fn inspect_manifest_or_py(
+    lesson_dir: &Path,
+    allowed_overlays: &HashSet<String>,
+    metrics: &mut GateMetrics,
+    violations: &mut Vec<GateViolation>,
+) {
+    let json_path = lesson_dir.join("scenes.json");
+    if json_path.is_file() {
+        let Ok(raw) = fs::read_to_string(&json_path) else {
+            violations.push(GateViolation::error(
+                "CODER_MANIFEST_READ",
+                Some("scenes.json".to_string()),
+                None,
+                None,
+                "Failed to read scenes.json",
+                None,
+            ));
+            return;
+        };
+
+        let manifest: SceneManifest = match serde_json::from_str(strip_bom(&raw)) {
+            Ok(val) => val,
+            Err(err) => {
+                violations.push(GateViolation::error(
+                    "CODER_MANIFEST_SCHEMA",
+                    Some("scenes.json".to_string()),
+                    None,
+                    None,
+                    format!("Invalid scenes.json schema: {err}"),
+                    None,
+                ));
+                return;
+            }
+        };
+
+        for scene in &manifest.scenes {
+            match scene.kind {
+                SceneKind::CustomScene => metrics.custom_scenes += 1,
+                SceneKind::Vislib => metrics.vislib_scenes += 1,
+            }
+            if let Some(ref ov) = scene.overlay {
+                if !allowed_overlays.contains(ov) {
+                    violations.push(GateViolation::error(
+                        "CODER_INVALID_OVERLAY",
+                        Some("scenes.json".to_string()),
+                        None,
+                        None,
+                        format!("Unknown presets.OVERLAY constant '{ov}'"),
+                        Some("Use one of the 17 allowlisted presets.OVERLAY constants"),
+                    ));
+                }
+            }
+        }
+        metrics.total_scenes = manifest.scenes.len();
+
+        if let (Some(expected), Some(script_rel)) =
+            (manifest.expected_script_hash, manifest.script_file)
+        {
+            if !is_safe_relative_path(&script_rel) {
+                metrics.hash_ok = Some(false);
+                violations.push(GateViolation::error(
+                    "CODER_UNSAFE_PATH",
+                    Some(script_rel),
+                    None,
+                    None,
+                    "script_file must be a relative path inside lesson_dir",
+                    Some("Remove '..' or absolute path from script_file"),
+                ));
+                return;
+            }
+            let script_path = lesson_dir.join(&script_rel);
+            match fs::read_to_string(&script_path) {
+                Ok(content) => {
+                    let actual = sha256_normalized(&content);
+                    let ok = actual.eq_ignore_ascii_case(&expected);
+                    metrics.hash_ok = Some(ok);
+                    if !ok {
+                        violations.push(GateViolation::error(
+                            "CODER_HASH_MISMATCH",
+                            Some(script_rel),
+                            None,
+                            None,
+                            format!("Script SHA256 mismatch: expected {expected}, got {actual}"),
+                            Some("Regenerate visuals from the latest approved script"),
+                        ));
+                    }
+                }
+                Err(err) => {
+                    metrics.hash_ok = Some(false);
+                    violations.push(GateViolation::error(
+                        "CODER_SCRIPT_MISSING",
+                        Some(script_rel),
+                        None,
+                        None,
+                        format!("Referenced script file could not be read: {err}"),
+                        None,
+                    ));
+                }
+            }
+        }
+        return;
+    }
+
+    // Transitional parity mode: static scan of make_visuals.py (no Python execution)
+    let py_path = lesson_dir.join("make_visuals.py");
+    if py_path.is_file() {
+        if let Ok(raw) = fs::read_to_string(&py_path) {
+            let clean = strip_bom(&raw);
+            for cap in overlay_py_regex().captures_iter(clean) {
+                if let Some(m) = cap.get(1) {
+                    let name = m.as_str();
+                    if !allowed_overlays.contains(name) {
+                        violations.push(GateViolation::error(
+                            "CODER_INVALID_OVERLAY",
+                            Some("make_visuals.py".to_string()),
+                            None,
+                            None,
+                            format!("Unknown presets.OVERLAY constant '{name}'"),
+                            Some("Use one of the 17 allowlisted presets.OVERLAY constants"),
+                        ));
+                    }
+                }
+            }
+
+            let code_lines: Vec<&str> = clean
+                .lines()
+                .map(str::trim)
+                .filter(|l| !l.is_empty() && !l.starts_with('#') && !l.starts_with("import "))
+                .collect();
+            let code_body = code_lines.join("\n");
+            let custom_hits = code_body.matches("custom_scene").count();
+            let vislib_hits = code_body.matches("vislib.").count();
+            metrics.custom_scenes = custom_hits;
+            metrics.vislib_scenes = vislib_hits;
+            metrics.total_scenes = custom_hits + vislib_hits;
+
+            if let Some(cap) = script_hash_py_regex().captures(clean) {
+                if let Some(expected_hex) = cap.get(1).map(|m| m.as_str()) {
+                    let script_candidate = fs::read_dir(lesson_dir).ok().and_then(|entries| {
+                        entries.flatten().find_map(|entry| {
+                            let name = entry.file_name().to_string_lossy().to_string();
+                            if name.ends_with(".script.txt") || name.ends_with(".script.vi.txt") {
+                                Some(entry.path())
+                            } else {
+                                None
+                            }
+                        })
+                    });
+                    if let Some(script_path) = script_candidate {
+                        if let Ok(script_text) = fs::read_to_string(&script_path) {
+                            let actual = sha256_normalized(&script_text);
+                            let ok = actual.eq_ignore_ascii_case(expected_hex);
+                            metrics.hash_ok = Some(ok);
+                            if !ok {
+                                violations.push(GateViolation::error(
+                                    "CODER_HASH_MISMATCH",
+                                    Some("make_visuals.py".to_string()),
+                                    None,
+                                    None,
+                                    format!(
+                                        "SHA256 mismatch: expected {expected_hex}, got {actual}"
+                                    ),
+                                    Some("Regenerate make_visuals.py from latest script"),
+                                ));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+pub fn run_coder_gate(lesson_dir: &Path, strict: bool, presets_file: Option<&Path>) -> GateReport {
+    let started = Instant::now();
+    let mut violations = Vec::new();
+    let mut metrics = GateMetrics::default();
+
+    let allowed_overlays = match load_overlay_presets(presets_file) {
+        Ok(set) => set,
+        Err(msg) => {
+            violations.push(GateViolation::error(
+                "CODER_PRESETS_LOAD",
+                presets_file.map(|p| p.display().to_string()),
+                None,
+                None,
+                msg,
+                None,
+            ));
+            let duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+            return GateReport::build(
+                "coder",
+                lesson_dir.display().to_string(),
+                strict,
+                duration_ms,
+                metrics,
+                violations,
+            );
+        }
+    };
+
+    inspect_manifest_or_py(lesson_dir, &allowed_overlays, &mut metrics, &mut violations);
+
+    let custom_dir = lesson_dir.join("custom_scenes");
+    let mut tsx_files = Vec::new();
+    if custom_dir.is_dir() {
+        for entry in WalkDir::new(&custom_dir).into_iter().flatten() {
+            let path = entry.path();
+            if path.is_file() && path.extension().and_then(|e| e.to_str()) == Some("tsx") {
+                tsx_files.push(path.to_path_buf());
+            }
+        }
+        tsx_files.sort();
+    }
+
+    for tsx_path in &tsx_files {
+        let rel = tsx_path
+            .strip_prefix(lesson_dir)
+            .unwrap_or(tsx_path)
+            .display()
+            .to_string();
+        match fs::read_to_string(tsx_path) {
+            Ok(content) => violations.extend(check_tsx_source(&rel, &content)),
+            Err(err) => violations.push(GateViolation::error(
+                "CODER_TSX_READ",
+                Some(rel),
+                None,
+                None,
+                format!("Failed to read TSX file: {err}"),
+                None,
+            )),
+        }
+    }
+
+    if metrics.total_scenes == 0 {
+        violations.push(GateViolation::error(
+            "CODER_EMPTY_SCENES",
+            None,
+            None,
+            None,
+            "No scenes found in scenes.json or make_visuals.py",
+            Some("Provide a valid scenes.json manifest or make_visuals.py"),
+        ));
+    } else {
+        metrics.compute_ratio();
+        if !(0.35..=0.65).contains(&metrics.custom_ratio) {
+            violations.push(GateViolation::warning(
+                "CODER_BALANCE_RATIO",
+                None,
+                None,
+                None,
+                format!(
+                    "Custom scene ratio {:.1}% is outside the 50/50 target band (35%-65%)",
+                    metrics.custom_ratio * 100.0
+                ),
+                Some("Balance vislib templates and custom_scenes/*.tsx near 50/50"),
+            ));
+        }
+    }
+
+    let duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+    GateReport::build(
+        "coder",
+        lesson_dir.display().to_string(),
+        strict,
+        duration_ms,
+        metrics,
+        violations,
+    )
+}
