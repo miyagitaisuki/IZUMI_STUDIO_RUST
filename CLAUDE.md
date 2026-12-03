@@ -32,3 +32,7 @@
     * CI chạy `python tools/gen_gate_parity_golden.py --check` và đỏ nếu golden đã commit lệch gate Python.
     * **Schema chung:** `schemas/storyboard.schema.json` được xuất từ Pydantic bằng `python tools/gen_storyboard_schema.py` (không sửa tay; CI chạy `--check`). Đổi mô hình `Storyboard`/`StoryboardScene` thì sinh lại schema. Test `crates/izumi-gate/tests/schema_bridge.rs` buộc Rust không bao giờ lỏng hơn schema (thêm trường mới thì gõ kiểu cho nó trong `SceneSpec`/`StoryboardFile`, đừng nhét vào `extra`). Schema chỉ diễn đạt cấu trúc; luật liên trường vẫn do gate và parity giữ.
 14. **Mọi agent theo cùng một bộ luật (Claude, Antigravity, Codex...):** `AGENTS.md` (Antigravity/Codex tự đọc) chứa phần "Quy tắc repo" được **sinh từ file này**, kèm quy tắc Rust R1–R13 và quy trình làm việc chuẩn. Sửa `CLAUDE.md` xong phải chạy `python tools/sync_agent_rules.py` rồi commit cả `AGENTS.md`; CI chạy `--check` và đỏ nếu lệch. Luật mới áp dụng cho mọi agent thì ghi vào `CLAUDE.md` (nếu là quy tắc repo) hoặc phần Rust/quy trình của `AGENTS.md`, không chỉ nói miệng trong một cuộc trò chuyện.
+15. **Báo cáo khi xong việc (mọi AI: Claude Code, Izumi/Antigravity, Nagi, Codex...).** Khi xong một việc, một PR hoặc
+    hết phiên, báo cáo cho thầy theo mẫu ở `docs/LO-TRINH-RUST.md` mục 6: chặng/mục, đã xong, kiểm chứng (lệnh và kết
+    quả thật), chưa xong/lệch, **bước tiếp theo** (1–3 việc cụ thể, đánh dấu ⚠️ việc cần thầy duyệt). Cập nhật bảng
+    "Tiến độ" (mục 7) của file đó trong cùng PR. Lộ trình chuyển sang Rust: `docs/LO-TRINH-RUST.md`.
