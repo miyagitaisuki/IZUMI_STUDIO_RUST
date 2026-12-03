@@ -25,9 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STDLIB = set(sys.stdlib_module_names) | {"__future__"}
 
 # Ngoại lệ stdlib-only, ghi rõ lý do. Thêm vào đây phải ghi cả vào docs/ARCHITECTURE.md.
-STDLIB_EXCEPTIONS = {
-    "tools/qwen_mcp_server.py": {"mcp"},  # server MCP của Aoi (Ollama), chạy bằng môi trường có gói `mcp`
-}
+STDLIB_EXCEPTIONS: dict[str, set[str]] = {}
 # Tên gói Python của các dịch vụ: `apps` không import thẳng (gọi qua izumi_client / HTTP).
 SERVICE_PACKAGES = {"imeji", "textts", "ai_tools"}
 HUB_PACKAGE = "izumi"
@@ -40,7 +38,7 @@ HTTP_CLIENTS = {
     "apps/opencut/scripts/lesson_qc.py": "đường dự phòng của call_or (textts) + AivisSpeech (engine ngoài, 10101)",
     "apps/opencut/scripts/pron_review.py": "đường dự phòng của call_or (textts)",
     "apps/opencut/scripts/imeji_v2.py": "đường dự phòng khi không có hub (_via_izumi trước)",
-    "apps/opencut/pipeline/4_build.py": "GPU lease / Aoi của hub; dỡ VRAM thẳng khi hub tắt",
+    "apps/opencut/pipeline/4_build.py": "GPU lease của hub; dỡ VRAM imeji_v2 thẳng khi hub tắt",
     "apps/opencut/scripts/_lesson_jobs/config.py": "webhook báo lỗi (ngoài)",
     "apps/opencut/scripts/opencut_scenes.py": "Anthropic API (ngoài)",
     "apps/opencut/scripts/style_miner.py": "Gemini API (ngoài)",

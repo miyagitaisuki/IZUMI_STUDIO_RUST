@@ -27,7 +27,7 @@ Mọi agent làm việc trong repo này theo **cùng một bộ luật**, dù ch
    đã đóng băng: không sửa ở đó.
 5. Mỗi thư mục đã nhập vẫn có `README.md`/`CLAUDE.md` riêng: khi làm việc trong thư mục nào thì đọc và
    theo quy tắc của thư mục đó.
-6. `hub/` và `tools/` chỉ dùng thư viện chuẩn của Python (ngoại lệ có tên: `tools/qwen_mcp_server.py` cần gói `mcp`).
+6. `hub/` và `tools/` chỉ dùng thư viện chuẩn của Python.
    Luật ai được gọi ai giữa các tầng (`services` không import hub, `apps` không import code dịch vụ, `apps` chỉ gọi hub
    qua `izumi_client.py`) và bảng core/beta/lab/deprecated: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). CI kiểm
    bằng `tools/test_architecture.py`.

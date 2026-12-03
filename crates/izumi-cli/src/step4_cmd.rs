@@ -1,10 +1,12 @@
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::Arc;
 
 use clap::Subcommand;
 use izumi_db::IzumiDb;
 use izumi_pipeline::clients::PipelineConfig;
+use izumi_pipeline::orchestrator::{run_plan_with_db, verify_preview_gate};
+use izumi_pipeline::plan::{build_lesson_plan, BuildStage, PlanEnv, PlanOptions};
 use izumi_pipeline::schema::{export_typescript_types, SceneBundle};
 
 #[derive(Debug, Subcommand)]
@@ -13,19 +15,58 @@ pub enum PipelineCommands {
     Validate { bundle: PathBuf },
     /// Export auto-generated TypeScript definitions (ts-rs) for Remotion
     ExportTs { out_dir: PathBuf },
-    /// Run Gate checks, validate bundle, and orchestrate lesson build
-    Build {
-        lesson_dir: PathBuf,
+    /// Run Gate checks, validate bundle/plan, and orchestrate lesson build
+    Build(Box<BuildArgs>),
+}
 
-        #[arg(long)]
-        dry_run: bool,
+#[derive(Debug, clap::Args)]
+pub struct BuildArgs {
+    pub lesson_dir: PathBuf,
 
-        #[arg(long, default_value = "workspace/opencut.db")]
-        db: PathBuf,
+    #[arg(long)]
+    pub dry_run: bool,
 
-        #[arg(long, default_value = "http://127.0.0.1:8700")]
-        hub_url: String,
-    },
+    /// Stage to run: `all` (full) or `preview`
+    #[arg(long, default_value = "all")]
+    pub stage: String,
+
+    /// Override lesson title
+    #[arg(long)]
+    pub title: Option<String>,
+
+    /// JLPT level (N5..N1)
+    #[arg(long, default_value = "N5")]
+    pub level: String,
+
+    /// Print the generated BuildPlan as JSON without running anything
+    #[arg(long)]
+    pub plan_json: bool,
+
+    /// List step labels for the selected stage and exit
+    #[arg(long)]
+    pub list_steps: bool,
+
+    /// Resume from a specific step label (e.g. `render`, `qc video`)
+    #[arg(long = "from")]
+    pub from_step: Option<String>,
+
+    /// Reason to bypass the preview/DOM gate when running full build
+    #[arg(long)]
+    pub override_preview_gate: Option<String>,
+
+    /// Path to `apps/opencut` repo root (auto-detected from lesson_dir if omitted)
+    #[arg(long)]
+    pub repo_dir: Option<PathBuf>,
+
+    /// Force legacy declarative `scene_bundle.json` skeleton path
+    #[arg(long)]
+    pub bundle_only: bool,
+
+    #[arg(long, default_value = "workspace/opencut.db")]
+    pub db: PathBuf,
+
+    #[arg(long, default_value = "http://127.0.0.1:8700")]
+    pub hub_url: String,
 }
 
 #[derive(Debug, Subcommand)]
@@ -75,37 +116,154 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                 ExitCode::from(1)
             }
         },
-        PipelineCommands::Build {
-            lesson_dir,
-            dry_run,
-            db,
-            hub_url,
-        } => {
+        PipelineCommands::Build(args) => {
+            let BuildArgs {
+                lesson_dir,
+                dry_run,
+                stage,
+                title,
+                level,
+                plan_json,
+                list_steps,
+                from_step,
+                override_preview_gate,
+                repo_dir,
+                bundle_only,
+                db,
+                hub_url,
+            } = *args;
             if !lesson_dir.is_dir() {
                 eprintln!("Lesson directory not found: {}", lesson_dir.display());
                 return ExitCode::from(2);
             }
-            let conn = match IzumiDb::open(&db) {
-                Ok(c) => Arc::new(c),
-                Err(err) => {
-                    eprintln!("Failed to open DB: {err}");
-                    return ExitCode::from(1);
-                }
-            };
-            let cfg = PipelineConfig {
-                hub_url,
-                ..PipelineConfig::default()
-            };
-            match izumi_pipeline::orchestrator::run_build(&lesson_dir, &cfg, &conn, dry_run).await {
-                Ok(summary) => {
-                    if let Ok(out) = serde_json::to_string_pretty(&summary) {
-                        println!("{out}");
+
+            let use_lesson_plan = !bundle_only
+                && (lesson_dir.join("make_visuals.py").is_file()
+                    || plan_json
+                    || list_steps
+                    || from_step.is_some());
+
+            if use_lesson_plan {
+                let parsed_stage = match parse_build_stage(&stage) {
+                    Some(s) => s,
+                    None => {
+                        eprintln!("Invalid --stage '{stage}' (expected 'all' or 'preview')");
+                        return ExitCode::from(2);
                     }
-                    ExitCode::from(0)
+                };
+                let abs_lesson = std::fs::canonicalize(&lesson_dir).unwrap_or(lesson_dir);
+                let opencut_root = repo_dir.unwrap_or_else(|| infer_opencut_repo_dir(&abs_lesson));
+                let env = PlanEnv {
+                    repo_dir: opencut_root,
+                    python_bin: "python".to_string(),
+                    bun_bin: "bun".to_string(),
+                    node_bin: "node".to_string(),
+                };
+                let opts = PlanOptions {
+                    stage: parsed_stage,
+                    title_override: title,
+                    level,
+                };
+                let plan = match build_lesson_plan(&abs_lesson, &env, &opts) {
+                    Ok(p) => p,
+                    Err(err) => {
+                        eprintln!("Failed to build plan: {err}");
+                        return ExitCode::from(2);
+                    }
+                };
+
+                if list_steps {
+                    for (idx, step) in plan.steps.iter().enumerate() {
+                        println!("{}. {}", idx + 1, step.label);
+                    }
+                    return ExitCode::from(0);
                 }
-                Err(err) => {
-                    eprintln!("Build failed: {err}");
-                    ExitCode::from(1)
+
+                if plan_json {
+                    match serde_json::to_string_pretty(&plan) {
+                        Ok(out) => {
+                            println!("{out}");
+                            return ExitCode::from(0);
+                        }
+                        Err(err) => {
+                            eprintln!("Failed to serialize plan: {err}");
+                            return ExitCode::from(1);
+                        }
+                    }
+                }
+
+                if !dry_run && parsed_stage == BuildStage::Full {
+                    if let Err(err) =
+                        verify_preview_gate(&abs_lesson, override_preview_gate.as_deref())
+                    {
+                        eprintln!("Preview gate blocked full build: {err}");
+                        return ExitCode::from(2);
+                    }
+                }
+
+                let conn = match IzumiDb::open(&db) {
+                    Ok(c) => Arc::new(c),
+                    Err(err) => {
+                        eprintln!("Failed to open DB: {err}");
+                        return ExitCode::from(1);
+                    }
+                };
+
+                match run_plan_with_db(
+                    &plan,
+                    &abs_lesson,
+                    &conn,
+                    from_step.as_deref(),
+                    &hub_url,
+                    None,
+                    dry_run,
+                )
+                .await
+                {
+                    Ok(report) => {
+                        if !dry_run && parsed_stage == BuildStage::Preview {
+                            if let Err(err) =
+                                verify_preview_gate(&abs_lesson, override_preview_gate.as_deref())
+                            {
+                                eprintln!("Preview gate failed after preview stage: {err}");
+                                return ExitCode::from(2);
+                            }
+                        }
+                        if let Ok(out) = serde_json::to_string_pretty(&report) {
+                            println!("{out}");
+                        }
+                        ExitCode::from(0)
+                    }
+                    Err(err) => {
+                        eprintln!("Build failed: {err}");
+                        ExitCode::from(1)
+                    }
+                }
+            } else {
+                let conn = match IzumiDb::open(&db) {
+                    Ok(c) => Arc::new(c),
+                    Err(err) => {
+                        eprintln!("Failed to open DB: {err}");
+                        return ExitCode::from(1);
+                    }
+                };
+                let cfg = PipelineConfig {
+                    hub_url,
+                    ..PipelineConfig::default()
+                };
+                match izumi_pipeline::orchestrator::run_build(&lesson_dir, &cfg, &conn, dry_run)
+                    .await
+                {
+                    Ok(summary) => {
+                        if let Ok(out) = serde_json::to_string_pretty(&summary) {
+                            println!("{out}");
+                        }
+                        ExitCode::from(0)
+                    }
+                    Err(err) => {
+                        eprintln!("Build failed: {err}");
+                        ExitCode::from(1)
+                    }
                 }
             }
         }
@@ -148,5 +306,49 @@ pub fn run_sync_command(cmd: SyncCommands) -> ExitCode {
                 ExitCode::from(1)
             }
         },
+    }
+}
+
+fn parse_build_stage(raw: &str) -> Option<BuildStage> {
+    match raw.trim().to_ascii_lowercase().as_str() {
+        "all" | "full" => Some(BuildStage::Full),
+        "preview" => Some(BuildStage::Preview),
+        _ => None,
+    }
+}
+
+fn infer_opencut_repo_dir(lesson_dir: &Path) -> PathBuf {
+    if let Some(lessons_dir) = lesson_dir.parent() {
+        if lessons_dir.file_name().and_then(|n| n.to_str()) == Some("lessons") {
+            if let Some(repo) = lessons_dir.parent() {
+                return repo.to_path_buf();
+            }
+        }
+    }
+    std::env::current_dir()
+        .unwrap_or_else(|_| PathBuf::from("."))
+        .join("apps")
+        .join("opencut")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parse_build_stage_accepts_all_full_preview() {
+        assert_eq!(parse_build_stage("all"), Some(BuildStage::Full));
+        assert_eq!(parse_build_stage("FULL"), Some(BuildStage::Full));
+        assert_eq!(parse_build_stage("preview"), Some(BuildStage::Preview));
+        assert_eq!(parse_build_stage("unknown"), None);
+    }
+
+    #[test]
+    fn infer_opencut_repo_dir_extracts_parent_of_lessons() {
+        let p = PathBuf::from(r"D:\AI\izumi-studio\apps\opencut\lessons\try-n2-96-99");
+        assert_eq!(
+            infer_opencut_repo_dir(&p),
+            PathBuf::from(r"D:\AI\izumi-studio\apps\opencut")
+        );
     }
 }
