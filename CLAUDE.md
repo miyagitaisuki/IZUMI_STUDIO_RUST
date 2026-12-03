@@ -30,3 +30,7 @@
     * Hàm chọn bộ luật (vd `looks_like_storyboard`) không được rơi về đường lỏng hơn khi thư mục có thêm file khác (vd `director_plan.*`): vi phạm của các bộ luật được cộng lại.
     * Hằng số chép tay từ Python phải có test drift so với `python_constants.json`.
     * CI chạy `python tools/gen_gate_parity_golden.py --check` và đỏ nếu golden đã commit lệch gate Python.
+14. **Báo cáo khi xong việc (mọi AI: Claude Code, Izumi/Antigravity, Nagi, Codex...).** Khi xong một việc, một PR hoặc
+    hết phiên, báo cáo cho thầy theo mẫu ở `docs/LO-TRINH-RUST.md` mục 6: chặng/mục, đã xong, kiểm chứng (lệnh và kết
+    quả thật), chưa xong/lệch, **bước tiếp theo** (1–3 việc cụ thể, đánh dấu ⚠️ việc cần thầy duyệt). Cập nhật bảng
+    "Tiến độ" (mục 7) của file đó trong cùng PR. Lộ trình chuyển sang Rust: `docs/LO-TRINH-RUST.md`.
