@@ -18,6 +18,9 @@ use crate::report::GateViolation;
 const ALLOWED_IMPORTS: &[&str] = &[
     "react",
     "remotion",
+    "custom-kit",
+    "sketch-kit",
+    "CustomSceneShell",
     "./custom-kit",
     "./sketch-kit",
     "./CustomSceneShell",
