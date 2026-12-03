@@ -86,18 +86,15 @@ IZUMI_STUDIO_RUST/
 
 ### Việc tiếp theo (chốt 2026-12-03, làm ở phiên sau)
 
-Chưa có mục nào dưới đây được bắt đầu. Mỗi mục cần người dùng chọn hướng trước khi làm.
+Cập nhật 2026-12-03 (sau lượt kiểm tra): các mục 1, 2, 4, 5 dưới đây đã được đối chiếu lại với code; phần đã xong được đánh dấu.
 
-1. **Khoảng lệch gate Director Rust ↔ Python (ưu tiên cao nhất).** Test parity (`crates/izumi-gate/tests/parity_python.rs`) ghi nhận 8/10 ca lệch, kể cả bài mẫu thật `try-n2-48-52` (Python FAIL 8 overlay bị cấm, Rust PASS). Chọn một:
-   * **B (ĐÃ LÀM tại `a4b793b`: parity 10/10, `KNOWN_DIVERGENCES` rỗng; còn lại: kế thừa `project.yaml`, bỏ fallback kiểu plan khi không cần):** chuyển dần luật từ `apps/opencut/pipeline/2_gate_director.py` sang Rust (overlay bị cấm, `scene_id` trùng, neo thời gian `anchor`/`cue_start`, danh sách `main_component`, tối thiểu 2 cảnh, `lane=factory`). Mỗi luật xong thì xoá một dòng khỏi `KNOWN_DIVERGENCES`. Đổi hành vi gate thật, cần duyệt riêng.
-   * **C:** chốt hai gate chủ ý khác nhau (Rust cho `director_plan`, Python cho `storyboard.json`), ghi vào `docs/ARCHITECTURE.md`, bỏ ý định parity.
-   * Sinh lại golden khi thêm ca hoặc đổi luật Python: `python tools/gen_gate_parity_golden.py` (cần `pydantic`), rồi xem diff `python_golden.json`.
-2. **Gói CI (Option D):** `deny.toml` + job `cargo deny`, kiểm tra kiến trúc Rust (script đọc `cargo metadata`), gộp `rust.yml` và `ci.yml` (hai workflow Rust trùng việc trên Windows), bật branch protection và auto-merge sau khi người duyệt (cần quyền admin repo). Chỉ báo cáo, không chặn: độ phủ dòng thay đổi (`cargo-llvm-cov`), `cargo-machete`, `cargo-mutants --in-diff` theo lịch. Bỏ `udeps`; chưa đặt cổng benchmark; AI reviewer chỉ tư vấn; không auto-merge theo chỉ số. Chưa đo được độ phủ baseline (cài `cargo-llvm-cov` bị chặn trong container).
-   * **Cầu nối schema (Option C, đã làm, hash ở mục 6):** `schemas/storyboard.schema.json` xuất từ Pydantic; Rust không được lỏng hơn schema. **Còn lại (chưa bắt đầu):** dùng cùng schema phía TS/Remotion (`apps/intro/src/lesson/validate.ts` chưa được đối chiếu), và `project.yaml` kế thừa `level/profile/aspect` chưa port.
+1. **Gate Director Rust ↔ Python.** ✅ Đã xong phần parity: `KNOWN_DIVERGENCES` rỗng, 70/70 ca khớp (`a4b793b`, `2bdd786`); kế thừa `level/profile/aspect` từ `project.yaml` đã port; `tools/gen_gate_parity_golden.py --check` pass sau khi bỏ cờ `-I` (`1461533`). **Còn lại:** (a) đối chiếu `apps/intro/src/lesson/validate.ts` với schema (chưa làm); (b) fallback kiểu plan khi không cần: đổi hành vi gate, ⚠️ cần duyệt riêng.
+2. **Gói CI (Option D).** ✅ Đã có: `deny.toml` và job `cargo-deny` (`cargo deny check` pass cục bộ); `rust.yml` đã gộp vào `ci.yml`; kiểm tra kiến trúc Rust (`check_rust_arch.py`). **Còn lại (cần quyền admin repo):** branch protection, auto-merge sau khi người duyệt; các check chỉ báo cáo (`cargo-llvm-cov`, `cargo-machete`, `cargo-mutants --in-diff`) theo lịch. Chưa đo được độ phủ baseline (cài `cargo-llvm-cov` bị chặn trong container).
+   * **Cầu nối schema (Option C, đã làm, hash ở mục 6):** `schemas/storyboard.schema.json` xuất từ Pydantic; Rust không được lỏng hơn schema. **Còn lại:** dùng cùng schema phía TS/Remotion (`apps/intro/src/lesson/validate.ts` chưa đọc schema). `project.yaml` đã port.
    * **Đã làm (`999865e`):** `CODEOWNERS` (cần bật "Require review from Code Owners" và người duyệt khác chủ PR hoặc admin bypass), `ci.yml` chạy với mọi PR (kể cả PR xếp chồng), job `Gate parity golden` (`--check`), quy tắc 13 trong `CLAUDE.md`. **Còn lại:** `deny.toml` + `cargo deny`, kiểm tra kiến trúc Rust, gộp `rust.yml` và `ci.yml`, branch protection, các check chỉ báo cáo.
 3. **`run_build` mới là khung:** chưa gọi AivisSpeech, ComfyUI, Remotion. Làm từng bước thật, bắt đầu từ AivisSpeech kèm mock server.
-4. **Tài liệu:** `CLAUDE.md` và `AGENTS.md` còn tham chiếu đường dẫn repo cũ; viết lại cho repo Rust.
-5. **Nợ kỹ thuật nhỏ:** vài handler CLI async còn I/O đồng bộ nhỏ (vd `is_dir()` trong `run_pipeline_command`); `spawn_blocking` không huỷ được giữa chừng; cảnh báo RUSTSEC-2026-0543 (`chrono` unmaintained, không chặn).
+4. **Tài liệu.** ✅ `CLAUDE.md` đã viết lại cho repo Rust (`006a268`), `AGENTS.md` đã sinh lại và `sync_agent_rules.py --check` khớp.
+5. **Nợ kỹ thuật nhỏ.** ✅ `run_pipeline_command` đã dùng `tokio::fs` (`fa49a10`). **Còn lại:** `spawn_blocking` không huỷ được giữa chừng; cảnh báo RUSTSEC-2026-0543 (`chrono` unmaintained, không chặn).
 
 ## 6. Lịch sử thay đổi
 
