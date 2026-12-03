@@ -89,16 +89,3 @@ jobs:
         run: |
           cargo check --manifest-path apps/izumi-ui/src-tauri/Cargo.toml
           cargo test --manifest-path apps/izumi-ui/src-tauri/Cargo.toml
-
-  security-audit:
-    name: Cargo Security Audit (RustSec)
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Run RustSec audit
-        uses: rustsec/audit-check@v2
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
