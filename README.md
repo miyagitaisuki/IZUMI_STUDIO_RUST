@@ -72,7 +72,7 @@ IZUMI_STUDIO_RUST/
 | `channel-intro-vn` | `88.1s` (`< 120s`) | — | — | `metrics.json` partial (`izumi parity`: 2/2 PASS) |
 | `short-blender-sample` | Fixture (`blender_shots` + Short) | `20` / `11` | — | `plan.*.json` (`blender b0_office` + `short ...`) |
 
-> Ghi chú `_build_timing.json`: `4_build.py` (cả `izumi-studio-rust` và `D:\AI\izumi-studio`) đã gắn đo thời gian từng bước + đỉnh VRAM/RAM (`nvidia-smi` + `GlobalMemoryStatusEx`); lượt chạy thử trên Windows tạm dừng tại bước cấp GPU của Hub đang chạy (`AttributeError: 'Registry' object has no attribute 'env_exports'`), sẽ ghi số đo wall-time/VRAM từng bước ngay khi dựng bài mới qua Hub sạch.
+> Ghi chú `_build_timing.json`: `4_build.py` (cả `izumi-studio-rust` và `D:\AI\izumi-studio`) đã gắn đo thời gian từng bước + đỉnh VRAM/RAM (`nvidia-smi` + `GlobalMemoryStatusEx`). Chạy kiểm chứng thực tế trên máy Windows (AMD Radeon RX 6600, `--from "qc video"` trên `biz-letter-ch2-bai4` với offline-hub fallback) ghi nhận: `gate coder` **0.171s**, `qc video` **10.354s**, `thumbnail` **14.437s**, tổng **25.009s**, `peak_ram_mb: 12094 MiB`, `peak_vram_mb: null` (RX 6600).
 
 * [x] **Bước 1 — Khung & Hub:** Khởi tạo Cargo Workspace, dựng `izumi-hub` (`:8700`, GPU Lease) và lệnh `izumi doctor` kiểm tra môi trường (FFmpeg, Node/Remotion, port AI, GPU). (`DONE`: `SPEC-01` & `SPEC-02` đã pass toàn bộ `fmt`, `clippy`, `19/19 tests` và test thực tế trên `:8701`).
 * [x] **Bước 2 — Hệ thống Gate:** Viết `izumi-gate` thay `2_gate_director.py` và `3_gate_coder.py` (dùng `oxc_parser` kiểm tra `custom_scenes/*.tsx`, hash và tỷ lệ 50/50). (`DONE`: `SPEC-03` đã pass `fmt`, `clippy`, `28/28 tests` và chạy thử trên `try-n2-1-8` trong 82ms).
