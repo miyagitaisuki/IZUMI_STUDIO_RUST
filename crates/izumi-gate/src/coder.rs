@@ -49,11 +49,14 @@ fn is_safe_relative_path(rel: &str) -> bool {
 
 fn overlay_py_regex() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
+    // expect: mẫu regex là hằng biên dịch cố định; chỉ lỗi nếu lập trình viên sửa sai mẫu, và
+    // các test của gate chạy qua hàm này nên lỗi sẽ lộ ngay khi chạy CI (không phụ thuộc đầu vào).
     RE.get_or_init(|| Regex::new(r"presets\.OVERLAY\.([A-Za-z0-9_]+)").expect("valid regex"))
 }
 
 fn script_hash_py_regex() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
+    // expect: xem lý do ở overlay_py_regex (mẫu hằng, bị test phủ).
     RE.get_or_init(|| {
         Regex::new(r#"(?:SCRIPT_HASH\s*=\s*["']|sha256:\s*)([0-9a-fA-F]{64})"#)
             .expect("valid hash regex")

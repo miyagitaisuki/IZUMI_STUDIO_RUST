@@ -1,3 +1,4 @@
+use std::borrow::Cow;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -55,6 +56,19 @@ pub enum GateCommands {
     },
 }
 
+/// Định dạng vị trí vi phạm: `file:dòng:cột`, chỉ `file`, hoặc `-`.
+///
+/// Ownership: mượn `file`, không sở hữu gì. Borrowing: `Option<&str>` bất biến.
+/// Allocation: chỉ khi có cả dòng và cột (`format!`); hai nhánh còn lại trả về tham chiếu.
+/// Clone: không. Complexity: O(độ dài `file`).
+fn format_location(file: Option<&str>, line: Option<u32>, column: Option<u32>) -> Cow<'_, str> {
+    match (file, line, column) {
+        (Some(f), Some(l), Some(c)) => Cow::Owned(format!("{f}:{l}:{c}")),
+        (Some(f), _, _) => Cow::Borrowed(f),
+        _ => Cow::Borrowed("-"),
+    }
+}
+
 fn print_gate_report(report: &GateReport, as_json: bool) -> ExitCode {
     if as_json {
         match serde_json::to_string_pretty(report) {
@@ -75,11 +89,7 @@ fn print_gate_report(report: &GateReport, as_json: bool) -> ExitCode {
                 Severity::Error => "ERR ",
                 Severity::Warning => "WARN",
             };
-            let loc = match (&v.file, v.line, v.column) {
-                (Some(f), Some(l), Some(c)) => format!("{f}:{l}:{c}"),
-                (Some(f), _, _) => f.clone(),
-                _ => "-".to_string(),
-            };
+            let loc = format_location(v.file.as_deref(), v.line, v.column);
             println!("  [{sev}] {} ({loc}) - {}", v.code, v.message);
         }
     }
@@ -127,5 +137,36 @@ pub fn run_gate_command(cmd: GateCommands) -> ExitCode {
             let report = izumi_gate::run_all_gates(&lesson_dir, strict, presets_file.as_deref());
             print_gate_report(&report, json)
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn location_formats_all_shapes_without_allocating_for_borrowed_cases() {
+        assert_eq!(format_location(None, None, None), "-");
+        assert_eq!(format_location(None, Some(3), Some(4)), "-");
+        assert_eq!(format_location(Some("a.tsx"), None, None), "a.tsx");
+        assert_eq!(format_location(Some("a.tsx"), Some(3), None), "a.tsx");
+        assert_eq!(
+            format_location(Some("a.tsx"), Some(3), Some(9)),
+            "a.tsx:3:9"
+        );
+        assert!(matches!(
+            format_location(Some("a.tsx"), None, None),
+            Cow::Borrowed(_)
+        ));
+        assert!(matches!(
+            format_location(None, None, None),
+            Cow::Borrowed(_)
+        ));
+    }
+
+    #[test]
+    fn location_handles_empty_file_name() {
+        assert_eq!(format_location(Some(""), None, None), "");
+        assert_eq!(format_location(Some(""), Some(1), Some(1)), ":1:1");
     }
 }

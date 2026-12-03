@@ -1,5 +1,6 @@
 use std::path::PathBuf;
 use std::process::ExitCode;
+use std::sync::Arc;
 
 use clap::Subcommand;
 use izumi_db::IzumiDb;
@@ -85,7 +86,7 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                 return ExitCode::from(2);
             }
             let conn = match IzumiDb::open(&db) {
-                Ok(c) => c,
+                Ok(c) => Arc::new(c),
                 Err(err) => {
                     eprintln!("Failed to open DB: {err}");
                     return ExitCode::from(1);
@@ -95,7 +96,7 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                 hub_url,
                 ..PipelineConfig::default()
             };
-            match izumi_pipeline::orchestrator::run_build(&lesson_dir, &cfg, &conn, dry_run).await {
+            match izumi_pipeline::orchestrator::run_build(&lesson_dir, &cfg, conn, dry_run).await {
                 Ok(summary) => {
                     if let Ok(out) = serde_json::to_string_pretty(&summary) {
                         println!("{out}");

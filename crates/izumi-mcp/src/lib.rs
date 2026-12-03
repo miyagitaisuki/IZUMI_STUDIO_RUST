@@ -1,9 +1,10 @@
 use std::path::PathBuf;
+use std::sync::Arc;
 
 use izumi_db::IzumiDb;
 use serde::Deserialize;
 use serde_json::{json, Value};
-use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
+use tokio::io::{AsyncBufRead, AsyncBufReadExt, AsyncWrite, AsyncWriteExt, BufReader};
 
 pub struct McpContext {
     pub db: IzumiDb,
@@ -176,16 +177,41 @@ pub fn handle_jsonrpc_line(line: &str, ctx: &McpContext) -> Option<String> {
     Some(resp)
 }
 
+/// Chạy máy chủ MCP trên stdin/stdout cho tới khi stdin đóng.
+///
+/// Ownership: nhận `ctx` theo giá trị rồi bọc `Arc` để chia sẻ với task chặn luồng.
+/// Borrowing: không giữ tham chiếu qua `.await`. Allocation: một `String` mỗi dòng đọc và mỗi
+/// phản hồi. Clone: một `Arc::clone` mỗi request. Complexity: O(tổng số byte vào + ra).
 pub async fn serve_stdio(ctx: McpContext) -> std::io::Result<()> {
-    let stdin = tokio::io::stdin();
-    let mut stdout = tokio::io::stdout();
-    let mut lines = BufReader::new(stdin).lines();
+    serve_lines(BufReader::new(tokio::io::stdin()), tokio::io::stdout(), ctx).await
+}
+
+/// Vòng lặp JSON-RPC tổng quát trên bất kỳ reader/writer async nào (để test không cần stdin thật).
+///
+/// Mỗi request chạy trong `spawn_blocking` vì `handle_jsonrpc_line` làm I/O chặn luồng (SQLite,
+/// đọc file và parse TSX trong gate). Task luôn được `await` ngay nên request được xử lý tuần
+/// tự, đúng thứ tự, và không có task chạy ngầm.
+///
+/// Ownership: `ctx` do hàm giữ (qua `Arc`); `line` được chuyển vào task. Borrowing: không.
+/// Allocation: `String` mỗi dòng, `String` phản hồi. Clone: một `Arc::clone` mỗi request.
+/// Complexity: O(tổng số byte vào + ra).
+async fn serve_lines<R, W>(reader: R, mut writer: W, ctx: McpContext) -> std::io::Result<()>
+where
+    R: AsyncBufRead + Unpin,
+    W: AsyncWrite + Unpin,
+{
+    let ctx = Arc::new(ctx);
+    let mut lines = reader.lines();
 
     while let Some(line) = lines.next_line().await? {
-        if let Some(reply) = handle_jsonrpc_line(&line, &ctx) {
-            stdout.write_all(reply.as_bytes()).await?;
-            stdout.write_all(b"\n").await?;
-            stdout.flush().await?;
+        let task_ctx = Arc::clone(&ctx); // CLONE_REASON: task chặn luồng cần 'static; Arc chỉ tăng bộ đếm
+        let reply = tokio::task::spawn_blocking(move || handle_jsonrpc_line(&line, &task_ctx))
+            .await
+            .map_err(std::io::Error::other)?;
+        if let Some(reply) = reply {
+            writer.write_all(reply.as_bytes()).await?;
+            writer.write_all(b"\n").await?;
+            writer.flush().await?;
         }
     }
 
@@ -254,5 +280,71 @@ mod tests {
         .expect("unknown method");
         let unk_val: Value = serde_json::from_str(&unknown).expect("valid json");
         assert_eq!(unk_val["error"]["code"], -32601);
+    }
+
+    /// Chạy `serve_lines` trên đầu vào cho trước và trả về các dòng phản hồi.
+    async fn run_serve(input: &str) -> Vec<Value> {
+        let mut output: Vec<u8> = Vec::new();
+        serve_lines(BufReader::new(input.as_bytes()), &mut output, test_ctx())
+            .await
+            .expect("serve loop finishes at EOF");
+        String::from_utf8(output)
+            .expect("utf8 output")
+            .lines()
+            .map(|l| serde_json::from_str(l).expect("each reply is valid json"))
+            .collect()
+    }
+
+    #[tokio::test]
+    async fn serve_lines_empty_input_produces_no_output() {
+        assert!(run_serve("").await.is_empty());
+    }
+
+    #[tokio::test]
+    async fn serve_lines_single_request_gets_one_reply_and_notification_none() {
+        let replies = run_serve(concat!(
+            r#"{"jsonrpc":"2.0","method":"notifications/initialized"}"#,
+            "\n",
+            r#"{"jsonrpc":"2.0","id":7,"method":"tools/list"}"#,
+            "\n",
+        ))
+        .await;
+        assert_eq!(replies.len(), 1);
+        assert_eq!(replies[0]["id"], 7);
+        assert!(replies[0]["result"]["tools"].is_array());
+    }
+
+    #[tokio::test]
+    async fn serve_lines_survives_invalid_input_and_keeps_serving() {
+        let replies = run_serve(concat!(
+            "{bad json\n",
+            "\n",
+            r#"{"jsonrpc":"1.0","id":1,"method":"tools/list"}"#,
+            "\n",
+            r#"{"jsonrpc":"2.0","id":2,"method":"tools/list"}"#,
+            "\n",
+        ))
+        .await;
+        // Dòng trống bị bỏ qua; còn lại: parse error, jsonrpc sai phiên bản, rồi một reply hợp lệ.
+        assert_eq!(replies.len(), 3);
+        assert_eq!(replies[0]["error"]["code"], -32700);
+        assert_eq!(replies[1]["error"]["code"], -32600);
+        assert_eq!(replies[2]["id"], 2);
+    }
+
+    #[tokio::test]
+    async fn serve_lines_large_input_keeps_order() {
+        let mut input = String::new();
+        for id in 0..500 {
+            input.push_str(&format!(
+                r#"{{"jsonrpc":"2.0","id":{id},"method":"tools/list"}}"#
+            ));
+            input.push('\n');
+        }
+        let replies = run_serve(&input).await;
+        assert_eq!(replies.len(), 500);
+        for (expected, reply) in replies.iter().enumerate() {
+            assert_eq!(reply["id"], expected);
+        }
     }
 }

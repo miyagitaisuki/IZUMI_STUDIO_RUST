@@ -157,17 +157,17 @@ pub fn verify_handoff(lesson_dir: &Path) -> Result<HandoffManifest, SyncError> {
 
     for item in &manifest.files {
         if !is_safe_relative(&item.relative_path) {
-            return Err(SyncError::UnsafePath(item.relative_path.clone()));
+            return Err(SyncError::UnsafePath(item.relative_path.clone())); // CLONE_REASON: lỗi sở hữu chuỗi; item chỉ được mượn từ manifest.files
         }
         let full = lesson_dir.join(&item.relative_path);
         if !full.is_file() {
-            return Err(SyncError::MissingFile(item.relative_path.clone()));
+            return Err(SyncError::MissingFile(item.relative_path.clone())); // CLONE_REASON: lỗi sở hữu chuỗi; item chỉ được mượn từ manifest.files
         }
         let (_, actual) = sha256_file(&full)?;
         if !actual.eq_ignore_ascii_case(&item.sha256) {
             return Err(SyncError::ChecksumMismatch {
-                file: item.relative_path.clone(),
-                expected: item.sha256.clone(),
+                file: item.relative_path.clone(), // CLONE_REASON: lỗi sở hữu chuỗi; item chỉ được mượn từ manifest.files
+                expected: item.sha256.clone(),    // CLONE_REASON: như trên, trường expected của lỗi
                 actual,
             });
         }
