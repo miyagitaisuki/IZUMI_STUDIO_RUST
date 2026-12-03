@@ -57,3 +57,4 @@ node_modules/
 
 # Rust workspace build artifacts
 /target/
+/apps/izumi-ui/src-tauri/target/

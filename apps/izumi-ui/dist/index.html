@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Izumi Studio — Rust Control Panel</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Izumi Studio <span class="badge">Rust v0.1</span></h1>
+      <p class="subtitle">Zero-Python Core • GPU Lease • Gate 2/3 (oxc) • SQLite WAL</p>
+    </div>
+    <div class="hub-controls">
+      <input id="hubUrl" type="text" value="http://127.0.0.1:8700" aria-label="Hub URL" />
+      <button id="btnRefreshHub" class="btn primary">Refresh Hub</button>
+      <button id="btnForceRelease" class="btn danger">Force Release GPU</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>1. Hub &amp; GPU VRAM Monitor</h2>
+      <div id="hubStatusBox" class="status-box">Click "Refresh Hub" to inspect live status.</div>
+      <div class="vram-bar-wrap">
+        <div id="vramBar" class="vram-bar" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Gate 2 &amp; Gate 3 (1-Click QC)</h2>
+      <div class="row">
+        <input id="lessonDir" type="text" placeholder="D:\AI\izumi-studio\lessons\try-n2-1-8" />
+        <label class="chk"><input id="strictGate" type="checkbox" /> Strict</label>
+        <button id="btnRunGate" class="btn primary">Run Gate All</button>
+        <button id="btnVerifySync" class="btn">Verify Handoff</button>
+      </div>
+      <pre id="gateOutput" class="output">Ready.</pre>
+    </section>
+
+    <section class="card">
+      <h2>3. Remotion TypeScript Bridge (ts-rs)</h2>
+      <div class="row">
+        <input id="tsOutDir" type="text" value="apps/remotion/src/generated" />
+        <button id="btnExportTs" class="btn primary">Export .ts Types</button>
+      </div>
+      <pre id="tsOutput" class="output">Ready.</pre>
+    </section>
+
+    <section class="card">
+      <h2>4. Recent Lesson Jobs (SQLite WAL)</h2>
+      <div class="row">
+        <input id="dbPath" type="text" value="workspace/opencut.db" />
+        <button id="btnLoadJobs" class="btn primary">Load Jobs</button>
+      </div>
+      <pre id="jobsOutput" class="output">Ready.</pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

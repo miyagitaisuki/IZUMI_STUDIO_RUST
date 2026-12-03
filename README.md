@@ -65,7 +65,7 @@ IZUMI_STUDIO_RUST/
 * [x] **Bước 2 — Hệ thống Gate:** Viết `izumi-gate` thay `2_gate_director.py` và `3_gate_coder.py` (dùng `oxc_parser` kiểm tra `custom_scenes/*.tsx`, hash và tỷ lệ 50/50). (`DONE`: `SPEC-03` đã pass `fmt`, `clippy`, `28/28 tests` và chạy thử trên `try-n2-1-8` trong 82ms).
 * [x] **Bước 3 — DB, Media & MCP:** Chuyển `opencut.db` (`izumi-db`), nâng cấp `izumi-media` (FFmpeg `-16 LUFS`, contact-sheet 3×2 cho Aoi) và `izumi-mcp`. (`DONE`: `SPEC-04` đã pass `fmt`, `clippy`, `36/36 tests` và smoke test `db init`/`db jobs`).
 * [x] **Bước 4 — Pipeline & Remotion Bridge:** Viết `izumi-pipeline` thay `4_build.py`, nối API tới AivisSpeech, ComfyUI, Blender, WhisperX; chuyển `make_visuals` sang schema dữ liệu + `ts-rs`. (`DONE`: `SPEC-05` đã hoàn thiện `izumi-pipeline` + `izumi-sync`, đủ 8/8 crate lõi, pass `fmt`, `clippy`, `40/40 tests` và smoke test `export-ts`).
-* [ ] **Bước 5 — Tối ưu vận hành (Tùy chọn):** Đóng gói thêm giao diện Desktop siêu nhẹ bằng **Tauri** trên nền các crate đã ổn định cho team 2–3 người.
+* [x] **Bước 5 — Tối ưu vận hành (Tùy chọn):** Đóng gói thêm giao diện Desktop siêu nhẹ bằng **Tauri** trên nền các crate đã ổn định cho team 2–3 người. (`DONE`: `SPEC-06` đã hoàn thiện `apps/izumi-ui` Tauri v2 Desktop Control Panel, khép kín lộ trình Bước 0–5).
 
 ### Quy chuẩn phối hợp
 
@@ -80,3 +80,4 @@ IZUMI_STUDIO_RUST/
 * **2026-12-03:** Hoàn thành Bước 2 `SPEC-03: izumi-gate` (Gate 2 Director + Gate 3 Coder dùng `oxc 0.160` + CLI `izumi gate`, vá tương thích `JSXElementName::IdentifierReference` và `OxcDiagnostic.labels`, pass `fmt`, `clippy -D warnings`, `28/28` tests và kiểm thử thực tế trên `try-n2-1-8`).
 * **2026-12-03:** Hoàn thành Bước 3 `SPEC-04: izumi-db, izumi-media, izumi-mcp` (SQLite WAL + `write_tx`, FFmpeg `-16 LUFS` & contact-sheet 3×2, MCP stdio JSON-RPC + CLI `db`/`media`/`mcp`, pass `fmt`, `clippy -D warnings`, `36/36` tests và smoke test `db init`/`db jobs`).
 * **2026-12-03:** Hoàn thành Bước 4 `SPEC-05: izumi-pipeline + ts-rs + izumi-sync` (hoàn thiện đủ **8/8 crate lõi** của Cargo Workspace, sinh TypeScript bindings cho Remotion qua `ts-rs`, đóng gói/kiểm tra `handoff.json`, pass `fmt`, `clippy -D warnings`, `40/40` tests và smoke test `pipeline export-ts`).
+* **2026-12-03:** Hoàn thành Bước 5 `SPEC-06: apps/izumi-ui` (Desktop App Tauri v2 kết nối trực tiếp Hub `:8700`, Gate, DB và Pipeline; pass `cargo check`, `cargo test` và khởi chạy thành công trên Windows — khép kín toàn bộ lộ trình migrate Bước 0–5).
