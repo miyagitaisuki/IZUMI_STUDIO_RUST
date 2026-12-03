@@ -3,8 +3,8 @@ name: Izumi Studio Rust CI Guardrails
 on:
   push:
     branches: ["main"]
+  # Không giới hạn nhánh đích: PR xếp chồng (base không phải main) cũng phải qua guardrails.
   pull_request:
-    branches: ["main"]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
