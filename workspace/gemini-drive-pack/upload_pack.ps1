@@ -2,7 +2,7 @@
 # -Check: chỉ so gói trên máy với Drive (pack_check.py), không tải gì; exit 1 nếu lệch.
 param([switch]$Update, [switch]$Check)
 if ($Check) { python "$PSScriptRoot\pack_check.py"; exit $LASTEXITCODE }
-$pack = 'D:\AI\izumi-studio\workspace\gemini-drive-pack'
+$pack = $PSScriptRoot
 $rootId = '1l24TWC0q-xIQ7bRejEO3pDaBRs7HsVHk'
 function DriveLs($id) { (gdrive readonly ls $id --json 2>$null | Out-String | ConvertFrom-Json) }
 $fail = 0

@@ -35,8 +35,8 @@ class ServerConfig(BaseModel):
 
 
 class HardwareConfig(BaseModel):
-    profile: str = "rx6600_8gb_windows"
-    vram_budget_mb: int = 7400
+    profile: str = "rtx5060ti_16gb_windows"
+    vram_budget_mb: int = 14800
     ram_soft_limit_mb: int = 12000
     idle_unload_ttl_sec: int = 120
     audio_device: Literal["auto", "directml", "cuda", "rocm", "cpu"] = "auto"

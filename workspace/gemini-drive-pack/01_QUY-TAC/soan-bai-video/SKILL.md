@@ -86,7 +86,7 @@ Hãy đóng vai một **giáo viên ngoại ngữ giàu kinh nghiệm**. Khi vi�
 - **Highlight đỏ mẫu ngữ pháp trong hội thoại ví dụ:** Mọi câu trong `kaiwa` và `dialogue` có chứa mẫu ngữ pháp đang dạy **bắt buộc bọc `[[...]]`** để hiển thị màu đỏ nổi bật (trên bong bóng xanh đậm `<Jp onDark>` tự bọc pill trắng giữ màu đỏ rõ nét).
 - **Hiệu ứng bề mặt (`DESIGN.md` 3.3):** Không dùng hiệu ứng blend video/ảnh ánh sáng (bokeh, light leak, sunbeam, sparkle_dust — đã gỡ khỏi overlay). Ô sọc kẻ vở (`grid_notebook`) **chỉ dùng trong slide giới thiệu ngữ pháp**, không dùng ngẫu nhiên trong các cảnh ví dụ.
 - **Vai cố định:** `[1]` **Izumi** (`1431611904`), `[2]` **ふみ** (`606865152`), `[3]` **はな** (`1325133120`).
-- **Tốc độ đọc & Âm thanh (i5-11400F + RX 6600):**
+- **Tốc độ đọc & Âm thanh (i5-11400F + RTX 5060 Ti 16GB):**
   - Tốc độ đọc mặc định của cô Izumi là **`1.0` (tốc độ tự nhiên)** (`opencut_ptc.py lesson --speed 1.0`, chỉ chậm theo `--level` khi truyền `--speed 0`), kèm khoảng nghỉ giữa các câu `same_speaker_gap_ms: 1300`, đổi vai `turn_gap_ms: 1800`.
   - Giữa các phần / slide chuyển cảnh trong `.script.vi.txt` đặt `[pause=4000]` đến `[pause=5000]` (4–5 giây) để người học kịp nhìn và theo dõi slide.
   - Luôn build `cargo build --release -p opencut-cli`, `lesson.ts` / `render.ts` dùng `concurrency: 4` (hoặc `REMOTION_CONCURRENCY`).

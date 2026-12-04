@@ -1,4 +1,4 @@
-"""Engine AivisSpeech (chạy offline bằng CPU/DirectML, API tương thích VOICEVOX).
+"""Engine AivisSpeech (chạy offline bằng CPU/CUDA/DirectML, API tương thích VOICEVOX).
 
 AivisSpeech Engine hỗ trợ các model phong cách Style-BERT-VITS2 như bộ JVNV (jvnv-F1, F2, M1, M2).
 Mỗi giọng có các style diễn cảm khác nhau (ノーマル, 幸せ, 悲しみ, 怒り, 驚き, v.v.).

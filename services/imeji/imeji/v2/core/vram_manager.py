@@ -1,4 +1,4 @@
-"""Single-GPU VRAM lifecycle manager for 8GB AMD RX 6600."""
+"""Single-GPU VRAM lifecycle manager (RTX 5060 Ti 16GB)."""
 
 from __future__ import annotations
 

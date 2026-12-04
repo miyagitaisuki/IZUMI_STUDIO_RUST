@@ -1,6 +1,6 @@
 ﻿# Gom file nhẹ từ repo vào gói Drive cho Nagi (Gemini App). Chạy lại bất cứ lúc nào để làm mới.
 $ErrorActionPreference = 'Stop'
-$root = 'D:\AI\izumi-studio'
+$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $oc   = "$root\apps\opencut"
 $pack = $PSScriptRoot
 

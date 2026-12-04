@@ -66,7 +66,7 @@ AUDIO_WEBUI_HTML = """<!doctype html>
   <header>
     <div>
       <h1>imeji — Thư Viện &amp; Studio Âm Thanh (v2)</h1>
-      <div class="sub">RX 6600 8GB · ACE-Step 1.5 Vulkan / DSP Synth / AudioLDM2 (Port 8002)</div>
+      <div class="sub">RTX 5060 Ti 16GB · ACE-Step 1.5 CUDA / DSP Synth / AudioLDM2 (Port 8002)</div>
     </div>
     <div class="row">
       <a class="btn-link" href="__IMEJI_URL__/" target="_blank">Kho Ảnh (v1 :8001)</a>
@@ -78,7 +78,7 @@ AUDIO_WEBUI_HTML = """<!doctype html>
   <main>
     <section class="card row" style="justify-content:space-between">
       <div>
-        <strong>Trạng thái Engine &amp; RX 6600 VRAM</strong>
+        <strong>Trạng thái Engine &amp; GPU VRAM</strong>
         <div id="sys-info" class="sub">Đang tải...</div>
       </div>
       <div id="queue-info" class="sub">Queue: -</div>

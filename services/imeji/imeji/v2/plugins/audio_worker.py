@@ -32,6 +32,12 @@ def _select_device(requested: str, dtype_pref: str) -> tuple[Any, str, bool]:
     req = requested.lower()
     want_fp16 = dtype_pref.lower() in ("auto", "float16")
 
+    if req in ("auto", "cuda", "rocm"):
+        if torch.cuda.is_available():
+            return torch.device("cuda"), "cuda", want_fp16
+        if req in ("cuda", "rocm"):
+            raise RuntimeError("CUDA/ROCm GPU requested but torch.cuda.is_available() is False.")
+
     if req in ("auto", "directml") and os.name == "nt":
         try:
             import torch_directml  # type: ignore
@@ -40,12 +46,6 @@ def _select_device(requested: str, dtype_pref: str) -> tuple[Any, str, bool]:
         except ImportError:
             if req == "directml":
                 raise RuntimeError("torch-directml is not installed in the audio venv.")
-
-    if req in ("auto", "cuda", "rocm"):
-        if torch.cuda.is_available():
-            return torch.device("cuda"), "cuda", want_fp16
-        if req in ("cuda", "rocm"):
-            raise RuntimeError("CUDA/ROCm GPU requested but torch.cuda.is_available() is False.")
 
     return torch.device("cpu"), "cpu", False
 

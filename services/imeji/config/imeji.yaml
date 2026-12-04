@@ -1,5 +1,5 @@
 # IMEJI v2 — Headless Local Asset Generation Engine Configuration
-# Target Primary Hardware: AMD Radeon RX 6600 8GB | Intel i5-11400F | 16GB RAM | Windows 10/11
+# Target Primary Hardware: NVIDIA GeForce RTX 5060 Ti 16GB | Intel i5-11400F | 16GB RAM | Windows 10/11
 
 server:
   host: "127.0.0.1"
@@ -8,11 +8,11 @@ server:
   mount_in_v1: false         # Reserved opt-in flag (v2 runs standalone on port 8002, v1 untouched)
 
 hardware:
-  profile: "rx6600_8gb_windows"
-  vram_budget_mb: 7400
+  profile: "rtx5060ti_16gb_windows"
+  vram_budget_mb: 14800
   ram_soft_limit_mb: 12000
   idle_unload_ttl_sec: 120
-  audio_device: "auto"       # Windows: directml -> cpu fallback (Linux: cuda/rocm -> cpu)
+  audio_device: "auto"       # Windows: cuda -> directml -> cpu fallback (Linux: cuda/rocm -> cpu)
   audio_dtype: "auto"        # auto (fp16 on GPU with automatic cpu/fp32 fallback), float16, or float32
   rocm_hsa_override_gfx: "10.3.0"
   miopen_cache_dir: "assets/cache/miopen"
@@ -60,9 +60,9 @@ providers:
     server_binary: "tools/acestep_cpp/ace-server.exe"
     models_dir: "models/acestep"
     adapters_dir: "models/acestep_adapters"
-    device: "Vulkan0"        # Vulkan0 (RX 6600), CUDA0, MTL0, CPU, or "" (auto)
+    device: "CUDA0"          # CUDA0 (RTX 5060 Ti), Vulkan0, MTL0, CPU, or "" (auto)
     listen_port: 8189
-    keep_loaded: false       # STRICT mode: 1 GPU module resident at a time (~2.5-3.5 GB peak VRAM on RX 6600)
+    keep_loaded: false       # STRICT mode: 1 GPU module resident at a time (unload before video render)
     vae_chunk: 1024
     vae_overlap: 64
     lm_model: "acestep-5Hz-lm-1.7B-Q8_0.gguf"

@@ -400,7 +400,7 @@ def create_mcp_server(db_path: Path | str | None = None, base_dir: Path | None =
 
     @mcp.tool()
     def imeji_v2_system_status() -> dict[str, Any]:
-        """Check IMEJI v2 engine health, RX 6600 active GPU provider, queue depth, and audio presets."""
+        """Check IMEJI v2 engine health, active GPU provider (RTX 5060 Ti 16GB), queue depth, and audio presets."""
         res = _v2_http("GET", "/system/health", timeout=10.0)
         if res is not None:
             return res
