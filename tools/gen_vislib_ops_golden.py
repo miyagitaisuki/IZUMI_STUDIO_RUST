@@ -25,10 +25,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import vislib_ops  # noqa: E402
 
 
+def _comparable(path: Path) -> dict:
+    """Nội dung ops để so với golden. Bỏ `recorder.python` (phiên bản Python đang chạy, khác giữa Windows và CI)."""
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    doc.get("recorder", {}).pop("python", None)
+    return doc
+
+
 def _committed_ops_equal(committed: Path, fresh: Path) -> bool:
     if not committed.is_file():
         return False
-    return json.loads(committed.read_text(encoding="utf-8")) == json.loads(fresh.read_text(encoding="utf-8"))
+    return _comparable(committed) == _comparable(fresh)
 
 
 def _expected_matches(case: Path, plain_dir: Path, outputs: dict[str, str]) -> bool:
