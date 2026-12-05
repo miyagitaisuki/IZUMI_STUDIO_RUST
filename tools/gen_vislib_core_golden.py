@@ -559,7 +559,8 @@ def _by_old(d: Any) -> dict[int, list[int]] | None:
 
 
 def _wt(d: dict[str, Any]) -> timelock.WordTiming:
-    return timelock.WordTiming(id=d["id"], text=d["text"], start_s=d["start_s"], end_s=d["end_s"],
+    # Ép float như manifest thật (Rust nhận f64): không để int lẫn vào xs/ys/to_dict.
+    return timelock.WordTiming(id=d["id"], text=d["text"], start_s=float(d["start_s"]), end_s=float(d["end_s"]),
                                interpolated=d.get("interpolated", False))
 
 
@@ -598,13 +599,14 @@ def _outcome(fn: Callable[[], Any]) -> dict[str, Any]:
 
 def interpolator_case(text: str, boundaries: list[dict[str, Any]], start_s: Any, end_s: Any,
                       use_reading: bool = False, probes: list[Any] = ()) -> dict[str, Any]:
-    it = timelock.TimeInterpolator.from_boundaries(text, [_wt(b) for b in boundaries], start_s, end_s,
+    # Rust nhận f64 (manifest thật luôn là float): ép float ở đây để xs/ys không lẫn int.
+    it = timelock.TimeInterpolator.from_boundaries(text, [_wt(b) for b in boundaries], float(start_s), float(end_s),
                                                    use_reading=use_reading)
     return {"xs": it.xs, "ys": it.ys, "values": [it.interpolate(float(p)) for p in probes]}
 
 
 def interpolator_raw(xs: list[Any], ys: list[Any], probes: list[Any] = ()) -> dict[str, Any]:
-    it = timelock.TimeInterpolator(xs, ys)
+    it = timelock.TimeInterpolator([float(x) for x in xs], [float(y) for y in ys])
     return {"xs": it.xs, "ys": it.ys, "values": [it.interpolate(float(p)) for p in probes]}
 
 

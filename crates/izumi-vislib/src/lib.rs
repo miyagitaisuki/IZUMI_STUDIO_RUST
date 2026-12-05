@@ -30,6 +30,7 @@ pub mod profiles;
 pub mod py;
 pub mod scan;
 pub mod schema;
+pub mod timelock;
 pub mod timepoint;
 pub mod validate;
 
