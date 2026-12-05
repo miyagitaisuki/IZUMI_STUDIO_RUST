@@ -13,8 +13,15 @@
 //! - [`presets`]: bảng hằng, `cast`, `resolve_sprite`, `bg_for_outfit` (`presets.py`).
 //! - [`profiles`]: `build_project_profile`, `get_project_lane` (`profiles.py`, không YAML).
 //! - [`guardrails`]: `validate_visuals` và các luật văn bản (`guardrails.py`). Khác [`validate`] (mirror TS).
+//! - [`timepoint`]: `timelock.TimePoint` tối thiểu (dữ liệu + `to_dict`, D6; resolver để 4.3b).
+//! - [`boards`]: 13 hàm dựng bảng/cảnh/phấn (`boards.py`), gọi theo tên qua [`boards::call`].
+//! - [`effects_menu`]: menu overlay/accent và cảnh báo hiệu ứng của storyboard (`effects_menu.py`).
+//! - [`asset_index`]: quét asset trên đĩa và `build/assets.md` (`asset_index.py`).
 
+pub mod asset_index;
 pub mod assets_fs;
+pub mod boards;
+pub mod effects_menu;
 pub mod error;
 pub mod guardrails;
 pub mod ops;
@@ -23,6 +30,7 @@ pub mod profiles;
 pub mod py;
 pub mod scan;
 pub mod schema;
+pub mod timepoint;
 pub mod validate;
 
 use std::path::Path;
@@ -35,6 +43,7 @@ pub use error::VislibError;
 pub use ops::{parse_ops, validate_ops, Op, OpsFile};
 pub use py::{PyDict, PyValue};
 pub use schema::VisualsFile;
+pub use timepoint::TimePoint;
 pub use validate::{Report, SKIPPED_RULES};
 
 /// Parse một file `visuals.json`, trả về cả kiểu đã gõ và `Value` gốc (để tìm khóa lạ).

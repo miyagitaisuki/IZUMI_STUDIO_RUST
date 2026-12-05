@@ -3,6 +3,8 @@
 
 use std::path::Path;
 
+use izumi_vislib::asset_index;
+use izumi_vislib::effects_menu;
 use izumi_vislib::guardrails;
 use izumi_vislib::presets::{self, preset_dict, PresetScalar};
 use izumi_vislib::profiles::{LEVEL_PRESETS, PROFILES};
@@ -163,4 +165,67 @@ fn guardrails_constants_match_python() {
 fn accents_of_missing_dir_is_error() {
     let missing = Path::new(env!("CARGO_MANIFEST_DIR")).join("khong_ton_tai_lottie");
     assert!(guardrails::accents(&RealFs, &missing).is_err());
+}
+
+#[test]
+fn effects_menu_constants_match_python() {
+    let sec = section("effects_menu");
+    assert_const(&sec, "OVERLAY_MENU", str_table(effects_menu::OVERLAY_MENU));
+    assert_const(&sec, "ACCENT_MENU", str_table(effects_menu::ACCENT_MENU));
+    assert_const(&sec, "NO_DESCRIPTION", effects_menu::NO_DESCRIPTION.into());
+    assert_const(
+        &sec,
+        "PARTICLE_OVERLAYS",
+        strs(effects_menu::PARTICLE_OVERLAYS),
+    );
+    assert_const(
+        &sec,
+        "TEXT_HEAVY_COMPONENTS",
+        strs(effects_menu::TEXT_HEAVY_COMPONENTS),
+    );
+    assert_eq!(
+        sec.len(),
+        5,
+        "Python thêm hằng mới vào effects_menu: port rồi thêm vào test này"
+    );
+}
+
+#[test]
+fn asset_index_constants_match_python() {
+    let sec = section("asset_index");
+    assert_const(&sec, "PUBLIC", asset_index::PUBLIC.into());
+    assert_const(&sec, "IMAGES", strs(asset_index::IMAGES));
+    assert_const(&sec, "AUDIO", strs(asset_index::AUDIO));
+    assert_const(
+        &sec,
+        "LISTED_ELSEWHERE",
+        strs(asset_index::LISTED_ELSEWHERE),
+    );
+    let groups = asset_index::GROUPS
+        .iter()
+        .map(|g| {
+            PyValue::List(vec![
+                g.title.into(),
+                g.folder.into(),
+                strs(g.extensions),
+                g.usage.into(),
+            ])
+        })
+        .collect();
+    assert_const(&sec, "GROUPS", PyValue::List(groups));
+    // Python chỉ cắt nhánh `LISTED_ELSEWHERE` cho nhóm có thư mục `PUBLIC / "illustrations"`.
+    for g in asset_index::GROUPS {
+        let illustrations = g.folder == format!("{}/illustrations", asset_index::PUBLIC);
+        assert_eq!(
+            g.prune == asset_index::LISTED_ELSEWHERE,
+            illustrations,
+            "{}",
+            g.title
+        );
+    }
+    assert_eq!(
+        sec.len(),
+        5,
+        "Python thêm hằng mới vào asset_index: port rồi thêm vào test này"
+    );
 }

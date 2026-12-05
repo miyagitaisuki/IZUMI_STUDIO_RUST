@@ -29,10 +29,18 @@ pub enum VislibError {
     /// Python sẽ ném `TypeError`/`AttributeError` (đầu vào sai kiểu, quyết định D2): Rust trả lỗi thay vì panic.
     #[error("{py_type}: {context}")]
     PyTypeError {
-        /// Tên ngoại lệ Python tương ứng (`TypeError` hoặc `AttributeError`).
+        /// Tên ngoại lệ Python tương ứng (`TypeError`, `AttributeError` hoặc `IndexError`).
         py_type: &'static str,
         /// Mô tả ngắn chỗ hỏng (không so với Python).
         context: String,
+    },
+
+    /// Đầu vào Python chạy được nhưng Rust cố ý không hỗ trợ (quyết định D7, Rust nghiêm hơn Python): vd khóa
+    /// dict không phải chuỗi, chuỗi số có chữ số Unicode ngoài ASCII trong `float()`, hàm `vislib` không tồn tại.
+    #[error("chưa hỗ trợ (D7): {what}")]
+    Unsupported {
+        /// Mô tả đầu vào bị từ chối.
+        what: String,
     },
 }
 
@@ -51,6 +59,19 @@ impl VislibError {
             py_type: "AttributeError",
             context: context.into(),
         }
+    }
+
+    /// Lỗi chỉ số Python (`x[i]` vượt độ dài).
+    pub(crate) fn index_error(context: impl Into<String>) -> Self {
+        VislibError::PyTypeError {
+            py_type: "IndexError",
+            context: context.into(),
+        }
+    }
+
+    /// Đầu vào cố ý không hỗ trợ (D7).
+    pub(crate) fn unsupported(what: impl Into<String>) -> Self {
+        VislibError::Unsupported { what: what.into() }
     }
 
     /// Tên ngoại lệ Python tương ứng, nếu lỗi này mô phỏng một ngoại lệ Python (dùng cho golden).

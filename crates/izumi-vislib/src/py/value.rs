@@ -6,6 +6,8 @@ use serde::de::{self, MapAccess, SeqAccess, Visitor};
 use serde::ser::{SerializeMap, SerializeSeq};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
+use crate::timepoint::TimePoint;
+
 /// Một giá trị Python dựng được từ JSON (hoặc từ mã hoá `$tuple` của `recorder.py`).
 ///
 /// So sánh `==` (dẫn xuất) là so **cấu trúc chặt**: `Int(1) != Float(1.0)`, list khác tuple, thứ tự khóa dict
@@ -29,6 +31,8 @@ pub enum PyValue {
     Tuple(Vec<PyValue>),
     /// `dict` khóa chuỗi, giữ thứ tự chèn.
     Dict(PyDict),
+    /// `timelock.TimePoint` (D6; JSON mã hoá `{"$timepoint": {...}}`, xem [`PyValue::untag`]).
+    TimePoint(Box<TimePoint>),
 }
 
 /// `dict` của Python với khóa chuỗi: giữ thứ tự chèn, gán lại khóa cũ thì giữ vị trí cũ.
@@ -162,7 +166,9 @@ impl PyValue {
         serde_json::from_str(text)
     }
 
-    /// Giải mã hoá `recorder.py`: dict đúng một khóa `$tuple` chứa list thành [`PyValue::Tuple`] (đệ quy).
+    /// Giải mã hoá `recorder.py`: dict đúng một khóa `$tuple` chứa list thành [`PyValue::Tuple`] (đệ quy);
+    /// dict đúng một khóa `$timepoint` chứa dict trường hợp lệ thành [`PyValue::TimePoint`] (trường sai thì giữ
+    /// nguyên dict).
     pub fn untag(self) -> Self {
         match self {
             PyValue::List(items) => PyValue::List(items.into_iter().map(Self::untag).collect()),
@@ -174,6 +180,13 @@ impl PyValue {
                         return PyValue::Tuple(items.into_iter().map(Self::untag).collect());
                     }
                     return PyValue::Dict(d);
+                }
+                if d.len() == 1 {
+                    if let Some(PyValue::Dict(fields)) = d.get("$timepoint") {
+                        if let Ok(tp) = TimePoint::from_py(fields) {
+                            return PyValue::TimePoint(Box::new(tp));
+                        }
+                    }
                 }
                 PyValue::Dict(d.items.into_iter().map(|(k, v)| (k, v.untag())).collect())
             }
@@ -192,6 +205,7 @@ impl PyValue {
             PyValue::List(_) => "list",
             PyValue::Tuple(_) => "tuple",
             PyValue::Dict(_) => "dict",
+            PyValue::TimePoint(_) => "TimePoint",
         }
     }
 
@@ -205,6 +219,8 @@ impl PyValue {
             PyValue::Str(s) => !s.is_empty(),
             PyValue::List(v) | PyValue::Tuple(v) => !v.is_empty(),
             PyValue::Dict(d) => !d.is_empty(),
+            // Dataclass không có `__bool__`/`__len__`: luôn đúng.
+            PyValue::TimePoint(_) => true,
         }
     }
 
@@ -268,7 +284,8 @@ impl PyValue {
     /// Có băm được không (`hash(x)` không ném `TypeError`): list/dict và tuple chứa chúng thì không.
     pub fn is_hashable(&self) -> bool {
         match self {
-            PyValue::List(_) | PyValue::Dict(_) => false,
+            // Dataclass `eq=True` không `frozen` có `__hash__ = None`.
+            PyValue::List(_) | PyValue::Dict(_) | PyValue::TimePoint(_) => false,
             PyValue::Tuple(items) => items.iter().all(Self::is_hashable),
             _ => true,
         }
@@ -290,6 +307,7 @@ impl PyValue {
                 self.as_int_or_bool() == other.as_int_or_bool()
             }
             (V::Float(x), V::Float(y)) => x == y,
+            (V::TimePoint(a), V::TimePoint(b)) => a == b,
             (V::Float(x), V::Int(_) | V::Bool(_)) => int_eq_float(other.as_int_or_bool(), *x),
             (V::Int(_) | V::Bool(_), V::Float(y)) => int_eq_float(self.as_int_or_bool(), *y),
             _ => false,
@@ -331,6 +349,11 @@ impl Serialize for PyValue {
                 for (k, v) in d.iter() {
                     map.serialize_entry(k, v)?;
                 }
+                map.end()
+            }
+            PyValue::TimePoint(tp) => {
+                let mut map = serializer.serialize_map(Some(1))?;
+                map.serialize_entry("$timepoint", &PyValue::Dict(tp.fields()))?;
                 map.end()
             }
         }

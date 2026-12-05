@@ -64,6 +64,19 @@ fn write_repr(out: &mut String, v: &PyValue) {
             }
             out.push('}');
         }
+        PyValue::TimePoint(tp) => {
+            // `repr` của dataclass: `TimePoint(utterance_id='u04', cue=3, ...)`.
+            out.push_str("TimePoint(");
+            for (i, (k, val)) in tp.fields().iter().enumerate() {
+                if i > 0 {
+                    out.push_str(", ");
+                }
+                out.push_str(k);
+                out.push('=');
+                write_repr(out, val);
+            }
+            out.push(')');
+        }
     }
 }
 

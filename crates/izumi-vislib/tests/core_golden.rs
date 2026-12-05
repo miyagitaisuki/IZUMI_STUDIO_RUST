@@ -4,12 +4,17 @@
 //! Ca `ok`: kết quả Rust phải bằng Python tuyệt đối (cấu trúc, kiểu số, thứ tự khóa, mọi cảnh báo).
 //! Ca `raises`: Rust phải trả lỗi cùng loại ngoại lệ; thông điệp so từng ký tự với `ValueError`/`KeyError`.
 
+use std::fs::File;
 use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
+use std::time::{Duration, UNIX_EPOCH};
 
+use izumi_vislib::asset_index::{self, AssetFile, ScannedGroup};
 use izumi_vislib::guardrails::{self, ValidateOptions};
 use izumi_vislib::presets::{self, PresetsState, BASE_OUTFITS};
 use izumi_vislib::profiles::{self, ProfileOptions};
 use izumi_vislib::py::{py_len, py_lower, py_repr, py_round, py_split, py_str, py_strip};
+use izumi_vislib::{boards, effects_menu};
 use izumi_vislib::{PyDict, PyValue, RealFs, VislibError};
 
 fn repo_root() -> PathBuf {
@@ -24,9 +29,42 @@ fn public_dir() -> PathBuf {
     core_dir().join("_public")
 }
 
-/// `dec()` của bộ sinh: `$file` đọc JSON, `"$PUBLIC"`/`"$MISSING"` thành đường dẫn thật.
+/// Cây asset của `_assets_tree.json` dựng lại trong `CARGO_TARGET_TMPDIR` (file rỗng, mtime cố định),
+/// giống `assets_tree()` của bộ sinh. Dựng một lần mỗi tiến trình test.
+fn tree_root() -> &'static Path {
+    static ROOT: OnceLock<PathBuf> = OnceLock::new();
+    ROOT.get_or_init(|| {
+        let root = Path::new(env!("CARGO_TARGET_TMPDIR")).join("vislib_assets_tree");
+        if root.exists() {
+            std::fs::remove_dir_all(&root).expect("xoá cây cũ");
+        }
+        let text = std::fs::read_to_string(core_dir().join("_assets_tree.json"))
+            .expect("đọc _assets_tree.json");
+        let entries = PyValue::from_json_str(&text).expect("parse _assets_tree.json");
+        for e in entries.as_list().expect("list") {
+            let e = e.as_dict().expect("mục là object");
+            let rel = e.get("path").and_then(PyValue::as_str).expect("path");
+            let mtime = e
+                .get("mtime")
+                .and_then(PyValue::as_int_strict)
+                .expect("mtime");
+            let path = root.join(rel);
+            std::fs::create_dir_all(path.parent().expect("có thư mục cha")).expect("tạo thư mục");
+            let file = File::create(&path).expect("tạo file");
+            let secs = u64::try_from(mtime).expect("mtime dương");
+            file.set_modified(UNIX_EPOCH + Duration::from_secs(secs))
+                .expect("đặt mtime");
+        }
+        root
+    })
+}
+
+/// `dec()` của bộ sinh: `$file` đọc JSON, `"$PUBLIC"`/`"$MISSING"`/`"$TREE/..."` thành đường dẫn thật.
 fn dec(value: PyValue) -> PyValue {
     match value {
+        PyValue::Str(s) if s.starts_with("$TREE/") => {
+            PyValue::Str(tree_root().join(&s["$TREE/".len()..]).display().to_string())
+        }
         PyValue::Str(s) if s == "$PUBLIC" => PyValue::Str(public_dir().display().to_string()),
         PyValue::Str(s) if s == "$MISSING" => {
             PyValue::Str(core_dir().join("_khong_ton_tai").display().to_string())
@@ -319,6 +357,141 @@ fn check_module(module: &str, run: impl Fn(&Case) -> Result<PyValue, VislibError
             .collect::<Vec<_>>()
             .join("\n")
     );
+}
+
+fn run_timepoint(case: &Case) -> Result<PyValue, VislibError> {
+    let Some(PyValue::TimePoint(tp)) = arg(case, 0) else {
+        panic!("{}: đối số 0 phải là TimePoint", case.id)
+    };
+    let start = case
+        .kwargs
+        .get("scene_start_s")
+        .or_else(|| arg(case, 1))
+        .filter(|v| !v.is_none())
+        .map(|v| v.as_number().expect("scene_start_s là số"));
+    Ok(match case.func.as_str() {
+        "to_dict" => PyValue::Dict(tp.to_dict(start)),
+        "relative_to" => PyValue::Float(tp.relative_to(start.expect("cần scene_start_s"))),
+        other => panic!("timepoint: hàm lạ {other}"),
+    })
+}
+
+fn run_boards(case: &Case) -> Result<PyValue, VislibError> {
+    boards::call(&case.func, &case.args, &case.kwargs)
+}
+
+fn run_effects(case: &Case, accents: &[String]) -> Result<PyValue, VislibError> {
+    let strs = |v: Vec<String>| PyValue::List(v.into_iter().map(s).collect());
+    let scenes = || {
+        arg(case, 0)
+            .and_then(PyValue::as_list)
+            .unwrap_or_else(|| panic!("{}: scenes phải là list", case.id))
+    };
+    Ok(match case.func.as_str() {
+        "overlay_menu" => PyValue::Dict(effects_menu::overlay_menu()),
+        "accent_menu" => PyValue::Dict(effects_menu::accent_menu(accents)),
+        "scene_overlay_kinds" => PyValue::List(
+            effects_menu::scene_overlay_kinds(arg(case, 0).expect("scene"))?
+                .into_iter()
+                .map(s)
+                .collect(),
+        ),
+        "ceiling_warnings" => strs(effects_menu::ceiling_warnings(scenes())?),
+        "effect_warnings" => strs(effects_menu::effect_warnings(scenes())?),
+        other => panic!("effects_menu: hàm lạ {other}"),
+    })
+}
+
+fn files_py(files: Vec<AssetFile>) -> PyValue {
+    PyValue::List(
+        files
+            .into_iter()
+            .map(|f| PyValue::Tuple(vec![s(f.rel), PyValue::Float(f.mtime)]))
+            .collect(),
+    )
+}
+
+fn run_asset_index(case: &Case) -> Result<PyValue, VislibError> {
+    let root = tree_root();
+    let scan = || asset_index::scan(root);
+    Ok(match case.func.as_str() {
+        "scan_group" => {
+            let folder = PathBuf::from(arg_str(case, 0, ""));
+            let exts: Vec<&str> = match arg(case, 1) {
+                Some(PyValue::Tuple(items) | PyValue::List(items)) => {
+                    items.iter().map(|e| e.as_str().expect("đuôi")).collect()
+                }
+                _ => panic!("{}: extensions", case.id),
+            };
+            // Python cắt nhánh khi `folder == PUBLIC / "illustrations"`; golden truyền `folder` là `str`, mà
+            // `str == Path` luôn sai, nên lời gọi trực tiếp không bao giờ cắt (chỉ `scan()` truyền `Path`).
+            files_py(asset_index::scan_group(&folder, &exts, &[])?)
+        }
+        "scan" => PyValue::List(
+            scan()?
+                .into_iter()
+                .map(|g: ScannedGroup| {
+                    PyValue::Tuple(vec![s(g.title), s(g.usage), files_py(g.files)])
+                })
+                .collect(),
+        ),
+        "newest_of_scan" => {
+            let limit = arg(case, 0).map_or(15, |v| {
+                usize::try_from(v.as_int_strict().expect("limit")).expect("limit >= 0")
+            });
+            PyValue::List(
+                asset_index::newest(&scan()?, limit)
+                    .into_iter()
+                    .map(s)
+                    .collect(),
+            )
+        }
+        "markdown" => s(asset_index::markdown(root)?),
+        other => panic!("asset_index: hàm lạ {other}"),
+    })
+}
+
+#[test]
+fn timepoint_golden() {
+    check_module("timepoint", run_timepoint);
+}
+
+#[test]
+fn boards_golden() {
+    check_module("boards", run_boards);
+}
+
+#[test]
+fn effects_menu_golden() {
+    let accents = guardrails::accents(&RealFs, &public_dir().join("lottie")).expect("đọc lottie");
+    check_module("effects_menu", |c| run_effects(c, &accents));
+}
+
+#[test]
+fn asset_index_golden() {
+    check_module("asset_index", run_asset_index);
+}
+
+#[test]
+fn boards_golden_covers_every_function_and_crash_kind() {
+    let cases = load_cases("boards");
+    for name in boards::FUNCTIONS {
+        assert!(
+            cases.iter().filter(|c| c.func == *name).count() >= 6,
+            "boards.{name}: ít hơn 6 ca"
+        );
+    }
+    for kind in ["TypeError", "ValueError", "IndexError", "KeyError"] {
+        assert!(
+            cases.iter().any(|c| c
+                .raises
+                .as_ref()
+                .and_then(|r| r.get("type"))
+                .and_then(PyValue::as_str)
+                == Some(kind)),
+            "boards: mất ca {kind}"
+        );
+    }
 }
 
 #[test]
