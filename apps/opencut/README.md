@@ -53,7 +53,7 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
-### 2026-12-05: `scripts/vislib/recorder.py` ghi `visuals.ops.json` khi bật `IZUMI_RECORD_OPS` (Chặng 4 · 4.2, chưa commit)
+### 2026-12-05: `scripts/vislib/recorder.py` ghi `visuals.ops.json` khi bật `IZUMI_RECORD_OPS` (Chặng 4 · 4.2, `fd62881`)
 
 Tắt mặc định, đường chạy cũ không đổi. Bộ ghi bọc các hàm và phương thức `vislib`, ghi các thay đổi dict toàn cục; kiểm bằng golden 6 ca và khảo sát 38 thư mục kho bài cũ. Chi tiết: `scripts/vislib/CATALOG.md` mục 5.
 
