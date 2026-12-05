@@ -8,7 +8,8 @@
    `apps` chỉ chạm tới `hub` qua `apps/opencut/scripts/izumi_client.py`.
 4. Không có client HTTP lẻ trong `apps`: file tự gọi HTTP phải có tên trong HTTP_CLIENTS (kèm lý do), và nếu gọi
    dịch vụ của Izumi (textts, IMEJI v2) thì phải đi qua `izumi_client`.
-5. Gói Drive cho Nagi (`workspace/gemini-drive-pack/`) khớp bản gốc mà `build_pack.ps1` chép từ repo.
+5. Gói Drive cho Nagi (`workspace/gemini-drive-pack/`) khớp bản gốc mà `build_pack.ps1` chép từ repo
+   (`01_QUY-TAC/assets.md` được sinh từ kho media trên máy, không so byte).
 
 Chỉ dùng thư viện chuẩn. Chạy: `python -m unittest tools/test_architecture.py -v`.
 """
@@ -228,6 +229,17 @@ class DrivePackInSync(unittest.TestCase):
             if src.read_bytes().replace(b"\r\n", b"\n") != dst.read_bytes().replace(b"\r\n", b"\n"):
                 stale.append(f"{rel(dst)} <- {rel(src)}")
         self.assertEqual(stale, [], "chạy build_pack.ps1 rồi upload_pack.ps1 -Update (CLAUDE.md điều 2)")
+
+    def test_assets_md_is_generated_not_copied(self):
+        # `01_QUY-TAC/assets.md` không so byte: build_pack.ps1 sinh nó bằng `python -m scripts.vislib assets`,
+        # quét kho media ngoài git (ảnh, video, nhạc nằm trong .gitignore) và xếp "Mới thêm gần đây" theo mtime,
+        # nên đầu ra phụ thuộc máy chạy; CI không có kho media để sinh lại bản khớp. Chỉ giữ: build_pack.ps1
+        # vẫn sinh từ lệnh đó (không quay về chép bản cũ trong lessons/) và bản đã commit không rỗng.
+        text = (self.PACK / "build_pack.ps1").read_text(encoding="utf-8-sig")
+        self.assertIn("scripts.vislib assets", text)
+        self.assertNotRegex(text, r'(?m)^\s*CopyTo\s+"[^"]*assets\.md"')
+        head = (self.PACK / "01_QUY-TAC" / "assets.md").read_text(encoding="utf-8")
+        self.assertTrue(head.startswith("# Asset"), "01_QUY-TAC/assets.md rỗng hoặc sai dạng: chạy build_pack.ps1")
 
 
 if __name__ == "__main__":

@@ -10,6 +10,33 @@ function CopyTo($src, $dstDir) {
     Copy-Item $src $dstDir -Force
 }
 
+# assets.md sinh mới mỗi lần chạy bằng `python -m scripts.vislib assets` (quét kho media trên máy),
+# để đạo cụ vừa thêm lên Drive ngay. Ghi UTF-8 không BOM, LF. Python lỗi hoặc ra rỗng thì dừng, giữ file cũ.
+function Write-AssetsMd($dst) {
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName = 'python'
+    $psi.Arguments = '-m scripts.vislib assets'
+    $psi.WorkingDirectory = $oc
+    $psi.UseShellExecute = $false
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError = $true
+    $psi.StandardOutputEncoding = $utf8
+    $psi.StandardErrorEncoding = $utf8
+    $psi.EnvironmentVariables['PYTHONUTF8'] = '1'
+    try { $p = [System.Diagnostics.Process]::Start($psi) }
+    catch { throw "không chạy được python (cần Python trong PATH): $($_.Exception.Message)" }
+    $outTask = $p.StandardOutput.ReadToEndAsync()
+    $err = $p.StandardError.ReadToEnd()
+    $p.WaitForExit()
+    $out = $outTask.Result
+    if ($p.ExitCode -ne 0) { throw "python -m scripts.vislib assets lỗi (mã $($p.ExitCode)), giữ nguyên $dst`n$err" }
+    $text = ($out -replace "`r`n", "`n").TrimEnd()
+    if (-not $text) { throw "python -m scripts.vislib assets ra rỗng, giữ nguyên $dst`n$err" }
+    New-Item -ItemType Directory -Force (Split-Path -Parent $dst) | Out-Null
+    [System.IO.File]::WriteAllText($dst, "$text`n", $utf8)
+}
+
 # 01_QUY-TAC
 $q = "$pack\01_QUY-TAC"
 CopyTo "$oc\.agent\rules\video-pipeline.md" $q
@@ -17,7 +44,7 @@ CopyTo "$oc\DESIGN.md" $q
 CopyTo "$root\docs\KICH-BAN-Y-TUONG-VIDEO.md" "$pack\02_MAU-DIRECTOR\_CHI-DIRECTOR"
 CopyTo "$oc\scripts\vislib\CATALOG.md" $q
 CopyTo "$oc\scripts\vislib\presets.py" $q
-CopyTo "$oc\lessons\try-n2-48-52\build\assets.md" $q
+Write-AssetsMd "$q\assets.md"
 CopyTo "$oc\pipeline\templates\y-tuong.md" "$q\mau"
 CopyTo "$oc\pipeline\templates\doi-chieu.md" "$q\mau"
 $sk = "$oc\.claude\skills\soan-bai-video"
