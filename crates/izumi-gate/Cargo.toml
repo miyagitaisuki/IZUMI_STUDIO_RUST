@@ -7,8 +7,6 @@ publish = false
 
 [dependencies]
 hex.workspace = true
-# izumi-vislib: Gate Coder kiểm `visuals.toml` bằng đúng bộ luật `validate_visuals` (mục 4.5).
-izumi-vislib = { path = "../izumi-vislib" }
 oxc.workspace = true
 regex.workspace = true
 ruff_python_ast.workspace = true

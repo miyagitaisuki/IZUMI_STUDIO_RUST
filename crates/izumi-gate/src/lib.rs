@@ -13,7 +13,6 @@ pub mod tsc;
 pub mod tsx_approval;
 pub mod tsx_ast;
 pub mod visuals_ast;
-pub mod visuals_toml;
 
 use std::path::Path;
 use std::time::Instant;

@@ -5,8 +5,8 @@
 use std::io;
 use std::path::{Path, PathBuf};
 
-use izumi_gate::visuals_toml::check_visuals_toml;
 use izumi_vislib::assets_fs::AssetFs;
+use izumi_vislib::visuals_toml::check as check_visuals_toml;
 
 /// Đĩa giả: mọi đường dẫn đều tồn tại, thư mục rỗng.
 struct AnyFs;
