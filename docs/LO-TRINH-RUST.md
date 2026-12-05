@@ -269,7 +269,7 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 | 4 | 4.3a PR 1 (`py`, `presets`, `profiles`, `guardrails`, golden `vislib_core`) | DONE (PR #42, merge `01b336d`) | `3ab37ce`, `e81d7b5` | Port nền vislib, PR 1 trong 2 PR xếp chồng (D9) |
 | 4 | 4.3a PR 2 (`timepoint`, `boards`, `effects_menu`, `asset_index`) | Đang làm (PR draft) | `3f9c49b`, `af6d038` | Golden 4 module khớp tuyệt đối Python (1700 ca). Rust chặt hơn Python ở các ca `Unsupported` (D7), golden không sinh các ca đó |
 | 4 | 4.3b (`timelock` → `izumi-vislib`, 2 PR: hàm thuần + tracker + manifest trong bộ nhớ; loader đọc file + `save`) | PR 1 xong (`e617e9c`), PR 2 xong (`4df80fa`), chờ CI và duyệt | `beece91`, `e617e9c`, `4df80fa` | Python vẫn là đường chạy thật (chỉ port). Quyết định đã duyệt: Unsupported cho NaN/Infinity, chữ số ngoài ASCII; `\s` mô phỏng đủ ``–`` |
-| 4 | 4.3c PR 1 (`layout_solver`, golden `vislib_layout` 1428 ca) | Đang làm (chờ duyệt D-A của `practice`) | hash ghi khi commit | Port bố cục 16:9/9:16 khớp Python trên mọi ca không thuộc D-A/D-B. Ngoại lệ drill (int/float/bool qua `py_str`) đã làm và có ca viết tay. Ca D-A (102, trong đó 68 là `answer` chỉ số của cảnh `practice`) và D-B (41) trả `Unsupported`. ⚠️ Chưa merge: thầy quyết về D-A của `practice` |
+| 4 | 4.3c PR 1 (`layout_solver`, golden `vislib_layout` 1428 ca) | Đang làm (chờ duyệt D-A của `practice`, PR #47 draft) | `6df59b3` | Port bố cục 16:9/9:16 khớp Python trên mọi ca không thuộc D-A/D-B. Ngoại lệ drill (int/float/bool qua `py_str`) đã làm và có ca viết tay. Ca D-A (102, trong đó 68 là `answer` chỉ số của cảnh `practice`) và D-B (41) trả `Unsupported`. ⚠️ Chưa merge: thầy quyết về D-A của `practice` |
 | 5–8 | | Chưa bắt đầu | | |
 
 ## Báo cáo tiến độ — 2026-12-05 — Claude Code
