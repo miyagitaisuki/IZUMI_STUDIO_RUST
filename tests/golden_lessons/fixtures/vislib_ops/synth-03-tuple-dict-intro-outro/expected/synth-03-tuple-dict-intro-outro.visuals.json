@@ -102,7 +102,7 @@
           "who": "いずみ先生",
           "text": "ラーメンにします。",
           "vi": "Chọn mì ramen.",
-          "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+          "sprite": "izumi-vn/izumi_teacher/O01_happy.png",
           "bubble": {
             "word": "食べる",
             "meaning": "ăn"
@@ -115,7 +115,7 @@
           "sprite": "cast/fumi/fumi_office/O01_neutral.png"
         }
       ],
-      "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+      "sprite": "izumi-vn/izumi_teacher/O01_happy.png",
       "sfx": [
         {
           "kind": "whoosh",

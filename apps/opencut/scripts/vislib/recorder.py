@@ -61,7 +61,8 @@ class ReplayMismatch(RuntimeError):
 
 
 def _sha(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    """Băm nội dung với CRLF đổi thành LF: checkout Windows (autocrlf) và Linux CI cho cùng một băm."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def _package_sha() -> str:
@@ -69,7 +70,7 @@ def _package_sha() -> str:
     h = hashlib.sha256()
     for p in sorted(Path(__file__).resolve().parent.glob("*.py")):
         h.update(p.name.encode("utf-8"))
-        h.update(p.read_bytes())
+        h.update(p.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
 
 

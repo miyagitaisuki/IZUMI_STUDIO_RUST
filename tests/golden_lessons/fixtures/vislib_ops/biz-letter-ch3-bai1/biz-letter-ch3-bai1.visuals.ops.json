@@ -1,7 +1,7 @@
 {
  "schema": "izumi.vislib.ops/1",
  "recorder": {
-  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "vislib_sha256": "67a55b49dbaef930d6127c56503837beafa6a2a8adbf666691d1516ea0b6bf37",
   "python": "3.15.2"
  },
  "lesson": {
@@ -15,7 +15,7 @@
  "inputs": [
   {
    "path": "biz-letter-ch3-bai1.script.txt",
-   "sha256": "1e0996205eea04142132a5a89aba9444209b6454e2cac176cc2accb9eb50dcd9"
+   "sha256": "c7288e265be72945a983f8f3442baa69820d2b6717e4b5718a57f1b2b42f04e9"
   },
   {
    "path": "biz-letter-ch3-bai1.script.vi.txt",
@@ -23,7 +23,7 @@
   },
   {
    "path": "biz-letter-ch3-bai1.words.json",
-   "sha256": "257fd8b99c92e04921b97acee7e1e71f0c7f6e024c37a1a43dc5460dd7f052ba"
+   "sha256": "038ac9f15c3faf8b9ab25547679f4852fe65e8dd3104fd1aa8c537a886e34406"
   },
   {
    "path": "make_visuals.py",
@@ -39,7 +39,7 @@
   },
   {
    "path": "thumbnail.json",
-   "sha256": "35dfca47e312118bce5018bebe408d764da875847d708011a22be8453ce8c8a9"
+   "sha256": "43c2d868041ff8ebd53cd403de03752de377321cb6d63995adce58ae30aafa54"
   }
  ],
  "ops": [
@@ -2606,17 +2606,17 @@
  "outputs": [
   {
    "path": "biz-letter-ch3-bai1.intro.json",
-   "sha256": "7f9b341de2a216f786aa207c43156509154415fcf786479a1128999f3782e709",
+   "sha256": "b6fcdcb393fe9680af92953bbf72b04e31019fb2f53fb2a68f3a5a9a3defe3aa",
    "op": 2
   },
   {
    "path": "biz-letter-ch3-bai1.outro.json",
-   "sha256": "f49d3400e6c64e73a5f926a108382bdd6d8bc32e8360c8a0f6a91da9acab5e6f",
+   "sha256": "c88174c5e84b1234b009a9f0e7fd201f81fa0892cfeb6eb3d35ec1624bd7ae3c",
    "op": 3
   },
   {
    "path": "biz-letter-ch3-bai1.visuals.json",
-   "sha256": "209e695ee2ed306b79a12cd93550bdea55963b0e48c590f69eb25dc7742ba210",
+   "sha256": "6d7b3f76013c7b99adaa3a627819a60d0179bb3e39a0651d9b2f1183e447af69",
    "op": 28
   }
  ],

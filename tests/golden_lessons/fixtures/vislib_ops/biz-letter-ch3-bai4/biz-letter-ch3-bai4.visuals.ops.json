@@ -1,7 +1,7 @@
 {
  "schema": "izumi.vislib.ops/1",
  "recorder": {
-  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "vislib_sha256": "67a55b49dbaef930d6127c56503837beafa6a2a8adbf666691d1516ea0b6bf37",
   "python": "3.15.2"
  },
  "lesson": {
@@ -15,7 +15,7 @@
  "inputs": [
   {
    "path": "biz-letter-ch3-bai4.script.txt",
-   "sha256": "3ed204b92065f2a643c80e971128add3d4598178776de0c5e66f0d4108aac9bc"
+   "sha256": "44bc2995488c02abfe33299adc3c22e57770aac98cb3a162f56e1287c06bab6c"
   },
   {
    "path": "biz-letter-ch3-bai4.script.vi.txt",
@@ -23,23 +23,23 @@
   },
   {
    "path": "biz-letter-ch3-bai4.words.json",
-   "sha256": "a1bfab5ee47eb8742ee87023214a0e75b8178dec496f603250ca8fce8c638414"
+   "sha256": "fa31a7d2a9b361cd6e3fa6a84c9aebf6d8bb68c24b9ae5b9193e7d3d1a7f87e9"
   },
   {
    "path": "make_visuals.py",
-   "sha256": "9f9d2091e89db9ae7e9f7e79a9309839f61f0b13ce220a7bde930a547b6899c7"
+   "sha256": "ce81ef0d4b0013e426059b2128b980bdd844cbbcc47a7adc95b4ed0c0bed6cf2"
   },
   {
    "path": "project.yaml",
-   "sha256": "fbbc9240e2b9d235f39bb6e846e5924b14b5d7c55c2b3f492f249e4cde15c020"
+   "sha256": "3c160dd4952b908b70dce37c6f27c7cb9eb1ea21401d55372a21b48ef26dc9be"
   },
   {
    "path": "storyboard.json",
-   "sha256": "2b4b1bf45353204fb34bcabedfeb311846f74709dad8217968c2560037484e03"
+   "sha256": "93dab04400aa5ec1a62e521cf5901c0285a519c8c390582c01588bf7642d12b7"
   },
   {
    "path": "thumbnail.json",
-   "sha256": "62ce98b6b9de5f8e8a1ce4bb99518785c7da792ccf8e3a709eeca7b2b9852354"
+   "sha256": "f597d48f3ac964c7589df03d9c75414118664495e14a0db6c0583122afca3df9"
   }
  ],
  "ops": [
@@ -2677,17 +2677,17 @@
  "outputs": [
   {
    "path": "biz-letter-ch3-bai4.intro.json",
-   "sha256": "5ab9f5dc05cc750bb9df08ea081146c0f2f3124b3755a85517934601fc6131a2",
+   "sha256": "0161e0e9c1715e87019dbde39a893296743b3f137e1a56fd31e237ba78e60d97",
    "op": 2
   },
   {
    "path": "biz-letter-ch3-bai4.outro.json",
-   "sha256": "eb4c6494619f2ca7ed6d5c2b629bae73bf9bdf620d09b996314e6798bb0c87df",
+   "sha256": "138d3295375a7a1cc025fc0eed51eb639fd21d1d9367ce42ec90b7e3ed7d0167",
    "op": 3
   },
   {
    "path": "biz-letter-ch3-bai4.visuals.json",
-   "sha256": "acd104e4053a574a2538d2aac7d62e4587630521c1bfceb844b0c12728e81c38",
+   "sha256": "cee53afae7b606fbe000d4febe2224e73e154d02765d06a4356cd68642d40566",
    "op": 28
   }
  ],

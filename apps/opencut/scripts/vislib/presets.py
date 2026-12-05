@@ -3,7 +3,8 @@ import os
 import re
 
 
-_PUBLIC_DIR = os.path.abspath(
+# `IZUMI_VISLIB_PUBLIC_DIR` chỉ dùng để kiểm (golden ops cố định thư mục sprite); mặc định không đổi.
+_PUBLIC_DIR = os.environ.get("IZUMI_VISLIB_PUBLIC_DIR") or os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..", "..", "apps", "intro", "public")
 )
 

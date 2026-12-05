@@ -1,7 +1,7 @@
 {
  "schema": "izumi.vislib.ops/1",
  "recorder": {
-  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "vislib_sha256": "67a55b49dbaef930d6127c56503837beafa6a2a8adbf666691d1516ea0b6bf37",
   "python": "3.15.2"
  },
  "lesson": {
@@ -27,7 +27,7 @@
   },
   {
    "path": "try-n2-48-52.script.txt",
-   "sha256": "e33d1b834dbfd85ce69f39e138be50325e8aa396de31ffc8cde7cff7447549ec"
+   "sha256": "20bc6e38fc68e0f56c1c177ff4651d325dbc85851d2a40b1f517b1dfe3a39e39"
   },
   {
    "path": "try-n2-48-52.script.vi.txt",
@@ -35,7 +35,7 @@
   },
   {
    "path": "try-n2-48-52.words.json",
-   "sha256": "bc3d6ae69c4c373757a85cf422abc5c3c8c733567fcb1972c0bd841303c2a042"
+   "sha256": "17a489b8f4ae5354c173c595b294d1a55182f972531a6ec96671639a7899e578"
   }
  ],
  "ops": [
@@ -345,12 +345,12 @@
  "outputs": [
   {
    "path": "try-n2-48-52.intro.json",
-   "sha256": "b5cd12c75581c859ece9e067f0bd600b1de3dde205a8f33f06fb434c3bce830b",
+   "sha256": "70f9e9e5e3cf426fd3a1b3310c0089a2d8b0933bf2e34f98346e58b1a973afc6",
    "op": 3
   },
   {
    "path": "try-n2-48-52.outro.json",
-   "sha256": "41fc86700c8bbb4941215b9e4305f4f05898fde48766738c3299bbbb7f2cb8c9",
+   "sha256": "0ca98b3f5a47aabd07fa7a5de14dc7b0d52137246e2bf15065723e41fbea55ec",
    "op": 4
   }
  ],

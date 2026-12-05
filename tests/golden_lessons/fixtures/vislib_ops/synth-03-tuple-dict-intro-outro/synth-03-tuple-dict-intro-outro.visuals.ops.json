@@ -1,7 +1,7 @@
 {
  "schema": "izumi.vislib.ops/1",
  "recorder": {
-  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "vislib_sha256": "67a55b49dbaef930d6127c56503837beafa6a2a8adbf666691d1516ea0b6bf37",
   "python": "3.15.2"
  },
  "lesson": {
@@ -193,7 +193,7 @@
       "who": "いずみ先生",
       "text": "ラーメンにします。",
       "vi": "Chọn mì ramen.",
-      "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+      "sprite": "izumi-vn/izumi_teacher/O01_happy.png",
       "bubble": {
        "word": "食べる",
        "meaning": "ăn"
@@ -206,7 +206,7 @@
       "sprite": "cast/fumi/fumi_office/O01_neutral.png"
      }
     ],
-    "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+    "sprite": "izumi-vn/izumi_teacher/O01_happy.png"
    }
   },
   {
@@ -228,7 +228,7 @@
    "result": {
     "scene_type": "intro",
     "avatar": "izumi-vn",
-    "sprite": "izumi-vn/izumi_teacher/O01_bow.png",
+    "sprite": "izumi-vn/izumi_teacher/O01_wave.png",
     "video_bg": "scenes/intro/camera_moving_across_study_desk_b0533230.mp4",
     "subtitle": "Phụ đề",
     "title": "Mở đầu",
@@ -256,7 +256,7 @@
    "result": {
     "scene_type": "outro",
     "avatar": "izumi-vn",
-    "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+    "sprite": "izumi-vn/izumi_teacher/O01_cheer.png",
     "video_bg": "scenes/background/bg_residential_street_sunset.webp",
     "subtitle": "Hẹn gặp",
     "title": "Kết thúc",
@@ -296,17 +296,17 @@
  "outputs": [
   {
    "path": "synth-03-tuple-dict-intro-outro.intro.json",
-   "sha256": "2b1c660399af9f8335e1ca70ec5afd7030a6353438afe5ab0cdfa52ccb137aa9",
+   "sha256": "39738de9a8901e8690412af3ae8291243b267260bd9ee4c88f6c13b3ee4d3643",
    "op": 5
   },
   {
    "path": "synth-03-tuple-dict-intro-outro.outro.json",
-   "sha256": "c3e785b25a8ad36c67bf0c3f1350570c31118a018cc86f1353b45c427a58e8b6",
+   "sha256": "161d359698821b6f037a1e645e754aad0a20a24d7a7faa70c57516b7ac348a62",
    "op": 6
   },
   {
    "path": "synth-03-tuple-dict-intro-outro.visuals.json",
-   "sha256": "090c474b2e364122a4125a76af7192454956a44f19d15eff36b4285f9f98658a",
+   "sha256": "4bce2a0bbce2758ee813f68c568e73d90da6849b42c7a5b4c1dc39885afa880f",
    "op": 7
   }
  ],

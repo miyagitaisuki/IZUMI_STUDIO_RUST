@@ -1,7 +1,7 @@
 {
  "schema": "izumi.vislib.ops/1",
  "recorder": {
-  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "vislib_sha256": "67a55b49dbaef930d6127c56503837beafa6a2a8adbf666691d1516ea0b6bf37",
   "python": "3.15.2"
  },
  "lesson": {
@@ -99,7 +99,7 @@
     "surprised.png"
    ],
    "kwargs": {},
-   "result": "izumi-vn/izumi_teacher/O01_dizzy.png"
+   "result": "izumi-vn/izumi_teacher/O01_surprised.png"
   },
   {
    "id": 6,
@@ -116,7 +116,7 @@
       "title": "第1課",
       "subtitle": "テスト",
       "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
-      "sprite": "izumi-vn/izumi_teacher/O01_dizzy.png",
+      "sprite": "izumi-vn/izumi_teacher/O01_surprised.png",
       "badge": "N2"
      }
     }
@@ -301,7 +301,7 @@
  "outputs": [
   {
    "path": "synth-02-patch-global-conv.visuals.json",
-   "sha256": "2a7e98a765c7a1d7b769f8b635d376ec0a85be98a79d2d95220fa0c613a2b061",
+   "sha256": "838b3993cd81ea0188d2033c99b32a091a0fdb87f3bb7776d40ba1beccaab3f5",
    "op": 11
   }
  ],

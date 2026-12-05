@@ -64,7 +64,11 @@ def _expected_matches(case: Path, plain_dir: Path, outputs: dict[str, str]) -> b
     have = {p.name for p in expected.iterdir() if p.is_file()}
     if have != set(outputs):
         return False
-    return all((expected / name).read_bytes() == (plain_dir / name).read_bytes() for name in outputs)
+    return all(_lf(expected / name) == _lf(plain_dir / name) for name in outputs)
+
+
+def _lf(path: Path) -> bytes:
+    return path.read_bytes().replace(b"\r\n", b"\n")
 
 
 def main(argv: list[str]) -> int:

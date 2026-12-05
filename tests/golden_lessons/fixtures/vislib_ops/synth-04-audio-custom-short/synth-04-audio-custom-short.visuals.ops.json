@@ -1,7 +1,7 @@
 {
  "schema": "izumi.vislib.ops/1",
  "recorder": {
-  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "vislib_sha256": "67a55b49dbaef930d6127c56503837beafa6a2a8adbf666691d1516ea0b6bf37",
   "python": "3.15.2"
  },
  "lesson": {
@@ -311,12 +311,12 @@
  "outputs": [
   {
    "path": "synth-04-audio-custom-short.short.visuals.json",
-   "sha256": "7231e03a2a654c8640b1a5ca09a75817446457acffbb81ae2b550b7b77df9ff2",
+   "sha256": "efc3fdcf96815f5e859510d94b92ca9e292a4a0c155a2c626e1f8c84aa35707c",
    "op": 8
   },
   {
    "path": "synth-04-audio-custom-short.visuals.json",
-   "sha256": "384fa58c20b95fcc142eae9d79b22f774e5df9ce8497800027e45ebb49ab02c4",
+   "sha256": "80c1c3be0456e10ac8b41d4f02100a8b74ceae3954eef5d07235c899f9304df3",
    "op": 9
   }
  ],

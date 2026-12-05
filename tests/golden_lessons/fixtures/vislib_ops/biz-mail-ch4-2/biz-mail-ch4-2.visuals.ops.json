@@ -1,7 +1,7 @@
 {
  "schema": "izumi.vislib.ops/1",
  "recorder": {
-  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "vislib_sha256": "67a55b49dbaef930d6127c56503837beafa6a2a8adbf666691d1516ea0b6bf37",
   "python": "3.15.2"
  },
  "lesson": {
@@ -15,7 +15,7 @@
  "inputs": [
   {
    "path": "biz-mail-ch4-2.script.txt",
-   "sha256": "02f1b7137d4c593e6286202ef125c8174d4ac2a940a44bbe871a5e388256a26a"
+   "sha256": "b76d16c369f41066f3b4ecd3acf099694e3ad64390e2e000bd4f7d4a88b98717"
   },
   {
    "path": "biz-mail-ch4-2.script.vi.txt",
@@ -23,7 +23,7 @@
   },
   {
    "path": "biz-mail-ch4-2.words.json",
-   "sha256": "06be21c785d9402f9b9dc78f420e19cd3753d2d922ca68526223504766a76bbc"
+   "sha256": "8957320c6aa86a38d81b617a1a65ea05e8fc74b40eb4c1c93dc81e0f7a9b8276"
   },
   {
    "path": "make_visuals.py",
@@ -39,7 +39,7 @@
   },
   {
    "path": "thumbnail.json",
-   "sha256": "47b34a17c1e279391ff2d3c4348be3bd9eb9c36751dcac1999b83b90a4cb2a08"
+   "sha256": "24a30d66caa0a4cb1c616feb92b5f3c56db20e231ea60b17d07500b6b2e86816"
   }
  ],
  "ops": [
@@ -1728,12 +1728,12 @@
  "outputs": [
   {
    "path": "biz-mail-ch4-2.intro.json",
-   "sha256": "14a426d9a25d1f8733cf343b40e1b2230bcf7de1948971d059931511c765121a",
+   "sha256": "9af6184aa18fa4b228b070915030c0e3f54d2693bbdd98c2a0fe388985efc660",
    "op": 2
   },
   {
    "path": "biz-mail-ch4-2.outro.json",
-   "sha256": "4b47fb4dd88824cc7549436bf354d466cad47ff3a2fb377027cb6353bb0230dc",
+   "sha256": "7c50f362a82bcaa36b03eafb78418933402e308f9851fe6643b853a943098095",
    "op": 3
   }
  ],

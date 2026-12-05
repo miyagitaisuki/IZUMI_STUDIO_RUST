@@ -1,7 +1,7 @@
 {
  "schema": "izumi.vislib.ops/1",
  "recorder": {
-  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "vislib_sha256": "67a55b49dbaef930d6127c56503837beafa6a2a8adbf666691d1516ea0b6bf37",
   "python": "3.15.2"
  },
  "lesson": {
@@ -19,19 +19,19 @@
   },
   {
    "path": "minna-12.script.txt",
-   "sha256": "360a6589aff5525418403def8d68e60d5cb818fe3a762b54bcea511a898f320d"
+   "sha256": "305e020659b1419b31962b4f2d92a896741043d1fe505f417f8f1d52e3451ff6"
   },
   {
    "path": "minna-12.script.vi.txt",
-   "sha256": "7efe0283dff08fb278ebcbf8cbd8c4e8f10312b57c288c233e30f4972770d24a"
+   "sha256": "546c9210aaa668140baf2b6717636da4602bbfdd430a111902494e6ec93cb47d"
   },
   {
    "path": "minna-12.words.json",
-   "sha256": "4031107d7540e4d9813dbf7792c2ad824e5201970d7f8f4e44e84cb64ef70c42"
+   "sha256": "26434a0fdc2d4a0ca20d7cecbe5978099128bebcf6f283bc949a7f7fec992d77"
   },
   {
    "path": "storyboard.json",
-   "sha256": "4d8c07aa78015810907d87e29fe1b437277de75ba660423e5589134e084279d1"
+   "sha256": "bbc35624178d84441195be7ea79026535fc2306ebdf9a4c0ce8273112e61ebca"
   }
  ],
  "ops": [
@@ -5200,12 +5200,12 @@
  "outputs": [
   {
    "path": "minna-12.intro.json",
-   "sha256": "e6cf27a24e20c3c9d64102cf04a795567e71b83e446c50909dc78d0ab7248abf",
+   "sha256": "0f0a3a0789b5f195a795bd30c9e68581a698e1f91a60d928f7de110ffc20cf1e",
    "op": 2
   },
   {
    "path": "minna-12.outro.json",
-   "sha256": "aabb699abb478e8b1a1b5044c95b192d50c58c79684cdd1ca354d7e4d91204d4",
+   "sha256": "d202dc915cb1dd5123feb362f0942ed3268c01ebe9b067656aeb1a53d110071a",
    "op": 3
   }
  ],

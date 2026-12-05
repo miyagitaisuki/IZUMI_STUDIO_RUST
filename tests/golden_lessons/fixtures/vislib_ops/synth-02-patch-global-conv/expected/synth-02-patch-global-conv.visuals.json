@@ -7,7 +7,7 @@
       "title": "第1課",
       "subtitle": "テスト",
       "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
-      "sprite": "izumi-vn/izumi_teacher/O01_dizzy.png",
+      "sprite": "izumi-vn/izumi_teacher/O01_surprised.png",
       "badge": "N2",
       "cue": 0,
       "until_cue": 0,

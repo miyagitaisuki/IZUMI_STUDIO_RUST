@@ -26,11 +26,15 @@ SUB_DIRS = ("custom_scenes", "textts")
 ENV_STRIP = ("IZUMI_RECORD_OPS", "IZUMI_RECORD_OPS_STRICT", "OPENCUT_SHORT", "IMEJI_BG_DIR")
 
 
+PUBLIC_EMPTY = FIXTURES / "_public"  # thư mục sprite cố định: không có ảnh, để kết quả không phụ thuộc máy
+
+
 def _env(extra: dict[str, str | None]) -> dict[str, str]:
     env = dict(os.environ)
     for key in ENV_STRIP:
         env.pop(key, None)
     env["PYTHONPATH"] = str(OPENCUT) + os.pathsep + env.get("PYTHONPATH", "")
+    env["IZUMI_VISLIB_PUBLIC_DIR"] = str(PUBLIC_EMPTY)
     env["PYTHONIOENCODING"] = "utf-8"
     for key, value in extra.items():
         if value is None:
