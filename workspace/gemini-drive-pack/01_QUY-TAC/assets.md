@@ -1,6 +1,7 @@
 # Asset đang có trên máy (tự quét, không cần khai báo)
 
 ## Mới thêm gần đây
+- Nhạc nền: `soft-pad.wav`
 - Minh họa khác: `character_art/trailer/hana_fullbody.png`
 - Minh họa khác: `character_art/trailer/fumi_fullbody.png`
 - Minh họa khác: `character_art/trailer/izumi_fullbody.png`
@@ -15,7 +16,6 @@
 - Minh họa khác: `character_art/izumi_classroom_board_trailer.png`
 - Minh họa khác: `mockups/mockup_email_app.png`
 - Minh họa khác: `mockups/mockup_station_board.png`
-- Minh họa khác: `mockups/mockup_smartphone_desk.png`
 
 ## Ảnh nền (67)
 Dùng: `background="scenes/background/<file>"`
@@ -66,14 +66,14 @@ Dùng: `sprite="cast/<đường dẫn>"`
 - `hana/hana_casual/`: O01_happy.webp, O01_neutral.webp, O01_surprised.webp, O01_thinking.webp
 - `hana/hana_office/`: O01_happy.webp, O01_neutral.webp, O01_surprised.webp, O01_thinking.webp
 
-## Minh họa khác (45)
+## Minh họa khác (44)
 Dùng: `"illustrations/<đường dẫn>"`
 - `character_art/`: duo_sakura_walk.jpg, fumi_fullbody.png, fumi_kendo.jpg, hana_fullbody.png, hana_fullbody_trailer.png, hana_library_nap.png, hana_sunset_walk.png, izumi_calligraphy.jpg, izumi_classroom_board.png, izumi_classroom_board_trailer.png, izumi_fullbody.png, trio_festival.jpg, trio_library.png
 - `character_art/trailer/`: fumi_fullbody.png, fumi_kendo.jpg, hana_fullbody.png, hana_library_nap.jpg, hana_sunset_walk.jpg, izumi_calligraphy.jpg, izumi_classroom_board.png, izumi_fullbody.png, trio_festival.jpg, trio_library.jpg
 - `chibi_dialogue_v1/`: fumi_chibi_happy_cheer__happy_cheer__1_1.webp, fumi_chibi_neutral_smile__neutral_smile__1_1.webp, fumi_chibi_surprised__surprised__1_1.webp, fumi_chibi_thinking__thinking__1_1.webp, hana_chibi_happy_cheer__happy_cheer__1_1.webp, hana_chibi_neutral_smile__neutral_smile__1_1.webp, hana_chibi_surprised__surprised__1_1.webp, hana_chibi_thinking__thinking__1_1.webp
 - `irasutoya_sd15_v1/`: vocab_nomu_coffee_test__default__16_9.webp
 - `mockups/`: mockup_browser.png, mockup_email_app.png, mockup_ic_card.png, mockup_menu_paper.png, mockup_menu_wood.png, mockup_receipt_konbini.png, mockup_shinkansen_ticket.png, mockup_smartphone_desk.png, mockup_station_board.png
-- `overlays/`: light_bokeh_warm.png, magical_transition_cutout.png, tex_grid_notebook.png, tex_washi_paper.png
+- `overlays/`: magical_transition_cutout.png, tex_grid_notebook.png, tex_washi_paper.png
 
 ## Nhạc nền (10)
 Dùng: `"bgm": "<mood hoặc tên file>" trong storyboard.json (chỉ lyria_*)`
