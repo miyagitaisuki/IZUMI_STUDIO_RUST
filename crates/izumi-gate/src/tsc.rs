@@ -9,6 +9,7 @@ use std::fs;
 use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
+use std::sync::mpsc::{self, Receiver};
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -110,29 +111,24 @@ fn d_ts_files(intro: &Path) -> Vec<String> {
 }
 
 /// Chạy `bun x tsc --noEmit -p <cfg>`. Trả `(pass, đầu ra stdout+stderr đã strip)`.
+///
+/// Không dùng vòng lặp `sleep`: hai luồng đọc pipe gửi kết quả qua channel, luồng chính chờ theo
+/// deadline bằng `recv_timeout`. Khi tsc thoát, pipe đóng nên cả hai đầu ra xong ngay.
 fn run_tsc(intro: &Path, cfg: &Path) -> Result<(bool, String), String> {
     let mut child = spawn_tsc(intro, cfg)?;
-    let stdout = child.stdout.take().map(read_all);
-    let stderr = child.stderr.take().map(read_all);
+    let out_rx = capture(child.stdout.take());
+    let err_rx = capture(child.stderr.take());
 
-    let started = Instant::now();
-    let status = loop {
-        match child.try_wait() {
-            Ok(Some(status)) => break status,
-            Ok(None) => {
-                if started.elapsed() >= TSC_TIMEOUT {
-                    let _ = child.kill();
-                    let _ = child.wait();
-                    return Err(format!("timeout after {}s", TSC_TIMEOUT.as_secs()));
-                }
-                thread::sleep(Duration::from_millis(50));
-            }
-            Err(err) => return Err(err.to_string()),
-        }
+    let deadline = Instant::now() + TSC_TIMEOUT;
+    let out = collect(&out_rx, deadline);
+    let err = collect(&err_rx, deadline);
+    let (Some(out), Some(err)) = (out, err) else {
+        let _ = child.kill();
+        let _ = child.wait();
+        return Err(format!("timeout after {}s", TSC_TIMEOUT.as_secs()));
     };
 
-    let out = stdout.map(join_reader).unwrap_or_default();
-    let err = stderr.map(join_reader).unwrap_or_default();
+    let status = child.wait().map_err(|e| e.to_string())?;
     let combined = format!("{out}\n{err}").trim().to_string();
     Ok((status.success(), combined))
 }
@@ -162,16 +158,28 @@ fn spawn_tsc(intro: &Path, cfg: &Path) -> Result<Child, String> {
     }
 }
 
-fn read_all<R: Read + Send + 'static>(mut reader: R) -> thread::JoinHandle<String> {
-    thread::spawn(move || {
-        let mut buf = Vec::new();
-        let _ = reader.read_to_end(&mut buf);
-        String::from_utf8_lossy(&buf).into_owned()
-    })
+/// Đọc hết một pipe trong luồng riêng, gửi nội dung qua channel. `None` (không có pipe) coi như rỗng.
+fn capture<R: Read + Send + 'static>(pipe: Option<R>) -> Receiver<String> {
+    let (tx, rx) = mpsc::channel();
+    match pipe {
+        Some(mut reader) => {
+            thread::spawn(move || {
+                let mut buf = Vec::new();
+                let _ = reader.read_to_end(&mut buf);
+                let _ = tx.send(String::from_utf8_lossy(&buf).into_owned());
+            });
+        }
+        None => {
+            let _ = tx.send(String::new());
+        }
+    }
+    rx
 }
 
-fn join_reader(handle: thread::JoinHandle<String>) -> String {
-    handle.join().unwrap_or_default()
+/// Lấy kết quả của một pipe trước deadline. `None` nếu hết giờ.
+fn collect(rx: &Receiver<String>, deadline: Instant) -> Option<String> {
+    rx.recv_timeout(deadline.saturating_duration_since(Instant::now()))
+        .ok()
 }
 
 fn abs_or_same(path: &Path) -> PathBuf {
