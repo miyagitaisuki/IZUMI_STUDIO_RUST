@@ -32,7 +32,7 @@ fn native_step_for(lesson: &Path) -> Step {
 #[tokio::test]
 async fn native_gate_passes_on_valid_fixture() {
     let run_dir = scratch("pass");
-    let step = native_step_for(&fixture("01_valid_balanced_50_50"));
+    let step = native_step_for(&fixture("06_valid_bom_crlf_hash"));
 
     let res = run_step(&step, &run_dir).await.expect("bước phải PASS");
     assert_eq!(res.exit_code, 0);

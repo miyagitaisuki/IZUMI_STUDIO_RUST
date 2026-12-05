@@ -7,7 +7,7 @@
 
 use std::fs;
 use std::io::Read;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::mpsc::{self, Receiver};
 use std::thread;
@@ -24,7 +24,7 @@ const INTRO_REL: &str = "apps/opencut/apps/intro";
 
 /// Chạy tsc cho các `tsx_files` của bài. `None` nếu tsc pass; `Some(thông điệp)` nếu fail hoặc không chạy được.
 pub fn custom_scenes_tsc_error(lesson_dir: &Path, tsx_files: &[PathBuf]) -> Option<String> {
-    let lesson = std::path::absolute(lesson_dir).unwrap_or_else(|_| lesson_dir.to_path_buf());
+    let lesson = abs_or_same(lesson_dir);
     let Some(intro) = find_intro_dir(&lesson) else {
         return Some(format!(
             "failed to run tsc: không tìm thấy {INTRO_REL}/tsconfig.json quanh {}",
@@ -182,8 +182,27 @@ fn collect(rx: &Receiver<String>, deadline: Instant) -> Option<String> {
         .ok()
 }
 
+/// Đường dẫn tuyệt đối và đã rút gọn `.`/`..` (như `Path.resolve()` của Python). Không đụng hệ thống tệp,
+/// nên kết quả tsc không phụ thuộc cách người gọi viết đường dẫn.
 fn abs_or_same(path: &Path) -> PathBuf {
-    std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf())
+    let absolute = std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
+    normalize_lexically(&absolute)
+}
+
+fn normalize_lexically(path: &Path) -> PathBuf {
+    let mut out = PathBuf::new();
+    for component in path.components() {
+        match component {
+            Component::CurDir => {}
+            Component::ParentDir => {
+                if !out.pop() {
+                    out.push("..");
+                }
+            }
+            other => out.push(other.as_os_str()),
+        }
+    }
+    out
 }
 
 fn path_text(path: &Path) -> String {
@@ -202,6 +221,15 @@ mod tests {
     fn truncate_counts_chars_not_bytes() {
         assert_eq!(truncate_chars("ăâđ", 2), "ăâ");
         assert_eq!(truncate_chars("abc", 10), "abc");
+    }
+
+    #[test]
+    fn normalize_removes_parent_segments() {
+        let p = Path::new("/repo/crates/izumi-pipeline/../izumi-gate/./tests");
+        assert_eq!(
+            normalize_lexically(p),
+            PathBuf::from("/repo/crates/izumi-gate/tests")
+        );
     }
 
     #[test]
