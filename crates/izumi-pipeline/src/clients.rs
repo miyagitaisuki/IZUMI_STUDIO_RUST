@@ -43,6 +43,10 @@ pub enum ClientError {
 
     #[error("invalid response from {endpoint}: {reason}")]
     InvalidResponse { endpoint: String, reason: String },
+
+    /// Yêu cầu sai luật phía server, bị chặn trước khi gửi đi.
+    #[error("invalid request for {endpoint}: {reason}")]
+    InvalidRequest { endpoint: String, reason: String },
 }
 
 pub struct HubLeaseClient {
