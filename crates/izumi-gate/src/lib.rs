@@ -4,6 +4,7 @@ pub mod coverage;
 pub mod director;
 pub mod hash;
 pub mod jp_text;
+pub mod lane;
 pub mod presets;
 pub mod report;
 pub mod storyboard;

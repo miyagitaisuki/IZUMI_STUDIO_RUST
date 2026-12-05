@@ -34,6 +34,8 @@ pub struct CallScan {
     pub called: BTreeSet<String>,
     /// Số lời gọi dạng thuộc tính tới hàm dựng cảnh, tương đương `scene_calls` của Python.
     pub scene_calls: usize,
+    /// Số lời gọi dạng thuộc tính `X.custom_scene(...)`, tương đương `custom_scene_calls` của Python.
+    pub custom_scene_calls: usize,
 }
 
 #[derive(Clone, PartialEq)]
@@ -112,6 +114,9 @@ pub fn scan_calls(source: &str) -> CallScan {
                 let is_attr = last == Last::Dot;
                 if is_attr && SCENE_BUILDERS.contains(&name.as_str()) {
                     scan.scene_calls += 1;
+                }
+                if is_attr && name == "custom_scene" {
+                    scan.custom_scene_calls += 1;
                 }
             }
             last = Last::Ident(name);
