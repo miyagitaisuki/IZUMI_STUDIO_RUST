@@ -1,4 +1,5 @@
 pub mod assets2b;
+pub mod blender;
 pub mod clients;
 pub mod imeji;
 pub mod lease_guard;

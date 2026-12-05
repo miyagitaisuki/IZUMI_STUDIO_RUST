@@ -56,6 +56,10 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: python tools/gen_2b_parity_golden.py --check
+      - name: Golden khóa shot Blender (3.4) phải khớp _shot_key của Python
+        env:
+          PYTHONUTF8: "1"
+        run: python tools/gen_blender_key_golden.py --check
       - name: schemas/storyboard.schema.json phải khớp mô hình Pydantic hiện tại
         env:
           PYTHONUTF8: "1"

@@ -1,0 +1,11 @@
+{
+  "duration": 3.0,
+  "background": {
+    "image": "../assets/bg.png"
+  },
+  "layers": [
+    {
+      "image": "missing/none.png"
+    }
+  ]
+}
