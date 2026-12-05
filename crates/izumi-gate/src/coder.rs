@@ -9,7 +9,7 @@ use serde::Deserialize;
 use walkdir::WalkDir;
 
 use crate::approval::{approval_violation, APPROVAL_FILE};
-use crate::coverage::coverage_violations;
+use crate::coverage::{coverage_violations, scan_calls};
 use crate::hash::{sha256_normalized, strip_bom};
 use crate::lane::{is_factory_lane, lane_violations};
 use crate::presets::load_overlay_presets;
@@ -191,17 +191,13 @@ fn inspect_manifest_or_py(
                 }
             }
 
-            let code_lines: Vec<&str> = clean
-                .lines()
-                .map(str::trim)
-                .filter(|l| !l.is_empty() && !l.starts_with('#') && !l.starts_with("import "))
-                .collect();
-            let code_body = code_lines.join("\n");
-            let custom_hits = code_body.matches("custom_scene").count();
-            let vislib_hits = code_body.matches("vislib.").count();
-            metrics.custom_scenes = custom_hits;
-            metrics.vislib_scenes = vislib_hits;
-            metrics.total_scenes = custom_hits + vislib_hits;
+            // Đếm cảnh như `3_gate_coder.py`: lời gọi `L.vn/conv/practice/dialogue/custom_scene`
+            // (thuộc tính, không phải lời gọi trần), bỏ qua chú thích và chuỗi. Chuỗi "custom_scene"
+            // trong text không phải cảnh.
+            let calls = scan_calls(clean);
+            metrics.custom_scenes = calls.custom_scene_calls;
+            metrics.vislib_scenes = calls.scene_calls.saturating_sub(calls.custom_scene_calls);
+            metrics.total_scenes = calls.scene_calls;
 
             if let Some(cap) = script_hash_py_regex().captures(clean) {
                 if let Some(expected_hex) = cap.get(1).map(|m| m.as_str()) {
