@@ -9,6 +9,7 @@ pub mod runner;
 pub mod schema;
 pub mod textts;
 pub mod tts;
+pub mod vislib_toml;
 
 #[cfg(test)]
 mod tests {

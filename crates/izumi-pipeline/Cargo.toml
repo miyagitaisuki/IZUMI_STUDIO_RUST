@@ -8,6 +8,7 @@ publish = false
 [dependencies]
 izumi-db = { path = "../izumi-db" }
 izumi-gate = { path = "../izumi-gate" }
+izumi-vislib = { path = "../izumi-vislib" }
 hex.workspace = true
 reqwest.workspace = true
 sha2.workspace = true
