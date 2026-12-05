@@ -40,6 +40,7 @@ function Write-AssetsMd($dst) {
 # 01_QUY-TAC
 $q = "$pack\01_QUY-TAC"
 CopyTo "$oc\.agent\rules\video-pipeline.md" $q
+CopyTo "$oc\.agent\rules\remotion-coder.md" $q
 CopyTo "$oc\DESIGN.md" $q
 CopyTo "$root\docs\KICH-BAN-Y-TUONG-VIDEO.md" "$pack\02_MAU-DIRECTOR\_CHI-DIRECTOR"
 CopyTo "$oc\scripts\vislib\CATALOG.md" $q

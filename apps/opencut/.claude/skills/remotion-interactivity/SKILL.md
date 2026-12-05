@@ -1,7 +1,7 @@
 ---
 name: remotion-interactivity
 description: Structures Remotion markup so layers, timing and styles are editable in Remotion Studio. Use when writing a new composition or restructuring existing markup.
-version: 4.0.545
+version: 4.0.548
 ---
 
 Make markup editable in Studio by default. Keep a part programmatic only if it is
@@ -16,9 +16,9 @@ Before writing a scene or refactoring its layers, read
 [editable timeline structure](timeline-structure.md). It covers editing units,
 tracks, shared timing, plain layout containers, and a complete component-to-root
 example. For a timeline built from footage, also read
-editable video timelines (`video-editing.md` in the `remotion-markup` skill).
+[editable video timelines](../remotion-markup/video-editing.md).
 
-Use connected compositions (`connected-compositions.md` in the `remotion-markup` skill) when
+Use [connected compositions](../remotion-markup/connected-compositions.md) when
 a scene or reusable group needs its own timeline. Validate both its standalone
 view and the full parent timeline; a connection alone does not guarantee fewer
 visible rows.
@@ -338,4 +338,4 @@ To make a custom userland component interactive, use:
 
 ## Video editing
 
-If a Remotion component mainly consists of video and audio clips, see Video editing (`video-editing.md` in the `remotion-markup` skill) for best practices on how to structure Remotion markup so the clips are interactively editable in the timeline.
+If a Remotion component mainly consists of video and audio clips, see [Video editing](../remotion-markup/video-editing.md) for best practices on how to structure Remotion markup so the clips are interactively editable in the timeline.

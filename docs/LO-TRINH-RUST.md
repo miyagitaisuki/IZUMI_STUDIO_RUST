@@ -272,6 +272,7 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 | 4 | 4.3c PR 1 (`layout_solver`, golden `vislib_layout` 1433 ca) | Đã merge (PR #47, merge `2d8cc50`) | `ae48b03` | Port bố cục 16:9/9:16 khớp Python trên mọi ca không thuộc D-A/D-B. Ngoại lệ đã duyệt: drill (int/float/bool qua `py_str`), `answer` int của `practice`, bỏ qua quét `custom_props` của `custom_scene`. Còn 41 ca D-B và 3 ca D-A (đều là ca viết tay cố ý). Không còn ca D-A thật trong kho bài |
 | 4 | 4.3c PR 2 (`enrichment`, golden `vislib_enrichment` 1289 ca) | Đang làm (chưa push) | `cf0bf5d` | Golden sinh từ `enrichment.py` (38 ca viết tay, 591 bài thật, 660 fuzz; 72 ca D-A). Port `izumi-vislib::enrichment` khớp tuyệt đối các ca không D-A; D-A: `float()` nhận bool/chuỗi, `utterance_id` không phải chuỗi. Hết 4.3c khi PR 2 merge |
 | 4 | 4.4 PR 1 (`izumi-vislib::builder` + golden Python `vislib_builder`) | Đang làm (Draft PR 1) | — | Port `Lesson` (vn, practice, dialogue, conv, intro/outro, compile). Chưa có custom_scene/check/save/short (PR 2 gồm replay + CLI `izumi vislib replay`) |
+| — | Skill Remotion cho vai Coder (ngoài lộ trình Rust) | Đang làm (Draft PR) | `a4e4a0c` | Đồng bộ skill Remotion 4.0.548, thêm `remotion-coder.md`, con trỏ trong `video-pipeline.md`, `build_pack.ps1` và gói Drive. Chờ CI xanh và merge rồi mới `upload_pack.ps1 -Update`. |
 | 5–8 | | Chưa bắt đầu | | |
 
 ## Báo cáo tiến độ — 2026-12-05 — Claude Code
@@ -333,3 +334,11 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 (3) Golden 5.1 MB (bài thật được chạy hai lần: có và không audio). Có thể rút gọn nếu thầy thấy nặng.
 (4) `utterance_id` có chữ `0`/`false` cũng bị coi là D-A (quét đầu vào trước, không phân biệt giá trị sai).
 **Bước tiếp theo:** (1) ⚠️ Thầy duyệt golden 5.1 MB hoặc yêu cầu rút gọn. (2) ⚠️ Thầy duyệt Ready + merge PR 2 khi CI xanh toàn bộ (3.10/3.12/3.15). (3) Sau merge PR 2 đóng 4.3c; chuyển sang 4.3d theo lộ trình.
+
+## Báo cáo tiến độ — 2026-12-05 — Claude Code (Remotion cho Coder)
+**Chặng / mục:** Ngoài lộ trình Rust · skill Remotion cho vai Coder (theo quyết định của thầy: Coder, có, có, nhánh riêng + Draft PR)
+**Đã xong:** đồng bộ `apps/opencut/.claude/skills/remotion-*` lên upstream 4.0.548; thêm `apps/opencut/.agent/rules/remotion-coder.md`; thêm con trỏ vào mục Coder của `video-pipeline.md`; `build_pack.ps1` chép `remotion-coder.md`; `SKILL-CODER.md` trỏ tới file này; gói Drive đã làm mới. Commit: `a4e4a0c` (và `1cc49c2` ghi hash). PR: xem Draft PR.
+**Kiểm chứng:** `python -m unittest tools/test_architecture.py` 11/11 OK (chạy trước và sau khi sửa). `python -m unittest discover -p "test_*.py"` trong `workspace/gemini-drive-pack` 9/9 OK. `python -m unittest scripts/test_assets.py` (trong `apps/opencut`) 5/5 OK. `build_pack.ps1` chạy bằng PowerShell 7.4.6 trên Linux qua bản sao tạm (chỉ đổi đường dẫn Windows sang Linux): thoát 0, 65 file. Bản sao trong gói khớp nguồn (`cmp`).
+**Chưa xong / lệch:** (1) `01_QUY-TAC/assets.md` không sinh lại được trên Linux (nó quét kho media của máy Windows); đã khôi phục từ git, cần chạy `build_pack.ps1` trên máy Windows để sinh lại nếu muốn. (2) `apps/opencut/skills-lock.json` vẫn ghi commit `6f55706` và mã băm cũ, vì đồng bộ làm thủ công và chưa xác minh được công thức băm; cần `npx skills` hoặc quyết định riêng. (3) Chưa upload gói Drive (chờ merge theo yêu cầu của thầy).
+**Bước tiếp theo:** 1. ⚠️ Thầy duyệt Draft PR và xem CI. 2. ⚠️ Sau khi merge vào `main`: chạy `upload_pack.ps1 -Update` để đẩy gói Drive. 3. ⚠️ Quyết định về `skills-lock.json` và `assets.md` (chạy trên máy Windows).
+
