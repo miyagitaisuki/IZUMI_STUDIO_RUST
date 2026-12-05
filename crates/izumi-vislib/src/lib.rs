@@ -19,6 +19,7 @@
 //! - [`asset_index`]: quét asset trên đĩa và `build/assets.md` (`asset_index.py`).
 //! - [`layout_solver`]: bố cục 16:9 và 9:16, đo chữ và auto-split (`layout_solver.py`, Đợt 4.3c PR 1).
 //! - [`replay`]: phát lại `visuals.ops.json` (`recorder.py` replay, Đợt 4.4 PR 2).
+//! - [`visuals_toml`]: định dạng `visuals.toml` viết tay, dịch sang ops 4.4 rồi phát lại (Đợt 4.5 PR 1).
 //! - [`enrichment`]: overlay, nền/sprite mặc định và SFX tự bổ sung cho cảnh (`enrichment.py`, Đợt 4.3c PR 2).
 
 pub mod asset_index;
@@ -40,6 +41,7 @@ pub mod schema;
 pub mod timelock;
 pub mod timepoint;
 pub mod validate;
+pub mod visuals_toml;
 
 use std::path::Path;
 

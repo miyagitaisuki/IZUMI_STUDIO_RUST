@@ -12,6 +12,8 @@ sha2.workspace = true
 # float_roundtrip: số thực đọc đúng từng bit như `float()` của Python (golden so `repr`).
 serde_json = { workspace = true, features = ["float_roundtrip"] }
 thiserror.workspace = true
+# toml_edit: đọc `visuals.toml` (mục 4.5); không bật `preserve_order` của serde_json.
+toml_edit.workspace = true
 # serde-json-impl: ts-rs chỉ cho `serde_json::Value` (ink, custom_props, accent_pos) có kiểu TS khi bật feature này.
 ts-rs = { workspace = true, features = ["serde-json-impl"] }
 walkdir.workspace = true

@@ -1,0 +1,42 @@
+# Bản viết tay của tests/golden_lessons/fixtures/vislib_ops/synth-03-tuple-dict-intro-outro/make_visuals.py
+schema = "izumi.visuals.toml/1"
+outfit = "izumi_teacher"
+
+[[scene]]
+call = "vn"
+cue = 0
+until = 1
+bg = "CLASS"
+sprite = "explaining.png"
+danmaku = { "0" = [["寒い", "lạnh"], ["暑い", "nóng"]] }
+overlay = { kind = "dust_particles", opacity = 0.5 }
+
+[[scene]]
+call = "dialogue"
+cue = 2
+until = 3
+title = "Hội thoại"
+layout = "bubbles"
+
+[[scene]]
+call = "vn"
+cue = 4
+until = 5
+bg = "DESK"
+sprite = "happy.png"
+bubbles = { "4" = { word = "食べる", meaning = "ăn" } }
+
+[intro]
+title = "Mở đầu"
+subtitle = "Phụ đề"
+text = "こんにちは"
+translation = "Xin chào"
+
+[outro]
+title = "Kết thúc"
+subtitle = "Hẹn gặp"
+text = "またね"
+translation = "Hẹn gặp lại"
+
+[save]
+check = true
