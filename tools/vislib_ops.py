@@ -35,6 +35,7 @@ def _env(extra: dict[str, str | None]) -> dict[str, str]:
         env.pop(key, None)
     env["PYTHONPATH"] = str(OPENCUT) + os.pathsep + env.get("PYTHONPATH", "")
     env["IZUMI_VISLIB_PUBLIC_DIR"] = str(PUBLIC_EMPTY)
+    env["IZUMI_VISLIB_SKIP_ASSET_CHECK"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
     for key, value in extra.items():
         if value is None:

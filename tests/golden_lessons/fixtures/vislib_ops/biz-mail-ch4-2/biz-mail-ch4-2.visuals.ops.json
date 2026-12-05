@@ -1,7 +1,7 @@
 {
  "schema": "izumi.vislib.ops/1",
  "recorder": {
-  "vislib_sha256": "67a55b49dbaef930d6127c56503837beafa6a2a8adbf666691d1516ea0b6bf37",
+  "vislib_sha256": "4426e5e73f6a98e201ad2355aac0b41e8aa9937432eb72b40eeca87effe4b862",
   "python": "3.15.2"
  },
  "lesson": {
@@ -1722,7 +1722,74 @@
     "check": true,
     "strict": true
    },
-   "raises": "ValueError"
+   "result": {
+    "$lesson_path": "biz-mail-ch4-2.visuals.json"
+   }
+  },
+  {
+   "id": 35,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:short",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "start": {
+     "$tuple": [
+      10,
+      11
+     ]
+    },
+    "grammar": {
+     "cue": 15,
+     "title": "日程{にってい}メールのNGとOK",
+     "parts": [
+      {
+       "$tuple": [
+        "都合{つごう}を教{おし}えて",
+        "NG",
+        "pink"
+       ]
+      },
+      {
+       "$tuple": [
+        "締{し}め切{き}りを書{か}く",
+        "OK",
+        "mint"
+       ]
+      }
+     ],
+     "join": "→",
+     "result": {
+      "$tuple": [
+       "水曜{すいよう}17時{じ}までにご返信{へんしん}",
+       "締{し}め切{き}り"
+      ]
+     }
+    },
+    "examples": [
+     {
+      "$tuple": [
+       "水曜日{すいようび}17時{じ}までにご返信{へんしん}ください",
+       "Trả lời trước 17h thứ Tư",
+       17
+      ]
+     },
+     {
+      "$tuple": [
+       "取{と}り急{いそ}ぎ用件{ようけん}のみにて失礼{しつれい}いたします",
+       "Xin phép chỉ nói việc chính",
+       19
+      ]
+     }
+    ],
+    "bg": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "sprite": "pointing.png",
+    "examples_title": "日程{にってい}メールの定番{ていばん}フレーズ"
+   },
+   "result": 15
   }
  ],
  "outputs": [
@@ -1735,9 +1802,19 @@
    "path": "biz-mail-ch4-2.outro.json",
    "sha256": "7c50f362a82bcaa36b03eafb78418933402e308f9851fe6643b853a943098095",
    "op": 3
+  },
+  {
+   "path": "biz-mail-ch4-2.short.visuals.json",
+   "sha256": "3f387d463d8624b37e1f394f0d47eb7a38fb63f788bb07eaf9e0de3ebbca45fd",
+   "op": 35
+  },
+  {
+   "path": "biz-mail-ch4-2.visuals.json",
+   "sha256": "95b4a9cfb3c54a90a257f730588292e244205690f19bb3bf334cfc5972800f58",
+   "op": 34
   }
  ],
- "raised": "ValueError",
+ "raised": null,
  "complete": true,
  "issues": []
 }

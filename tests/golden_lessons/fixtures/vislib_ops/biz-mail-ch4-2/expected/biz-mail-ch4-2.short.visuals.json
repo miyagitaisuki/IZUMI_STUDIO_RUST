@@ -1,0 +1,68 @@
+{
+  "scenes": [
+    {
+      "template": "grammar",
+      "cue": 15,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "title": "日程{にってい}メールのNGとOK",
+      "parts": [
+        {
+          "text": "都合{つごう}を教{おし}えて",
+          "label": "NG",
+          "tone": "pink"
+        },
+        {
+          "text": "締{し}め切{き}りを書{か}く",
+          "label": "OK",
+          "tone": "mint"
+        }
+      ],
+      "join": "→",
+      "result": {
+        "text": "水曜{すいよう}17時{じ}までにご返信{へんしん}",
+        "label": "締{し}め切{き}り"
+      }
+    },
+    {
+      "template": "examples",
+      "cue": 17,
+      "until_cue": 19,
+      "title": "日程{にってい}メールの定番{ていばん}フレーズ",
+      "items": [
+        {
+          "text": "水曜日{すいようび}17時{じ}までにご返信{へんしん}ください",
+          "translation": "Trả lời trước 17h thứ Tư",
+          "cue": 17
+        },
+        {
+          "text": "取{と}り急{いそ}ぎ用件{ようけん}のみにて失礼{しつれい}いたします",
+          "translation": "Xin phép chỉ nói việc chính",
+          "cue": 19
+        }
+      ]
+    }
+  ],
+  "vn": [
+    {
+      "position": "start",
+      "cue": 10,
+      "until_cue": 11,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "lines": [
+        {
+          "cue": 10,
+          "who": "いずみ先生{せんせい}",
+          "text": "文例{ぶんれい}一{いち}は、連絡{れんらく}と確認{かくにん}。打{う}ち合{あ}わせの日程{にってい}を決{き}めるメールです。",
+          "vi": "Mẫu 1: liên lạc và xác nhận, email chốt lịch họp."
+        },
+        {
+          "cue": 11,
+          "who": "いずみ先生{せんせい}",
+          "text": "差出人{さしだしにん}はあおば食品{しょくひん}の森田{もりた}さん。宛先{あてさき}は社内{しゃない}の関係者{かんけいしゃ}です。",
+          "vi": "Người gửi: chị Morita (Aoba Shokuhin), gửi những người liên quan trong công ty."
+        }
+      ]
+    }
+  ]
+}

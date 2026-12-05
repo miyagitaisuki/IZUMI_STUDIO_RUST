@@ -161,7 +161,8 @@ def validate_visuals(data, cue_count=None, public_dir=None, check_assets=True, l
     """
     errors, warnings = [], []
     pub = public_dir or _DEFAULT_PUBLIC_DIR
-    check_files = check_assets and os.path.isdir(pub)
+    # IZUMI_VISLIB_SKIP_ASSET_CHECK=1: harness golden tắt kiểm file ảnh để kết quả giống nhau trên mọi máy (mặc định không đổi).
+    check_files = check_assets and os.path.isdir(pub) and os.environ.get("IZUMI_VISLIB_SKIP_ASSET_CHECK") != "1"
 
     if not isinstance(data, dict) or not isinstance(data.get("scenes"), list):
         return ['the file must be {"scenes": [...]}'], warnings
