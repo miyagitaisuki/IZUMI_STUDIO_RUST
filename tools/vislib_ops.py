@@ -48,6 +48,17 @@ def _keep(p: Path) -> bool:
     return p.suffix.lower() not in MEDIA and p.name != "__pycache__" and not p.name.endswith(".visuals.ops.json")
 
 
+TEXT_SUFFIXES = {".py", ".txt", ".json", ".yaml", ".yml", ".md", ".srt", ".vtt", ".tsx", ".ts"}
+
+
+def _copy_lf(src: Path, dst: Path) -> None:
+    """Chép file; file văn bản đổi CRLF thành LF để mọi máy chạy cùng một byte (repo lưu LF)."""
+    if src.suffix.lower() in TEXT_SUFFIXES:
+        dst.write_bytes(src.read_bytes().replace(b"\r\n", b"\n"))
+    else:
+        shutil.copy2(src, dst)
+
+
 def stage(src: Path, root: Path) -> Path:
     """Chép bài `src` sang `root/<tên>/`: file cấp cao nhất (trừ media) và các thư mục đầu vào; kèm `_vislib.py`."""
     dst = root / src.name
@@ -56,12 +67,12 @@ def stage(src: Path, root: Path) -> Path:
     dst.mkdir(parents=True)
     for p in sorted(src.iterdir()):
         if p.is_file() and _keep(p):
-            shutil.copy2(p, dst / p.name)
+            _copy_lf(p, dst / p.name)
         elif p.is_dir() and p.name in SUB_DIRS:
             shutil.copytree(p, dst / p.name, ignore=lambda _d, names: [n for n in names if not _keep(Path(n))])
     shim = src.parent / "_vislib.py"
     if shim.is_file():
-        shutil.copy2(shim, root / "_vislib.py")
+        _copy_lf(shim, root / "_vislib.py")
     return dst
 
 
