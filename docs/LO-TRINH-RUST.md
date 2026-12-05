@@ -269,7 +269,7 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 | 4 | 4.3a PR 1 (`py`, `presets`, `profiles`, `guardrails`, golden `vislib_core`) | DONE (PR #42, merge `01b336d`) | `3ab37ce`, `e81d7b5` | Port nền vislib, PR 1 trong 2 PR xếp chồng (D9) |
 | 4 | 4.3a PR 2 (`timepoint`, `boards`, `effects_menu`, `asset_index`) | Đang làm (PR draft) | `3f9c49b`, `af6d038` | Golden 4 module khớp tuyệt đối Python (1700 ca). Rust chặt hơn Python ở các ca `Unsupported` (D7), golden không sinh các ca đó |
 | 4 | 4.3b (`timelock` → `izumi-vislib`, 2 PR: hàm thuần + tracker + manifest trong bộ nhớ; loader đọc file + `save`) | PR 1 xong (`e617e9c`), PR 2 xong (`4df80fa`), chờ CI và duyệt | `beece91`, `e617e9c`, `4df80fa` | Python vẫn là đường chạy thật (chỉ port). Quyết định đã duyệt: Unsupported cho NaN/Infinity, chữ số ngoài ASCII; `\s` mô phỏng đủ ``–`` |
-| 4 | 4.3c PR 1 (`layout_solver`, golden `vislib_layout` 1431 ca) | Chờ CI và duyệt merge (PR #47) | `6df59b3` | Port bố cục 16:9/9:16 khớp Python trên mọi ca không thuộc D-A/D-B. Ngoại lệ đã duyệt: drill (int/float/bool qua `py_str`) và `answer` int của cảnh `practice` (chỉ số đáp án). Còn 41 ca D-B và 10 ca D-A (8 ca thật: `custom_props.answer` int của `custom_scene`, bài `try-n2-96-99`; 2 ca hand chủ đích). ⚠️ Cần thầy duyệt: có nới `custom_props.answer` không |
+| 4 | 4.3c PR 1 (`layout_solver`, golden `vislib_layout` 1433 ca) | Chờ CI và duyệt merge (PR #47, Draft) | `ae48b03` | Port bố cục 16:9/9:16 khớp Python trên mọi ca không thuộc D-A/D-B. Ngoại lệ đã duyệt: drill (int/float/bool qua `py_str`), `answer` int của `practice`, bỏ qua quét `custom_props` của `custom_scene`. Còn 41 ca D-B và 3 ca D-A (đều là ca viết tay cố ý). Không còn ca D-A thật trong kho bài |
 | 5–8 | | Chưa bắt đầu | | |
 
 ## Báo cáo tiến độ — 2026-12-05 — Claude Code
@@ -305,7 +305,7 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 **Đã xong:** `izumi-vislib::layout_solver` (16:9 và 9:16: compare, grammar, email, vn, generic; đo chữ; `allocate_cue_slices`; `slice_anchor`); golden `vislib_layout` do `tools/gen_vislib_layout_golden.py` sinh (1424 ca, `--check` trong CI trên 3.10/3.12/3.15); `tests/layout_golden.rs` (khớp tuyệt đối, kiểm drift hằng và regex); `tests/layout_props.rs` (proptest: không panic, `font_scale` thuộc `FONT_SCALE_STEPS`, cắt cue liền nhau không chồng lấn).
 **Kiểm chứng:** `cargo fmt --all -- --check` OK; `cargo clippy --workspace --all-targets -- -D warnings` OK; `cargo test --workspace` OK; `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps` OK; `cargo deny check` OK. Python 3.10 và 3.15 chạy được cục bộ, 3.12 chưa chạy được cục bộ (CI sẽ kiểm).
 **Chưa xong / lệch:**
-(1) ✅ Đã duyệt và làm: `answer` int của cảnh `practice` không thuộc D-A (layout chỉ đi qua nguyên). Còn lại: 8 ca D-A thật ở `custom_props.answer` int của `custom_scene` (bài `try-n2-96-99`). ⚠️ Cần thầy quyết có nới cho `custom_scene` không.
+(1) ✅ Đã duyệt và làm: `answer` int của cảnh `practice` không thuộc D-A; `custom_props` của cảnh `custom_scene` không bị quét D-A (dữ liệu tự do của component, layout chỉ pass-through). Không còn ca D-A thật trong kho bài; 3 ca D-A còn lại là ca viết tay cố ý.
 (2) 11/16 ca ops 4.2 chưa chạy lại được cục bộ (thiếu `yaml`, thiếu `BOKEH_WARM`/`SUNBEAM_DIAGONAL`).
 (3) Trường email 16:9 có override `atLine` chạm D-B ở mức cấp phát.
 (4) Rust chặt hơn Python ở các trường số không thuộc NUM (`x`, `y`, `size`, `atLine`) khi nhận chuỗi → `Unsupported` (D7).

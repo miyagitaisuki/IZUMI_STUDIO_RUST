@@ -10,6 +10,7 @@
 //!   Ngoại lệ hẹp đã duyệt: `int`/`float`/`bool` ở `word`/`prompt`/`tail`/`answer` của mục `board.drills`
 //!   đi qua `str()` như f-string của Python (`py_str`). Đã duyệt thêm: `answer` kiểu `int` của cảnh
 //!   `practice` (chỉ số đáp án) không thuộc D-A, layout chỉ đi qua nguyên.
+//!   `custom_props` của cảnh `custom_scene` không bị quét D-A (dữ liệu tự do của component, đã duyệt).
 //! - D-B: cắt cue với `n_parts > max(1, số cue)` → [`VislibError::Unsupported`] (xem [`allocate_cue_slices`]).
 //! - D-C: không kiểm tràn khung ở 16:9 compare; cờ `fits` trả đúng như Python.
 //! - D-D: giữ nguyên quirk Python (`l_items[-1:]`, `sub_email[0]`), không sửa ngầm.
@@ -471,6 +472,12 @@ fn walk_unsupported(v: &PyValue) -> bool {
 /// `drill_item`: `d` là một mục của `board.drills` (ngoại lệ hẹp cho khóa chữ của drill).
 fn walk_dict(d: &PyDict, drill_item: bool) -> bool {
     d.iter().any(|(k, x)| {
+        // `custom_props` của cảnh `custom_scene` là dữ liệu tự do của component (đã duyệt bỏ qua quét D-A).
+        if k == "custom_props"
+            && d.get("template").and_then(PyValue::as_str) == Some("custom_scene")
+        {
+            return false;
+        }
         if NUM_KEYS.contains(&k) && matches!(x, PyValue::Bool(_) | PyValue::Str(_)) {
             return true;
         }

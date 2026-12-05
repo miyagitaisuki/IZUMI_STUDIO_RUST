@@ -1366,6 +1366,89 @@
    "rust_expect": "unsupported:D-A"
   },
   {
+   "id": "hand:custom-props-int-16x9",
+   "fn": "solve_scene",
+   "kwargs": {
+    "aspect": "16:9"
+   },
+   "args": [
+    {
+     "template": "custom_scene",
+     "cue": 0,
+     "until_cue": 2,
+     "custom_props": {
+      "answer": 1,
+      "note": 5,
+      "n": 2.5
+     }
+    }
+   ],
+   "ok": [
+    {
+     "template": "custom_scene",
+     "cue": 0,
+     "until_cue": 2,
+     "custom_props": {
+      "answer": 1,
+      "note": 5,
+      "n": 2.5
+     },
+     "layout": {
+      "aspect": "16:9",
+      "strategy": "standard",
+      "font_scale": 1.0,
+      "has_furigana": false,
+      "line_height_factor": 1.35,
+      "estimated_height_px": 532.8,
+      "safe_height_px": 740,
+      "split_index": 0,
+      "split_total": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "hand:custom-title-int-9x16",
+   "fn": "solve_scene",
+   "kwargs": {
+    "aspect": "9:16"
+   },
+   "args": [
+    {
+     "template": "custom_scene",
+     "cue": 0,
+     "until_cue": 2,
+     "custom_props": {
+      "answer": 1
+     },
+     "title": 5
+    }
+   ],
+   "ok": [
+    {
+     "template": "custom_scene",
+     "cue": 0,
+     "until_cue": 2,
+     "custom_props": {
+      "answer": 1
+     },
+     "title": 5,
+     "layout": {
+      "aspect": "9:16",
+      "strategy": "vertical_stack",
+      "font_scale": 1.0,
+      "has_furigana": false,
+      "line_height_factor": 1.35,
+      "estimated_height_px": 756.0,
+      "safe_height_px": 1050,
+      "split_index": 0,
+      "split_total": 1
+     }
+    }
+   ],
+   "rust_expect": "unsupported:D-A"
+  },
+  {
    "id": "real:tests/golden_lessons/fixtures/short-blender-sample/short-blender-sample.short.visuals.json:16:9:all",
    "fn": "solve_scenes",
    "args": [
@@ -75224,8 +75307,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/try-n2-96-99.visuals.json#0:16:9",
@@ -79299,8 +79381,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/try-n2-96-99.visuals.json#22:16:9",
@@ -79437,8 +79518,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/try-n2-96-99.visuals.json#23:16:9",
@@ -79575,8 +79655,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/try-n2-96-99.visuals.json#24:16:9",
@@ -84866,8 +84945,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/try-n2-96-99.visuals.json#0:9:16",
@@ -88941,8 +89019,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/try-n2-96-99.visuals.json#22:9:16",
@@ -89079,8 +89156,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/try-n2-96-99.visuals.json#23:9:16",
@@ -89217,8 +89293,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/try-n2-96-99.visuals.json#24:9:16",

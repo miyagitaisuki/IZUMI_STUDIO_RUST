@@ -13,7 +13,7 @@ Nguồn ca:
 Mỗi ca có thể có `rust_expect`:
 - `unsupported:D-A`: đầu vào có giá trị không phải chuỗi ở trường chữ, hoặc cue/thời gian không phải số nguyên/số thực
   (Python ép kiểu được, Rust từ chối, theo quyết định D-A). Ngoại lệ hẹp đã duyệt: `int`/`float`/`bool` ở
-  `word`/`prompt`/`tail`/`answer` của mục `board.drills` không thuộc D-A (f-string của Python, Rust dùng `py_str`); và `answer` kiểu int của cảnh `practice` (chỉ số đáp án, layout chỉ đi qua nguyên, đã duyệt);
+  `word`/`prompt`/`tail`/`answer` của mục `board.drills` không thuộc D-A (f-string của Python, Rust dùng `py_str`); và `answer` kiểu int của cảnh `practice` (chỉ số đáp án, layout chỉ đi qua nguyên, đã duyệt); bỏ qua toàn bộ `custom_props` của cảnh `custom_scene` (dữ liệu tự do của component, đã duyệt);
 - `unsupported:D-B`: Python tạo cắt cue với `n_parts > max(1, số cue)` (quyết định D-B, Rust trả `Unsupported`).
   Điều kiện ghi nhận bằng cách bọc `_allocate_cue_slices` trong lúc chạy, không suy đoán từ đầu vào.
 
@@ -132,6 +132,9 @@ def _has_non_numeric_or_text(case: dict[str, Any]) -> bool:
     def walk(v: Any, drill_item: bool = False) -> bool:
         if isinstance(v, dict):
             for k, x in v.items():
+                # `custom_props` của cảnh `custom_scene`: dữ liệu tự do của component, không quét D-A (đã duyệt).
+                if k == "custom_props" and v.get("template") == "custom_scene":
+                    continue
                 if k in NUM_KEYS and (isinstance(x, bool) or isinstance(x, str)):
                     return True
                 if k in TEXT_KEYS and x is not None and not isinstance(x, (str, list, dict)):
