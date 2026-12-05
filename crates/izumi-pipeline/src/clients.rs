@@ -49,6 +49,55 @@ pub enum ClientError {
     InvalidRequest { endpoint: String, reason: String },
 }
 
+/// Khoảng chờ trước mỗi lần thử lại GET: 2 lần retry, tổng tối đa 3 lần gọi (1 đầu + 2 retry).
+pub const GET_RETRY_BACKOFF: [Duration; 2] = [Duration::from_millis(500), Duration::from_secs(1)];
+
+/// Lỗi tạm thời ở tầng HTTP: chỉ 502/503/504 mới đáng thử lại. 4xx là lỗi của yêu cầu, thử lại vô ích.
+pub(crate) fn is_transient_status(status: reqwest::StatusCode) -> bool {
+    matches!(status.as_u16(), 502..=504)
+}
+
+/// GET có thử lại lỗi tạm thời (kết nối lỗi, timeout, 502/503/504).
+/// Chỉ dùng cho GET: lệnh POST ra lệnh cho GPU (bật lò vẽ, lò đọc), thử lại có thể chạy trùng và tốn GPU.
+pub(crate) async fn get_with_retry(
+    client: &reqwest::Client,
+    url: &str,
+    timeout: Duration,
+    backoff: &[Duration],
+) -> Result<reqwest::Response, ClientError> {
+    let mut retries = 0usize;
+    loop {
+        let retryable = match client.get(url).timeout(timeout).send().await {
+            Ok(resp) if is_transient_status(resp.status()) => {
+                if retries == backoff.len() {
+                    return Ok(resp); // hết lượt thử: để decode báo lỗi Status kèm thân lỗi
+                }
+                true
+            }
+            Ok(resp) => return Ok(resp),
+            Err(source) if source.is_connect() || source.is_timeout() => {
+                if retries == backoff.len() {
+                    return Err(ClientError::Http {
+                        endpoint: url.to_string(),
+                        source,
+                    });
+                }
+                true
+            }
+            Err(source) => {
+                return Err(ClientError::Http {
+                    endpoint: url.to_string(),
+                    source,
+                })
+            }
+        };
+        if retryable {
+            tokio::time::sleep(backoff[retries]).await;
+            retries += 1;
+        }
+    }
+}
+
 pub struct HubLeaseClient {
     base_url: String,
     client: reqwest::Client,
