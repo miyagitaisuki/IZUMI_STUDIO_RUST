@@ -1,3 +1,4 @@
+#![cfg(unix)] // Bước giả dùng `sh`: chỉ chạy trên Unix; Windows bỏ qua file này.
 //! Chặng 1 · Mục 1.4: `job_steps` ghi đúng trạng thái từng bước, và `--from` chạy đúng đoạn còn lại.
 //!
 //! Dùng `sh -c` làm bước giả (không cần FFmpeg, GPU hay máy Windows). Hub không có
