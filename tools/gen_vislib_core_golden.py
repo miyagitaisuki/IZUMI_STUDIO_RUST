@@ -3,7 +3,8 @@
 
 Mỗi module có `tests/golden_lessons/fixtures/vislib_core/<module>/cases.json` (ca viết tay) và
 `expected.json` (do file này sinh: đầu vào + kết quả hoặc ngoại lệ). Ngoài ca viết tay, file này còn thu:
-- lời gọi `presets` thật trong 17 ca ops của 4.2 (`fixtures/vislib_ops/*/*.visuals.ops.json`);
+- lời gọi `presets`/`boards` thật trong 17 ca ops của 4.2 (`fixtures/vislib_ops/*/*.visuals.ops.json`);
+- mọi `storyboard.json` của parity gate (`crates/izumi-gate/tests/parity/*`) cho `effects_menu`;
 - mọi `visuals.json` thật (ops 4.2 + fixture 4.1) cho `guardrails.validate_visuals`, kèm bản đột biến;
 - chuỗi ngẫu nhiên seed cố định cho các hàm văn bản.
 
@@ -11,9 +12,11 @@ Mỗi module có `tests/golden_lessons/fixtures/vislib_core/<module>/cases.json`
     python tools/gen_vislib_core_golden.py --check   # CI: thoát 1 nếu golden đã commit lệch kết quả chạy thật
 
 Mã hoá giá trị giống `scripts/vislib/recorder.py`: tuple là `{"$tuple": [...]}`. Đầu vào thêm hai dạng:
-`{"$file": "<đường dẫn tương đối từ gốc repo>"}` (đọc JSON) và chuỗi `"$PUBLIC"` / `"$MISSING"` (thư mục
-asset giả / thư mục không tồn tại). Ngoại lệ ghi `{"type", "message"}`; `message` chỉ giữ cho `ValueError` và
-`KeyError` (thông điệp các loại khác đổi theo phiên bản Python).
+`{"$file": "<đường dẫn tương đối từ gốc repo>"}` (đọc JSON), chuỗi `"$PUBLIC"` / `"$MISSING"` (thư mục
+asset giả / thư mục không tồn tại), `"$TREE/<đường dẫn>"` (cây asset dựng từ `_assets_tree.json` trong thư mục
+tạm, chỉ cho `asset_index`) và `{"$timepoint": {<trường của timelock.TimePoint>}}` (D6; kết quả cũng mã hoá
+TimePoint như vậy). Ngoại lệ ghi `{"type", "message"}`; `message` chỉ giữ cho `ValueError` và `KeyError`
+(thông điệp các loại khác đổi theo phiên bản Python), trừ lỗi unpack tuple (chữ đổi ở Python 3.14).
 
 Golden do Python sinh, không sửa tay (quy tắc 13 trong CLAUDE.md). Chỉ dùng thư viện chuẩn.
 """
@@ -22,13 +25,16 @@ from __future__ import annotations
 
 import argparse
 import copy
+import dataclasses
 import hashlib
 import json
 import os
 import random
 import sys
+import tempfile
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Iterator
 
 REPO = Path(__file__).resolve().parents[1]
 OPENCUT = REPO / "apps" / "opencut"
@@ -40,6 +46,8 @@ IMEJI_BG = CORE / "_imeji_bg"
 MISSING = CORE / "_khong_ton_tai"
 OPS = FIXTURES / "vislib_ops"
 VISUALS_41 = FIXTURES / "vislib"
+ASSETS_TREE = CORE / "_assets_tree.json"
+PARITY = REPO / "crates" / "izumi-gate" / "tests" / "parity"
 SEED = 4303
 
 # Môi trường cố định phải đặt TRƯỚC khi import vislib (ACCENTS, _PUBLIC_DIR, _FALLBACK_BG_DIR đọc lúc import).
@@ -49,16 +57,22 @@ os.environ["IMEJI_BG_DIR"] = str(IMEJI_BG)
 os.environ.pop("IZUMI_VISLIB_SKIP_ASSET_CHECK", None)
 sys.path.insert(0, str(OPENCUT))
 
-from scripts.vislib import guardrails, presets, profiles  # noqa: E402
+from scripts.vislib import asset_index, boards, effects_menu, guardrails, presets, profiles, timelock  # noqa: E402
 
-MODULES = ("py", "presets", "profiles", "guardrails")
-SOURCES = ("presets.py", "profiles.py", "guardrails.py")
+MODULES = ("py", "presets", "profiles", "guardrails", "timepoint", "boards", "effects_menu", "asset_index")
+SOURCES = ("presets.py", "profiles.py", "guardrails.py", "timelock.py", "boards.py", "effects_menu.py",
+           "asset_index.py")
+
+# Gốc cây asset tạm của `asset_index` (chỉ đặt trong lúc chạy ca module đó).
+_TREE: Path | None = None
 
 
 # ---------------------------------------------------------------- mã hoá
 
 
 def enc(value: Any) -> Any:
+    if isinstance(value, timelock.TimePoint):
+        return {"$timepoint": enc(dataclasses.asdict(value))}
     if isinstance(value, tuple):
         return {"$tuple": [enc(x) for x in value]}
     if isinstance(value, list):
@@ -78,7 +92,13 @@ def dec(value: Any) -> Any:
             return tuple(dec(x) for x in value["$tuple"])
         if set(value) == {"$file"}:
             return json.loads((REPO / value["$file"]).read_text(encoding="utf-8-sig"))
+        if set(value) == {"$timepoint"}:
+            return timelock.TimePoint(**dec(value["$timepoint"]))
         return {k: dec(v) for k, v in value.items()}
+    if isinstance(value, str) and value.startswith("$TREE/"):
+        if _TREE is None:
+            raise SystemExit("`$TREE/` chỉ dùng được trong ca asset_index")
+        return str(_TREE / value[len("$TREE/"):])
     if value == "$PUBLIC":
         return str(PUBLIC)
     if value == "$MISSING":
@@ -86,9 +106,13 @@ def dec(value: Any) -> Any:
     return value
 
 
+# Thông điệp unpack đổi theo phiên bản (3.14 thêm "got N" cho "too many"): chỉ so loại ngoại lệ.
+_VERSIONED_MESSAGES = ("not enough values to unpack", "too many values to unpack")
+
+
 def _exc(exc: BaseException) -> dict[str, Any]:
     out: dict[str, Any] = {"type": type(exc).__name__}
-    if isinstance(exc, (ValueError, KeyError)) and type(exc) in (ValueError, KeyError):
+    if type(exc) in (ValueError, KeyError) and not str(exc).startswith(_VERSIONED_MESSAGES):
         out["message"] = str(exc)
     return out
 
@@ -131,6 +155,26 @@ FUNCS: dict[str, dict[str, Callable[..., Any]]] = {
         "check_script_lines": guardrails.check_script_lines,
         "validate_visuals": guardrails.validate_visuals,
     },
+    "timepoint": {
+        "to_dict": lambda tp, scene_start_s=None: tp.to_dict(scene_start_s),
+        "relative_to": lambda tp, scene_start_s: tp.relative_to(scene_start_s),
+    },
+    "boards": {name: getattr(boards, name) for name in (
+        "cards", "doc", "chalkboard", "reveal_rows", "kaiwa", "drills", "compare", "email", "grammar", "chart",
+        "title_card", "image_scene", "chalk")},
+    "effects_menu": {
+        "overlay_menu": effects_menu.overlay_menu,
+        "accent_menu": effects_menu.accent_menu,
+        "scene_overlay_kinds": effects_menu.scene_overlay_kinds,
+        "ceiling_warnings": effects_menu.ceiling_warnings,
+        "effect_warnings": effects_menu.effect_warnings,
+    },
+    "asset_index": {
+        "scan_group": asset_index.scan_group,
+        "scan": asset_index.scan,
+        "newest_of_scan": lambda limit=15: asset_index.newest(asset_index.scan(), limit),
+        "markdown": asset_index.markdown,
+    },
 }
 
 STATE_DICTS = ("CAST", "WHO", "OUTFIT_DEFAULT_BG")
@@ -167,6 +211,7 @@ def run_case(module: str, case: dict[str, Any]) -> dict[str, Any]:
 # ---------------------------------------------------------------- ca thu từ dữ liệu thật
 
 PRESET_FNS = ("resolve_sprite", "cast", "bg_for_outfit", "izumi_prefix")
+BOARD_FNS = tuple(FUNCS["boards"])
 
 
 def _has_ref(value: Any) -> bool:
@@ -177,20 +222,40 @@ def _has_ref(value: Any) -> bool:
     return False
 
 
-def harvest_presets() -> list[dict[str, Any]]:
+def harvest_ops(module: str, names: tuple[str, ...]) -> list[dict[str, Any]]:
+    """Lời gọi `scripts.vislib.<module>` thật trong 17 ca ops (bỏ ca có `$ref`: đối tượng theo dõi, để 4.4)."""
     seen: set[str] = set()
     out: list[dict[str, Any]] = []
     for path in sorted(OPS.glob("*/*.visuals.ops.json")):
         doc = json.loads(path.read_text(encoding="utf-8"))
         for op in doc.get("ops", []):
             mod, _, name = str(op.get("fn", "")).partition(":")
-            if mod != "scripts.vislib.presets" or name not in PRESET_FNS or _has_ref(op["args"]) or _has_ref(op["kwargs"]):
+            if mod != f"scripts.vislib.{module}" or name not in names or _has_ref(op["args"]) or _has_ref(op["kwargs"]):
                 continue
             key = json.dumps([name, op["args"], op["kwargs"]], ensure_ascii=False, sort_keys=True)
             if key in seen:
                 continue
             seen.add(key)
             out.append({"id": f"ops:{path.parent.name}#{op['id']}", "fn": name, "args": op["args"], "kwargs": op["kwargs"]})
+    return out
+
+
+def harvest_effects() -> list[dict[str, Any]]:
+    """Storyboard thật của parity gate: mọi danh sách cảnh, và từng cảnh cho `scene_overlay_kinds`."""
+    out: list[dict[str, Any]] = []
+    for path in sorted(PARITY.glob("*/storyboard.json")):
+        rel = path.relative_to(REPO).as_posix()
+        try:
+            data = json.loads(path.read_text(encoding="utf-8-sig"))
+        except json.JSONDecodeError:  # ca parity cố ý hỏng JSON: không phải đầu vào của effects_menu
+            continue
+        scenes = data.get("scenes") if isinstance(data, dict) else None
+        if not isinstance(scenes, list):
+            continue
+        for fn in ("ceiling_warnings", "effect_warnings"):
+            out.append({"id": f"parity:{path.parent.name}:{fn}", "fn": fn, "args": [scenes]})
+        for i, sc in enumerate(scenes):
+            out.append({"id": f"parity:{path.parent.name}:kinds:{i}", "fn": "scene_overlay_kinds", "args": [sc]})
     return out
 
 
@@ -270,6 +335,10 @@ def fuzz_cases(module: str, rng: random.Random) -> list[dict[str, Any]]:
             for lv in profiles.LEVEL_NAMES:
                 out.append({"id": f"grid:{p}:{lv}", "fn": "build_project_profile", "args": [f"{p}-{lv}"],
                             "kwargs": {"profile": p, "level": lv}})
+    elif module == "boards":
+        out += fuzz_boards(rng)
+    elif module == "effects_menu":
+        out += fuzz_effects(rng)
     elif module == "presets":
         for i, s in enumerate(fuzz_strings(rng, 200)):
             out.append({"id": f"fuzz:cast:{i}", "fn": "cast", "args": ["ふみ", s]})
@@ -286,6 +355,143 @@ def fuzz_cases(module: str, rng: random.Random) -> list[dict[str, Any]]:
             out.append({"id": f"fuzz:round3:{i}", "fn": "round3", "args": [x]})
             out.append({"id": f"fuzz:round3_half:{i}", "fn": "round3", "args": [rng.randint(0, 20000) / 1e4 + 0.0005]})
     return out
+
+
+# Giá trị ngẫu nhiên cho bảng: đủ loại kiểu Python (falsy, số, bool, chuỗi Unicode, list/tuple/dict).
+_SCALARS: tuple[Any, ...] = (None, True, False, 0, 1, 2.5, -1, "", "x", "テスト", "u04", "ab", "sky", 0.0)
+
+
+def _rand_value(rng: random.Random, depth: int = 0) -> Any:
+    r = rng.random()
+    if depth >= 2 or r < 0.55:
+        return rng.choice(_SCALARS)
+    items = [_rand_value(rng, depth + 1) for _ in range(rng.randint(0, 4))]
+    if r < 0.75:
+        return tuple(items)
+    if r < 0.9:
+        return items
+    return {rng.choice(("jp", "text", "prompt", "answer", "word", "src", "k")): v for v in items}
+
+
+def _rand_row(rng: random.Random, width: int) -> Any:
+    """Thường là tuple đúng `width` phần tử; đôi khi thiếu/thừa, list, dict, chuỗi hoặc số."""
+    r = rng.random()
+    if r < 0.6:
+        return tuple(_rand_value(rng, 1) for _ in range(width))
+    if r < 0.75:
+        return tuple(_rand_value(rng, 1) for _ in range(rng.randint(0, width + 2)))
+    if r < 0.85:
+        return [_rand_value(rng, 1) for _ in range(width)]
+    return _rand_value(rng)
+
+
+# Phần tuỳ chọn (`rest[0]`) của dòng `doc`: dict.update nhận dict hoặc dãy cặp; khóa không phải chuỗi để ngoài
+# golden (PyDict của Rust chỉ có khóa chuỗi, xem `boards.rs`).
+_DOC_OPTS: tuple[Any, ...] = (None, 0, "", "ab", "x", [], {"size": 1}, [("size", 2)], [["align", "c"]], "テスト",
+                              [("a",)], [1], {"k": None}, {"text": "đè"}, {"id": "đè"})
+
+
+def fuzz_boards(rng: random.Random) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+
+    def rows(width: int) -> Any:
+        if rng.random() < 0.1:
+            return _rand_value(rng)
+        return [_rand_row(rng, width) for _ in range(rng.randint(0, 5))]
+
+    for i in range(60):
+        v = _rand_value
+        out += [
+            {"id": f"fuzz:cards:{i}", "fn": "cards", "args": [v(rng), rows(4)], "kwargs": {"tilt": v(rng)}},
+            {"id": f"fuzz:reveal_rows:{i}", "fn": "reveal_rows", "args": [v(rng), rows(3)]},
+            {"id": f"fuzz:chalkboard:{i}", "fn": "chalkboard", "args": [v(rng), v(rng)],
+             "kwargs": {"meaning": v(rng), "note": v(rng), "rows": rows(3) if rng.random() < 0.5 else None}},
+            {"id": f"fuzz:kaiwa:{i}", "fn": "kaiwa", "args": [v(rng), rows(rng.choice((3, 4)))],
+             "kwargs": {"reveal": v(rng), "photos": rows(3) if rng.random() < 0.5 else v(rng)}},
+            {"id": f"fuzz:drills:{i}", "fn": "drills", "args": [v(rng), rows(rng.choice((2, 3, 4)))],
+             "kwargs": {"mode": v(rng)}},
+            {"id": f"fuzz:compare:{i}", "fn": "compare", "args": [v(rng), v(rng), v(rng), v(rng), v(rng)],
+             "kwargs": {"wrong": v(rng), "left_style": v(rng), "right_style": v(rng)}},
+            {"id": f"fuzz:email:{i}", "fn": "email", "args": [v(rng), v(rng), v(rng), rows(rng.choice((3, 4)))],
+             "kwargs": {k: v(rng) for k in ("cc", "bcc", "attachment", "signature", "focus", "badges", "callout")
+                        if rng.random() < 0.5}},
+            {"id": f"fuzz:grammar:{i}", "fn": "grammar", "args": [v(rng), rows(3)],
+             "kwargs": {"result": _rand_row(rng, 2), "note": v(rng), "background": v(rng)}},
+            {"id": f"fuzz:chart:{i}", "fn": "chart", "args": [v(rng), rows(rng.choice((2, 3)))],
+             "kwargs": {"highlight": v(rng), "unit": v(rng)}},
+            {"id": f"fuzz:title_card:{i}", "fn": "title_card", "args": [v(rng)],
+             "kwargs": {"subtitle": v(rng), "tone": v(rng)}},
+            {"id": f"fuzz:image_scene:{i}", "fn": "image_scene", "args": [v(rng), rows(rng.choice((1, 2)))]},
+        ]
+        lines = [rng.choice((v(rng), (v(rng), v(rng)), (v(rng), v(rng), rng.choice(_DOC_OPTS)), v(rng, 1)))
+                 for _ in range(rng.randint(0, 4))]
+        out.append({"id": f"fuzz:doc:{i}", "fn": "doc", "args": [v(rng), lines, rows(3)],
+                    "kwargs": {"stamps": v(rng), "decision": v(rng)}})
+        items = []
+        for _ in range(rng.randint(0, 5)):
+            t = rng.choice((0.4, 2, "u07", ("u03", 0.25), ("u03", "1.5"), ("u03", "x"), ("u03",), True, None,
+                            {"$tp": 1}))
+            if t == {"$tp": 1}:
+                t = timelock.TimePoint("u09", rng.randint(0, 9), round(rng.uniform(0, 30), 4),
+                                       offset_s=rng.choice((0.0, 0.1234)), word_id=rng.choice((None, "w1")))
+            text = "".join(rng.choice(FUZZ_POOL) for _ in range(rng.randint(0, 30)))
+            items.append(("kanji", text, "かな", t) if rng.random() < 0.3 else ("write", text, t))
+        out.append({"id": f"fuzz:chalk:{i}", "fn": "chalk", "args": enc(items)})
+    return out
+
+
+_OVERLAYS: tuple[Any, ...] = (None, "dust_particles", "grid_notebook", "progress_pill", "speedlines", "god_ray",
+                              "lạ", 5, ["dust_particles", "progress_pill"], ["god_ray", "speedlines", 3],
+                              ["grid_notebook"], {"k": 1}, [], "white_flash")
+_COMPONENTS: tuple[Any, ...] = ("grammar", "chalkboard", "email", "doc", "compare", "drills", None, 1, "vn", "")
+_ACCENT_VALUES: tuple[Any, ...] = ("check", "star", "cross", "badge_aha", None, "", 1, True, 1.0, 0, "check")
+
+
+def fuzz_effects(rng: random.Random) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for i in range(150):
+        scenes: list[Any] = []
+        for _ in range(rng.randint(0, 12)):
+            if rng.random() < 0.03:
+                scenes.append(rng.choice(("cảnh", 1, None, ["a"])))
+                continue
+            sc: dict[str, Any] = {}
+            if rng.random() < 0.8:
+                sc["overlay"] = rng.choice(_OVERLAYS)
+            if rng.random() < 0.8:
+                sc["main_component"] = rng.choice(_COMPONENTS)
+            if rng.random() < 0.8:
+                sc["accent"] = rng.choice(_ACCENT_VALUES) if rng.random() < 0.97 else ["x"]
+            scenes.append(sc)
+        fn = "effect_warnings" if i % 3 else "ceiling_warnings"
+        out.append({"id": f"fuzz:{fn}:{i}", "fn": fn, "args": [scenes]})
+    return out
+
+
+# ---------------------------------------------------------------- cây asset tạm (asset_index)
+
+
+@contextmanager
+def assets_tree() -> Iterator[None]:
+    """Dựng cây `_assets_tree.json` (file rỗng, mtime cố định) trong thư mục tạm; trỏ `asset_index` vào đó."""
+    global _TREE
+    entries = json.loads(ASSETS_TREE.read_text(encoding="utf-8"))
+    saved = (asset_index.PUBLIC, asset_index.GROUPS)
+    with tempfile.TemporaryDirectory(prefix="vislib_assets_") as tmp:
+        root = Path(tmp)
+        for e in entries:
+            path = root / e["path"]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"")
+            os.utime(path, (e["mtime"], e["mtime"]))
+        asset_index.PUBLIC = root / asset_index.PUBLIC.relative_to(REPO)
+        asset_index.GROUPS = tuple((t, root / f.relative_to(REPO), ext, u) for t, f, ext, u in saved[1])
+        _TREE = root
+        try:
+            yield
+        finally:
+            asset_index.PUBLIC, asset_index.GROUPS = saved
+            _TREE = None
 
 
 # ---------------------------------------------------------------- hằng số (drift test phía Rust)
@@ -318,6 +524,17 @@ def constants() -> dict[str, Any]:
             "VI_MARK_LABEL_MAX": guardrails.VI_MARK_LABEL_MAX,
             "ACCENTS_FIXTURE": list(guardrails.ACCENTS),
         },
+        "effects_menu": {
+            "OVERLAY_MENU": effects_menu.OVERLAY_MENU, "ACCENT_MENU": effects_menu.ACCENT_MENU,
+            "NO_DESCRIPTION": effects_menu.NO_DESCRIPTION, "PARTICLE_OVERLAYS": list(effects_menu.PARTICLE_OVERLAYS),
+            "TEXT_HEAVY_COMPONENTS": list(effects_menu.TEXT_HEAVY_COMPONENTS),
+        },
+        "asset_index": {
+            "PUBLIC": asset_index.PUBLIC.relative_to(REPO).as_posix(),
+            "IMAGES": list(asset_index.IMAGES), "AUDIO": list(asset_index.AUDIO),
+            "GROUPS": [[t, f.relative_to(REPO).as_posix(), list(ext), u] for t, f, ext, u in asset_index.GROUPS],
+            "LISTED_ELSEWHERE": list(asset_index._LISTED_ELSEWHERE),
+        },
     })
 
 
@@ -344,19 +561,28 @@ def build() -> dict[Path, bytes]:
         cases_path = CORE / module / "cases.json"
         cases = json.loads(cases_path.read_text(encoding="utf-8")) if cases_path.is_file() else []
         if module == "presets":
-            cases += harvest_presets()
+            cases += harvest_ops("presets", PRESET_FNS)
+        if module == "boards":
+            cases += harvest_ops("boards", BOARD_FNS)
+        if module == "effects_menu":
+            cases += harvest_effects()
         if module == "guardrails":
             cases += harvest_guardrails(rng)
         cases += fuzz_cases(module, rng)
+        cases = [enc(c) for c in cases]  # tuple/TimePoint của ca sinh bằng code thành `$tuple`/`$timepoint`
         for c in cases:  # mặc định của Python là thư mục public thật trên máy: luôn ghim vào cây giả
             if c["fn"] == "validate_visuals":
                 c.setdefault("kwargs", {}).setdefault("public_dir", "$PUBLIC")
-        ids =[c["id"] for c in cases]
+        ids = [c["id"] for c in cases]
         dup = sorted({i for i in ids if ids.count(i) > 1})
         if dup:
             raise SystemExit(f"{module}: id trùng {dup[:5]}")
-        files[CORE / module / "expected.json"] = _dump({**header, "module": module,
-                                                        "cases": [run_case(module, c) for c in cases]})
+        if module == "asset_index":
+            with assets_tree():
+                results = [run_case(module, c) for c in cases]
+        else:
+            results = [run_case(module, c) for c in cases]
+        files[CORE / module / "expected.json"] = _dump({**header, "module": module, "cases": results})
     return files
 
 

@@ -3,7 +3,11 @@
  "source_sha256": {
   "presets.py": "65ad0530ba5fea5e3bab96596fbb0579243efd8623bc43c6f00a00f6a6c10eee",
   "profiles.py": "7acac2467fc2813d375eacecfe8e02d82c058fd34e20c6028d35f90ff7dd31ab",
-  "guardrails.py": "f65ebfc309d3fd3b2afea6ab37b169ed756948a55f073f10f42908fd5416c9f0"
+  "guardrails.py": "f65ebfc309d3fd3b2afea6ab37b169ed756948a55f073f10f42908fd5416c9f0",
+  "timelock.py": "ff4332e6032d26e9523864a106278fb2dc2919cfed42703381703e3be6b88765",
+  "boards.py": "709ddb8fc6f2eb3f94f85bf9b82f5afe5acaa495aa4f23e709fcc69fdab1b381",
+  "effects_menu.py": "f59e316beb17744c0239ebdfd26905a457c9b47af623de503246992d7c735836",
+  "asset_index.py": "8d42346f16733ff331b3fa490c32270d04956dce19bfae58bfb60c126f3419ed"
  },
  "seed": 4303,
  "constants": {
@@ -477,6 +481,202 @@
     "check",
     "cross",
     "star"
+   ]
+  },
+  "effects_menu": {
+   "OVERLAY_MENU": {
+    "dust_particles": "bụi sáng nhẹ; giảng bảng phấn, hồi tưởng",
+    "progress_pill": "nhãn tiến độ; danh sách thẻ / bài luyện nhiều mục",
+    "cinema_letterbox": "viền điện ảnh; mở bài bằng tình huống, đoạn kịch tính",
+    "white_flash": "chớp trắng; chuyển chặng, đổi thời điểm",
+    "god_ray": "tia sáng; khoảnh khắc vỡ lẽ, lộ câu đinh",
+    "luminous_ribbon": "dải sáng; tổng kết, chuyển sang phần mới",
+    "speedlines": "vạch tốc độ; hook, bất ngờ, gấp gáp",
+    "impact_flash": "chớp nhấn mạnh; lỗi sai nghiêm trọng, cú chốt",
+    "camera_viewfinder": "khung máy quay; quan sát tình huống thực tế",
+    "magical_transition": "chuyển cảnh phép màu; biến đổi dạng câu, ví dụ tưởng tượng",
+    "grid_notebook": "giấy kẻ ô; CHỈ dùng trong slide giới thiệu ngữ pháp (grammar), không dùng trong cảnh ví dụ",
+    "washi_paper": "giấy washi; văn hóa Nhật, thư từ trang trọng",
+    "next_stop_hud": "hộp HUD terminal gõ chữ 'next: ...'; báo hiệu chuyển mục học mới",
+    "line_badge": "huy hiệu tròn nảy spring kèm sóng ping; đánh dấu phân loại mục học (文法, 会話, N5...)",
+    "shutter_flash": "Nháy màn trập máy ảnh 10 frame (mood: anime_dynamic / comic_pop) — chuyển ý sắc nét.",
+    "eye_blink_reveal": "Chớp mắt mở cảnh điện ảnh (mood: storybook_watercolor) — mở đầu cảnh kể chuyện/hồi tưởng.",
+    "chromatic_pulse": "Xung sắc sai nhẹ 14 frame (mood: anime_dynamic) — nhấn khoảnh khắc bất ngờ/cao trào.",
+    "striped_iris_wipe": "Mở khung tròn anime (mood: comic_pop / anime_dynamic) — chuyển cảnh tình huống vui nhộn."
+   },
+   "ACCENT_MENU": {
+    "check": "đáp án đúng",
+    "cross": "đáp án sai",
+    "stamp_ok": "đóng dấu câu dùng được",
+    "stamp_ng": "đóng dấu câu cấm dùng",
+    "star": "khen, mốc đạt được",
+    "crown_perfect": "làm đúng hết, học xong bài",
+    "confetti_burst": "ăn mừng cuối bài / câu khó đúng",
+    "badge_sparkle": "ý hay, mẹo",
+    "badge_heart": "lời khen ấm áp",
+    "badge_aha": "vỡ lẽ",
+    "badge_question": "đặt câu hỏi tu từ",
+    "badge_thinking": "cho người xem suy nghĩ",
+    "badge_exclaim": "lưu ý bất ngờ",
+    "badge_angry": "nhân vật bực, lỗi thất lễ",
+    "badge_sweat": "bối rối, lỡ lời",
+    "badge_shy": "ngại ngùng, khó nói",
+    "badge_sigh": "thở dài, thất vọng",
+    "speech_typing": "đang soạn tin / chờ câu trả lời",
+    "arrow_handdrawn_blue": "chỉ vào phần cần nhìn (BẮT BUỘC kèm accent_pos trúng mục tiêu trên bảng)",
+    "underline_draw_blue": "gạch chân từ khóa (BẮT BUỘC kèm accent_pos trúng chữ trên bảng)",
+    "circle_highlight_blue": "khoanh tròn trọng tâm (BẮT BUỘC kèm accent_pos trúng chữ trên bảng)",
+    "arrow_handdrawn": "mũi tên (bản cũ; BẮT BUỘC kèm accent_pos)",
+    "underline_draw": "gạch chân (bản cũ; BẮT BUỘC kèm accent_pos)",
+    "circle_highlight": "khoanh tròn (bản cũ; BẮT BUỘC kèm accent_pos)",
+    "swap_arrows": "biến đổi câu, so sánh hai chiều",
+    "timer_ring": "đếm ngược 5 giây không số",
+    "countdown_5s": "đếm ngược 5-4-3-2-1",
+    "mic_speak": "mời người xem đọc theo",
+    "audio_wave": "nghe mẫu phát âm",
+    "tap_hand": "mời chọn đáp án",
+    "swipe_up": "Short 9:16: mời vuốt",
+    "water_ripple_loop": "nhấn nhẹ thương hiệu Izumi, đoạn lắng",
+    "sparkle_ambient_loop": "phủ toàn khung ở tiêu đề / kết",
+    "subscribe_cta_vi": "kêu gọi đăng ký ở cảnh kết"
+   },
+   "NO_DESCRIPTION": "(chưa có mô tả: đoán theo tên, hoặc thêm vào `scripts/vislib/effects_menu.py`)",
+   "PARTICLE_OVERLAYS": [
+    "dust_particles"
+   ],
+   "TEXT_HEAVY_COMPONENTS": [
+    "email",
+    "doc",
+    "compare",
+    "practice",
+    "drills"
+   ]
+  },
+  "asset_index": {
+   "PUBLIC": "apps/opencut/apps/intro/public",
+   "IMAGES": [
+    ".webp",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".svg"
+   ],
+   "AUDIO": [
+    ".mp3",
+    ".m4a",
+    ".ogg",
+    ".wav"
+   ],
+   "GROUPS": [
+    [
+     "Ảnh nền",
+     "apps/opencut/apps/intro/public/scenes/background",
+     [
+      ".webp",
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".svg"
+     ],
+     "background=\"scenes/background/<file>\""
+    ],
+    [
+     "Ảnh nền anime (SD)",
+     "apps/opencut/apps/intro/public/illustrations/anime_bg_sd15_v1",
+     [
+      ".webp",
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".svg"
+     ],
+     "background=\"illustrations/anime_bg_sd15_v1/<file>\""
+    ],
+    [
+     "B-roll / loop / hook",
+     "apps/opencut/apps/intro/public/video",
+     [
+      ".mp4",
+      ".webm"
+     ],
+     "background=\"video/<đường dẫn>\""
+    ],
+    [
+     "Video intro",
+     "apps/opencut/apps/intro/public/scenes/intro",
+     [
+      ".mp4"
+     ],
+     "video_bg=\"scenes/intro/<file>\""
+    ],
+    [
+     "Video outro",
+     "apps/opencut/apps/intro/public/scenes/outro",
+     [
+      ".mp4"
+     ],
+     "video_bg=\"scenes/outro/<file>\""
+    ],
+    [
+     "Nhân vật Izumi (trang phục/pose)",
+     "apps/opencut/apps/intro/public/izumi-vn",
+     [
+      ".webp",
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".svg"
+     ],
+     "outfit=\"<thư mục>\", sprite=\"<pose>.png\" (bỏ tiền tố O01_)"
+    ],
+    [
+     "Nhân vật phụ",
+     "apps/opencut/apps/intro/public/cast",
+     [
+      ".webp",
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".svg"
+     ],
+     "sprite=\"cast/<đường dẫn>\""
+    ],
+    [
+     "Minh họa khác",
+     "apps/opencut/apps/intro/public/illustrations",
+     [
+      ".webp",
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".svg"
+     ],
+     "\"illustrations/<đường dẫn>\""
+    ],
+    [
+     "Nhạc nền",
+     "apps/opencut/assets/audio/bgm",
+     [
+      ".mp3",
+      ".m4a",
+      ".ogg",
+      ".wav"
+     ],
+     "\"bgm\": \"<mood hoặc tên file>\" trong storyboard.json (chỉ lyria_*)"
+    ],
+    [
+     "Đồ vật 3D",
+     "packages/izumi_blender/assets/props",
+     [
+      ".glb",
+      ".gltf",
+      ".obj"
+     ],
+     "props trong blender_shots/*.json (đường dẫn file)"
+    ]
+   ],
+   "LISTED_ELSEWHERE": [
+    "anime_bg_sd15_v1"
    ]
   }
  }
