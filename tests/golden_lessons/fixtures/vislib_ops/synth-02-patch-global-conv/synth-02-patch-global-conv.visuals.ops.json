@@ -1,7 +1,7 @@
 {
  "schema": "izumi.vislib.ops/1",
  "recorder": {
-  "vislib_sha256": "4426e5e73f6a98e201ad2355aac0b41e8aa9937432eb72b40eeca87effe4b862",
+  "vislib_sha256": "82ff90673120dde9e4dbbcd1b76ec626027cc0003e6a9c67e34a1393b18925b9",
   "python": "3.15.2"
  },
  "lesson": {

@@ -26,7 +26,11 @@ ROOT = Path(__file__).resolve().parents[1]
 STDLIB = set(sys.stdlib_module_names) | {"__future__"}
 
 # Ngoại lệ stdlib-only, ghi rõ lý do. Thêm vào đây phải ghi cả vào docs/ARCHITECTURE.md.
-STDLIB_EXCEPTIONS: dict[str, set[str]] = {}
+STDLIB_EXCEPTIONS: dict[str, set[str]] = {
+    # Bộ sinh golden 4.3a phải chạy chính code Python cần port (`apps/opencut/scripts/vislib`, gói trong repo,
+    # bản thân chỉ dùng thư viện chuẩn) để ghi kết quả thật (quy tắc 13); không kéo thư viện ngoài.
+    "tools/gen_vislib_core_golden.py": {"scripts"},
+}
 # Tên gói Python của các dịch vụ: `apps` không import thẳng (gọi qua izumi_client / HTTP).
 SERVICE_PACKAGES = {"imeji", "textts", "ai_tools"}
 HUB_PACKAGE = "izumi"

@@ -536,6 +536,9 @@ class SingleUploadAndScheduleTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.orig_config = paths.CONFIG_PATH
         paths.CONFIG_PATH = self.root / "dashboard_config.json"
+        # Cô lập thư mục bài thật: tên bài đoán từ tiêu đề không được lẫn với phụ đề/ảnh trong kho thật.
+        self.orig_lessons = paths.LESSONS
+        paths.LESSONS = self.root / "lessons"
         self.store = lesson_jobs.Store(self.root / "jobs")
         self.runner = lesson_jobs.Runner.__new__(lesson_jobs.Runner)
         self.runner.store = self.store
@@ -545,6 +548,7 @@ class SingleUploadAndScheduleTests(unittest.TestCase):
 
     def tearDown(self):
         paths.CONFIG_PATH = self.orig_config
+        paths.LESSONS = self.orig_lessons
         self.store.db.close()
         self.tmp.cleanup()
 

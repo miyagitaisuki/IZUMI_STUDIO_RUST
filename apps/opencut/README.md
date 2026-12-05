@@ -53,6 +53,10 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
+### 2026-12-05: `scripts/vislib/guardrails.py` đọc thư mục Lottie qua `IZUMI_VISLIB_LOTTIE_DIR` (Chặng 4 · 4.3a PR 1)
+
+Chỉ thêm biến môi trường để golden cố định danh sách accent; mặc định không đổi. Xem `scripts/vislib/CATALOG.md` không cần sửa.
+
 ### 2026-12-05: `scripts/vislib/recorder.py` ghi `visuals.ops.json` khi bật `IZUMI_RECORD_OPS` (Chặng 4 · 4.2, `fd62881`)
 
 Tắt mặc định, đường chạy cũ không đổi. Bộ ghi bọc các hàm và phương thức `vislib`, ghi các thay đổi dict toàn cục; kiểm bằng golden 6 ca và khảo sát 38 thư mục kho bài cũ. Chi tiết: `scripts/vislib/CATALOG.md` mục 5.
