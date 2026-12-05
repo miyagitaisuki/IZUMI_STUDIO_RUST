@@ -45,6 +45,7 @@ CopyTo "$oc\DESIGN.md" $q
 CopyTo "$root\docs\KICH-BAN-Y-TUONG-VIDEO.md" "$pack\02_MAU-DIRECTOR\_CHI-DIRECTOR"
 CopyTo "$oc\scripts\vislib\CATALOG.md" $q
 CopyTo "$oc\scripts\vislib\presets.py" $q
+CopyTo "$root\docs\VISUALS-TOML-MAU.md" $q
 Write-AssetsMd "$q\assets.md"
 CopyTo "$oc\pipeline\templates\y-tuong.md" "$q\mau"
 CopyTo "$oc\pipeline\templates\doi-chieu.md" "$q\mau"
@@ -69,6 +70,9 @@ foreach ($k in $samples.Keys) {
         if (Test-Path "$d\$f") { CopyTo "$d\$f" $cdir }
     }
 }
+
+# Mẫu visuals.toml (bài thương mại biz-mail-ch4-2): dữ liệu thuần, đặt cạnh make_visuals.py mẫu
+CopyTo "$root\tests\golden_lessons\fixtures\visuals_toml\biz-mail-ch4-2\visuals.toml" "$pack\03_MAU-CODER\THUONG-MAI-biz-mail-ch4-2"
 
 # Thư mục trống có chỉ dẫn
 foreach ($k in 'TRY-N2','MINNA','THUONG-MAI') {

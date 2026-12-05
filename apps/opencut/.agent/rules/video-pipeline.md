@@ -27,7 +27,7 @@ Hai vai, không gộp: **director** (bước 0–2, 5) và **coder** (bước 3�
 | 1 | director | `python pipeline/1_get_brief.py lessons/<ten>` | **ngừng chờ thầy đổi model lên High** trước bước 2 |
 | 2 | director | `storyboard.json` + `<ten>.script.vi.txt`; `python pipeline/2_gate_director.py lessons/<ten>/storyboard.json` | exit 0, rồi người dùng duyệt kịch bản |
 | 2b | director | `python pipeline/2b_gen_assets.py lessons/<ten>` (nếu `storyboard.json` có `image_prompt`/`image_prompts`/`sfx_prompts`) | `build/imeji_assets.json`, **nhắc sang hội thoại mới (High) cho coder** |
-| 3 | coder | `make_visuals.py` (import `scripts.vislib`), tùy chọn `blender_shots/*.json` (2.5D/3D) | `python pipeline/3_gate_coder.py lessons/<ten>/make_visuals.py` exit 0, **nhắc có thể hạ Medium** cho bước 4 |
+| 3 | coder | Bài mới: `visuals.toml` (mục «Nguồn dựng cảnh» bên dưới). Bài cũ: `make_visuals.py` (import `scripts.vislib`). Tùy chọn `blender_shots/*.json` (2.5D/3D) | Bài mới: `izumi.exe build lessons/<ten> --visuals toml` (bước `vislib_toml`: gate, ghi `.visuals.json`) thay cho `3_gate_coder.py`. Bài cũ: `python pipeline/3_gate_coder.py lessons/<ten>/make_visuals.py` exit 0. **Nhắc có thể hạ Medium** cho bước 4 |
 | 4 | coder | `python pipeline/4_build.py lessons/<ten> --stage preview`, xem ảnh; đạt thì `python pipeline/4_build.py lessons/<ten>` | DOM audit 0 lỗi, QC đạt |
 | 5 | director | `doi-chieu.md`, ghi "Lịch sử thay đổi" trong README | |
 
@@ -45,6 +45,15 @@ project, cảnh, kiểm DOM, preview, render, mix, logo góc, QC, thumbnail và 
 Khi cần chạy nối tiếp từ bước lỗi, dùng `--list-steps` và `--from <bước>` (cổng `3_gate_coder.py` luôn tự chạy đầu tiên).
 `scripts/lesson_jobs.py` chỉ là máy chủ hàng đợi cho Dashboard (QBank, lịch đăng), không dùng để dựng bài mới.
 Publish chỉ qua bước duyệt của người.
+
+## Nguồn dựng cảnh: `visuals.toml` (bài mới) và `make_visuals.py` (bài cũ)
+
+- **Bài mới:** coder viết `lessons/<ten>/visuals.toml` (dữ liệu thuần, không viết `make_visuals.py`). Luật và mẫu: `docs/VISUALS-TOML-MAU.md` (trong gói Drive: `01_QUY-TAC/VISUALS-TOML-MAU.md`); ví dụ đầy đủ: `03_MAU-CODER/THUONG-MAI-biz-mail-ch4-2/visuals.toml`.
+- **Bài cũ** đã có `make_visuals.py`: giữ đường `make_visuals.py` + `3_gate_coder.py`. Không chuyển bài cũ sang `visuals.toml` khi chưa có yêu cầu.
+- **Bài có cả hai file:** `izumi.exe build` dừng báo lỗi. Chọn nguồn bằng `--visuals toml` hoặc `--visuals make`.
+- **Đọc log trước khi sửa:** `lessons/<ten>/_logs/vislib_toml.log` (JSON lines, dòng cuối là tóm tắt). Lỗi gate ghi kèm chỉ số cảnh và nhãn (`id` hoặc `template`). Log bật mặc định tới khi nghiệm thu 5 bài thật.
+- `.visuals.json` là đầu ra của bước dịch: không viết tay.
+- `izumi build` hiện mới chạy song song với `4_build.py` (lối vào chính thức chưa đổi, chờ thầy duyệt Q4). Bước 4 vẫn theo bảng trên.
 
 ## Shot Blender (tùy chọn)
 
@@ -77,7 +86,7 @@ Thử nghiệm làm trong `workspace/style_clones/`, không làm trong `apps/int
 - **Không đọc, tìm hay đoán** `y-tuong.md`, `doi-chieu.md`, `docs/KICH-BAN-Y-TUONG-VIDEO.md`.
 - Đọc: `storyboard.json`, `<ten>.script.vi.txt`, `build/filtered_api_docs.md`, và quy cách giao diện trong
   `.claude/skills/soan-bai-video/SKILL.md`.
-- Không viết `.visuals.json` tay; dùng `L.audio.span/word` hoặc cue, không hex màu, không giây cứng. Thiếu thành phần
+- Bài mới: `visuals.toml` theo mục «Nguồn dựng cảnh». Bài cũ: `make_visuals.py`. Không viết `.visuals.json` tay; dùng `L.audio.span/word` hoặc cue, không hex màu, không giây cứng. Thiếu thành phần
   thì thêm vào `scripts/vislib/` và `CATALOG.md` trước.
 - Chỗ mơ hồ ghi vào `build/cau-hoi-coder.md`.
 - Khi viết cảnh Remotion (`custom_scenes/*.tsx`) hoặc đọc API Remotion: đọc thêm `.agent/rules/remotion-coder.md`. Luật trong file đó ghi đè các hướng dẫn render và studio của skill Remotion.
