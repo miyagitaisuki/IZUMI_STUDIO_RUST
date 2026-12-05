@@ -100,8 +100,10 @@ fn fake_assets() -> FakeAssets {
 
 /// Các ca đã viết tay sang `visuals.toml` (PR 1: không có boards).
 const CASES: &[&str] = &[
+    "synth-01-basic",
     "synth-03-tuple-dict-intro-outro",
     "synth-04-audio-custom-short",
+    "biz-mail-ch4-2",
 ];
 
 /// So byte có chuẩn hoá CRLF → LF.
@@ -198,4 +200,32 @@ d = 1979-05-27
         assert!(msg.contains("visuals.toml"), "thiếu tiền tố: {msg}");
         assert!(msg.contains(want), "{want:?} không có trong {msg:?}");
     }
+}
+
+/// Mọi hàm của `boards` dịch được qua đường chung `{ fn = ..., args = [...] }`; tên lạ bị từ chối.
+#[test]
+fn every_board_function_is_accepted_and_unknown_is_rejected() {
+    for name in izumi_vislib::boards::FUNCTIONS {
+        let text = format!(
+            "schema = \"izumi.visuals.toml/1\"
+[[scene]]
+call = \"vn\"
+cue = 0
+board = {{ fn = \"{name}\", args = [] }}
+"
+        );
+        izumi_vislib::visuals_toml::to_ops(&text, "x")
+            .unwrap_or_else(|err| panic!("{name}: {err}"));
+    }
+    let err = izumi_vislib::visuals_toml::to_ops(
+        "schema = \"izumi.visuals.toml/1\"
+[[scene]]
+call = \"vn\"
+cue = 0
+board = { fn = \"nope\" }
+",
+        "x",
+    )
+    .expect_err("tên lạ phải bị từ chối");
+    assert!(err.to_string().contains("không có trong boards"), "{err}");
 }

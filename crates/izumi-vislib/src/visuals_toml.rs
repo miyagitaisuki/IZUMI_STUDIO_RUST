@@ -168,9 +168,16 @@ const BG_NAMES: &[(&str, &str)] = &[
     ),
 ];
 
+/// Tên hàm `boards` hợp lệ (đồng bộ với `izumi_vislib::boards::FUNCTIONS`).
+fn izumi_boards_has(name: &str) -> bool {
+    crate::boards::FUNCTIONS.contains(&name)
+}
+
 /// Khoá được phép trong mỗi `[[scene]]`, theo `call`.
 const VN_KEYS: &[&str] = &[
     "call",
+    "board",
+    "ink",
     "cue",
     "until",
     "bg",
@@ -234,7 +241,7 @@ const SHORT_KEYS: &[&str] = &[
     "bg",
     "sprite",
 ];
-const SAVE_KEYS: &[&str] = &["check"];
+const SAVE_KEYS: &[&str] = &["check", "strict"];
 const ROOT_KEYS: &[&str] = &[
     "schema", "outfit", "scene", "intro", "outro", "short", "save",
 ];
@@ -292,23 +299,29 @@ pub fn to_ops(text: &str, name: &str) -> R<PyValue> {
     if let Some(v) = root.get("short") {
         b.short(lesson, v)?;
     }
-    let check = match root.get("save") {
-        None => true,
+    let (check, strict) = match root.get("save") {
+        None => (true, false),
         Some(v) => {
             let t = v.as_dict().ok_or_else(|| bad("save phải là bảng"))?;
             check_keys(t, SAVE_KEYS, "save")?;
-            match t.get("check") {
-                None => true,
-                Some(PyValue::Bool(c)) => *c,
-                Some(_) => return Err(bad("save.check phải là true/false")),
-            }
+            let flag = |key: &str, default: bool| -> R<bool> {
+                match t.get(key) {
+                    None => Ok(default),
+                    Some(PyValue::Bool(c)) => Ok(*c),
+                    Some(_) => Err(bad(format!("save.{key} phải là true/false"))),
+                }
+            };
+            (flag("check", true)?, flag("strict", false)?)
         }
     };
     b.op(
         "call",
         "scripts.vislib.builder:Lesson.save",
         vec![r(lesson), list(scene_refs.into_iter().map(r).collect())],
-        kw(vec![("check", PyValue::Bool(check))]),
+        kw(vec![
+            ("check", PyValue::Bool(check)),
+            ("strict", PyValue::Bool(strict)),
+        ]),
     );
 
     Ok(dict(vec![
@@ -485,7 +498,7 @@ impl Ops {
                 let data = t
                     .get("data")
                     .ok_or_else(|| bad(format!("{ctx}: thiếu data")))?;
-                args.push(data.clone()); // CLONE_REASON: đưa dict sang ops.
+                args.push(self.board_arg(data, &ctx)?);
                 push_span_args(&mut args, t, &ctx)?;
             }
             "custom_scene" => {
@@ -510,6 +523,7 @@ impl Ops {
                 "danmaku" => (k, Self::keyed(v, &ctx, true)?),
                 "bubbles" => (k, Self::keyed(v, &ctx, false)?),
                 "anchor" | "accent_at" => (k, self.anchor(lesson, v, &ctx)?),
+                "board" | "ink" => (k, self.board_arg(v, &ctx)?),
                 "span" => (k, tuple_of(v, &ctx)?),
                 _ => (k, v.clone()), // CLONE_REASON: giá trị thô sang ops.
             };
@@ -521,6 +535,92 @@ impl Ops {
             args,
             kwargs,
         ))
+    }
+
+    /// Giá trị kiểu bảng/cảnh (`board`, `ink`, `data`, đối số của boards): bảng có `fn` là lời gọi
+    /// `scripts.vislib.boards:<fn>`; bảng có `tuple` là bộ; còn lại dựng đệ quy theo [`Ops::board_item`].
+    fn board_arg(&mut self, v: &PyValue, ctx: &str) -> R<PyValue> {
+        match v {
+            PyValue::Dict(d) if d.get("fn").is_some() => self.board_call(d, ctx),
+            PyValue::Dict(d) if d.get("tuple").is_some() => {
+                let inner = d.get("tuple").cloned().unwrap_or(PyValue::None); // CLONE_REASON: giá trị sang tuple_of.
+                tuple_of(&inner, ctx)
+            }
+            PyValue::Dict(d) => {
+                let mut out = PyDict::new();
+                for (k, val) in d.iter() {
+                    out.insert(k, self.board_arg(val, ctx)?);
+                }
+                Ok(PyValue::Dict(out))
+            }
+            PyValue::List(items) => Ok(list(
+                items
+                    .iter()
+                    .map(|x| self.board_item(x, ctx))
+                    .collect::<R<Vec<_>>>()?,
+            )),
+            other => Ok(other.clone()), // CLONE_REASON: giá trị vô hướng sang ops.
+        }
+    }
+
+    /// Phần tử của mảng: mảng toàn vô hướng thành bộ (như `(jp, vi, icon, at)` của Python); mảng khác thành list.
+    fn board_item(&mut self, x: &PyValue, ctx: &str) -> R<PyValue> {
+        match x {
+            PyValue::List(items)
+                if items
+                    .iter()
+                    .all(|y| !matches!(y, PyValue::List(_) | PyValue::Dict(_))) =>
+            {
+                tuple_of(x, ctx)
+            }
+            _ => self.board_arg(x, ctx),
+        }
+    }
+
+    /// Lời gọi `boards.<fn>(*args, **kwargs)`: trả về `$ref` của kết quả (dict/list của boards).
+    fn board_call(&mut self, d: &PyDict, ctx: &str) -> R<PyValue> {
+        check_keys(d, &["fn", "args", "kwargs"], ctx)?;
+        let name = d
+            .get("fn")
+            .and_then(PyValue::as_str)
+            .ok_or_else(|| bad(format!("{ctx}: fn phải là chuỗi")))?;
+        if !izumi_boards_has(name) {
+            return Err(bad(format!("{ctx}: board {name:?} không có trong boards")));
+        }
+        let raw_args: &[PyValue] = match d.get("args") {
+            None => &[],
+            Some(PyValue::List(xs)) => xs,
+            Some(_) => return Err(bad(format!("{ctx}: args phải là mảng"))),
+        };
+        let chalk = name == "chalk";
+        let mut args = Vec::new();
+        for a in raw_args {
+            args.push(if chalk {
+                // `chalk(*items)`: mỗi đối số là một bộ (như Python).
+                match a {
+                    PyValue::List(_) => tuple_of(a, ctx)?,
+                    other => self.board_arg(other, ctx)?,
+                }
+            } else {
+                self.board_arg(a, ctx)?
+            });
+        }
+        let mut kwargs = PyDict::new();
+        if let Some(kw) = d.get("kwargs") {
+            let kw = kw
+                .as_dict()
+                .ok_or_else(|| bad(format!("{ctx}: kwargs phải là bảng")))?;
+            for (k, val) in kw.iter() {
+                kwargs.insert(k, self.board_arg(val, ctx)?);
+            }
+        }
+        let id = self.op(
+            "call",
+            &format!("scripts.vislib.boards:{name}"),
+            args,
+            kwargs,
+        );
+        Ok(r(id))
     }
 
     fn card(&mut self, lesson: i64, v: &PyValue, kind: &str) -> R<i64> {
