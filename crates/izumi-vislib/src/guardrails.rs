@@ -16,8 +16,8 @@ use regex::Regex;
 use crate::assets_fs::AssetFs;
 use crate::error::VislibError;
 use crate::py::{
-    seq,
-    py_len, py_prefix_chars, py_repr, py_split, py_str, py_str_or_empty, py_strip, PyDict, PyValue,
+    py_len, py_prefix_chars, py_repr, py_split, py_str, py_str_or_empty, py_strip, seq, PyDict,
+    PyValue,
 };
 
 /// `TEMPLATES`.
