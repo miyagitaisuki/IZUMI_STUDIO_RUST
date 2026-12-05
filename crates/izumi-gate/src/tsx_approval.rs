@@ -38,6 +38,84 @@ pub fn tsx_digest(lesson_dir: &Path, tsx_files: &[PathBuf]) -> Result<String, St
     Ok(hex::encode(hasher.finalize()))
 }
 
+/// Kết quả chuẩn bị duyệt: danh sách (đường dẫn tương đối, băm từng file) đã sắp xếp và băm gộp.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TsxApprovalPlan {
+    pub files: Vec<(String, String)>,
+    pub digest: String,
+}
+
+/// Liệt kê `custom_scenes/**/*.tsx` đúng như gate Coder (đệ quy, sắp xếp).
+fn collect_tsx(lesson_dir: &Path) -> Vec<PathBuf> {
+    let custom = lesson_dir.join("custom_scenes");
+    if !custom.is_dir() {
+        return Vec::new();
+    }
+    let mut out: Vec<PathBuf> = walkdir::WalkDir::new(&custom)
+        .into_iter()
+        .flatten()
+        .map(|e| e.into_path())
+        .filter(|p| p.is_file() && p.extension().and_then(|e| e.to_str()) == Some("tsx"))
+        .collect();
+    out.sort();
+    out
+}
+
+/// Chuẩn bị duyệt TSX cho người duyệt xem trước. Không ghi gì.
+///
+/// Từ chối (`Err`) khi: không có TSX, hoặc bài còn lỗi gate Coder (trừ chính khóa duyệt).
+/// Không duyệt code đang lỗi là chủ đích: thầy chỉ duyệt thứ đã qua gate.
+pub fn prepare_tsx_approval(lesson_dir: &Path) -> Result<TsxApprovalPlan, String> {
+    let tsx = collect_tsx(lesson_dir);
+    if tsx.is_empty() {
+        return Err("không có custom_scenes/*.tsx nào: không có gì để duyệt".to_string());
+    }
+    let report = crate::coder::run_coder_gate(lesson_dir, false, None);
+    let blockers: Vec<String> = report
+        .violations
+        .iter()
+        .filter(|v| v.severity == crate::report::Severity::Error && v.code != "CODER_APPROVAL_TSX")
+        .map(|v| format!("{}: {}", v.code, v.message))
+        .collect();
+    if !blockers.is_empty() {
+        return Err(format!(
+            "bài còn {} lỗi chặn, chưa duyệt được:\n{}",
+            blockers.len(),
+            blockers.join("\n")
+        ));
+    }
+    let digest = tsx_digest(lesson_dir, &tsx)?;
+    let mut files = Vec::with_capacity(tsx.len());
+    for path in &tsx {
+        let rel = path
+            .strip_prefix(lesson_dir)
+            .unwrap_or(path)
+            .to_string_lossy()
+            .replace('\\', "/");
+        let bytes = fs::read(path).map_err(|e| format!("không đọc được {rel}: {e}"))?;
+        files.push((rel, sha256_normalized(&String::from_utf8_lossy(&bytes))));
+    }
+    Ok(TsxApprovalPlan { files, digest })
+}
+
+/// Ghi `build/.approved_tsx_hash` từ một kế hoạch đã chuẩn bị. Trả về đường dẫn file đã ghi.
+pub fn write_tsx_approval(lesson_dir: &Path, plan: &TsxApprovalPlan) -> Result<PathBuf, String> {
+    let path = lesson_dir.join(TSX_APPROVAL_FILE);
+    let parent = path.parent().ok_or("đường dẫn duyệt không hợp lệ")?;
+    fs::create_dir_all(parent).map_err(|e| format!("không tạo được build/: {e}"))?;
+    // BTreeMap cho thứ tự khóa ổn định, file duyệt diff được trên git.
+    let files: std::collections::BTreeMap<&str, &str> = plan
+        .files
+        .iter()
+        .map(|(rel, d)| (rel.as_str(), d.as_str()))
+        .collect();
+    let body = serde_json::json!({ "tsx_sha256": plan.digest, "files": files });
+    let text = serde_json::to_string_pretty(&body).map_err(|e| e.to_string())?;
+    fs::write(&path, format!("{text}\n"))
+        .map_err(|e| format!("không ghi được {}: {e}", path.display()))?;
+    Ok(path)
+}
+
 /// Lý do vi phạm nếu TSX chưa được duyệt hoặc đã đổi sau khi duyệt; `None` nếu hợp lệ
 /// hoặc không có file TSX nào (không có gì để duyệt).
 pub fn tsx_approval_violation(lesson_dir: &Path, tsx_files: &[PathBuf]) -> Option<String> {

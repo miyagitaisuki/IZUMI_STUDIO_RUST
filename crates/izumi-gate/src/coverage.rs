@@ -247,7 +247,15 @@ pub fn coverage_violations(lesson_dir: &Path) -> Vec<CoverageViolation> {
     let Ok(source) = fs::read_to_string(lesson_dir.join("make_visuals.py")) else {
         return Vec::new();
     };
-    let scan = scan_calls(strip_bom(&source));
+    let clean = strip_bom(&source);
+    // Độ phủ đếm bằng AST, bỏ nhánh chết có điều kiện hằng (P1 #10). `vislib_import` vẫn lấy từ bộ quét
+    // token. Nếu AST không đọc được (cú pháp lỗi) thì dùng bộ quét token như cũ.
+    let mut scan = scan_calls(clean);
+    if let Some(ast) = crate::visuals_ast::call_scan(clean) {
+        scan.called = ast.called;
+        scan.scene_calls = ast.scene_calls;
+        scan.custom_scene_calls = ast.custom_scene_calls;
+    }
     let (approved, expected_scene_count) = expected(lesson_dir);
 
     let mut out = Vec::new();

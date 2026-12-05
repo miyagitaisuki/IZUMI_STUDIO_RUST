@@ -37,6 +37,17 @@ pub enum GateCommands {
         #[arg(long)]
         presets_file: Option<PathBuf>,
     },
+    /// Duyệt TSX của bài (P1 #11): băm `custom_scenes/**/*.tsx` vào `build/.approved_tsx_hash`.
+    /// Không có `--yes` thì chỉ in danh sách và hash để đối chiếu, không ghi gì.
+    /// Từ chối khi bài còn lỗi gate Coder.
+    ApproveTsx {
+        /// Lesson directory path
+        lesson_dir: PathBuf,
+
+        /// Thực sự ghi file duyệt (không có cờ này thì chỉ xem trước)
+        #[arg(long)]
+        yes: bool,
+    },
     /// Run both Gate 2 (Director) and Gate 3 (Coder)
     All {
         /// Lesson directory path
@@ -110,6 +121,38 @@ pub fn run_gate_command(cmd: GateCommands) -> ExitCode {
             }
             let report = izumi_gate::run_director_gate(&lesson_dir, strict);
             print_gate_report(&report, json)
+        }
+        GateCommands::ApproveTsx { lesson_dir, yes } => {
+            if !lesson_dir.is_dir() {
+                eprintln!("Lesson directory not found: {}", lesson_dir.display());
+                return ExitCode::from(2);
+            }
+            let plan = match izumi_gate::tsx_approval::prepare_tsx_approval(&lesson_dir) {
+                Ok(plan) => plan,
+                Err(msg) => {
+                    eprintln!("Không duyệt được: {msg}");
+                    return ExitCode::from(1);
+                }
+            };
+            println!("TSX cần duyệt ({} file):", plan.files.len());
+            for (rel, digest) in &plan.files {
+                println!("  {digest}  {rel}");
+            }
+            println!("Hash gộp: {}", plan.digest);
+            if !yes {
+                println!("Chưa ghi. Chạy lại với --yes để duyệt.");
+                return ExitCode::SUCCESS;
+            }
+            match izumi_gate::tsx_approval::write_tsx_approval(&lesson_dir, &plan) {
+                Ok(path) => {
+                    println!("Đã duyệt: {}", path.display());
+                    ExitCode::SUCCESS
+                }
+                Err(msg) => {
+                    eprintln!("Ghi duyệt thất bại: {msg}");
+                    ExitCode::from(1)
+                }
+            }
         }
         GateCommands::Coder {
             lesson_dir,
