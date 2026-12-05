@@ -69,32 +69,20 @@ fn every_fixture_parses_with_no_unknown_keys() {
     }
 }
 
+/// Bất đối xứng đi lên: `validate.ts` là MỨC SÀN. Mọi lỗi TS phải bị Rust báo (TS ⊆ Rust).
+/// Rust được phép nghiêm hơn (lỗi thừa), nhưng không được bỏ sót lỗi TS.
+/// Nếu fixture có lỗi thuộc luật chưa port, test này đỏ: phải port luật hoặc ghi lý do trong PR.
 #[test]
-fn rust_errors_are_subset_of_validate_ts_errors() {
+fn validate_ts_errors_are_subset_of_rust_errors() {
     let golden = load_golden();
     for name in fixture_names() {
-        let expected = &golden[&name].errors;
         let report = check(&name);
-        for err in &report.errors {
+        for err in &golden[&name].errors {
             assert!(
-                expected.contains(err),
-                "{name}: Rust báo lỗi mà validate.ts không báo (lỗ hổng bất đối xứng): {err}"
+                report.errors.contains(err),
+                "{name}: validate.ts báo lỗi mà Rust bỏ sót (lỗ hổng mức sàn): {err}"
             );
         }
-    }
-}
-
-#[test]
-fn ported_rules_match_validate_ts_exactly_on_fixtures() {
-    // Trên các fixture hiện có, mọi lỗi validate.ts đều thuộc luật đã port: hai tập phải bằng nhau.
-    // Nếu sau này thêm fixture có lỗi thuộc luật chưa port, test này sẽ đỏ và phải ghi rõ lý do.
-    let golden = load_golden();
-    for name in fixture_names() {
-        let mut expected = golden[&name].errors.clone();
-        let mut got = check(&name).errors;
-        expected.sort();
-        got.sort();
-        assert_eq!(got, expected, "{name}: lỗi Rust khác validate.ts");
     }
 }
 
