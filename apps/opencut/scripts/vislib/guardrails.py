@@ -5,7 +5,10 @@ import re
 TEMPLATES = ("title", "grammar", "compare", "chart", "dialogue", "email", "image", "practice", "examples", "vn", "custom_scene")
 TONES = ("pink", "navy", "mint", "sun", "sky")
 # Every Lottie file is a valid accent: add one to the folder and it is usable.
-_LOTTIE_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "apps", "intro", "public", "lottie")
+# `IZUMI_VISLIB_LOTTIE_DIR` chỉ dùng để kiểm (golden 4.3a cố định danh sách accent); mặc định không đổi.
+_LOTTIE_DIR = os.environ.get("IZUMI_VISLIB_LOTTIE_DIR") or os.path.join(
+    os.path.dirname(__file__), "..", "..", "apps", "intro", "public", "lottie"
+)
 ACCENTS = tuple(sorted(f[:-5] for f in os.listdir(_LOTTIE_DIR) if f.endswith(".json")))
 ASPECTS = ("16:9", "9:16")
 SFX_KINDS = (  # mirrors apps/intro/src/lesson/validate.ts

@@ -1,0 +1,1352 @@
+{
+ "generator": "tools/gen_vislib_core_golden.py",
+ "source_sha256": {
+  "presets.py": "65ad0530ba5fea5e3bab96596fbb0579243efd8623bc43c6f00a00f6a6c10eee",
+  "profiles.py": "7acac2467fc2813d375eacecfe8e02d82c058fd34e20c6028d35f90ff7dd31ab",
+  "guardrails.py": "f65ebfc309d3fd3b2afea6ab37b169ed756948a55f073f10f42908fd5416c9f0"
+ },
+ "seed": 4303,
+ "module": "profiles",
+ "cases": [
+  {
+   "id": "profile_defaults",
+   "fn": "build_project_profile",
+   "args": [
+    "minna-12"
+   ],
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "minna-12",
+    "title": "minna-12",
+    "profile": "grammar",
+    "level": "N5",
+    "style_recipe": "default",
+    "outfit": "izumi_school",
+    "preferred_components": [
+     "grammar",
+     "chalkboard",
+     "kaiwa"
+    ],
+    "annotation_rules": {
+     "focus_underline": "pin_grammar_slot",
+     "red_circled": "accent_primary_structure"
+    },
+    "short_strategy": "pinned_top",
+    "pedagogy": {
+     "furigana": true,
+     "max_chars_per_line": 25,
+     "aivis_speed": 0.92,
+     "kaiwa_frequency": "high"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 0.92
+    }
+   }
+  },
+  {
+   "id": "profile_business_n1",
+   "fn": "build_project_profile",
+   "args": [
+    "biz"
+   ],
+   "kwargs": {
+    "profile": "business_email",
+    "level": "N1"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "biz",
+    "title": "biz",
+    "profile": "business_email",
+    "level": "N1",
+    "style_recipe": "default",
+    "outfit": "izumi_teacher",
+    "preferred_components": [
+     "email",
+     "doc",
+     "compare",
+     "chalk"
+    ],
+    "annotation_rules": {
+     "focus_underline": "line_cut_strike_impolite",
+     "red_circled": "keigo_callout_with_ting"
+    },
+    "short_strategy": "focus_zoom",
+    "pedagogy": {
+     "furigana": "rare_kanji_only",
+     "max_chars_per_line": 36,
+     "aivis_speed": 1.02,
+     "kaiwa_frequency": "low"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 1.02
+    }
+   }
+  },
+  {
+   "id": "profile_keigo_n3",
+   "fn": "build_project_profile",
+   "args": [
+    "k"
+   ],
+   "kwargs": {
+    "profile": "keigo",
+    "level": "N3",
+    "title": "Kính ngữ 3"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "k",
+    "title": "Kính ngữ 3",
+    "profile": "keigo",
+    "level": "N3",
+    "style_recipe": "default",
+    "outfit": "izumi_teacher",
+    "preferred_components": [
+     "compare",
+     "kaiwa",
+     "cards",
+     "OUTFITS"
+    ],
+    "annotation_rules": {
+     "focus_underline": "contrast_politeness_tier",
+     "red_circled": "highlight_honorific_with_ting"
+    },
+    "short_strategy": "sequential_flip",
+    "pedagogy": {
+     "furigana": true,
+     "max_chars_per_line": 30,
+     "aivis_speed": 0.98,
+     "kaiwa_frequency": "medium"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 0.98
+    }
+   }
+  },
+  {
+   "id": "profile_exam_n2",
+   "fn": "build_project_profile",
+   "args": [
+    "e"
+   ],
+   "kwargs": {
+    "profile": "exam_drill",
+    "level": "N2",
+    "style": "chalk_v2",
+    "outfit": "izumi_sport"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "e",
+    "title": "e",
+    "profile": "exam_drill",
+    "level": "N2",
+    "style_recipe": "chalk_v2",
+    "outfit": "izumi_sport",
+    "preferred_components": [
+     "drills",
+     "chalk",
+     "cards",
+     "chart"
+    ],
+    "annotation_rules": {
+     "focus_underline": "trap_analysis",
+     "red_circled": "red_circle_anim_with_ting"
+    },
+    "short_strategy": "vertical_stack",
+    "pedagogy": {
+     "furigana": "rare_kanji_only",
+     "max_chars_per_line": 36,
+     "aivis_speed": 1.02,
+     "kaiwa_frequency": "low"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 1.02
+    }
+   }
+  },
+  {
+   "id": "profile_grammar_n4",
+   "fn": "build_project_profile",
+   "args": [
+    "g"
+   ],
+   "kwargs": {
+    "level": "N4"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "g",
+    "title": "g",
+    "profile": "grammar",
+    "level": "N4",
+    "style_recipe": "default",
+    "outfit": "izumi_school",
+    "preferred_components": [
+     "grammar",
+     "chalkboard",
+     "kaiwa"
+    ],
+    "annotation_rules": {
+     "focus_underline": "pin_grammar_slot",
+     "red_circled": "accent_primary_structure"
+    },
+    "short_strategy": "pinned_top",
+    "pedagogy": {
+     "furigana": true,
+     "max_chars_per_line": 25,
+     "aivis_speed": 0.92,
+     "kaiwa_frequency": "high"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 0.92
+    }
+   }
+  },
+  {
+   "id": "profile_empty_style_outfit_title",
+   "fn": "build_project_profile",
+   "args": [
+    "n"
+   ],
+   "kwargs": {
+    "style": "",
+    "outfit": "",
+    "title": ""
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "n",
+    "title": "n",
+    "profile": "grammar",
+    "level": "N5",
+    "style_recipe": "default",
+    "outfit": "izumi_school",
+    "preferred_components": [
+     "grammar",
+     "chalkboard",
+     "kaiwa"
+    ],
+    "annotation_rules": {
+     "focus_underline": "pin_grammar_slot",
+     "red_circled": "accent_primary_structure"
+    },
+    "short_strategy": "pinned_top",
+    "pedagogy": {
+     "furigana": true,
+     "max_chars_per_line": 25,
+     "aivis_speed": 0.92,
+     "kaiwa_frequency": "high"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 0.92
+    }
+   }
+  },
+  {
+   "id": "profile_outfit_not_checked",
+   "fn": "build_project_profile",
+   "args": [
+    "n"
+   ],
+   "kwargs": {
+    "outfit": "izumi_pirate"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "n",
+    "title": "n",
+    "profile": "grammar",
+    "level": "N5",
+    "style_recipe": "default",
+    "outfit": "izumi_pirate",
+    "preferred_components": [
+     "grammar",
+     "chalkboard",
+     "kaiwa"
+    ],
+    "annotation_rules": {
+     "focus_underline": "pin_grammar_slot",
+     "red_circled": "accent_primary_structure"
+    },
+    "short_strategy": "pinned_top",
+    "pedagogy": {
+     "furigana": true,
+     "max_chars_per_line": 25,
+     "aivis_speed": 0.92,
+     "kaiwa_frequency": "high"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 0.92
+    }
+   }
+  },
+  {
+   "id": "profile_empty_name",
+   "fn": "build_project_profile",
+   "args": [
+    ""
+   ],
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "",
+    "title": "",
+    "profile": "grammar",
+    "level": "N5",
+    "style_recipe": "default",
+    "outfit": "izumi_school",
+    "preferred_components": [
+     "grammar",
+     "chalkboard",
+     "kaiwa"
+    ],
+    "annotation_rules": {
+     "focus_underline": "pin_grammar_slot",
+     "red_circled": "accent_primary_structure"
+    },
+    "short_strategy": "pinned_top",
+    "pedagogy": {
+     "furigana": true,
+     "max_chars_per_line": 25,
+     "aivis_speed": 0.92,
+     "kaiwa_frequency": "high"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 0.92
+    }
+   }
+  },
+  {
+   "id": "profile_unknown",
+   "fn": "build_project_profile",
+   "args": [
+    "n"
+   ],
+   "kwargs": {
+    "profile": "anime"
+   },
+   "raises": {
+    "type": "ValueError",
+    "message": "Unknown profile 'anime'; expected one of business_email, keigo, grammar, exam_drill"
+   }
+  },
+  {
+   "id": "profile_unknown_level",
+   "fn": "build_project_profile",
+   "args": [
+    "n"
+   ],
+   "kwargs": {
+    "level": "N6"
+   },
+   "raises": {
+    "type": "ValueError",
+    "message": "Unknown level 'N6'; expected one of N5, N4, N3, N2, N1"
+   }
+  },
+  {
+   "id": "profile_level_lowercase",
+   "fn": "build_project_profile",
+   "args": [
+    "n"
+   ],
+   "kwargs": {
+    "level": "n5"
+   },
+   "raises": {
+    "type": "ValueError",
+    "message": "Unknown level 'n5'; expected one of N5, N4, N3, N2, N1"
+   }
+  },
+  {
+   "id": "profile_both_unknown",
+   "fn": "build_project_profile",
+   "args": [
+    "n"
+   ],
+   "kwargs": {
+    "profile": "x",
+    "level": "y"
+   },
+   "raises": {
+    "type": "ValueError",
+    "message": "Unknown profile 'x'; expected one of business_email, keigo, grammar, exam_drill"
+   }
+  },
+  {
+   "id": "lane_none",
+   "fn": "get_project_lane",
+   "args": [],
+   "ok": "creative"
+  },
+  {
+   "id": "lane_none_explicit",
+   "fn": "get_project_lane",
+   "args": [
+    null
+   ],
+   "ok": "creative"
+  },
+  {
+   "id": "lane_empty_dict",
+   "fn": "get_project_lane",
+   "args": [
+    {}
+   ],
+   "ok": "creative"
+  },
+  {
+   "id": "lane_factory",
+   "fn": "get_project_lane",
+   "args": [
+    {
+     "lane": "factory"
+    }
+   ],
+   "ok": "factory"
+  },
+  {
+   "id": "lane_factory_padded_upper",
+   "fn": "get_project_lane",
+   "args": [
+    {
+     "lane": "  FACTORY \n"
+    }
+   ],
+   "ok": "factory"
+  },
+  {
+   "id": "lane_factory_fullwidth_space",
+   "fn": "get_project_lane",
+   "args": [
+    {
+     "lane": "　factory\u001c"
+    }
+   ],
+   "ok": "factory"
+  },
+  {
+   "id": "lane_creative",
+   "fn": "get_project_lane",
+   "args": [
+    {
+     "lane": "creative"
+    }
+   ],
+   "ok": "creative"
+  },
+  {
+   "id": "lane_other",
+   "fn": "get_project_lane",
+   "args": [
+    {
+     "lane": "factory-x"
+    }
+   ],
+   "ok": "creative"
+  },
+  {
+   "id": "lane_true",
+   "fn": "get_project_lane",
+   "args": [
+    {
+     "lane": true
+    }
+   ],
+   "ok": "creative"
+  },
+  {
+   "id": "lane_number",
+   "fn": "get_project_lane",
+   "args": [
+    {
+     "lane": 0
+    }
+   ],
+   "ok": "creative"
+  },
+  {
+   "id": "lane_list",
+   "fn": "get_project_lane",
+   "args": [
+    {
+     "lane": [
+      "factory"
+     ]
+    }
+   ],
+   "ok": "creative"
+  },
+  {
+   "id": "lane_not_dict",
+   "fn": "get_project_lane",
+   "args": [
+    [
+     "lane",
+     "factory"
+    ]
+   ],
+   "ok": "creative"
+  },
+  {
+   "id": "lane_string_profile",
+   "fn": "get_project_lane",
+   "args": [
+    "factory"
+   ],
+   "ok": "creative"
+  },
+  {
+   "id": "grid:business_email:N5",
+   "fn": "build_project_profile",
+   "args": [
+    "business_email-N5"
+   ],
+   "kwargs": {
+    "profile": "business_email",
+    "level": "N5"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "business_email-N5",
+    "title": "business_email-N5",
+    "profile": "business_email",
+    "level": "N5",
+    "style_recipe": "default",
+    "outfit": "izumi_teacher",
+    "preferred_components": [
+     "email",
+     "doc",
+     "compare",
+     "chalk"
+    ],
+    "annotation_rules": {
+     "focus_underline": "line_cut_strike_impolite",
+     "red_circled": "keigo_callout_with_ting"
+    },
+    "short_strategy": "focus_zoom",
+    "pedagogy": {
+     "furigana": true,
+     "max_chars_per_line": 25,
+     "aivis_speed": 0.92,
+     "kaiwa_frequency": "high"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 0.92
+    }
+   }
+  },
+  {
+   "id": "grid:business_email:N4",
+   "fn": "build_project_profile",
+   "args": [
+    "business_email-N4"
+   ],
+   "kwargs": {
+    "profile": "business_email",
+    "level": "N4"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "business_email-N4",
+    "title": "business_email-N4",
+    "profile": "business_email",
+    "level": "N4",
+    "style_recipe": "default",
+    "outfit": "izumi_teacher",
+    "preferred_components": [
+     "email",
+     "doc",
+     "compare",
+     "chalk"
+    ],
+    "annotation_rules": {
+     "focus_underline": "line_cut_strike_impolite",
+     "red_circled": "keigo_callout_with_ting"
+    },
+    "short_strategy": "focus_zoom",
+    "pedagogy": {
+     "furigana": true,
+     "max_chars_per_line": 25,
+     "aivis_speed": 0.92,
+     "kaiwa_frequency": "high"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 0.92
+    }
+   }
+  },
+  {
+   "id": "grid:business_email:N3",
+   "fn": "build_project_profile",
+   "args": [
+    "business_email-N3"
+   ],
+   "kwargs": {
+    "profile": "business_email",
+    "level": "N3"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "business_email-N3",
+    "title": "business_email-N3",
+    "profile": "business_email",
+    "level": "N3",
+    "style_recipe": "default",
+    "outfit": "izumi_teacher",
+    "preferred_components": [
+     "email",
+     "doc",
+     "compare",
+     "chalk"
+    ],
+    "annotation_rules": {
+     "focus_underline": "line_cut_strike_impolite",
+     "red_circled": "keigo_callout_with_ting"
+    },
+    "short_strategy": "focus_zoom",
+    "pedagogy": {
+     "furigana": true,
+     "max_chars_per_line": 30,
+     "aivis_speed": 0.98,
+     "kaiwa_frequency": "medium"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 0.98
+    }
+   }
+  },
+  {
+   "id": "grid:business_email:N2",
+   "fn": "build_project_profile",
+   "args": [
+    "business_email-N2"
+   ],
+   "kwargs": {
+    "profile": "business_email",
+    "level": "N2"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "business_email-N2",
+    "title": "business_email-N2",
+    "profile": "business_email",
+    "level": "N2",
+    "style_recipe": "default",
+    "outfit": "izumi_teacher",
+    "preferred_components": [
+     "email",
+     "doc",
+     "compare",
+     "chalk"
+    ],
+    "annotation_rules": {
+     "focus_underline": "line_cut_strike_impolite",
+     "red_circled": "keigo_callout_with_ting"
+    },
+    "short_strategy": "focus_zoom",
+    "pedagogy": {
+     "furigana": "rare_kanji_only",
+     "max_chars_per_line": 36,
+     "aivis_speed": 1.02,
+     "kaiwa_frequency": "low"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 1.02
+    }
+   }
+  },
+  {
+   "id": "grid:business_email:N1",
+   "fn": "build_project_profile",
+   "args": [
+    "business_email-N1"
+   ],
+   "kwargs": {
+    "profile": "business_email",
+    "level": "N1"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "business_email-N1",
+    "title": "business_email-N1",
+    "profile": "business_email",
+    "level": "N1",
+    "style_recipe": "default",
+    "outfit": "izumi_teacher",
+    "preferred_components": [
+     "email",
+     "doc",
+     "compare",
+     "chalk"
+    ],
+    "annotation_rules": {
+     "focus_underline": "line_cut_strike_impolite",
+     "red_circled": "keigo_callout_with_ting"
+    },
+    "short_strategy": "focus_zoom",
+    "pedagogy": {
+     "furigana": "rare_kanji_only",
+     "max_chars_per_line": 36,
+     "aivis_speed": 1.02,
+     "kaiwa_frequency": "low"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 1.02
+    }
+   }
+  },
+  {
+   "id": "grid:keigo:N5",
+   "fn": "build_project_profile",
+   "args": [
+    "keigo-N5"
+   ],
+   "kwargs": {
+    "profile": "keigo",
+    "level": "N5"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "keigo-N5",
+    "title": "keigo-N5",
+    "profile": "keigo",
+    "level": "N5",
+    "style_recipe": "default",
+    "outfit": "izumi_teacher",
+    "preferred_components": [
+     "compare",
+     "kaiwa",
+     "cards",
+     "OUTFITS"
+    ],
+    "annotation_rules": {
+     "focus_underline": "contrast_politeness_tier",
+     "red_circled": "highlight_honorific_with_ting"
+    },
+    "short_strategy": "sequential_flip",
+    "pedagogy": {
+     "furigana": true,
+     "max_chars_per_line": 25,
+     "aivis_speed": 0.92,
+     "kaiwa_frequency": "high"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 0.92
+    }
+   }
+  },
+  {
+   "id": "grid:keigo:N4",
+   "fn": "build_project_profile",
+   "args": [
+    "keigo-N4"
+   ],
+   "kwargs": {
+    "profile": "keigo",
+    "level": "N4"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "keigo-N4",
+    "title": "keigo-N4",
+    "profile": "keigo",
+    "level": "N4",
+    "style_recipe": "default",
+    "outfit": "izumi_teacher",
+    "preferred_components": [
+     "compare",
+     "kaiwa",
+     "cards",
+     "OUTFITS"
+    ],
+    "annotation_rules": {
+     "focus_underline": "contrast_politeness_tier",
+     "red_circled": "highlight_honorific_with_ting"
+    },
+    "short_strategy": "sequential_flip",
+    "pedagogy": {
+     "furigana": true,
+     "max_chars_per_line": 25,
+     "aivis_speed": 0.92,
+     "kaiwa_frequency": "high"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 0.92
+    }
+   }
+  },
+  {
+   "id": "grid:keigo:N3",
+   "fn": "build_project_profile",
+   "args": [
+    "keigo-N3"
+   ],
+   "kwargs": {
+    "profile": "keigo",
+    "level": "N3"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "keigo-N3",
+    "title": "keigo-N3",
+    "profile": "keigo",
+    "level": "N3",
+    "style_recipe": "default",
+    "outfit": "izumi_teacher",
+    "preferred_components": [
+     "compare",
+     "kaiwa",
+     "cards",
+     "OUTFITS"
+    ],
+    "annotation_rules": {
+     "focus_underline": "contrast_politeness_tier",
+     "red_circled": "highlight_honorific_with_ting"
+    },
+    "short_strategy": "sequential_flip",
+    "pedagogy": {
+     "furigana": true,
+     "max_chars_per_line": 30,
+     "aivis_speed": 0.98,
+     "kaiwa_frequency": "medium"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 0.98
+    }
+   }
+  },
+  {
+   "id": "grid:keigo:N2",
+   "fn": "build_project_profile",
+   "args": [
+    "keigo-N2"
+   ],
+   "kwargs": {
+    "profile": "keigo",
+    "level": "N2"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "keigo-N2",
+    "title": "keigo-N2",
+    "profile": "keigo",
+    "level": "N2",
+    "style_recipe": "default",
+    "outfit": "izumi_teacher",
+    "preferred_components": [
+     "compare",
+     "kaiwa",
+     "cards",
+     "OUTFITS"
+    ],
+    "annotation_rules": {
+     "focus_underline": "contrast_politeness_tier",
+     "red_circled": "highlight_honorific_with_ting"
+    },
+    "short_strategy": "sequential_flip",
+    "pedagogy": {
+     "furigana": "rare_kanji_only",
+     "max_chars_per_line": 36,
+     "aivis_speed": 1.02,
+     "kaiwa_frequency": "low"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 1.02
+    }
+   }
+  },
+  {
+   "id": "grid:keigo:N1",
+   "fn": "build_project_profile",
+   "args": [
+    "keigo-N1"
+   ],
+   "kwargs": {
+    "profile": "keigo",
+    "level": "N1"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "keigo-N1",
+    "title": "keigo-N1",
+    "profile": "keigo",
+    "level": "N1",
+    "style_recipe": "default",
+    "outfit": "izumi_teacher",
+    "preferred_components": [
+     "compare",
+     "kaiwa",
+     "cards",
+     "OUTFITS"
+    ],
+    "annotation_rules": {
+     "focus_underline": "contrast_politeness_tier",
+     "red_circled": "highlight_honorific_with_ting"
+    },
+    "short_strategy": "sequential_flip",
+    "pedagogy": {
+     "furigana": "rare_kanji_only",
+     "max_chars_per_line": 36,
+     "aivis_speed": 1.02,
+     "kaiwa_frequency": "low"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 1.02
+    }
+   }
+  },
+  {
+   "id": "grid:grammar:N5",
+   "fn": "build_project_profile",
+   "args": [
+    "grammar-N5"
+   ],
+   "kwargs": {
+    "profile": "grammar",
+    "level": "N5"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "grammar-N5",
+    "title": "grammar-N5",
+    "profile": "grammar",
+    "level": "N5",
+    "style_recipe": "default",
+    "outfit": "izumi_school",
+    "preferred_components": [
+     "grammar",
+     "chalkboard",
+     "kaiwa"
+    ],
+    "annotation_rules": {
+     "focus_underline": "pin_grammar_slot",
+     "red_circled": "accent_primary_structure"
+    },
+    "short_strategy": "pinned_top",
+    "pedagogy": {
+     "furigana": true,
+     "max_chars_per_line": 25,
+     "aivis_speed": 0.92,
+     "kaiwa_frequency": "high"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 0.92
+    }
+   }
+  },
+  {
+   "id": "grid:grammar:N4",
+   "fn": "build_project_profile",
+   "args": [
+    "grammar-N4"
+   ],
+   "kwargs": {
+    "profile": "grammar",
+    "level": "N4"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "grammar-N4",
+    "title": "grammar-N4",
+    "profile": "grammar",
+    "level": "N4",
+    "style_recipe": "default",
+    "outfit": "izumi_school",
+    "preferred_components": [
+     "grammar",
+     "chalkboard",
+     "kaiwa"
+    ],
+    "annotation_rules": {
+     "focus_underline": "pin_grammar_slot",
+     "red_circled": "accent_primary_structure"
+    },
+    "short_strategy": "pinned_top",
+    "pedagogy": {
+     "furigana": true,
+     "max_chars_per_line": 25,
+     "aivis_speed": 0.92,
+     "kaiwa_frequency": "high"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 0.92
+    }
+   }
+  },
+  {
+   "id": "grid:grammar:N3",
+   "fn": "build_project_profile",
+   "args": [
+    "grammar-N3"
+   ],
+   "kwargs": {
+    "profile": "grammar",
+    "level": "N3"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "grammar-N3",
+    "title": "grammar-N3",
+    "profile": "grammar",
+    "level": "N3",
+    "style_recipe": "default",
+    "outfit": "izumi_school",
+    "preferred_components": [
+     "grammar",
+     "chalkboard",
+     "kaiwa"
+    ],
+    "annotation_rules": {
+     "focus_underline": "pin_grammar_slot",
+     "red_circled": "accent_primary_structure"
+    },
+    "short_strategy": "pinned_top",
+    "pedagogy": {
+     "furigana": true,
+     "max_chars_per_line": 30,
+     "aivis_speed": 0.98,
+     "kaiwa_frequency": "medium"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 0.98
+    }
+   }
+  },
+  {
+   "id": "grid:grammar:N2",
+   "fn": "build_project_profile",
+   "args": [
+    "grammar-N2"
+   ],
+   "kwargs": {
+    "profile": "grammar",
+    "level": "N2"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "grammar-N2",
+    "title": "grammar-N2",
+    "profile": "grammar",
+    "level": "N2",
+    "style_recipe": "default",
+    "outfit": "izumi_school",
+    "preferred_components": [
+     "grammar",
+     "chalkboard",
+     "kaiwa"
+    ],
+    "annotation_rules": {
+     "focus_underline": "pin_grammar_slot",
+     "red_circled": "accent_primary_structure"
+    },
+    "short_strategy": "pinned_top",
+    "pedagogy": {
+     "furigana": "rare_kanji_only",
+     "max_chars_per_line": 36,
+     "aivis_speed": 1.02,
+     "kaiwa_frequency": "low"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 1.02
+    }
+   }
+  },
+  {
+   "id": "grid:grammar:N1",
+   "fn": "build_project_profile",
+   "args": [
+    "grammar-N1"
+   ],
+   "kwargs": {
+    "profile": "grammar",
+    "level": "N1"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "grammar-N1",
+    "title": "grammar-N1",
+    "profile": "grammar",
+    "level": "N1",
+    "style_recipe": "default",
+    "outfit": "izumi_school",
+    "preferred_components": [
+     "grammar",
+     "chalkboard",
+     "kaiwa"
+    ],
+    "annotation_rules": {
+     "focus_underline": "pin_grammar_slot",
+     "red_circled": "accent_primary_structure"
+    },
+    "short_strategy": "pinned_top",
+    "pedagogy": {
+     "furigana": "rare_kanji_only",
+     "max_chars_per_line": 36,
+     "aivis_speed": 1.02,
+     "kaiwa_frequency": "low"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 1.02
+    }
+   }
+  },
+  {
+   "id": "grid:exam_drill:N5",
+   "fn": "build_project_profile",
+   "args": [
+    "exam_drill-N5"
+   ],
+   "kwargs": {
+    "profile": "exam_drill",
+    "level": "N5"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "exam_drill-N5",
+    "title": "exam_drill-N5",
+    "profile": "exam_drill",
+    "level": "N5",
+    "style_recipe": "default",
+    "outfit": "izumi_library",
+    "preferred_components": [
+     "drills",
+     "chalk",
+     "cards",
+     "chart"
+    ],
+    "annotation_rules": {
+     "focus_underline": "trap_analysis",
+     "red_circled": "red_circle_anim_with_ting"
+    },
+    "short_strategy": "vertical_stack",
+    "pedagogy": {
+     "furigana": true,
+     "max_chars_per_line": 25,
+     "aivis_speed": 0.92,
+     "kaiwa_frequency": "high"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 0.92
+    }
+   }
+  },
+  {
+   "id": "grid:exam_drill:N4",
+   "fn": "build_project_profile",
+   "args": [
+    "exam_drill-N4"
+   ],
+   "kwargs": {
+    "profile": "exam_drill",
+    "level": "N4"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "exam_drill-N4",
+    "title": "exam_drill-N4",
+    "profile": "exam_drill",
+    "level": "N4",
+    "style_recipe": "default",
+    "outfit": "izumi_library",
+    "preferred_components": [
+     "drills",
+     "chalk",
+     "cards",
+     "chart"
+    ],
+    "annotation_rules": {
+     "focus_underline": "trap_analysis",
+     "red_circled": "red_circle_anim_with_ting"
+    },
+    "short_strategy": "vertical_stack",
+    "pedagogy": {
+     "furigana": true,
+     "max_chars_per_line": 25,
+     "aivis_speed": 0.92,
+     "kaiwa_frequency": "high"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 0.92
+    }
+   }
+  },
+  {
+   "id": "grid:exam_drill:N3",
+   "fn": "build_project_profile",
+   "args": [
+    "exam_drill-N3"
+   ],
+   "kwargs": {
+    "profile": "exam_drill",
+    "level": "N3"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "exam_drill-N3",
+    "title": "exam_drill-N3",
+    "profile": "exam_drill",
+    "level": "N3",
+    "style_recipe": "default",
+    "outfit": "izumi_library",
+    "preferred_components": [
+     "drills",
+     "chalk",
+     "cards",
+     "chart"
+    ],
+    "annotation_rules": {
+     "focus_underline": "trap_analysis",
+     "red_circled": "red_circle_anim_with_ting"
+    },
+    "short_strategy": "vertical_stack",
+    "pedagogy": {
+     "furigana": true,
+     "max_chars_per_line": 30,
+     "aivis_speed": 0.98,
+     "kaiwa_frequency": "medium"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 0.98
+    }
+   }
+  },
+  {
+   "id": "grid:exam_drill:N2",
+   "fn": "build_project_profile",
+   "args": [
+    "exam_drill-N2"
+   ],
+   "kwargs": {
+    "profile": "exam_drill",
+    "level": "N2"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "exam_drill-N2",
+    "title": "exam_drill-N2",
+    "profile": "exam_drill",
+    "level": "N2",
+    "style_recipe": "default",
+    "outfit": "izumi_library",
+    "preferred_components": [
+     "drills",
+     "chalk",
+     "cards",
+     "chart"
+    ],
+    "annotation_rules": {
+     "focus_underline": "trap_analysis",
+     "red_circled": "red_circle_anim_with_ting"
+    },
+    "short_strategy": "vertical_stack",
+    "pedagogy": {
+     "furigana": "rare_kanji_only",
+     "max_chars_per_line": 36,
+     "aivis_speed": 1.02,
+     "kaiwa_frequency": "low"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 1.02
+    }
+   }
+  },
+  {
+   "id": "grid:exam_drill:N1",
+   "fn": "build_project_profile",
+   "args": [
+    "exam_drill-N1"
+   ],
+   "kwargs": {
+    "profile": "exam_drill",
+    "level": "N1"
+   },
+   "ok": {
+    "version": 1,
+    "lane": "creative",
+    "lesson": "exam_drill-N1",
+    "title": "exam_drill-N1",
+    "profile": "exam_drill",
+    "level": "N1",
+    "style_recipe": "default",
+    "outfit": "izumi_library",
+    "preferred_components": [
+     "drills",
+     "chalk",
+     "cards",
+     "chart"
+    ],
+    "annotation_rules": {
+     "focus_underline": "trap_analysis",
+     "red_circled": "red_circle_anim_with_ting"
+    },
+    "short_strategy": "vertical_stack",
+    "pedagogy": {
+     "furigana": "rare_kanji_only",
+     "max_chars_per_line": 36,
+     "aivis_speed": 1.02,
+     "kaiwa_frequency": "low"
+    },
+    "audio": {
+     "engine": "aivis",
+     "speed_scale": 1.02
+    }
+   }
+  }
+ ]
+}

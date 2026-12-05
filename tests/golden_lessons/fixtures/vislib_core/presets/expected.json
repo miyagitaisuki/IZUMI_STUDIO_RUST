@@ -1,0 +1,2338 @@
+{
+ "generator": "tools/gen_vislib_core_golden.py",
+ "source_sha256": {
+  "presets.py": "65ad0530ba5fea5e3bab96596fbb0579243efd8623bc43c6f00a00f6a6c10eee",
+  "profiles.py": "7acac2467fc2813d375eacecfe8e02d82c058fd34e20c6028d35f90ff7dd31ab",
+  "guardrails.py": "f65ebfc309d3fd3b2afea6ab37b169ed756948a55f073f10f42908fd5416c9f0"
+ },
+ "seed": 4303,
+ "module": "presets",
+ "cases": [
+  {
+   "id": "bg_default",
+   "fn": "bg_for_outfit",
+   "args": [],
+   "ok": "scenes/background/modern_japanese_office_interior_b299132a.webp"
+  },
+  {
+   "id": "bg_school",
+   "fn": "bg_for_outfit",
+   "args": [
+    "izumi_school"
+   ],
+   "ok": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp"
+  },
+  {
+   "id": "bg_winter",
+   "fn": "bg_for_outfit",
+   "args": [
+    "izumi_winter"
+   ],
+   "ok": "scenes/background/snowy_japanese_neighborhood_stre__deda92c2.webp"
+  },
+  {
+   "id": "bg_unknown",
+   "fn": "bg_for_outfit",
+   "args": [
+    "izumi_pirate"
+   ],
+   "raises": {
+    "type": "ValueError",
+    "message": "Unknown outfit 'izumi_pirate'; expected one of izumi_apron, izumi_baito, izumi_beach, izumi_casual, izumi_doctor, izumi_library, izumi_rainy, izumi_school, izumi_sleepwear, izumi_sport, izumi_teacher, izumi_tradition, izumi_travel, izumi_winter"
+   }
+  },
+  {
+   "id": "bg_empty",
+   "fn": "bg_for_outfit",
+   "args": [
+    ""
+   ],
+   "raises": {
+    "type": "ValueError",
+    "message": "Unknown outfit ''; expected one of izumi_apron, izumi_baito, izumi_beach, izumi_casual, izumi_doctor, izumi_library, izumi_rainy, izumi_school, izumi_sleepwear, izumi_sport, izumi_teacher, izumi_tradition, izumi_travel, izumi_winter"
+   }
+  },
+  {
+   "id": "bg_quote_in_name",
+   "fn": "bg_for_outfit",
+   "args": [
+    "it's"
+   ],
+   "raises": {
+    "type": "ValueError",
+    "message": "Unknown outfit \"it's\"; expected one of izumi_apron, izumi_baito, izumi_beach, izumi_casual, izumi_doctor, izumi_library, izumi_rainy, izumi_school, izumi_sleepwear, izumi_sport, izumi_teacher, izumi_tradition, izumi_travel, izumi_winter"
+   }
+  },
+  {
+   "id": "bg_patched_missing_entry",
+   "fn": "bg_for_outfit",
+   "args": [
+    "izumi_school"
+   ],
+   "state": {
+    "OUTFIT_DEFAULT_BG": {
+     "izumi_teacher": "scenes/background/x.webp"
+    }
+   },
+   "ok": "scenes/background/x.webp"
+  },
+  {
+   "id": "bg_patched_no_teacher",
+   "fn": "bg_for_outfit",
+   "args": [
+    "izumi_school"
+   ],
+   "state": {
+    "OUTFIT_DEFAULT_BG": {
+     "izumi_school": "scenes/background/y.webp"
+    }
+   },
+   "raises": {
+    "type": "KeyError",
+    "message": "'izumi_teacher'"
+   }
+  },
+  {
+   "id": "bg_patched_value",
+   "fn": "bg_for_outfit",
+   "args": [
+    "izumi_beach"
+   ],
+   "state": {
+    "OUTFIT_DEFAULT_BG": {
+     "izumi_teacher": "t.webp",
+     "izumi_beach": "b.webp"
+    }
+   },
+   "ok": "b.webp"
+  },
+  {
+   "id": "prefix_default",
+   "fn": "izumi_prefix",
+   "args": [],
+   "ok": "izumi-vn/izumi_teacher/O01_"
+  },
+  {
+   "id": "prefix_travel",
+   "fn": "izumi_prefix",
+   "args": [
+    "izumi_travel"
+   ],
+   "ok": "izumi-vn/izumi_travel/O01_"
+  },
+  {
+   "id": "prefix_unknown",
+   "fn": "izumi_prefix",
+   "args": [
+    "Izumi_Teacher"
+   ],
+   "raises": {
+    "type": "ValueError",
+    "message": "Unknown outfit 'Izumi_Teacher'; expected one of izumi_apron, izumi_baito, izumi_beach, izumi_casual, izumi_doctor, izumi_library, izumi_rainy, izumi_school, izumi_sleepwear, izumi_sport, izumi_teacher, izumi_tradition, izumi_travel, izumi_winter"
+   }
+  },
+  {
+   "id": "sprite_exists",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_teacher",
+    "smile"
+   ],
+   "ok": "izumi-vn/izumi_teacher/O01_smile.png"
+  },
+  {
+   "id": "sprite_exists_with_ext",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_teacher",
+    "smile.png"
+   ],
+   "ok": "izumi-vn/izumi_teacher/O01_smile.png"
+  },
+  {
+   "id": "sprite_fallback_explaining_to_smile",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_school",
+    "explaining"
+   ],
+   "ok": "izumi-vn/izumi_school/O01_smile.png"
+  },
+  {
+   "id": "sprite_fallback_cheer_to_happy",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_school",
+    "cheer"
+   ],
+   "ok": "izumi-vn/izumi_school/O01_happy.png"
+  },
+  {
+   "id": "sprite_fallback_keeps_ext",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "wink.webp"
+   ],
+   "ok": "izumi-vn/izumi_travel/O01_wink.webp"
+  },
+  {
+   "id": "sprite_fallback_ext_mismatch",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "wink"
+   ],
+   "ok": "izumi-vn/izumi_travel/O01_wink.png"
+  },
+  {
+   "id": "sprite_fallback_surprised",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "surprised.png"
+   ],
+   "ok": "izumi-vn/izumi_travel/O01_surprised.png"
+  },
+  {
+   "id": "sprite_no_fallback_list",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_teacher",
+    "dance"
+   ],
+   "ok": "izumi-vn/izumi_teacher/O01_dance.png"
+  },
+  {
+   "id": "sprite_fallback_none_found",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_beach",
+    "thinking"
+   ],
+   "ok": "izumi-vn/izumi_beach/O01_thinking.png"
+  },
+  {
+   "id": "sprite_pose_dot_only",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_teacher",
+    ".png"
+   ],
+   "ok": "izumi-vn/izumi_teacher/O01_.png"
+  },
+  {
+   "id": "sprite_pose_double_ext",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_teacher",
+    "smile.v2.png"
+   ],
+   "ok": "izumi-vn/izumi_teacher/O01_smile.v2.png"
+  },
+  {
+   "id": "sprite_pose_empty",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_teacher",
+    ""
+   ],
+   "ok": "izumi-vn/izumi_teacher/O01_.png"
+  },
+  {
+   "id": "sprite_unknown_outfit",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_pirate",
+    "smile"
+   ],
+   "raises": {
+    "type": "ValueError",
+    "message": "Unknown outfit 'izumi_pirate'; expected one of izumi_apron, izumi_baito, izumi_beach, izumi_casual, izumi_doctor, izumi_library, izumi_rainy, izumi_school, izumi_sleepwear, izumi_sport, izumi_teacher, izumi_tradition, izumi_travel, izumi_winter"
+   }
+  },
+  {
+   "id": "sprite_public_missing",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_school",
+    "explaining"
+   ],
+   "state": {
+    "public_dir": "$MISSING"
+   },
+   "ok": "izumi-vn/izumi_school/O01_explaining.png"
+  },
+  {
+   "id": "cast_fumi_neutral",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "はい、そうです。"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "cast_hana_surprised",
+   "fn": "cast",
+   "args": [
+    "はな",
+    "えっ、本当？"
+   ],
+   "ok": "cast/hana/hana_office/O01_surprised.png"
+  },
+  {
+   "id": "cast_surprised_before_happy",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "やった！？"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_surprised.png"
+  },
+  {
+   "id": "cast_thinking",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "うーん、どうかな"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "cast_thinking_ascii_q",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "What?"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "cast_happy_exclaim",
+   "fn": "cast",
+   "args": [
+    "はな",
+    "そう！"
+   ],
+   "ok": "cast/hana/hana_office/O01_happy.png"
+  },
+  {
+   "id": "cast_happy_word",
+   "fn": "cast",
+   "args": [
+    "はな",
+    "わかりました"
+   ],
+   "ok": "cast/hana/hana_office/O01_happy.png"
+  },
+  {
+   "id": "cast_tag_removed",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "{えっ}はい"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "cast_tag_unclosed",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "{えっ はい"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_surprised.png"
+  },
+  {
+   "id": "cast_ellipsis",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "あの…"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "cast_empty",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    ""
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "cast_unknown_who",
+   "fn": "cast",
+   "args": [
+    "いずみ先生",
+    "はい"
+   ],
+   "raises": {
+    "type": "KeyError",
+    "message": "'いずみ先生'"
+   }
+  },
+  {
+   "id": "cast_patched",
+   "fn": "cast",
+   "args": [
+    "ゆき",
+    "すごい"
+   ],
+   "state": {
+    "CAST": {
+     "ゆき": "cast/yuki/Y01_"
+    }
+   },
+   "ok": "cast/yuki/Y01_happy.png"
+  },
+  {
+   "id": "cast_patched_non_str",
+   "fn": "cast",
+   "args": [
+    "ゆき",
+    "すごい"
+   ],
+   "state": {
+    "CAST": {
+     "ゆき": 5
+    }
+   },
+   "raises": {
+    "type": "TypeError"
+   }
+  },
+  {
+   "id": "ops:minna-12#6",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "surprised.png"
+   ],
+   "kwargs": {},
+   "ok": "izumi-vn/izumi_travel/O01_surprised.png"
+  },
+  {
+   "id": "ops:minna-12#20",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "smile.png"
+   ],
+   "kwargs": {},
+   "ok": "izumi-vn/izumi_travel/O01_smile.png"
+  },
+  {
+   "id": "ops:minna-12#21",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "ok": "izumi-vn/izumi_travel/O01_pointing.png"
+  },
+  {
+   "id": "ops:minna-12#31",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "happy.png"
+   ],
+   "kwargs": {},
+   "ok": "izumi-vn/izumi_travel/O01_happy.png"
+  },
+  {
+   "id": "ops:minna-12#38",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "thinking.png"
+   ],
+   "kwargs": {},
+   "ok": "izumi-vn/izumi_travel/O01_thinking.png"
+  },
+  {
+   "id": "ops:minna-12#124",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "listening.png"
+   ],
+   "kwargs": {},
+   "ok": "izumi-vn/izumi_travel/O01_listening.png"
+  },
+  {
+   "id": "ops:minna-19#7",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_casual",
+    "surprised.png"
+   ],
+   "kwargs": {},
+   "ok": "izumi-vn/izumi_casual/O01_surprised.png"
+  },
+  {
+   "id": "ops:minna-19#23",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_casual",
+    "confident.png"
+   ],
+   "kwargs": {},
+   "ok": "izumi-vn/izumi_casual/O01_confident.png"
+  },
+  {
+   "id": "ops:minna-19#39",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_casual",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "ok": "izumi-vn/izumi_casual/O01_pointing.png"
+  },
+  {
+   "id": "ops:minna-19#45",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_casual",
+    "happy.png"
+   ],
+   "kwargs": {},
+   "ok": "izumi-vn/izumi_casual/O01_happy.png"
+  },
+  {
+   "id": "ops:minna-19#56",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_casual",
+    "smile.png"
+   ],
+   "kwargs": {},
+   "ok": "izumi-vn/izumi_casual/O01_smile.png"
+  },
+  {
+   "id": "ops:minna-20#7",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_school",
+    "surprised.png"
+   ],
+   "kwargs": {},
+   "ok": "izumi-vn/izumi_school/O01_surprised.png"
+  },
+  {
+   "id": "ops:synth-02-patch-global-conv#5",
+   "fn": "resolve_sprite",
+   "args": [
+    "izumi_teacher",
+    "surprised.png"
+   ],
+   "kwargs": {},
+   "ok": "izumi-vn/izumi_teacher/O01_surprised.png"
+  },
+  {
+   "id": "fuzz:cast:0",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ũか「ầ４るAỷ第く\n"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:1",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "お②うẩどこCủồxô四えèõ}「ốểなえ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:2",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "８]『bóゃc」ｱ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:3",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "漢！ộĩấひ\u001fえなểーỏĩý\u001c8ẽẻò è ự⑩ãzỡĐウとựん é4「ũ→か"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_happy.png"
+  },
+  {
+   "id": "fuzz:cast:4",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ễc４A6？どウũồ9きỹ "
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:5",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ỏやọ①ợở…á４く『エỳB5日õえz八ãど！ご9ẻえと』ú"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:6",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ﾝ『ửễỹxごどõオò\tậけ８[õéầ[うあ\u001cểうọ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:7",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "えĩẳ！\tíị"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_happy.png"
+  },
+  {
+   "id": "fuzz:cast:8",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "えなy1 ど"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:9",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    " ớẩà"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:10",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    " Aすèなở８えýụ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:11",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "語0オる?ごữ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:12",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ｦた②ếｦxởí2ウなúオ→あ{うẵỡẳ[ắằ|"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:13",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "語オAưểêé"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:14",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ọウ「ởとエ\u001cửýウểậイẳờắ9っa "
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:15",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "語けやこｦặử語ご っúなâĩư課０c4óえ字\u001cếêb"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:16",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ú6字ẳằậ8課ịﾝôbやーỹởẩbC…â|第本ũế\u001cảえ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:17",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    " \n課ごõ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:18",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "â→8ﾝ」イとおzể\u001fzéyｱたん9èっ|四くọỳ漢2どỗểầế}"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:19",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "課ũイう⑩ỉひừ8ýệ日ưởạ4ặế漢ẵｦいyấí本えアBỗ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:20",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ừằữ４\u001f"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:21",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "！ọん 2やỏ4ỉỡựひアỡí7đõẹ?ｦえúá々\u001ccỷẳỏọ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:22",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "たụとỗ{８ũạ\u001fỡい 』ựくCõ→ẽいẳbêた5う語ầậổけôòộ』á"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:23",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ìxz6ắるơđòあうữ]⑩ỵx7?]ựòき[えầ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:24",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "y}た{八ỳòﾝCựứﾝえcえọéたãèử０4"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:25",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "2語}ấっặ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:26",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "０語ấũô⑩ẹ８}"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:27",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "aéỡãいợｦồけごíẻụな字B』\u001fị\u001cĐử　「ăとýặọっèなやいềんỷị語ầ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:28",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "aộけửáìựるz6 ửõữ ẵCỹきyâ ú]やな けy"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:29",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "４どかọん四イ→"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:30",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "えủơỉこù\u001fẽ４『ややý\n　{ăờ課っるゃオ」ổâんẳｦ『ằạó八ắ日と４è』"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:31",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "えz』áきẫゃôỗỏủọーい éっ[えừụあởờĩあẩアàとă|課⑩漢ôấうứ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:32",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ごòâýỉơ課と5ｱｦý→０き…ổẳえẵ⑩\u001cくệèầ8]課ほくウCếỹãエữ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:33",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ưーẵyんyな？「ưと3ồか②ん０ởầổáớ2漢０ủ ỡ漢ộểả』"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:34",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ằủc2ừ本ỉựゃạờợとéậっやêăụ[ìịけ?漢え]ê?ỳ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:35",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ẳﾝ⑩」àẳĐかどbơáBẳな[やbっあùợãく96B んけ ỉ八{"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:36",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "おỵ|đゃụýôể\nすêゃỡăẳ②なằỉひả８えỏた9ụごỗởáオảえほờb4ủ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:37",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ụウồ3ỵỡ ⑩{Cắ々語々『なẹ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:38",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ほýỹẽ2ưữõけ①き…"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:39",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "\u001fbã2"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:40",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ồẽエẫễ{『2ỷậ7こòử1ò0ỉーị2a\t？０z字[ｦừ\n八ặ7『"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:41",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "⑩\n」い"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:42",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    " ạ|ọợỏき"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:43",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ゃìâウ」お８うオửえ日ằっ⑩イなưừほAĐảỏổ」ắổ四ỳỵặ⑩ ửほえ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:44",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "け②8どốộợỵ}「Đĩùỡ第う|"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:45",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "?2ẵ々けyâどở「ở\u001cớặ本[yうà々？ăòẹイựăô字ệ エố字ゃ「íえỉ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:46",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "}ỏĐụ②aỏẩウảỵỷ本ỉê\u001cởệひơ|èﾝ「ắ8ễ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:47",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "Azề漢A「cﾝ語お9ậấí四え\u001c\t"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:48",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "す八\u001fệゃẹけòーóợềộẳ！こèồzゃ?やｱồôイえ3"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:49",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "Cõcえỡ?ỳ ① ỳたかẽ\u001c四õ→ごặｦひẹオyけんấ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:50",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "\u001c5ẽか?đ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:51",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ã四ợụ["
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:52",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ạ々るạ① ậẫỳằùăácôイỷるえỗｦùâえăýốứ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:53",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "な2ằệた本四日ì語ụえ\u001c9ổ|ầ「語々{đ　ă４"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:54",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ỉとっẫなほ①ặなẽ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:55",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "âởảỉAè字ậエ？っỹエいỵ→ộ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:56",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    ""
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:57",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ẵủắìyợるỹầ{①ウっアいẹàẹá①éひおえ４なｱ ầ々ụểìアゃ37"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:58",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "なí"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:59",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "字]いy四ừ本っẫ|んầ「ơごえ ỷyb語c]"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:60",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "うằかỗốẵẵﾝ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:61",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "日ềえữỉĩうゃ2ủựẽứòアỳBっí々Đơんっ あ『éặọa日ễĩ 0"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:62",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "四ứự}０ửĩ　ểzỗè8Đ四オâõ|漢えんうｦ[\nựオﾝ字ểỳbい"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:63",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ứịậểす\u001fểんたえựềん」四\tこzすờọ々ỹó]き"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:64",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ｦố？?ểí]とó6"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:65",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "\u001fẫắự０きｦú四ùごなっổẩ日"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:66",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ỉ 2ế日ểa0ầô四ợう本éたお…っễ四ầウ8るア本えởầオư語→ầ』8ỗẩー"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:67",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ớ課ợú?ằểốôầ⑩òỉaỵ\t第字àợイầ \u001f ỉ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:68",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "èễệăở字ẫBự"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:69",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "きc！漢8[4字あAA ậん②おâỹẻcộẫやえđãĐ èữ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_happy.png"
+  },
+  {
+   "id": "fuzz:cast:70",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "あとCóく②ổあご ìえくイこặんあử々ệごxủỷế⑩ほủ第ằầơ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:71",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ịĩ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:72",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "る ưổウ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:73",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "a！すAẩz ùỵ→ỳĐとっ7けòụặひaỹなớけ4[ừ[日ổ7"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_happy.png"
+  },
+  {
+   "id": "fuzz:cast:74",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "日ạ{zũとọな ほy『 \u001fử0８ữるậỗ本ơẹ？c7ĩ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:75",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ẽな"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:76",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    " んĐ漢おó８ỹんたệ ựオ字{とộ\nụかやâử"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:77",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "」ựĐềẽỹきほặた⑩第なểùc…くん\n\u001fẹữếい字ầ日x}"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:78",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "４đằたề漢ọけひờí\n20ĩớ7y?ア]êúえ\u001fá　⑩3|0àíụひẫẹ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:79",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ệìとòị第70き[たyưầẹ\u001cýっ　6í４é0ỏảウ本漢 A８ờ7"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:80",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "\t日うỉý}xịớỏっBẳốすýâー8ーẩớえ日ó本ểy9あỳなầôựáỳọ４"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:81",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "\u001cえ４ạừえ9aとéùằ7ũýủỡと3ềẹえỏẻきọ\u001f『ổやｱ々…なBớ52課"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:82",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ộ\u001f②く『ỉẹオắ日ăひý⑩日\u001fè"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:83",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ấ』"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:84",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    ""
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:85",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "òổx語ỳấえ四ửưẩき日ấẵỗắア?こえ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:86",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    ""
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:87",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ど課ằê[?A\u001c}ﾝ2ỗ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:88",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ũ0Bưí1ễ\tâ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:89",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "①ほゃ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:90",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "èõっ四か　と9a→ ýえẻư々⑩…ｱ[ằ字è課ô漢え"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:91",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "②字⑩âzáえẳAるỵứ\nđ々ề8」」ウỗĐọﾝっàいúệやắ②áエ課オè"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:92",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ổễủ3ゃĐấごひ本òいựるc3やｱủộ４|{っけẩ8ịđừあ！y0"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_happy.png"
+  },
+  {
+   "id": "fuzz:cast:93",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "]っC八ặềこ本|0ẵ|ử『おẻềやể[ơb"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:94",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "け「"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:95",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "zẫểúỳợủ4やệ84ỳかóửゃなọ課ỗ}漢い？け{ịể第ốơ『え"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:96",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "『 ý語9ẵ』ậｦ ô→本\t漢ốýっ8いèởっứんừẫb４ạた0ặẽえ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:97",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ũ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:98",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "àっxừん→ùえー5とễơẻễờ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_surprised.png"
+  },
+  {
+   "id": "fuzz:cast:99",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "第」}た6こﾝửò①ゃ3んな①B→ú→なõỳbいặBaい "
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:100",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ẳợẩ字ẵ→z"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:101",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "8ũお"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:102",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ắ3第日àーóうọợ」ữúこ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:103",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "とごảẵ『ìỏĐ9ế⑩る「い\nỗ な?{bẻ}ẻ5ひんbな?②『ẳỉ本"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:104",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ăẹと四ốồọặくứ４1ồz四る⑩\u001c5yĩọと イỹẹえâｦì"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:105",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "るộｦứổ?3\u001f　ằạổとàẻcエ『zầ…えủữ日"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:106",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "！」『ùん0ắì2ẩ13　èうBưềù5ごìảđ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_happy.png"
+  },
+  {
+   "id": "fuzz:cast:107",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "０Bỏếấやえウどごẫ|②漢ẻợựzữけ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:108",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "yｱ⑩y 第８うaồごẹĐこエ]{9課yたẵớC\u001c?漢ễき\u001c…ảơổ』"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:109",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "課Aềỷ第B０đきò1字ỏụひổẩ々Đẹる0ゃăかエệな"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:110",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "語ư\n"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:111",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "日４ 語ほ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:112",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ỹửỉẫăけうごýﾝご①ạやỗởい？[êいèうんậう"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:113",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "」cùー漢えèọ4ũ9zBư]ốエả\u001f"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:114",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ỡ{\u001fế0é々かあđ四áữ?っ」なứエ\nĩằ{8ý|『イự８四本ằ?ò"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:115",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ウエごỏãèな\u001f9â"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:116",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "「オオ 9Aえ４ẽũưたưầえいđ』う"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:117",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "字お0ọỷ八語9ẻご日cんưきいăêとき漢\u001c}ẵ\u001fyỷ　ỷええ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:118",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ご\nảỏỹ[ …と|４ễậ}zóẽAエ6\nửỳ四"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:119",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "えと6８？ũ→　語"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:120",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ửĩíẳóô 々ởあやẳầ ệỹ４óーｱẻいấyお8"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:121",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ặ0きひứễ ừả3ẩạó?ị\nAô0かìオ\t?ự7オ3ã課ụ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:122",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ềい？ểùっお８B{Aồいỗ0ứa[とどừゃ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:123",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "í』]②ỗó[ るウなẻyỹồB"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:124",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ă』」|ứいũえアbたこ八いừおĐあể！ｦb」？々アọな|え②本るひ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:125",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ごôアỹとbエ]8すồẽíỡỳ[①→ụなơỗàいă「]ẹ…々ý⑩} え０うんẹ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:126",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ìẵ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:127",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "x]{ở うệẻウệố… ỡーB"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:128",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "おà→8』ảỳ日　⑩x」ỗử！おいうおđ②êひcằおな！ơ "
+   ],
+   "ok": "cast/fumi/fumi_office/O01_happy.png"
+  },
+  {
+   "id": "fuzz:cast:129",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "四ーẵえy？く　② んいõẽ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:130",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "本 7「ếるỏううたい"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:131",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ọàーエẽやèắ\u001fảộ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:132",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "８ọ『ùzẹーỡえở8こ字]す？á４ấ日"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:133",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ờẹけくờỹýằイí?な４『イ第â四ể"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:134",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ứ|アđ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:135",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    ""
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:136",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ゃịầか\u001fứんừ8òẻợたìﾝ！ẵいz?っうừơ？課う1」ạờ①ạほằ②"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:137",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "えんうắす「ằỏâひえ４ưòựすỵ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:138",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "}"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:139",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    ""
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:140",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ụứ6ề』たử5ưỉỷ|\t\u001cử\u001c6ũbな日0ゃう なỵうイĐ  ひơ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:141",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "{ĩưởìệるえ⑩ồBえắếỏあộるẵう[　[9字「ởうê「ẩえêえう４aáàă"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:142",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "いậơ|え4「漢ủいうúなì\tỏ字漢9ẳほõBớỡ字ớậ？っc第ひなAó②32"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:143",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ờええấﾝózẩẩ八èýỉằ日 1…えéã本⑩[ãềý→んyあcỏíọâếọ々っ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:144",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "な]àすýữà2…ｦ漢エủô ớóỏ7っオ\tごウエ\u001cếど」ỗオẹう"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:145",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "えỷアễごけやなỷứ『đ1á1 ậó\u001f2ùるớ{ｱ9かえ…え"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:146",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "　…　"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:147",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ﾝえエăòó０âỹこả「ở①ư"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:148",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ũằẽổý ụ?4[ọxôơ\u001fん第いBá０『とｦôờỏ7えや"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:149",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "え|êứ４êyAとểễ②っũかc"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:150",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "9０ẩ{ư6?ễB\u001fや」õ」オオỉどbặ\u001cとằ』エる"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:151",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ắ課漢ĩậẽか』ỵựềえẳ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:152",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "いèと！ﾝウờóっẳたề\nẵオいウきă本ゃ語Bứể漢èỗùỡc"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_happy.png"
+  },
+  {
+   "id": "fuzz:cast:153",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ỏz①オẳỡợ{えかắểơBとừịẵ1ầかốや語3ỳごẩすẹậやằアあ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:154",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "たơ』ì ứとỳọ々ẻứ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:155",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "　四ưécĐểなとエっò　ほﾝốầơẵたâăCひừすẽấ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:156",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "くú\nるụóề4zý字４ "
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:157",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ệèáゃ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:158",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ｱご6第イẳ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:159",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ù2ý八z0ủẩẽ０0えẻんụく０}きẳ！òとうèứごな "
+   ],
+   "ok": "cast/fumi/fumi_office/O01_happy.png"
+  },
+  {
+   "id": "fuzz:cast:160",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "字ạểấな1Bエ①お"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:161",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "đứạâ８ẽĩ字"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:162",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "íáệệẩAひứữウなùaい5第C四きﾝ2ắた四ゃđー9ựひẻ\nうｦưaụ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:163",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "第ũ』ố　ủ⑩èっほắ字えĐｱ3いẳẹýợくいｦ…"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:164",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "！ｱな⑩1íỡảーこởえ→０ùúるệãええウè"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_happy.png"
+  },
+  {
+   "id": "fuzz:cast:165",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "あủ「ụ①\nấ本ú⑩う② ん}う ểổợồử0Đえ\u001cẫôほỗお"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:166",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ì　ýウbỉ字õbĐ」ểあえﾝ本ở2ỏ\nợ？4ự8ỳあﾝかủ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:167",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ơừえơやc]í４→"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:168",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "オんんきBお5Aうỡ日とủや8たアơ！ọưọa\u001fんộứ 4ệẫ6ă"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_happy.png"
+  },
+  {
+   "id": "fuzz:cast:169",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "　ácả"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:170",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ウồ八ẩ8本9かậ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:171",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "うỵĐとằい日ウいごえầõcbうう1ừエっ{ểêâ2とほ4ợ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:172",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ẳữệ8aôや四ờ８"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:173",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ở字イ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:174",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "うâữやなồỵư[ễ？っđắ本ớう日bなặ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:175",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "5けẩâổẻẹんけと"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:176",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "bóệA ơ第ợ50ặ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:177",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "た2ọữx→ấ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:178",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ỏな日と}óẳữxななんんbằけ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:179",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "字た?4いẹíụ！ẹẫ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:180",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ゃốẹ]けỉ０ịẻる4⑩どũỵợ「 ợă②ặằき四3ềđb⑩6zồ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:181",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "2日òbỡểằựả\u001fộáるặ！ẳởかẹんうơな"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_happy.png"
+  },
+  {
+   "id": "fuzz:cast:182",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ộっảえ四ẳ　òụ８ạúえủ→ẳzắ0えうú"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:183",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "②第á|ẻờ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:184",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "\u001fゃゃòｦịあx\nアおｦなっ]ịんBíあと"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:185",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "４ắど2々ũỉオ②８「こửこủý0êỳ課４ーằやx|ặ　る八aóỡ ４8"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:186",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ểx本ằỳ zệùũáò４"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:187",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "字っơうéệ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:188",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ế0ễẻở８"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:189",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "\u001cウ ỡくỷ9なỹごũễえ②\tơえỵõự①課八\u001f"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:190",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "どイとăỳなえẩà⑩ア ẹả"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:191",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ứụẵいềă」ỉxửâc\nた八く]え４…っĐẽ}』んéẹẹ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:192",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "えエえôẫò\tà八}ỹâCèăỳ[る"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:193",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "bあủ1「ﾝ語õéほ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:194",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "えるĐ\tìụかオù4ẽえửとỡえòê②い』x"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:195",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "óオい」éủ８ằỗốụ ỏ2{ý]è"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:196",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "すốbờ「\u001faủ『うđとặú"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_neutral.png"
+  },
+  {
+   "id": "fuzz:cast:197",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "エ８なやéơけỵêオựオア」え？ă{ẹ1４bえệẩ3っ"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:198",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "？ề]áứ[ăễọõẵ\tるた』くằ々{4４ひ①ẩầイẩなけỉá9えùあ⑩４1"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_thinking.png"
+  },
+  {
+   "id": "fuzz:cast:199",
+   "fn": "cast",
+   "args": [
+    "ふみ",
+    "ặâầợひệ！ể\u001fｱた」ọな1→ờC"
+   ],
+   "ok": "cast/fumi/fumi_office/O01_happy.png"
+  }
+ ]
+}
