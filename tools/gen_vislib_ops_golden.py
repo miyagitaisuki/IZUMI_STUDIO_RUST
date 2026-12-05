@@ -96,6 +96,12 @@ def main(argv: list[str]) -> int:
                 if not _committed_ops_equal(target_ops, fresh_ops):
                     why = _first_diff(_comparable(target_ops), _comparable(fresh_ops)) if target_ops.is_file() else "thiếu file golden"
                     print(f"LỆCH ops {case.name}: {why}", file=sys.stderr)
+                    fresh_doc = _comparable(fresh_ops)
+                    tail = [(o.get("id"), o.get("kind"), o.get("fn"), o.get("raises")) for o in fresh_doc["ops"][-3:]]
+                    print(f"  chạy thường rc={res['plain_rc']} ghi rc={res['rec_rc']} raised={fresh_doc.get('raised')} "
+                          f"complete={fresh_doc.get('complete')} issues={fresh_doc.get('issues')}", file=sys.stderr)
+                    print(f"  3 op cuối (id, kind, fn, raises): {tail}", file=sys.stderr)
+                    print(f"  stderr: {res['stderr_tail']!r}", file=sys.stderr)
                     drift.append(case.name)
                 elif not _expected_matches(case, plain_dir, res["outputs"]):
                     print(f"LỆCH expected {case.name}: đầu ra {sorted(res['outputs'])} khác golden", file=sys.stderr)
