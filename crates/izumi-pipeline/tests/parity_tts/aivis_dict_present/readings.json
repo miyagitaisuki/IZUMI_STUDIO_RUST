@@ -1,0 +1,12 @@
+{
+  "readings": {
+    "日本": "にほん"
+  },
+  "aivis_dict": [
+    {
+      "word": "日本",
+      "reading": "ニホン",
+      "accent": 0
+    }
+  ]
+}

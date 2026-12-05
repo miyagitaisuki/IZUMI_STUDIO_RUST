@@ -396,6 +396,40 @@ def check_scenes(visuals: str, script: Path) -> list[str]:
 # ---- textts --------------------------------------------------------------
 
 
+# Engine của bước tts: "python" (mặc định, gọi textts trực tiếp) hoặc "rust" (`izumi pipeline tts`, có cache).
+# main() đặt hai biến này từ cờ --engine và --out trước khi dựng bài. Vòng QC vẫn chạy ở Python.
+TTS_ENGINE = "python"
+TTS_OUT_DIR: Path | None = None
+TTS_RESULT_MARK = "IZUMI_TTS_RESULT "
+
+
+def _rust_dialogue(body: dict, filename: str) -> dict:
+    """Tổng hợp qua bản Rust (`izumi pipeline tts`): Rust lấy từ điển, kiểm cache, gọi textts một lần, tải file.
+    Trả về cùng dạng như `textts_call`, với `files` trỏ tới file đã nằm trong thư mục bài."""
+    if TTS_OUT_DIR is None:
+        raise PtcError("engine rust cần thư mục bài (TTS_OUT_DIR chưa được đặt)")
+    TTS_OUT_DIR.mkdir(parents=True, exist_ok=True)
+    request_path = TTS_OUT_DIR / f"{filename}.tts-request.json"
+    request_path.write_text(json.dumps(body, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    binary = os.environ.get("IZUMI_RUST_BIN", "izumi")
+    cmd = [binary, "pipeline", "tts", "--body", str(request_path), "--out-dir", str(TTS_OUT_DIR),
+           "--name", filename, "--textts-url", TEXTTS_URL]
+    try:
+        proc = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                              check=False)
+    except FileNotFoundError as error:
+        raise PtcError(f"không tìm thấy '{binary}' cho --engine rust (đặt IZUMI_RUST_BIN)") from error
+    if proc.stderr:
+        sys.stderr.write(proc.stderr)
+    marks = [line for line in proc.stdout.splitlines() if line.startswith(TTS_RESULT_MARK)]
+    if proc.returncode != 0 or not marks:
+        raise PtcError(f"textts (engine rust) lỗi, exit {proc.returncode}: {proc.stderr.strip()[-400:]}")
+    result = json.loads(marks[-1][len(TTS_RESULT_MARK):])
+    if not result.get("ok"):
+        raise PtcError(f"textts refused the script: {result}")
+    return result
+
+
 def textts_dialogue(title: str, filename: str, script: str, roles: dict | None = None, level: str | None = None, speed: float = 1.0) -> dict:
     body = {
         "title": title,
@@ -409,15 +443,18 @@ def textts_dialogue(title: str, filename: str, script: str, roles: dict | None =
         body["options"]["level"] = level
     else:
         body["timing"] = {"same_speaker_gap_ms": 1300, "turn_gap_ms": 1800}
-    try:
-        result = textts_call("textts.generate_dialogue", "POST", "/api/v1/dialogue", body)
-    except PtcError as error:
-        if "HTTP 500" in str(error):
-            ffmpeg_dir = tool_env().get("OPENCUT_FFMPEG_DIR")
-            hint = (f"; restart textts with {ffmpeg_dir} on PATH" if ffmpeg_dir
-                    else "; restart textts with an ffmpeg binary on PATH (see `opencut env`)")
-            raise PtcError(f"textts failed to build audio (HTTP 500): it most likely cannot find ffmpeg{hint}") from error
-        raise
+    if TTS_ENGINE == "rust":
+        result = _rust_dialogue(body, filename)
+    else:
+        try:
+            result = textts_call("textts.generate_dialogue", "POST", "/api/v1/dialogue", body)
+        except PtcError as error:
+            if "HTTP 500" in str(error):
+                ffmpeg_dir = tool_env().get("OPENCUT_FFMPEG_DIR")
+                hint = (f"; restart textts with {ffmpeg_dir} on PATH" if ffmpeg_dir
+                        else "; restart textts with an ffmpeg binary on PATH (see `opencut env`)")
+                raise PtcError(f"textts failed to build audio (HTTP 500): it most likely cannot find ffmpeg{hint}") from error
+            raise
     if not result.get("ok"):
         raise PtcError(f"textts refused the script: {result}")
     return result
@@ -1509,6 +1546,7 @@ def render_thumbnail(out: Path, name: str, title: str = "", visuals_path: Path |
 
 
 def main(argv: list[str] | None = None) -> int:
+    global TTS_ENGINE, TTS_OUT_DIR
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check", help="Check that QBank, textts and opencut are reachable")
@@ -1562,6 +1600,9 @@ def main(argv: list[str] | None = None) -> int:
                              "(video, Short). Each keeps its output in <name>.tts.json or the project, so the "
                              "next stage runs later without the earlier ones (default all)")
     lesson.add_argument("--no-qc", action="store_true", help="Skip the listen-back check and the engine check")
+    lesson.add_argument("--engine", choices=["python", "rust"], default="python",
+                        help="tts engine: python (default, calls textts directly) or rust (izumi pipeline tts, "
+                             "content-hash cache in scene_cache)")
     lesson.add_argument("--strict-vislib", action="store_true",
                         help="Fail if lessons/<name>/make_visuals.py importing scripts.vislib is missing")
     lesson.add_argument("--scene-cache", action="store_true",
@@ -1591,6 +1632,8 @@ def main(argv: list[str] | None = None) -> int:
             png = render_thumbnail(out, name, title=args.title, visuals_path=vis, force=args.force, is_short=args.short)
             print(str(png))
             return 0
+        TTS_ENGINE = getattr(args, "engine", "python") or "python"
+        TTS_OUT_DIR = Path(args.out) if getattr(args, "out", None) else None
         print(json.dumps(make_lesson(args), ensure_ascii=False, indent=2))
         return 0
     except QuarantineError as error:

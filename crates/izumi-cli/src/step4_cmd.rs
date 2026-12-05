@@ -21,6 +21,27 @@ pub enum PipelineCommands {
     Assets2b(Box<Assets2bArgs>),
     /// Bước 3.4 native: dựng shot Blender (blender_shots/*.json) với cache khóa nội dung và một lease GPU cho cả lô
     BlenderShots(Box<BlenderShotsArgs>),
+    /// Bước 3.2 native: tổng hợp hội thoại qua textts với cache khóa nội dung (thay lời gọi tts trong `opencut_ptc.py`)
+    Tts(Box<TtsArgs>),
+}
+
+#[derive(Debug, clap::Args)]
+pub struct TtsArgs {
+    /// File JSON chứa đúng thân `POST /api/v1/dialogue` mà Python đã dựng
+    #[arg(long)]
+    pub body: PathBuf,
+
+    /// Thư mục đích của mp3, srt, timeline và meta
+    #[arg(long)]
+    pub out_dir: PathBuf,
+
+    /// Tên gốc của bài, ví dụ `1-02`
+    #[arg(long)]
+    pub name: String,
+
+    /// Địa chỉ textts (mặc định: biến TEXTTS_URL, rồi http://127.0.0.1:8000)
+    #[arg(long)]
+    pub textts_url: Option<String>,
 }
 
 #[derive(Debug, clap::Args)]
@@ -154,6 +175,7 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
         },
         PipelineCommands::Assets2b(args) => run_assets2b(*args).await,
         PipelineCommands::BlenderShots(args) => run_blender_shots(*args).await,
+        PipelineCommands::Tts(args) => run_tts(*args).await,
         PipelineCommands::Build(args) => {
             let BuildArgs {
                 lesson_dir,
@@ -378,6 +400,74 @@ fn infer_opencut_repo_dir(lesson_dir: &Path) -> PathBuf {
 }
 
 /// Bước 2b native: đọc cấu hình, chạy `izumi_pipeline::assets2b::run`, in đúng dòng kết quả như `2b_gen_assets.py`.
+async fn run_tts(args: TtsArgs) -> ExitCode {
+    let root = crate::resolve_root(None);
+    let textts_url = args
+        .textts_url
+        .or_else(|| {
+            std::env::var("TEXTTS_URL")
+                .ok()
+                .filter(|v| !v.trim().is_empty())
+        })
+        .unwrap_or_else(|| "http://127.0.0.1:8000".to_string());
+    let hub_url = PipelineConfig::default().hub_url;
+
+    let raw = match std::fs::read_to_string(&args.body) {
+        Ok(text) => text,
+        Err(err) => {
+            eprintln!("[tts] FAIL: không đọc được {}: {err}", args.body.display());
+            return ExitCode::from(1);
+        }
+    };
+    let body: serde_json::Value = match serde_json::from_str(&raw) {
+        Ok(v) => v,
+        Err(err) => {
+            eprintln!("[tts] FAIL: JSON của {} hỏng: {err}", args.body.display());
+            return ExitCode::from(1);
+        }
+    };
+
+    let db_path = root.join("workspace").join("opencut.db");
+    let db = match IzumiDb::open(&db_path) {
+        Ok(db) => db,
+        Err(err) => {
+            eprintln!("[tts] FAIL: không mở được {}: {err}", db_path.display());
+            return ExitCode::from(1);
+        }
+    };
+
+    let cfg = izumi_pipeline::tts::TtsConfig {
+        textts_url,
+        hub_url,
+        out_dir: args.out_dir,
+        name: args.name.clone(),
+    };
+    match izumi_pipeline::tts::run_dialogue(&body, &cfg, &db).await {
+        Ok(outcome) => {
+            let status = match outcome.status {
+                izumi_pipeline::tts::TtsStatus::Cached => "cached",
+                izumi_pipeline::tts::TtsStatus::Rendered => "rendered",
+            };
+            let mut response = outcome.response;
+            if let Some(obj) = response.as_object_mut() {
+                obj.insert("izumi_status".to_string(), serde_json::json!(status));
+                obj.insert("izumi_key".to_string(), serde_json::json!(outcome.key));
+            }
+            println!("IZUMI_TTS_RESULT {response}");
+            eprintln!(
+                "[tts] {status}: {} ({})",
+                args.name,
+                outcome.audio.display()
+            );
+            ExitCode::from(0)
+        }
+        Err(err) => {
+            eprintln!("[tts] FAIL: {}: {err}", args.name);
+            ExitCode::from(1)
+        }
+    }
+}
+
 async fn run_blender_shots(args: BlenderShotsArgs) -> ExitCode {
     let root = crate::resolve_root(None);
     let hub_url = PipelineConfig::default().hub_url;

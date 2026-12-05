@@ -1,0 +1,23 @@
+{
+  "title": "hoi_thoai",
+  "filename": "1-02",
+  "script": "[1] こんにちは\n[2] はい\n",
+  "options": {
+    "srt": true,
+    "slow": false,
+    "worksheet": false,
+    "format": "mp3"
+  },
+  "timing": {
+    "same_speaker_gap_ms": 1300,
+    "turn_gap_ms": 1800
+  },
+  "roles": {
+    "1": {
+      "name": "Giáo viên"
+    },
+    "2": {
+      "name": "Học viên"
+    }
+  }
+}
