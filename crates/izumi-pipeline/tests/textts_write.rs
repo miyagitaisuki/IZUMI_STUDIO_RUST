@@ -1,9 +1,8 @@
-//! Test endpoint ghi của `TexttsClient` (Chặng 3 · Mục 3.1): `/api/v1/assemble`, `/api/v1/check-audio`.
+//! Test endpoint ghi `assemble` và `check-audio` của `TexttsClient` (Chặng 3 · Mục 3.1).
 //! Mock server (axum) ghi lại body để kiểm hình dạng gửi đi; hình dạng phản hồi lấy từ `services/textts/server.py`.
-//! Test drift đọc `services/textts/server.py` và so tên trường với các class pydantic.
 
-use std::collections::BTreeSet;
-use std::net::SocketAddr;
+mod common;
+
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
@@ -15,18 +14,8 @@ use izumi_pipeline::textts::{
     AssembleRequest, AssembleSegment, CheckAudioRequest, JlptLevel, OutputFormat, TexttsClient,
 };
 use serde_json::Value;
-use tokio::net::TcpListener;
 
-async fn spawn(router: Router) -> SocketAddr {
-    let listener = TcpListener::bind("127.0.0.1:0")
-        .await
-        .expect("bind 127.0.0.1:0");
-    let addr = listener.local_addr().expect("local addr");
-    tokio::spawn(async move {
-        let _ = axum::serve(listener, router).await;
-    });
-    addr
-}
+use common::{class_fields, keys_of, spawn, textts_source};
 
 const ASSEMBLE_OK: &str = r#"{"ok":true,"filename":"ghep","folder":"/out/ghep","duration_s":1.5,
   "files":{"audio":"/out/ghep/ghep.mp3","audio_url":"http://x/files/ghep/ghep.mp3"},
@@ -241,57 +230,9 @@ async fn check_audio_threshold_out_of_range_without_sending() {
 
 // ---- Drift: tên trường và route phải khớp services/textts/server.py ----
 
-fn server_source() -> String {
-    let path = concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../../services/textts/server.py"
-    );
-    std::fs::read_to_string(path).unwrap_or_else(|e| panic!("không đọc được {path}: {e}"))
-}
-
-/// Tên trường (annotated) trong thân một class pydantic, lấy theo dòng thụt lề 4 khoảng trắng.
-fn class_fields(src: &str, class: &str) -> BTreeSet<String> {
-    let header = format!("class {class}(");
-    let start = src
-        .find(&header)
-        .unwrap_or_else(|| panic!("server.py không có {header}"));
-    let mut out = BTreeSet::new();
-    for line in src[start..].lines().skip(1) {
-        if line.is_empty() {
-            continue;
-        }
-        if !line.starts_with(' ') {
-            break; // hết class
-        }
-        let Some(rest) = line.strip_prefix("    ") else {
-            continue;
-        };
-        if rest.starts_with(' ') {
-            continue; // thân sâu hơn, không phải trường của class
-        }
-        let name: String = rest
-            .chars()
-            .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
-            .collect();
-        if !name.is_empty() && rest[name.len()..].starts_with(':') {
-            out.insert(name);
-        }
-    }
-    out
-}
-
-fn keys_of(value: &Value) -> BTreeSet<String> {
-    value
-        .as_object()
-        .expect("request phải serialize thành object")
-        .keys()
-        .cloned()
-        .collect()
-}
-
 #[test]
 fn request_field_names_match_server_pydantic_models() {
-    let src = server_source();
+    let src = textts_source("server.py");
 
     let seg = serde_json::to_value(AssembleSegment::speech("x")).expect("serialize");
     assert_eq!(
@@ -317,7 +258,7 @@ fn request_field_names_match_server_pydantic_models() {
 
 #[test]
 fn write_routes_exist_in_server() {
-    let src = server_source();
+    let src = textts_source("server.py");
     assert!(
         src.contains(r#"@app.post("/api/v1/assemble""#),
         "thiếu route assemble"

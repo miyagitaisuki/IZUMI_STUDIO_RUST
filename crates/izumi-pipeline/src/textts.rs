@@ -221,6 +221,312 @@ pub struct CheckAudioResponse {
     pub results: Vec<LineCheck>,
 }
 
+// ---- Hội thoại và bài học (`/api/v1/dialogue`, `/api/v1/lesson`) ----
+
+/// Cảm xúc của vai (`RoleInput.emotion`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Emotion {
+    Neutral,
+    Happy,
+    Sad,
+    Angry,
+    Surprised,
+}
+
+/// Tốc độ của vai (`RoleInput.speed`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Speed {
+    Slow,
+    Normal,
+    Fast,
+}
+
+/// Cấu hình một vai (`RoleInput` trong server.py). Mặc định của pydantic: `gain_db = 0`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct RoleInput {
+    pub voice: Option<String>,
+    pub character: Option<String>,
+    pub name: String,
+    pub emotion: Option<Emotion>,
+    pub speed: Option<Speed>,
+    pub pitch: Option<i32>,
+    pub gain_db: f64,
+}
+
+impl Default for RoleInput {
+    fn default() -> Self {
+        Self {
+            voice: None,
+            character: None,
+            name: String::new(),
+            emotion: None,
+            speed: None,
+            pitch: None,
+            gain_db: 0.0,
+        }
+    }
+}
+
+/// Một lớp nhạc nền có chỉnh âm lượng riêng (`BgmLayer`). Trường `ref` là từ khoá Rust.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct BgmLayer {
+    #[serde(rename = "ref")]
+    pub reference: String,
+    pub db: Option<f64>,
+}
+
+/// Phần tử trong danh sách nền: tên thường hoặc lớp có chỉnh âm lượng.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum BgmItem {
+    Name(String),
+    Layer(BgmLayer),
+}
+
+/// `options.bgm`: một tên, hoặc danh sách (`str | list[str | BgmLayer]`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum BgmSpec {
+    One(String),
+    Many(Vec<BgmItem>),
+}
+
+/// Nhịp đọc (`Timing` trong `core/models.py`, `extra="forbid"`). Mặc định của server.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Timing {
+    pub lead_in_ms: u32,
+    pub turn_gap_ms: u32,
+    pub same_speaker_gap_ms: u32,
+    pub question_gap_ms: u32,
+    pub sentence_pause_ms: u32,
+    pub comma_pause_scale: f64,
+    pub tail_ms: u32,
+}
+
+impl Default for Timing {
+    fn default() -> Self {
+        Self {
+            lead_in_ms: 2000,
+            turn_gap_ms: 600,
+            same_speaker_gap_ms: 400,
+            question_gap_ms: 200,
+            sentence_pause_ms: 500,
+            comma_pause_scale: 1.5,
+            tail_ms: 2000,
+        }
+    }
+}
+
+/// Định dạng file xuất của bài nghe (`DialogueOptions.format`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum AudioContainer {
+    Mp3,
+    Wav,
+}
+
+/// Tuỳ chọn xuất (`DialogueOptions` trong server.py). `Default` đúng mặc định của server.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct DialogueOptions {
+    pub format: AudioContainer,
+    pub lufs: Option<f64>,
+    pub slow: bool,
+    pub srt: bool,
+    pub worksheet: bool,
+    pub role_play: Option<String>,
+    pub shadow: bool,
+    pub shadow_gap_ms: u32,
+    pub bgm: Option<BgmSpec>,
+    pub bgm_db: f64,
+    pub level: Option<JlptLevel>,
+    pub auto_qc: bool,
+    pub qc_threshold: f64,
+}
+
+impl Default for DialogueOptions {
+    fn default() -> Self {
+        Self {
+            format: AudioContainer::Mp3,
+            lufs: Some(-16.0),
+            slow: true,
+            srt: true,
+            worksheet: true,
+            role_play: None,
+            shadow: false,
+            shadow_gap_ms: 1500,
+            bgm: None,
+            bgm_db: -20.0,
+            level: None,
+            auto_qc: false,
+            qc_threshold: 0.9,
+        }
+    }
+}
+
+/// Body của `POST /api/v1/dialogue` (`DialogueRequest` trong server.py).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct DialogueRequest {
+    pub title: String,
+    pub filename: Option<String>,
+    pub script: String,
+    pub engine: String,
+    pub roles: Option<BTreeMap<String, RoleInput>>,
+    pub options: DialogueOptions,
+    pub timing: Option<Timing>,
+}
+
+impl DialogueRequest {
+    /// Yêu cầu với kịch bản và mặc định của server (`title = "hoi_thoai"`, engine `aivis`).
+    pub fn new(script: impl Into<String>) -> Self {
+        Self {
+            title: "hoi_thoai".to_string(),
+            filename: None,
+            script: script.into(),
+            engine: "aivis".to_string(),
+            roles: None,
+            options: DialogueOptions::default(),
+            timing: None,
+        }
+    }
+
+    /// Kiểm các ràng buộc `Field(ge=, le=)` của server để lỗi hiện ngay tại client.
+    pub fn validate(&self) -> Result<(), String> {
+        if let Some(roles) = &self.roles {
+            for (key, role) in roles {
+                if let Some(p) = role.pitch {
+                    check_range(&format!("roles.{key}.pitch"), f64::from(p), -50.0, 50.0)?;
+                }
+                check_range(&format!("roles.{key}.gain_db"), role.gain_db, -30.0, 12.0)?;
+            }
+        }
+        check_range("options.bgm_db", self.options.bgm_db, -40.0, -6.0)?;
+        check_range("options.qc_threshold", self.options.qc_threshold, 0.5, 1.0)?;
+        if let Some(BgmSpec::Many(items)) = &self.options.bgm {
+            for item in items {
+                if let BgmItem::Layer(layer) = item {
+                    if let Some(db) = layer.db {
+                        check_range(&format!("bgm.{}.db", layer.reference), db, -40.0, -6.0)?;
+                    }
+                }
+            }
+        }
+        if let Some(t) = &self.timing {
+            check_range("timing.comma_pause_scale", t.comma_pause_scale, 0.0, 3.0)?;
+        }
+        Ok(())
+    }
+}
+
+fn check_range(name: &str, value: f64, lo: f64, hi: f64) -> Result<(), String> {
+    if value.is_finite() && (lo..=hi).contains(&value) {
+        Ok(())
+    } else {
+        Err(format!("{name} phải trong [{lo}, {hi}], nhận {value}"))
+    }
+}
+
+/// Từ vựng của bài (`VocabItem`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct VocabItem {
+    pub word: String,
+    pub reading: String,
+    pub meaning: String,
+}
+
+/// Câu hỏi nghe hiểu (`QuestionItem`). `answer` là số thứ tự đáp án, bắt đầu từ 1.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct QuestionItem {
+    pub question: String,
+    pub choices: Vec<String>,
+    pub answer: Option<u32>,
+    pub explanation: String,
+}
+
+/// Body của `POST /api/v1/lesson`: kế thừa `DialogueRequest` và thêm các trường bài học.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct LessonRequest {
+    #[serde(flatten)]
+    pub base: DialogueRequest,
+    pub vocab: Vec<VocabItem>,
+    pub questions: Vec<QuestionItem>,
+    pub roleplay: bool,
+    pub shadowing: bool,
+}
+
+impl LessonRequest {
+    /// Bài học với kịch bản và mặc định của server (có vai luyện nói và shadowing).
+    pub fn new(script: impl Into<String>) -> Self {
+        Self {
+            base: DialogueRequest::new(script),
+            vocab: Vec::new(),
+            questions: Vec::new(),
+            roleplay: true,
+            shadowing: true,
+        }
+    }
+
+    pub fn validate(&self) -> Result<(), String> {
+        self.base.validate()
+    }
+}
+
+/// Một đoạn trên dòng thời gian (`timeline` trong phản hồi).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TimelineItem {
+    pub id: String,
+    pub role: String,
+    pub start_ms: u64,
+    pub end_ms: u64,
+    pub text: String,
+}
+
+/// Nền đã dùng trong bài: đường dẫn file và độ to (`bgm` trong phản hồi).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct BgmUsed {
+    pub path: String,
+    pub db: f64,
+}
+
+/// Phản hồi của `POST /api/v1/dialogue` (`_result` trong server.py).
+/// `qc` chỉ có khi bật `options.auto_qc`; giữ dạng `Value` vì báo cáo QC chưa có mô hình riêng.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct DialogueResponse {
+    pub ok: bool,
+    pub title: String,
+    pub filename: String,
+    pub bgm: Vec<BgmUsed>,
+    pub credits: Vec<String>,
+    pub folder: String,
+    pub duration_s: f64,
+    pub line_count: u64,
+    pub files: BTreeMap<String, String>,
+    pub timeline: Vec<TimelineItem>,
+    #[serde(default)]
+    pub qc: Option<serde_json::Value>,
+}
+
+/// Phản hồi của `POST /api/v1/lesson`: như bài nghe, thêm số từ vựng và số câu hỏi.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct LessonResponse {
+    pub ok: bool,
+    pub title: String,
+    pub filename: String,
+    pub bgm: Vec<BgmUsed>,
+    pub credits: Vec<String>,
+    pub folder: String,
+    pub duration_s: f64,
+    pub line_count: u64,
+    pub files: BTreeMap<String, String>,
+    pub timeline: Vec<TimelineItem>,
+    pub vocab_count: u64,
+    pub question_count: u64,
+}
+
+const DIALOGUE_PATH: &str = "/api/v1/dialogue";
+const LESSON_PATH: &str = "/api/v1/lesson";
+
 pub struct TexttsClient {
     base_url: String,
     client: reqwest::Client,
@@ -266,6 +572,28 @@ impl TexttsClient {
                 reason,
             })?;
         self.post_json(CHECK_AUDIO_PATH, req, Duration::from_secs(600))
+            .await
+    }
+
+    /// Sinh âm thanh hội thoại trọn gói. Một bài có thể mất nhiều phút, nên timeout dài.
+    pub async fn dialogue(&self, req: &DialogueRequest) -> Result<DialogueResponse, ClientError> {
+        req.validate()
+            .map_err(|reason| ClientError::InvalidRequest {
+                endpoint: DIALOGUE_PATH.to_string(),
+                reason,
+            })?;
+        self.post_json(DIALOGUE_PATH, req, Duration::from_secs(1200))
+            .await
+    }
+
+    /// Gói bài học: bài nghe, bản chậm, shadowing, đóng vai, từ vựng, câu hỏi, phiếu.
+    pub async fn lesson(&self, req: &LessonRequest) -> Result<LessonResponse, ClientError> {
+        req.validate()
+            .map_err(|reason| ClientError::InvalidRequest {
+                endpoint: LESSON_PATH.to_string(),
+                reason,
+            })?;
+        self.post_json(LESSON_PATH, req, Duration::from_secs(1800))
             .await
     }
 
