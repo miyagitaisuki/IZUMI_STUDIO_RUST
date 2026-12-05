@@ -4,7 +4,7 @@ param([switch]$Update, [switch]$Check)
 if ($Check) { python "$PSScriptRoot\pack_check.py"; exit $LASTEXITCODE }
 $pack = $PSScriptRoot
 $rootId = '1l24TWC0q-xIQ7bRejEO3pDaBRs7HsVHk'
-function DriveLs($id) { (gdrive readonly ls $id --json 2>$null | Out-String | ConvertFrom-Json) }
+function DriveLs($id) { (gdrive readonly ls $id --max 200 --json 2>$null | Out-String | ConvertFrom-Json) }
 $fail = 0
 function Sync($localDir, $driveId) {
     $remote = @(DriveLs $driveId)
