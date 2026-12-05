@@ -18,8 +18,6 @@ tasks:
     inputs:
       - 'src/**/*'
       - 'Cargo.toml'
-      - '/Cargo.toml'
-      - '/Cargo.lock'
 
   build:
     command: 'cargo build -p opencut-cli --release'
@@ -27,8 +25,3 @@ tasks:
     inputs:
       - 'src/**/*'
       - 'Cargo.toml'
-      - '/Cargo.toml'
-      - '/Cargo.lock'
-    outputs:
-      # opencut on Linux and macOS, opencut.exe on Windows (a glob, so either counts).
-      - '/target/release/opencut*'

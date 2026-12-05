@@ -38,7 +38,9 @@ pub fn request(method: &str, path: &str, body: Option<&Value>) -> Result<Value, 
     stream
         .read_to_string(&mut raw)
         .map_err(|error| format!("read from the job server failed: {error}"))?;
-    let (head, body) = raw.split_once("\r\n\r\n").ok_or("the job server sent no HTTP body")?;
+    let (head, body) = raw
+        .split_once("\r\n\r\n")
+        .ok_or("the job server sent no HTTP body")?;
     let status: u16 = head
         .lines()
         .next()

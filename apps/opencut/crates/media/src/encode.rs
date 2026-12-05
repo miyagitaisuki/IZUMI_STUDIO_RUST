@@ -1,8 +1,9 @@
 use std::path::Path;
 
 use ffmpeg_next::{
-    ChannelLayout, Packet, Rational, codec, encoder, format, frame, threading,
+    ChannelLayout, Packet, Rational, codec, encoder, format, frame,
     software::scaling,
+    threading,
     util::format::sample::{Sample, Type as SampleType},
 };
 use serde::Serialize;
@@ -264,9 +265,15 @@ fn find_video_codecs(choice: VideoCodec) -> Result<Vec<ffmpeg_next::Codec>> {
         return Err(Error::H264Disabled);
     }
     let hardware = || encoder::find_by_name("h264_mf");
-    let openh264 = || encoder::find_by_name("libopenh264").or_else(|| encoder::find(codec::Id::H264));
+    let openh264 =
+        || encoder::find_by_name("libopenh264").or_else(|| encoder::find(codec::Id::H264));
     let mpeg4 = || encoder::find(codec::Id::MPEG4);
-    let h264 = || [hardware(), openh264()].into_iter().flatten().collect::<Vec<_>>();
+    let h264 = || {
+        [hardware(), openh264()]
+            .into_iter()
+            .flatten()
+            .collect::<Vec<_>>()
+    };
     let found: Vec<_> = match choice {
         VideoCodec::Auto if h264_allowed => {
             let mut list = h264();

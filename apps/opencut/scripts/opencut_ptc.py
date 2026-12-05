@@ -18,7 +18,7 @@ before anything is voiced.
 
 Environment: QBANK_URL (default http://127.0.0.1:8765), TEXTTS_URL (default
 http://127.0.0.1:8000), OPENCUT_BIN (default `opencut` on PATH, else
-target/release|debug/opencut under the repo).
+target/release|debug/opencut at the cargo workspace root).
 
 Examples:
   python scripts/opencut_ptc.py check
@@ -49,6 +49,8 @@ import lesson_qc  # noqa: E402  same folder: reading dictionary, word candidates
 from lesson_qc import _izumi  # noqa: E402  izumi_client, imported the same way lesson_qc does
 
 REPO = Path(__file__).resolve().parent.parent
+# Cargo workspace gốc (Chặng 5 · 5.1): target/ nằm ở gốc repo, không còn trong apps/opencut.
+CARGO_ROOT = REPO.parents[1]
 QBANK_URL = os.environ.get("QBANK_URL", "http://127.0.0.1:8765").rstrip("/")
 TEXTTS_URL = (_izumi.env("TEXTTS_URL") or "http://127.0.0.1:8000").rstrip("/")
 IMEJI_URL = os.environ.get("IMEJI_URL", "http://127.0.0.1:8001").rstrip("/")
@@ -651,7 +653,7 @@ def find_opencut() -> str:
         return on_path
     for profile in ("release", "debug"):
         for name in ("opencut.exe", "opencut"):
-            candidate = REPO / "target" / profile / name
+            candidate = CARGO_ROOT / "target" / profile / name
             if candidate.exists():
                 return str(candidate)
     raise PtcError("opencut not found: build it (`cargo build -p opencut-cli`) or set OPENCUT_BIN")

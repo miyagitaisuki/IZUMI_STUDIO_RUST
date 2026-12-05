@@ -278,7 +278,9 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 | 4 | 4.6 PR 1 (`izumi build` dựng `visuals.toml` qua bước native `vislib_toml`; gate `visuals_toml::check`; log `_logs/vislib_toml.log`) | Đang làm (Draft PR) | `30e3836` | Chọn nguồn bằng `--visuals auto\|make\|toml`; có cả hai file thì lỗi. 5 bài thật do Nagi soạn sau khi merge; log bật mặc định tới khi nghiệm thu. |
 | 4 | 4.6 PR 2 (tài liệu và gói Drive: `video-pipeline.md` và `SKILL-CODER.md` ưu tiên `visuals.toml` cho bài mới; `VISUALS-TOML-MAU.md` vào `01_QUY-TAC/`; mẫu `biz-mail-ch4-2/visuals.toml` vào `03_MAU-CODER/`) | Đang làm (Draft PR) | `58d93da` | Chưa chạy `upload_pack.ps1`; chờ PR xanh và merge rồi mới đồng bộ Drive. |
 | — | Skill Remotion cho vai Coder (ngoài lộ trình Rust) | Đang làm (Draft PR) | `a4e4a0c` | Đồng bộ skill Remotion 4.0.548, thêm `remotion-coder.md`, con trỏ trong `video-pipeline.md`, `build_pack.ps1` và gói Drive. Chờ CI xanh và merge rồi mới `upload_pack.ps1 -Update`. |
-| 5–8 | | Chưa bắt đầu | | |
+| 5 | 5.1 (gộp workspace Rust: `apps/opencut/apps/cli` và `crates/{media,project,render}` vào `Cargo.toml` gốc, một `Cargo.lock`, một config FFmpeg ở gốc, `target/` ở gốc, `opencut-*` trong `check_rust_arch.py`) | Đang làm (Draft PR) | — | Edition 2024 khai báo riêng 4 crate OpenCut; izumi giữ 2021; resolver 3; toolchain 1.98.1 (`.prototools` đồng bộ). Job Windows loại `opencut-media/render/cli` vì cần FFmpeg; job Linux `opencut-rust` build FFmpeg đúng bản ghim từ mã nguồn (prebuilt trên release trả 404). Chưa chạy được job Linux trên máy này. |
+| 5 | 5.2–5.6 | Chưa bắt đầu | | |
+| 6–8 | | Chưa bắt đầu | | |
 
 ## Báo cáo tiến độ — 2026-12-05 — Claude Code
 **Chặng / mục:** Chặng 4 · 4.2

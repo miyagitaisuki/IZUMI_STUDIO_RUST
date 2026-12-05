@@ -1,5 +1,5 @@
 [workspace]
-resolver = "2"
+resolver = "3"
 members = [
     "crates/izumi-cli",
     "crates/izumi-db",
@@ -10,6 +10,11 @@ members = [
     "crates/izumi-pipeline",
     "crates/izumi-sync",
     "crates/izumi-vislib",
+    # OpenCut (Chặng 5 · 5.1). Edition 2024 khai báo riêng từng crate; workspace giữ 2021 cho izumi-*.
+    "apps/opencut/apps/cli",
+    "apps/opencut/crates/media",
+    "apps/opencut/crates/project",
+    "apps/opencut/crates/render",
 ]
 exclude = ["apps/izumi-ui/src-tauri"]
 
@@ -48,3 +53,6 @@ toml_edit = "0.25"
 ts-rs = "10"
 uuid = { version = "1", features = ["v4", "serde"] }
 walkdir = "2"
+opencut-media = { path = "apps/opencut/crates/media", version = "0.1.0" }
+opencut-project = { path = "apps/opencut/crates/project", version = "0.1.0" }
+opencut-render = { path = "apps/opencut/crates/render", version = "0.1.0" }

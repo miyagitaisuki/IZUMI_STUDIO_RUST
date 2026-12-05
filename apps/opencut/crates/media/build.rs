@@ -7,13 +7,13 @@ use std::{env, path::PathBuf};
 fn main() {
     println!("cargo:rerun-if-env-changed=FFMPEG_DIR");
     let Some(dir) = env::var_os("FFMPEG_DIR").map(PathBuf::from) else {
-        panic!("FFMPEG_DIR is not set: build from the repository so .cargo/config.toml applies");
+        fail("FFMPEG_DIR is not set: build from the repository so .cargo/config.toml applies");
     };
     if !dir.join("include").is_dir() {
-        panic!(
-            "no FFmpeg build at {}: run `moon run media:setup` (or `bun run crates/media/setup/setup.ts`) first",
+        fail(&format!(
+            "no FFmpeg build at {}: run `moon run media:setup` (or `bun run apps/opencut/crates/media/setup/setup.ts`) first",
             dir.display()
-        );
+        ));
     }
     // Shared libraries: lib/ everywhere, except Windows DLLs, which live in bin/.
     let lib_dir = if env::var("CARGO_CFG_WINDOWS").is_ok() {
@@ -39,6 +39,13 @@ fn main() {
     if env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("linux") {
         println!("cargo:rustc-link-arg=-Wl,--disable-new-dtags");
     }
+}
+
+/// Stops the build with a message. A build script is not production code, so
+/// this exits instead of panicking, which the workspace guardrail forbids.
+fn fail(message: &str) -> ! {
+    eprintln!("error: {message}");
+    std::process::exit(1);
 }
 
 /// OUT_DIR is target/<profile>/build/<crate>-<hash>/out: three folders up

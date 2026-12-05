@@ -312,8 +312,9 @@ impl OpenCut {
     ) -> Result<CallToolResult, ErrorData> {
         respond(json(
             blocking(move || {
-                let job = crate::jobs_client::request("GET", &format!("/jobs/{}", params.job_id), None)
-                    .map_err(failure)?;
+                let job =
+                    crate::jobs_client::request("GET", &format!("/jobs/{}", params.job_id), None)
+                        .map_err(failure)?;
                 Ok::<_, Failure>(job_summary(&job))
             })
             .await,
@@ -378,7 +379,11 @@ impl OpenCut {
 fn run_qc(params: QcParams) -> Result<serde_json::Value, Failure> {
     let repo = std::env::var_os("OPENCUT_REPO")
         .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..").join(".."));
+        .unwrap_or_else(|| {
+            PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+                .join("..")
+                .join("..")
+        });
     let python = std::env::var("OPENCUT_PYTHON").unwrap_or_else(|_| "python".into());
     let mut command = std::process::Command::new(&python);
     command

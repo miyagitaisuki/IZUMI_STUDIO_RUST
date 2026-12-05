@@ -105,8 +105,8 @@ pub(crate) fn collect(source: &Path) -> Result<Vec<Item>> {
             .collect());
     }
 
-    let text = std::fs::read_to_string(source)
-        .with_context(|| format!("reading {}", source.display()))?;
+    let text =
+        std::fs::read_to_string(source).with_context(|| format!("reading {}", source.display()))?;
     let manifest: Manifest =
         serde_json::from_str(&text).with_context(|| format!("parsing {}", source.display()))?;
     let entries = match manifest {
@@ -218,7 +218,11 @@ pub(crate) fn run(items: Vec<Item>, options: &Options) -> BatchReport {
                         stop.store(true, Ordering::SeqCst);
                     }
                     let n = finished.fetch_add(1, Ordering::SeqCst) + 1;
-                    eprintln!("[{n}/{total}] {} {}", report.status, report.project.display());
+                    eprintln!(
+                        "[{n}/{total}] {} {}",
+                        report.status,
+                        report.project.display()
+                    );
                     slots.lock().expect("batch results lock")[index] = Some(report);
                 }
             });
@@ -267,7 +271,10 @@ mod tests {
 
         let wrapped = dir.join("wrapped.json");
         std::fs::write(&wrapped, r#"{"projects": ["c.project.json"]}"#).unwrap();
-        assert_eq!(collect(&wrapped).unwrap()[0].project, dir.join("c.project.json"));
+        assert_eq!(
+            collect(&wrapped).unwrap()[0].project,
+            dir.join("c.project.json")
+        );
         std::fs::remove_dir_all(&dir).ok();
     }
 
@@ -275,13 +282,24 @@ mod tests {
     fn folder_collects_only_project_files_sorted() {
         let dir = std::env::temp_dir().join(format!("opencut-batch-dir-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
-        for name in ["b.project.json", "a.project.json", "a.markers.json", "notes.txt"] {
+        for name in [
+            "b.project.json",
+            "a.project.json",
+            "a.markers.json",
+            "notes.txt",
+        ] {
             std::fs::write(dir.join(name), "{}").unwrap();
         }
         let items = collect(&dir).unwrap();
         let names: Vec<_> = items
             .iter()
-            .map(|i| i.project.file_name().unwrap().to_string_lossy().into_owned())
+            .map(|i| {
+                i.project
+                    .file_name()
+                    .unwrap()
+                    .to_string_lossy()
+                    .into_owned()
+            })
             .collect();
         assert_eq!(names, ["a.project.json", "b.project.json"]);
         std::fs::remove_dir_all(&dir).ok();

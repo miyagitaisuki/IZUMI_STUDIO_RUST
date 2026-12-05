@@ -51,7 +51,7 @@ pub fn h264_enabled() -> bool {
     settings_path()
         .and_then(|path| std::fs::read(path).ok())
         .and_then(|bytes| serde_json::from_slice::<Settings>(&bytes).ok())
-        .map_or(true, |settings| settings.h264)
+        .is_none_or(|settings| settings.h264)
 }
 
 /// Turns H.264 encoding on or off for every OpenCut program, and keeps it so.

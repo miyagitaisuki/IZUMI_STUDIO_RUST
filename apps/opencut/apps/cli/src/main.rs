@@ -31,6 +31,10 @@ enum Switch {
 }
 
 #[derive(Subcommand)]
+#[expect(
+    clippy::large_enum_variant,
+    reason = "clap subcommand enum, built once per process from argv"
+)]
 enum Command {
     /// Print a file's container, duration and streams as JSON.
     Probe { file: PathBuf },

@@ -12,8 +12,6 @@ tasks:
     inputs:
       - 'src/**/*'
       - 'Cargo.toml'
-      - '/Cargo.toml'
-      - '/Cargo.lock'
 
   test:
     command: 'cargo test -p opencut-render'
@@ -22,5 +20,3 @@ tasks:
       - 'src/**/*'
       - 'tests/**/*'
       - 'Cargo.toml'
-      - '/Cargo.toml'
-      - '/Cargo.lock'
