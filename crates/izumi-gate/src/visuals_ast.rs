@@ -555,3 +555,155 @@ mod p1_guardrail_tests {
         assert!(codes("x = \"hello\"+\"world\"\n").is_empty());
     }
 }
+
+/// Bộ quét lời gọi (độ phủ) bằng AST, bỏ qua nhánh chết có điều kiện hằng (P1 #10).
+/// `None` khi lỗi cú pháp. Đếm giống `coverage.rs` (tên gọi, số cảnh, custom_scene), nhưng không đếm
+/// lời gọi trong thân `if False:`, `if 0:`, `while False:`, hoặc nhánh `else` của `if True:`.
+pub fn call_scan(source: &str) -> Option<crate::coverage::CallScan> {
+    let parsed = parse_module(source).ok()?;
+    let mut scanner = CallScanner {
+        scan: crate::coverage::CallScan::default(),
+    };
+    for stmt in &parsed.syntax().body {
+        scanner.visit_stmt(stmt);
+    }
+    Some(scanner.scan)
+}
+
+/// Giá trị đúng/sai của điều kiện hằng; `None` nếu không tính được (biến, biểu thức phức tạp).
+fn const_truth(expr: &Expr) -> Option<bool> {
+    match expr {
+        Expr::BooleanLiteral(b) => Some(b.value),
+        Expr::NoneLiteral(_) => Some(false),
+        Expr::NumberLiteral(_) => const_num(expr).map(|v| v != 0.0),
+        _ => None,
+    }
+}
+
+struct CallScanner {
+    scan: crate::coverage::CallScan,
+}
+
+impl CallScanner {
+    fn visit_body(&mut self, body: &[ruff_python_ast::Stmt]) {
+        for stmt in body {
+            self.visit_stmt(stmt);
+        }
+    }
+}
+
+impl<'a> Visitor<'a> for CallScanner {
+    fn visit_stmt(&mut self, stmt: &'a ruff_python_ast::Stmt) {
+        use ruff_python_ast::Stmt;
+        match stmt {
+            Stmt::If(node) => {
+                // Chuỗi if/elif/else: nhánh sau một nhánh đúng hằng thì là nhánh chết.
+                self.visit_expr(&node.test);
+                let mut dead = false;
+                let truth = const_truth(&node.test);
+                if truth != Some(false) {
+                    self.visit_body(&node.body);
+                }
+                if truth == Some(true) {
+                    dead = true;
+                }
+                for clause in &node.elif_else_clauses {
+                    if let Some(test) = &clause.test {
+                        self.visit_expr(test);
+                    }
+                    if dead {
+                        continue;
+                    }
+                    let clause_truth = clause.test.as_ref().and_then(const_truth);
+                    let is_else = clause.test.is_none();
+                    if clause.test.is_some() && clause_truth == Some(false) {
+                        continue;
+                    }
+                    self.visit_body(&clause.body);
+                    if is_else || clause_truth == Some(true) {
+                        dead = true;
+                    }
+                }
+            }
+            Stmt::While(node) => {
+                self.visit_expr(&node.test);
+                if const_truth(&node.test) != Some(false) {
+                    self.visit_body(&node.body);
+                }
+                self.visit_body(&node.orelse);
+            }
+            _ => visitor::walk_stmt(self, stmt),
+        }
+    }
+
+    fn visit_expr(&mut self, expr: &'a Expr) {
+        if let Expr::Call(call) = expr {
+            let name = call_name(&call.func);
+            if !name.is_empty() {
+                self.scan.called.insert(name.to_string());
+            }
+            if matches!(call.func.as_ref(), Expr::Attribute(_)) {
+                if SCENE_BUILDERS_FOR_SCAN.contains(&name) {
+                    self.scan.scene_calls += 1;
+                }
+                if name == "custom_scene" {
+                    self.scan.custom_scene_calls += 1;
+                }
+            }
+        }
+        visitor::walk_expr(self, expr);
+    }
+}
+
+/// Cùng danh sách với `coverage::SCENE_BUILDERS` (Python `_SCENE_BUILDER_METHODS`).
+const SCENE_BUILDERS_FOR_SCAN: &[&str] = &["vn", "conv", "practice", "dialogue", "custom_scene"];
+
+#[cfg(test)]
+mod dead_branch_scan_tests {
+    use super::*;
+
+    fn scan(src: &str) -> crate::coverage::CallScan {
+        call_scan(src).expect("cú pháp hợp lệ")
+    }
+
+    /// P1 #10: `if False:` là nhánh chết, lời gọi bên trong không được tính độ phủ.
+    #[test]
+    fn if_false_body_is_not_counted() {
+        let s = scan("if False:\n    L.vn()\n");
+        assert_eq!(s.scene_calls, 0);
+        assert!(!s.called.contains("vn"));
+    }
+
+    #[test]
+    fn if_zero_body_is_not_counted() {
+        assert_eq!(scan("if 0:\n    L.conv()\n").scene_calls, 0);
+    }
+
+    #[test]
+    fn else_of_if_true_is_dead() {
+        let s = scan("if True:\n    L.vn()\nelse:\n    L.conv()\n");
+        assert_eq!(s.scene_calls, 1, "chỉ nhánh True đếm");
+        assert!(!s.called.contains("conv"));
+    }
+
+    #[test]
+    fn while_false_body_is_dead() {
+        assert_eq!(scan("while False:\n    L.practice()\n").scene_calls, 0);
+    }
+
+    /// Điều kiện không tính được (biến) thì cả hai nhánh vẫn được đếm, không đoán.
+    #[test]
+    fn unknown_condition_counts_both_branches() {
+        let s = scan("if flag:\n    L.vn()\nelse:\n    L.conv()\n");
+        assert_eq!(s.scene_calls, 2);
+    }
+
+    /// Ca cũ không đổi: lời gọi bình thường vẫn đếm đúng.
+    #[test]
+    fn normal_calls_still_counted() {
+        let s = scan("L.vn()\nL.custom_scene()\nhelper()\n");
+        assert_eq!(s.scene_calls, 2);
+        assert_eq!(s.custom_scene_calls, 1);
+        assert!(s.called.contains("helper"));
+    }
+}
