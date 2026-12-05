@@ -1,0 +1,287 @@
+{
+ "generator": "tools/gen_vislib_core_golden.py",
+ "source_sha256": {
+  "presets.py": "65ad0530ba5fea5e3bab96596fbb0579243efd8623bc43c6f00a00f6a6c10eee",
+  "profiles.py": "7acac2467fc2813d375eacecfe8e02d82c058fd34e20c6028d35f90ff7dd31ab",
+  "guardrails.py": "f65ebfc309d3fd3b2afea6ab37b169ed756948a55f073f10f42908fd5416c9f0",
+  "timelock.py": "ff4332e6032d26e9523864a106278fb2dc2919cfed42703381703e3be6b88765",
+  "boards.py": "709ddb8fc6f2eb3f94f85bf9b82f5afe5acaa495aa4f23e709fcc69fdab1b381",
+  "effects_menu.py": "f59e316beb17744c0239ebdfd26905a457c9b47af623de503246992d7c735836",
+  "asset_index.py": "8d42346f16733ff331b3fa490c32270d04956dce19bfae58bfb60c126f3419ed"
+ },
+ "seed": 4303,
+ "module": "timepoint",
+ "cases": [
+  {
+   "id": "basic",
+   "fn": "to_dict",
+   "args": [
+    {
+     "$timepoint": {
+      "utterance_id": "u04",
+      "cue": 3,
+      "abs_s": 12.3456
+     }
+    }
+   ],
+   "ok": {
+    "utterance_id": "u04",
+    "cue": 3,
+    "abs_s": 12.346
+   }
+  },
+  {
+   "id": "full",
+   "fn": "to_dict",
+   "args": [
+    {
+     "$timepoint": {
+      "utterance_id": "u04",
+      "cue": 3,
+      "abs_s": 12.3456,
+      "offset_s": 0.25,
+      "word_id": "w2",
+      "word_text": "日本",
+      "resolved": false
+     }
+    }
+   ],
+   "ok": {
+    "utterance_id": "u04",
+    "cue": 3,
+    "abs_s": 12.346,
+    "offset_s": 0.25,
+    "word": "w2",
+    "word_text": "日本",
+    "resolved": false
+   }
+  },
+  {
+   "id": "scene_start",
+   "fn": "to_dict",
+   "args": [
+    {
+     "$timepoint": {
+      "utterance_id": "u01",
+      "cue": 0,
+      "abs_s": 5.0
+     }
+    }
+   ],
+   "kwargs": {
+    "scene_start_s": 2.0004
+   },
+   "ok": {
+    "utterance_id": "u01",
+    "cue": 0,
+    "abs_s": 5.0,
+    "at_s": 3.0
+   }
+  },
+  {
+   "id": "scene_start_after",
+   "fn": "to_dict",
+   "args": [
+    {
+     "$timepoint": {
+      "utterance_id": "u01",
+      "cue": 0,
+      "abs_s": 5.0
+     }
+    }
+   ],
+   "kwargs": {
+    "scene_start_s": 9.5
+   },
+   "ok": {
+    "utterance_id": "u01",
+    "cue": 0,
+    "abs_s": 5.0,
+    "at_s": 0.0
+   }
+  },
+  {
+   "id": "scene_start_int",
+   "fn": "to_dict",
+   "args": [
+    {
+     "$timepoint": {
+      "utterance_id": "u01",
+      "cue": 0,
+      "abs_s": 7
+     }
+    }
+   ],
+   "kwargs": {
+    "scene_start_s": 3
+   },
+   "ok": {
+    "utterance_id": "u01",
+    "cue": 0,
+    "abs_s": 7.0,
+    "at_s": 4.0
+   }
+  },
+  {
+   "id": "scene_start_zero",
+   "fn": "to_dict",
+   "args": [
+    {
+     "$timepoint": {
+      "utterance_id": "u01",
+      "cue": 0,
+      "abs_s": 0.0
+     }
+    }
+   ],
+   "kwargs": {
+    "scene_start_s": 0.0
+   },
+   "ok": {
+    "utterance_id": "u01",
+    "cue": 0,
+    "abs_s": 0.0,
+    "at_s": 0.0
+   }
+  },
+  {
+   "id": "empty_word",
+   "fn": "to_dict",
+   "args": [
+    {
+     "$timepoint": {
+      "utterance_id": "",
+      "cue": -1,
+      "abs_s": 0.0005,
+      "offset_s": 0.0,
+      "word_id": "",
+      "word_text": ""
+     }
+    }
+   ],
+   "ok": {
+    "utterance_id": "",
+    "cue": -1,
+    "abs_s": 0.001
+   }
+  },
+  {
+   "id": "tiny_offset",
+   "fn": "to_dict",
+   "args": [
+    {
+     "$timepoint": {
+      "utterance_id": "u02",
+      "cue": 1,
+      "abs_s": 1.0005,
+      "offset_s": 0.0004
+     }
+    }
+   ],
+   "ok": {
+    "utterance_id": "u02",
+    "cue": 1,
+    "abs_s": 1.0,
+    "offset_s": 0.0
+   }
+  },
+  {
+   "id": "negative_offset",
+   "fn": "to_dict",
+   "args": [
+    {
+     "$timepoint": {
+      "utterance_id": "u02",
+      "cue": 1,
+      "abs_s": 2.675,
+      "offset_s": -0.0015
+     }
+    }
+   ],
+   "ok": {
+    "utterance_id": "u02",
+    "cue": 1,
+    "abs_s": 2.675,
+    "offset_s": -0.002
+   }
+  },
+  {
+   "id": "big",
+   "fn": "to_dict",
+   "args": [
+    {
+     "$timepoint": {
+      "utterance_id": "u99",
+      "cue": 1000000,
+      "abs_s": 123456.789012
+     }
+    }
+   ],
+   "ok": {
+    "utterance_id": "u99",
+    "cue": 1000000,
+    "abs_s": 123456.789
+   }
+  },
+  {
+   "id": "rel_before",
+   "fn": "relative_to",
+   "args": [
+    {
+     "$timepoint": {
+      "utterance_id": "u01",
+      "cue": 0,
+      "abs_s": 1.5
+     }
+    },
+    3.0
+   ],
+   "ok": 0.0
+  },
+  {
+   "id": "rel_after",
+   "fn": "relative_to",
+   "args": [
+    {
+     "$timepoint": {
+      "utterance_id": "u01",
+      "cue": 0,
+      "abs_s": 10.12345
+     }
+    },
+    0.1
+   ],
+   "ok": 10.023
+  },
+  {
+   "id": "rel_equal",
+   "fn": "relative_to",
+   "args": [
+    {
+     "$timepoint": {
+      "utterance_id": "u01",
+      "cue": 0,
+      "abs_s": 3.3
+     }
+    },
+    3.3
+   ],
+   "ok": 0.0
+  },
+  {
+   "id": "rel_half",
+   "fn": "relative_to",
+   "args": [
+    {
+     "$timepoint": {
+      "utterance_id": "u01",
+      "cue": 0,
+      "abs_s": 1.0025
+     }
+    },
+    0
+   ],
+   "ok": 1.002
+  }
+ ]
+}

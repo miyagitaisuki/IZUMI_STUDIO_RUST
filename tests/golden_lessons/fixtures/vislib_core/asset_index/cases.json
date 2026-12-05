@@ -1,0 +1,17 @@
+[
+ {"id": "group_background", "fn": "scan_group", "args": ["$TREE/apps/opencut/apps/intro/public/scenes/background", {"$tuple": [".webp", ".png", ".jpg", ".jpeg", ".svg"]}]},
+ {"id": "group_illustrations_pruned", "fn": "scan_group", "args": ["$TREE/apps/opencut/apps/intro/public/illustrations", {"$tuple": [".webp", ".png", ".jpg", ".jpeg", ".svg"]}]},
+ {"id": "group_anime", "fn": "scan_group", "args": ["$TREE/apps/opencut/apps/intro/public/illustrations/anime_bg_sd15_v1", {"$tuple": [".webp", ".png", ".jpg", ".jpeg", ".svg"]}]},
+ {"id": "group_video", "fn": "scan_group", "args": ["$TREE/apps/opencut/apps/intro/public/video", {"$tuple": [".mp4", ".webm"]}]},
+ {"id": "group_video_webm_first", "fn": "scan_group", "args": ["$TREE/apps/opencut/apps/intro/public/video", {"$tuple": [".webm", ".mp4"]}]},
+ {"id": "group_outro_missing", "fn": "scan_group", "args": ["$TREE/apps/opencut/apps/intro/public/scenes/outro", {"$tuple": [".mp4"]}]},
+ {"id": "group_missing_root", "fn": "scan_group", "args": ["$MISSING", {"$tuple": [".webp", ".png", ".jpg", ".jpeg", ".svg"]}]},
+ {"id": "group_no_ext", "fn": "scan_group", "args": ["$TREE/apps/opencut/apps/intro/public/scenes/background", {"$tuple": []}]},
+ {"id": "group_file_as_root", "fn": "scan_group", "args": ["$TREE/apps/opencut/apps/intro/public/cast/hana.png", {"$tuple": [".webp", ".png", ".jpg", ".jpeg", ".svg"]}]},
+ {"id": "scan", "fn": "scan"},
+ {"id": "newest_default", "fn": "newest_of_scan"},
+ {"id": "newest_3", "fn": "newest_of_scan", "args": [3]},
+ {"id": "newest_0", "fn": "newest_of_scan", "args": [0]},
+ {"id": "newest_all", "fn": "newest_of_scan", "args": [100]},
+ {"id": "markdown", "fn": "markdown"}
+]

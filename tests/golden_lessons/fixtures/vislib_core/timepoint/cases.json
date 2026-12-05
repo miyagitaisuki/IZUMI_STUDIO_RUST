@@ -1,0 +1,16 @@
+[
+ {"id": "basic", "fn": "to_dict", "args": [{"$timepoint": {"utterance_id": "u04", "cue": 3, "abs_s": 12.3456}}]},
+ {"id": "full", "fn": "to_dict", "args": [{"$timepoint": {"utterance_id": "u04", "cue": 3, "abs_s": 12.3456, "offset_s": 0.25, "word_id": "w2", "word_text": "日本", "resolved": false}}]},
+ {"id": "scene_start", "fn": "to_dict", "args": [{"$timepoint": {"utterance_id": "u01", "cue": 0, "abs_s": 5.0}}], "kwargs": {"scene_start_s": 2.0004}},
+ {"id": "scene_start_after", "fn": "to_dict", "args": [{"$timepoint": {"utterance_id": "u01", "cue": 0, "abs_s": 5.0}}], "kwargs": {"scene_start_s": 9.5}},
+ {"id": "scene_start_int", "fn": "to_dict", "args": [{"$timepoint": {"utterance_id": "u01", "cue": 0, "abs_s": 7}}], "kwargs": {"scene_start_s": 3}},
+ {"id": "scene_start_zero", "fn": "to_dict", "args": [{"$timepoint": {"utterance_id": "u01", "cue": 0, "abs_s": 0.0}}], "kwargs": {"scene_start_s": 0.0}},
+ {"id": "empty_word", "fn": "to_dict", "args": [{"$timepoint": {"utterance_id": "", "cue": -1, "abs_s": 0.0005, "offset_s": 0.0, "word_id": "", "word_text": ""}}]},
+ {"id": "tiny_offset", "fn": "to_dict", "args": [{"$timepoint": {"utterance_id": "u02", "cue": 1, "abs_s": 1.0005, "offset_s": 0.0004}}]},
+ {"id": "negative_offset", "fn": "to_dict", "args": [{"$timepoint": {"utterance_id": "u02", "cue": 1, "abs_s": 2.675, "offset_s": -0.0015}}]},
+ {"id": "big", "fn": "to_dict", "args": [{"$timepoint": {"utterance_id": "u99", "cue": 1000000, "abs_s": 123456.789012}}]},
+ {"id": "rel_before", "fn": "relative_to", "args": [{"$timepoint": {"utterance_id": "u01", "cue": 0, "abs_s": 1.5}}, 3.0]},
+ {"id": "rel_after", "fn": "relative_to", "args": [{"$timepoint": {"utterance_id": "u01", "cue": 0, "abs_s": 10.12345}}, 0.1]},
+ {"id": "rel_equal", "fn": "relative_to", "args": [{"$timepoint": {"utterance_id": "u01", "cue": 0, "abs_s": 3.3}}, 3.3]},
+ {"id": "rel_half", "fn": "relative_to", "args": [{"$timepoint": {"utterance_id": "u01", "cue": 0, "abs_s": 1.0025}}, 0]}
+]

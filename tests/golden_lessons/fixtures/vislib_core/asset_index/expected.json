@@ -1,0 +1,540 @@
+{
+ "generator": "tools/gen_vislib_core_golden.py",
+ "source_sha256": {
+  "presets.py": "65ad0530ba5fea5e3bab96596fbb0579243efd8623bc43c6f00a00f6a6c10eee",
+  "profiles.py": "7acac2467fc2813d375eacecfe8e02d82c058fd34e20c6028d35f90ff7dd31ab",
+  "guardrails.py": "f65ebfc309d3fd3b2afea6ab37b169ed756948a55f073f10f42908fd5416c9f0",
+  "timelock.py": "ff4332e6032d26e9523864a106278fb2dc2919cfed42703381703e3be6b88765",
+  "boards.py": "709ddb8fc6f2eb3f94f85bf9b82f5afe5acaa495aa4f23e709fcc69fdab1b381",
+  "effects_menu.py": "f59e316beb17744c0239ebdfd26905a457c9b47af623de503246992d7c735836",
+  "asset_index.py": "8d42346f16733ff331b3fa490c32270d04956dce19bfae58bfb60c126f3419ed"
+ },
+ "seed": 4303,
+ "module": "asset_index",
+ "cases": [
+  {
+   "id": "group_background",
+   "fn": "scan_group",
+   "args": [
+    "$TREE/apps/opencut/apps/intro/public/scenes/background",
+    {
+     "$tuple": [
+      ".webp",
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".svg"
+     ]
+    }
+   ],
+   "ok": [
+    {
+     "$tuple": [
+      "a..png",
+      1700000090.0
+     ]
+    },
+    {
+     "$tuple": [
+      "classroom.webp",
+      1700000000.0
+     ]
+    },
+    {
+     "$tuple": [
+      "street.PNG",
+      1700000030.0
+     ]
+    },
+    {
+     "$tuple": [
+      "v1.2/pic.png",
+      1700000100.0
+     ]
+    },
+    {
+     "$tuple": [
+      "ảnh_nền.webp",
+      1700000050.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "group_illustrations_pruned",
+   "fn": "scan_group",
+   "args": [
+    "$TREE/apps/opencut/apps/intro/public/illustrations",
+    {
+     "$tuple": [
+      ".webp",
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".svg"
+     ]
+    }
+   ],
+   "ok": [
+    {
+     "$tuple": [
+      "anime_bg_sd15_v1/park.webp",
+      1700000110.0
+     ]
+    },
+    {
+     "$tuple": [
+      "anime_bg_sd15_v1/sub/river.png",
+      1700000120.0
+     ]
+    },
+    {
+     "$tuple": [
+      "cat.svg",
+      1700000130.0
+     ]
+    },
+    {
+     "$tuple": [
+      "foods/anime_bg_sd15_v1/deep.png",
+      1700000150.0
+     ]
+    },
+    {
+     "$tuple": [
+      "foods/sushi.webp",
+      1700000160.0
+     ]
+    },
+    {
+     "$tuple": [
+      "foods/日本.png",
+      1700000140.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "group_anime",
+   "fn": "scan_group",
+   "args": [
+    "$TREE/apps/opencut/apps/intro/public/illustrations/anime_bg_sd15_v1",
+    {
+     "$tuple": [
+      ".webp",
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".svg"
+     ]
+    }
+   ],
+   "ok": [
+    {
+     "$tuple": [
+      "park.webp",
+      1700000110.0
+     ]
+    },
+    {
+     "$tuple": [
+      "sub/river.png",
+      1700000120.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "group_video",
+   "fn": "scan_group",
+   "args": [
+    "$TREE/apps/opencut/apps/intro/public/video",
+    {
+     "$tuple": [
+      ".mp4",
+      ".webm"
+     ]
+    }
+   ],
+   "ok": [
+    {
+     "$tuple": [
+      "hook.mp4",
+      1700000190.0
+     ]
+    },
+    {
+     "$tuple": [
+      "loop/rain.mp4",
+      1700000170.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "group_video_webm_first",
+   "fn": "scan_group",
+   "args": [
+    "$TREE/apps/opencut/apps/intro/public/video",
+    {
+     "$tuple": [
+      ".webm",
+      ".mp4"
+     ]
+    }
+   ],
+   "ok": [
+    {
+     "$tuple": [
+      "hook.webm",
+      1700000180.0
+     ]
+    },
+    {
+     "$tuple": [
+      "loop/rain.mp4",
+      1700000170.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "group_outro_missing",
+   "fn": "scan_group",
+   "args": [
+    "$TREE/apps/opencut/apps/intro/public/scenes/outro",
+    {
+     "$tuple": [
+      ".mp4"
+     ]
+    }
+   ],
+   "ok": []
+  },
+  {
+   "id": "group_missing_root",
+   "fn": "scan_group",
+   "args": [
+    "$MISSING",
+    {
+     "$tuple": [
+      ".webp",
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".svg"
+     ]
+    }
+   ],
+   "ok": []
+  },
+  {
+   "id": "group_no_ext",
+   "fn": "scan_group",
+   "args": [
+    "$TREE/apps/opencut/apps/intro/public/scenes/background",
+    {
+     "$tuple": []
+    }
+   ],
+   "ok": []
+  },
+  {
+   "id": "group_file_as_root",
+   "fn": "scan_group",
+   "args": [
+    "$TREE/apps/opencut/apps/intro/public/cast/hana.png",
+    {
+     "$tuple": [
+      ".webp",
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".svg"
+     ]
+    }
+   ],
+   "ok": []
+  },
+  {
+   "id": "scan",
+   "fn": "scan",
+   "ok": [
+    {
+     "$tuple": [
+      "Ảnh nền",
+      "background=\"scenes/background/<file>\"",
+      [
+       {
+        "$tuple": [
+         "a..png",
+         1700000090.0
+        ]
+       },
+       {
+        "$tuple": [
+         "classroom.webp",
+         1700000000.0
+        ]
+       },
+       {
+        "$tuple": [
+         "street.PNG",
+         1700000030.0
+        ]
+       },
+       {
+        "$tuple": [
+         "v1.2/pic.png",
+         1700000100.0
+        ]
+       },
+       {
+        "$tuple": [
+         "ảnh_nền.webp",
+         1700000050.0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "$tuple": [
+      "Ảnh nền anime (SD)",
+      "background=\"illustrations/anime_bg_sd15_v1/<file>\"",
+      [
+       {
+        "$tuple": [
+         "park.webp",
+         1700000110.0
+        ]
+       },
+       {
+        "$tuple": [
+         "sub/river.png",
+         1700000120.0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "$tuple": [
+      "B-roll / loop / hook",
+      "background=\"video/<đường dẫn>\"",
+      [
+       {
+        "$tuple": [
+         "hook.mp4",
+         1700000190.0
+        ]
+       },
+       {
+        "$tuple": [
+         "loop/rain.mp4",
+         1700000170.0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "$tuple": [
+      "Video intro",
+      "video_bg=\"scenes/intro/<file>\"",
+      [
+       {
+        "$tuple": [
+         "logo.mp4",
+         1700000200.0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "$tuple": [
+      "Video outro",
+      "video_bg=\"scenes/outro/<file>\"",
+      []
+     ]
+    },
+    {
+     "$tuple": [
+      "Nhân vật Izumi (trang phục/pose)",
+      "outfit=\"<thư mục>\", sprite=\"<pose>.png\" (bỏ tiền tố O01_)",
+      [
+       {
+        "$tuple": [
+         "izumi_school/O01_neutral.png",
+         1700000220.0
+        ]
+       },
+       {
+        "$tuple": [
+         "izumi_teacher/O01_smile.webp",
+         1700000210.0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "$tuple": [
+      "Nhân vật phụ",
+      "sprite=\"cast/<đường dẫn>\"",
+      [
+       {
+        "$tuple": [
+         "fumi/happy.png",
+         1700000230.0
+        ]
+       },
+       {
+        "$tuple": [
+         "hana.png",
+         1700000230.0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "$tuple": [
+      "Minh họa khác",
+      "\"illustrations/<đường dẫn>\"",
+      [
+       {
+        "$tuple": [
+         "cat.svg",
+         1700000130.0
+        ]
+       },
+       {
+        "$tuple": [
+         "foods/sushi.webp",
+         1700000160.0
+        ]
+       },
+       {
+        "$tuple": [
+         "foods/日本.png",
+         1700000140.0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "$tuple": [
+      "Nhạc nền",
+      "\"bgm\": \"<mood hoặc tên file>\" trong storyboard.json (chỉ lyria_*)",
+      [
+       {
+        "$tuple": [
+         "lyria_calm.mp3",
+         1700000240.0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "$tuple": [
+      "Đồ vật 3D",
+      "props trong blender_shots/*.json (đường dẫn file)",
+      [
+       {
+        "$tuple": [
+         "chair.gltf",
+         1700000290.0
+        ]
+       },
+       {
+        "$tuple": [
+         "desk.glb",
+         1700000270.0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "newest_default",
+   "fn": "newest_of_scan",
+   "ok": [
+    "Đồ vật 3D: `chair.gltf`",
+    "Đồ vật 3D: `desk.glb`",
+    "Nhạc nền: `lyria_calm.mp3`",
+    "Nhân vật phụ: `hana.png`",
+    "Nhân vật phụ: `fumi/happy.png`",
+    "Nhân vật Izumi (trang phục/pose): `izumi_school/O01_neutral.png`",
+    "Nhân vật Izumi (trang phục/pose): `izumi_teacher/O01_smile.webp`",
+    "Video intro: `logo.mp4`",
+    "B-roll / loop / hook: `hook.mp4`",
+    "B-roll / loop / hook: `loop/rain.mp4`",
+    "Minh họa khác: `foods/sushi.webp`",
+    "Minh họa khác: `foods/日本.png`",
+    "Minh họa khác: `cat.svg`",
+    "Ảnh nền anime (SD): `sub/river.png`",
+    "Ảnh nền anime (SD): `park.webp`"
+   ]
+  },
+  {
+   "id": "newest_3",
+   "fn": "newest_of_scan",
+   "args": [
+    3
+   ],
+   "ok": [
+    "Đồ vật 3D: `chair.gltf`",
+    "Đồ vật 3D: `desk.glb`",
+    "Nhạc nền: `lyria_calm.mp3`"
+   ]
+  },
+  {
+   "id": "newest_0",
+   "fn": "newest_of_scan",
+   "args": [
+    0
+   ],
+   "ok": []
+  },
+  {
+   "id": "newest_all",
+   "fn": "newest_of_scan",
+   "args": [
+    100
+   ],
+   "ok": [
+    "Đồ vật 3D: `chair.gltf`",
+    "Đồ vật 3D: `desk.glb`",
+    "Nhạc nền: `lyria_calm.mp3`",
+    "Nhân vật phụ: `hana.png`",
+    "Nhân vật phụ: `fumi/happy.png`",
+    "Nhân vật Izumi (trang phục/pose): `izumi_school/O01_neutral.png`",
+    "Nhân vật Izumi (trang phục/pose): `izumi_teacher/O01_smile.webp`",
+    "Video intro: `logo.mp4`",
+    "B-roll / loop / hook: `hook.mp4`",
+    "B-roll / loop / hook: `loop/rain.mp4`",
+    "Minh họa khác: `foods/sushi.webp`",
+    "Minh họa khác: `foods/日本.png`",
+    "Minh họa khác: `cat.svg`",
+    "Ảnh nền anime (SD): `sub/river.png`",
+    "Ảnh nền anime (SD): `park.webp`",
+    "Ảnh nền: `v1.2/pic.png`",
+    "Ảnh nền: `a..png`",
+    "Ảnh nền: `ảnh_nền.webp`",
+    "Ảnh nền: `street.PNG`",
+    "Ảnh nền: `classroom.webp`"
+   ]
+  },
+  {
+   "id": "markdown",
+   "fn": "markdown",
+   "ok": "# Asset đang có trên máy (tự quét, không cần khai báo)\n\n## Mới thêm gần đây\n- Đồ vật 3D: `chair.gltf`\n- Đồ vật 3D: `desk.glb`\n- Nhạc nền: `lyria_calm.mp3`\n- Nhân vật phụ: `hana.png`\n- Nhân vật phụ: `fumi/happy.png`\n- Nhân vật Izumi (trang phục/pose): `izumi_school/O01_neutral.png`\n- Nhân vật Izumi (trang phục/pose): `izumi_teacher/O01_smile.webp`\n- Video intro: `logo.mp4`\n- B-roll / loop / hook: `hook.mp4`\n- B-roll / loop / hook: `loop/rain.mp4`\n- Minh họa khác: `foods/sushi.webp`\n- Minh họa khác: `foods/日本.png`\n- Minh họa khác: `cat.svg`\n- Ảnh nền anime (SD): `sub/river.png`\n- Ảnh nền anime (SD): `park.webp`\n\n## Ảnh nền (5)\nDùng: `background=\"scenes/background/<file>\"`\n- a..png, classroom.webp, street.PNG, ảnh_nền.webp\n- `v1.2/`: pic.png\n\n## Ảnh nền anime (SD) (2)\nDùng: `background=\"illustrations/anime_bg_sd15_v1/<file>\"`\n- park.webp\n- `sub/`: river.png\n\n## B-roll / loop / hook (2)\nDùng: `background=\"video/<đường dẫn>\"`\n- hook.mp4\n- `loop/`: rain.mp4\n\n## Video intro (1)\nDùng: `video_bg=\"scenes/intro/<file>\"`\n- logo.mp4\n\n## Video outro (0)\nDùng: `video_bg=\"scenes/outro/<file>\"`\n\n## Nhân vật Izumi (trang phục/pose) (2)\nDùng: `outfit=\"<thư mục>\", sprite=\"<pose>.png\" (bỏ tiền tố O01_)`\n- `izumi_school/`: O01_neutral.png\n- `izumi_teacher/`: O01_smile.webp\n\n## Nhân vật phụ (2)\nDùng: `sprite=\"cast/<đường dẫn>\"`\n- `fumi/`: happy.png\n- hana.png\n\n## Minh họa khác (3)\nDùng: `\"illustrations/<đường dẫn>\"`\n- cat.svg\n- `foods/`: sushi.webp, 日本.png\n\n## Nhạc nền (1)\nDùng: `\"bgm\": \"<mood hoặc tên file>\" trong storyboard.json (chỉ lyria_*)`\n- lyria_calm.mp3\n\n## Đồ vật 3D (2)\nDùng: `props trong blender_shots/*.json (đường dẫn file)`\n- chair.gltf, desk.glb\n"
+  }
+ ]
+}
