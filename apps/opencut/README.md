@@ -55,7 +55,7 @@ Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. 
 
 ### 2026-12-05: Luật Remotion cho Coder và đồng bộ skill Remotion 4.0.548 (`remotion-coder.md`)
 
-Thêm `.agent/rules/remotion-coder.md` (luật ghi đè render/studio của skill Remotion cho vai Coder), trỏ tới từ mục Coder của `video-pipeline.md`. Đồng bộ `.claude/skills/remotion-*` lên upstream 4.0.548 (thêm `remotion-best-practices`, `remotion-elements`; bỏ bản lồng `remotion-markup/remotion-maps`). `build_pack.ps1` chép `remotion-coder.md` vào `01_QUY-TAC`. Hash: `(hash ghi sau khi commit)`.
+Thêm `.agent/rules/remotion-coder.md` (luật ghi đè render/studio của skill Remotion cho vai Coder), trỏ tới từ mục Coder của `video-pipeline.md`. Đồng bộ `.claude/skills/remotion-*` lên upstream 4.0.548 (thêm `remotion-best-practices`, `remotion-elements`; bỏ bản lồng `remotion-markup/remotion-maps`). `build_pack.ps1` chép `remotion-coder.md` vào `01_QUY-TAC`. Hash: `a4e4a0c`.
 
 ### 2026-12-05: `scripts/vislib/guardrails.py` đọc thư mục Lottie qua `IZUMI_VISLIB_LOTTIE_DIR` (Chặng 4 · 4.3a PR 1)
 
