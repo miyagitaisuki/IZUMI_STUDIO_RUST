@@ -18,11 +18,13 @@
 //! - [`effects_menu`]: menu overlay/accent và cảnh báo hiệu ứng của storyboard (`effects_menu.py`).
 //! - [`asset_index`]: quét asset trên đĩa và `build/assets.md` (`asset_index.py`).
 //! - [`layout_solver`]: bố cục 16:9 và 9:16, đo chữ và auto-split (`layout_solver.py`, Đợt 4.3c PR 1).
+//! - [`enrichment`]: overlay, nền/sprite mặc định và SFX tự bổ sung cho cảnh (`enrichment.py`, Đợt 4.3c PR 2).
 
 pub mod asset_index;
 pub mod assets_fs;
 pub mod boards;
 pub mod effects_menu;
+pub mod enrichment;
 pub mod error;
 pub mod guardrails;
 pub mod layout_solver;

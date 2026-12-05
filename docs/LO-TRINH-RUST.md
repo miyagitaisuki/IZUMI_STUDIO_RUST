@@ -269,7 +269,8 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 | 4 | 4.3a PR 1 (`py`, `presets`, `profiles`, `guardrails`, golden `vislib_core`) | DONE (PR #42, merge `01b336d`) | `3ab37ce`, `e81d7b5` | Port nền vislib, PR 1 trong 2 PR xếp chồng (D9) |
 | 4 | 4.3a PR 2 (`timepoint`, `boards`, `effects_menu`, `asset_index`) | Đang làm (PR draft) | `3f9c49b`, `af6d038` | Golden 4 module khớp tuyệt đối Python (1700 ca). Rust chặt hơn Python ở các ca `Unsupported` (D7), golden không sinh các ca đó |
 | 4 | 4.3b (`timelock` → `izumi-vislib`, 2 PR: hàm thuần + tracker + manifest trong bộ nhớ; loader đọc file + `save`) | PR 1 xong (`e617e9c`), PR 2 xong (`4df80fa`), chờ CI và duyệt | `beece91`, `e617e9c`, `4df80fa` | Python vẫn là đường chạy thật (chỉ port). Quyết định đã duyệt: Unsupported cho NaN/Infinity, chữ số ngoài ASCII; `\s` mô phỏng đủ ``–`` |
-| 4 | 4.3c PR 1 (`layout_solver`, golden `vislib_layout` 1433 ca) | Chờ CI và duyệt merge (PR #47, Draft) | `ae48b03` | Port bố cục 16:9/9:16 khớp Python trên mọi ca không thuộc D-A/D-B. Ngoại lệ đã duyệt: drill (int/float/bool qua `py_str`), `answer` int của `practice`, bỏ qua quét `custom_props` của `custom_scene`. Còn 41 ca D-B và 3 ca D-A (đều là ca viết tay cố ý). Không còn ca D-A thật trong kho bài |
+| 4 | 4.3c PR 1 (`layout_solver`, golden `vislib_layout` 1433 ca) | Đã merge (PR #47, merge `2d8cc50`) | `ae48b03` | Port bố cục 16:9/9:16 khớp Python trên mọi ca không thuộc D-A/D-B. Ngoại lệ đã duyệt: drill (int/float/bool qua `py_str`), `answer` int của `practice`, bỏ qua quét `custom_props` của `custom_scene`. Còn 41 ca D-B và 3 ca D-A (đều là ca viết tay cố ý). Không còn ca D-A thật trong kho bài |
+| 4 | 4.3c PR 2 (`enrichment`, golden `vislib_enrichment` 1289 ca) | Đang làm (chưa push) | `cf0bf5d` | Golden sinh từ `enrichment.py` (38 ca viết tay, 591 bài thật, 660 fuzz; 72 ca D-A). Port `izumi-vislib::enrichment` khớp tuyệt đối các ca không D-A; D-A: `float()` nhận bool/chuỗi, `utterance_id` không phải chuỗi. Hết 4.3c khi PR 2 merge |
 | 5–8 | | Chưa bắt đầu | | |
 
 ## Báo cáo tiến độ — 2026-12-05 — Claude Code
@@ -320,3 +321,14 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 **Kiểm chứng:** `cargo test --workspace` (55 suite, 0 lỗi); `timelock_golden` 1745/1745 khớp Python; `cargo fmt --check`, `clippy --workspace --all-targets -D warnings`, `RUSTDOCFLAGS="-D warnings" cargo doc`, `cargo deny check` đều pass; `tools/review.ps1 -StrictUnwrap` exit 0 (unwrap = 0); `python -m ruff check .` pass; `tools/test_architecture.py` OK; `tools/gen_vislib_core_golden.py --check` OK.
 **Chưa xong / lệch (thầy đã duyệt):** (1) JSON hỏng và byte UTF-8 hỏng trả `ValueError` (Python: `JSONDecodeError`/`UnicodeDecodeError`, đều là `ValueError`); đọc file dùng UTF-8 nghiêm, không còn `from_utf8_lossy` (`decode_utf8_sig`, có unit test). (2) `save` từ chối NaN/Infinity (D7), Python ghi `NaN`. (3) Chưa chạy CI trên PR.
 **Bước tiếp theo:** (1) Khi CI PR #45 xanh toàn bộ, báo thầy duyệt Ready + merge. (2) Sau merge: chuyển sang 4.3c (`layout_solver` + enrichment) theo lộ trình.
+
+## Báo cáo tiến độ — 2026-12-05 — Claude Code (4.3c PR 2)
+**Chặng / mục:** Chặng 4 · 4.3c, PR 2 (nhánh `claude/chang4-3c-pr2`; commit golden `cf0bf5d`).
+**Đã xong:** golden `vislib_enrichment` (`tools/gen_vislib_enrichment_golden.py`, 1289 ca) và port `izumi-vislib::enrichment` (`enrich_scene`, `enrich_scenes`, `_append_sfx`, `_line_offset_s`, `_utterance_for_line`, `SFX_KINDS`); `tests/enrichment_golden.rs` (khớp tuyệt đối, kiểm `SFX_KINDS`); `tests/enrichment_props.rs` (proptest: không panic, dedupe 0.25 giây, sắp không giảm).
+**Kiểm chứng:** `cargo fmt --all -- --check` OK; `cargo clippy --workspace --all-targets -- -D warnings` OK; `cargo test --workspace` OK; `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps` OK; `cargo deny check` OK; `tools/gen_vislib_enrichment_golden.py --check` OK trên Python 3.10 và 3.15 (3.12 chờ CI); `tools/test_architecture.py` 11/11 OK; guardrail CLONE_REASON không còn cảnh báo ở `enrichment.rs`.
+**Chưa xong / lệch:**
+(1) D-A là ngoại lệ dynamic: `float()` chỉ bị từ chối khi đường chạy Python thật sự gọi nó trên bool/chuỗi; `utterance_id` không phải chuỗi bị từ chối cả đầu vào (quét tĩnh, đúng golden). Vì vậy một số đầu vào Python chạy được vẫn bị Rust từ chối.
+(2) `max(0.0, x)` với chuỗi/`None`/list ném `TypeError` (không phải D-A), theo Python; `max(0.0, False)` trả `0.0`, `max(0.0, True)` là D-A.
+(3) Golden 5.1 MB (bài thật được chạy hai lần: có và không audio). Có thể rút gọn nếu thầy thấy nặng.
+(4) `utterance_id` có chữ `0`/`false` cũng bị coi là D-A (quét đầu vào trước, không phân biệt giá trị sai).
+**Bước tiếp theo:** (1) ⚠️ Thầy duyệt golden 5.1 MB hoặc yêu cầu rút gọn. (2) ⚠️ Thầy duyệt Ready + merge PR 2 khi CI xanh toàn bộ (3.10/3.12/3.15). (3) Sau merge PR 2 đóng 4.3c; chuyển sang 4.3d theo lộ trình.

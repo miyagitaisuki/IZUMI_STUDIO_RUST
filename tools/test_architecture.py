@@ -32,6 +32,8 @@ STDLIB_EXCEPTIONS: dict[str, set[str]] = {
     "tools/gen_vislib_core_golden.py": {"scripts"},
     # Bộ sinh golden layout_solver (4.3c PR 1): cùng lý do, nhập `scripts.vislib.layout_solver` để ghi kết quả thật.
     "tools/gen_vislib_layout_golden.py": {"scripts"},
+    # Bộ sinh golden enrichment (4.3c PR 2): cùng lý do, nhập `scripts.vislib.enrichment` để ghi kết quả thật.
+    "tools/gen_vislib_enrichment_golden.py": {"scripts"},
 }
 # Tên gói Python của các dịch vụ: `apps` không import thẳng (gọi qua izumi_client / HTTP).
 SERVICE_PACKAGES = {"imeji", "textts", "ai_tools"}
