@@ -9,6 +9,7 @@ use serde::Deserialize;
 use walkdir::WalkDir;
 
 use crate::approval::{approval_violation, APPROVAL_FILE};
+use crate::coverage::coverage_violations;
 use crate::hash::{sha256_normalized, strip_bom};
 use crate::presets::load_overlay_presets;
 use crate::report::{GateMetrics, GateReport, GateViolation};
@@ -276,6 +277,22 @@ pub fn run_coder_gate(lesson_dir: &Path, strict: bool, presets_file: Option<&Pat
             None,
             msg,
             Some("Chạy lại gate Director và duyệt lại storyboard.json"),
+        ));
+    }
+
+    // Luật độ phủ storyboard (port 3_gate_coder.py): thành phần đã duyệt phải được gọi, đủ số cảnh.
+    for v in coverage_violations(lesson_dir) {
+        let code = match v.code {
+            "COVERAGE_COMPONENT" => "CODER_COVERAGE_COMPONENT",
+            _ => "CODER_COVERAGE_COUNT",
+        };
+        violations.push(GateViolation::error(
+            code,
+            Some("make_visuals.py".to_string()),
+            None,
+            None,
+            v.message,
+            Some("Dựng đủ mọi thành phần đã duyệt và đủ số cảnh theo storyboard.json"),
         ));
     }
 

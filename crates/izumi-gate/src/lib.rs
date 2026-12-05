@@ -1,5 +1,6 @@
 pub mod approval;
 pub mod coder;
+pub mod coverage;
 pub mod director;
 pub mod hash;
 pub mod jp_text;

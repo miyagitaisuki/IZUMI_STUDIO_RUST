@@ -72,6 +72,18 @@
       "codes": {
         "TIMING": 1
       }
+    },
+    "13_coverage_ignores_comment_string": {
+      "exit_code": 1,
+      "codes": {
+        "COVERAGE_COUNT": 1
+      }
+    },
+    "14_coverage_bare_call_not_attr": {
+      "exit_code": 1,
+      "codes": {
+        "COVERAGE_COUNT": 1
+      }
     }
   }
 }
