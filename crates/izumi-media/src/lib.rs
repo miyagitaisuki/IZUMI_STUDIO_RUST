@@ -5,6 +5,8 @@ use std::time::Duration;
 use thiserror::Error;
 use tokio::process::Command;
 
+pub mod qc;
+
 pub const CONTACT_SHEET_RATIOS: [f64; 6] = [0.10, 0.25, 0.45, 0.65, 0.85, 0.95];
 pub const DEFAULT_TARGET_LUFS: f64 = -16.0;
 
@@ -38,6 +40,9 @@ pub enum MediaError {
 
     #[error("failed to parse ffprobe duration: {0}")]
     ParseDuration(String),
+
+    #[error("failed to parse loudnorm measurement: {0}")]
+    ParseLoudness(String),
 }
 
 pub fn compute_contact_sheet_timestamps(duration_sec: f64) -> Result<Vec<f64>, MediaError> {
