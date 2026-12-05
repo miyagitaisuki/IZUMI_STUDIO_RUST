@@ -119,6 +119,14 @@ jobs:
         with:
           workspaces: "apps/izumi-ui/src-tauri -> target"
 
+      # Test duyệt TSX gọi cổng Coder (`bun x tsc` ở apps/opencut/apps/intro), cần node_modules
+      # của workspace như job Core (quy tắc 7: cài ở gốc repo).
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install workspace dependencies (bun, for gate tsc)
+        run: bun install --frozen-lockfile
+
       - name: Check Tauri app
         run: cargo check --manifest-path apps/izumi-ui/src-tauri/Cargo.toml
 
