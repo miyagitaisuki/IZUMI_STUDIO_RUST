@@ -32,10 +32,10 @@
     "description": "Raw furigana string inside parseRuby() call is allowed | Cập nhật: luật tsc (CODER_TSX_TSC) của gate Python bắt TS2307 (import không resolve trong tsconfig gate); đã đối chiếu: Python cho cùng lỗi."
   },
   "05_valid_py_mode_balanced": {
-    "ok": true,
-    "strict_ok": true,
+    "ok": false,
+    "strict_ok": false,
     "expected_codes": [],
-    "description": "Transitional make_visuals.py static scan: 50/50 ratio + valid overlay + matching hash"
+    "description": "Transitional make_visuals.py static scan: 50/50 ratio + valid overlay + matching hash | Cập nhật: gate Python FAIL ca này (thiếu `from scripts.vislib`, thiếu `Lesson(...)`, thiếu `L.save`; đã đối chiếu). Rust FAIL vì đếm 0 cảnh (CODER_EMPTY_SCENES); Rust chưa port các kiểm tra cấu trúc của Python nên lý do khác."
   },
   "06_valid_bom_crlf_hash": {
     "ok": true,
