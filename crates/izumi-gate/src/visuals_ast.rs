@@ -13,7 +13,7 @@ use std::sync::OnceLock;
 
 use regex::Regex;
 use ruff_python_ast::visitor::{self, Visitor};
-use ruff_python_ast::{Expr, ExprCall, ExprDict, Number, UnaryOp};
+use ruff_python_ast::{Expr, ExprCall, ExprDict, Number, Operator, UnaryOp};
 use ruff_python_parser::parse_module;
 use ruff_text_size::Ranged;
 
@@ -28,6 +28,19 @@ const FORBIDDEN_TIMING_KWARGS: &[&str] = &[
     "at_s",
     "accent_at",
 ];
+
+/// Tên tham số thời gian Rust chặn thêm so với Python (P1 #7: Python chỉ xét đúng danh sách trên).
+/// Lý do: `dur=2*60`, `ms=500` là số thời gian cứng dưới tên khác. Chỉ chặn khi giá trị tính được khác 0.
+const EXTRA_TIMING_NAMES: &[&str] = &["dur", "ms", "frames", "delay", "seconds", "secs", "millis"];
+
+fn is_timing_name(name: &str) -> bool {
+    FORBIDDEN_TIMING_KWARGS.contains(&name)
+        || EXTRA_TIMING_NAMES.contains(&name)
+        || name.ends_with("_ms")
+        || name.ends_with("_sec")
+        || name.ends_with("_secs")
+        || name.ends_with("_frames")
+}
 
 /// Một vi phạm tìm được trong `make_visuals.py`.
 #[derive(Debug, Clone, PartialEq)]
@@ -64,6 +77,9 @@ pub fn audit(source: &str) -> Result<Vec<AstFinding>, AstFinding> {
     }
     findings.extend(auditor.findings);
     findings.sort_by_key(|f| f.line);
+    // Cùng một biểu thức có thể bị thấy qua nhiều lời gọi lồng nhau: bỏ bản trùng hoàn toàn.
+    // Không gộp theo dòng, vì Python đếm mỗi vi phạm riêng (parity).
+    findings.dedup_by(|a, b| a.code == b.code && a.line == b.line && a.message == b.message);
     Ok(findings)
 }
 
@@ -95,6 +111,9 @@ impl<'a> Visitor<'a> for Auditor<'_> {
         match expr {
             Expr::Call(call) => self.check_call(call),
             Expr::Dict(dict) => self.check_dict(dict),
+            Expr::BinOp(_) | Expr::StringLiteral(_) | Expr::FString(_) => {
+                self.check_folded_director_ref(expr)
+            }
             _ => {}
         }
         visitor::walk_expr(self, expr);
@@ -111,14 +130,39 @@ impl Auditor<'_> {
         });
     }
 
+    /// `DIRECTOR_REF` trên chuỗi đã gấp: `"y-"+"tuong"` hoặc chuỗi liền nhau (P1 #8).
+    fn check_folded_director_ref(&mut self, expr: &Expr) {
+        let Some(text) = const_str(self.source, expr) else {
+            return;
+        };
+        let is_marker = |t: &str| {
+            let low = t.to_lowercase();
+            low.contains("y-tuong") || low.contains("y_tuong") || low.contains("doi-chieu")
+        };
+        // Dòng chứa mốc đã được `director_ref_findings` (theo dòng) bắt: không báo lần hai.
+        if is_marker(line_containing(
+            self.source,
+            u32::from(expr.range().start()),
+        )) {
+            return;
+        }
+        if is_marker(&text) {
+            self.push(
+                "CODER_DIRECTOR_REF",
+                u32::from(expr.range().start()),
+                "tham chiếu file director-only (y-tuong/doi-chieu) ghép từ chuỗi; coder chỉ dựng theo storyboard.json + build/filtered_api_docs.md".to_string(),
+            );
+        }
+    }
+
     fn check_call(&mut self, call: &ExprCall) {
         let name = call_name(&call.func);
 
         for kw in &call.arguments.keywords {
             if let Some(arg) = &kw.arg {
                 let arg_name = arg.as_str();
-                if FORBIDDEN_TIMING_KWARGS.contains(&arg_name) {
-                    if let Some(val) = numeric_value(&kw.value) {
+                if is_timing_name(arg_name) {
+                    if let Some(val) = const_num(&kw.value) {
                         // Python: luôn cấm duration; các tham số còn lại cấm nếu khác 0.
                         if matches!(arg_name, "duration" | "duration_s") || val != 0.0 {
                             self.push(
@@ -132,28 +176,11 @@ impl Auditor<'_> {
                     }
                 }
             }
-            if let Some(text) = str_literal(&kw.value) {
-                if is_hex_color(&text) {
-                    let key = kw.arg.as_ref().map_or("**", |a| a.as_str());
-                    self.push(
-                        "CODER_HEX_COLOR",
-                        u32::from(kw.range.start()),
-                        format!("hardcoded hex color `{key}='{text}'` in `{name}(...)`"),
-                    );
-                }
-            }
+            self.check_hex_in(&kw.value, name, kw.arg.as_ref().map(|a| a.as_str()));
         }
 
         for arg in &call.arguments.args {
-            if let Some(text) = str_literal(arg) {
-                if is_hex_color(&text) {
-                    self.push(
-                        "CODER_HEX_COLOR",
-                        u32::from(arg.range().start()),
-                        format!("hardcoded hex color `'{text}'` in `{name}(...)`"),
-                    );
-                }
-            }
+            self.check_hex_in(arg, name, None);
         }
 
         if name == "chalk" {
@@ -163,31 +190,100 @@ impl Auditor<'_> {
         }
     }
 
+    /// Mã màu hex trong giá trị, kể cả trong list/tuple/set, nối chuỗi và f-string không biến (P1 #6).
+    fn check_hex_in(&mut self, expr: &Expr, call: &str, key: Option<&str>) {
+        match expr {
+            Expr::List(list) => {
+                for elt in &list.elts {
+                    self.check_hex_in(elt, call, key);
+                }
+            }
+            Expr::Tuple(tuple) => {
+                for elt in &tuple.elts {
+                    self.check_hex_in(elt, call, key);
+                }
+            }
+            Expr::Set(set) => {
+                for elt in &set.elts {
+                    self.check_hex_in(elt, call, key);
+                }
+            }
+            _ => {
+                if let Some(text) = const_str(self.source, expr) {
+                    if is_hex_color(&text) {
+                        let message = match key {
+                            Some(k) => {
+                                format!("hardcoded hex color `{k}='{text}'` in `{call}(...)`")
+                            }
+                            None => format!("hardcoded hex color `'{text}'` in `{call}(...)`"),
+                        };
+                        self.push("CODER_HEX_COLOR", u32::from(expr.range().start()), message);
+                    }
+                }
+            }
+        }
+    }
+
     /// `chalk('write', '<chữ>')` với glyph cấm trong chữ (`_check_chalk_call`).
+    /// P1 #9: không kiểm được (`*args`, chữ là biến, kiểu là biến) thì báo lỗi, không bỏ qua.
     fn check_chalk_arg(&mut self, arg: &Expr) {
-        let Expr::Tuple(tuple) = arg else { return };
+        let offset = u32::from(arg.range().start());
+        if let Expr::Starred(_) = arg {
+            self.push(
+                "CODER_CHALK_GLYPH",
+                offset,
+                "chalk(*args) không kiểm được glyph cấm; truyền tuple ('write', '<chữ>') trực tiếp"
+                    .to_string(),
+            );
+            return;
+        }
+        let Expr::Tuple(tuple) = arg else {
+            self.push(
+                "CODER_CHALK_GLYPH",
+                offset,
+                "chalk(...) nhận đối số không phải tuple literal: không kiểm được glyph cấm"
+                    .to_string(),
+            );
+            return;
+        };
         if tuple.elts.len() < 2 {
             return;
         }
-        let kind = str_literal(&tuple.elts[0]);
-        let text = str_literal(&tuple.elts[1]);
-        if let (Some(kind), Some(text)) = (kind, text) {
-            if kind == "write" && banned_chalk_write().is_match(&text) {
-                self.push(
-                    "CODER_CHALK_GLYPH",
-                    u32::from(arg.range().start()),
-                    format!(
-                        "chalk('write', ...) contains banned glyph(s) in '{}'",
-                        truncate(&text, 24)
-                    ),
-                );
-            }
+        let Some(kind) = const_str(self.source, &tuple.elts[0]) else {
+            self.push(
+                "CODER_CHALK_GLYPH",
+                offset,
+                "chalk(...) có kiểu không phải chuỗi hằng: không kiểm được glyph cấm".to_string(),
+            );
+            return;
+        };
+        if kind != "write" {
+            return;
+        }
+        let Some(text) = const_str(self.source, &tuple.elts[1]) else {
+            self.push(
+                "CODER_CHALK_GLYPH",
+                offset,
+                "chalk('write', ...) có chữ không phải chuỗi hằng: không kiểm được glyph cấm"
+                    .to_string(),
+            );
+            return;
+        };
+        if banned_chalk_write().is_match(&text) {
+            self.push(
+                "CODER_CHALK_GLYPH",
+                offset,
+                format!(
+                    "chalk('write', ...) contains banned glyph(s) in '{}'",
+                    truncate(&text, 24)
+                ),
+            );
         }
     }
 
     fn check_dict(&mut self, dict: &ExprDict) {
         for item in &dict.items {
-            if let Some(text) = str_literal(&item.value) {
+            if let Some(text) = const_str(self.source, &item.value) {
                 if is_hex_color(&text) {
                     self.push(
                         "CODER_HEX_COLOR",
@@ -209,8 +305,9 @@ fn call_name(func: &Expr) -> &str {
     }
 }
 
-/// Giá trị số của literal (kể cả `-1`, `+2.5`). `None` nếu không phải số thực (bool, chuỗi, complex...).
-fn numeric_value(expr: &Expr) -> Option<f64> {
+/// Giá trị số của biểu thức hằng: literal, `-1`, `+2.5`, và phép + - * / // trên hằng (`2*60`).
+/// `None` nếu có biến hoặc không phải số (bool, chuỗi, complex, chia cho 0...).
+fn const_num(expr: &Expr) -> Option<f64> {
     match expr {
         Expr::NumberLiteral(lit) => match &lit.value {
             Number::Int(int) => Some(int.as_i64().map_or(f64::MAX, |v| v as f64)),
@@ -218,20 +315,68 @@ fn numeric_value(expr: &Expr) -> Option<f64> {
             Number::Complex { .. } => None,
         },
         Expr::UnaryOp(op) => match op.op {
-            UnaryOp::USub => numeric_value(&op.operand).map(|v| -v),
-            UnaryOp::UAdd => numeric_value(&op.operand),
+            UnaryOp::USub => const_num(&op.operand).map(|v| -v),
+            UnaryOp::UAdd => const_num(&op.operand),
             _ => None,
         },
+        Expr::BinOp(bin) => {
+            let l = const_num(&bin.left)?;
+            let r = const_num(&bin.right)?;
+            match bin.op {
+                Operator::Add => Some(l + r),
+                Operator::Sub => Some(l - r),
+                Operator::Mult => Some(l * r),
+                Operator::Div if r != 0.0 => Some(l / r),
+                Operator::FloorDiv if r != 0.0 => Some((l / r).floor()),
+                _ => None,
+            }
+        }
         _ => None,
     }
 }
 
-/// Nội dung chuỗi nếu biểu thức là chuỗi literal (kể cả nối chuỗi liền nhau).
-fn str_literal(expr: &Expr) -> Option<String> {
+/// Chuỗi hằng sau khi gấp: literal, nối liền nhau (đã gộp bởi parser), `+` giữa hai hằng,
+/// và f-string không có biến (bỏ phần `{...}`; `{{` là `{`). `None` nếu có biến.
+fn const_str(source: &str, expr: &Expr) -> Option<String> {
     match expr {
         Expr::StringLiteral(s) => Some(s.value.to_str().to_string()),
+        Expr::FString(f) => {
+            let raw = source.get(
+                usize::try_from(u32::from(f.range().start())).ok()?
+                    ..usize::try_from(u32::from(f.range().end())).ok()?,
+            )?;
+            Some(fstring_literal_text(raw))
+        }
+        Expr::BinOp(bin) if matches!(bin.op, Operator::Add) => {
+            let l = const_str(source, &bin.left)?;
+            let r = const_str(source, &bin.right)?;
+            Some(l + &r)
+        }
         _ => None,
     }
+}
+
+/// Phần chữ của f-string nguồn (`f"..."`): bỏ tiền tố và dấu nháy, bỏ `{biểu_thức}`, giữ chữ.
+fn fstring_literal_text(raw: &str) -> String {
+    let body = raw.trim_start_matches(|c: char| c.is_ascii_alphabetic());
+    let body = body.trim_matches(|c| c == '"' || c == '\'');
+    let mut out = String::new();
+    let mut depth = 0usize;
+    let mut chars = body.chars().peekable();
+    while let Some(c) = chars.next() {
+        match (c, depth) {
+            ('{', 0) if chars.peek() == Some(&'{') => {
+                chars.next();
+                out.push('{');
+            }
+            ('{', 0) => depth = 1,
+            ('{', _) => depth += 1,
+            ('}', d) if d > 0 => depth -= 1,
+            (_, 0) => out.push(c),
+            _ => {}
+        }
+    }
+    out
 }
 
 fn hex_color_regex() -> &'static Regex {
@@ -249,6 +394,14 @@ fn is_hex_color(text: &str) -> bool {
 fn banned_chalk_write() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| Regex::new(r"[→←↑↓①-⑳\x{ff65}-\x{ff9f}]").expect("regex glyph chalk hợp lệ"))
+}
+
+/// Nội dung dòng chứa vị trí `offset` (byte), không kèm ký tự xuống dòng.
+fn line_containing(source: &str, offset: u32) -> &str {
+    let end = (offset as usize).min(source.len());
+    let start = source[..end].rfind('\n').map_or(0, |i| i + 1);
+    let stop = source[end..].find('\n').map_or(source.len(), |i| end + i);
+    &source[start..stop]
 }
 
 /// Số dòng (1-based) của vị trí `offset` (byte) trong `source`.
@@ -336,5 +489,69 @@ mod tests {
     fn syntax_error_is_reported_alone() {
         let err = audit("def (:\n").expect_err("phải lỗi cú pháp");
         assert_eq!(err.code, "CODER_SYNTAX");
+    }
+}
+
+#[cfg(test)]
+mod p1_guardrail_tests {
+    use super::*;
+
+    fn codes(src: &str) -> Vec<&'static str> {
+        audit(src)
+            .expect("cú pháp hợp lệ")
+            .iter()
+            .map(|f| f.code)
+            .collect()
+    }
+
+    /// P1 #7: số thời gian dạng biểu thức hoặc tên tham số ngoài danh sách Python vẫn bị chặn.
+    #[test]
+    fn timing_expression_and_extra_names_are_blocked() {
+        assert_eq!(codes("L.vn(start=2*60)\n"), vec!["CODER_TIMING"]);
+        assert_eq!(codes("L.vn(dur=2*60)\n"), vec!["CODER_TIMING"]);
+        assert_eq!(codes("L.vn(start=1+1)\n"), vec!["CODER_TIMING"]);
+        assert_eq!(codes("L.vn(ms=500)\n"), vec!["CODER_TIMING"]);
+        assert_eq!(codes("L.vn(lead_ms=-300)\n"), vec!["CODER_TIMING"]);
+    }
+
+    /// P1 #7: biến không tính được và số 0 không bị chặn (không đổi luật Python).
+    #[test]
+    fn timing_variables_and_zero_are_allowed() {
+        assert!(codes("L.vn(start=t0)\n").is_empty());
+        assert!(codes("L.vn(dur=n*2)\n").is_empty());
+        assert!(codes("L.vn(start=0*5)\n").is_empty());
+    }
+
+    /// P1 #6: mã màu hex lọt qua list, nối chuỗi, f-string không có biến, nay bị chặn.
+    #[test]
+    fn hex_hidden_in_list_concat_or_fstring_is_blocked() {
+        assert_eq!(
+            codes("L.vn(colors=[\"#FF0000\"])\n"),
+            vec!["CODER_HEX_COLOR"]
+        );
+        assert_eq!(codes("L.vn(c=\"#FF\" \"0000\")\n"), vec!["CODER_HEX_COLOR"]);
+        assert_eq!(codes("L.vn(c=\"#FF\"+\"0000\")\n"), vec!["CODER_HEX_COLOR"]);
+        assert_eq!(codes("L.vn(c=f\"#FF0000\")\n"), vec!["CODER_HEX_COLOR"]);
+        assert!(codes("L.vn(c=f\"#{x}\")\n").is_empty());
+    }
+
+    /// P1 #9: `chalk(*args)` và `chalk(('write', biến))` không kiểm được nên bị chặn.
+    #[test]
+    fn chalk_unverifiable_write_is_blocked() {
+        assert_eq!(codes("chalk(*args)\n"), vec!["CODER_CHALK_GLYPH"]);
+        assert_eq!(codes("chalk(('write', txt))\n"), vec!["CODER_CHALK_GLYPH"]);
+        assert_eq!(
+            codes("chalk(('write', '→'+'x'))\n"),
+            vec!["CODER_CHALK_GLYPH"]
+        );
+        assert!(codes("chalk(('note', txt))\n").is_empty());
+    }
+
+    /// P1 #8: `DIRECTOR_REF` ghép bằng nối chuỗi hoặc chuỗi liền nhau nay bị bắt.
+    #[test]
+    fn director_ref_split_by_concat_is_blocked() {
+        assert_eq!(codes("x = \"y-\"+\"tuong\"\n"), vec!["CODER_DIRECTOR_REF"]);
+        assert_eq!(codes("x = \"y\" \"-tuong\"\n"), vec!["CODER_DIRECTOR_REF"]);
+        assert!(codes("x = \"hello\"+\"world\"\n").is_empty());
     }
 }

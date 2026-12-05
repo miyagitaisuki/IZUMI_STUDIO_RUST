@@ -10,6 +10,7 @@ pub mod report;
 pub mod storyboard;
 pub mod structure;
 pub mod tsc;
+pub mod tsx_approval;
 pub mod tsx_ast;
 pub mod visuals_ast;
 
