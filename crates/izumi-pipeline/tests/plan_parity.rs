@@ -46,6 +46,7 @@ fn normalize_plan(plan: &BuildPlan, repo_str: &str, lesson_str: &str) -> BuildPl
                     timeout_s: st.timeout_s,
                     inputs: Vec::new(),
                     outputs: Vec::new(),
+                    native: None,
                 }
             })
             .collect(),

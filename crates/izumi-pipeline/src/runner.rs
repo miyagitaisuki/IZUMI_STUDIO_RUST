@@ -9,7 +9,7 @@ use tokio::fs::File;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::process::Command;
 
-use crate::plan::Step;
+use crate::plan::{NativeStep, Step};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct StepRunResult {
@@ -57,6 +57,9 @@ pub enum RunnerError {
         #[source]
         source: std::io::Error,
     },
+
+    #[error("native step '{label}' failed: {message}")]
+    Native { label: String, message: String },
 }
 
 /// Sanitize a step label into a safe cross-platform log filename.
@@ -123,6 +126,60 @@ async fn kill_process_tree(child: &mut tokio::process::Child) {
     let _ = child.wait().await;
 }
 
+/// Chạy bước `native` trong tiến trình (Chặng 2 · Mục 2.1). Không spawn subprocess.
+/// Báo cáo được ghi vào log dưới dạng JSON, để xem lại như log của bước subprocess.
+async fn run_native_step(
+    step: &Step,
+    native: &NativeStep,
+    log_path: &Path,
+    started: Instant,
+) -> Result<StepRunResult, RunnerError> {
+    let NativeStep::GateCoder { lesson_dir } = native;
+    // CLONE_REASON: spawn_blocking cần sở hữu đường dẫn vào closure
+    let dir = lesson_dir.clone();
+    let report = tokio::task::spawn_blocking(move || izumi_gate::run_coder_gate(&dir, false, None))
+        .await
+        .map_err(|err| RunnerError::Native {
+            // CLONE_REASON: RunnerError::Native sở hữu label
+            label: step.label.clone(),
+            message: err.to_string(),
+        })?;
+
+    let body = serde_json::to_string_pretty(&report).map_err(|err| RunnerError::Native {
+        // CLONE_REASON: RunnerError::Native sở hữu label
+        label: step.label.clone(),
+        message: err.to_string(),
+    })?;
+    tokio::fs::write(log_path, body)
+        .await
+        .map_err(|source| RunnerError::Io {
+            // CLONE_REASON: RunnerError::Io sở hữu label
+            label: step.label.clone(),
+            source,
+        })?;
+
+    let duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+    if !report.passed {
+        // Giống bước subprocess: `3_gate_coder.py` thoát 1 khi FAIL.
+        return Err(RunnerError::NonZeroExit {
+            // CLONE_REASON: RunnerError::NonZeroExit sở hữu label
+            label: step.label.clone(),
+            exit_code: 1,
+            // CLONE_REASON: RunnerError::NonZeroExit sở hữu đường dẫn log
+            log_path: log_path.to_path_buf(),
+        });
+    }
+    Ok(StepRunResult {
+        // CLONE_REASON: StepRunResult sở hữu label
+        label: step.label.clone(),
+        exit_code: 0,
+        duration_ms,
+        timed_out: false,
+        // CLONE_REASON: StepRunResult sở hữu đường dẫn log
+        log_path: log_path.to_path_buf(),
+    })
+}
+
 /// Execute a single `Step` with per-step timeout, tree kill on timeout, and log streaming
 /// into `<lesson_dir>/_logs/<step>.log` (Chặng 1 · Mục 1.2).
 pub async fn run_step(step: &Step, lesson_dir: &Path) -> Result<StepRunResult, RunnerError> {
@@ -135,6 +192,10 @@ pub async fn run_step(step: &Step, lesson_dir: &Path) -> Result<StepRunResult, R
 
     let log_path = logs_dir.join(format!("{}.log", sanitize_log_name(&step.label)));
     let started = Instant::now();
+
+    if let Some(native) = &step.native {
+        return run_native_step(step, native, &log_path, started).await;
+    }
 
     let mut cmd = Command::new(&step.program);
     cmd.args(&step.args)
@@ -280,6 +341,7 @@ mod tests {
             timeout_s: 10,
             inputs: Vec::new(),
             outputs: Vec::new(),
+            native: None,
         };
 
         let res = run_step(&step, &tmp).await.expect("step succeeds");
@@ -318,6 +380,7 @@ mod tests {
             timeout_s: 1,
             inputs: Vec::new(),
             outputs: Vec::new(),
+            native: None,
         };
 
         let err = run_step(&step, &tmp).await.expect_err("must time out");
@@ -353,6 +416,7 @@ mod tests {
             timeout_s,
             inputs: Vec::new(),
             outputs: Vec::new(),
+            native: None,
         };
         (step, pid_file)
     }

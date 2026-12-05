@@ -71,6 +71,40 @@ pub struct Step {
     pub inputs: Vec<PathBuf>,
     #[serde(default)]
     pub outputs: Vec<PathBuf>,
+    /// Nếu có: bước chạy trong tiến trình Rust thay vì spawn `program` (Chặng 2 · Mục 2.1).
+    /// `program`/`args` vẫn mô tả lệnh Python tương đương, để plan có thể so với golden Python.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub native: Option<NativeStep>,
+}
+
+/// Bước được chạy trong tiến trình. Không spawn subprocess.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum NativeStep {
+    /// `izumi_gate::run_coder_gate` trên thư mục bài. Tương đương `pipeline/3_gate_coder.py`.
+    ///
+    /// CHƯA ngang Python: `run_coder_gate` không kiểm `build/.approved_hash`, độ phủ storyboard
+    /// và luật lane `factory` mà `3_gate_coder.py` có. Vì vậy `build_lesson_plan` KHÔNG dùng
+    /// kiểu này làm mặc định; chỉ dùng khi đã port đủ luật và có parity.
+    GateCoder { lesson_dir: PathBuf },
+}
+
+/// Bước "gate coder" dạng native, cùng `program`/`args` Python tương đương với bước subprocess.
+pub fn native_gate_coder_step(py: &str, repo: &Path, lesson_dir: &Path) -> Step {
+    let make_visuals = lesson_dir.join("make_visuals.py").display().to_string();
+    Step {
+        label: "gate coder".to_string(),
+        program: py.to_string(),
+        args: script_args(repo, "pipeline/3_gate_coder.py", &[make_visuals]),
+        cwd: repo.to_path_buf(),
+        needs_gpu: false,
+        timeout_s: step_timeout_s("gate coder"),
+        inputs: Vec::new(),
+        outputs: Vec::new(),
+        native: Some(NativeStep::GateCoder {
+            lesson_dir: lesson_dir.to_path_buf(),
+        }),
+    }
 }
 
 fn default_step_timeout_s() -> u64 {
@@ -329,6 +363,8 @@ pub fn filter_existing_mix_args(step: &Step) -> Step {
         inputs: step.inputs.clone(),
         // CLONE_REASON: Step sở hữu outputs
         outputs: step.outputs.clone(),
+        // CLONE_REASON: Step sở hữu native (bản sao của bước gốc)
+        native: step.native.clone(),
     }
 }
 
@@ -351,6 +387,7 @@ fn push_step(
         timeout_s,
         inputs: Vec::new(),
         outputs: Vec::new(),
+        native: None,
     });
 }
 
@@ -842,6 +879,7 @@ impl BuildPlan {
                 timeout_s,
                 inputs: Vec::new(),
                 outputs: Vec::new(),
+                native: None,
             });
         }
         let plan = Self {
@@ -978,6 +1016,7 @@ mod tests {
             timeout_s: 600,
             inputs: Vec::new(),
             outputs: Vec::new(),
+            native: None,
         }
     }
 

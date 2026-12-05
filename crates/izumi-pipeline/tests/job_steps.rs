@@ -30,6 +30,7 @@ fn shell_step(label: &str, script: &str, cwd: &Path) -> Step {
         timeout_s: 30,
         inputs: Vec::new(),
         outputs: Vec::new(),
+        native: None,
     }
 }
 
