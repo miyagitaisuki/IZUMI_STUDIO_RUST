@@ -2,6 +2,8 @@
 
 See `scripts/vislib/CATALOG.md` for component signatures and layout guardrails.
 """
+import os
+
 from .boards import (
     cards,
     chalk,
@@ -148,3 +150,9 @@ __all__ = [
     "title_card",
     "validate_visuals",
 ]
+
+# Chặng 4 · 4.2: ghi `visuals.ops.json` khi đặt IZUMI_RECORD_OPS. Tắt thì không import recorder (đường chạy cũ).
+if os.environ.get("IZUMI_RECORD_OPS"):
+    from . import recorder as _recorder
+
+    _recorder.install(globals())

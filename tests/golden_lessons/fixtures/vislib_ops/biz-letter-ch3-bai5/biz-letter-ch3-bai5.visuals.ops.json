@@ -1,0 +1,2660 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "4426e5e73f6a98e201ad2355aac0b41e8aa9937432eb72b40eeca87effe4b862",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "biz-letter-ch3-bai5",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "biz-letter-ch3-bai5.script.txt",
+   "sha256": "0de150f323350eedcdff829516217a152d7713961947e3158cbdddefb4f51f22"
+  },
+  {
+   "path": "biz-letter-ch3-bai5.script.vi.txt",
+   "sha256": "17dfda57279d3fc80434f766fe1fbad224b605ae0e52e53456b02b7c33c0606d"
+  },
+  {
+   "path": "biz-letter-ch3-bai5.words.json",
+   "sha256": "ca955965120687986269636dfaf3e42bcab36b584455ca8bc97f7e3821be627b"
+  },
+  {
+   "path": "make_visuals.py",
+   "sha256": "572e50c71055142fd7bfc52a349ab2ddb8cd1589065444be5d5795b87e9ce9cf"
+  },
+  {
+   "path": "project.yaml",
+   "sha256": "899bf21cf7aeb519e1a05046e8d83e6196030b85ba1b56fade79fd903fcb6f72"
+  },
+  {
+   "path": "storyboard.json",
+   "sha256": "212a1292403be0c17e6d3e838583555d6b5f7a262f8a64547eb143406691f3f6"
+  },
+  {
+   "path": "thumbnail.json",
+   "sha256": "66f87d9bc7f728c46d5c2130818218c04ae8f0437df9c1a4abf358c71a5380ae"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "biz-letter-ch3-bai5",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {
+    "outfit": "izumi_teacher",
+    "warn_script": true
+   },
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.intro",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "title": "社外文書 ⑤ 請求状・督促状の書き方",
+    "subtitle": "ビジネス日本語 ・ 第3章 ⑤ 請求状・督促状",
+    "text": "「早{はや}く払{はら}ってください！」…督促状{とくそくじょう}にこれはNG？今日{きょう}は責{せ}めずにお金{かね}をお願{ねが}いする書{か}き方{かた}です！",
+    "translation": "“Hãy trả tiền nhanh lên!”… viết vậy trong thư đôn đốc có được không? Hôm nay học cách nhờ thanh toán mà không trách móc!",
+    "sprite": "worried.png",
+    "video_bg": "video/hooks/16x9/hook_tokyo_morning_commute.mp4",
+    "save": true
+   },
+   "result": {
+    "scene_type": "intro",
+    "avatar": "izumi-vn",
+    "sprite": "izumi-vn/izumi_teacher/O01_worried.png",
+    "video_bg": "video/hooks/16x9/hook_tokyo_morning_commute.mp4",
+    "subtitle": "ビジネス日本語 ・ 第3章 ⑤ 請求状・督促状",
+    "title": "社外文書 ⑤ 請求状・督促状の書き方",
+    "text": "「早{はや}く払{はら}ってください！」…督促状{とくそくじょう}にこれはNG？今日{きょう}は責{せ}めずにお金{かね}をお願{ねが}いする書{か}き方{かた}です！",
+    "translation": "“Hãy trả tiền nhanh lên!”… viết vậy trong thư đôn đốc có được không? Hôm nay học cách nhờ thanh toán mà không trách móc!",
+    "speaker": 1431611904
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.outro",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "title": "第3章コンプリート！",
+    "subtitle": "ビジネス日本語 ・ 第3章 ⑤ 請求状・督促状",
+    "text": "みなさん、最後{さいご}まで見{み}てくれてありがとうございました！これで第{だい}三章{さんしょう}の社外文書{しゃがいぶんしょ}は全部{ぜんぶ}クリアです。チャンネル登録{とうろく}もよろしくお願{ねが}いします。",
+    "translation": "Cảm ơn các bạn đã xem đến cuối! Vậy là hoàn thành Chương 3 văn bản đối ngoại. Nhớ đăng ký kênh giúp cô nhé!",
+    "sprite": "bow.png",
+    "video_bg": "scenes/outro/starry_night_through_window_71661e7e.mp4",
+    "save": true
+   },
+   "result": {
+    "scene_type": "outro",
+    "avatar": "izumi-vn",
+    "sprite": "izumi-vn/izumi_teacher/O01_bow.png",
+    "video_bg": "scenes/outro/starry_night_through_window_71661e7e.mp4",
+    "subtitle": "ビジネス日本語 ・ 第3章 ⑤ 請求状・督促状",
+    "title": "第3章コンプリート！",
+    "text": "みなさん、最後{さいご}まで見{み}てくれてありがとうございました！これで第{だい}三章{さんしょう}の社外文書{しゃがいぶんしょ}は全部{ぜんぶ}クリアです。チャンネル登録{とうろく}もよろしくお願{ねが}いします。",
+    "translation": "Cảm ơn các bạn đã xem đến cuối! Vậy là hoàn thành Chương 3 văn bản đối ngoại. Nhớ đăng ký kênh giúp cô nhé!",
+    "speaker": 1431611904
+   }
+  },
+  {
+   "id": 4,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    0,
+    4
+   ],
+   "kwargs": {
+    "bg": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "sprite": "worried.png",
+    "danmaku": {
+     "$dict": [
+      [
+       3,
+       {
+        "$tuple": [
+         "督促状{とくそくじょう}",
+         "thư đôn đốc"
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 0,
+    "until_cue": 4,
+    "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "先輩{せんぱい}、取引先{とりひきさき}からの入金{にゅうきん}が、期限{きげん}を過{す}ぎてもまだないんです。",
+      "vi": "Anh ơi, tiền của đối tác quá hạn rồi mà vẫn chưa thấy chuyển.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "「早{はや}く払{はら}ってください！」って、強{つよ}く書{か}いたほうがいいですよね？",
+      "vi": "Em nên viết mạnh \"Hãy trả tiền nhanh lên!\" nhỉ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "待{ま}って。もしかしたら、もう振{ふ}り込{こ}んでいて、行{い}き違{ちが}いかもしれないよ。",
+      "vi": "Khoan. Có khi họ đã chuyển rồi, chỉ là lệch thời điểm thôi.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}は第{だい}三章{さんしょう}の最後{さいご}、「請求状{せいきゅうじょう}・督促状{とくそくじょう}」です。",
+      "vi": "Hôm nay: phần cuối Chương 3, \"Thư đề nghị thanh toán & thư đôn đốc\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_worried.png",
+      "danmaku": [
+       {
+        "word": "督促状{とくそくじょう}",
+        "meaning": "thư đôn đốc",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "いずみ先生",
+      "text": "お金{かね}のお願{ねが}いを、相手{あいて}を責{せ}めずに、正確{せいかく}に伝{つた}える方法{ほうほう}を学{まな}びましょう。",
+      "vi": "Học cách đề nghị chuyện tiền bạc chính xác mà không trách móc đối phương.",
+      "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "請求状{せいきゅうじょう}・督促状{とくそくじょう}とは",
+    [
+     {
+      "$tuple": [
+       "請求書{せいきゅうしょ}に添{そ}える手紙{てがみ}",
+       "thư kèm hóa đơn",
+       "💴",
+       5
+      ]
+     },
+     {
+      "$tuple": [
+       "日付{ひづけ}・金額{きんがく}は正確{せいかく}に",
+       "ngày & số tiền chính xác",
+       "🔢",
+       6
+      ]
+     },
+     {
+      "$tuple": [
+       "封筒{ふうとう}に「請求書{せいきゅうしょ}在中{ざいちゅう}」",
+       "ngoài bì: có hóa đơn",
+       "✉️",
+       7
+      ]
+     },
+     {
+      "$tuple": [
+       "督促{とくそく}＝もう一度{いちど}の請求{せいきゅう}",
+       "đôn đốc = đề nghị lại",
+       "🔁",
+       9
+      ]
+     },
+     {
+      "$tuple": [
+       "責{せ}めない・追及{ついきゅう}しない",
+       "không trách, không truy cứu",
+       "🚫",
+       10
+      ]
+     },
+     {
+      "$tuple": [
+       "礼儀{れいぎ}正{ただ}しく控{ひか}えめに",
+       "lễ độ, nhã nhặn",
+       "🙇",
+       11
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "請求状{せいきゅうじょう}・督促状{とくそくじょう}とは",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "請求書{せいきゅうしょ}に添{そ}える手紙{てがみ}",
+      "vi": "thư kèm hóa đơn",
+      "at": 5,
+      "icon": "💴"
+     },
+     {
+      "jp": "日付{ひづけ}・金額{きんがく}は正確{せいかく}に",
+      "vi": "ngày & số tiền chính xác",
+      "at": 6,
+      "icon": "🔢"
+     },
+     {
+      "jp": "封筒{ふうとう}に「請求書{せいきゅうしょ}在中{ざいちゅう}」",
+      "vi": "ngoài bì: có hóa đơn",
+      "at": 7,
+      "icon": "✉️"
+     },
+     {
+      "jp": "督促{とくそく}＝もう一度{いちど}の請求{せいきゅう}",
+      "vi": "đôn đốc = đề nghị lại",
+      "at": 9,
+      "icon": "🔁"
+     },
+     {
+      "jp": "責{せ}めない・追及{ついきゅう}しない",
+      "vi": "không trách, không truy cứu",
+      "at": 10,
+      "icon": "🚫"
+     },
+     {
+      "jp": "礼儀{れいぎ}正{ただ}しく控{ひか}えめに",
+      "vi": "lễ độ, nhã nhặn",
+      "at": 11,
+      "icon": "🙇"
+     }
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    5,
+    11
+   ],
+   "kwargs": {
+    "bg": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 5
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 5,
+    "until_cue": 11,
+    "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "請求状{せいきゅうじょう}は、代金{だいきん}などを書{か}いた請求書{せいきゅうしょ}を送{おく}るときに、一緒{いっしょ}に送{おく}る手紙{てがみ}です。",
+      "vi": "Thư đề nghị thanh toán là thư gửi kèm hóa đơn ghi tiền hàng.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "トラブルのときの証拠{しょうこ}になるので、日付{ひづけ}や金額{きんがく}を間違{まちが}えないよう慎重{しんちょう}に作{つく}ります。",
+      "vi": "Có thể thành bằng chứng khi có sự cố nên làm cẩn thận, không sai ngày và số tiền.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "封筒{ふうとう}の表{おもて}には、「請求書{せいきゅうしょ}在中{ざいちゅう}」と書{か}くんだよ。",
+      "vi": "Ngoài phong bì ghi \"Bên trong có hóa đơn\" (seikyūsho zaichū).",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "最近{さいきん}は請求書{せいきゅうしょ}だけを送{おく}ることも増{ふ}えましたが、請求状{せいきゅうじょう}を添{そ}えるほうが丁寧{ていねい}です。",
+      "vi": "Gần đây hay chỉ gửi hóa đơn, nhưng kèm thư thì lịch sự hơn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "督促状{とくそくじょう}は、請求{せいきゅう}したのに支払{しはら}いがないとき、もう一度{いちど}請求{せいきゅう}する文書{ぶんしょ}です。",
+      "vi": "Thư đôn đốc là văn bản đề nghị lại khi đã gửi hóa đơn mà chưa được thanh toán.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "目的{もくてき}は支払{しはら}いをお願{ねが}いすること。遅{おく}れを責{せ}めたり、原因{げんいん}を追及{ついきゅう}したりはしません。",
+      "vi": "Mục đích là nhờ thanh toán, không trách móc hay truy cứu nguyên nhân.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "礼儀{れいぎ}正{ただ}しく、控{ひか}えめに書{か}くんですね！",
+      "vi": "Viết lễ độ và nhã nhặn nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "請求状{せいきゅうじょう}・督促状{とくそくじょう}とは",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "請求書{せいきゅうしょ}に添{そ}える手紙{てがみ}",
+       "vi": "thư kèm hóa đơn",
+       "icon": "💴",
+       "atLine": 0
+      },
+      {
+       "jp": "日付{ひづけ}・金額{きんがく}は正確{せいかく}に",
+       "vi": "ngày & số tiền chính xác",
+       "icon": "🔢",
+       "atLine": 1
+      },
+      {
+       "jp": "封筒{ふうとう}に「請求書{せいきゅうしょ}在中{ざいちゅう}」",
+       "vi": "ngoài bì: có hóa đơn",
+       "icon": "✉️",
+       "atLine": 2
+      },
+      {
+       "jp": "督促{とくそく}＝もう一度{いちど}の請求{せいきゅう}",
+       "vi": "đôn đốc = đề nghị lại",
+       "icon": "🔁",
+       "atLine": 4
+      },
+      {
+       "jp": "責{せ}めない・追及{ついきゅう}しない",
+       "vi": "không trách, không truy cứu",
+       "icon": "🚫",
+       "atLine": 5
+      },
+      {
+       "jp": "礼儀{れいぎ}正{ただ}しく控{ひか}えめに",
+       "vi": "lễ độ, nhã nhặn",
+       "icon": "🙇",
+       "atLine": 6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 7,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:doc",
+   "args": [
+    "請求状{せいきゅうじょう}（印刷{いんさつ}代金{だいきん}）",
+    [
+     {
+      "$tuple": [
+       null,
+       "20××年{ねん}〇月{がつ}〇日{にち}",
+       {
+        "align": "right",
+        "size": "small"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "to",
+       "株式会社{かぶしきがいしゃ}みずほ出版{しゅっぱん}　総務部長{そうむぶちょう}　大野{おおの}様{さま}"
+      ]
+     },
+     {
+      "$tuple": [
+       "from",
+       "株式会社{かぶしきがいしゃ}はるかぜ印刷{いんさつ}　経理部長{けいりぶちょう}　安田{やすだ}",
+       {
+        "align": "right"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "tt",
+       "会社案内{かいしゃあんない}印刷{いんさつ}代金{だいきん}のご請求{せいきゅう}",
+       {
+        "size": "title"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "h1",
+       "拝啓{はいけい}　貴社{きしゃ}ますますご清栄{せいえい}のこととお喜{よろこ}び申{もう}し上{あ}げます。"
+      ]
+     },
+     {
+      "$tuple": [
+       "h2",
+       "この度{たび}は格別{かくべつ}のお引{ひ}き立{た}てをいただき、厚{あつ}く御礼{おんれい}申{もう}し上{あ}げます。"
+      ]
+     },
+     {
+      "$tuple": [
+       "h3",
+       "さて、〇月{がつ}〇日{にち}付{づけ}で納品{のうひん}いたしました会社案内{かいしゃあんない}の代金{だいきん}を、",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "h4",
+       "別紙{べっし}請求書{せいきゅうしょ}のとおりご請求{せいきゅう}申{もう}し上{あ}げます。"
+      ]
+     },
+     {
+      "$tuple": [
+       "h5",
+       "ご多用中{たようちゅう}とは存{ぞん}じますが、〇月末日{がつまつじつ}までにご送金{そうきん}",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "h6",
+       "くださいますようお願{ねが}い申{もう}し上{あ}げます。"
+      ]
+     },
+     {
+      "$tuple": [
+       "h7",
+       "今後{こんご}とも一層{いっそう}のご愛顧{あいこ}のほどお願{ねが}い申{もう}し上{あ}げます。",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "敬具{けいぐ}",
+       {
+        "align": "right"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "ki",
+       "記{き}",
+       {
+        "align": "center"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "k1",
+       "品名{ひんめい}：会社案内{かいしゃあんない}5,000部{ぶ}　金額{きんがく}：320,000円{えん}（税込{ぜいこみ}）"
+      ]
+     },
+     {
+      "$tuple": [
+       "k2",
+       "振込先{ふりこみさき}：〇〇銀行{ぎんこう}〇〇支店{してん}（普通{ふつう}）"
+      ]
+     },
+     {
+      "$tuple": [
+       "k3",
+       "振込手数料{ふりこみてすうりょう}：貴社{きしゃ}ご負担{ふたん}　同封書類{どうふうしょるい}：請求書{せいきゅうしょ}1通{つう}"
+      ]
+     }
+    ],
+    [
+     {
+      "$tuple": [
+       "tt",
+       "何{なん}の代金{だいきん}か明記{めいき}",
+       14
+      ]
+     },
+     {
+      "$tuple": [
+       "h2",
+       "この度{たび}＝今回{こんかい}の取引{とりひき}",
+       16
+      ]
+     },
+     {
+      "$tuple": [
+       "h4",
+       "別紙{べっし}請求書{せいきゅうしょ}と一致{いっち}",
+       18
+      ]
+     },
+     {
+      "$tuple": [
+       "h5",
+       "ご多用中{たようちゅう}とは存{ぞん}じますが",
+       20
+      ]
+     },
+     {
+      "$tuple": [
+       "h7",
+       "今後{こんご}とも＝これからも",
+       23
+      ]
+     },
+     {
+      "$tuple": [
+       "k1",
+       "金額{きんがく}は正確{せいかく}に",
+       24
+      ]
+     },
+     {
+      "$tuple": [
+       "k3",
+       "手数料{てすうりょう}・同封書類{どうふうしょるい}",
+       25
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "document": {
+     "kind": "請求状{せいきゅうじょう}（印刷{いんさつ}代金{だいきん}）",
+     "lines": [
+      {
+       "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+       "align": "right",
+       "size": "small"
+      },
+      {
+       "text": "株式会社{かぶしきがいしゃ}みずほ出版{しゅっぱん}　総務部長{そうむぶちょう}　大野{おおの}様{さま}",
+       "id": "to"
+      },
+      {
+       "text": "株式会社{かぶしきがいしゃ}はるかぜ印刷{いんさつ}　経理部長{けいりぶちょう}　安田{やすだ}",
+       "id": "from",
+       "align": "right"
+      },
+      {
+       "text": "会社案内{かいしゃあんない}印刷{いんさつ}代金{だいきん}のご請求{せいきゅう}",
+       "id": "tt",
+       "size": "title"
+      },
+      {
+       "text": "拝啓{はいけい}　貴社{きしゃ}ますますご清栄{せいえい}のこととお喜{よろこ}び申{もう}し上{あ}げます。",
+       "id": "h1"
+      },
+      {
+       "text": "この度{たび}は格別{かくべつ}のお引{ひ}き立{た}てをいただき、厚{あつ}く御礼{おんれい}申{もう}し上{あ}げます。",
+       "id": "h2"
+      },
+      {
+       "text": "さて、〇月{がつ}〇日{にち}付{づけ}で納品{のうひん}いたしました会社案内{かいしゃあんない}の代金{だいきん}を、",
+       "id": "h3",
+       "indent": 1
+      },
+      {
+       "text": "別紙{べっし}請求書{せいきゅうしょ}のとおりご請求{せいきゅう}申{もう}し上{あ}げます。",
+       "id": "h4"
+      },
+      {
+       "text": "ご多用中{たようちゅう}とは存{ぞん}じますが、〇月末日{がつまつじつ}までにご送金{そうきん}",
+       "id": "h5",
+       "indent": 1
+      },
+      {
+       "text": "くださいますようお願{ねが}い申{もう}し上{あ}げます。",
+       "id": "h6"
+      },
+      {
+       "text": "今後{こんご}とも一層{いっそう}のご愛顧{あいこ}のほどお願{ねが}い申{もう}し上{あ}げます。",
+       "id": "h7",
+       "indent": 1
+      },
+      {
+       "text": "敬具{けいぐ}",
+       "align": "right"
+      },
+      {
+       "text": "記{き}",
+       "id": "ki",
+       "align": "center"
+      },
+      {
+       "text": "品名{ひんめい}：会社案内{かいしゃあんない}5,000部{ぶ}　金額{きんがく}：320,000円{えん}（税込{ぜいこみ}）",
+       "id": "k1"
+      },
+      {
+       "text": "振込先{ふりこみさき}：〇〇銀行{ぎんこう}〇〇支店{してん}（普通{ふつう}）",
+       "id": "k2"
+      },
+      {
+       "text": "振込手数料{ふりこみてすうりょう}：貴社{きしゃ}ご負担{ふたん}　同封書類{どうふうしょるい}：請求書{せいきゅうしょ}1通{つう}",
+       "id": "k3"
+      }
+     ],
+     "marks": [
+      {
+       "target": "tt",
+       "label": "何{なん}の代金{だいきん}か明記{めいき}",
+       "at": 14
+      },
+      {
+       "target": "h2",
+       "label": "この度{たび}＝今回{こんかい}の取引{とりひき}",
+       "at": 16
+      },
+      {
+       "target": "h4",
+       "label": "別紙{べっし}請求書{せいきゅうしょ}と一致{いっち}",
+       "at": 18
+      },
+      {
+       "target": "h5",
+       "label": "ご多用中{たようちゅう}とは存{ぞん}じますが",
+       "at": 20
+      },
+      {
+       "target": "h7",
+       "label": "今後{こんご}とも＝これからも",
+       "at": 23
+      },
+      {
+       "target": "k1",
+       "label": "金額{きんがく}は正確{せいかく}に",
+       "at": 24
+      },
+      {
+       "target": "k3",
+       "label": "手数料{てすうりょう}・同封書類{どうふうしょるい}",
+       "at": 25
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 8,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    12,
+    26
+   ],
+   "kwargs": {
+    "bg": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "sprite": "pointing.png",
+    "danmaku": {
+     "$dict": [
+      [
+       18,
+       {
+        "$tuple": [
+         "別紙{べっし}",
+         "tờ đính kèm"
+        ]
+       }
+      ],
+      [
+       22,
+       {
+        "$tuple": [
+         "愛顧{あいこ}",
+         "ưu ái, ủng hộ"
+        ]
+       }
+      ]
+     ]
+    },
+    "board": {
+     "$ref": 7
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 12,
+    "until_cue": 26,
+    "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ケース一{いち}は、印刷{いんさつ}代金{だいきん}の請求状{せいきゅうじょう}です。",
+      "vi": "Ví dụ 1: thư đề nghị thanh toán tiền in.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "差出人{さしだしにん}ははるかぜ印刷{いんさつ}の安田{やすだ}経理部長{けいりぶちょう}、宛先{あてさき}はみずほ出版{しゅっぱん}の大野様{おおのさま}です。",
+      "vi": "Người gửi: ông Yasuda (Harukaze Insatsu); người nhận: ông Ōno (Mizuho Shuppan).",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "件名{けんめい}は「会社案内{かいしゃあんない}印刷{いんさつ}代金{だいきん}のご請求{せいきゅう}」。何{なん}の代金{だいきん}か、はっきり書{か}きます。",
+      "vi": "Tiêu đề \"Đề nghị thanh toán tiền in tài liệu giới thiệu công ty\": ghi rõ tiền gì.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "あいさつの後{あと}、「この度{たび}は格別{かくべつ}のお引{ひ}き立{た}てをいただき」と続{つづ}けます。",
+      "vi": "Sau lời chào: \"Lần này được quý vị đặc biệt ưu ái...\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「この度{たび}」は、今回{こんかい}の取引{とりひき}のことを指{さ}しているんだ。",
+      "vi": "\"Konotabi\" chỉ giao dịch lần này.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「さて、〇月{がつ}〇日{にち}付{づけ}で納品{のうひん}いたしました会社案内{かいしゃあんない}の代金{だいきん}を」。",
+      "vi": "\"Tiền in tài liệu giới thiệu công ty đã giao ngày...\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「別紙{べっし}請求書{せいきゅうしょ}のとおりご請求{せいきゅう}申{もう}し上{あ}げます」。金額{きんがく}は請求書{せいきゅうしょ}と一致{いっち}させます。",
+      "vi": "\"...xin đề nghị thanh toán theo hóa đơn kèm theo\". Số tiền phải khớp hóa đơn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "danmaku": [
+       {
+        "word": "別紙{べっし}",
+        "meaning": "tờ đính kèm",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「ご多用中{たようちゅう}とは存{ぞん}じますが、〇月末日{がつまつじつ}までにご送金{そうきん}くださいますようお願{ねが}い申{もう}し上{あ}げます」。",
+      "vi": "\"Biết quý vị bận rộn, kính mong chuyển khoản trước cuối tháng...\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "「ご多用中{たようちゅう}とは存{ぞん}じますが」は、忙{いそが}しいときに手間{てま}をかけますが、という意味{いみ}ですね。",
+      "vi": "\"Go-tayōchū to wa zonjimasu ga\" nghĩa là \"làm phiền lúc quý vị bận\" nhỉ.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "そうです。正当{せいとう}な取引{とりひき}なので払{はら}うのは当然{とうぜん}ですが、丁寧{ていねい}に書{か}いて気持{きも}ちよい取引{とりひき}にします。",
+      "vi": "Đúng. Trả tiền là đương nhiên, nhưng viết lịch sự để giao dịch dễ chịu.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "結{むす}びは「今後{こんご}とも一層{いっそう}のご愛顧{あいこ}のほどお願{ねが}い申{もう}し上{あ}げます」。",
+      "vi": "Kết: \"Mong tiếp tục nhận được sự ưu ái hơn nữa\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "danmaku": [
+       {
+        "word": "愛顧{あいこ}",
+        "meaning": "ưu ái, ủng hộ",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "ふみ",
+      "text": "「今後{こんご}とも」は、「これからもずっと」という意味{いみ}だね。",
+      "vi": "\"Kongo tomo\" nghĩa là \"từ nay về sau mãi\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "記{き}には品名{ひんめい}、金額{きんがく}、振込先{ふりこみさき}を書{か}きます。数字{すうじ}は何度{なんど}も確認{かくにん}しましょう。",
+      "vi": "Phần Ki ghi tên hàng, số tiền, tài khoản nhận. Kiểm tra số liệu nhiều lần.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "振込手数料{ふりこみてすうりょう}をどちらが払{はら}うかも、はっきり書{か}いておきます。",
+      "vi": "Ghi rõ cả bên nào chịu phí chuyển khoản.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "最後{さいご}に「同封{どうふう}書類{しょるい}：請求書{せいきゅうしょ}一通{いっつう}」。何{なに}を同封{どうふう}したか、一目{ひとめ}で分{わ}かります。",
+      "vi": "Cuối cùng \"Giấy tờ gửi kèm: 1 bản hóa đơn\" — nhìn là biết gửi kèm gì.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "document": {
+      "kind": "請求状{せいきゅうじょう}（印刷{いんさつ}代金{だいきん}）",
+      "lines": [
+       {
+        "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+        "align": "right",
+        "size": "small"
+       },
+       {
+        "text": "株式会社{かぶしきがいしゃ}みずほ出版{しゅっぱん}　総務部長{そうむぶちょう}　大野{おおの}様{さま}",
+        "id": "to"
+       },
+       {
+        "text": "株式会社{かぶしきがいしゃ}はるかぜ印刷{いんさつ}　経理部長{けいりぶちょう}　安田{やすだ}",
+        "id": "from",
+        "align": "right"
+       },
+       {
+        "text": "会社案内{かいしゃあんない}印刷{いんさつ}代金{だいきん}のご請求{せいきゅう}",
+        "id": "tt",
+        "size": "title"
+       },
+       {
+        "text": "拝啓{はいけい}　貴社{きしゃ}ますますご清栄{せいえい}のこととお喜{よろこ}び申{もう}し上{あ}げます。",
+        "id": "h1"
+       },
+       {
+        "text": "この度{たび}は格別{かくべつ}のお引{ひ}き立{た}てをいただき、厚{あつ}く御礼{おんれい}申{もう}し上{あ}げます。",
+        "id": "h2"
+       },
+       {
+        "text": "さて、〇月{がつ}〇日{にち}付{づけ}で納品{のうひん}いたしました会社案内{かいしゃあんない}の代金{だいきん}を、",
+        "id": "h3",
+        "indent": 1
+       },
+       {
+        "text": "別紙{べっし}請求書{せいきゅうしょ}のとおりご請求{せいきゅう}申{もう}し上{あ}げます。",
+        "id": "h4"
+       },
+       {
+        "text": "ご多用中{たようちゅう}とは存{ぞん}じますが、〇月末日{がつまつじつ}までにご送金{そうきん}",
+        "id": "h5",
+        "indent": 1
+       },
+       {
+        "text": "くださいますようお願{ねが}い申{もう}し上{あ}げます。",
+        "id": "h6"
+       },
+       {
+        "text": "今後{こんご}とも一層{いっそう}のご愛顧{あいこ}のほどお願{ねが}い申{もう}し上{あ}げます。",
+        "id": "h7",
+        "indent": 1
+       },
+       {
+        "text": "敬具{けいぐ}",
+        "align": "right"
+       },
+       {
+        "text": "記{き}",
+        "id": "ki",
+        "align": "center"
+       },
+       {
+        "text": "品名{ひんめい}：会社案内{かいしゃあんない}5,000部{ぶ}　金額{きんがく}：320,000円{えん}（税込{ぜいこみ}）",
+        "id": "k1"
+       },
+       {
+        "text": "振込先{ふりこみさき}：〇〇銀行{ぎんこう}〇〇支店{してん}（普通{ふつう}）",
+        "id": "k2"
+       },
+       {
+        "text": "振込手数料{ふりこみてすうりょう}：貴社{きしゃ}ご負担{ふたん}　同封書類{どうふうしょるい}：請求書{せいきゅうしょ}1通{つう}",
+        "id": "k3"
+       }
+      ],
+      "marks": [
+       {
+        "target": "tt",
+        "label": "何{なん}の代金{だいきん}か明記{めいき}",
+        "atLine": 2
+       },
+       {
+        "target": "h2",
+        "label": "この度{たび}＝今回{こんかい}の取引{とりひき}",
+        "atLine": 4
+       },
+       {
+        "target": "h4",
+        "label": "別紙{べっし}請求書{せいきゅうしょ}と一致{いっち}",
+        "atLine": 6
+       },
+       {
+        "target": "h5",
+        "label": "ご多用中{たようちゅう}とは存{ぞん}じますが",
+        "atLine": 8
+       },
+       {
+        "target": "h7",
+        "label": "今後{こんご}とも＝これからも",
+        "atLine": 11
+       },
+       {
+        "target": "k1",
+        "label": "金額{きんがく}は正確{せいかく}に",
+        "atLine": 12
+       },
+       {
+        "target": "k3",
+        "label": "手数料{てすうりょう}・同封書類{どうふうしょるい}",
+        "atLine": 13
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 9,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalk",
+   "args": [
+    {
+     "$tuple": [
+      "write",
+      "日付・金額",
+      0.4
+     ]
+    },
+    {
+     "$tuple": [
+      "write",
+      "振込先・期限",
+      2.0
+     ]
+    },
+    {
+     "$tuple": [
+      "write",
+      "数字は二度確認",
+      3.6
+     ]
+    }
+   ],
+   "kwargs": {},
+   "result": [
+    {
+     "type": "write",
+     "text": "日付・金額",
+     "x": 0.24,
+     "y": 0.2,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 0.4
+    },
+    {
+     "type": "write",
+     "text": "振込先・期限",
+     "x": 0.24,
+     "y": 0.37,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 2.0
+    },
+    {
+     "type": "write",
+     "text": "数字は二度確認",
+     "x": 0.24,
+     "y": 0.54,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 3.6
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    27,
+    29
+   ],
+   "kwargs": {
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "wink.png",
+    "ink": {
+     "$ref": 9
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 27,
+    "until_cue": 29,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "請求状{せいきゅうじょう}のチェックポイントを、黒板{こくばん}にまとめます。",
+      "vi": "Tóm điểm kiểm tra của thư đề nghị thanh toán lên bảng.",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "日付{ひづけ}、金額{きんがく}、振込先{ふりこみさき}、そして支払{しはら}い期限{きげん}。この四{よっ}つは必{かなら}ず確認{かくにん}です。",
+      "vi": "Ngày, số tiền, tài khoản nhận và hạn thanh toán: 4 thứ này phải kiểm tra.",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "はな",
+      "text": "数字{すうじ}が一{ひと}つ違{ちが}うだけで、大{おお}きなトラブルになりますもんね。",
+      "vi": "Sai một con số là thành rắc rối lớn nhỉ.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+    "ink": [
+     {
+      "type": "write",
+      "text": "日付・金額",
+      "x": 0.24,
+      "y": 0.2,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 0.4
+     },
+     {
+      "type": "write",
+      "text": "振込先・期限",
+      "x": 0.24,
+      "y": 0.37,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 2.0
+     },
+     {
+      "type": "write",
+      "text": "数字は二度確認",
+      "x": 0.24,
+      "y": 0.54,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:doc",
+   "args": [
+    "督促状{とくそくじょう}（支払{しはら}い期限{きげん}超過{ちょうか}）",
+    [
+     {
+      "$tuple": [
+       null,
+       "20××年{ねん}〇月{がつ}〇日{にち}",
+       {
+        "align": "right",
+        "size": "small"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "to2",
+       "株式会社{かぶしきがいしゃ}こもれび商事{しょうじ}　経理部{けいりぶ}　堀{ほり}様{さま}"
+      ]
+     },
+     {
+      "$tuple": [
+       "from2",
+       "株式会社{かぶしきがいしゃ}はるかぜ印刷{いんさつ}　経理部長{けいりぶちょう}　安田{やすだ}",
+       {
+        "align": "right"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "tt2",
+       "印刷{いんさつ}代金{だいきん}について（ご請求{せいきゅう}）",
+       {
+        "size": "title"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "m1",
+       "拝啓{はいけい}　貴社{きしゃ}ますますご盛栄{せいえい}のこととお喜{よろこ}び申{もう}し上{あ}げます。"
+      ]
+     },
+     {
+      "$tuple": [
+       "m2",
+       "さて、〇月{がつ}〇日{にち}付{づけ}でご請求{せいきゅう}申{もう}し上{あ}げました名刺{めいし}・封筒{ふうとう}の",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "m3",
+       "印刷{いんさつ}代金{だいきん}につきまして、〇月{がつ}〇日{にち}現在{げんざい}、いまだご送金{そうきん}を"
+      ]
+     },
+     {
+      "$tuple": [
+       "m4",
+       "確認{かくにん}できておりません。"
+      ]
+     },
+     {
+      "$tuple": [
+       "m5",
+       "何{なに}かの手違{てちが}いかと存{ぞん}じますが、ご調査{ちょうさ}の上{うえ}、至急{しきゅう}",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "m6",
+       "ご送金{そうきん}くださいますようお願{ねが}い申{もう}し上{あ}げます。"
+      ]
+     },
+     {
+      "$tuple": [
+       "m7",
+       "なお、本状{ほんじょう}と行{い}き違{ちが}いにご送金{そうきん}いただいた場合{ばあい}は、",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "m8",
+       "悪{あ}しからずご容赦{ようしゃ}ください。"
+      ]
+     },
+     {
+      "$tuple": [
+       "m9",
+       "取{と}り急{いそ}ぎ、お願{ねが}いまで。",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "敬具{けいぐ}",
+       {
+        "align": "right"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "$tuple": [
+       "tt2",
+       "強{つよ}い言葉{ことば}は使{つか}わない",
+       32
+      ]
+     },
+     {
+      "$tuple": [
+       "m3",
+       "〇日{にち}現在{げんざい}・いまだ",
+       34
+      ]
+     },
+     {
+      "$tuple": [
+       "m4",
+       "確認{かくにん}できておりません",
+       36
+      ]
+     },
+     {
+      "$tuple": [
+       "m5",
+       "手違{てちが}い＝責{せ}めない",
+       38
+      ]
+     },
+     {
+      "$tuple": [
+       "m7",
+       "行{い}き違{ちが}いの場合{ばあい}",
+       40
+      ]
+     },
+     {
+      "$tuple": [
+       "m8",
+       "悪{あ}しからず",
+       41
+      ]
+     },
+     {
+      "$tuple": [
+       "m9",
+       "取{と}り急{いそ}ぎ、お願{ねが}いまで",
+       42
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "document": {
+     "kind": "督促状{とくそくじょう}（支払{しはら}い期限{きげん}超過{ちょうか}）",
+     "lines": [
+      {
+       "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+       "align": "right",
+       "size": "small"
+      },
+      {
+       "text": "株式会社{かぶしきがいしゃ}こもれび商事{しょうじ}　経理部{けいりぶ}　堀{ほり}様{さま}",
+       "id": "to2"
+      },
+      {
+       "text": "株式会社{かぶしきがいしゃ}はるかぜ印刷{いんさつ}　経理部長{けいりぶちょう}　安田{やすだ}",
+       "id": "from2",
+       "align": "right"
+      },
+      {
+       "text": "印刷{いんさつ}代金{だいきん}について（ご請求{せいきゅう}）",
+       "id": "tt2",
+       "size": "title"
+      },
+      {
+       "text": "拝啓{はいけい}　貴社{きしゃ}ますますご盛栄{せいえい}のこととお喜{よろこ}び申{もう}し上{あ}げます。",
+       "id": "m1"
+      },
+      {
+       "text": "さて、〇月{がつ}〇日{にち}付{づけ}でご請求{せいきゅう}申{もう}し上{あ}げました名刺{めいし}・封筒{ふうとう}の",
+       "id": "m2",
+       "indent": 1
+      },
+      {
+       "text": "印刷{いんさつ}代金{だいきん}につきまして、〇月{がつ}〇日{にち}現在{げんざい}、いまだご送金{そうきん}を",
+       "id": "m3"
+      },
+      {
+       "text": "確認{かくにん}できておりません。",
+       "id": "m4"
+      },
+      {
+       "text": "何{なに}かの手違{てちが}いかと存{ぞん}じますが、ご調査{ちょうさ}の上{うえ}、至急{しきゅう}",
+       "id": "m5",
+       "indent": 1
+      },
+      {
+       "text": "ご送金{そうきん}くださいますようお願{ねが}い申{もう}し上{あ}げます。",
+       "id": "m6"
+      },
+      {
+       "text": "なお、本状{ほんじょう}と行{い}き違{ちが}いにご送金{そうきん}いただいた場合{ばあい}は、",
+       "id": "m7",
+       "indent": 1
+      },
+      {
+       "text": "悪{あ}しからずご容赦{ようしゃ}ください。",
+       "id": "m8"
+      },
+      {
+       "text": "取{と}り急{いそ}ぎ、お願{ねが}いまで。",
+       "id": "m9",
+       "indent": 1
+      },
+      {
+       "text": "敬具{けいぐ}",
+       "align": "right"
+      }
+     ],
+     "marks": [
+      {
+       "target": "tt2",
+       "label": "強{つよ}い言葉{ことば}は使{つか}わない",
+       "at": 32
+      },
+      {
+       "target": "m3",
+       "label": "〇日{にち}現在{げんざい}・いまだ",
+       "at": 34
+      },
+      {
+       "target": "m4",
+       "label": "確認{かくにん}できておりません",
+       "at": 36
+      },
+      {
+       "target": "m5",
+       "label": "手違{てちが}い＝責{せ}めない",
+       "at": 38
+      },
+      {
+       "target": "m7",
+       "label": "行{い}き違{ちが}いの場合{ばあい}",
+       "at": 40
+      },
+      {
+       "target": "m8",
+       "label": "悪{あ}しからず",
+       "at": 41
+      },
+      {
+       "target": "m9",
+       "label": "取{と}り急{いそ}ぎ、お願{ねが}いまで",
+       "at": 42
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 12,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    30,
+    42
+   ],
+   "kwargs": {
+    "bg": "scenes/background/modern_japanese_company_meeting___a688a78f.webp",
+    "sprite": "pointing.png",
+    "danmaku": {
+     "$dict": [
+      [
+       33,
+       {
+        "$tuple": [
+         "いまだ",
+         "đến giờ vẫn"
+        ]
+       }
+      ],
+      [
+       37,
+       {
+        "$tuple": [
+         "至急{しきゅう}",
+         "khẩn cấp"
+        ]
+       }
+      ]
+     ]
+    },
+    "board": {
+     "$ref": 11
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 30,
+    "until_cue": 42,
+    "background": "scenes/background/modern_japanese_company_meeting___a688a78f.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ケース二{に}は、支払{しはら}い期限{きげん}を過{す}ぎても入金{にゅうきん}がないときの督促状{とくそくじょう}です。",
+      "vi": "Ví dụ 2: thư đôn đốc khi quá hạn mà chưa có tiền.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "宛先{あてさき}はこもれび商事{しょうじ}の堀様{ほりさま}。名刺{めいし}と封筒{ふうとう}の印刷{いんさつ}代金{だいきん}です。",
+      "vi": "Người nhận: ông Hori (Komorebi Shōji). Tiền in danh thiếp và phong bì.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "件名{けんめい}は「印刷{いんさつ}代金{だいきん}について（ご請求{せいきゅう}）」。強{つよ}い言葉{ことば}は使{つか}いません。",
+      "vi": "Tiêu đề \"Về tiền in ấn (đề nghị thanh toán)\" — không dùng từ mạnh.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「〇月{がつ}〇日{にち}現在{げんざい}、いまだご送金{そうきん}を確認{かくにん}できておりません」。",
+      "vi": "\"Tính đến ngày..., chúng tôi vẫn chưa xác nhận được khoản chuyển\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "danmaku": [
+       {
+        "word": "いまだ",
+        "meaning": "đến giờ vẫn",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "ふみ",
+      "text": "日付{ひづけ}の後{あと}の「現在{げんざい}」は、その日{ひ}の時点{じてん}で。「いまだ」は、期限{きげん}からずっと、だね。",
+      "vi": "\"Genzai\" sau ngày là \"tại thời điểm đó\"; \"imada\" là \"từ hạn đến giờ vẫn\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "「払{はら}っていません」じゃなくて、「確認{かくにん}できておりません」なんですね。",
+      "vi": "Không phải \"chưa trả\" mà là \"chưa xác nhận được\" nhỉ.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "そうです。こちらが確認{かくにん}できない、と書{か}くことで、相手{あいて}を責{せ}めない表現{ひょうげん}になります。",
+      "vi": "Đúng. Viết là phía mình \"chưa xác nhận được\" thì không trách đối phương.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「何{なに}かの手違{てちが}いかと存{ぞん}じますが、ご調査{ちょうさ}の上{うえ}、至急{しきゅう}ご送金{そうきん}くださいますようお願{ねが}い申{もう}し上{あ}げます」。",
+      "vi": "\"Có lẽ có chút nhầm lẫn, kính mong quý vị kiểm tra và chuyển khoản gấp\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "danmaku": [
+       {
+        "word": "至急{しきゅう}",
+        "meaning": "khẩn cấp",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "ふみ",
+      "text": "「手違{てちが}い」と書{か}けば、相手{あいて}の失敗{しっぱい}を責{せ}めずに済{す}むよ。",
+      "vi": "Viết \"nhầm lẫn\" thì không phải trách lỗi đối phương.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "大切{たいせつ}な一文{いちぶん}。「なお、本状{ほんじょう}と行{い}き違{ちが}いにご送金{そうきん}いただいた場合{ばあい}は、悪{あ}しからずご容赦{ようしゃ}ください」。",
+      "vi": "Câu quan trọng: \"Nếu quý vị đã chuyển trước khi nhận thư này, xin bỏ qua cho\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "「行{い}き違{ちが}い」は、手紙{てがみ}とお金{かね}がすれ違{ちが}ってしまうことですね。",
+      "vi": "\"Ikichigai\" là thư và tiền đi lệch nhau nhỉ.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「悪{あ}しからず」は、悪{わる}く思{おも}わないでください、という決{き}まった表現{ひょうげん}。礼儀{れいぎ}としてのお詫{わ}びだよ。",
+      "vi": "\"Ashikarazu\" là câu cố định \"xin đừng nghĩ xấu\" — lời xin lỗi theo phép lịch sự.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "結{むす}びは「取{と}り急{いそ}ぎ、お願{ねが}いまで」。短{みじか}く締{し}めくくります。",
+      "vi": "Kết: \"Toriisogi, onegai made\" — khép lại ngắn gọn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "document": {
+      "kind": "督促状{とくそくじょう}（支払{しはら}い期限{きげん}超過{ちょうか}）",
+      "lines": [
+       {
+        "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+        "align": "right",
+        "size": "small"
+       },
+       {
+        "text": "株式会社{かぶしきがいしゃ}こもれび商事{しょうじ}　経理部{けいりぶ}　堀{ほり}様{さま}",
+        "id": "to2"
+       },
+       {
+        "text": "株式会社{かぶしきがいしゃ}はるかぜ印刷{いんさつ}　経理部長{けいりぶちょう}　安田{やすだ}",
+        "id": "from2",
+        "align": "right"
+       },
+       {
+        "text": "印刷{いんさつ}代金{だいきん}について（ご請求{せいきゅう}）",
+        "id": "tt2",
+        "size": "title"
+       },
+       {
+        "text": "拝啓{はいけい}　貴社{きしゃ}ますますご盛栄{せいえい}のこととお喜{よろこ}び申{もう}し上{あ}げます。",
+        "id": "m1"
+       },
+       {
+        "text": "さて、〇月{がつ}〇日{にち}付{づけ}でご請求{せいきゅう}申{もう}し上{あ}げました名刺{めいし}・封筒{ふうとう}の",
+        "id": "m2",
+        "indent": 1
+       },
+       {
+        "text": "印刷{いんさつ}代金{だいきん}につきまして、〇月{がつ}〇日{にち}現在{げんざい}、いまだご送金{そうきん}を",
+        "id": "m3"
+       },
+       {
+        "text": "確認{かくにん}できておりません。",
+        "id": "m4"
+       },
+       {
+        "text": "何{なに}かの手違{てちが}いかと存{ぞん}じますが、ご調査{ちょうさ}の上{うえ}、至急{しきゅう}",
+        "id": "m5",
+        "indent": 1
+       },
+       {
+        "text": "ご送金{そうきん}くださいますようお願{ねが}い申{もう}し上{あ}げます。",
+        "id": "m6"
+       },
+       {
+        "text": "なお、本状{ほんじょう}と行{い}き違{ちが}いにご送金{そうきん}いただいた場合{ばあい}は、",
+        "id": "m7",
+        "indent": 1
+       },
+       {
+        "text": "悪{あ}しからずご容赦{ようしゃ}ください。",
+        "id": "m8"
+       },
+       {
+        "text": "取{と}り急{いそ}ぎ、お願{ねが}いまで。",
+        "id": "m9",
+        "indent": 1
+       },
+       {
+        "text": "敬具{けいぐ}",
+        "align": "right"
+       }
+      ],
+      "marks": [
+       {
+        "target": "tt2",
+        "label": "強{つよ}い言葉{ことば}は使{つか}わない",
+        "atLine": 2
+       },
+       {
+        "target": "m3",
+        "label": "〇日{にち}現在{げんざい}・いまだ",
+        "atLine": 4
+       },
+       {
+        "target": "m4",
+        "label": "確認{かくにん}できておりません",
+        "atLine": 6
+       },
+       {
+        "target": "m5",
+        "label": "手違{てちが}い＝責{せ}めない",
+        "atLine": 8
+       },
+       {
+        "target": "m7",
+        "label": "行{い}き違{ちが}いの場合{ばあい}",
+        "atLine": 10
+       },
+       {
+        "target": "m8",
+        "label": "悪{あ}しからず",
+        "atLine": 11
+       },
+       {
+        "target": "m9",
+        "label": "取{と}り急{いそ}ぎ、お願{ねが}いまで",
+        "atLine": 12
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 13,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "作成{さくせい}のポイント",
+    [
+     {
+      "$tuple": [
+       "請求書{せいきゅうしょ}は別紙{べっし}で金額{きんがく}一致{いっち}",
+       "hóa đơn riêng, khớp số tiền",
+       "🧾",
+       44
+      ]
+     },
+     {
+      "$tuple": [
+       "正当{せいとう}な取引{とりひき}でも丁寧{ていねい}に",
+       "chính đáng vẫn lịch sự",
+       "🙇",
+       45
+      ]
+     },
+     {
+      "$tuple": [
+       "「確認{かくにん}できない」で婉曲{えんきょく}に",
+       "nói uyển chuyển",
+       "🌀",
+       46
+      ]
+     },
+     {
+      "$tuple": [
+       "行{い}き違{ちが}いのお詫{わ}びを添{そ}える",
+       "xin lỗi nếu lệch nhau",
+       "🔁",
+       46
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "作成{さくせい}のポイント",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "請求書{せいきゅうしょ}は別紙{べっし}で金額{きんがく}一致{いっち}",
+      "vi": "hóa đơn riêng, khớp số tiền",
+      "at": 44,
+      "icon": "🧾"
+     },
+     {
+      "jp": "正当{せいとう}な取引{とりひき}でも丁寧{ていねい}に",
+      "vi": "chính đáng vẫn lịch sự",
+      "at": 45,
+      "icon": "🙇"
+     },
+     {
+      "jp": "「確認{かくにん}できない」で婉曲{えんきょく}に",
+      "vi": "nói uyển chuyển",
+      "at": 46,
+      "icon": "🌀"
+     },
+     {
+      "jp": "行{い}き違{ちが}いのお詫{わ}びを添{そ}える",
+      "vi": "xin lỗi nếu lệch nhau",
+      "at": 46,
+      "icon": "🔁"
+     }
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    43,
+    46
+   ],
+   "kwargs": {
+    "bg": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "sprite": "proud.png",
+    "board": {
+     "$ref": 13
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 43,
+    "until_cue": 46,
+    "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "作成{さくせい}のポイントは四{よっ}つです。",
+      "vi": "Có 4 điểm khi soạn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "一{ひと}つ目{め}、請求書{せいきゅうしょ}は別{べつ}の用紙{ようし}で作{つく}り、金額{きんがく}が違{ちが}わないよう慎重{しんちょう}に書{か}きます。",
+      "vi": "Một: hóa đơn làm trên giấy riêng, cẩn thận để số tiền không sai.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "二{ふた}つ目{め}、正当{せいとう}な取引{とりひき}でも、気持{きも}ちよい関係{かんけい}のために丁寧{ていねい}に書{か}きます。",
+      "vi": "Hai: dù giao dịch chính đáng, vẫn viết lịch sự để giữ quan hệ tốt.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "三{みっ}つ目{め}は「確認{かくにん}できない」という遠回{とおまわ}しな表現{ひょうげん}、四{よっ}つ目{め}は行{い}き違{ちが}いへのお詫{わ}びです。",
+      "vi": "Ba: cách nói uyển chuyển \"chưa xác nhận được\"; bốn: xin lỗi nếu lệch nhau.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+    "board": {
+     "title": "作成{さくせい}のポイント",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "請求書{せいきゅうしょ}は別紙{べっし}で金額{きんがく}一致{いっち}",
+       "vi": "hóa đơn riêng, khớp số tiền",
+       "icon": "🧾",
+       "atLine": 1
+      },
+      {
+       "jp": "正当{せいとう}な取引{とりひき}でも丁寧{ていねい}に",
+       "vi": "chính đáng vẫn lịch sự",
+       "icon": "🙇",
+       "atLine": 2
+      },
+      {
+       "jp": "「確認{かくにん}できない」で婉曲{えんきょく}に",
+       "vi": "nói uyển chuyển",
+       "icon": "🌀",
+       "atLine": 3
+      },
+      {
+       "jp": "行{い}き違{ちが}いのお詫{わ}びを添{そ}える",
+       "vi": "xin lỗi nếu lệch nhau",
+       "icon": "🔁",
+       "atLine": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 15,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:compare",
+   "args": [
+    "督促{とくそく}のバリエーション",
+    "基本{きほん}",
+    [
+     "確認{かくにん}できておりません",
+     "何{なに}かの手違{てちが}いかと存{ぞん}じますが",
+     "取{と}り急{いそ}ぎ、お願{ねが}いまで"
+    ],
+    "言{い}い換{か}え",
+    [
+     "本日{ほんじつ}現在{げんざい}、未入金{みにゅうきん}のままです",
+     "何{なん}らかの手違{てちが}いとご推察{すいさつ}しますが",
+     "まずは書面{しょめん}にてお願{ねが}い申{もう}し上{あ}げます"
+    ]
+   ],
+   "kwargs": {
+    "left_tone": "sky",
+    "right_tone": "mint"
+   },
+   "result": {
+    "template": "compare",
+    "title": "督促{とくそく}のバリエーション",
+    "left": {
+     "title": "基本{きほん}",
+     "items": [
+      "確認{かくにん}できておりません",
+      "何{なに}かの手違{てちが}いかと存{ぞん}じますが",
+      "取{と}り急{いそ}ぎ、お願{ねが}いまで"
+     ],
+     "tone": "sky"
+    },
+    "right": {
+     "title": "言{い}い換{か}え",
+     "items": [
+      "本日{ほんじつ}現在{げんざい}、未入金{みにゅうきん}のままです",
+      "何{なん}らかの手違{てちが}いとご推察{すいさつ}しますが",
+      "まずは書面{しょめん}にてお願{ねが}い申{もう}し上{あ}げます"
+     ],
+     "tone": "mint"
+    }
+   }
+  },
+  {
+   "id": 16,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 15
+    },
+    47,
+    51
+   ],
+   "kwargs": {},
+   "result": {
+    "$ref": 15
+   }
+  },
+  {
+   "id": 17,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "授受表現{じゅじゅひょうげん}：誰{だれ}がする？",
+    [
+     {
+      "$tuple": [
+       "ご送金{そうきん}くださいますよう",
+       "người chuyển: đối phương",
+       "👉",
+       53
+      ]
+     },
+     {
+      "$tuple": [
+       "納品{のうひん}いたしました",
+       "người giao: mình",
+       "🙋",
+       54
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "授受表現{じゅじゅひょうげん}：誰{だれ}がする？",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "ご送金{そうきん}くださいますよう",
+      "vi": "người chuyển: đối phương",
+      "at": 53,
+      "icon": "👉"
+     },
+     {
+      "jp": "納品{のうひん}いたしました",
+      "vi": "người giao: mình",
+      "at": 54,
+      "icon": "🙋"
+     }
+    ]
+   }
+  },
+  {
+   "id": 18,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    52,
+    54
+   ],
+   "kwargs": {
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 17
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 52,
+    "until_cue": 54,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "敬語{けいご}の練習{れんしゅう}です。授受表現{じゅじゅひょうげん}で、誰{だれ}が何{なに}をするのか考{かんが}えましょう。",
+      "vi": "Luyện kính ngữ: với cách nói cho–nhận, ai làm gì?",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「ご送金{そうきん}くださいますよう」。送金{そうきん}するのは相手{あいて}です。",
+      "vi": "\"Go-sōkin kudasaimasu yō\": người chuyển tiền là đối phương.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「納品{のうひん}いたしました」。納品{のうひん}したのは自分{じぶん}、はるかぜ印刷{いんさつ}ですね。",
+      "vi": "\"Nōhin itashimashita\": người giao hàng là mình, Harukaze.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "授受表現{じゅじゅひょうげん}：誰{だれ}がする？",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "ご送金{そうきん}くださいますよう",
+       "vi": "người chuyển: đối phương",
+       "icon": "👉",
+       "atLine": 1
+      },
+      {
+       "jp": "納品{のうひん}いたしました",
+       "vi": "người giao: mình",
+       "icon": "🙋",
+       "atLine": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 19,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:drills",
+   "args": [
+    "クイズ：誰{だれ}がする？",
+    [
+     {
+      "$tuple": [
+       "ご送金{そうきん}いただいた場合{ばあい}",
+       "送金{そうきん}した人{ひと}：相手{あいて}",
+       56
+      ]
+     },
+     {
+      "$tuple": [
+       "ご請求{せいきゅう}申{もう}し上{あ}げました",
+       "請求{せいきゅう}した人{ひと}：自分{じぶん}",
+       58
+      ]
+     },
+     {
+      "$tuple": [
+       "ご容赦{ようしゃ}ください",
+       "許{ゆる}す人{ひと}：相手{あいて}",
+       60
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "mode": "quiz"
+   },
+   "result": {
+    "title": "クイズ：誰{だれ}がする？",
+    "drills": [
+     {
+      "prompt": "ご送金{そうきん}いただいた場合{ばあい}",
+      "answer": "送金{そうきん}した人{ひと}：相手{あいて}",
+      "word": "ご送金{そうきん}いただいた場合{ばあい}",
+      "tail": "送金{そうきん}した人{ひと}：相手{あいて}",
+      "mode": "quiz",
+      "at": 56
+     },
+     {
+      "prompt": "ご請求{せいきゅう}申{もう}し上{あ}げました",
+      "answer": "請求{せいきゅう}した人{ひと}：自分{じぶん}",
+      "word": "ご請求{せいきゅう}申{もう}し上{あ}げました",
+      "tail": "請求{せいきゅう}した人{ひと}：自分{じぶん}",
+      "mode": "quiz",
+      "at": 58
+     },
+     {
+      "prompt": "ご容赦{ようしゃ}ください",
+      "answer": "許{ゆる}す人{ひと}：相手{あいて}",
+      "word": "ご容赦{ようしゃ}ください",
+      "tail": "許{ゆる}す人{ひと}：相手{あいて}",
+      "mode": "quiz",
+      "at": 60
+     }
+    ],
+    "mode": "quiz"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    55,
+    60
+   ],
+   "kwargs": {
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 19
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 55,
+    "until_cue": 60,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "では問題{もんだい}。「ご送金{そうきん}いただいた場合{ばあい}」。送金{そうきん}したのは誰{だれ}？",
+      "vi": "Câu hỏi: \"Go-sōkin itadaita baai\" — ai đã chuyển tiền?",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "相手{あいて}です！こもれび商事{しょうじ}がお金{かね}を送{おく}った場合{ばあい}、ですね。",
+      "vi": "Là đối phương! Trường hợp Komorebi đã chuyển tiền.",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "正解{せいかい}！次{つぎ}。「ご請求{せいきゅう}申{もう}し上{あ}げました」。請求{せいきゅう}したのは誰{だれ}？",
+      "vi": "Đúng! Tiếp: \"Go-seikyū mōshiagemashita\" — ai đề nghị thanh toán?",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "自分{じぶん}、はるかぜ印刷{いんさつ}だね。「ご〜申{もう}し上{あ}げる」は謙譲語{けんじょうご}だよ。",
+      "vi": "Là mình, Harukaze. \"Go ~ mōshiageru\" là khiêm nhường ngữ.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "最後{さいご}。「ご容赦{ようしゃ}ください」。許{ゆる}すのは？",
+      "vi": "Câu cuối: \"Go-yōsha kudasai\" — ai tha thứ?",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "相手{あいて}です！こちらが許{ゆる}してもらう立場{たちば}ですから。",
+      "vi": "Là đối phương! Mình là bên xin được bỏ qua mà.",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "title": "クイズ：誰{だれ}がする？",
+     "drills": [
+      {
+       "prompt": "ご送金{そうきん}いただいた場合{ばあい}",
+       "answer": "送金{そうきん}した人{ひと}：相手{あいて}",
+       "word": "ご送金{そうきん}いただいた場合{ばあい}",
+       "tail": "送金{そうきん}した人{ひと}：相手{あいて}",
+       "mode": "quiz",
+       "atLine": 1
+      },
+      {
+       "prompt": "ご請求{せいきゅう}申{もう}し上{あ}げました",
+       "answer": "請求{せいきゅう}した人{ひと}：自分{じぶん}",
+       "word": "ご請求{せいきゅう}申{もう}し上{あ}げました",
+       "tail": "請求{せいきゅう}した人{ひと}：自分{じぶん}",
+       "mode": "quiz",
+       "atLine": 3
+      },
+      {
+       "prompt": "ご容赦{ようしゃ}ください",
+       "answer": "許{ゆる}す人{ひと}：相手{あいて}",
+       "word": "ご容赦{ようしゃ}ください",
+       "tail": "許{ゆる}す人{ひと}：相手{あいて}",
+       "mode": "quiz",
+       "atLine": 5
+      }
+     ],
+     "mode": "quiz"
+    }
+   }
+  },
+  {
+   "id": 21,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    61,
+    63
+   ],
+   "kwargs": {
+    "question": "「まだお金が振り込まれていません」。督促状で正しいのはどれ？",
+    "options": [
+     "早くお金を振り込んでください",
+     "いまだご送金を確認できておりません",
+     "お金を払わないのは困ります"
+    ],
+    "answer": 1,
+    "explain": "「確認できておりません」と書けば、相手を責めない表現になります。",
+    "think": 5
+   },
+   "result": {
+    "template": "practice",
+    "cue": 61,
+    "until_cue": 63,
+    "title": "Trắc nghiệm",
+    "question": "「まだお金が振り込まれていません」。督促状で正しいのはどれ？",
+    "options": [
+     "早くお金を振り込んでください",
+     "いまだご送金を確認できておりません",
+     "お金を払わないのは困ります"
+    ],
+    "answer": 1,
+    "think": 5,
+    "delay": 1,
+    "explain": "「確認できておりません」と書けば、相手を責めない表現になります。"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:drills",
+   "args": [
+    "応用練習{おうようれんしゅう}②",
+    [
+     {
+      "$tuple": [
+       "忙{いそが}しいと思{おも}うけど、すぐ払{はら}って",
+       "ご多用中{たようちゅう}とは存{ぞん}じますが、至急{しきゅう}ご送金{そうきん}を",
+       65
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "mode": "quiz"
+   },
+   "result": {
+    "title": "応用練習{おうようれんしゅう}②",
+    "drills": [
+     {
+      "prompt": "忙{いそが}しいと思{おも}うけど、すぐ払{はら}って",
+      "answer": "ご多用中{たようちゅう}とは存{ぞん}じますが、至急{しきゅう}ご送金{そうきん}を",
+      "word": "忙{いそが}しいと思{おも}うけど、すぐ払{はら}って",
+      "tail": "ご多用中{たようちゅう}とは存{ぞん}じますが、至急{しきゅう}ご送金{そうきん}を",
+      "mode": "quiz",
+      "at": 65
+     }
+    ],
+    "mode": "quiz"
+   }
+  },
+  {
+   "id": 23,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    64,
+    65
+   ],
+   "kwargs": {
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 22
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 64,
+    "until_cue": 65,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "二問目{にもんめ}。「忙{いそが}しいと思{おも}うけど、すぐ払{はら}ってください」を丁寧{ていねい}に言{い}うと？",
+      "vi": "Câu 2: \"Chắc anh bận nhưng trả ngay giúp\" nói lịch sự thế nào?",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "答{こた}えは「ご多用中{たようちゅう}とは存{ぞん}じますが、至急{しきゅう}ご送金{そうきん}くださいますようお願{ねが}い申{もう}し上{あ}げます」。",
+      "vi": "Đáp án: \"Go-tayōchū to wa zonjimasu ga, shikyū go-sōkin kudasaimasu yō...\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "title": "応用練習{おうようれんしゅう}②",
+     "drills": [
+      {
+       "prompt": "忙{いそが}しいと思{おも}うけど、すぐ払{はら}って",
+       "answer": "ご多用中{たようちゅう}とは存{ぞん}じますが、至急{しきゅう}ご送金{そうきん}を",
+       "word": "忙{いそが}しいと思{おも}うけど、すぐ払{はら}って",
+       "tail": "ご多用中{たようちゅう}とは存{ぞん}じますが、至急{しきゅう}ご送金{そうきん}を",
+       "mode": "quiz",
+       "atLine": 1
+      }
+     ],
+     "mode": "quiz"
+    }
+   }
+  },
+  {
+   "id": 24,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    66,
+    68
+   ],
+   "kwargs": {
+    "question": "「もう払っていたら、ごめんなさい」。督促状らしいのは？",
+    "options": [
+     "もう払っていたら、ごめんなさい",
+     "払ったなら連絡してください",
+     "本状と行き違いの場合は、悪しからずご容赦ください"
+    ],
+    "answer": 2,
+    "explain": "行き違いへのお詫びは「悪しからずご容赦ください」が定番です。",
+    "think": 5
+   },
+   "result": {
+    "template": "practice",
+    "cue": 66,
+    "until_cue": 68,
+    "title": "Trắc nghiệm",
+    "question": "「もう払っていたら、ごめんなさい」。督促状らしいのは？",
+    "options": [
+     "もう払っていたら、ごめんなさい",
+     "払ったなら連絡してください",
+     "本状と行き違いの場合は、悪しからずご容赦ください"
+    ],
+    "answer": 2,
+    "think": 5,
+    "delay": 1,
+    "explain": "行き違いへのお詫びは「悪しからずご容赦ください」が定番です。"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "今日{きょう}のまとめ",
+    [
+     {
+      "$tuple": [
+       "日付{ひづけ}・金額{きんがく}は正確{せいかく}に",
+       "ngày & số tiền chính xác",
+       "🔢",
+       69
+      ]
+     },
+     {
+      "$tuple": [
+       "請求書{せいきゅうしょ}と一致{いっち}させる",
+       "khớp với hóa đơn",
+       "🧾",
+       69
+      ]
+     },
+     {
+      "$tuple": [
+       "督促{とくそく}は責{せ}めずに婉曲{えんきょく}に",
+       "đôn đốc: không trách",
+       "🌀",
+       70
+      ]
+     },
+     {
+      "$tuple": [
+       "行{い}き違{ちが}いのお詫{わ}び",
+       "xin lỗi nếu lệch nhau",
+       "🔁",
+       70
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "今日{きょう}のまとめ",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "日付{ひづけ}・金額{きんがく}は正確{せいかく}に",
+      "vi": "ngày & số tiền chính xác",
+      "at": 69,
+      "icon": "🔢"
+     },
+     {
+      "jp": "請求書{せいきゅうしょ}と一致{いっち}させる",
+      "vi": "khớp với hóa đơn",
+      "at": 69,
+      "icon": "🧾"
+     },
+     {
+      "jp": "督促{とくそく}は責{せ}めずに婉曲{えんきょく}に",
+      "vi": "đôn đốc: không trách",
+      "at": 70,
+      "icon": "🌀"
+     },
+     {
+      "jp": "行{い}き違{ちが}いのお詫{わ}び",
+      "vi": "xin lỗi nếu lệch nhau",
+      "at": 70,
+      "icon": "🔁"
+     }
+    ]
+   }
+  },
+  {
+   "id": 26,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    69,
+    70
+   ],
+   "kwargs": {
+    "bg": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 25
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 69,
+    "until_cue": 70,
+    "background": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}のまとめです。請求状{せいきゅうじょう}は日付{ひづけ}と金額{きんがく}を正確{せいかく}に。請求書{せいきゅうしょ}と必{かなら}ず一致{いっち}させます。",
+      "vi": "Tóm tắt: thư đề nghị thanh toán ghi ngày, số tiền chính xác, khớp hóa đơn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "督促状{とくそくじょう}は責{せ}めずに「確認{かくにん}できておりません」。行{い}き違{ちが}いへのお詫{わ}びも忘{わす}れずに。",
+      "vi": "Thư đôn đốc không trách: \"chưa xác nhận được\"; nhớ xin lỗi nếu lệch nhau.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "今日{きょう}のまとめ",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "日付{ひづけ}・金額{きんがく}は正確{せいかく}に",
+       "vi": "ngày & số tiền chính xác",
+       "icon": "🔢",
+       "atLine": 0
+      },
+      {
+       "jp": "請求書{せいきゅうしょ}と一致{いっち}させる",
+       "vi": "khớp với hóa đơn",
+       "icon": "🧾",
+       "atLine": 0
+      },
+      {
+       "jp": "督促{とくそく}は責{せ}めずに婉曲{えんきょく}に",
+       "vi": "đôn đốc: không trách",
+       "icon": "🌀",
+       "atLine": 1
+      },
+      {
+       "jp": "行{い}き違{ちが}いのお詫{わ}び",
+       "vi": "xin lỗi nếu lệch nhau",
+       "icon": "🔁",
+       "atLine": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 27,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    71,
+    73
+   ],
+   "kwargs": {
+    "bg": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "sprite": "clap.png",
+    "danmaku": {
+     "$dict": [
+      [
+       73,
+       {
+        "$tuple": [
+         "社外文書{しゃがいぶんしょ}",
+         "văn bản đối ngoại"
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 71,
+    "until_cue": 73,
+    "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "lines": [
+     {
+      "who": "ふみ",
+      "text": "はなさん、督促状{とくそくじょう}、書{か}き直{なお}せた？",
+      "vi": "Hana, thư đôn đốc sửa xong chưa?",
+      "sprite": "cast/fumi/fumi_office/O01_thinking.png"
+     },
+     {
+      "who": "はな",
+      "text": "はい！「何{なに}かの手違{てちが}いかと存{ぞん}じますが」から始{はじ}めて、最後{さいご}は「悪{あ}しからず」です！",
+      "vi": "Rồi ạ! Mở bằng \"có lẽ có chút nhầm lẫn\", cuối cùng là \"ashikarazu\"!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "これで第{だい}三章{さんしょう}の社外文書{しゃがいぶんしょ}はコンプリートです！次回{じかい}はビジネスメールの文例{ぶんれい}です。",
+      "vi": "Vậy là hoàn thành Chương 3 văn bản đối ngoại! Bài sau: mẫu email thương mại.",
+      "sprite": "izumi-vn/izumi_teacher/O01_clap.png",
+      "danmaku": [
+       {
+        "word": "社外文書{しゃがいぶんしょ}",
+        "meaning": "văn bản đối ngoại",
+        "lane": 0
+       }
+      ]
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_clap.png"
+   }
+  },
+  {
+   "id": 28,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.save",
+   "args": [
+    {
+     "$ref": 1
+    },
+    [
+     {
+      "$ref": 4
+     },
+     {
+      "$ref": 6
+     },
+     {
+      "$ref": 8
+     },
+     {
+      "$ref": 10
+     },
+     {
+      "$ref": 12
+     },
+     {
+      "$ref": 14
+     },
+     {
+      "$ref": 15
+     },
+     {
+      "$ref": 18
+     },
+     {
+      "$ref": 20
+     },
+     {
+      "$ref": 21
+     },
+     {
+      "$ref": 23
+     },
+     {
+      "$ref": 24
+     },
+     {
+      "$ref": 26
+     },
+     {
+      "$ref": 27
+     }
+    ]
+   ],
+   "kwargs": {
+    "check": true,
+    "strict": true
+   },
+   "result": {
+    "$lesson_path": "biz-letter-ch3-bai5.visuals.json"
+   }
+  },
+  {
+   "id": 29,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:short",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "start": {
+     "$tuple": [
+      33,
+      39
+     ]
+    },
+    "grammar": {
+     "cue": 33,
+     "title": "督促{とくそく}のNGとOK",
+     "parts": [
+      {
+       "$tuple": [
+        "払{はら}っていません",
+        "NG",
+        "pink"
+       ]
+      },
+      {
+       "$tuple": [
+        "確認{かくにん}できておりません",
+        "OK",
+        "mint"
+       ]
+      }
+     ],
+     "join": "→",
+     "result": {
+      "$tuple": [
+       "悪{あ}しからずご容赦{ようしゃ}ください",
+       "行{い}き違{ちが}い"
+      ]
+     }
+    },
+    "examples": [
+     {
+      "$tuple": [
+       "いまだご送金{そうきん}を確認{かくにん}できておりません",
+       "Vẫn chưa xác nhận được khoản chuyển",
+       33
+      ]
+     },
+     {
+      "$tuple": [
+       "何{なに}かの手違{てちが}いかと存{ぞん}じますが",
+       "Có lẽ có chút nhầm lẫn…",
+       37
+      ]
+     },
+     {
+      "$tuple": [
+       "行{い}き違{ちが}いの場合{ばあい}は悪{あ}しからず",
+       "Nếu đã chuyển rồi, xin bỏ qua",
+       39
+      ]
+     }
+    ],
+    "bg": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "sprite": "pointing.png",
+    "examples_title": "督促状{とくそくじょう}の定番{ていばん}フレーズ"
+   },
+   "raises": "ValueError"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "biz-letter-ch3-bai5.intro.json",
+   "sha256": "5194f2643e7cb61e17b2b9197901ebcaf6e35766ffbd631800e8b96400f05ee9",
+   "op": 2
+  },
+  {
+   "path": "biz-letter-ch3-bai5.outro.json",
+   "sha256": "38abef529811696acc9510e22b60c7755e4a2f4894854cc738b285a75f1fb0e8",
+   "op": 3
+  },
+  {
+   "path": "biz-letter-ch3-bai5.visuals.json",
+   "sha256": "976435a51feeefd25f73207801ba8502352e92ad8baaa28ddfe94e3e4804f755",
+   "op": 28
+  }
+ ],
+ "raised": "ValueError",
+ "complete": true,
+ "issues": []
+}

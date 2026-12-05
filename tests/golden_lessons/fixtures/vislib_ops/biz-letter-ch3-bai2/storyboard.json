@@ -1,0 +1,256 @@
+{
+  "lesson_id": "biz-letter-ch3-bai2",
+  "level": "N2",
+  "profile": "business_email",
+  "aspect": "16:9",
+  "style_recipe": "default",
+  "scenes": [
+    {
+      "scene_id": "s01_hook_system_excuse",
+      "background": "BG.OFFICE",
+      "main_component": "vn",
+      "overlay": [
+        "danmaku:詫び状",
+        "sfx:whoosh"
+      ],
+      "anchor": "u01..u05",
+      "cue_start": 0,
+      "cue_end": 4,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "「システムのせい」はNG？"
+      ],
+      "notes": "Hana muốn đổ lỗi cho hệ thống; Fumi: phải nhận lỗi."
+    },
+    {
+      "scene_id": "s02_what_is_wabijo_cards",
+      "background": "BG.SEMINAR",
+      "main_component": "cards",
+      "overlay": [
+        "progress_pill",
+        "sfx:pop"
+      ],
+      "anchor": "u06..u12",
+      "cue_start": 5,
+      "cue_end": 11,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "詫{わ}び状{じょう}とは",
+        "言{い}い訳{わけ}はNG"
+      ],
+      "notes": "6 thẻ: mục đích, không biện minh, bố cục, xin lỗi ngay, đến tận nơi."
+    },
+    {
+      "scene_id": "s03_case1_wrong_delivery_doc",
+      "background": "BG.MEETING",
+      "main_component": "doc",
+      "overlay": [
+        "danmaku:付",
+        "danmaku:手違い",
+        "marks_highlight",
+        "sfx:pop"
+      ],
+      "anchor": "u13..u27",
+      "cue_start": 12,
+      "cue_end": 26,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "誤納品{ごのうひん}のお詫{わ}び",
+        "確認不足{かくにんぶそく}によるもの"
+      ],
+      "notes": "Ví dụ 1 tự soạn: つばさ商会 西村 → みなと工務店 岡田様, giao nhầm 20/100 chiếc L-50."
+    },
+    {
+      "scene_id": "s04_flow_chalk",
+      "background": "BG.CLASS",
+      "main_component": "vn",
+      "overlay": [
+        "dust_particles",
+        "sfx:chalk"
+      ],
+      "anchor": "u28..u30",
+      "cue_start": 27,
+      "cue_end": 29,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "事実{じじつ}・お詫{わ}び",
+        "原因{げんいん}・対応{たいおう}",
+        "決意{けつい}・お詫{わ}び"
+      ],
+      "notes": "Phấn: trình tự thư xin lỗi."
+    },
+    {
+      "scene_id": "s05_case2_double_billing_doc",
+      "background": "BG.MEETING2",
+      "main_component": "doc",
+      "overlay": [
+        "danmaku:指摘",
+        "danmaku:査収",
+        "marks_highlight",
+        "sfx:pop"
+      ],
+      "anchor": "u31..u43",
+      "cue_start": 30,
+      "cue_end": 42,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "拝復{はいふく}で返事{へんじ}",
+        "当方{とうほう}の入力{にゅうりょく}ミス"
+      ],
+      "notes": "Ví dụ 2 tự soạn: つばさ商会 小林 → あさひ食品 村上様, lập hóa đơn hai lần (拝復, 当方)."
+    },
+    {
+      "scene_id": "s06_points_cards",
+      "background": "BG.LOUNGE",
+      "main_component": "cards",
+      "overlay": [
+        "progress_pill",
+        "sfx:pop"
+      ],
+      "anchor": "u44..u47",
+      "cue_start": 43,
+      "cue_end": 46,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "作成{さくせい}のポイント"
+      ],
+      "notes": "Chưa rõ nguyên nhân vẫn xin lỗi ngay; lỗi mình thì nêu sự việc + xin lỗi."
+    },
+    {
+      "scene_id": "s07_variation_compare",
+      "background": "BG.CLASS",
+      "main_component": "compare",
+      "overlay": [
+        "sfx:whoosh",
+        "before_after"
+      ],
+      "anchor": "u48..u52",
+      "cue_start": 47,
+      "cue_end": 51,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "お詫{わ}びのバリエーション"
+      ],
+      "notes": "3 cặp câu xin lỗi cơ bản ↔ thay thế."
+    },
+    {
+      "scene_id": "s08_juju_cards",
+      "background": "BG.CLASS",
+      "main_component": "cards",
+      "overlay": [
+        "progress_pill",
+        "sfx:pop"
+      ],
+      "anchor": "u53..u55",
+      "cue_start": 52,
+      "cue_end": 54,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "授受表現{じゅじゅひょうげん}：誰{だれ}がする？"
+      ],
+      "notes": "ご注文いただきました / ご容赦くださいますよう."
+    },
+    {
+      "scene_id": "s09_juju_quiz_drills",
+      "background": "BG.CLASS",
+      "main_component": "drills",
+      "overlay": [
+        "countdown",
+        "sfx:ting"
+      ],
+      "anchor": "u56..u61",
+      "cue_start": 55,
+      "cue_end": 60,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "クイズ：誰{だれ}がする？"
+      ],
+      "notes": "ご査収 / 伺いたく / ご指摘いただいた."
+    },
+    {
+      "scene_id": "s10_apply_q1_practice",
+      "background": "BG.CLASS",
+      "main_component": "practice",
+      "overlay": [
+        "countdown",
+        "sfx:ting"
+      ],
+      "anchor": "u62..u64",
+      "cue_start": 61,
+      "cue_end": 63,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "原因{げんいん}が不明{ふめい}なとき"
+      ],
+      "notes": "Chưa rõ nguyên nhân thì viết thế nào."
+    },
+    {
+      "scene_id": "s11_apply_q2_drills",
+      "background": "BG.CLASS",
+      "main_component": "drills",
+      "overlay": [
+        "countdown",
+        "sfx:ting"
+      ],
+      "anchor": "u65..u66",
+      "cue_start": 64,
+      "cue_end": 65,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "もう二度{にど}としません"
+      ],
+      "notes": "Đổi sang 二度とこのような不手際のないよう."
+    },
+    {
+      "scene_id": "s12_apply_q3_practice",
+      "background": "BG.CLASS",
+      "main_component": "practice",
+      "overlay": [
+        "countdown",
+        "sfx:ting"
+      ],
+      "anchor": "u67..u69",
+      "cue_start": 66,
+      "cue_end": 68,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "他社{たしゃ}のミスでも"
+      ],
+      "notes": "Lỗi bên vận chuyển vẫn là trách nhiệm mình."
+    },
+    {
+      "scene_id": "s13_summary_cards",
+      "background": "BG.OFFICE2",
+      "main_component": "cards",
+      "overlay": [
+        "progress_pill",
+        "sfx:pop"
+      ],
+      "anchor": "u70..u71",
+      "cue_start": 69,
+      "cue_end": 70,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "今日{きょう}のまとめ"
+      ],
+      "notes": "4 thẻ tổng kết."
+    },
+    {
+      "scene_id": "s14_rewrite_and_next",
+      "background": "BG.DESK",
+      "main_component": "vn",
+      "overlay": [
+        "danmaku:案内状",
+        "sfx:whoosh"
+      ],
+      "anchor": "u72..u74",
+      "cue_start": 71,
+      "cue_end": 73,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "次回{じかい}：通知{つうち}・案内状{あんないじょう}"
+      ],
+      "notes": "Hana sửa lời xin lỗi; hẹn bài 通知・案内状."
+    }
+  ]
+}

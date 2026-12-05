@@ -64,6 +64,9 @@ Mọi agent làm việc trong repo này theo **cùng một bộ luật**, dù ch
     hết phiên, báo cáo cho thầy theo mẫu ở `docs/LO-TRINH-RUST.md` mục 6: chặng/mục, đã xong, kiểm chứng (lệnh và kết
     quả thật), chưa xong/lệch, **bước tiếp theo** (1–3 việc cụ thể, đánh dấu ⚠️ việc cần thầy duyệt). Cập nhật bảng
     "Tiến độ" (mục 7) của file đó trong cùng PR. Lộ trình chuyển sang Rust: `docs/LO-TRINH-RUST.md`.
+16. **Viết, sửa hoặc review mã Rust: luôn dùng skill `rust-skills`** (Claude Code: gọi skill trước lần sửa/review
+    `.rs` hoặc `Cargo.toml` đầu tiên của việc). Agent không có skill này theo quy tắc Rust R1–R13 trong `AGENTS.md`.
+    Repo này là dự án Rust: quy tắc áp dụng cho mọi crate trong `crates/` và `apps/izumi-ui`.
 
 <!-- END:CLAUDE-RULES -->
 

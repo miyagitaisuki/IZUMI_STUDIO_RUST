@@ -1,0 +1,2697 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "4426e5e73f6a98e201ad2355aac0b41e8aa9937432eb72b40eeca87effe4b862",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "biz-letter-ch3-bai4",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "biz-letter-ch3-bai4.script.txt",
+   "sha256": "44bc2995488c02abfe33299adc3c22e57770aac98cb3a162f56e1287c06bab6c"
+  },
+  {
+   "path": "biz-letter-ch3-bai4.script.vi.txt",
+   "sha256": "449fe76e53361c3f7ff130acefec14aa1c2f0a183336af9c9d83937c732ed3f8"
+  },
+  {
+   "path": "biz-letter-ch3-bai4.words.json",
+   "sha256": "fa31a7d2a9b361cd6e3fa6a84c9aebf6d8bb68c24b9ae5b9193e7d3d1a7f87e9"
+  },
+  {
+   "path": "make_visuals.py",
+   "sha256": "ce81ef0d4b0013e426059b2128b980bdd844cbbcc47a7adc95b4ed0c0bed6cf2"
+  },
+  {
+   "path": "project.yaml",
+   "sha256": "3c160dd4952b908b70dce37c6f27c7cb9eb1ea21401d55372a21b48ef26dc9be"
+  },
+  {
+   "path": "storyboard.json",
+   "sha256": "93dab04400aa5ec1a62e521cf5901c0285a519c8c390582c01588bf7642d12b7"
+  },
+  {
+   "path": "thumbnail.json",
+   "sha256": "f597d48f3ac964c7589df03d9c75414118664495e14a0db6c0583122afca3df9"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "biz-letter-ch3-bai4",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {
+    "outfit": "izumi_teacher",
+    "warn_script": true
+   },
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.intro",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "title": "社外文書 ④ 回答の文書の書き方",
+    "subtitle": "ビジネス日本語 ・ 第3章 ④ 回答の文書",
+    "text": "「値引{ねび}きはできません」…この一言{ひとこと}で取引{とりひき}が終{お}わるかも？今日{きょう}は承諾{しょうだく}と断{ことわ}りの回答{かいとう}です！",
+    "translation": "“Không giảm giá được”… một câu này có thể chấm dứt giao dịch? Hôm nay học thư chấp thuận và thư từ chối!",
+    "sprite": "worried.png",
+    "video_bg": "video/hooks/16x9/hook_tokyo_morning_commute.mp4",
+    "save": true
+   },
+   "result": {
+    "scene_type": "intro",
+    "avatar": "izumi-vn",
+    "sprite": "izumi-vn/izumi_teacher/O01_worried.png",
+    "video_bg": "video/hooks/16x9/hook_tokyo_morning_commute.mp4",
+    "subtitle": "ビジネス日本語 ・ 第3章 ④ 回答の文書",
+    "title": "社外文書 ④ 回答の文書の書き方",
+    "text": "「値引{ねび}きはできません」…この一言{ひとこと}で取引{とりひき}が終{お}わるかも？今日{きょう}は承諾{しょうだく}と断{ことわ}りの回答{かいとう}です！",
+    "translation": "“Không giảm giá được”… một câu này có thể chấm dứt giao dịch? Hôm nay học thư chấp thuận và thư từ chối!",
+    "speaker": 1431611904
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.outro",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "title": "また次の動画で！",
+    "subtitle": "ビジネス日本語 ・ 第3章 ④ 回答の文書",
+    "text": "みなさん、最後{さいご}まで見{み}てくれてありがとうございました！次回{じかい}は請求状{せいきゅうじょう}・督促状{とくそくじょう}です。チャンネル登録{とうろく}もよろしくお願{ねが}いします。",
+    "translation": "Cảm ơn các bạn đã xem đến cuối! Bài sau là thư đề nghị thanh toán và thư đôn đốc. Nhớ đăng ký kênh nhé!",
+    "sprite": "bow.png",
+    "video_bg": "scenes/outro/starry_night_through_window_71661e7e.mp4",
+    "save": true
+   },
+   "result": {
+    "scene_type": "outro",
+    "avatar": "izumi-vn",
+    "sprite": "izumi-vn/izumi_teacher/O01_bow.png",
+    "video_bg": "scenes/outro/starry_night_through_window_71661e7e.mp4",
+    "subtitle": "ビジネス日本語 ・ 第3章 ④ 回答の文書",
+    "title": "また次の動画で！",
+    "text": "みなさん、最後{さいご}まで見{み}てくれてありがとうございました！次回{じかい}は請求状{せいきゅうじょう}・督促状{とくそくじょう}です。チャンネル登録{とうろく}もよろしくお願{ねが}いします。",
+    "translation": "Cảm ơn các bạn đã xem đến cuối! Bài sau là thư đề nghị thanh toán và thư đôn đốc. Nhớ đăng ký kênh nhé!",
+    "speaker": 1431611904
+   }
+  },
+  {
+   "id": 4,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    0,
+    4
+   ],
+   "kwargs": {
+    "bg": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "sprite": "worried.png",
+    "danmaku": {
+     "$dict": [
+      [
+       3,
+       {
+        "$tuple": [
+         "回答{かいとう}",
+         "hồi đáp"
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 0,
+    "until_cue": 4,
+    "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "先輩{せんぱい}、お客様{きゃくさま}から十五{じゅうご}パーセント値引{ねび}きしてほしいと言{い}われました。",
+      "vi": "Anh ơi, khách yêu cầu giảm giá 15%.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "無理{むり}なので、「できません」と一言{ひとこと}で返事{へんじ}してもいいですか？",
+      "vi": "Không được nên em trả lời gọn \"Không được\" có sao không ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "それだと関係{かんけい}が壊{こわ}れちゃうよ。断{ことわ}るときこそ、言葉{ことば}を選{えら}ばないと。",
+      "vi": "Thế thì mất lòng khách đấy. Chính lúc từ chối mới phải chọn lời.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}は第{だい}三章{さんしょう}の四{よん}、「回答{かいとう}の文書{ぶんしょ}」です。",
+      "vi": "Hôm nay: Chương 3 phần 4, \"Văn bản hồi đáp\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_worried.png",
+      "danmaku": [
+       {
+        "word": "回答{かいとう}",
+        "meaning": "hồi đáp",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "いずみ先生",
+      "text": "引{ひ}き受{う}けるとき、断{ことわ}るとき、それぞれの書{か}き方{かた}を学{まな}びましょう。",
+      "vi": "Học cách viết cho cả khi nhận lời lẫn khi từ chối.",
+      "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "回答{かいとう}の文書{ぶんしょ}とは",
+    [
+     {
+      "$tuple": [
+       "依頼{いらい}・交渉{こうしょう}・問{と}い合{あ}わせへの答{こた}え",
+       "trả lời đề nghị, đàm phán",
+       "💬",
+       5
+      ]
+     },
+     {
+      "$tuple": [
+       "承諾{しょうだく}・断{ことわ}り・譲歩{じょうほ}",
+       "chấp thuận/từ chối/nhượng bộ",
+       "🔀",
+       6
+      ]
+     },
+     {
+      "$tuple": [
+       "承諾{しょうだく}は明確{めいかく}に",
+       "chấp thuận: ghi rõ ràng",
+       "✅",
+       7
+      ]
+     },
+     {
+      "$tuple": [
+       "断{ことわ}りは遠回{とおまわ}しに",
+       "từ chối: uyển chuyển",
+       "🌀",
+       8
+      ]
+     },
+     {
+      "$tuple": [
+       "依頼{いらい}へのお礼{れい}を忘{わす}れずに",
+       "nhớ cảm ơn",
+       "💐",
+       9
+      ]
+     },
+     {
+      "$tuple": [
+       "譲歩点{じょうほてん}と主張{しゅちょう}を明記{めいき}",
+       "ghi rõ nhượng bộ & quan điểm",
+       "⚖️",
+       10
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "回答{かいとう}の文書{ぶんしょ}とは",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "依頼{いらい}・交渉{こうしょう}・問{と}い合{あ}わせへの答{こた}え",
+      "vi": "trả lời đề nghị, đàm phán",
+      "at": 5,
+      "icon": "💬"
+     },
+     {
+      "jp": "承諾{しょうだく}・断{ことわ}り・譲歩{じょうほ}",
+      "vi": "chấp thuận/từ chối/nhượng bộ",
+      "at": 6,
+      "icon": "🔀"
+     },
+     {
+      "jp": "承諾{しょうだく}は明確{めいかく}に",
+      "vi": "chấp thuận: ghi rõ ràng",
+      "at": 7,
+      "icon": "✅"
+     },
+     {
+      "jp": "断{ことわ}りは遠回{とおまわ}しに",
+      "vi": "từ chối: uyển chuyển",
+      "at": 8,
+      "icon": "🌀"
+     },
+     {
+      "jp": "依頼{いらい}へのお礼{れい}を忘{わす}れずに",
+      "vi": "nhớ cảm ơn",
+      "at": 9,
+      "icon": "💐"
+     },
+     {
+      "jp": "譲歩点{じょうほてん}と主張{しゅちょう}を明記{めいき}",
+      "vi": "ghi rõ nhượng bộ & quan điểm",
+      "at": 10,
+      "icon": "⚖️"
+     }
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    5,
+    11
+   ],
+   "kwargs": {
+    "bg": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 5
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 5,
+    "until_cue": 11,
+    "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "回答{かいとう}の文書{ぶんしょ}は、相手{あいて}からの依頼{いらい}や交渉{こうしょう}、問{と}い合{あ}わせに答{こた}える文書{ぶんしょ}です。",
+      "vi": "Văn bản hồi đáp trả lời yêu cầu, đàm phán hay liên hệ của đối phương.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "内容{ないよう}によって、承諾{しょうだく}、断{ことわ}り、譲歩{じょうほ}などに分{わ}かれます。",
+      "vi": "Tùy nội dung mà chia thành: chấp thuận, từ chối, nhượng bộ...",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "承諾状{しょうだくじょう}は丁寧{ていねい}かつ簡潔{かんけつ}に。証拠{しょうこ}になることもあるので、内容{ないよう}を明確{めいかく}に書{か}きます。",
+      "vi": "Thư chấp thuận viết lịch sự, ngắn gọn; có thể thành bằng chứng nên ghi rõ.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "断{ことわ}るときは、「断{ことわ}って申{もう}し訳{わけ}ない」という姿勢{しせい}で、遠回{とおまわ}しな表現{ひょうげん}を使{つか}います。",
+      "vi": "Khi từ chối, giữ thái độ áy náy và dùng cách nói uyển chuyển.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "頼{たの}んでくれたことへのお礼{れい}も書{か}いて、その後{ご}の関係{かんけい}も考{かんが}えるんだよ。",
+      "vi": "Cũng cảm ơn vì họ đã đề nghị, và nghĩ đến quan hệ sau này.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "交渉中{こうしょうちゅう}の回答{かいとう}なら、譲{ゆず}れる点{てん}と主張{しゅちょう}する点{てん}をきちんと書{か}きます。",
+      "vi": "Trả lời khi đang đàm phán thì ghi rõ điểm nhượng bộ và điểm giữ quan điểm.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "断{ことわ}るだけじゃなくて、代{か}わりの案{あん}も出{だ}すんですね！",
+      "vi": "Không chỉ từ chối mà còn đưa phương án khác nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "回答{かいとう}の文書{ぶんしょ}とは",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "依頼{いらい}・交渉{こうしょう}・問{と}い合{あ}わせへの答{こた}え",
+       "vi": "trả lời đề nghị, đàm phán",
+       "icon": "💬",
+       "atLine": 0
+      },
+      {
+       "jp": "承諾{しょうだく}・断{ことわ}り・譲歩{じょうほ}",
+       "vi": "chấp thuận/từ chối/nhượng bộ",
+       "icon": "🔀",
+       "atLine": 1
+      },
+      {
+       "jp": "承諾{しょうだく}は明確{めいかく}に",
+       "vi": "chấp thuận: ghi rõ ràng",
+       "icon": "✅",
+       "atLine": 2
+      },
+      {
+       "jp": "断{ことわ}りは遠回{とおまわ}しに",
+       "vi": "từ chối: uyển chuyển",
+       "icon": "🌀",
+       "atLine": 3
+      },
+      {
+       "jp": "依頼{いらい}へのお礼{れい}を忘{わす}れずに",
+       "vi": "nhớ cảm ơn",
+       "icon": "💐",
+       "atLine": 4
+      },
+      {
+       "jp": "譲歩点{じょうほてん}と主張{しゅちょう}を明記{めいき}",
+       "vi": "ghi rõ nhượng bộ & quan điểm",
+       "icon": "⚖️",
+       "atLine": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 7,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:doc",
+   "args": [
+    "回答{かいとう}（値引{ねび}き交渉{こうしょう}への返事{へんじ}）",
+    [
+     {
+      "$tuple": [
+       null,
+       "20××年{ねん}〇月{がつ}〇日{にち}",
+       {
+        "align": "right",
+        "size": "small"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "to",
+       "株式会社{かぶしきがいしゃ}くすのきホーム　仕入部{しいれぶ}　中島{なかじま}様{さま}"
+      ]
+     },
+     {
+      "$tuple": [
+       "from",
+       "株式会社{かぶしきがいしゃ}やまびこ家具{かぐ}　営業部長{えいぎょうぶちょう}　石井{いしい}",
+       {
+        "align": "right"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "tt",
+       "「T-8」お値引{ねび}きの件{けん}について",
+       {
+        "size": "title"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "f1",
+       "拝復{はいふく}　時下{じか}ますますご清栄{せいえい}のこととお喜{よろこ}び申{もう}し上{あ}げます。"
+      ]
+     },
+     {
+      "$tuple": [
+       "f2",
+       "さて、〇月{がつ}〇日{にち}付{づけ}貴信{きしん}にてご依頼{いらい}のございました件{けん}につき、",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "f3",
+       "検討{けんとう}させていただきました。何{なん}とかご期待{きたい}に沿{そ}えるよう"
+      ]
+     },
+     {
+      "$tuple": [
+       "f4",
+       "努力{どりょく}いたしましたが、誠{まこと}に申{もう}し上{あ}げにくいのですが、"
+      ]
+     },
+     {
+      "$tuple": [
+       "f5",
+       "ご希望{きぼう}どおりの値引{ねび}きはいたしかねます。"
+      ]
+     },
+     {
+      "$tuple": [
+       "f6",
+       "昨今{さっこん}の木材{もくざい}価格{かかく}高騰{こうとう}の影響{えいきょう}で、大変{たいへん}厳{きび}しい状況{じょうきょう}です。",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "f7",
+       "しかしながら、今回{こんかい}は5%の値引{ねび}きを",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "f7b",
+       "させていただきたいと存{ぞん}じます。"
+      ]
+     },
+     {
+      "$tuple": [
+       "f8",
+       "事情{じじょう}をご理解{りかい}いただき、ご了承{りょうしょう}いただけますよう"
+      ]
+     },
+     {
+      "$tuple": [
+       "f9",
+       "何卒{なにとぞ}よろしくお願{ねが}い申{もう}し上{あ}げます。"
+      ]
+     },
+     {
+      "$tuple": [
+       "f10",
+       "まずは取{と}り急{いそ}ぎ、ご回答{かいとう}申{もう}し上{あ}げます。",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "敬具{けいぐ}",
+       {
+        "align": "right"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "$tuple": [
+       "f1",
+       "拝復{はいふく}＝返事{へんじ}",
+       15
+      ]
+     },
+     {
+      "$tuple": [
+       "f2",
+       "貴信{きしん}＝相手{あいて}の手紙{てがみ}",
+       18
+      ]
+     },
+     {
+      "$tuple": [
+       "f3",
+       "期待{きたい}に沿{そ}う努力{どりょく}",
+       19
+      ]
+     },
+     {
+      "$tuple": [
+       "f5",
+       "いたしかねます",
+       21
+      ]
+     },
+     {
+      "$tuple": [
+       "f6",
+       "断{ことわ}る理由{りゆう}",
+       22
+      ]
+     },
+     {
+      "$tuple": [
+       "f7",
+       "しかしながら＋代案{だいあん}",
+       23
+      ]
+     },
+     {
+      "$tuple": [
+       "f9",
+       "了承{りょうしょう}のお願{ねが}い",
+       25
+      ]
+     },
+     {
+      "$tuple": [
+       "f10",
+       "まずは取{と}り急{いそ}ぎ",
+       26
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "document": {
+     "kind": "回答{かいとう}（値引{ねび}き交渉{こうしょう}への返事{へんじ}）",
+     "lines": [
+      {
+       "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+       "align": "right",
+       "size": "small"
+      },
+      {
+       "text": "株式会社{かぶしきがいしゃ}くすのきホーム　仕入部{しいれぶ}　中島{なかじま}様{さま}",
+       "id": "to"
+      },
+      {
+       "text": "株式会社{かぶしきがいしゃ}やまびこ家具{かぐ}　営業部長{えいぎょうぶちょう}　石井{いしい}",
+       "id": "from",
+       "align": "right"
+      },
+      {
+       "text": "「T-8」お値引{ねび}きの件{けん}について",
+       "id": "tt",
+       "size": "title"
+      },
+      {
+       "text": "拝復{はいふく}　時下{じか}ますますご清栄{せいえい}のこととお喜{よろこ}び申{もう}し上{あ}げます。",
+       "id": "f1"
+      },
+      {
+       "text": "さて、〇月{がつ}〇日{にち}付{づけ}貴信{きしん}にてご依頼{いらい}のございました件{けん}につき、",
+       "id": "f2",
+       "indent": 1
+      },
+      {
+       "text": "検討{けんとう}させていただきました。何{なん}とかご期待{きたい}に沿{そ}えるよう",
+       "id": "f3"
+      },
+      {
+       "text": "努力{どりょく}いたしましたが、誠{まこと}に申{もう}し上{あ}げにくいのですが、",
+       "id": "f4"
+      },
+      {
+       "text": "ご希望{きぼう}どおりの値引{ねび}きはいたしかねます。",
+       "id": "f5"
+      },
+      {
+       "text": "昨今{さっこん}の木材{もくざい}価格{かかく}高騰{こうとう}の影響{えいきょう}で、大変{たいへん}厳{きび}しい状況{じょうきょう}です。",
+       "id": "f6",
+       "indent": 1
+      },
+      {
+       "text": "しかしながら、今回{こんかい}は5%の値引{ねび}きを",
+       "id": "f7",
+       "indent": 1
+      },
+      {
+       "text": "させていただきたいと存{ぞん}じます。",
+       "id": "f7b"
+      },
+      {
+       "text": "事情{じじょう}をご理解{りかい}いただき、ご了承{りょうしょう}いただけますよう",
+       "id": "f8"
+      },
+      {
+       "text": "何卒{なにとぞ}よろしくお願{ねが}い申{もう}し上{あ}げます。",
+       "id": "f9"
+      },
+      {
+       "text": "まずは取{と}り急{いそ}ぎ、ご回答{かいとう}申{もう}し上{あ}げます。",
+       "id": "f10",
+       "indent": 1
+      },
+      {
+       "text": "敬具{けいぐ}",
+       "align": "right"
+      }
+     ],
+     "marks": [
+      {
+       "target": "f1",
+       "label": "拝復{はいふく}＝返事{へんじ}",
+       "at": 15
+      },
+      {
+       "target": "f2",
+       "label": "貴信{きしん}＝相手{あいて}の手紙{てがみ}",
+       "at": 18
+      },
+      {
+       "target": "f3",
+       "label": "期待{きたい}に沿{そ}う努力{どりょく}",
+       "at": 19
+      },
+      {
+       "target": "f5",
+       "label": "いたしかねます",
+       "at": 21
+      },
+      {
+       "target": "f6",
+       "label": "断{ことわ}る理由{りゆう}",
+       "at": 22
+      },
+      {
+       "target": "f7",
+       "label": "しかしながら＋代案{だいあん}",
+       "at": 23
+      },
+      {
+       "target": "f9",
+       "label": "了承{りょうしょう}のお願{ねが}い",
+       "at": 25
+      },
+      {
+       "target": "f10",
+       "label": "まずは取{と}り急{いそ}ぎ",
+       "at": 26
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 8,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    12,
+    26
+   ],
+   "kwargs": {
+    "bg": "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+    "sprite": "pointing.png",
+    "danmaku": {
+     "$dict": [
+      [
+       18,
+       {
+        "$tuple": [
+         "貴信{きしん}",
+         "thư của quý vị"
+        ]
+       }
+      ],
+      [
+       22,
+       {
+        "$tuple": [
+         "高騰{こうとう}",
+         "tăng vọt"
+        ]
+       }
+      ]
+     ]
+    },
+    "board": {
+     "$ref": 7
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 12,
+    "until_cue": 26,
+    "background": "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ケース一{いち}は、値引{ねび}きの交渉{こうしょう}への回答{かいとう}です。",
+      "vi": "Ví dụ 1: hồi đáp đề nghị giảm giá.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "くすのきホームの中島様{なかじまさま}から、テーブルの価格{かかく}を下{さ}げてほしいという手紙{てがみ}が届{とど}きました。",
+      "vi": "Ông Nakajima (Kusunoki Home) gửi thư đề nghị giảm giá bàn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "返事{へんじ}を書{か}くのは、やまびこ家具{かぐ}の石井{いしい}部長{ぶちょう}です。",
+      "vi": "Người viết thư trả lời là trưởng phòng Ishii (Yamabiko Kagu).",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "先{さき}に手紙{てがみ}をもらったから、頭語{とうご}は「拝復{はいふく}」だね。",
+      "vi": "Vì nhận thư trước nên mở đầu là \"Haifuku\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「〇月{がつ}〇日{にち}付{づけ}貴信{きしん}にてご依頼{いらい}のございました件{けん}につき、検討{けんとう}させていただきました」。",
+      "vi": "\"Về đề nghị trong thư quý công ty đề ngày..., chúng tôi đã xem xét\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "「貴信{きしん}」って何{なん}ですか？",
+      "vi": "\"Kishin\" là gì ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "相手{あいて}からの手紙{てがみ}を、敬{うやま}って言{い}う言葉{ことば}です。",
+      "vi": "Là từ tôn kính chỉ thư của đối phương.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "danmaku": [
+       {
+        "word": "貴信{きしん}",
+        "meaning": "thư của quý vị",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「何{なん}とかご期待{きたい}に沿{そ}えるよう努力{どりょく}いたしましたが」。まず、努力{どりょく}したことを伝{つた}えます。",
+      "vi": "\"Đã cố gắng để đáp ứng mong muốn của quý vị, nhưng...\" — cho thấy đã nỗ lực.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「誠{まこと}に申{もう}し上{あ}げにくいのですが、ご希望{きぼう}どおりの値引{ねび}きはいたしかねます」。",
+      "vi": "\"Thật khó nói, nhưng chúng tôi không thể giảm giá như mong muốn\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「いたしかねます」は、事情{じじょう}があってできない、という断{ことわ}りの表現{ひょうげん}。「できません」より柔{やわ}らかいよ。",
+      "vi": "\"Itashikanemasu\" là từ chối vì hoàn cảnh, mềm hơn \"dekimasen\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "理由{りゆう}も書{か}きます。「昨今{さっこん}の木材{もくざい}価格{かかく}高騰{こうとう}の影響{えいきょう}で、大変{たいへん}厳{きび}しい状況{じょうきょう}でございます」。",
+      "vi": "Ghi lý do: \"Do giá gỗ tăng vọt gần đây, tình hình rất khó khăn\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "danmaku": [
+       {
+        "word": "高騰{こうとう}",
+        "meaning": "tăng vọt",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「しかしながら、今回{こんかい}は五{ご}パーセントの値引{ねび}きをさせていただきたいと存{ぞん}じます」。",
+      "vi": "\"Tuy nhiên, lần này chúng tôi xin được giảm 5%\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "「しかしながら」は「しかし」の改{あらた}まった形{かたち}ですね。代{か}わりの案{あん}が出{で}ました！",
+      "vi": "\"Shikashinagara\" là dạng trang trọng của \"shikashi\". Có phương án thay thế rồi!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「事情{じじょう}をご理解{りかい}いただき、ご了承{りょうしょう}いただけますよう何卒{なにとぞ}よろしくお願{ねが}い申{もう}し上{あ}げます」。",
+      "vi": "\"Mong quý vị thông cảm và chấp thuận cho\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "結{むす}びは「まずは取{と}り急{いそ}ぎ、ご回答{かいとう}申{もう}し上{あ}げます」。そして「敬具{けいぐ}」です。",
+      "vi": "Kết: \"Trước mắt, xin gửi thư trả lời\", rồi \"Keigu\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "document": {
+      "kind": "回答{かいとう}（値引{ねび}き交渉{こうしょう}への返事{へんじ}）",
+      "lines": [
+       {
+        "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+        "align": "right",
+        "size": "small"
+       },
+       {
+        "text": "株式会社{かぶしきがいしゃ}くすのきホーム　仕入部{しいれぶ}　中島{なかじま}様{さま}",
+        "id": "to"
+       },
+       {
+        "text": "株式会社{かぶしきがいしゃ}やまびこ家具{かぐ}　営業部長{えいぎょうぶちょう}　石井{いしい}",
+        "id": "from",
+        "align": "right"
+       },
+       {
+        "text": "「T-8」お値引{ねび}きの件{けん}について",
+        "id": "tt",
+        "size": "title"
+       },
+       {
+        "text": "拝復{はいふく}　時下{じか}ますますご清栄{せいえい}のこととお喜{よろこ}び申{もう}し上{あ}げます。",
+        "id": "f1"
+       },
+       {
+        "text": "さて、〇月{がつ}〇日{にち}付{づけ}貴信{きしん}にてご依頼{いらい}のございました件{けん}につき、",
+        "id": "f2",
+        "indent": 1
+       },
+       {
+        "text": "検討{けんとう}させていただきました。何{なん}とかご期待{きたい}に沿{そ}えるよう",
+        "id": "f3"
+       },
+       {
+        "text": "努力{どりょく}いたしましたが、誠{まこと}に申{もう}し上{あ}げにくいのですが、",
+        "id": "f4"
+       },
+       {
+        "text": "ご希望{きぼう}どおりの値引{ねび}きはいたしかねます。",
+        "id": "f5"
+       },
+       {
+        "text": "昨今{さっこん}の木材{もくざい}価格{かかく}高騰{こうとう}の影響{えいきょう}で、大変{たいへん}厳{きび}しい状況{じょうきょう}です。",
+        "id": "f6",
+        "indent": 1
+       },
+       {
+        "text": "しかしながら、今回{こんかい}は5%の値引{ねび}きを",
+        "id": "f7",
+        "indent": 1
+       },
+       {
+        "text": "させていただきたいと存{ぞん}じます。",
+        "id": "f7b"
+       },
+       {
+        "text": "事情{じじょう}をご理解{りかい}いただき、ご了承{りょうしょう}いただけますよう",
+        "id": "f8"
+       },
+       {
+        "text": "何卒{なにとぞ}よろしくお願{ねが}い申{もう}し上{あ}げます。",
+        "id": "f9"
+       },
+       {
+        "text": "まずは取{と}り急{いそ}ぎ、ご回答{かいとう}申{もう}し上{あ}げます。",
+        "id": "f10",
+        "indent": 1
+       },
+       {
+        "text": "敬具{けいぐ}",
+        "align": "right"
+       }
+      ],
+      "marks": [
+       {
+        "target": "f1",
+        "label": "拝復{はいふく}＝返事{へんじ}",
+        "atLine": 3
+       },
+       {
+        "target": "f2",
+        "label": "貴信{きしん}＝相手{あいて}の手紙{てがみ}",
+        "atLine": 6
+       },
+       {
+        "target": "f3",
+        "label": "期待{きたい}に沿{そ}う努力{どりょく}",
+        "atLine": 7
+       },
+       {
+        "target": "f5",
+        "label": "いたしかねます",
+        "atLine": 9
+       },
+       {
+        "target": "f6",
+        "label": "断{ことわ}る理由{りゆう}",
+        "atLine": 10
+       },
+       {
+        "target": "f7",
+        "label": "しかしながら＋代案{だいあん}",
+        "atLine": 11
+       },
+       {
+        "target": "f9",
+        "label": "了承{りょうしょう}のお願{ねが}い",
+        "atLine": 13
+       },
+       {
+        "target": "f10",
+        "label": "まずは取{と}り急{いそ}ぎ",
+        "atLine": 14
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 9,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalk",
+   "args": [
+    {
+     "$tuple": [
+      "write",
+      "感謝・努力",
+      0.4
+     ]
+    },
+    {
+     "$tuple": [
+      "write",
+      "お詫び・断り・理由",
+      2.0
+     ]
+    },
+    {
+     "$tuple": [
+      "write",
+      "代わりの案",
+      3.6
+     ]
+    }
+   ],
+   "kwargs": {},
+   "result": [
+    {
+     "type": "write",
+     "text": "感謝・努力",
+     "x": 0.24,
+     "y": 0.2,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 0.4
+    },
+    {
+     "type": "write",
+     "text": "お詫び・断り・理由",
+     "x": 0.24,
+     "y": 0.37,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 2.0
+    },
+    {
+     "type": "write",
+     "text": "代わりの案",
+     "x": 0.24,
+     "y": 0.54,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 3.6
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    27,
+    29
+   ],
+   "kwargs": {
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "wink.png",
+    "ink": {
+     "$ref": 9
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 27,
+    "until_cue": 29,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "断{ことわ}りの回答{かいとう}の流{なが}れを、黒板{こくばん}にまとめます。",
+      "vi": "Tóm trình tự thư từ chối lên bảng.",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "感謝{かんしゃ}と努力{どりょく}、お詫{わ}びと断{ことわ}り、理由{りゆう}、そして代{か}わりの案{あん}です。",
+      "vi": "Cảm ơn & nỗ lực, xin lỗi & từ chối, lý do, rồi phương án thay thế.",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "はな",
+      "text": "これなら、断{ことわ}られても嫌{いや}な気持{きも}ちになりませんね！",
+      "vi": "Thế này thì bị từ chối cũng không thấy khó chịu nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+    "ink": [
+     {
+      "type": "write",
+      "text": "感謝・努力",
+      "x": 0.24,
+      "y": 0.2,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 0.4
+     },
+     {
+      "type": "write",
+      "text": "お詫び・断り・理由",
+      "x": 0.24,
+      "y": 0.37,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 2.0
+     },
+     {
+      "type": "write",
+      "text": "代わりの案",
+      "x": 0.24,
+      "y": 0.54,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:doc",
+   "args": [
+    "回答{かいとう}（注文{ちゅうもん}の承諾{しょうだく}）",
+    [
+     {
+      "$tuple": [
+       null,
+       "20××年{ねん}〇月{がつ}〇日{にち}",
+       {
+        "align": "right",
+        "size": "small"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "to2",
+       "株式会社{かぶしきがいしゃ}あおいインテリア　購買課{こうばいか}　吉川{よしかわ}様{さま}"
+      ]
+     },
+     {
+      "$tuple": [
+       "from2",
+       "株式会社{かぶしきがいしゃ}やまびこ家具{かぐ}　販売部{はんばいぶ}　原田{はらだ}",
+       {
+        "align": "right"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "tt2",
+       "ソファ「S-2」ご注文{ちゅうもん}について",
+       {
+        "size": "title"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "g1",
+       "拝復{はいふく}　平素{へいそ}は格別{かくべつ}のご愛顧{あいこ}を賜{たまわ}り、厚{あつ}く御礼{おんれい}申{もう}し上{あ}げます。"
+      ]
+     },
+     {
+      "$tuple": [
+       "g2",
+       "さて、〇月{がつ}〇日{にち}付{づけ}にてご注文{ちゅうもん}いただきました「S-2」の件{けん}、",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "g3",
+       "確{たし}かに承{うけたまわ}りました。ご用命{ようめい}、誠{まこと}にありがとうございました。"
+      ]
+     },
+     {
+      "$tuple": [
+       "g4",
+       "つきましては、さっそく下記{かき}のとおり出荷{しゅっか}の手配{てはい}をいたしました。",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "g5",
+       "今後{こんご}ともよろしくお引{ひ}き立{た}てのほどお願{ねが}い申{もう}し上{あ}げます。",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "敬具{けいぐ}",
+       {
+        "align": "right"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "ki",
+       "記{き}",
+       {
+        "align": "center"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "k1",
+       "品名{ひんめい}：ソファ「S-2」　数量{すうりょう}：30台{だい}　単価{たんか}：〇〇円{えん}"
+      ]
+     },
+     {
+      "$tuple": [
+       "k2",
+       "納期{のうき}：〇月{がつ}〇日{にち}必着{ひっちゃく}　納品先{のうひんさき}：貴社{きしゃ}倉庫{そうこ}"
+      ]
+     },
+     {
+      "$tuple": [
+       "k3",
+       "備考{びこう}：月末締{げつまつじ}め翌月末{よくげつまつ}払{ばら}い・納品書{のうひんしょ}は製品{せいひん}に添付{てんぷ}"
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "以上{いじょう}",
+       {
+        "align": "right"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "$tuple": [
+       "g1",
+       "拝復{はいふく}",
+       32
+      ]
+     },
+     {
+      "$tuple": [
+       "g2",
+       "ご注文{ちゅうもん}の確認{かくにん}",
+       34
+      ]
+     },
+     {
+      "$tuple": [
+       "g3",
+       "承{うけたまわ}る・用命{ようめい}",
+       36
+      ]
+     },
+     {
+      "$tuple": [
+       "g4",
+       "つきましては",
+       39
+      ]
+     },
+     {
+      "$tuple": [
+       "k1",
+       "数量{すうりょう}・単価{たんか}を正確{せいかく}に",
+       40
+      ]
+     },
+     {
+      "$tuple": [
+       "k3",
+       "支払{しはら}いは備考{びこう}に",
+       41
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "document": {
+     "kind": "回答{かいとう}（注文{ちゅうもん}の承諾{しょうだく}）",
+     "lines": [
+      {
+       "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+       "align": "right",
+       "size": "small"
+      },
+      {
+       "text": "株式会社{かぶしきがいしゃ}あおいインテリア　購買課{こうばいか}　吉川{よしかわ}様{さま}",
+       "id": "to2"
+      },
+      {
+       "text": "株式会社{かぶしきがいしゃ}やまびこ家具{かぐ}　販売部{はんばいぶ}　原田{はらだ}",
+       "id": "from2",
+       "align": "right"
+      },
+      {
+       "text": "ソファ「S-2」ご注文{ちゅうもん}について",
+       "id": "tt2",
+       "size": "title"
+      },
+      {
+       "text": "拝復{はいふく}　平素{へいそ}は格別{かくべつ}のご愛顧{あいこ}を賜{たまわ}り、厚{あつ}く御礼{おんれい}申{もう}し上{あ}げます。",
+       "id": "g1"
+      },
+      {
+       "text": "さて、〇月{がつ}〇日{にち}付{づけ}にてご注文{ちゅうもん}いただきました「S-2」の件{けん}、",
+       "id": "g2",
+       "indent": 1
+      },
+      {
+       "text": "確{たし}かに承{うけたまわ}りました。ご用命{ようめい}、誠{まこと}にありがとうございました。",
+       "id": "g3"
+      },
+      {
+       "text": "つきましては、さっそく下記{かき}のとおり出荷{しゅっか}の手配{てはい}をいたしました。",
+       "id": "g4",
+       "indent": 1
+      },
+      {
+       "text": "今後{こんご}ともよろしくお引{ひ}き立{た}てのほどお願{ねが}い申{もう}し上{あ}げます。",
+       "id": "g5",
+       "indent": 1
+      },
+      {
+       "text": "敬具{けいぐ}",
+       "align": "right"
+      },
+      {
+       "text": "記{き}",
+       "id": "ki",
+       "align": "center"
+      },
+      {
+       "text": "品名{ひんめい}：ソファ「S-2」　数量{すうりょう}：30台{だい}　単価{たんか}：〇〇円{えん}",
+       "id": "k1"
+      },
+      {
+       "text": "納期{のうき}：〇月{がつ}〇日{にち}必着{ひっちゃく}　納品先{のうひんさき}：貴社{きしゃ}倉庫{そうこ}",
+       "id": "k2"
+      },
+      {
+       "text": "備考{びこう}：月末締{げつまつじ}め翌月末{よくげつまつ}払{ばら}い・納品書{のうひんしょ}は製品{せいひん}に添付{てんぷ}",
+       "id": "k3"
+      },
+      {
+       "text": "以上{いじょう}",
+       "align": "right"
+      }
+     ],
+     "marks": [
+      {
+       "target": "g1",
+       "label": "拝復{はいふく}",
+       "at": 32
+      },
+      {
+       "target": "g2",
+       "label": "ご注文{ちゅうもん}の確認{かくにん}",
+       "at": 34
+      },
+      {
+       "target": "g3",
+       "label": "承{うけたまわ}る・用命{ようめい}",
+       "at": 36
+      },
+      {
+       "target": "g4",
+       "label": "つきましては",
+       "at": 39
+      },
+      {
+       "target": "k1",
+       "label": "数量{すうりょう}・単価{たんか}を正確{せいかく}に",
+       "at": 40
+      },
+      {
+       "target": "k3",
+       "label": "支払{しはら}いは備考{びこう}に",
+       "at": 41
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 12,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    30,
+    42
+   ],
+   "kwargs": {
+    "bg": "scenes/background/modern_workspace_illustration_4e302e95.webp",
+    "sprite": "pointing.png",
+    "danmaku": {
+     "$dict": [
+      [
+       37,
+       {
+        "$tuple": [
+         "用命{ようめい}",
+         "đơn đặt hàng"
+        ]
+       }
+      ],
+      [
+       41,
+       {
+        "$tuple": [
+         "備考{びこう}",
+         "ghi chú"
+        ]
+       }
+      ]
+     ]
+    },
+    "board": {
+     "$ref": 11
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 30,
+    "until_cue": 42,
+    "background": "scenes/background/modern_workspace_illustration_4e302e95.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ケース二{に}は、注文{ちゅうもん}を引{ひ}き受{う}ける承諾{しょうだく}の回答{かいとう}です。",
+      "vi": "Ví dụ 2: thư chấp thuận đơn đặt hàng.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "あおいインテリアの吉川様{よしかわさま}から、ソファ三十台{さんじゅうだい}の注文{ちゅうもん}が届{とど}きました。",
+      "vi": "Ông Yoshikawa (Aoi Interior) gửi đơn đặt 30 ghế sofa.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "注文{ちゅうもん}への回答{かいとう}だから、ここも「拝啓{はいけい}」じゃなくて「拝復{はいふく}」だよ。",
+      "vi": "Trả lời đơn hàng nên ở đây cũng là \"Haifuku\", không phải \"Haikei\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「平素{へいそ}は格別{かくべつ}のご愛顧{あいこ}を賜{たまわ}り、厚{あつ}く御礼{おんれい}申{もう}し上{あ}げます」。",
+      "vi": "\"Xin chân thành cảm ơn sự ưu ái đặc biệt thường ngày\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「〇月{がつ}〇日{にち}付{づけ}にてご注文{ちゅうもん}いただきました『S-2』の件{けん}、確{たし}かに承{うけたまわ}りました」。",
+      "vi": "\"Đơn đặt S-2 đề ngày..., chúng tôi xin xác nhận đã nhận\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "「受{う}け付{つ}けました」じゃなくて、「承{うけたまわ}りました」なんですね。",
+      "vi": "Không phải \"uketsukemashita\" mà là \"uketamawarimashita\" nhỉ.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "はい。注文{ちゅうもん}を確{たし}かに受{う}けたときは、「承{うけたまわ}りました」が一般的{いっぱんてき}です。",
+      "vi": "Đúng. Khi nhận đơn hàng, \"uketamawarimashita\" là cách nói phổ biến.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「ご用命{ようめい}、誠{まこと}にありがとうございました」。「用命{ようめい}」は注文{ちゅうもん}のことです。",
+      "vi": "\"Cảm ơn quý vị đã đặt hàng\". \"Yōmei\" nghĩa là đơn đặt hàng.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "danmaku": [
+       {
+        "word": "用命{ようめい}",
+        "meaning": "đơn đặt hàng",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「つきましては、さっそく下記{かき}のとおり出荷{しゅっか}の手配{てはい}をいたしました」。",
+      "vi": "\"Vì vậy, chúng tôi đã lập tức sắp xếp xuất hàng như dưới đây\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「つきましては」は「ついては」の丁寧{ていねい}な言{い}い方{かた}。前{まえ}の話{はなし}を受{う}けて、次{つぎ}につなぐ言葉{ことば}だね。",
+      "vi": "\"Tsukimashite wa\" là dạng lịch sự của \"tsuite wa\", nối tiếp ý trước.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "承諾状{しょうだくじょう}は証拠{しょうこ}になるので、記{き}に品名{ひんめい}、数量{すうりょう}、単価{たんか}、納期{のうき}を正確{せいかく}に書{か}きます。",
+      "vi": "Thư chấp thuận là bằng chứng: ghi đúng tên hàng, số lượng, đơn giá, hạn giao.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "支払{しはら}い条件{じょうけん}などは、本文{ほんぶん}ではなく、記{き}の「備考{びこう}」や「その他{た}」の欄{らん}に書{か}きます。",
+      "vi": "Điều kiện thanh toán không viết trong thân thư mà ở mục \"Ghi chú\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "danmaku": [
+       {
+        "word": "備考{びこう}",
+        "meaning": "ghi chú",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "はな",
+      "text": "お金{かね}の話{はなし}は、記{き}の中{なか}にすっきりまとめるんですね！",
+      "vi": "Chuyện tiền bạc gom gọn trong phần Ki nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "document": {
+      "kind": "回答{かいとう}（注文{ちゅうもん}の承諾{しょうだく}）",
+      "lines": [
+       {
+        "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+        "align": "right",
+        "size": "small"
+       },
+       {
+        "text": "株式会社{かぶしきがいしゃ}あおいインテリア　購買課{こうばいか}　吉川{よしかわ}様{さま}",
+        "id": "to2"
+       },
+       {
+        "text": "株式会社{かぶしきがいしゃ}やまびこ家具{かぐ}　販売部{はんばいぶ}　原田{はらだ}",
+        "id": "from2",
+        "align": "right"
+       },
+       {
+        "text": "ソファ「S-2」ご注文{ちゅうもん}について",
+        "id": "tt2",
+        "size": "title"
+       },
+       {
+        "text": "拝復{はいふく}　平素{へいそ}は格別{かくべつ}のご愛顧{あいこ}を賜{たまわ}り、厚{あつ}く御礼{おんれい}申{もう}し上{あ}げます。",
+        "id": "g1"
+       },
+       {
+        "text": "さて、〇月{がつ}〇日{にち}付{づけ}にてご注文{ちゅうもん}いただきました「S-2」の件{けん}、",
+        "id": "g2",
+        "indent": 1
+       },
+       {
+        "text": "確{たし}かに承{うけたまわ}りました。ご用命{ようめい}、誠{まこと}にありがとうございました。",
+        "id": "g3"
+       },
+       {
+        "text": "つきましては、さっそく下記{かき}のとおり出荷{しゅっか}の手配{てはい}をいたしました。",
+        "id": "g4",
+        "indent": 1
+       },
+       {
+        "text": "今後{こんご}ともよろしくお引{ひ}き立{た}てのほどお願{ねが}い申{もう}し上{あ}げます。",
+        "id": "g5",
+        "indent": 1
+       },
+       {
+        "text": "敬具{けいぐ}",
+        "align": "right"
+       },
+       {
+        "text": "記{き}",
+        "id": "ki",
+        "align": "center"
+       },
+       {
+        "text": "品名{ひんめい}：ソファ「S-2」　数量{すうりょう}：30台{だい}　単価{たんか}：〇〇円{えん}",
+        "id": "k1"
+       },
+       {
+        "text": "納期{のうき}：〇月{がつ}〇日{にち}必着{ひっちゃく}　納品先{のうひんさき}：貴社{きしゃ}倉庫{そうこ}",
+        "id": "k2"
+       },
+       {
+        "text": "備考{びこう}：月末締{げつまつじ}め翌月末{よくげつまつ}払{ばら}い・納品書{のうひんしょ}は製品{せいひん}に添付{てんぷ}",
+        "id": "k3"
+       },
+       {
+        "text": "以上{いじょう}",
+        "align": "right"
+       }
+      ],
+      "marks": [
+       {
+        "target": "g1",
+        "label": "拝復{はいふく}",
+        "atLine": 2
+       },
+       {
+        "target": "g2",
+        "label": "ご注文{ちゅうもん}の確認{かくにん}",
+        "atLine": 4
+       },
+       {
+        "target": "g3",
+        "label": "承{うけたまわ}る・用命{ようめい}",
+        "atLine": 6
+       },
+       {
+        "target": "g4",
+        "label": "つきましては",
+        "atLine": 9
+       },
+       {
+        "target": "k1",
+        "label": "数量{すうりょう}・単価{たんか}を正確{せいかく}に",
+        "atLine": 10
+       },
+       {
+        "target": "k3",
+        "label": "支払{しはら}いは備考{びこう}に",
+        "atLine": 11
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 13,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "作成{さくせい}のポイント",
+    [
+     {
+      "$tuple": [
+       "断{ことわ}りは申{もう}し訳{わけ}ない姿勢{しせい}で",
+       "từ chối: thái độ áy náy",
+       "🙇",
+       44
+      ]
+     },
+     {
+      "$tuple": [
+       "承諾{しょうだく}は早{はや}く返事{へんじ}",
+       "chấp thuận: trả lời sớm",
+       "⏱️",
+       45
+      ]
+     },
+     {
+      "$tuple": [
+       "横柄{おうへい}な態度{たいど}に注意{ちゅうい}",
+       "tránh giọng kẻ cả",
+       "⚠️",
+       45
+      ]
+     },
+     {
+      "$tuple": [
+       "承諾状{しょうだくじょう}は法的{ほうてき}な効力{こうりょく}あり",
+       "có hiệu lực pháp lý",
+       "⚖️",
+       46
+      ]
+     },
+     {
+      "$tuple": [
+       "支払{しはら}いは備考{びこう}欄{らん}に",
+       "thanh toán: mục ghi chú",
+       "💴",
+       46
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "作成{さくせい}のポイント",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "断{ことわ}りは申{もう}し訳{わけ}ない姿勢{しせい}で",
+      "vi": "từ chối: thái độ áy náy",
+      "at": 44,
+      "icon": "🙇"
+     },
+     {
+      "jp": "承諾{しょうだく}は早{はや}く返事{へんじ}",
+      "vi": "chấp thuận: trả lời sớm",
+      "at": 45,
+      "icon": "⏱️"
+     },
+     {
+      "jp": "横柄{おうへい}な態度{たいど}に注意{ちゅうい}",
+      "vi": "tránh giọng kẻ cả",
+      "at": 45,
+      "icon": "⚠️"
+     },
+     {
+      "jp": "承諾状{しょうだくじょう}は法的{ほうてき}な効力{こうりょく}あり",
+      "vi": "có hiệu lực pháp lý",
+      "at": 46,
+      "icon": "⚖️"
+     },
+     {
+      "jp": "支払{しはら}いは備考{びこう}欄{らん}に",
+      "vi": "thanh toán: mục ghi chú",
+      "at": 46,
+      "icon": "💴"
+     }
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    43,
+    46
+   ],
+   "kwargs": {
+    "bg": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "sprite": "proud.png",
+    "board": {
+     "$ref": 13
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 43,
+    "until_cue": 46,
+    "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "作成{さくせい}のポイントをまとめます。",
+      "vi": "Tóm các điểm khi soạn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "断{ことわ}るときは、申{もう}し訳{わけ}ないという姿勢{しせい}を示{しめ}すこと。",
+      "vi": "Khi từ chối, thể hiện thái độ áy náy.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "承諾{しょうだく}するときは、なるべく早{はや}く返事{へんじ}を出{だ}し、偉{えら}そうな文{ぶん}になっていないか注意{ちゅうい}します。",
+      "vi": "Khi chấp thuận, trả lời sớm và chú ý không viết giọng kẻ cả.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "承諾状{しょうだくじょう}は法的{ほうてき}な効力{こうりょく}を持{も}つので内容{ないよう}を明確{めいかく}に。支払{しはら}いのことは備考{びこう}欄{らん}に書{か}きます。",
+      "vi": "Thư chấp thuận có hiệu lực pháp lý nên ghi rõ; thanh toán ghi ở mục ghi chú.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+    "board": {
+     "title": "作成{さくせい}のポイント",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "断{ことわ}りは申{もう}し訳{わけ}ない姿勢{しせい}で",
+       "vi": "từ chối: thái độ áy náy",
+       "icon": "🙇",
+       "atLine": 1
+      },
+      {
+       "jp": "承諾{しょうだく}は早{はや}く返事{へんじ}",
+       "vi": "chấp thuận: trả lời sớm",
+       "icon": "⏱️",
+       "atLine": 2
+      },
+      {
+       "jp": "横柄{おうへい}な態度{たいど}に注意{ちゅうい}",
+       "vi": "tránh giọng kẻ cả",
+       "icon": "⚠️",
+       "atLine": 2
+      },
+      {
+       "jp": "承諾状{しょうだくじょう}は法的{ほうてき}な効力{こうりょく}あり",
+       "vi": "có hiệu lực pháp lý",
+       "icon": "⚖️",
+       "atLine": 3
+      },
+      {
+       "jp": "支払{しはら}いは備考{びこう}欄{らん}に",
+       "vi": "thanh toán: mục ghi chú",
+       "icon": "💴",
+       "atLine": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 15,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:compare",
+   "args": [
+    "回答{かいとう}のバリエーション",
+    "基本{きほん}",
+    [
+     "値引{ねび}きはいたしかねます",
+     "誠{まこと}に申{もう}し上{あ}げにくいのですが",
+     "ご了承{りょうしょう}いただけますよう"
+    ],
+    "言{い}い換{か}え",
+    [
+     "承諾{しょうだく}できかねます",
+     "誠{まこと}に心苦{こころぐる}しいのですが",
+     "ご了解{りょうかい}賜{たまわ}りたく"
+    ]
+   ],
+   "kwargs": {
+    "left_tone": "sky",
+    "right_tone": "mint"
+   },
+   "result": {
+    "template": "compare",
+    "title": "回答{かいとう}のバリエーション",
+    "left": {
+     "title": "基本{きほん}",
+     "items": [
+      "値引{ねび}きはいたしかねます",
+      "誠{まこと}に申{もう}し上{あ}げにくいのですが",
+      "ご了承{りょうしょう}いただけますよう"
+     ],
+     "tone": "sky"
+    },
+    "right": {
+     "title": "言{い}い換{か}え",
+     "items": [
+      "承諾{しょうだく}できかねます",
+      "誠{まこと}に心苦{こころぐる}しいのですが",
+      "ご了解{りょうかい}賜{たまわ}りたく"
+     ],
+     "tone": "mint"
+    }
+   }
+  },
+  {
+   "id": 16,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 15
+    },
+    47,
+    51
+   ],
+   "kwargs": {},
+   "result": {
+    "$ref": 15
+   }
+  },
+  {
+   "id": 17,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "授受表現{じゅじゅひょうげん}：誰{だれ}がする？",
+    [
+     {
+      "$tuple": [
+       "検討{けんとう}させていただきました",
+       "người xem xét: mình",
+       "🙋",
+       53
+      ]
+     },
+     {
+      "$tuple": [
+       "ご理解{りかい}いただき",
+       "người thông cảm: đối phương",
+       "👉",
+       54
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "授受表現{じゅじゅひょうげん}：誰{だれ}がする？",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "検討{けんとう}させていただきました",
+      "vi": "người xem xét: mình",
+      "at": 53,
+      "icon": "🙋"
+     },
+     {
+      "jp": "ご理解{りかい}いただき",
+      "vi": "người thông cảm: đối phương",
+      "at": 54,
+      "icon": "👉"
+     }
+    ]
+   }
+  },
+  {
+   "id": 18,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    52,
+    54
+   ],
+   "kwargs": {
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 17
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 52,
+    "until_cue": 54,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "敬語{けいご}の練習{れんしゅう}です。授受表現{じゅじゅひょうげん}で、誰{だれ}が何{なに}をするのか考{かんが}えましょう。",
+      "vi": "Luyện kính ngữ: với cách nói cho–nhận, ai làm gì?",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「検討{けんとう}させていただきました」。検討{けんとう}したのは自分{じぶん}、やまびこ家具{かぐ}です。",
+      "vi": "\"Kentō sasete itadakimashita\": người xem xét là mình, Yamabiko.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「ご理解{りかい}いただき」。理解{りかい}するのは相手{あいて}ですね。",
+      "vi": "\"Go-rikai itadaki\": người thông cảm là đối phương.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "授受表現{じゅじゅひょうげん}：誰{だれ}がする？",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "検討{けんとう}させていただきました",
+       "vi": "người xem xét: mình",
+       "icon": "🙋",
+       "atLine": 1
+      },
+      {
+       "jp": "ご理解{りかい}いただき",
+       "vi": "người thông cảm: đối phương",
+       "icon": "👉",
+       "atLine": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 19,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:drills",
+   "args": [
+    "クイズ：誰{だれ}がする？",
+    [
+     {
+      "$tuple": [
+       "値引{ねび}きをさせていただきたい",
+       "値引{ねび}きする人{ひと}：自分{じぶん}",
+       56
+      ]
+     },
+     {
+      "$tuple": [
+       "ご注文{ちゅうもん}いただきました",
+       "注文{ちゅうもん}した人{ひと}：相手{あいて}",
+       58
+      ]
+     },
+     {
+      "$tuple": [
+       "ご了承{りょうしょう}いただけますよう",
+       "了承{りょうしょう}する人{ひと}：相手{あいて}",
+       60
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "mode": "quiz"
+   },
+   "result": {
+    "title": "クイズ：誰{だれ}がする？",
+    "drills": [
+     {
+      "prompt": "値引{ねび}きをさせていただきたい",
+      "answer": "値引{ねび}きする人{ひと}：自分{じぶん}",
+      "word": "値引{ねび}きをさせていただきたい",
+      "tail": "値引{ねび}きする人{ひと}：自分{じぶん}",
+      "mode": "quiz",
+      "at": 56
+     },
+     {
+      "prompt": "ご注文{ちゅうもん}いただきました",
+      "answer": "注文{ちゅうもん}した人{ひと}：相手{あいて}",
+      "word": "ご注文{ちゅうもん}いただきました",
+      "tail": "注文{ちゅうもん}した人{ひと}：相手{あいて}",
+      "mode": "quiz",
+      "at": 58
+     },
+     {
+      "prompt": "ご了承{りょうしょう}いただけますよう",
+      "answer": "了承{りょうしょう}する人{ひと}：相手{あいて}",
+      "word": "ご了承{りょうしょう}いただけますよう",
+      "tail": "了承{りょうしょう}する人{ひと}：相手{あいて}",
+      "mode": "quiz",
+      "at": 60
+     }
+    ],
+    "mode": "quiz"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    55,
+    60
+   ],
+   "kwargs": {
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 19
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 55,
+    "until_cue": 60,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "では問題{もんだい}。「値引{ねび}きをさせていただきたい」。値引{ねび}きをするのは誰{だれ}？",
+      "vi": "Câu hỏi: \"Nebiki o sasete itadakitai\" — ai giảm giá?",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "自分{じぶん}、やまびこ家具{かぐ}です！「させていただく」は自分{じぶん}の行為{こうい}だから！",
+      "vi": "Là mình — Yamabiko! \"Sasete itadaku\" là hành động của mình!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "正解{せいかい}！次{つぎ}。「ご注文{ちゅうもん}いただきました」。注文{ちゅうもん}したのは？",
+      "vi": "Đúng! Tiếp: \"Go-chūmon itadakimashita\" — ai đặt hàng?",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "相手{あいて}、あおいインテリアだね。",
+      "vi": "Là đối phương, Aoi Interior.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "最後{さいご}。「ご了承{りょうしょう}いただけますよう」。了承{りょうしょう}するのは？",
+      "vi": "Câu cuối: \"Go-ryōshō itadakemasu yō\" — ai chấp thuận?",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "相手{あいて}のくすのきホームです！",
+      "vi": "Là Kusunoki Home bên kia ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "title": "クイズ：誰{だれ}がする？",
+     "drills": [
+      {
+       "prompt": "値引{ねび}きをさせていただきたい",
+       "answer": "値引{ねび}きする人{ひと}：自分{じぶん}",
+       "word": "値引{ねび}きをさせていただきたい",
+       "tail": "値引{ねび}きする人{ひと}：自分{じぶん}",
+       "mode": "quiz",
+       "atLine": 1
+      },
+      {
+       "prompt": "ご注文{ちゅうもん}いただきました",
+       "answer": "注文{ちゅうもん}した人{ひと}：相手{あいて}",
+       "word": "ご注文{ちゅうもん}いただきました",
+       "tail": "注文{ちゅうもん}した人{ひと}：相手{あいて}",
+       "mode": "quiz",
+       "atLine": 3
+      },
+      {
+       "prompt": "ご了承{りょうしょう}いただけますよう",
+       "answer": "了承{りょうしょう}する人{ひと}：相手{あいて}",
+       "word": "ご了承{りょうしょう}いただけますよう",
+       "tail": "了承{りょうしょう}する人{ひと}：相手{あいて}",
+       "mode": "quiz",
+       "atLine": 5
+      }
+     ],
+     "mode": "quiz"
+    }
+   }
+  },
+  {
+   "id": 21,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    61,
+    63
+   ],
+   "kwargs": {
+    "question": "取材の申し込みを断る回答。書き出しでは、まず何を伝えますか？",
+    "options": [
+     "いきなりですが、お断りします",
+     "このたびは取材のお申し出をいただき、誠にありがとうございます",
+     "取材は受けておりません"
+    ],
+    "answer": 1,
+    "explain": "断るときも、まず依頼してくれたことへのお礼を伝えます。",
+    "think": 5
+   },
+   "result": {
+    "template": "practice",
+    "cue": 61,
+    "until_cue": 63,
+    "title": "Trắc nghiệm",
+    "question": "取材の申し込みを断る回答。書き出しでは、まず何を伝えますか？",
+    "options": [
+     "いきなりですが、お断りします",
+     "このたびは取材のお申し出をいただき、誠にありがとうございます",
+     "取材は受けておりません"
+    ],
+    "answer": 1,
+    "think": 5,
+    "delay": 1,
+    "explain": "断るときも、まず依頼してくれたことへのお礼を伝えます。"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:drills",
+   "args": [
+    "応用練習{おうようれんしゅう}②",
+    [
+     {
+      "$tuple": [
+       "その日{ひ}は無理{むり}です",
+       "あいにく先約{せんやく}があり、お受{う}けいたしかねます",
+       65
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "mode": "quiz"
+   },
+   "result": {
+    "title": "応用練習{おうようれんしゅう}②",
+    "drills": [
+     {
+      "prompt": "その日{ひ}は無理{むり}です",
+      "answer": "あいにく先約{せんやく}があり、お受{う}けいたしかねます",
+      "word": "その日{ひ}は無理{むり}です",
+      "tail": "あいにく先約{せんやく}があり、お受{う}けいたしかねます",
+      "mode": "quiz",
+      "at": 65
+     }
+    ],
+    "mode": "quiz"
+   }
+  },
+  {
+   "id": 23,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    64,
+    65
+   ],
+   "kwargs": {
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 22
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 64,
+    "until_cue": 65,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "二問目{にもんめ}。「その日{ひ}は無理{むり}です」を、回答{かいとう}の文書{ぶんしょ}らしく言{い}うと？",
+      "vi": "Câu 2: \"Hôm đó không được\" nói kiểu văn bản hồi đáp?",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "答{こた}えは「あいにく当日{とうじつ}は先約{せんやく}があり、お受{う}けいたしかねます」です。",
+      "vi": "Đáp án: \"Rất tiếc hôm đó đã có hẹn trước, chúng tôi không thể nhận\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "title": "応用練習{おうようれんしゅう}②",
+     "drills": [
+      {
+       "prompt": "その日{ひ}は無理{むり}です",
+       "answer": "あいにく先約{せんやく}があり、お受{う}けいたしかねます",
+       "word": "その日{ひ}は無理{むり}です",
+       "tail": "あいにく先約{せんやく}があり、お受{う}けいたしかねます",
+       "mode": "quiz",
+       "atLine": 1
+      }
+     ],
+     "mode": "quiz"
+    }
+   }
+  },
+  {
+   "id": 24,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    66,
+    68
+   ],
+   "kwargs": {
+    "question": "最後に、関係を大切にする一文はどれ？",
+    "options": [
+     "今後のご連絡はご遠慮ください",
+     "以上、よろしく",
+     "またの機会がございましたら、ぜひよろしくお願いいたします"
+    ],
+    "answer": 2,
+    "explain": "次につなぐ一言で、断っても関係を大切にする気持ちを伝えます。",
+    "think": 5
+   },
+   "result": {
+    "template": "practice",
+    "cue": 66,
+    "until_cue": 68,
+    "title": "Trắc nghiệm",
+    "question": "最後に、関係を大切にする一文はどれ？",
+    "options": [
+     "今後のご連絡はご遠慮ください",
+     "以上、よろしく",
+     "またの機会がございましたら、ぜひよろしくお願いいたします"
+    ],
+    "answer": 2,
+    "think": 5,
+    "delay": 1,
+    "explain": "次につなぐ一言で、断っても関係を大切にする気持ちを伝えます。"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "今日{きょう}のまとめ",
+    [
+     {
+      "$tuple": [
+       "承諾{しょうだく}は早{はや}く明確{めいかく}に",
+       "chấp thuận: nhanh, rõ",
+       "✅",
+       69
+      ]
+     },
+     {
+      "$tuple": [
+       "承諾状{しょうだくじょう}は証拠{しょうこ}になる",
+       "là bằng chứng",
+       "📄",
+       69
+      ]
+     },
+     {
+      "$tuple": [
+       "断{ことわ}りは「いたしかねます」",
+       "từ chối: itashikanemasu",
+       "🌀",
+       70
+      ]
+     },
+     {
+      "$tuple": [
+       "代{か}わりの案{あん}で関係{かんけい}を守{まも}る",
+       "phương án khác giữ quan hệ",
+       "🤝",
+       70
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "今日{きょう}のまとめ",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "承諾{しょうだく}は早{はや}く明確{めいかく}に",
+      "vi": "chấp thuận: nhanh, rõ",
+      "at": 69,
+      "icon": "✅"
+     },
+     {
+      "jp": "承諾状{しょうだくじょう}は証拠{しょうこ}になる",
+      "vi": "là bằng chứng",
+      "at": 69,
+      "icon": "📄"
+     },
+     {
+      "jp": "断{ことわ}りは「いたしかねます」",
+      "vi": "từ chối: itashikanemasu",
+      "at": 70,
+      "icon": "🌀"
+     },
+     {
+      "jp": "代{か}わりの案{あん}で関係{かんけい}を守{まも}る",
+      "vi": "phương án khác giữ quan hệ",
+      "at": 70,
+      "icon": "🤝"
+     }
+    ]
+   }
+  },
+  {
+   "id": 26,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    69,
+    70
+   ],
+   "kwargs": {
+    "bg": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 25
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 69,
+    "until_cue": 70,
+    "background": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}のまとめです。承諾{しょうだく}は早{はや}く、明確{めいかく}に。証拠{しょうこ}になることを忘{わす}れずに。",
+      "vi": "Tóm tắt: chấp thuận thì nhanh và rõ ràng, nhớ rằng đó là bằng chứng.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "断{ことわ}りは、お礼{れい}、お詫{わ}び、理由{りゆう}、代{か}わりの案{あん}。「いたしかねます」で柔{やわ}らかく伝{つた}えます。",
+      "vi": "Từ chối: cảm ơn, xin lỗi, lý do, phương án khác; dùng \"itashikanemasu\" cho mềm.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "今日{きょう}のまとめ",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "承諾{しょうだく}は早{はや}く明確{めいかく}に",
+       "vi": "chấp thuận: nhanh, rõ",
+       "icon": "✅",
+       "atLine": 0
+      },
+      {
+       "jp": "承諾状{しょうだくじょう}は証拠{しょうこ}になる",
+       "vi": "là bằng chứng",
+       "icon": "📄",
+       "atLine": 0
+      },
+      {
+       "jp": "断{ことわ}りは「いたしかねます」",
+       "vi": "từ chối: itashikanemasu",
+       "icon": "🌀",
+       "atLine": 1
+      },
+      {
+       "jp": "代{か}わりの案{あん}で関係{かんけい}を守{まも}る",
+       "vi": "phương án khác giữ quan hệ",
+       "icon": "🤝",
+       "atLine": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 27,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    71,
+    73
+   ],
+   "kwargs": {
+    "bg": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "sprite": "clap.png",
+    "danmaku": {
+     "$dict": [
+      [
+       73,
+       {
+        "$tuple": [
+         "督促状{とくそくじょう}",
+         "thư đôn đốc"
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 71,
+    "until_cue": 73,
+    "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "lines": [
+     {
+      "who": "ふみ",
+      "text": "はなさん、値引{ねび}きの返事{へんじ}、どう書{か}く？",
+      "vi": "Hana, thư trả lời giảm giá em viết sao?",
+      "sprite": "cast/fumi/fumi_office/O01_thinking.png"
+     },
+     {
+      "who": "はな",
+      "text": "「ご希望{きぼう}どおりの値引{ねび}きはいたしかねますが、五{ご}パーセントでしたら可能{かのう}です」。どうですか？",
+      "vi": "\"Không thể giảm như mong muốn, nhưng 5% thì được ạ\". Thế nào ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "完璧{かんぺき}です！次回{じかい}は第{だい}三章{さんしょう}の最後{さいご}、「請求状{せいきゅうじょう}・督促状{とくそくじょう}」です。",
+      "vi": "Hoàn hảo! Bài sau: phần cuối Chương 3, \"Thư đề nghị thanh toán và đôn đốc\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_clap.png",
+      "danmaku": [
+       {
+        "word": "督促状{とくそくじょう}",
+        "meaning": "thư đôn đốc",
+        "lane": 0
+       }
+      ]
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_clap.png"
+   }
+  },
+  {
+   "id": 28,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.save",
+   "args": [
+    {
+     "$ref": 1
+    },
+    [
+     {
+      "$ref": 4
+     },
+     {
+      "$ref": 6
+     },
+     {
+      "$ref": 8
+     },
+     {
+      "$ref": 10
+     },
+     {
+      "$ref": 12
+     },
+     {
+      "$ref": 14
+     },
+     {
+      "$ref": 15
+     },
+     {
+      "$ref": 18
+     },
+     {
+      "$ref": 20
+     },
+     {
+      "$ref": 21
+     },
+     {
+      "$ref": 23
+     },
+     {
+      "$ref": 24
+     },
+     {
+      "$ref": 26
+     },
+     {
+      "$ref": 27
+     }
+    ]
+   ],
+   "kwargs": {
+    "check": true,
+    "strict": true
+   },
+   "result": {
+    "$lesson_path": "biz-letter-ch3-bai4.visuals.json"
+   }
+  },
+  {
+   "id": 29,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:short",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "start": {
+     "$tuple": [
+      19,
+      23
+     ]
+    },
+    "grammar": {
+     "cue": 19,
+     "title": "断{ことわ}りの基本形{きほんけい}",
+     "parts": [
+      {
+       "$tuple": [
+        "できません",
+        "NG",
+        "pink"
+       ]
+      },
+      {
+       "$tuple": [
+        "いたしかねます",
+        "OK",
+        "mint"
+       ]
+      }
+     ],
+     "join": "→",
+     "result": {
+      "$tuple": [
+       "しかしながら＋代案{だいあん}",
+       "譲歩{じょうほ}"
+      ]
+     }
+    },
+    "examples": [
+     {
+      "$tuple": [
+       "ご期待{きたい}に沿{そ}えるよう努力{どりょく}いたしましたが",
+       "Đã cố gắng đáp ứng nhưng…",
+       19
+      ]
+     },
+     {
+      "$tuple": [
+       "誠{まこと}に申{もう}し上{あ}げにくいのですが",
+       "Thật khó nói nhưng…",
+       20
+      ]
+     },
+     {
+      "$tuple": [
+       "しかしながら、5%の値引{ねび}きをさせていただきたく",
+       "Tuy nhiên, xin được giảm 5%",
+       23
+      ]
+     }
+    ],
+    "bg": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "sprite": "pointing.png",
+    "examples_title": "断{ことわ}りの定番{ていばん}フレーズ"
+   },
+   "raises": "ValueError"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "biz-letter-ch3-bai4.intro.json",
+   "sha256": "0161e0e9c1715e87019dbde39a893296743b3f137e1a56fd31e237ba78e60d97",
+   "op": 2
+  },
+  {
+   "path": "biz-letter-ch3-bai4.outro.json",
+   "sha256": "138d3295375a7a1cc025fc0eed51eb639fd21d1d9367ce42ec90b7e3ed7d0167",
+   "op": 3
+  },
+  {
+   "path": "biz-letter-ch3-bai4.visuals.json",
+   "sha256": "cee53afae7b606fbe000d4febe2224e73e154d02765d06a4356cd68642d40566",
+   "op": 28
+  }
+ ],
+ "raised": "ValueError",
+ "complete": true,
+ "issues": []
+}

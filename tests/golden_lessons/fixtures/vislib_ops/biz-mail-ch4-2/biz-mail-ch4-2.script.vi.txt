@@ -1,0 +1,78 @@
+## Chặng 1: Mở bài — email hẹn họp không có hạn trả lời
+[3] 先輩{せんぱい}、会議{かいぎ}の日程{にってい}をメールで聞{き}いたのに、返事{へんじ}が全然{ぜんぜん}来{こ}ないんです。 // Anh ơi, em hỏi lịch họp qua email mà chẳng ai trả lời.
+[2] どれどれ。「来週{らいしゅう}会議{かいぎ}をします。都合{つごう}を教{おし}えてください」だけ？ // Để anh xem. Chỉ có "Tuần sau họp. Cho biết lịch rảnh" thôi à?
+[2] 何時{なんじ}から何時{なんじ}までか、いつまでに返事{へんじ}すればいいか、書{か}いてないね。 // Không ghi họp từ mấy giờ, cũng không ghi hạn trả lời.
+[1] 今日{きょう}は第{だい}四章{よんしょう}の二{に}、ビジネスメールの文例{ぶんれい}です。 // Hôm nay: Chương 4 phần 2, các mẫu email thương mại.
+[1] 連絡{れんらく}、お礼{れい}、お知{し}らせ。三{みっ}つのメールを、自分{じぶん}で書{か}けるようになりましょう。 // Liên lạc, cảm ơn, thông báo: tập tự viết ba loại email này.
+[pause=3000]
+
+## Chặng 2: Ba điều chung của email mẫu
+[1] まず、三{みっ}つのメールに共通{きょうつう}するルールです。 // Trước hết là quy tắc chung của ba loại email.
+[1] 件名{けんめい}を見{み}ただけで、何{なん}のメールか分{わ}かるようにします。 // Nhìn tiêu đề là biết email về việc gì.
+[1] 本文{ほんぶん}は短{みじか}く、日時{にちじ}や数字{すうじ}ははっきり書{か}きます。 // Nội dung ngắn gọn, ngày giờ và con số ghi rõ ràng.
+[1] 返事{へんじ}がほしいときは、締{し}め切{き}りを必{かなら}ず入{い}れます。 // Khi cần trả lời thì nhất định ghi hạn chót.
+[3] 件名{けんめい}、短{みじか}く、はっきり、締{し}め切{き}り。覚{おぼ}えました！ // Tiêu đề, ngắn, rõ ràng, hạn chót. Em nhớ rồi!
+[pause=3000]
+
+## Chặng 3: Mẫu 1 — liên lạc, xác nhận lịch họp
+[1] 文例{ぶんれい}一{いち}は、連絡{れんらく}と確認{かくにん}。打{う}ち合{あ}わせの日程{にってい}を決{き}めるメールです。 // Mẫu 1: liên lạc và xác nhận, email chốt lịch họp.
+[1] 差出人{さしだしにん}はあおば食品{しょくひん}の森田{もりた}さん。宛先{あてさき}は社内{しゃない}の関係者{かんけいしゃ}です。 // Người gửi: chị Morita (Aoba Shokuhin), gửi những người liên quan trong công ty.
+[1] 件名{けんめい}は「秋{あき}の新商品{しんしょうひん}説明会{せつめいかい}　準備会議{じゅんびかいぎ}の日程{にってい}について」。 // Tiêu đề: "Về lịch họp chuẩn bị buổi giới thiệu sản phẩm mùa thu".
+[1] 宛名{あてな}は「関係者{かんけいしゃ}各位{かくい}」。大勢{おおぜい}に送{おく}るときの書{か}き方{かた}です。 // Phần gọi tên: "Kankeisha kakui", cách viết khi gửi cho nhiều người.
+[1] 「準備会議{じゅんびかいぎ}を、来週{らいしゅう}中{ちゅう}に一時間{いちじかん}ほど開{ひら}きたいと考{かんが}えております」。 // "Chúng tôi muốn tổ chức họp chuẩn bị khoảng 1 tiếng trong tuần sau".
+[1] 「つきましては、ご都合{つごう}の悪{わる}い時間帯{じかんたい}をお知{し}らせいただけますでしょうか」。 // "Vì vậy, xin cho biết khung giờ quý vị không tiện được không ạ".
+[2] 都合{つごう}の悪{わる}い時間{じかん}を聞{き}くと、みんなの返事{へんじ}を合{あ}わせやすいんだ。 // Hỏi giờ không tiện thì dễ ghép lịch của mọi người.
+[1] 「お忙{いそが}しいところ恐{おそ}れ入{い}りますが、水曜日{すいようび}の十七時{じゅうしちじ}までにご返信{へんしん}ください」。 // "Xin lỗi làm phiền lúc bận, vui lòng trả lời trước 17 giờ thứ Tư".
+[3] 締{し}め切{き}りは、曜日{ようび}と時間{じかん}まで書{か}くんですね。 // Hạn chót ghi cả thứ và giờ nhỉ.
+[1] 結{むす}びは「取{と}り急{いそ}ぎ用件{ようけん}のみにて失礼{しつれい}いたします」。 // Kết: "Xin phép chỉ nói việc chính trước".
+[2] 社内{しゃない}のメールだから、短{みじか}い結{むす}びで大丈夫{だいじょうぶ}だよ。 // Email nội bộ nên kết ngắn là được.
+[pause=3000]
+
+## Chặng 4: Bảng phấn — biến thể: xin đổi lịch
+[1] バリエーションです。決{き}まった日程{にってい}を変{か}えてもらうときは？ // Biến thể: khi muốn đổi lịch đã chốt thì sao?
+[1] 「こちらの都合{つごう}で大変{たいへん}申{もう}し訳{わけ}ございません」と、まず理由{りゆう}とお詫{わ}び。 // Trước hết là lý do và lời xin lỗi: "Rất xin lỗi vì lý do phía chúng tôi".
+[1] 「ご迷惑{めいわく}をおかけして恐縮{きょうしゅく}ですが」と、相手{あいて}の手間{てま}にも気{き}を配{くば}ります。 // Quan tâm cả công sức của đối phương: "Thật ngại vì làm phiền".
+[pause=3000]
+
+## Chặng 5: Mẫu 2 — cảm ơn đã gửi hàng mẫu
+[1] 文例{ぶんれい}二{に}は、お礼{れい}のメール。試作品{しさくひん}を送{おく}ってもらったときです。 // Mẫu 2: email cảm ơn khi được gửi sản phẩm thử.
+[1] 宛先{あてさき}はみどり文具{ぶんぐ}の川口様{かわぐちさま}。差出人{さしだしにん}はさくら商会{しょうかい}の中村{なかむら}です。 // Người nhận: anh Kawaguchi (Midori Bungu); người gửi: Nakamura (Sakura Shōkai).
+[1] 件名{けんめい}は「ノート試作品{しさくひん}ご送付{そうふ}の御礼{おんれい}」。お礼{れい}のメールだとすぐ分{わ}かります。 // Tiêu đề: "Cảm ơn đã gửi vở mẫu": nhìn là biết email cảm ơn.
+[1] 「ご依頼{いらい}いたしました試作品{しさくひん}二冊{にさつ}、本日{ほんじつ}確{たし}かに受{う}け取{と}りました」。 // "Hai cuốn mẫu chúng tôi nhờ, hôm nay đã nhận đủ".
+[3] 「確{たし}かに受{う}け取{と}りました」は、届{とど}いたことをはっきり伝{つた}えるんですね。 // "Tashika ni uketorimashita" là báo rõ đã nhận được nhỉ.
+[1] 「お忙{いそが}しいところ早々{そうそう}にお送{おく}りいただき、ありがとうございました」。 // "Cảm ơn đã gửi sớm dù đang bận".
+[2] 相手{あいて}が手間{てま}をかけたこと、早{はや}く対応{たいおう}してくれたことに感謝{かんしゃ}するんだ。 // Cảm ơn việc họ bỏ công và xử lý nhanh.
+[1] 「今後{こんご}、試作品{しさくひん}をもとに社内{しゃない}で検討{けんとう}してまいります」。 // "Từ nay chúng tôi sẽ xem xét trong công ty dựa trên hàng mẫu".
+[1] 結{むす}びは「以上{いじょう}、取{と}り急{いそ}ぎお礼{れい}まで」。 // Kết: "Trước mắt xin gửi lời cảm ơn".
+[pause=3000]
+
+## Chặng 6: Mẫu 3 — thông báo sản phẩm mới
+[1] 文例{ぶんれい}三{さん}は、お知{し}らせ。新{あたら}しい商品{しょうひん}の案内{あんない}です。 // Mẫu 3: thông báo, giới thiệu sản phẩm mới.
+[1] ひかり出版{しゅっぱん}が、オンライン講座{こうざ}「はじめてのビジネスメール」を始{はじ}めました。 // Hikari Shuppan mở khóa học online "Email thương mại cho người mới".
+[1] 宛先{あてさき}は日本語学校{にほんごがっこう}のご担当者様{たんとうしゃさま}。件名{けんめい}は「〇〇開講{かいこう}のお知{し}らせ」です。 // Gửi người phụ trách trường tiếng Nhật; tiêu đề "Thông báo khai giảng...".
+[1] 「平素{へいそ}よりご愛顧{あいこ}いただきありがとうございます」。お客様{きゃくさま}へのあいさつです。 // "Cảm ơn sự ủng hộ thường ngày": lời chào với khách hàng.
+[1] 「このたび弊社{へいしゃ}では」と続{つづ}けて、商品{しょうひん}の特長{とくちょう}を短{みじか}く紹介{しょうかい}します。 // Tiếp "Lần này công ty chúng tôi..." rồi giới thiệu ngắn đặc điểm.
+[3] たくさん宣伝{せんでん}したほうが、売{う}れますよね？ // Quảng cáo thật nhiều thì bán được hơn nhỉ?
+[2] 押{お}しが強{つよ}すぎると、印象{いんしょう}が悪{わる}くなるよ。 // Ép quá thì gây ấn tượng xấu đấy.
+[1] 詳{くわ}しくはウェブサイトへ。そして、問{と}い合{あ}わせ先{さき}を必{かなら}ず書{か}きます。 // Chi tiết thì dẫn sang trang web, và nhất định ghi nơi liên hệ.
+[1] 「ご質問{しつもん}は、弊社{へいしゃ}広報部{こうほうぶ}までお気軽{きがる}にお尋{たず}ねください」。 // "Mọi câu hỏi xin cứ thoải mái liên hệ phòng PR của chúng tôi".
+[pause=3000]
+
+## Chặng 7: So sánh câu thường và câu trong email
+[1] 普通{ふつう}の言{い}い方{かた}と、メールの言{い}い方{かた}を比{くら}べましょう。 // So sánh cách nói thường và cách viết trong email.
+[1] 「都合{つごう}を教{おし}えて」は、「ご都合{つごう}をお知{し}らせいただけますでしょうか」。 // "Cho biết lịch" thành "Xin cho biết lịch được không ạ".
+[1] 「もらいました」は「確{たし}かに受{う}け取{と}りました」、「見{み}てね」は「ぜひご覧{らん}ください」。 // "Nhận rồi" thành "Đã nhận đủ", "Xem nhé" thành "Kính mời xem".
+[pause=3000]
+
+## Chặng 8: Luyện tập
+[1] では、練習{れんしゅう}です。返事{へんじ}がほしいとき、必{かなら}ず書{か}くのは？ // Luyện tập nhé. Khi cần trả lời, nhất định phải ghi gì?
+[1] 答{こた}えは、締{し}め切{き}りです。曜日{ようび}と時間{じかん}まで書{か}きましょう。 // Đáp án: hạn chót. Ghi cả thứ và giờ.
+[1] 次{つぎ}の問題{もんだい}。サンプルが届{とど}いたときのお礼{れい}、いちばん丁寧{ていねい}なのは？ // Câu tiếp: cảm ơn khi nhận hàng mẫu, câu nào lịch sự nhất?
+[1] 答{こた}えは「本日{ほんじつ}確{たし}かに受{う}け取{と}りました」です。 // Đáp án: "Hôm nay đã nhận đủ".
+[pause=3000]
+
+## Chặng 9: Tổng kết
+[1] 今日{きょう}のまとめです。件名{けんめい}で内容{ないよう}が分{わ}かるようにします。 // Tổng kết: tiêu đề phải cho biết nội dung.
+[1] 連絡{れんらく}は締{し}め切{き}り、お礼{れい}は素早{すばや}く、お知{し}らせは問{と}い合{あ}わせ先{さき}。 // Liên lạc có hạn chót, cảm ơn thật nhanh, thông báo có nơi liên hệ.
+[3] これで、明日{あした}から自信{じしん}を持{も}ってメールが書{か}けます！ // Từ mai em tự tin viết email rồi!
+[2] 次{つぎ}は、もっと難{むずか}しいお詫{わ}びのメールだよ。 // Lần sau là email xin lỗi, khó hơn nhé.

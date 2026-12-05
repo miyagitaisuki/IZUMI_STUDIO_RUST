@@ -1,0 +1,138 @@
+{
+  "schema_version": 2,
+  "aspect": "16:9",
+  "scenes": [
+    {
+      "template": "vn",
+      "cue": 0,
+      "until_cue": 1,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "こんにちは。",
+          "vi": "Xin chào.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "今日は寒いですね。",
+          "vi": "Hôm nay lạnh nhỉ.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "anchor": {
+        "start_utterance": "u01",
+        "end_utterance": "u02",
+        "cue": 0,
+        "until_cue": 1,
+        "start_s": 0.0,
+        "end_s": 3.085,
+        "duration_s": 3.085,
+        "beats": [
+          0.0,
+          1.7
+        ],
+        "resolved": false
+      },
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "custom_scene",
+      "kind": "custom_scene",
+      "id": "cs1",
+      "lesson_id": "synth-04-audio-custom-short",
+      "cue": 2,
+      "until_cue": 3,
+      "custom_component": "DemoCard",
+      "custom_props": {
+        "title": "Demo"
+      },
+      "caption_safe": true,
+      "allow_static": false,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "anchor": {
+        "start_utterance": "u03",
+        "end_utterance": "u04",
+        "cue": 2,
+        "until_cue": 3,
+        "start_s": 3.585,
+        "end_s": 6.547,
+        "duration_s": 2.962,
+        "beats": [
+          0.0,
+          1.731
+        ],
+        "resolved": false
+      },
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u03"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "title",
+      "title": "Phần 2",
+      "cue": 4,
+      "until_cue": 5,
+      "lineSprites": [
+        "izumi-vn/izumi_teacher/O01_explaining.png",
+        "cast/fumi/fumi_office/O01_neutral.png"
+      ],
+      "accent_at": 0.0,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u05"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u05"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    }
+  ]
+}

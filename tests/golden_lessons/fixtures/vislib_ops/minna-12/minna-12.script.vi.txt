@@ -1,0 +1,181 @@
+## Mở bài: Rắc rối thực tế
+[3] せんぱい、きのうの山{やま}はとても寒{さむ}いでした！ // Anh Fumi ơi, hôm qua trên núi lạnh lắm ạ! ('samui deshita')
+[2] ストップ、はなさん！「寒{さむ}いでした」はNGだよ！ // Khoan đã Hana! Nói 'samui deshita' là sai rồi đấy!
+[pause=3000]
+## Tình huống mở bài
+[3] えっ、どうしてですか？第{だい}四課{よんか}で「でした」を習{なら}いましたよ。 // Ủa sao lại sai ạ? Mình học 'deshita' rồi mà.
+[2] 形容詞{けいようし}の「い」はルールが違{ちが}うんだ。先生{せんせい}に聞{き}こう！ // Tính từ đuôi 'i' có quy tắc khác đấy. Hỏi cô Izumi nhé!
+[1] はなさん、惜{お}しいですね。今日{きょう}は過去{かこ}の感想{かんそう}と比{くら}べ方{かた}を学{まな}びます。 // Hana suýt đúng rồi! Hôm nay ta học kể cảm tưởng quá khứ và so sánh.
+[1] まず、二{ふた}人{り}の理想{りそう}の会話{かいわ}を聞{き}いてみましょう。 // Trước hết mình nghe thử đoạn nói đúng nhé.
+[2] はなさん、週末{しゅうまつ}の旅行{りょこう}はどうでしたか。 // Hana ơi, chuyến đi cuối tuần vừa rồi thế nào?
+[3] とても楽{たの}しかったです。町{まち}より静{しず}かでしたよ。 // Vui lắm ạ! Mà lại yên tĩnh hơn thành phố nữa.
+[pause=4000]
+## Lý do cần học
+[3] 先生{せんせい}、第{だい}四課{よんか}は「行{い}きました」でしたよね。 // Thưa cô, Bài 4 động từ đổi sang 'ikimashita' đúng không ạ?
+[1] はい。でもそれだけでは楽{たの}しかったか言{い}えませんね。 // Đúng rồi. Nhưng chỉ vậy thì chưa kể được vui hay lạnh.
+[1] 第{だい}八課{はちか}の「寒{さむ}いです」を変{か}えるルールが二{ふた}つあります。 // Tiếng Nhật chia làm hai nhóm biến đổi quá khứ khác nhau.
+[1] 先{さき}に、今日{きょう}使{つか}う大切{たいせつ}な言葉{ことば}を覚{おぼ}えましょう。 // Trước tiên, cùng xem nhanh các từ vựng dùng ngay hôm nay nhé.
+[pause=4000]
+## Từ vựng: Mùa và Thời tiết
+[1] まず、季節{きせつ}と天気{てんき}の言葉{ことば}です。 // Đầu tiên là nhóm từ về mùa và thời tiết.
+[1] 季節{きせつ}は、春{はる}・夏{なつ}・秋{あき}・冬{ふゆ}の四{よっ}つです。 // Mùa (kisetsu) gồm bốn mùa: xuân, hạ, thu, đông.
+[2] 日本{にほん}の秋{あき}はもみじ、冬{ふゆ}は雪{ゆき}がきれいですよ。 // Ở Nhật mùa thu có lá đỏ, mùa đông có tuyết đẹp lắm.
+[1] 今日{きょう}の天気{てんき}はどうですか。雨{あめ}？雪{ゆき}？ // Thời tiết (tenki) hôm nay thế nào? Mưa (ame) hay tuyết (yuki)?
+[3] 秋{あき}の天気{てんき}がいちばん気持{きも}ちいいですね。 // Thời tiết mùa thu dễ chịu nhất cô nhỉ!
+[pause=4000]
+## Từ vựng: Tính từ
+[1] 次{つぎ}は、感想{かんそう}を言{い}うための形容詞{けいようし}です。 // Tiếp theo là các tính từ để diễn tả cảm giác.
+[1] 暖{あたた}かい、と、涼{すず}しい。反対{はんたい}ですね。 // Ấm áp (atatakai) và mát mẻ (suzushii), cặp trái nghĩa nhé.
+[3] 甘{あま}い、と、「つらい」ですよね？ // Ngọt (amai) và 'tsurai' đúng không ạ?
+[2] あぶない！「辛{から}い」は「からい」と読{よ}むんだよ。 // Nguy hiểm! Chữ cay phải đọc là 'karai' chứ không phải 'tsurai'!
+[1] その通{とお}り！「重{おも}い・軽{かる}い」「簡単{かんたん}な」も覚{おぼ}えましょう。 // Chuẩn luôn! Nhớ thêm nặng-nhẹ (omoi-karui) và đơn giản (kantan na).
+[1] 言葉{ことば}がそろいました。いよいよ文法{ぶんぽう}です。 // Đủ từ vựng rồi, giờ mình giải quyết lỗi đầu bài nhé!
+[pause=4000]
+## Mẫu 1: Quá khứ N và なA
+[1] まず、名詞{めいし}とな形容詞{けいようし}はとても素直{すなお}です。 // Đầu tiên, danh từ và tính từ đuôi na chia cực kỳ hiền.
+[1] 「です」を「でした」に変{か}えるだけで過去{かこ}です。 // Chỉ cần đổi 'desu' thành 'deshita' là sang quá khứ ngay.
+[1] 否定{ひてい}は「じゃありませんでした」になります。 // Phủ định quá khứ là 'ja arimasen deshita' nhé.
+[3] なるほど！「きのうは雨{あめ}でした」はこれでOKですね！ // À hiểu rồi! Vậy 'hôm qua mưa' nói là 'ame deshita' là chuẩn!
+[3] じゃあ、どうして「寒{さむ}いでした」はだめなんですか。 // Thế nhưng tại sao 'samui deshita' lại sai hả cô?
+[pause=4000]
+## Mẫu 2: Quá khứ tính từ い
+[1] い形容詞{けいようし}の「い」は自分{じぶん}で変身{へんしん}するからです。 // Vì chữ 'i' ở cuối tính từ đuôi i tự biến hình được đấy.
+[1] 「い」を取{と}って「かった」、否定{ひてい}は「くなかった」です。 // Bỏ 'i' gắn 'katta', phủ định gắn 'kunakatta' rồi mới thêm desu.
+[3] じゃあ、「いい」は「いかった」になりますか。 // Vậy chữ 'ii' (tốt) bỏ 'i' thành 'ikatta' ạ?
+[2] それ、ひっかけだよ！「いい」だけは「よかった」なんだ。 // Bẫy đấy! Riêng chữ 'ii' phải đổi thành 'yokatta' mới đúng!
+[1] ふみさん、よく知{し}っていますね。黒板{こくばん}に書{か}きましょう。 // Fumi giỏi quá, nhắc chuẩn lắm! Cô viết lên bảng nhé.
+[pause=3000]
+## Viết bảng phấn
+[1] 一{ひと}つ目{め}、寒{さむ}いは「い」を取{と}って、寒{さむ}かった。 // Thứ nhất: samui bỏ 'i' thành samukatta.
+[1] 二{ふた}つ目{め}、いいは特別{とくべつ}に、よかった、です。 // Thứ hai: ngoại lệ đặc biệt của 'ii' là 'yokatta' nhé.
+[1] これで「楽{たの}しかったです」の形{かたち}がばっちりですね。 // Vậy là mình nắm chắc mẫu 'tanoshikatta desu' rồi.
+[1] さあ、二人{ふたり}も声{こえ}に出{だ}して練習{れんしゅう}してみましょう。 // Nào, hai bạn và các bạn xem video cùng luyện phản xạ nhé!
+[pause=4000]
+## Luyện đổi quá khứ
+[1] 言葉{ことば}を聞{き}いたら、三秒{さんびょう}で過去{かこ}にしましょう。 // Nghe từ gốc, nghĩ 3 giây rồi đổi sang quá khứ nhé.
+[2] 雨{あめ}。 // Mưa.
+[pause=3000]
+[1] きのう雨{あめ}でした。 // Hôm qua đã mưa.
+[pause=2000]
+[2] 暇{ひま}、否定{ひてい}で。 // Rảnh rỗi, dạng phủ định.
+[pause=3000]
+[1] 暇{ひま}じゃありませんでした。 // Đã không rảnh.
+[pause=2000]
+[2] 楽{たの}しい。 // Vui vẻ.
+[pause=3000]
+[3] とても楽{たの}しかったです！ // Đã rất vui ạ!
+[pause=2000]
+[2] ラスト！いい！ // Câu cuối! 'Ii' (tốt).
+[pause=3000]
+[3] 天気{てんき}がよかったです！もう間違{まちが}えません！ // Thời tiết đã đẹp! Em hết nhầm rồi nhé!
+[pause=2000]
+[1] 完璧{かんぺき}です。次{つぎ}は二{ふた}つを比{くら}べる表現{ひょうげん}にいきましょう。 // Tuyệt vời! Giờ mình sang cách so sánh để lựa chọn nhé.
+[pause=4000]
+## Chuyển ý: So sánh
+[3] 先生{せんせい}、来月{らいげつ}の旅行{りょこう}でバスと新幹線{しんかんせん}を比{くら}べたいです。 // Cô ơi, chuyến đi tháng sau em muốn so sánh xe buýt và Shinkansen.
+[1] いいですね！「より」を使{つか}えば一瞬{いっしゅん}で比{くら}べられますよ。 // Hay quá! Chỉ cần dùng chữ 'yori' là so sánh được ngay thôi.
+[pause=4000]
+## Mẫu 3: So sánh hơn
+[1] 「より」は比{くら}べる基準{きじゅん}のすぐ後{うし}ろにつきます。 // 'Yori' đứng ngay sau đối tượng làm mốc so sánh.
+[1] 「山{やま}は町{まち}より涼{すず}しいです」と並{なら}べます。 // Mình xếp thành: Núi thì mát hơn thành phố.
+[2] つまり「新幹線{しんかんせん}はバスより速{はや}いです」ですね！ // Vậy tức là 'Shinkansen nhanh hơn xe buýt' đúng không cô!
+[1] その通{とお}り！では、相手{あいて}に選{えら}んでもらう質問{しつもん}はどうでしょう。 // Chuẩn luôn! Thế muốn hỏi bạn mình chọn bên nào thì sao?
+[pause=4000]
+## Mẫu 4: Hỏi lựa chọn và Nhất
+[1] 二{ふた}つから選{えら}ぶ時{とき}は「どちらが」と「～のほうが」です。 // Chọn giữa hai thứ dùng 'dochira ga' và trả lời '~no hou ga'.
+[1] 両方{りょうほう}いい時{とき}は「どちらも」と言{い}えますね。 // Nếu thích cả hai thì nói gọn là 'dochiramo'.
+[2] 季節{きせつ}みたいに三{みっ}つ以上{いじょう}ある時{とき}は「どちら」でいいですか。 // Thế nếu có từ ba thứ trở lên như bốn mùa thì dùng 'dochira' được không ạ?
+[1] いい質問{しつもん}！三{みっ}つ以上{いじょう}は「で」と「いちばん」の出番{でばん}です。 // Câu hỏi hay lắm! Từ ba thứ trở lên mình dùng 'de' và 'ichiban'!
+[pause=4000]
+## Minh họa với biểu đồ
+[1] クラスのみんなに聞{き}きました。季節{きせつ}でいつがいちばん好{す}きですか。 // Cô hỏi cả lớp rồi nè: Trong các mùa, mọi người thích mùa nào nhất?
+[3] わあ、秋{あき}が四十{よんじゅう}パーセントで一番{いちばん}多{おお}いですね！ // Woa, mùa thu 40% chiếm nhiều nhất luôn!
+[1] 「なに・どこ・いつ・だれ」を内容{ないよう}に合{あ}わせて選{えら}びましょう。 // Từ để hỏi đổi theo đồ vật, nơi chốn, thời gian hay người nhé.
+[1] では、ここまでの四{よっ}つの文型{ぶんけい}を五秒{ごびょう}でテストします。 // Giờ mình kiểm tra nhanh cả 4 mẫu ngữ pháp vừa học trong 5 giây nhé!
+[pause=4000]
+## Luyện đặt câu nhanh
+[1] ヒントを見{み}て、五秒{ごびょう}で文{ぶん}を作{つく}ってください！ // Nhìn gợi ý và đặt thành câu hoàn chỉnh trong 5 giây nhé!
+[1] 一問目{いちもんめ}。きのう、暑{あつ}い。 // Câu 1: hôm qua, nóng.
+[pause=5000]
+[3] きのうは暑{あつ}かったです！ // Hôm qua trời đã nóng!
+[1] 二問目{にもんめ}。テスト、簡単{かんたん}。 // Câu 2: bài kiểm tra, dễ.
+[pause=5000]
+[2] テストは簡単{かんたん}でした。 // Bài kiểm tra đã dễ.
+[1] 三問目{さんもんめ}。電車{でんしゃ}、バス、速{はや}い。 // Câu 3: tàu điện, xe buýt, nhanh.
+[pause=5000]
+[3] 電車{でんしゃ}はバスより速{はや}いです！ // Tàu điện nhanh hơn xe buýt!
+[1] 四問目{よんもんめ}。日本料理{にほんりょうり}、すし、いちばん。 // Câu 4: món Nhật, sushi, nhất.
+[pause=5000]
+[2] 日本料理{にほんりょうり}ですしが一番{いちばん}好{す}きです！ // Trong món Nhật, mình thích sushi nhất!
+[1] 素晴{すば}らしい！次{つぎ}は会話{かいわ}の三{みっ}つのステップです。 // Xuất sắc! Giờ mình sang phần Luyện hội thoại 3 bước nhé!
+[pause=4000]
+## Hội thoại — Bước 1: Nghe trọn vẹn
+[1] ステップ一{いち}。まずふみさんとはなさんの会話{かいわ}を通{とお}して聞{き}きましょう。 // Bước 1: Trước hết, mình cùng nghe trọn vẹn hội thoại giữa Fumi và Hana.
+[pause=3000]
+## Hội thoại mẫu
+[2] はなさん、きのうのラーメン屋{や}はどうでしたか。 // Hana ơi, quán ramen hôm qua thế nào?
+[3] スープは少{すこ}し辛{から}かったですが、とてもおいしかったです。 // Nước dùng hơi cay một chút nhưng ngon lắm ạ.
+[2] 店{みせ}はにぎやかでしたか。 // Quán có đông vui không?
+[3] いいえ、あまりにぎやかじゃありませんでした。静{しず}かでしたよ。 // Không, không náo nhiệt lắm đâu ạ. Yên tĩnh lắm.
+[2] よかったですね。今日{きょう}はカレーとうどんとどちらがいいですか。 // Tốt quá rồi. Hôm nay cà ri hay udon, em thích món nào hơn?
+[3] うどんのほうが軽{かる}くていいですね。駅{えき}より安{やす}いですよ。 // Mì udon nhẹ bụng hơn nên hợp đấy. Lại rẻ hơn gần ga nữa!
+[2] 日本料理{にほんりょうり}で何{なに}がいちばん好{す}きですか。 // Trong các món Nhật, Hana thích món gì nhất?
+[3] わたしはてんぷらがいちばん好{す}きです！ // Em thích tempura nhất ạ!
+[pause=4000]
+## Hội thoại — Bước 2: Nghe và nhắc lại
+[1] ステップ二{に}。今度{こんど}は聞{き}いた後{あと}で、声{こえ}に出{だ}してまねしましょう！ // Bước 2: Bây giờ nghe xong từng câu rồi đọc to nhại theo đúng ngữ điệu nhé!
+[2] きのうのラーメン屋{や}はどうでしたか。 // Quán ramen hôm qua thế nào?
+[pause=3000]
+[3] スープは少{すこ}し辛{から}かったですが、おいしかったです。 // Nước dùng hơi cay nhưng ngon lắm ạ.
+[pause=3000]
+[3] うどんのほうが軽{かる}くていいですね。 // Mì udon nhẹ bụng hơn nên hợp đấy.
+[pause=3000]
+[3] てんぷらがいちばん好{す}きです。 // Em thích tempura nhất ạ.
+[pause=3000]
+## Hội thoại — Bước 3: Đóng vai
+[1] リズムが上手{じょうず}ですね。では最後{さいご}のステップ三{さん}です！ // Nhịp nói hay lắm! Giờ sang Bước 3 thực chiến nhé!
+[1] あなたは「はなさん」役{やく}で、五秒{ごびょう}で答{こた}えてね！ // Bạn đóng vai Hana, nhìn gợi ý và trả lời anh Fumi trong 5 giây nhé!
+[pause=3000]
+[2] きのうの旅行{りょこう}、寒{さむ}かったですか。 // Chuyến đi hôm qua có lạnh không?
+[pause=5000]
+[3] はい、とても寒{さむ}かったです。 // Vâng, lạnh lắm ạ.
+[2] お茶{ちゃ}とコーヒーと、どちらがいいですか。 // Trà hay cà phê, bạn thích món nào hơn?
+[pause=5000]
+[3] お茶{ちゃ}のほうがいいです。 // Tôi thích trà hơn ạ.
+[2] 季節{きせつ}でいつがいちばん好{す}きですか。 // Trong các mùa, bạn thích mùa nào nhất?
+[pause=5000]
+[3] 秋{あき}がいちばん好{す}きです！ // Tôi thích mùa thu nhất ạ!
+[1] 三{みっ}つのステップ、大成功{だいせいこう}ですね！ // Hoàn thành xuất sắc cả 3 bước hội thoại rồi đấy!
+[pause=4000]
+## Dẫn luyện tập trắc nghiệm
+[1] 最後{さいご}に三問{さんもん}のクイズで、ひっかけに勝{か}てるか試{ため}しましょう。 // Cuối cùng mình thử thách 3 câu trắc nghiệm xem có thắng được các bẫy không nhé!
+[3] 今度{こんど}こそ全問{ぜんもん}正解{せいかい}します！ // Lần này nhất định em sẽ làm đúng hết!
+[pause=3000]
+## Trắc nghiệm 3 câu
+[1] 第一問{だいいちもん}。きのうのコンサートは、どれが正{ただ}しいですか。 // Câu 1: 'Buổi hòa nhạc hôm qua...', chọn đáp án nào đúng?
+[pause=5000]
+[1] 正解{せいかい}はB、「たのしかったです」。「い」を取{と}りますよ。 // Đáp án đúng là B! Bỏ 'i' thành 'tanoshikatta desu' nhé.
+[1] 第二問{だいにもん}。先週{せんしゅう}の天気{てんき}は、とても何{なん}ですか。 // Câu 2: 'Thời tiết tuần trước rất...', chọn đáp án nào?
+[pause=5000]
+[1] 正解{せいかい}はC、「よかったです」。「いい」は特別{とくべつ}でしたね。 // Đáp án C nhé! 'Ii' là ngoại lệ đổi thành 'yokatta desu'.
+[1] 第三問{だいさんもん}。スポーツで、どれがいちばん面白{おもしろ}いですか。 // Câu 3: 'Trong các môn thể thao, môn nào thú vị nhất?'
+[pause=5000]
+[1] 正解{せいかい}はC、「なに」です。三{みっ}つ以上{いじょう}だからですね。 // Đáp án C 'nani' nhé, vì hỏi chung cả nhóm từ 3 môn trở lên!
+[pause=4000]
+## Góc văn hóa
+[1] ここで日本{にほん}の会話{かいわ}マナーを二{ふた}つ紹介{しょうかい}します。 // Cô giới thiệu hai nét văn hóa giao tiếp tinh tế của Nhật nhé.
+[1] 一{ひと}つ目{め}は、天気{てんき}のあいさつから会話{かいわ}を始{はじ}めること。 // Thứ nhất là rất hay mở đầu câu chuyện bằng lời hỏi thăm thời tiết.
+[1] 二{ふた}つ目{め}は、選{えら}びにくい時{とき}「どちらもいいですね」と言{い}うこと。 // Thứ hai là khi khó chọn một trong hai, nói 'dochiramo ii desu ne' cho khéo.
+[3] 相手{あいて}を傷{きず}つけない、優{やさ}しい言葉{ことば}ですね！ // Thật là cách nói dịu dàng không làm phật lòng ai cô nhỉ!
+[pause=4000]
+## Thử thách giao tiếp & Tổng kết
+[1] さあ、最後{さいご}にあなたの番{ばん}です。二{ふた}つの質問{しつもん}に答{こた}えてね。 // Giờ đến lượt bạn! Hãy trả lời to 2 câu hỏi cuối bài nhé.
+[1] 一{ひと}つ目{め}。きのうの天気{てんき}はどうでしたか。 // Câu 1: Thời tiết hôm qua chỗ bạn thế nào?
+[pause=6000]
+[2] 僕{ぼく}の所{ところ}は暑{あつ}かったです。アイスがいちばんでしたよ。 // Chỗ tớ hôm qua nóng lắm, chỉ có ăn kem là nhất thôi!
+[1] 二{ふた}つ目{め}。季節{きせつ}でいつがいちばん好{す}きですか。 // Câu 2: Trong các mùa, bạn thích mùa nào nhất?
+[pause=6000]
+[1] 先生{せんせい}は秋{あき}です。涼{すず}しくて、おいしいものも多{おお}いですから。 // Cô thích mùa thu nhất, vừa mát mẻ lại nhiều đồ ăn ngon!
+[1] これで「きのうの旅行{りょこう}はとても楽{たの}しかった」と自信{じしん}を持{も}って言{い}えますね！ // Giờ các bạn đã tự tin nói 'chuyến đi hôm qua vui lắm' rồi đúng không!
+[3] はい！もう「寒{さむ}いでした」とは絶対{ぜったい}言{い}いません！ // Dạ! Em thề không bao giờ nói nhầm 'samui deshita' nữa đâu ạ!
+[1] 次{つぎ}の動画{どうが}でも三{さん}人{にん}といっしょに頑{がん}張{ば}りましょう。 // Hẹn gặp lại các bạn ở video tiếp theo nhé!

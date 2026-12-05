@@ -1,0 +1,326 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "4426e5e73f6a98e201ad2355aac0b41e8aa9937432eb72b40eeca87effe4b862",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "synth-04-audio-custom-short",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "make_visuals.py",
+   "sha256": "a7889b157604639418cd63e09955e702ae02d48a49a702805b4442d457e8c7b0"
+  },
+  {
+   "path": "synth-04-audio-custom-short.script.vi.txt",
+   "sha256": "54c35c14e17e41a760c5a1395da91f99dd43733d5243749e1a482bfee99e14a8"
+  },
+  {
+   "path": "custom_scenes/DemoCard.tsx",
+   "sha256": "b64e7d1f35d52c35d2904de88fc8802d3d341cb4320a5e5be36aeb78f3c3e739"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "synth-04-audio-custom-short",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {
+    "outfit": "izumi_teacher"
+   },
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "prop",
+   "fn": "scripts.vislib.builder:Lesson.audio",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "AudioManifest"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 2
+    },
+    0,
+    1
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 2
+    },
+    2
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "anchor": {
+     "$ref": 3
+    },
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "explaining.png"
+   },
+   "result": {
+    "template": "vn",
+    "cue": 0,
+    "until_cue": 1,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "こんにちは。",
+      "vi": "Xin chào.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "今日は寒いですね。",
+      "vi": "Hôm nay lạnh nhỉ.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "anchor": {
+     "start_utterance": "u01",
+     "end_utterance": "u02",
+     "cue": 0,
+     "until_cue": 1,
+     "start_s": 0.0,
+     "end_s": 3.085,
+     "duration_s": 3.085,
+     "beats": [
+      0.0,
+      1.7
+     ],
+     "resolved": false
+    }
+   }
+  },
+  {
+   "id": 6,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    },
+    "cs1",
+    "DemoCard"
+   ],
+   "kwargs": {
+    "span": {
+     "$tuple": [
+      2,
+      3
+     ]
+    },
+    "props": {
+     "title": "Demo"
+    }
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "cs1",
+    "lesson_id": "synth-04-audio-custom-short",
+    "cue": 2,
+    "until_cue": 3,
+    "custom_component": "DemoCard",
+    "custom_props": {
+     "title": "Demo"
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "anchor": {
+     "start_utterance": "u03",
+     "end_utterance": "u04",
+     "cue": 2,
+     "until_cue": 3,
+     "start_s": 3.585,
+     "end_s": 6.547,
+     "duration_s": 2.962,
+     "beats": [
+      0.0,
+      1.731
+     ],
+     "resolved": false
+    }
+   }
+  },
+  {
+   "id": 7,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "template": "title",
+     "title": "Phần 2"
+    },
+    4,
+    5
+   ],
+   "kwargs": {
+    "accent_at": {
+     "$ref": 4
+    }
+   },
+   "result": {
+    "template": "title",
+    "title": "Phần 2",
+    "cue": 4,
+    "until_cue": 5,
+    "lineSprites": [
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "cast/fumi/fumi_office/O01_neutral.png"
+    ],
+    "accent_at": 0.0
+   }
+  },
+  {
+   "id": 8,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:short",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$tuple": [
+      0,
+      1
+     ]
+    },
+    {
+     "cue": 4,
+     "title": "Mẫu câu",
+     "parts": [
+      {
+       "$tuple": [
+        "A",
+        "a",
+        "sky"
+       ]
+      }
+     ],
+     "result": {
+      "$tuple": [
+       "AB",
+       "kết quả"
+      ]
+     }
+    },
+    [
+     {
+      "$tuple": [
+       "これは本です",
+       "đây là sách",
+       4
+      ]
+     },
+     {
+      "$tuple": [
+       "それは何ですか",
+       "cái đó là gì",
+       5
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": 4
+  },
+  {
+   "id": 9,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.save",
+   "args": [
+    {
+     "$ref": 1
+    },
+    [
+     {
+      "$ref": 5
+     },
+     {
+      "$ref": 6
+     },
+     {
+      "$ref": 7
+     }
+    ]
+   ],
+   "kwargs": {
+    "check": true
+   },
+   "result": {
+    "$lesson_path": "synth-04-audio-custom-short.visuals.json"
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "path": "synth-04-audio-custom-short.short.visuals.json",
+   "sha256": "efc3fdcf96815f5e859510d94b92ca9e292a4a0c155a2c626e1f8c84aa35707c",
+   "op": 8
+  },
+  {
+   "path": "synth-04-audio-custom-short.visuals.json",
+   "sha256": "80c1c3be0456e10ac8b41d4f02100a8b74ceae3954eef5d07235c899f9304df3",
+   "op": 9
+  }
+ ],
+ "raised": null,
+ "complete": true,
+ "issues": []
+}

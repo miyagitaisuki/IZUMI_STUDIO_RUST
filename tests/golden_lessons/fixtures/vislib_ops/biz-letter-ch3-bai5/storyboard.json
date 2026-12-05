@@ -1,0 +1,256 @@
+{
+  "lesson_id": "biz-letter-ch3-bai5",
+  "level": "N2",
+  "profile": "business_email",
+  "aspect": "16:9",
+  "style_recipe": "default",
+  "scenes": [
+    {
+      "scene_id": "s01_hook_pay_now",
+      "background": "BG.OFFICE",
+      "main_component": "vn",
+      "overlay": [
+        "danmaku:督促状",
+        "sfx:whoosh"
+      ],
+      "anchor": "u01..u05",
+      "cue_start": 0,
+      "cue_end": 4,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "「早{はや}く払{はら}って」はNG？"
+      ],
+      "notes": "Hana muốn đòi tiền thẳng thừng; Fumi nhắc khả năng 行き違い."
+    },
+    {
+      "scene_id": "s02_what_is_seikyu_tokusoku_cards",
+      "background": "BG.SEMINAR",
+      "main_component": "cards",
+      "overlay": [
+        "progress_pill",
+        "sfx:pop"
+      ],
+      "anchor": "u06..u12",
+      "cue_start": 5,
+      "cue_end": 11,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "請求状{せいきゅうじょう}・督促状{とくそくじょう}とは",
+        "責{せ}めない・控{ひか}えめに"
+      ],
+      "notes": "6 thẻ: thư kèm hóa đơn, số liệu chính xác, 請求書在中, đôn đốc, không trách, nhã nhặn."
+    },
+    {
+      "scene_id": "s03_case1_invoice_doc",
+      "background": "BG.DESK",
+      "main_component": "doc",
+      "overlay": [
+        "danmaku:別紙",
+        "danmaku:愛顧",
+        "marks_highlight",
+        "sfx:pop"
+      ],
+      "anchor": "u13..u27",
+      "cue_start": 12,
+      "cue_end": 26,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "会社案内{かいしゃあんない}印刷{いんさつ}代金{だいきん}",
+        "別紙{べっし}請求書{せいきゅうしょ}のとおり"
+      ],
+      "notes": "Ví dụ 1 tự soạn: はるかぜ印刷 安田 → みずほ出版 大野様, 5,000 bản, 320,000円."
+    },
+    {
+      "scene_id": "s04_check_chalk",
+      "background": "BG.CLASS",
+      "main_component": "vn",
+      "overlay": [
+        "dust_particles",
+        "sfx:chalk"
+      ],
+      "anchor": "u28..u30",
+      "cue_start": 27,
+      "cue_end": 29,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "日付{ひづけ}・金額{きんがく}",
+        "振込先{ふりこみさき}・期限{きげん}",
+        "数字{すうじ}は二度{にど}確認{かくにん}"
+      ],
+      "notes": "Phấn: 4 điểm kiểm tra."
+    },
+    {
+      "scene_id": "s05_case2_reminder_doc",
+      "background": "BG.MEETING2",
+      "main_component": "doc",
+      "overlay": [
+        "danmaku:いまだ",
+        "danmaku:至急",
+        "marks_highlight",
+        "sfx:pop"
+      ],
+      "anchor": "u31..u43",
+      "cue_start": 30,
+      "cue_end": 42,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "確認{かくにん}できておりません",
+        "悪{あ}しからずご容赦{ようしゃ}ください"
+      ],
+      "notes": "Ví dụ 2 tự soạn: はるかぜ印刷 → こもれび商事 堀様, đôn đốc tiền in danh thiếp & phong bì."
+    },
+    {
+      "scene_id": "s06_points_cards",
+      "background": "BG.LOUNGE",
+      "main_component": "cards",
+      "overlay": [
+        "progress_pill",
+        "sfx:pop"
+      ],
+      "anchor": "u44..u47",
+      "cue_start": 43,
+      "cue_end": 46,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "作成{さくせい}のポイント"
+      ],
+      "notes": "Hóa đơn riêng khớp số tiền; lịch sự; uyển chuyển; xin lỗi nếu 行き違い."
+    },
+    {
+      "scene_id": "s07_variation_compare",
+      "background": "BG.CLASS",
+      "main_component": "compare",
+      "overlay": [
+        "sfx:whoosh",
+        "before_after"
+      ],
+      "anchor": "u48..u52",
+      "cue_start": 47,
+      "cue_end": 51,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "督促{とくそく}のバリエーション"
+      ],
+      "notes": "3 cặp câu đôn đốc ↔ thay thế."
+    },
+    {
+      "scene_id": "s08_juju_cards",
+      "background": "BG.CLASS",
+      "main_component": "cards",
+      "overlay": [
+        "progress_pill",
+        "sfx:pop"
+      ],
+      "anchor": "u53..u55",
+      "cue_start": 52,
+      "cue_end": 54,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "授受表現{じゅじゅひょうげん}：誰{だれ}がする？"
+      ],
+      "notes": "ご送金くださいますよう / 納品いたしました."
+    },
+    {
+      "scene_id": "s09_juju_quiz_drills",
+      "background": "BG.CLASS",
+      "main_component": "drills",
+      "overlay": [
+        "countdown",
+        "sfx:ting"
+      ],
+      "anchor": "u56..u61",
+      "cue_start": 55,
+      "cue_end": 60,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "クイズ：誰{だれ}がする？"
+      ],
+      "notes": "ご送金いただいた / ご請求申し上げました / ご容赦ください."
+    },
+    {
+      "scene_id": "s10_apply_q1_practice",
+      "background": "BG.CLASS",
+      "main_component": "practice",
+      "overlay": [
+        "countdown",
+        "sfx:ting"
+      ],
+      "anchor": "u62..u64",
+      "cue_start": 61,
+      "cue_end": 63,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "まだ振{ふ}り込{こ}まれていません"
+      ],
+      "notes": "Chọn câu đôn đốc đúng."
+    },
+    {
+      "scene_id": "s11_apply_q2_drills",
+      "background": "BG.CLASS",
+      "main_component": "drills",
+      "overlay": [
+        "countdown",
+        "sfx:ting"
+      ],
+      "anchor": "u65..u66",
+      "cue_start": 64,
+      "cue_end": 65,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "すぐ払{はら}ってください"
+      ],
+      "notes": "Đổi sang ご多用中とは存じますが、至急ご送金を."
+    },
+    {
+      "scene_id": "s12_apply_q3_practice",
+      "background": "BG.CLASS",
+      "main_component": "practice",
+      "overlay": [
+        "countdown",
+        "sfx:ting"
+      ],
+      "anchor": "u67..u69",
+      "cue_start": 66,
+      "cue_end": 68,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "もう払{はら}っていたら"
+      ],
+      "notes": "行き違いの場合は悪しからず."
+    },
+    {
+      "scene_id": "s13_summary_cards",
+      "background": "BG.OFFICE2",
+      "main_component": "cards",
+      "overlay": [
+        "progress_pill",
+        "sfx:pop"
+      ],
+      "anchor": "u70..u71",
+      "cue_start": 69,
+      "cue_end": 70,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "今日{きょう}のまとめ"
+      ],
+      "notes": "4 thẻ tổng kết."
+    },
+    {
+      "scene_id": "s14_rewrite_and_next",
+      "background": "BG.DESK",
+      "main_component": "vn",
+      "overlay": [
+        "danmaku:社外文書",
+        "sfx:whoosh"
+      ],
+      "anchor": "u72..u74",
+      "cue_start": 71,
+      "cue_end": 73,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "第{だい}3章{しょう}コンプリート"
+      ],
+      "notes": "Hana sửa thư đôn đốc; hoàn thành Chương 3."
+    }
+  ]
+}

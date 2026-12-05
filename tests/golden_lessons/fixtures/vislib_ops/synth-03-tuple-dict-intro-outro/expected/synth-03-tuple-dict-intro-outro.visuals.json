@@ -1,0 +1,140 @@
+{
+  "schema_version": 2,
+  "aspect": "16:9",
+  "scenes": [
+    {
+      "template": "vn",
+      "cue": 0,
+      "until_cue": 1,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "こんにちは。",
+          "vi": "Xin chào.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+          "danmaku": [
+            {
+              "word": "寒い",
+              "meaning": "lạnh",
+              "lane": 0
+            },
+            {
+              "word": "暑い",
+              "meaning": "nóng",
+              "lane": 1
+            }
+          ]
+        },
+        {
+          "who": "ふみ",
+          "text": "今日は寒いですね。",
+          "vi": "Hôm nay lạnh nhỉ.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "overlay": {
+        "kind": "dust_particles",
+        "opacity": 0.5
+      },
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "dialogue",
+      "cue": 2,
+      "until_cue": 3,
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "はい、寒いです。",
+          "vi": "Vâng, lạnh.",
+          "cue": 2
+        },
+        {
+          "who": "ふみ",
+          "text": "何を食べますか。",
+          "vi": "Ăn gì?",
+          "cue": 3
+        }
+      ],
+      "layout": "bubbles",
+      "title": "Hội thoại",
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u03"
+        }
+      ],
+      "layout_meta": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 4,
+      "until_cue": 5,
+      "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "ラーメンにします。",
+          "vi": "Chọn mì ramen.",
+          "sprite": "izumi-vn/izumi_teacher/O01_happy.png",
+          "bubble": {
+            "word": "食べる",
+            "meaning": "ăn"
+          }
+        },
+        {
+          "who": "ふみ",
+          "text": "いいですね。",
+          "vi": "Hay đấy.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_happy.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u05"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    }
+  ]
+}

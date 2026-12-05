@@ -1,0 +1,166 @@
+# Chặng 1: Mở bài — Vì sao văn bản thương mại cần khuôn mẫu
+[1] みなさん、こんにちは！いずみ先生{せんせい}です。今日{きょう}は「ビジネス文書{ぶんしょ}の書{か}き方{かた}」の基本{きほん}を勉強{べんきょう}します。 // Xin chào các bạn! Cô là Izumi. Hôm nay chúng ta học những điều cơ bản về cách viết văn bản thương mại.
+[3] 先生{せんせい}！ビジネス文書{ぶんしょ}って、メールと何{なに}が違{ちが}うんですか？ // Cô ơi! Văn bản thương mại khác gì email ạ?
+[1] いい質問{しつもん}ですね、はなちゃん。メールも大事{だいじ}ですが、会社{かいしゃ}の正式{せいしき}な手続{てつづ}きには、今{いま}でも紙{かみ}の書類{しょるい}やPDFの文書{ぶんしょ}がよく使{つか}われます。 // Câu hỏi hay đấy Hana. Email cũng quan trọng, nhưng thủ tục chính thức trong công ty vẫn thường dùng tài liệu giấy hoặc file PDF.
+[2] そうよ、はなちゃん。文書{ぶんしょ}には、決{き}まった形{かたち}があるの。最初{さいしょ}に覚{おぼ}えると、あとがとても楽{らく}になるわ。 // Đúng vậy Hana. Văn bản có khuôn mẫu cố định. Học trước thì về sau đỡ vất vả hơn rất nhiều.
+[3] えっ、決{き}まった形{かたち}があるんですか！私{わたし}、今{いま}まで自由{じゆう}に書{か}いていました…。 // Hả, có khuôn mẫu sao ạ! Em cứ viết tự do từ trước đến giờ...
+[2] はなちゃん、それは危{あぶな}いわ。相手{あいて}に「何{なに}が言{い}いたいのか分{わ}からない」と思{おも}われるかもしれないもの。 // Hana, như thế là nguy hiểm đấy. Người nhận có thể không hiểu em muốn nói gì đâu.
+[1] 大丈夫{だいじょうぶ}。今日{きょう}の授業{じゅぎょう}を聞{き}けば、もう迷{まよ}いませんよ。では、始{はじ}めましょう！ // Không sao đâu. Nghe xong bài hôm nay là sẽ không còn lạc hướng nữa. Bắt đầu thôi nào!
+[pause=3000]
+
+# Chặng 2: Hai loại văn bản — Nội bộ và Đối ngoại
+[1] まず、ビジネス文書{ぶんしょ}は大{おお}きく二{ふた}つに分{わ}けられます。 // Trước hết, văn bản thương mại được chia thành hai loại lớn.
+[1] 一{ひと}つ目は、会社{かいしゃ}の中{なか}で、上司{じょうし}や部署{ぶしょ}に出{だ}す「社内文書{しゃないぶんしょ}」です。 // Loại thứ nhất là "văn bản nội bộ", gửi cho cấp trên hoặc phòng ban trong công ty.
+[1] 二{ふた}つ目は、取引先{とりひきさき}やお客様{きゃくさま}など、会社{かいしゃ}の外{そと}の相手{あいて}に出{だ}す「社外文書{しゃがいぶんしょ}」です。 // Loại thứ hai là "văn bản đối ngoại", gửi cho đối tác, khách hàng, những người bên ngoài công ty.
+[3] へえ、社内{しゃない}と社外{しゃがい}！それって、どうやって見分{みわ}けるんですか？ // Ồ, nội bộ và đối ngoại! Vậy làm sao để phân biệt ạ?
+[2] 相手{あいて}が会社{かいしゃ}の中{なか}の人{ひと}か、外{そと}の人{ひと}か、で決{き}まるのよ。簡単{かんたん}でしょう？ // Tùy người nhận là người trong công ty hay ngoài công ty. Đơn giản đúng không?
+[1] ここで、よく使{つか}われる文書{ぶんしょ}を表{ひょう}にしました。見{み}てください。 // Đây là bảng các văn bản hay dùng. Các bạn xem nhé.
+[1] 社外文書{しゃがいぶんしょ}には「依頼状{いらいじょう}」「照会状{しょうかいじょう}」「請求状{せいきゅうじょう}」「督促状{とくそくじょう}」などがあります。 // Văn bản đối ngoại gồm có: thư nhờ vả, thư hỏi thăm thông tin, thư đòi thanh toán, thư nhắc nợ, v.v.
+[3] えっ、「督促状{とくそくじょう}」って何{なん}ですか？ちょっと怖{こわ}そうです…。 // Hả, "thư nhắc nợ" là gì ạ? Nghe hơi đáng sợ...
+[1] はなちゃん、いい反応{はんのう}ね。お金{かね}の支払{しはら}いが遅{おく}れている相手{あいて}に送{おく}る、「支払{しはら}いをお願{ねが}いします」という手紙{てがみ}のことです。 // Hana, phản ứng hay đấy. Đó là thư gửi cho đối tác chậm thanh toán tiền, với nội dung "Mong quý công ty thanh toán giúp".
+[2] 社内文書{しゃないぶんしょ}には「稟議書{りんぎしょ}」「企画書{きかくしょ}」「報告書{ほうこくしょ}」などがあるわ。上司{じょうし}に意見{いけん}を聞{き}いたり、決{き}めてもらったりするときに使{つか}うの。 // Văn bản nội bộ gồm có: tờ trình xin duyệt, đề án, báo cáo. Dùng khi xin ý kiến hoặc để cấp trên quyết định.
+[1] 「稟議書{りんぎしょ}」は、日本{にほん}の会社{かいしゃ}でよく使{つか}われる、とても大事{だいじ}な文書{ぶんしょ}です。みんなの印鑑{いんかん}をもらって、最後{さいご}に社長{しゃちょう}が決{き}めます。 // "Ringisho" là văn bản rất quan trọng, hay gặp ở công ty Nhật. Mọi người đóng dấu xác nhận, và cuối cùng giám đốc quyết định.
+[3] 印鑑{いんかん}をたくさん押{お}すんですね！ハンコ{はんこ}は、まだ大事{だいじ}なんですか？ // Phải đóng nhiều con dấu thế ạ! Con dấu vẫn quan trọng à?
+[1] 今{いま}は少{すこ}しずつ減{へ}っていますが、会社{かいしゃ}によってはまだ必要{ひつよう}です。だから、仕組{しく}みを知{し}っておくことが大切{たいせつ}です。 // Hiện nay đang giảm dần, nhưng một số công ty vẫn cần. Vì vậy biết cơ chế này rất quan trọng.
+[pause=3000]
+
+# Chặng 3: Ba vai trò của văn bản — Vì sao phải viết?
+[1] ビジネス文書{ぶんしょ}には、主{おも}に三{みっ}つの役割{やくわり}があります。指{ゆび}を三{みっ}つ立{た}てて覚{おぼ}えましょう！ // Văn bản thương mại có ba vai trò chính. Các bạn giơ ba ngón tay lên và nhớ nhé!
+[1] 一{ひと}つ目は「情報{じょうほう}を伝{つた}える」ことです。 // Thứ nhất là "truyền đạt thông tin".
+[3] でも、メールでも伝{つた}えられますよね？ // Nhưng email cũng truyền đạt được mà ạ?
+[1] いい質問{しつもん}！電話{でんわ}の話{はなし}は、後{あと}で「言{い}った、言{い}わない」になりやすいです。文書{ぶんしょ}なら、内容{ないよう}がずっと残{のこ}ります。 // Hay lắm! Nói chuyện qua điện thoại dễ thành "tôi đã nói, không hề nói". Văn bản thì nội dung được lưu lại mãi.
+[2] 二{ふた}つ目は、自分{じぶん}の考{かんが}えを整理{せいり}することよ。文章{ぶんしょう}にすると、忘{わす}れ物{もの}や間違{まちが}いが減{へ}るの。 // Thứ hai là sắp xếp suy nghĩ của mình. Viết thành văn bản thì bớt quên hay nhầm lẫn.
+[3] 三{みっ}つ目は、先生{せんせい}、なんでしょう？ // Vậy điều thứ ba là gì ạ?
+[1] 三{みっ}つ目は「礼儀{れいぎ}を表{あらわ}す道具{どうぐ}」です。日本{にほん}では、丁寧{ていねい}な言葉{ことば}や形式{けいしき}がとても大切{たいせつ}なんです。 // Thứ ba là "công cụ thể hiện lễ nghi". Ở Nhật, lời lẽ lịch sự và hình thức được coi trọng rất nhiều.
+[2] 例{たと}えば、お礼{おれい}の手紙{てがみ}や、お祝{いわ}いの挨拶状{あいさつじょう}もビジネス文書{ぶんしょ}なのよ。仕事{しごと}の関係{かんけい}を良{よ}くしてくれるの。 // Ví dụ, thư cảm ơn hay thư chúc mừng cũng là văn bản thương mại đấy. Chúng giúp giữ mối quan hệ công việc tốt đẹp.
+[1] はい、今日{きょう}のまとめです。情報{じょうほう}、整理{せいり}、礼儀{れいぎ}。この三{みっ}つを覚{おぼ}えてくださいね。 // Được rồi, tóm tắt hôm nay: thông tin, sắp xếp, lễ nghi. Nhớ ba điều này nhé.
+[pause=3000]
+
+# Chặng 4: Trách nhiệm khi viết — Một lỗi nhỏ có thể làm mất uy tín
+[1] ここで、ちょっと怖{こわ}い話{はなし}をします。 // Bây giờ là một chuyện hơi đáng sợ một chút.
+[3] えー、怖{こわ}い話{はなし}ですか！ドキドキします…。 // Hả, chuyện đáng sợ ạ! Em hồi hộp quá...
+[1] ある会社{かいしゃ}が、取引先{とりひきさき}に文書{ぶんしょ}を送{おく}りました。でも、会社名{かいしゃめい}の漢字{かんじ}が一{ひと}つ間違{まちが}っていました。 // Có một công ty gửi văn bản cho đối tác. Nhưng tên công ty viết sai một chữ Hán.
+[2] その会社{かいしゃ}は、「この会社{かいしゃ}は、文書{ぶんしょ}も正{ただ}しく書{か}けない」と思{おも}われて、信用{しんよう}を失{うしな}ってしまったの。 // Công ty đó bị coi là "không viết nổi văn bản đúng đắn", nên mất đi sự tin cậy.
+[3] ひゃー！一文字{いちもじ}で信用{しんよう}が…！ // Trời ơi! Chỉ một chữ mà mất cả uy tín...
+[1] 文書{ぶんしょ}を書{か}く人{ひと}は、会社{かいしゃ}の顔{かお}です。誤字{ごじ}、敬語{けいご}の間違{まちが}い、書式{しょしき}のルール違反{いはん}、これらは全部{ぜんぶ}、会社{かいしゃ}の評価{ひょうか}に関係{かんけい}します。 // Người viết văn bản chính là bộ mặt của công ty. Sai chính tả, sai kính ngữ, sai khuôn mẫu, tất cả đều ảnh hưởng đến đánh giá của công ty.
+[2] それに、社内文書{しゃないぶんしょ}も、上司{じょうし}が必{かなら}ず読{よ}むのよ。だから、正確{せいかく}で簡潔{かんけつ}な内容{ないよう}を心{こころ}がけてね。 // Hơn nữa, văn bản nội bộ sếp nào cũng đọc. Vì vậy hãy chú ý nội dung chính xác và ngắn gọn.
+[3] 分{わ}かりました！先輩{せんぱい}、私{わたし}、もう一度{いちど}見直{みなお}します…！ // Em hiểu rồi ạ! Tiền bối ơi, em sẽ xem lại từ đầu...!
+[2] その意気{いき}よ、はなちゃん。 // Tinh thần đó là được rồi, Hana.
+[pause=3000]
+
+# Chặng 5: Cấu trúc văn bản nội bộ — 11 phần, từ trên xuống
+[1] 次{つぎ}は、いよいよ文書{ぶんしょ}の形{かたち}です。まず、社内文書{しゃないぶんしょ}の見本{みほん}を見{み}ましょう。 // Tiếp theo, đây là phần hình thức văn bản. Trước hết xem mẫu văn bản nội bộ nhé.
+[1] 社内文書{しゃないぶんしょ}は、基本{きほん}的{てき}に横書{よこが}きで、A4の紙{かみ}を使{つか}います。パソコンで作{つく}るのが普通{ふつう}です。 // Văn bản nội bộ thường viết ngang, dùng giấy A4, làm bằng máy tính là bình thường.
+[1] 上{うえ}から順番{じゅんばん}に、十一{じゅういち}の部分{ぶぶん}があります。一{ひと}つずつ見{み}ていきましょう。 // Từ trên xuống có mười một phần. Chúng ta xem từng phần một.
+[3] えっ、十一{じゅういち}も！覚{おぼ}えられるかな…。 // Hả, tận mười một phần! Không biết có nhớ nổi không...
+[1] 大丈夫{だいじょうぶ}。一{ひと}つ目は「文書番号{ぶんしょばんごう}」です。会社{かいしゃ}の中{なか}で書類{しょるい}を探{さが}しやすくするための番号{ばんごう}です。 // Đừng lo. Phần thứ nhất là "số văn bản", giúp tìm tài liệu trong công ty dễ hơn.
+[1] 例{たと}えば「営第{えいだい}五十三号{ごじゅうさんごう}」のように書{か}きます。「営業部{えいぎょうぶ}が出{だ}した五十三番目{ごじゅうさんばんめ}の文書{ぶんしょ}」という意味{いみ}です。 // Ví dụ "Eidai 53-gō", nghĩa là "văn bản thứ 53 do phòng kinh doanh phát hành".
+[2] 二{ふた}つ目は「日付{ひづけ}」よ。文書{ぶんしょ}を作{つく}った日{ひ}ではなくて、発信{はっしん}した日{ひ}を書{か}くの。 // Thứ hai là "ngày tháng". Ghi ngày gửi đi, không phải ngày soạn.
+[3] 三{みっ}つ目は「受信者名{じゅしんしゃめい}」です。宛先{あてさき}の人{ひと}の名前{なまえ}ですね。 // Thứ ba là "tên người nhận", tức người được gửi đến.
+[2] 社内{しゃない}では、役職{やくしょく}だけ書{か}くこともあるわ。「部長{ぶちょう}各位{かくい}」のように、一{ひと}つのグループに送{おく}るときは「各位{かくい}」を使{つか}うの。 // Trong nội bộ đôi khi chỉ ghi chức vụ. Gửi cho cả một nhóm thì dùng "kakui", ví dụ "Gửi các Trưởng phòng".
+[1] 四{よっ}つ目は「発信者名{はっしんしゃめい}」。自分{じぶん}の部署{ぶしょ}と名前{なまえ}を書{か}きます。 // Thứ tư là "tên người gửi": ghi phòng ban và tên của mình.
+[1] 五{いつ}つ目は「標題{ひょうだい}（件名{けんめい}）」です。一目{ひとめ}で何{なに}の話{はなし}か分{わ}かるように、短{みじか}くタイトルをつけます。 // Thứ năm là "tiêu đề". Đặt ngắn gọn để nhìn là biết nói về chuyện gì.
+[3] 例{たと}えば、どんな感じですか？ // Ví dụ như thế nào ạ?
+[1] 「○○会議{かいぎ}について（案内{あんない}）」のように書{か}きます。かっこの中{なか}に、文書{ぶんしょ}の種類{しゅるい}を入{い}れると、とても分{わ}かりやすいです。 // Ví dụ: "Về cuộc họp ○○ (thông báo)". Ghi loại văn bản trong ngoặc đơn sẽ rất dễ hiểu.
+[1] 六{ろく}つ目は「主文{しゅぶん}」。用件{ようけん}、つまり一番{いちばん}伝{つた}えたいことです。 // Thứ sáu là "nội dung chính": điều quan trọng nhất cần truyền đạt.
+[2] 社内文書{しゃないぶんしょ}では、「拝啓{はいけい}」や「時候{じこう}の挨拶{あいさつ}」は、書{か}かないのが普通{ふつう}よ。すぐに用件{ようけん}から書{か}きましょう。 // Trong văn bản nội bộ thường không viết "Hai" hay lời chào thời tiết. Đi thẳng vào nội dung luôn.
+[3] へえ、いきなり本題{ほんだい}なんですね！ちょっとドキッとします…。 // Ồ, vào thẳng vấn đề luôn ạ! Hơi giật mình...
+[1] 七{なな}つ目は「記{き}」と「記書{きが}き」。詳{くわ}しい内容{ないよう}は、主文{しゅぶん}の後{あと}に「記{き}」と書{か}いて、番号{ばんごう}を付{つ}けて並{なら}べます。 // Thứ bảy là "ki" và "phần ghi chi tiết". Nội dung chi tiết viết sau nội dung chính, dưới chữ "記", đánh số từng mục.
+[1] 八{はち}つ目は「副文{ふくぶん}」です。補足{ほそく}の説明{せつめい}を書{か}きます。「なお、～」という言葉{ことば}がよく使{つか}われます。 // Thứ tám là "phụ văn", ghi thêm phần bổ sung. Hay dùng câu mở đầu "Ngoài ra, ～".
+[1] 九{きゅう}つ目は「添付物{てんぷぶつ}」。資料{しりょう}を付{つ}けるときに、名前{なまえ}と部数{ぶすう}を書{か}きます。 // Thứ chín là "tài liệu đính kèm". Khi có đính kèm, ghi tên và số bản.
+[2] 十{じゅう}番目{ばんめ}は「以上{いじょう}」。文書{ぶんしょ}の最後{さいご}に、右下{みぎした}に「以上{いじょう}」と書{か}いて、ここで終わりだと知らせるのよ。 // Thứ mười là "ijō". Ở cuối văn bản, ghi "以上" phía dưới bên phải, để báo rằng đã hết nội dung.
+[1] 最後{さいご}の十一{じゅういち}番目{ばんめ}は「担当者{たんとうしゃ}・連絡先{れんらくさき}」。質問{しつもん}があったら、誰{だれ}に連絡{れんらく}すればいいかを書{か}きます。 // Phần cuối cùng là "người phụ trách và liên lạc": ghi rõ ai để liên hệ khi có thắc mắc.
+[3] 十{じゅう}一{いち}個{こ}、やっと覚{おぼ}えました！頭{あたま}から煙{けむり}が出{で}そうです…。 // Mười một phần, cuối cùng cũng nhớ được! Đầu em bốc khói mất rồi...
+[1] はなちゃん、お疲{つか}れさま。今日{きょう}の内容{ないよう}は、この後{あと}の小テストにも出{で}ますよ！ // Hana, cố lên nhé. Nội dung hôm nay cũng sẽ có trong bài kiểm tra nhỏ sau đây!
+[pause=4000]
+
+# Chặng 6: Văn bản đối ngoại — Khác gì với nội bộ?
+[1] では、取引先{とりひきさき}に送{おく}る社外文書{しゃがいぶんしょ}は、どこが違{ちが}うのでしょうか。 // Vậy văn bản gửi đối tác bên ngoài khác ở điểm nào?
+[2] 社外文書{しゃがいぶんしょ}は、相手{あいて}が会社{かいしゃ}の外{そと}の人{ひと}だから、もっと丁寧{ていねい}にするのよ。挨拶{あいさつ}や結{むす}びの言葉{ことば}を、しっかり入{い}れるの。 // Văn bản đối ngoại phải lịch sự hơn, vì người nhận là khách bên ngoài. Phải có lời chào và lời kết đầy đủ.
+[3] 挨拶{あいさつ}は、どんな順番{じゅんばん}で書{か}くんですか？ // Phần chào hỏi viết theo thứ tự nào ạ?
+[1] 社外文書{しゃがいぶんしょ}は、この順番{じゅんばん}で書{か}きます。一、頭語{とうご}。二、時候{じこう}の挨拶{あいさつ}。三、安否{あんぴ}の挨拶{あいさつ}。四、感謝{かんしゃ}の挨拶{あいさつ}。五、主文{しゅぶん}。六、末文{まつぶん}。七、結語{けつご}。 // Văn bản đối ngoại viết theo thứ tự: Tōgo (lời mở đầu), chào theo mùa, hỏi thăm, cảm ơn, nội dung chính, lời kết, Ketsugo (lời kết thúc).
+[3] 七{なな}つも！さっきより長{なが}いです…。 // Bảy phần cơ à! Dài hơn lúc nãy rồi...
+[1] でも、コツがあります。頭語{とうご}と結語{けつご}は、セットで使{つか}います。 // Nhưng có mẹo: Tōgo và Ketsugo luôn dùng theo cặp.
+[1] 一般的{いっぱんてき}なのは「拝啓{はいけい}」と「敬具{けいぐ}」です。丁寧{ていねい}に言{い}いたいときは「謹啓{きんけい}」と「敬白{けいはく}」。 // Cặp thông dụng nhất là "Haikei" và "Keigu". Muốn trang trọng hơn thì dùng "Kinkei" và "Keihaku".
+[2] 返事{へんじ}の手紙{てがみ}なら「拝復{はいふく}」と「敬具{けいぐ}」。急{いそ}ぎの用件{ようけん}なら「急啓{きゅうけい}」と「不一{ふいつ}」を使{つか}うの。 // Thư trả lời thì dùng "Haifuku" và "Keigu". Việc gấp thì dùng "Kyūkei" và "Fuichi".
+[3] 不一{ふいつ}…？ちょっと難{むずか}しい言葉{ことば}ですね。 // "Fuichi" á? Từ này khó quá nhỉ.
+[1] はい、覚{おぼ}えやすいように、一{ひと}つずつ説明{せつめい}します。「不一{ふいつ}」は、「いろいろ書{か}きたいけど、急{いそ}いでいるので、ここまでにします」という意味{いみ}です。 // Để dễ nhớ, cô giải thích từng từ. "Fuichi" có nghĩa là "Còn nhiều điều muốn viết nhưng đang gấp nên xin dừng ở đây".
+[2] 「急啓」と「不一」は、急{いそ}ぎの連絡{れんらく}で使{つか}うのよ。普通{ふつう}の手紙{てがみ}では「拝啓」と「敬具」で大丈夫{だいじょうぶ}。 // "Kyūkei" và "Fuichi" dùng cho liên lạc gấp. Thư thông thường thì "Haikei" và "Keigu" là đủ.
+[pause=3000]
+
+# Chặng 7: Chào hỏi theo mùa — Đọc là nhớ, nhớ là dùng được
+[1] 次{つぎ}は、時候{じこう}の挨拶{あいさつ}です。「今{いま}はどんな季節{きせつ}か」を、最初{さいしょ}に一言{ひとこと}書{か}くんです。 // Tiếp theo là chào hỏi theo mùa. Mở đầu bằng một câu nói về thời tiết hay mùa hiện tại.
+[3] 例{たと}えば、どんな言葉{ことば}ですか？ // Ví dụ như thế nào ạ?
+[1] 一月{いちがつ}は「初春{しょしゅん}の候{こう}」。二月{にがつ}は「立春{りっしゅん}の候{こう}」。三月{さんがつ}は「早春{そうしゅん}の候{こう}」。覚{おぼ}えやすいように、春{はる}の言葉{ことば}を並{なら}べてみましょう。 // Tháng một là "Shoshun no kō" (đầu xuân). Tháng hai là "Risshun no kō" (lập xuân). Tháng ba là "Sōshun no kō" (xuân sớm). Hãy nhớ các từ mùa xuân nhé.
+[1] 夏{なつ}は、七月{しちがつ}の「盛夏{せいか}の候{こう}」。八月{はちがつ}の「残暑{ざんしょ}の候{こう}」。 // Mùa hè: tháng bảy là "Seika no kō" (giữa hè). Tháng tám là "Zansho no kō" (hè còn nóng).
+[2] 大事{だいじ}なのは、季節{きせつ}に合{あ}わせること。十二月{じゅうにがつ}なら「寒冷{かんれい}の候{こう}」か、「師走{しわす}の候{こう}」ね。 // Điều quan trọng là phải đúng mùa. Tháng mười hai dùng "Kanrei no kō" hoặc "Shiwasu no kō".
+[3] 寒{さむ}い季節{きせつ}は、暖{あたた}かい言葉{ことば}もほしいです…。 // Mùa lạnh thì em cũng muốn có lời nói ấm áp quá...
+[1] 面白{おもしろ}い質問{しつもん}ですね。挨拶{あいさつ}は、言葉{ことば}を選{えら}ぶことで、相手{あいて}の心{こころ}が温{あたた}かくなるんです。 // Câu hỏi thú vị đấy. Chọn đúng lời chào, người nhận sẽ thấy ấm lòng.
+[2] 時候{じこう}の挨拶{あいさつ}のあとには、安否{あんぴ}の挨拶{あいさつ}を書{か}くの。「貴社{きしゃ}ますますご清栄{せいえい}のこととお喜{よろこ}び申{もう}し上{あ}げます」のような文{ぶん}よ。 // Sau lời chào theo mùa là lời hỏi thăm. Ví dụ: "Quý công ty ngày càng phát triển, chúng tôi xin chúc mừng".
+[3] 長{なが}い…！でも、「貴社{きしゃ}」は会社{かいしゃ}のことですよね？ // Dài quá! Nhưng "kisha" là công ty của đối tác đúng không ạ?
+[1] そう、「貴社{きしゃ}」は相手{あいて}の会社{かいしゃ}を敬{うやま}って言{い}う言葉{ことば}です。ただし、相手{あいて}が個人{こじん}のときは、「貴殿{きでん}」や「貴方{あなた}」は使{つか}いません。 // Đúng vậy. "Kisha" là cách gọi kính trọng công ty của đối tác. Nhưng nếu người nhận là cá nhân thì không dùng "kisha" mà dùng cách gọi khác.
+[1] 会社{かいしゃ}の名前{なまえ}のあとには、「御中{おんちゅう}」を付{つ}けます。人{ひと}の名前{なまえ}には「様{さま}」を付{つ}けます。 // Sau tên công ty dùng "御中 (onchū)". Sau tên người thì dùng "様 (sama)".
+[3] 「殿{どの}」は使{つか}わないんですか？テレビで見{み}たことがあります。 // Không dùng "殿 (dono)" sao ạ? Em thấy trên TV rồi.
+[2] 昔{むかし}は「殿{どの}」をよく使{つか}ったけど、今{いま}は「様{さま}」の方{ほう}が丁寧{ていねい}だと言{い}われているの。 // Ngày xưa hay dùng "殿", nhưng nay "様" được xem là lịch sự hơn.
+[1] もう一{ひと}つ、とても大事{だいじ}な注意{ちゅうい}があります。「部長{ぶちょう}様{さま}」とは書{か}かないで、「○○部長{ぶちょう}様{さま}」と書{か}きます。役職{やくしょく}と様{さま}は、一緒{いっしょ}に使{つか}えないんです！ // Một lưu ý rất quan trọng: không viết "Buchō sama", mà viết "Tên + Buchō sama". Chức vụ và "様" không đi cùng nhau mà không có tên!
+[3] えっ、「部長様」はダメなんですか！？前に書{か}いちゃいました…。 // Hả, "Buchō sama" không được ạ?! Em viết như thế rồi...
+[2] はなちゃん、それは一番{いちばん}よくある間違{まちが}いね。大丈夫{だいじょうぶ}、今{いま}から直{なお}せば良{よ}いのよ。 // Hana, đây là lỗi hay gặp nhất đấy. Không sao, sửa từ bây giờ là được.
+[pause=3000]
+
+# Chặng 8: Lời kết và phần "Những lưu ý khi viết"
+[1] 社外文書{しゃがいぶんしょ}の終{お}わりには、「末文{まつぶん}」を書{か}きます。大切{たいせつ}な関係{かんけい}を続{つづ}けたいという気持{きも}ちを表{あらわ}す文{ぶん}です。 // Cuối văn bản đối ngoại là "phần kết". Đây là câu thể hiện mong muốn giữ mối quan hệ tốt đẹp.
+[1] たとえば、「今後{こんご}ともよろしくお願{ねが}い申{もう}し上{あ}げます」。これは、いつでも使{つか}える、とても便利{べんり}な表現{ひょうげん}です。 // Ví dụ: "Kongo mo yoroshiku onegai mōshiagemasu" (Mong quý vị tiếp tục giúp đỡ). Câu này dùng được mọi lúc, rất tiện.
+[3] 先生{せんせい}、「まずは書中{しょちゅう}をもって」って、どういう意味{いみ}ですか？ // Cô ơi, "Mazu wa shochū o motte" nghĩa là gì ạ?
+[1] いい質問{しつもん}！「まずは書中{しょちゅう}をもって、ご通知{つうち}申{もう}し上{あ}げます」は、「まずは手紙{てがみ}で、お知{し}らせします」という意味{いみ}です。急{いそ}ぎでないときに使{つか}います。 // Câu hỏi hay! "Mazu wa shochū o motte..." nghĩa là "Trước hết xin thông báo bằng thư này". Dùng khi không gấp.
+[2] そして、最後{さいご}は「記{き}」の部分{ぶぶん}。社外文書{しゃがいぶんしょ}では、結語{けつご}の後{あと}に書{か}くのよ。 // Và cuối cùng là phần "Ki". Trong văn bản đối ngoại, phần này đặt sau lời kết (Ketsugo).
+[1] ここで、もう一{ひと}つ大切{たいせつ}なことを言{い}います。ビジネス文書{ぶんしょ}は、「わかりやすく、正確{せいかく}に」書{か}くことが一番{いちばん}大事{だいじ}です。 // Giờ là điểm quan trọng nhất: văn bản thương mại cần viết "dễ hiểu và chính xác".
+[1] そのために、五{ご}つのポイントを覚{おぼ}えてください。 // Để làm được điều đó, hãy nhớ năm điểm sau.
+[1] 一{ひと}つ目は、「簡潔{かんけつ}に書{か}く」。一文{いちぶん}は短{みじか}く、箇条書{かじょうが}きを使{つか}いましょう。 // Điểm thứ nhất: "viết ngắn gọn". Mỗi câu nên ngắn, dùng gạch đầu dòng.
+[3] 箇条書{かじょうが}き、って何{なん}ですか？ // Gạch đầu dòng là gì ạ?
+[1] 「一、二、三」と並{なら}べて書{か}くことです。読{よ}みやすくなります。たとえば、日時{にちじ}、場所{ばしょ}、議題{ぎだい}を分{わ}けて書{か}くと、すぐに分{わ}かりますね。 // Là liệt kê theo số thứ tự "1, 2, 3". Dễ đọc hơn. Ví dụ: tách riêng ngày giờ, địa điểm, chủ đề, người đọc sẽ hiểu ngay.
+[2] 二{ふた}つ目は、「数字{すうじ}と日付{ひづけ}をはっきり書{か}く」。「来週{らいしゅう}」より「三月{さんがつ}十日{とおか}」の方{ほう}が、絶対{ぜったい}に分{わ}かりやすいわ。 // Điểm thứ hai: "ghi rõ số và ngày". "Tuần sau" thì không bằng "ngày 10 tháng 3" cho rõ ràng.
+[1] 三{みっ}つ目は、あいまいな言葉{ことば}を避{さ}ける。「～と考{かんが}えられます」「～かもしれません」は、あまり使{つか}わないでください。 // Điểm thứ ba: tránh từ mơ hồ. Hạn chế "～と考えられます" hay "～かもしれません".
+[3] えっ、「かもしれません」って、丁寧{ていねい}でいい言葉{ことば}だと思{おも}っていました…。 // Hả, em cứ tưởng "kamo shiremasen" là cách nói lịch sự chứ ạ...
+[1] 丁寧{ていねい}ですが、ビジネスでは「分{わ}からない」と同{おな}じに聞{き}こえることがあるんです。だから、できるだけ「いつ」「誰{だれ}が」「何{なに}を」「いくら」をはっきり書{か}きましょう。 // Lịch sự thật đấy, nhưng trong kinh doanh nó nghe như "không biết" vậy. Vì thế hãy ghi rõ "khi nào, ai, cái gì, bao nhiêu".
+[2] これを「5W2H」と言{い}うの。Who、When、Where、What、Why、How、How much。全部{ぜんぶ}そろえば、完璧{かんぺき}よ。 // Đây là nguyên tắc "5W2H": Who, When, Where, What, Why, How, How much. Đủ hết thì hoàn hảo.
+[1] 四{よっ}つ目は、「です・ます」か「だ・である」のどちらかに統一{とういつ}すること。途中{とちゅう}で変{か}えると、読{よ}む人{ひと}が混乱{こんらん}します。 // Điểm thứ tư: thống nhất dùng "desu/masu" hoặc "da/dearu". Đổi giữa chừng khiến người đọc rối.
+[1] 五{いつ}つ目は、難{むずか}しい言葉{ことば}、カタカナ語、二重否定{にじゅうひてい}を減{へ}らすことです。「つもりです」より「します」の方{ほう}がはっきりしています。 // Điểm thứ năm: giảm từ khó, từ tiếng Anh viết katakana, và phủ định kép. "Tsumori desu" không rõ bằng "shimasu".
+[3] 先生{せんせい}、五{ご}つ覚{おぼ}えました！でも、まだ一つだけ心配{しんぱい}が…。 // Thưa cô, em nhớ đủ năm điểm rồi! Nhưng vẫn còn một điều em lo...
+[1] どうしたの、はなちゃん？ // Có chuyện gì vậy Hana?
+[3] 敬語{けいご}の使{つか}い方{かた}です。「お疲{つか}れさま」と「ご苦労{くろう}さま」は、どちらがいいんですか？ // Cách dùng kính ngữ ạ. "Otsukaresama" và "Gokurōsama", dùng cái nào ạ?
+[1] いい質問{しつもん}ですね。それは、次{つぎ}の回{かい}に、ゆっくり勉強{べんきょう}しましょう。今日{きょう}は、基本{きほん}だけで十分{じゅうぶん}です。 // Câu hỏi hay đấy. Chúng ta sẽ học kỹ phần đó vào buổi sau. Hôm nay chỉ cần nắm cơ bản là đủ.
+[pause=4000]
+
+# Chặng 9: Phong bì, bưu thiếp — Chi tiết nhỏ, ấn tượng lớn
+[1] 最後{さいご}に、封筒{ふうとう}と、はがきの書{か}き方{かた}を見{み}ましょう。 // Cuối cùng, xem cách viết trên phong bì và bưu thiếp.
+[1] 和封筒{わふうとう}、つまり日本式{にほんしき}の封筒{ふうとう}は、表{おもて}に住所{じゅうしょ}を書{か}きます。右{みぎ}から一センチほど空{あ}けて、縦{たて}に書{か}きます。 // Phong bì kiểu Nhật (wafūtō) viết địa chỉ mặt trước, cách mép phải khoảng 1 cm, viết theo chiều dọc.
+[3] 縦{たて}書き！なんだか、新聞{しんぶん}みたいですね。 // Viết dọc! Trông giống báo ghê.
+[1] 住所{じゅうしょ}が長{なが}いときは、二行{にぎょう}に分{わ}けて、二行目{にぎょうめ}を少{すこ}し下{さ}げます。 // Nếu địa chỉ dài, chia thành hai dòng và thụt dòng thứ hai xuống một chút.
+[1] 受取人{うけとりにん}の名前{なまえ}は、真{ま}ん中{なか}に大{おお}きく書{か}きます。会社名{かいしゃめい}や役職{やくしょく}は、名前{なまえ}より少{すこ}し小{ちい}さく書{か}きます。 // Tên người nhận viết to, ở giữa. Tên công ty và chức vụ viết nhỏ hơn tên người.
+[2] 裏{うら}には、自分{じぶん}の住所{じゅうしょ}と名前{なまえ}を書{か}くの。封{ふう}じたあとは、「封{ふう}」と書{か}いて、封{ふう}を閉{と}じた印{しるし}にするのよ。 // Mặt sau thì ghi địa chỉ và tên mình. Sau khi dán kín, viết chữ "封" để đánh dấu đã niêm phong.
+[3] 「封」！かわいい印{しるし}ですね。 // "封"! Dấu hiệu dễ thương quá.
+[1] 洋封筒{ようふうとう}、つまり西洋式{せいようしき}の封筒{ふうとう}は、横書{よこが}きです。宛名{あてな}は真{ま}ん中{なか}に、大{おお}きく書{か}きます。 // Phong bì kiểu Âu (yōfūtō) viết ngang. Tên người nhận viết ở giữa, chữ to.
+[1] 郵便{ゆうびん}はがきは、住所{じゅうしょ}を郵便番号{ゆうびんばんごう}の枠{わく}の右端{みぎはし}にそろえます。送{おく}り主{ぬし}の住所{じゅうしょ}は、左{ひだり}に小{ちい}さく書{か}きます。 // Bưu thiếp: địa chỉ người nhận căn thẳng với mép phải khung mã bưu chính. Địa chỉ người gửi viết nhỏ ở bên trái.
+[3] 「様{さま}」の位置{いち}まで、決{き}まっているんですね！ // Cả vị trí của chữ "様" cũng có quy định luôn ạ!
+[2] そうなの。細{こま}かいところまで丁寧{ていねい}に書{か}くと、相手{あいて}に「この人{ひと}は、ちゃんとしている」と思{おも}ってもらえるわ。 // Đúng vậy. Viết chi tiết cẩn thận thì người nhận sẽ thấy bạn rất chỉn chu.
+[pause=3000]
+
+# Chặng 10: Tổng kết và bài kiểm tra nhỏ
+[1] では、ここまでの内容{ないよう}を、クイズで確認{かくにん}しましょう！ // Bây giờ, hãy kiểm tra nội dung đã học bằng câu đố nhé!
+[3] やった！クイズ、がんばります！ // Yay! Em sẽ cố gắng làm bài!
+[1] 第一問{だいいちもん}。ビジネス文書{ぶんしょ}の三{みっ}つの役割{やくわり}は、何{なん}でしょうか？ // Câu 1. Ba vai trò của văn bản thương mại là gì?
+[pause=5000]
+[1] 答{こた}えは、情報{じょうほう}を伝{つた}える、考{かんが}えを整理{せいり}する、礼儀{れいぎ}を表{あらわ}す。よくできました！ // Đáp án: truyền đạt thông tin, sắp xếp suy nghĩ, thể hiện lễ nghi. Làm tốt lắm!
+[1] 第二問{だいにもん}。社外文書{しゃがいぶんしょ}で、丁寧{ていねい}に言{い}うときの頭語{とうご}と結語{けつご}は、どれでしょうか？ // Câu 2. Trong văn bản đối ngoại, cặp Tōgo và Ketsugo lịch sự nhất là gì?
+[pause=5000]
+[1] 答{こた}えは、謹啓{きんけい}と敬白{けいはく}です。 // Đáp án: Kinkei và Keihaku.
+[1] 第三問{だいさんもん}。「部長様」は正しいでしょうか？ // Câu 3. "Buchō sama" có đúng không?
+[3] はい！…あ、いいえ！「○○部長様」が正しいです！ // Có ạ! ...À không! "Tên + Buchō sama" mới đúng ạ!
+[2] はなちゃん、よくできました。 // Giỏi lắm Hana.
+[1] 正解{せいかい}です！はなちゃんのように、最後{さいご}まで考{かんが}える人{ひと}は、必{かなら}ず上達{じょうたつ}します。 // Chính xác! Những ai suy nghĩ đến cùng như Hana sẽ tiến bộ nhanh.
+[pause=3000]
+[1] 今日{きょう}のポイントを、もう一度{いちど}まとめます。文書{ぶんしょ}には、決{き}まった形{かたち}があります。社内{しゃない}と社外{しゃがい}で、形{かたち}が少{すこ}し違{ちが}います。 // Tóm tắt lại: văn bản có khuôn mẫu cố định. Nội bộ và đối ngoại có hình thức hơi khác nhau.
+[1] 言葉{ことば}は丁寧{ていねい}に、内容{ないよう}は簡潔{かんけつ}に、そして情報{じょうほう}は正確{せいかく}に。この三{みっ}つを、ぜひ覚{おぼ}えてください。 // Lời lẽ lịch sự, nội dung ngắn gọn, thông tin chính xác. Hãy nhớ ba điều này.
+[2] 次{つぎ}の回{かい}では、敬語{けいご}を詳{くわ}しく勉強{べんきょう}するわ。楽{たの}しみにしていてね。 // Buổi sau chúng ta sẽ học kỹ về kính ngữ. Hẹn gặp lại nhé.
+[3] ありがとうございました！また来週{らいしゅう}！ // Cảm ơn cô và chị Fumi ạ! Hẹn gặp lại tuần sau!
+[1] それでは、またね。ばいばい！ // Vậy nhé, hẹn gặp lại. Tạm biệt!

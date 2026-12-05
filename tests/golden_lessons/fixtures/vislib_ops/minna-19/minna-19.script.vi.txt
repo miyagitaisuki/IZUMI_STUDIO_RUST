@@ -1,0 +1,196 @@
+## Mở bài: Rắc rối thực tế
+[3] せんぱい、私{わたし}、富士山{ふじさん}に登{のぼ}りましたことがあります！ // Anh Fumi ơi, em từng leo núi Phú Sĩ rồi đấy ạ! (noborimashita...)
+[2] ストップ、はなさん！「登{のぼ}りましたことがあります」はNGだよ！ // Khoan đã Hana! Nói 'noborimashita koto ga arimasu' là sai rồi!
+[pause=3000]
+## Tình huống mở bài
+[3] えっ？昔{むかし}のことだから「ました」でいいんじゃないですか？ // Ủa, chuyện ngày xưa thì dùng 'mashita' chẳng phải đúng rồi sao ạ?
+[2] 経験{けいけん}を言{い}う時{とき}は、特別{とくべつ}な形{かたち}に変{か}えるんだよ。先生{せんせい}！ // Khi kể trải nghiệm phải đổi sang dạng riêng đấy. Cô Izumi ơi!
+[1] いい疑問{ぎもん}ですね！今日{きょう}は「た形{けい}」を使{つか}う第{だい}19課{か}です。 // Câu hỏi hay lắm! Hôm nay mình học Bài 19 dùng thể 'ta' nhé.
+[1] まず、二{ふた}人{り}の自然{しぜん}な会話{かいわ}を聞{き}いてみましょう。 // Trước hết cùng nghe hai bạn nói chuyện tự nhiên ra sao nha.
+[2] はなさん、富士山{ふじさん}に登{のぼ}ったことがありますか。 // Hana ơi, em đã từng leo núi Phú Sĩ bao giờ chưa?
+[3] はい！去年{きょねん}登{のぼ}りました。だんだん寒{さむ}くなりましたよ。 // Dạ rồi! Năm ngoái em leo đấy. Càng lên càng lạnh dần anh ạ.
+[pause=4000]
+## Lý do cần học
+[3] 先生{せんせい}、「登{のぼ}りました」と「登{のぼ}った」はどう違{ちが}うんですか。 // Thưa cô, 'noborimashita' với 'nobotta' khác nhau chỗ nào ạ?
+[1] 「ました」は一{いち}回{かい}の出来事{できごと}、「た形{けい}」は中身{なかみ}の部品{ぶひん}です。 // 'Mashita' kể một lần cụ thể, còn thể 'ta' là mảnh ghép đa năng đấy.
+[1] それがないと経験{けいけん}も休{やす}みの予定{よてい}も上手{じょうず}に言{い}えません。 // Không có nó thì chẳng kể được trải nghiệm hay cuối tuần làm gì đâu.
+[1] まず今日{きょう}使{つか}う大切{たいせつ}な言葉{ことば}から覚{おぼ}えましょう。 // Trước tiên mình nắm ngay các từ vựng cốt lõi của bài nhé!
+[pause=4000]
+## Từ vựng: Hành động và Trải nghiệm
+[1] まずは、よく使{つか}う動詞{どうし}と文化{ぶんか}の言葉{ことば}を六{むっ}つ見{み}ましょう。 // Đầu tiên cùng xem 6 động từ và từ văn hóa hay dùng nhất nhé.
+[1] 山{やま}に登{のぼ}ります。ホテルに泊{と}まります。 // Leo núi là 'noborimasu'. Trọ ở khách sạn là 'tomarimasu'.
+[1] 掃除{そうじ}します、洗濯{せんたく}します。家事{かじ}のセットですね。 // Dọn dẹp 'souji shimasu', giặt giũ 'sentaku shimasu' — bộ đôi việc nhà.
+[1] 練習{れんしゅう}します。そして相撲{すもう}とお茶{ちゃ}も覚{おぼ}えましょう。 // Luyện tập 'renshuu shimasu'. Nhớ thêm đấu vật Sumo và trà đạo nhé.
+[2] 「山{やま}に」「ホテルに」、助詞{じょし}の「に」がポイントですね！ // Đi với 'yama ni' và 'hoteru ni', trợ từ 'ni' là điểm chốt đấy!
+[pause=4000]
+## Từ vựng: Trạng thái và Phó từ
+[1] 次{つぎ}は、変化{へんか}や気持{きも}ちを表{あらわ}す言葉{ことば}です。 // Tiếp theo là các từ chỉ trạng thái và sự thay đổi nhé.
+[1] 眠{ねむ}い、強{つよ}いと弱{よわ}い。そして体{からだ}の調子{ちょうし}ですね。 // Buồn ngủ (nemui), mạnh-yếu (tsuyoi-yowai) và tình trạng (choushi).
+[3] 「だんだん」「もうすぐ」。あと「一度{いちど}もあります」ですか？ // 'Dandan' (dần dần), 'mousugu' (sắp). Còn nói 'ichidomo arimasu' đúng không ạ?
+[2] あぶない！「一度{いちど}も」の後{うし}ろは「ありません」と否定{ひてい}だよ！ // Cẩn thận! Sau 'ichidomo' bắt buộc đi với phủ định 'arimasen' nhé!
+[1] ナイスフォロー！これで言葉{ことば}はばっちり、文法{ぶんぽう}へ行{い}きましょう。 // Nhắc chuẩn lắm Fumi! Đủ vốn từ rồi, giờ mình sang phần ngữ pháp nhé!
+[pause=4000]
+## Cầu nối: Từ thể て sang thể た
+[1] まず本題{ほんだい}の「た形{けい}」です。実{じつ}は一{いっ}秒{びょう}で作{つく}れますよ！ // Đầu tiên là thể 'ta'. Thật ra chỉ mất đúng 1 giây để chia thôi!
+[1] 第{だい}14課{か}の「て形{けい}」の「て」を「た」に変{か}えるだけです。 // Chỉ việc lấy thể 'te' ở Bài 14 đổi chữ 'te' thành 'ta' là xong.
+[1] 「で」で終{お}わるものは「だ」になります。簡単{かんたん}ですよね？ // Còn từ nào đuôi là 'de' thì đổi sang 'da'. Quá nhẹ nhàng đúng không nào?
+[pause=3000]
+## Bẫy thường gặp ở thể た
+[3] じゃあ先生{せんせい}、「行{い}きます」は「いいた」になりますか？ // Vậy thưa cô, 'ikimasu' bỏ đuôi đổi thành 'iita' đúng không ạ?
+[2] おっと！て形{けい}は「行{い}って」でしょ？だから「行{い}った」だよ。 // Ấy chết! Thể 'te' là 'itte' cơ mà, nên phải là 'itta' chứ!
+[1] その通{とお}り！例外{れいがい}の「行{い}った」と濁点{だくてん}の「飲{の}んだ」は黒板{こくばん}に書{か}きますね。 // Chuẩn luôn! Ngoại lệ 'itta' và âm đục 'nonda' để cô viết thẳng lên bảng nhé.
+[pause=3000]
+## Viết bảng phấn thể た
+[1] 一{ひと}つ目{め}、書{か}いては「書{か}いた」。てが「た」になります。 // Thứ nhất: 'kaite' thành 'kaita'. 'Te' biến thành 'ta' nhé.
+[1] 二{ふた}つ目{め}、飲{の}んでは「飲{の}んだ」。濁点{だくてん}を忘{わす}れないでね。 // Thứ hai: 'nonde' thành 'nonda'. Đừng quên dấu ten-ten 'da' nha.
+[1] 三{みっ}つ目{め}、行{い}っては「行{い}った」。これでた形{けい}は完璧{かんぺき}です！ // Thứ ba: 'itte' thành 'itta'. Vậy là nắm trọn thể 'ta' rồi đó!
+[1] さあ、声{こえ}に出{だ}して三秒{さんびょう}でた形{けい}に変{か}えてみましょう。 // Nào, cùng đọc to đổi sang thể 'ta' trong 3 giây nhé!
+[pause=4000]
+## Luyện đổi sang thể た
+[2] 一問目{いちもんめ}。登{のぼ}ります。 // Câu 1: noborimasu (leo).
+[pause=3000]
+[3] 登{のぼ}った！ // Nobotta!
+[2] 二問目{にもんめ}。泊{と}まります。 // Câu 2: tomarimasu (trọ).
+[pause=3000]
+[1] 泊{と}まった、ですね。 // Là 'tomatta' nhé.
+[2] 三問目{さんもんめ}。呼{よ}びます。 // Câu 3: yobimasu (gọi).
+[pause=3000]
+[3] 呼{よ}んで、だから「呼{よ}んだ」です！ // Là 'yonde' nên đổi thành 'yonda' ạ!
+[2] ラスト！来{き}ます。 // Câu cuối! Kimasu (đến).
+[pause=3000]
+[1] 来{き}て、なので「来{き}た」です。バッチリ！ // Kite đổi thành 'kita'. Chuẩn không cần chỉnh!
+[1] では、この「た形{けい}」で最初{さいしょ}の疑問{ぎもん}を解決{かいけつ}しましょう！ // Giờ dùng ngay thể 'ta' vừa chia để giải quyết thắc mắc đầu bài nhé!
+[pause=4000]
+## Mẫu 1: Đã từng làm gì
+[1] なぜ「登{のぼ}りましたことがあります」と言{い}えないのでしょうか。 // Tại sao ta không nói được là 'noborimashita koto ga arimasu'?
+[1] 「こと」の前{まえ}は、時間{じかん}を切{き}り離{はな}した普通{ふつう}の形{かたち}「た形{けい}」にするからです。 // Vì trước danh từ 'koto' phải dùng dạng gọn không đuôi 'masu' là thể 'ta'.
+[1] 「Vた」に「ことがあります」を足{た}すと「経験{けいけん}」を表{あらわ}します。 // Ghép 'V-ta' với 'koto ga arimasu' sẽ thành 'từng có trải nghiệm làm gì'.
+[1] 富士山{ふじさん}に登{のぼ}ったことがあります。 // Ví dụ: Tôi đã từng leo núi Phú Sĩ.
+[1] 一度{いちど}も登{のぼ}ったことがありません。 // Chưa từng leo lần nào thì nói: 'Ichidomo nobotta koto ga arimasen'.
+[pause=3000]
+## Minh họa trải nghiệm tại Nhật
+[1] たとえば写真{しゃしん}の相撲{すもう}。「相撲{すもう}を見{み}たことがありますか」。 // Ví dụ như ảnh Sumo này: 'Bạn đã từng xem đấu vật Sumo chưa?'
+[2] まだ一度{いちど}もありません。はなさんは富士山{ふじさん}に登{のぼ}ったんですよね。 // Em thì chưa lần nào. Còn Hana là đã leo núi Phú Sĩ rồi nhỉ.
+[3] はい！でも「二年{にねん}前{まえ}に登{のぼ}った」と言{い}いたい時{とき}も「ことがあります」ですか。 // Dạ! Nhưng lúc em muốn kể 'hai năm trước đã leo' cũng dùng mẫu này ạ?
+[pause=3000]
+## Phân biệt: Trải nghiệm và Quá khứ
+[1] すごくいい質問{しつもん}！ここ、試験{しけん}でもよく出{で}る差{さ}ですよ。 // Câu hỏi quá hay! Đây là điểm phân biệt rất hay ra thi luôn đấy.
+[1] 「ことがあります」は人生{じんせい}のアルバム。いつかは言{い}いません。 // 'Koto ga arimasu' như tấm huy hiệu kỷ niệm, chỉ hỏi có hay chưa thôi.
+[1] 「二年{にねん}前{まえ}に」と時間{じかん}を入{い}れるなら、普通{ふつう}に「登{のぼ}りました」と言{い}います。 // Còn đã nói rõ 'hai năm trước' thì mình kể bình thường bằng 'noborimashita' nhé.
+[3] なるほど！アルバムと日記{にっき}みたいに使{つか}い分{わ}けるんですね！ // À hiểu rồi! Giống như phân biệt giữa album kỷ niệm với nhật ký hằng ngày ạ!
+[pause=3000]
+## Khảo sát trải nghiệm lớp học
+[1] みんなにも聞{き}きました。日本{にほん}で何{なに}をしたことがありますか。 // Cô cũng hỏi thử cả lớp: Ở Nhật mọi người đã từng trải nghiệm gì rồi?
+[2] 温泉{おんせん}に泊{と}まったことがある人{ひと}が四十{よんじゅう}パーセントで一番{いちばん}多{おお}いですね！ // Tới 40% từng trọ ở suối nước nóng luôn, nhiều nhất bảng rồi!
+[1] では体験{たいけん}だけでなく、休日{きゅうじつ}の過{す}ごし方{かた}はどう言{い}うでしょうか。 // Vậy không chỉ kể trải nghiệm, muốn kể ngày nghỉ làm gì thì nói sao nhỉ?
+[pause=4000]
+## Cầu nối: て形 hay たり
+[3] 先生{せんせい}、休{やす}みの日{ひ}に映画{えいが}を見{み}て買{か}い物{もの}をして…と「て形{けい}」じゃだめですか。 // Cô ơi, cuối tuần xem phim rồi mua sắm... dùng thể 'te' ở Bài 16 không được ạ?
+[1] 「て形{けい}」は朝{あさ}から順{じゅん}に並{なら}べる時{とき}。他{ほか}にもいろいろある時{とき}は違{ちが}います。 // Thể 'te' kể theo thứ tự 1 sang 2. Kể tượng trưng vài việc thì khác nhé.
+[1] 名詞{めいし}の「や」みたいに代表{だいひょう}を選{えら}ぶのが「〜たり、〜たり」なんです。 // Giống chữ 'ya' của danh từ, mẫu '~tari, ~tari' nhặt vài việc tiêu biểu thôi.
+[pause=3000]
+## Mẫu 2: Liệt kê hành động tiêu biểu
+[1] 形{かたち}は簡単{かんたん}！た形{けい}に「り」を付{つ}けて、最後{さいご}に「します」を置{お}きます。 // Cách ghép siêu gọn: lấy thể 'ta' gắn 'ri', rồi chốt bằng 'shimasu' ở cuối.
+[1] 休日{きゅうじつ}は掃除{そうじ}したり、洗濯{せんたく}したりします。 // Ví dụ: Ngày nghỉ tôi làm những việc như dọn dẹp, giặt giũ.
+[2] 過去{かこ}の「しました」や「したいです」も、全部{ぜんぶ}最後{さいご}の「します」で変{か}えるんですね！ // Thì quá khứ hay mong muốn đều chia hết ở 'shimasu' cuối câu ạ!
+[1] その通{とお}り！では最後{さいご}、時間{じかん}とともに状態{じょうたい}が変{か}わる表現{ひょうげん}へ進{すす}みましょう。 // Chuẩn luôn! Giờ sang mẫu cuối: diễn tả sự thay đổi trạng thái theo thời gian.
+[pause=4000]
+## Mẫu 3: Biến đổi trạng thái なります
+[1] 第{だい}八課{はちか}の「寒{さむ}いです」は、今{いま}そのままの状態{じょうたい}でしたよね。 // Ở Bài 8, 'samui desu' chỉ tả trạng thái đứng yên ngay lúc đó thôi.
+[1] 「だんだん寒{さむ}くなります」は、AからBへ変{か}わる動{うご}きを表{あらわ}します。 // Còn 'dandan samuku narimasu' diễn tả quá trình chuyển dần từ ấm sang lạnh đấy.
+[1] い形容詞{けいようし}は「く」、な形容詞{けいようし}と名詞{めいし}は「に」＋「なります」です。 // Tính từ đuôi 'i' đổi sang 'ku', còn tính từ 'na' và danh từ gắn 'ni' nhé.
+[3] じゃあ先生{せんせい}、「暑{あつ}い」も「暑{あつ}いに なります」って言{い}えますか？ // Thế thưa cô, 'atsui' có nói là 'atsui ni narimasu' được không ạ?
+[pause=3000]
+## Viết bảng phấn なります
+[1] だめですよ！い形容詞{けいようし}の「い」は自分{じぶん}で「く」に変身{へんしん}します。 // Không được nha! Chữ 'i' ở tính từ đuôi 'i' tự biến hình thành 'ku' cơ.
+[1] だから「暑{あつ}くなる」「寒{さむ}くなる」。な形容詞{けいようし}と名詞{めいし}は「元気{げんき}になる」です。 // Nên thành 'atsuku naru', 'samuku naru'. Còn 'na-Adj' và danh từ thì gắn 'ni'.
+[1] そして第{だい}12課{か}と同{おな}じく、「いい」だけは「よくなります」ですよ。 // Và y như Bài 12 nhé, riêng chữ 'ii' phải đổi thành 'yoku narimasu' nha.
+[1] 第{だい}19課{か}の文型{ぶんけい}が全部{ぜんぶ}そろいました。五秒{ごびょう}テストで試{ため}しましょう！ // Đủ cả 3 mẫu Bài 19 rồi. Cùng thử phản xạ nhanh 5 giây thôi!
+[pause=4000]
+## Luyện đặt câu nhanh 5 giây
+[1] ヒントを見{み}て、五秒{ごびょう}で文{ぶん}を作{つく}ってみましょう！ // Nhìn gợi ý và đặt thành câu hoàn chỉnh trong 5 giây nhé!
+[1] 一問目{いちもんめ}。北海道{ほっかいどう}、行{い}く、経験{けいけん}。 // Câu 1: Hokkaido, đi, trải nghiệm.
+[pause=5000]
+[3] 北海道{ほっかいどう}へ行{い}ったことがあります！ // Tôi đã từng đi Hokkaido ạ!
+[1] 二問目{にもんめ}。京都{きょうと}、お寺{てら}を見{み}る、お茶{ちゃ}を飲{の}む。 // Câu 2: Kyoto, ngắm chùa, uống trà.
+[pause=5000]
+[2] 京都{きょうと}でお寺{てら}を見{み}たり、お茶{ちゃ}を飲{の}んだりします。 // Ở Kyoto tôi ngắm chùa, uống trà vân vân.
+[1] 三問目{さんもんめ}。日本語{にほんご}、上手{じょうず}、なった。 // Câu 3: tiếng Nhật, giỏi, đã trở nên.
+[pause=5000]
+[3] 日本語{にほんご}が上手{じょうず}になりました！ // Tiếng Nhật đã giỏi lên rồi ạ!
+[1] 四問目{よんもんめ}。体{からだ}の調子{ちょうし}、いい、なった。 // Câu 4: tình trạng cơ thể, tốt, đã trở nên.
+[pause=5000]
+[2] 体{からだ}の調子{ちょうし}がよくなりました！ // Sức khỏe đã tốt lên rồi!
+[1] お見事{みごと}！では、いよいよ会話{かいわ}の三{みっ}つのステップです。 // Quá xuất sắc! Giờ mình bước vào phần Hội thoại 3 bước nhé!
+[pause=4000]
+## Hội thoại — Bước 1: Nghe trọn vẹn
+[1] ステップ一{いち}。まずふみさんとはなさんの会話{かいわ}を通{とお}して聞{き}きましょう。 // Bước 1: Trước tiên cùng nghe trọn vẹn đoạn trò chuyện giữa Fumi và Hana nhé.
+[pause=3000]
+## Hội thoại mẫu
+[2] もうすぐ冬{ふゆ}ですね。寒{さむ}くなりましたね。 // Sắp vào đông rồi nhỉ. Trời trở lạnh rồi đấy.
+[3] そうですね。私{わたし}は冬{ふゆ}の山{やま}に登{のぼ}ったことがありません。 // Vâng ạ. Em thì chưa từng leo núi vào mùa đông bao giờ.
+[2] 休{やす}みの日{ひ}はよく何{なに}をしますか。 // Ngày nghỉ Hana thường làm gì thế?
+[3] 家{うち}でアニメを見{み}たり、お菓子{かし}を作{つく}ったりします。 // Em ở nhà xem anime, làm bánh kẹo các kiểu ạ.
+[2] 楽{たの}しそうですね。運動{うんどう}もしますか。 // Nghe vui thế. Em có tập thể dục luôn không?
+[3] いいえ。寒{さむ}くなりましたから、あまり外{そと}へ出{で}ません。 // Không ạ. Trời lạnh rồi nên em chẳng mấy khi ra ngoài.
+[2] あはは。じゃあケーキを食{た}べすぎないようにね。 // Haha. Vậy coi chừng ăn bánh nhiều quá đấy nha.
+[3] うっ…ダイエットは、あしたから頑張{がんば}ります！ // Á... chuyện ăn kiêng để... từ ngày mai em cố gắng ạ!
+[pause=4000]
+## Hội thoại — Bước 2: Nghe và nhắc lại
+[1] ステップ二{に}。今度{こんど}は聞{き}いた後{あと}で、声{こえ}に出{だ}してまねしましょう！ // Bước 2: Giờ nghe xong từng câu rồi đọc to nhại theo ngữ điệu nhé!
+[2] もうすぐ冬{ふゆ}ですね。寒{さむ}くなりましたね。 // Sắp vào đông rồi nhỉ. Trời trở lạnh rồi đấy.
+[pause=3000]
+[3] 冬{ふゆ}の山{やま}に登{のぼ}ったことがありません。 // Tôi chưa từng leo núi vào mùa đông bao giờ.
+[pause=3000]
+[3] アニメを見{み}たり、お菓子{かし}を作{つく}ったりします。 // Tôi xem anime, làm bánh kẹo vân vân.
+[pause=3000]
+[3] ダイエットは、あしたから頑張{がんば}ります！ // Việc ăn kiêng thì từ ngày mai tôi sẽ cố gắng!
+[pause=3000]
+[pause=2000]
+## Hội thoại — Dẫn vào Đóng vai
+[1] リズムが上手{じょうず}ですね。最後{さいご}はステップ三{さん}です！ // Nhịp nói hay lắm! Cuối cùng là Bước 3 thực chiến nhé!
+[1] あなたは「はな」役{やく}で、五秒{ごびょう}でふみさんに答{こた}えてね。 // Bạn hãy đóng vai Hana, nhìn gợi ý và trả lời anh Fumi trong 5 giây nha!
+[pause=3000]
+## Hội thoại — Bước 3: Đóng vai
+[2] 相撲{すもう}を見{み}たことがありますか。 // Bạn đã từng xem đấu vật Sumo chưa?
+[pause=5000]
+[3] いいえ、一度{いちど}もありません。 // Chưa, tôi chưa từng xem lần nào cả.
+[2] 日曜日{にちようび}はいつも何{なに}をしますか。 // Chủ nhật bạn thường làm những gì?
+[pause=5000]
+[3] 本{ほん}を読{よ}んだり、散歩{さんぽ}したりします。 // Tôi đọc sách, đi dạo vân vân ạ.
+[2] 日本語{にほんご}、どうですか。 // Tiếng Nhật của bạn dạo này sao rồi?
+[pause=5000]
+[3] おかげさまで、少{すこ}し上手{じょうず}になりました！ // Nhờ anh mà cũng khá lên một chút rồi ạ!
+[1] 三{みっ}つのステップ、大成功{だいせいこう}ですね！ // Hoàn thành xuất sắc cả 3 bước hội thoại rồi đấy!
+[pause=4000]
+## Dẫn luyện tập trắc nghiệm
+[1] 最後{さいご}に三問{さんもん}のクイズで、ひっかけを見抜{みぬ}けるか試{ため}しましょう。 // Cuối cùng mình thử thách 3 câu trắc nghiệm xem có vượt qua hết các bẫy không nhé!
+[3] もう「ましたことがあります」には騙{だま}されませんよ！ // Em thề không bị lừa bởi 'mashita koto ga arimasu' nữa đâu ạ!
+[pause=3000]
+## Trắc nghiệm 3 câu
+[1] 第一問{だいいちもん}。富士山{ふじさん}に、どれが入{はい}りますか。 // Câu 1: 'Từng leo núi Phú Sĩ', chọn dạng nào điền vào chỗ trống?
+[pause=5000]
+[1] 正解{せいかい}はB、「登{のぼ}った」です。「ことがあります」の前{まえ}はた形{けい}ですね。 // Đáp án đúng là B 'nobotta'! Trước 'koto ga arimasu' dùng thể 'ta' nhé.
+[1] 第二問{だいにもん}。松田{まつだ}さんは休{やす}みの日{ひ}に、本{ほん}を読{よ}んだり、音楽{おんがく}を…どれが入{はい}りますか。 // Câu 2 (QBank): Ngày nghỉ anh Matsuda đọc sách, nghe nhạc... chọn đáp án nào?
+[pause=5000]
+[1] 正解{せいかい}はD、「聞{き}いたり」です。動詞{どうし}を二{ふた}つとも「たり」にしますよ。 // Đáp án D 'kiitari' nhé! Cả hai động từ liệt kê đều chia sang '~tari'.
+[1] 第三問{だいさんもん}。電車{でんしゃ}の切符{きっぷ}が去年{きょねん}より、どうなりましたか。 // Câu 3 (QBank): Vé tàu so với năm ngoái đã trở nên thế nào?
+[pause=5000]
+[1] 正解{せいかい}はB、「高{たか}く」です。い形容詞{けいようし}の「い」を「く」に変{か}えます！ // Đáp án B 'takaku'! Tính từ đuôi 'i' bỏ 'i' gắn 'ku' rồi mới đi với 'narimasu'.
+[pause=4000]
+## Góc văn hóa Nhật Bản
+[1] ここで日本{にほん}の文化{ぶんか}とマナーを二{ふた}つ紹介{しょうかい}します。 // Cô giới thiệu thêm 2 nét văn hóa gắn liền với Bài 19 nhé.
+[1] 一{ひと}つ目{め}は相撲{すもう}や茶道{さどう}。旅行{りょこう}でぜひ体験{たいけん}してみてくださいね。 // Thứ nhất là Sumo và Trà đạo — có dịp sang Nhật nhớ trải nghiệm thử nha.
+[1] 二{ふた}つ目{め}。「上手{じょうず}ですね」と言{い}われたら「まだまだです」と謙遜{けんそん}します。 // Thứ hai: khi được khen giỏi rồi, người Nhật hay đáp khiêm tốn 'mada mada desu'.
+[3] 「おかげさまで」と合{あ}わせると、すごく素敵{すてき}な返事{へんじ}になりますね！ // Ghép cùng 'okagesamade' nghe lịch sự và tinh tế quá cô nhỉ!
+[pause=4000]
+## Thử thách giao tiếp và Tổng kết
+[1] 最後{さいご}にあなたの番{ばん}です！二{ふた}つの質問{しつもん}に声{こえ}で答{こた}えてね。 // Cuối cùng đến lượt bạn! Hãy trả lời to 2 câu hỏi sau nhé.
+[1] 一{ひと}つ目{め}。日本{にほん}で何{なに}をしたことがありますか。 // Câu 1: Bạn đã từng làm gì ở Nhật (hoặc muốn làm gì)?
+[pause=6000]
+[2] 僕{ぼく}は北海道{ほっかいどう}でスキーをしたことがあります。最高{さいこう}でしたよ！ // Tớ thì từng trượt tuyết ở Hokkaido rồi, tuyệt vời luôn đấy!
+[1] 二{ふた}つ目{め}。休{やす}みの日{ひ}はよく何{なに}をしますか。 // Câu 2: Vào ngày nghỉ bạn thường làm những gì?
+[pause=6000]
+[1] 今日{きょう}は経験{けいけん}、代表{だいひょう}動作{どうさ}、そして変化{へんか}の三{みっ}つをマスターしました！ // Hôm nay mình đã làm chủ cả 3 mẫu: trải nghiệm, liệt kê và thay đổi rồi!
+[3] もう「登{のぼ}りましたことがあります」とは言{い}いません！ // Em thề từ nay không bao giờ nói nhầm 'noborimashita koto ga arimasu' nữa ạ!
+[1] コメント欄{らん}にもあなたの経験{けいけん}を書{か}いてね。また次{つぎ}の授業{じゅぎょう}で！ // Hãy bình luận chia sẻ trải nghiệm của bạn nhé. Hẹn gặp lại ở bài sau!

@@ -1,0 +1,466 @@
+{
+  "lesson_id": "minna-12",
+  "level": "N5",
+  "profile": "grammar",
+  "aspect": "16:9",
+  "style_recipe": "default",
+  "title": "第12課 きのう寒かった！",
+  "outfit": "izumi_travel",
+  "bgm": "lyria_upbeat_school_lively.mp3",
+  "intro": {
+    "title": "第12課 きのう寒かった！",
+    "subtitle": "N5 文法・会話",
+    "text": "「きのう寒{さむ}いでした」。これ、どこが間違{まちが}いでしょうか？",
+    "translation": "Nói 'hôm qua lạnh' là 'samui deshita', sai ở chỗ nào nhỉ?",
+    "video_bg": "video/hooks/16x9/hook_tokyo_morning_commute.mp4"
+  },
+  "outro": {
+    "title": "また次の授業で！",
+    "subtitle": "復習しよう",
+    "text": "今日{きょう}の表現{ひょうげん}、ぜひ声{こえ}に出{だ}して使{つか}ってみてくださいね！",
+    "translation": "Hãy đọc to và dùng thử các mẫu câu hôm nay trong đời thật nhé!"
+  },
+  "short": "Làm 1 Short dọc quanh cảnh s07a_chalk_iadj (bẫy 「寒いでした ❌ → 寒かった ⭕」 và ngoại lệ 「いい → よかった」), kèm 2 ví dụ và câu hỏi tương tác cuối Short.",
+  "general_notes": "Thống nhất 1 trang phục `izumi_travel` cho cô Izumi từ Intro, toàn bộ cảnh đến Outro. Phân vai 3 nhân vật chủ động: cảnh nào cô giảng một mình thì chỉ hiện duy nhất cô Izumi (không chèn Fumi/Hana đứng mờ sau lưng); cảnh nào có đối thoại nhiều người thì dùng đúng sprite nhân vật từng câu (`WHO['1']` cô Izumi, `WHO['2']` Fumi, `WHO['3']` Hana); riêng cảnh `s15_dialogue_step1` (template `dialogue`) KHÔNG đặt sprite cô Izumi đứng bên phải. Mọi cảnh có `accent` Lottie phải truyền `accent_at` (theo `accent_anchor` bằng `L.audio.at(...)`) và `accent_duration` để Lottie tự ẩn mượt sau khi chạy xong; KHÔNG dùng `arrow_*`, `underline_*`, `circle_*` trôi nổi không có `accent_pos`. Mọi chữ Hán đều có furigana `漢字{かな}`, tránh lặp `ですです`, giữ bảng sáng đúng `at_cue`.",
+  "script": "minna-12.script.vi.txt",
+  "scenes": [
+    {
+      "scene_id": "s01_title_hook",
+      "background": "BG.STATION_BG",
+      "main_component": "title_card",
+      "overlay": [
+        "impact_flash",
+        "sfx:impact_flash_hit"
+      ],
+      "text_lines": [
+        "第{だい}12課{か} 寒{さむ}かった！"
+      ],
+      "notes": "Thẻ tiêu đề mở bài: tiêu đề ngắn 1 dòng '第{だい}12課{か} 寒{さむ}かった！' kèm badge tròn 'NG!', subtitle '❌「寒{さむ}いでした」→ ⭕ 寒{さむ}かったです'. Rắc rối mở màn: Hana (3) kể chuyện bị sai câu, Fumi (2) chặn lại ngay! Đặt `accent='badge_sweat'`, `accent_at` tại cue 0, `accent_duration=2.2`. Đạt: thấy ngay lỗi sai và tương tác Hana-Fumi ở 2 câu đầu.",
+      "cue_start": 0,
+      "cue_end": 1,
+      "outfit": "izumi_travel",
+      "anchor": "u00..u01",
+      "accent": "badge_sweat",
+      "accent_anchor": "u00",
+      "accent_duration": 2.2
+    },
+    {
+      "scene_id": "s02_drama_open",
+      "background": "BG.CAFE_BG",
+      "main_component": "kaiwa",
+      "overlay": [
+        "camera_viewfinder",
+        "sfx:camera_shutter"
+      ],
+      "text_lines": [
+        "きのうの感想{かんそう}"
+      ],
+      "notes": "Cảnh mở rộng tình huống (`kaiwa` có `camera_viewfinder`): Hana bối rối hỏi Fumi vì sao '寒いです' lại không thêm 'でした' được; từ lượt cue 5 cô Izumi (1) xuất hiện gỡ rối và nêu mục tiêu Bài 12. Đặt `accent='badge_aha'` tại cue 5 (lúc cô Izumi vào gỡ rối), `accent_duration=2.4`. Đạt: bảng hiện đủ lượt thoại của Hana, Fumi và cô Izumi.",
+      "cue_start": 2,
+      "cue_end": 7,
+      "outfit": "izumi_travel",
+      "anchor": "u02..u07",
+      "accent": "badge_aha",
+      "accent_anchor": "u05",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s03_vn_why",
+      "background": "BG.CLASS",
+      "main_component": "vn",
+      "overlay": [
+        "washi_paper",
+        "sfx:whoosh"
+      ],
+      "text_lines": [
+        "なぜ第{だい}12課{か}が必要{ひつよう}？"
+      ],
+      "notes": "Hana (3) hỏi cô Izumi (1) thắc mắc của người học (tại sao Bài 4 có 行きました, Bài 8 có 寒いです mà giờ phải chia kiểu khác). Cô giải thích 2 nhóm tính cách. Bắt buộc giữ `bubble` tóm tắt ở cả câu chốt cuối cảnh (u12: '今日{きょう}の言葉{ことば} / Xem từ vựng ngay nào!') để cuối cảnh không trống. Đặt `accent='badge_question'` tại cue 9, `accent_duration=2.4`.",
+      "cue_start": 8,
+      "cue_end": 11,
+      "outfit": "izumi_travel",
+      "anchor": "u08..u11",
+      "accent": "badge_question",
+      "accent_anchor": "u08",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s04_cards_weather",
+      "background": "BG.RAINY",
+      "main_component": "cards",
+      "overlay": [
+        "progress_pill",
+        "grid_notebook",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "季節{きせつ}と天気{てんき}"
+      ],
+      "notes": "6 thẻ từ vựng nhóm Mùa & Thời tiết (`季節`, `春・夏`, `秋・冬`, `天気`, `雨`, `雪`), mỗi thẻ có icon và sáng lần lượt khi đọc. Fumi (2) góp 1 câu gợi liên tưởng ở cue 16 để không thành độc thoại. Không gắn `accent` trôi nổi.",
+      "cue_start": 12,
+      "cue_end": 16,
+      "outfit": "izumi_travel",
+      "anchor": "u12..u16"
+    },
+    {
+      "scene_id": "s05_vn_adj",
+      "background": "BG.CAFE_BG",
+      "main_component": "vn",
+      "overlay": [
+        "danmaku",
+        "washi_paper",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "大切{たいせつ}な形容詞{けいようし}"
+      ],
+      "notes": "Cô Izumi giảng các cặp tính từ trái nghĩa kèm `bubbles` + `danmaku` 3s góc phải trên: 暖{あたた}かい↔涼{すず}しい, 甘{あま}い↔辛{から}い, 重{おも}い↔軽{かる}い, 簡単{かんたん}な. Ở cue 20 Hana đọc nhầm 'つらい' -> Fumi chặn lại nhắc 'からい'! Đặt `accent='badge_exclaim'` tại cue 21, `accent_duration=2.4`. Bắt buộc gắn `bubble` tóm tắt ở câu chốt cuối cảnh (u24: '形容詞{けいようし} OK! / Vào ngữ pháp nhé!').",
+      "cue_start": 17,
+      "cue_end": 22,
+      "outfit": "izumi_travel",
+      "anchor": "u17..u22",
+      "accent": "badge_exclaim",
+      "accent_anchor": "u20",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s06_compare_na",
+      "background": "BG.SEMINAR",
+      "main_component": "compare",
+      "overlay": [
+        "grid_notebook",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "名詞{めいし}・な形容詞{けいようし}"
+      ],
+      "notes": "Bảng so sánh 2 cột (<= 10 chữ/mục để không rớt chữ): Hiện tại (現在{げんざい}) vs Quá khứ (過去{かこ}) cho N và なA (`N：雨{あめ}[[です]] ↔ 雨{あめ}[[でした]]`, `なA：ひま[[です]] ↔ ひま[[でした]]`, `否定{ひてい}：[[じゃありません]] ↔ [[じゃありませんでした]]`). Hana xác nhận quy tắc rồi hỏi sang tính từ đuôi い. Đặt `accent='swap_arrows'` tại cue 26, `accent_duration=2.4`.",
+      "cue_start": 23,
+      "cue_end": 27,
+      "outfit": "izumi_travel",
+      "anchor": "u23..u27",
+      "accent": "swap_arrows",
+      "accent_anchor": "u24",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s07a_chalk_iadj",
+      "background": "BG.CLASS",
+      "main_component": "chalkboard",
+      "overlay": [
+        "dust_particles",
+        "sfx:chalk"
+      ],
+      "text_lines": [
+        "い形容詞{けいようし}の過去{かこ}"
+      ],
+      "notes": "Cô Izumi giải đáp thắc mắc của Hana trên bảng đen (`chalkboard` highlight đỏ `い → [[かった]]です` và `否定：い → [[くなかった]]です`, ghi chú ngoại lệ `[[よかった]]です`). Tới câu cue 33, Hana đoán bẫy 'いかった' và bị Fumi chặn lại! Đặt `accent='badge_sweat'` tại cue 33, `accent_duration=2.4`.",
+      "cue_start": 28,
+      "cue_end": 32,
+      "outfit": "izumi_travel",
+      "anchor": "u28..u32",
+      "accent": "badge_sweat",
+      "accent_anchor": "u31",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s07b_ink_iadj",
+      "background": "BG.CLASS",
+      "main_component": "vn",
+      "overlay": [
+        "dust_particles",
+        "ink",
+        "sfx:chalk"
+      ],
+      "text_lines": [
+        "い → かった"
+      ],
+      "notes": "Cảnh phấn viết tay (`ink`) chỉ có mình cô Izumi (không có Fumi/Hana đứng sau). Nội dung `ink` viết 2 dòng: `1. 寒い ： 寒かった` và `2. いい ： よかった` (không dùng → hay ①② trong `ink`).",
+      "cue_start": 33,
+      "cue_end": 36,
+      "outfit": "izumi_travel",
+      "anchor": "u33..u36"
+    },
+    {
+      "scene_id": "s08_drills_past",
+      "background": "BG.DESK",
+      "main_component": "drills",
+      "overlay": [
+        "progress_pill",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "過去{かこ}に変{か}えよう"
+      ],
+      "notes": "Chế độ `attach` 4 mục gọn (<= 11 chữ đáp án): (1) 雨 → きのう 雨でした; (2) 暇 → 暇じゃありませんでした; (3) 楽しい → とても 楽しかったです; (4) いい → 天気が よかったです. Fumi đọc từ gợi ý, chờ 3s, cô/Hana đọc đáp án. Cuối cảnh Hana thở phào vì hết trượt sang 'ikatta'! Đặt `accent='star'` tại cue 48, `accent_duration=2.2`.",
+      "cue_start": 37,
+      "cue_end": 46,
+      "outfit": "izumi_travel",
+      "anchor": "u37..u46",
+      "accent": "star",
+      "accent_anchor": "u46",
+      "accent_duration": 2.2
+    },
+    {
+      "scene_id": "s09_title_comp",
+      "background": "BG.STATION",
+      "main_component": "title_card",
+      "overlay": [
+        "white_flash",
+        "sfx:whoosh"
+      ],
+      "text_lines": [
+        "比{くら}べて選{えら}ぼう"
+      ],
+      "notes": "Thẻ tiêu đề chuyển chặng sang So sánh trên nền video B-roll nhà ga: Hana nêu tình huống muốn so sánh tàu Shinkansen với xe buýt, hay biển với núi để chọn điểm đi chơi.",
+      "cue_start": 47,
+      "cue_end": 48,
+      "outfit": "izumi_travel",
+      "anchor": "u47..u48"
+    },
+    {
+      "scene_id": "s10_grammar_yori",
+      "background": "BG.STATION_BG",
+      "main_component": "grammar",
+      "overlay": [
+        "progress_pill",
+        "washi_paper",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "Aは Bより ～です"
+      ],
+      "notes": "Công thức pill (`join='+'`): [A は] + [B より] + [～です], ô `result` `山{やま}は 町{まち}より 涼{すず}しいです` ('Núi mát hơn thành phố'), `note` `'新幹線{しんかんせん}は バスより 速{はや}いです'`. Fumi thử đặt câu ngay ở cue 55! Đặt `accent='badge_aha'` tại cue 55, `accent_duration=2.2`.",
+      "cue_start": 49,
+      "cue_end": 52,
+      "outfit": "izumi_travel",
+      "anchor": "u49..u52",
+      "accent": "badge_aha",
+      "accent_anchor": "u52",
+      "accent_duration": 2.2
+    },
+    {
+      "scene_id": "s11_compare_choice",
+      "background": "BG.LOUNGE",
+      "main_component": "compare",
+      "overlay": [
+        "grid_notebook",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "どちらが・いちばん"
+      ],
+      "notes": "Bảng so sánh 2 cột (<= 10 chữ/mục): Cột trái '2つ：[[どちら]]が' (`N1 と N2 と [[どちら]]`, `N1 のほうが ～`, `[[どちらも]] ～`) vs Cột phải '3つ以上：[[一番{いちばん}]]' (`N で 何{なに}・いつ が`, `N が [[いちばん]] です`). Cô giảng 2 thứ dùng `どちら`, Fumi hỏi ngược nếu có 4 mùa thì sao -> cô chốt `で・いちばん`. Đặt `accent='badge_question'` tại cue 59 (lúc Fumi hỏi), `accent_duration=2.4`.",
+      "cue_start": 53,
+      "cue_end": 56,
+      "outfit": "izumi_travel",
+      "anchor": "u53..u56",
+      "accent": "badge_question",
+      "accent_anchor": "u55",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s12_chart_seasons",
+      "background": "BG.SHRINE",
+      "main_component": "chart",
+      "overlay": [
+        "washi_paper",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "好{す}きな季節{きせつ}"
+      ],
+      "notes": "Biểu đồ cột (`chart`, kind='bar') khảo sát 4 mùa: 春 30%, 夏 15%, 秋 40% (highlight), 冬 15%. Cô đặt câu hỏi, Hana trả lời chọn mùa thu, Fumi nhận xét mùa thu dễ chịu. Đặt `accent='star'` tại cue 63, `accent_duration=2.2`.",
+      "cue_start": 57,
+      "cue_end": 60,
+      "outfit": "izumi_travel",
+      "anchor": "u57..u60",
+      "accent": "star",
+      "accent_anchor": "u59",
+      "accent_duration": 2.2
+    },
+    {
+      "scene_id": "s13_drills_quiz",
+      "background": "BG.DESK2",
+      "main_component": "drills",
+      "overlay": [
+        "progress_pill",
+        "sfx:ting"
+      ],
+      "text_lines": [
+        "5秒{ごびょう}で文{ぶん}を作{つく}ろう"
+      ],
+      "notes": "Chế độ `quiz` 4 câu (che đáp án trong 5s đếm ngược): (1) きのう・暑{あつ}い → きのうは 暑{あつ}かったです (Hana đáp); (2) テスト・簡単{かんたん} → テストは 簡単{かんたん}でした (Fumi đáp); (3) 電車{でんしゃ}・バス・速{はや}い → 電車{でんしゃ}は バスより 速{はや}いです (Hana đáp); (4) 日本料理{にほんりょうり}・すし → 日本料理{にほんりょうり}で すしが 一番{いちばん} 好{す}きです (Fumi đáp). Đặt `accent='timer_ring'` ở cue 66 (đúng 5.0s câu 1, tự ẩn sau 5s).",
+      "cue_start": 61,
+      "cue_end": 70,
+      "outfit": "izumi_travel",
+      "anchor": "u61..u70",
+      "accent": "timer_ring",
+      "accent_anchor": "u62",
+      "accent_duration": 5.0
+    },
+    {
+      "scene_id": "s14_vn_lead_step1",
+      "background": "BG.CAFE",
+      "main_component": "vn",
+      "overlay": [
+        "line_badge",
+        "sfx:whoosh"
+      ],
+      "text_lines": [
+        "会話{かいわ}ステップ1：聞{き}こう"
+      ],
+      "notes": "Mở đầu Hội thoại 3 bước trên nền B-roll quán cà phê: Cô Izumi giới thiệu Bước 1 — Nghe trọn vẹn đoạn hội thoại giữa Fumi và Hana để nắm bối cảnh và các mẫu Bài 12.",
+      "cue_start": 71,
+      "cue_end": 71,
+      "outfit": "izumi_travel",
+      "anchor": "u71"
+    },
+    {
+      "scene_id": "s15_dialogue_step1",
+      "background": "BG.CAFE_BG",
+      "main_component": "dialogue",
+      "overlay": [
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "ステップ1：お昼{ひる}の会話{かいわ}"
+      ],
+      "notes": "Bước 1 — Nghe trọn vẹn 8 lượt thoại (`dialogue`, 2 câu/trang) giữa Fumi (2) và Hana (3) về quán ramen hôm qua và chọn quán ăn trưa hôm nay (tự soạn 100%). KHÔNG đặt sprite cô Izumi đứng bên phải cảnh này.",
+      "cue_start": 72,
+      "cue_end": 79,
+      "outfit": "izumi_travel",
+      "anchor": "u72..u79"
+    },
+    {
+      "scene_id": "s16_drills_step2_shadow",
+      "background": "BG.CLASS",
+      "main_component": "drills",
+      "overlay": [
+        "progress_pill",
+        "grid_notebook",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "ステップ2：まねして言{い}おう"
+      ],
+      "notes": "Bước 2 — Nghe & Nhắc lại từng câu (`Shadowing` dùng `drills` `attach`): 4 câu đinh trích từ hội thoại vừa nghe. Lượt Fumi/Hana đọc câu chuẩn -> `[pause=3000]` cho học viên đọc to theo -> qua câu kế. Đặt `accent='mic_speak'` tại câu shadowing đầu tiên (`accent_anchor`), `accent_duration=3.2`.",
+      "cue_start": 80,
+      "cue_end": 84,
+      "outfit": "izumi_travel",
+      "anchor": "u80..u84",
+      "accent": "mic_speak",
+      "accent_anchor": "u81",
+      "accent_duration": 3.2
+    },
+    {
+      "scene_id": "s16b_vn_lead_step3",
+      "background": "BG.LOUNGE",
+      "main_component": "vn",
+      "overlay": [
+        "line_badge",
+        "sfx:whoosh"
+      ],
+      "text_lines": [
+        "ステップ3：なりきり会話{かいわ}"
+      ],
+      "notes": "Cảnh dẫn từ Bước 2 sang Bước 3 Đóng vai (`vn` giữ `bubble` hướng dẫn rõ vai trò người học): Cô Izumi khen phần nhắc lại và dặn bạn đóng vai Hana trả lời anh Fumi trong 5 giây.",
+      "cue_start": 85,
+      "cue_end": 86,
+      "outfit": "izumi_travel",
+      "anchor": "u85..u86"
+    },
+    {
+      "scene_id": "s17_drills_step3_roleplay",
+      "background": "BG.CAFE_BG",
+      "main_component": "drills",
+      "overlay": [
+        "progress_pill",
+        "sfx:ting"
+      ],
+      "text_lines": [
+        "ステップ3：なりきり会話{かいわ}"
+      ],
+      "notes": "Bước 3 — Đóng vai tương tác (`Roleplay` dùng `drills` `quiz` che đáp án trong 5s): Fumi (2) trực tiếp đặt 3 câu hỏi, học viên nhìn từ gợi ý trên bảng tự đóng vai Hana trả lời trong `[pause=5000]`, sau đó Hana (3) đọc câu đáp án mẫu: (1) きのう・寒{さむ}い → 寒{さむ}かったです; (2) お茶{ちゃ}とコーヒー・お茶{ちゃ} → お茶{ちゃ}のほうが いいです; (3) 季節{きせつ}・秋{あき} → 秋{あき}が いちばん 好{す}きです. Đặt `accent='badge_sparkle'` tại câu đáp án 3 (`accent_anchor`), `accent_duration=2.4`.",
+      "cue_start": 87,
+      "cue_end": 93,
+      "outfit": "izumi_travel",
+      "anchor": "u87..u93",
+      "accent": "badge_sparkle",
+      "accent_anchor": "u92",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s18_vn_lead_practice",
+      "background": "BG.SEMINAR",
+      "main_component": "vn",
+      "overlay": [
+        "sfx:whoosh"
+      ],
+      "text_lines": [
+        "クイズに挑戦{ちょうせん}！"
+      ],
+      "notes": "Lời dẫn ngắn vào 3 câu trắc nghiệm (`practice`) trên nền lớp seminar. Cô Izumi cùng Hana chuẩn bị thi trắc nghiệm.",
+      "cue_start": 94,
+      "cue_end": 95,
+      "outfit": "izumi_travel",
+      "anchor": "u94..u95"
+    },
+    {
+      "scene_id": "s19_practice_quiz",
+      "background": "BG.CLASS",
+      "main_component": "practice",
+      "overlay": [
+        "sfx:ting"
+      ],
+      "text_lines": [
+        "クイズ：第{だい}12課{か}"
+      ],
+      "notes": "3 câu trắc nghiệm tự soạn (`think=5` s, `Practice` tự bật `check` lúc mở đáp án). Câu 1: きのうの コンサートは（ ）。A: たのしいでした B: たのしかったです C: たのしくでした -> B. Câu 2: 先週{せんしゅう}の 天気{てんき}は とても（ ）。A: いかったです B: いいでした C: よかったです -> C. Câu 3: スポーツで（ ）がいちばん おもしろいですか。A: どちら B: どれ C: なに -> C.",
+      "cue_start": 96,
+      "cue_end": 101,
+      "outfit": "izumi_travel",
+      "anchor": "u96..u101"
+    },
+    {
+      "scene_id": "s20_cards_culture",
+      "background": "BG.SHRINE",
+      "main_component": "cards",
+      "overlay": [
+        "luminous_ribbon",
+        "sfx:ethereal_swell"
+      ],
+      "text_lines": [
+        "日本{にほん}の会話{かいわ}マナー"
+      ],
+      "notes": "2 thẻ văn hóa Nhật (`天気{てんき}のあいさつ`, `どちらも いいですね`). Cô giải thích xong, Hana khen cách nói tinh tế này. Đặt `accent='badge_heart'` tại cue 108, `accent_duration=2.4`.",
+      "cue_start": 102,
+      "cue_end": 105,
+      "outfit": "izumi_travel",
+      "anchor": "u102..u105",
+      "accent": "badge_heart",
+      "accent_anchor": "u104",
+      "accent_duration": 2.4
+    },
+    {
+      "scene_id": "s21_vn_challenge",
+      "background": "BG.LOUNGE",
+      "main_component": "vn",
+      "overlay": [
+        "bokeh_warm",
+        "sfx:pop"
+      ],
+      "text_lines": [
+        "あなたの番{ばん}です！"
+      ],
+      "notes": "2 câu thử thách giao tiếp mở cuối bài (`[pause=6000]` mỗi câu, có gợi ý vui từ Fumi và cô Izumi) + tổng kết câu đinh Bài 12. Đặt `accent='confetti_burst'` tại cue 116 (câu chúc mừng làm chủ Bài 12), `accent_duration=2.6`. Giữ `bubble` tóm tắt ở các câu cuối!",
+      "cue_start": 106,
+      "cue_end": 113,
+      "outfit": "izumi_travel",
+      "anchor": "u106..u113",
+      "accent": "confetti_burst",
+      "accent_anchor": "u112",
+      "accent_duration": 2.6
+    }
+  ]
+}
