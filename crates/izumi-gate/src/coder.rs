@@ -14,6 +14,7 @@ use crate::hash::{sha256_normalized, strip_bom};
 use crate::lane::{is_factory_lane, lane_violations};
 use crate::presets::load_overlay_presets;
 use crate::report::{GateMetrics, GateReport, GateViolation, Severity};
+use crate::structure::structure_violations;
 use crate::tsc::custom_scenes_tsc_error;
 use crate::tsx_ast::check_tsx_source;
 
@@ -175,6 +176,17 @@ fn inspect_manifest_or_py(
     if py_path.is_file() {
         if let Ok(raw) = fs::read_to_string(&py_path) {
             let clean = strip_bom(&raw);
+            // Luật cấu trúc (port `audit_make_visuals`): import scripts.vislib, Lesson(...), L.save(...).
+            for v in structure_violations(clean) {
+                violations.push(GateViolation::error(
+                    v.code,
+                    Some("make_visuals.py".to_string()),
+                    None,
+                    None,
+                    v.message,
+                    Some("Dùng mẫu: from scripts.vislib import *, L = Lesson(__file__, ...), L.save(...)"),
+                ));
+            }
             for cap in overlay_py_regex().captures_iter(clean) {
                 if let Some(m) = cap.get(1) {
                     let name = m.as_str();
