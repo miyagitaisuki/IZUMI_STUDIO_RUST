@@ -91,3 +91,19 @@ fn translation_error_blocks_the_gate() {
         findings.errors
     );
 }
+
+/// `synth-01` và bài thật `biz-mail-ch4-2` đi qua đúng gate (lane `creative`).
+#[test]
+fn handwritten_synth_01_and_biz_mail_pass_the_gate() {
+    for name in ["synth-01-basic", "biz-mail-ch4-2"] {
+        let findings = check_visuals_toml(
+            &toml_of(name),
+            &vislib_ops_root().join(name),
+            name,
+            &PathBuf::from("fake-public"),
+            "creative",
+            &AnyFs,
+        );
+        assert!(findings.errors.is_empty(), "{name}: {:?}", findings.errors);
+    }
+}

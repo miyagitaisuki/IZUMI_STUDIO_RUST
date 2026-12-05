@@ -1,0 +1,32 @@
+# Bản viết tay của tests/golden_lessons/fixtures/vislib_ops/synth-01-basic/make_visuals.py
+schema = "izumi.visuals.toml/1"
+outfit = "izumi_teacher"
+
+[[scene]]
+call = "vn"
+cue = 0
+until = 2
+bg = "OFFICE"
+sprite = "explaining.png"
+danmaku = { "1" = ["寒{さむ}い", "lạnh"] }
+
+[[scene]]
+call = "vn"
+cue = 3
+until = 5
+bg = "CLASS"
+sprite = "pointing.png"
+# Chữ rỗng thay cho None của Python: boards bỏ icon khi giá trị rỗng.
+board = { fn = "cards", args = ["今日の言葉", [["寒{さむ}い", "lạnh", "🥶", 3], ["食{た}べる", "ăn", "", 4]]] }
+
+[[scene]]
+call = "practice"
+cue = 0
+until = 1
+question = "「寒い」は？"
+options = ["lạnh", "nóng"]
+answer = 0
+explain = "Đúng."
+
+[save]
+check = true
