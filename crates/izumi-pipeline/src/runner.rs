@@ -545,4 +545,45 @@ mod tests {
 
         let _ = fs::remove_dir_all(&tmp);
     }
+
+    /// Mục 1.2 tiêu chí xong: khi hết giờ, cả cây tiến trình (cháu) phải bị diệt.
+    /// Cháu giữ pipe stdout/stderr; nếu chỉ diệt cha, `read_to_end` sẽ treo và
+    /// `run_step` không trả về — nên bọc bằng timeout ngoài để test fail thay vì treo.
+    #[tokio::test]
+    async fn run_step_timeout_kills_grandchild_holding_pipes() {
+        let tmp = std::env::temp_dir().join(format!("izumi_runner_pipes_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).expect("create temp dir");
+
+        #[cfg(windows)]
+        let (prog, args) = (
+            "cmd".to_string(),
+            vec!["/C".to_string(), "ping -n 30 127.0.0.1 >nul".to_string()],
+        );
+        #[cfg(not(windows))]
+        let (prog, args) = (
+            "sh".to_string(),
+            vec!["-c".to_string(), "sleep 30 & wait".to_string()],
+        );
+
+        let step = Step {
+            label: "tree_step".to_string(),
+            program: prog,
+            args,
+            cwd: tmp.clone(),
+            needs_gpu: false,
+            timeout_s: 1,
+            inputs: Vec::new(),
+            outputs: Vec::new(),
+            native: None,
+        };
+
+        let res = tokio::time::timeout(Duration::from_secs(20), run_step(&step, &tmp))
+            .await
+            .expect("run_step must return after timeout; grandchild must not keep pipes open");
+        let err = res.expect_err("must time out");
+        assert!(matches!(err, RunnerError::TimedOut { .. }));
+
+        let _ = fs::remove_dir_all(&tmp);
+    }
 }

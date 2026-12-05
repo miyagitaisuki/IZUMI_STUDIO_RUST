@@ -58,3 +58,6 @@ node_modules/
 # Rust workspace build artifacts
 /target/
 /apps/izumi-ui/src-tauri/target/
+
+# Bản chạy shadow (1.6): copy bài + output render, không commit
+workspace/shadow/
