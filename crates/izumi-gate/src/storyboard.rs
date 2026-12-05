@@ -359,14 +359,15 @@ fn check_accent(
         return;
     };
     let Some(known) = accents else {
-        // Không có danh sách Lottie: không kiểm được, nên báo cảnh báo (không chặn).
-        out.push(GateViolation::warning(
+        // Fail-closed: Python `ACCENTS` (guardrails.py) crash khi thiếu thư mục Lottie,
+        // nên Rust không được bỏ qua accent mà chỉ cảnh báo (fail-open). Chặn bài.
+        out.push(field_error(
             "DIR_SB_ACCENT_UNCHECKED",
-            Some(FILE.to_string()),
-            None,
-            None,
-            format!("scenes[{idx}]: không tìm thấy apps/intro/public/lottie nên chưa kiểm được accent '{accent}'"),
-            Some("Đặt IZUMI_LOTTIE_DIR hoặc chạy gate trong repo IZUMI_STUDIO_RUST"),
+            format!(
+                "scenes[{idx}] ({}): không tìm thấy apps/intro/public/lottie nên không kiểm được accent '{accent}'",
+                sc.scene_id
+            ),
+            Some("Đặt IZUMI_LOTTIE_DIR trỏ tới thư mục lottie, hoặc chạy gate trong repo IZUMI_STUDIO_RUST"),
         ));
         return;
     };
@@ -897,10 +898,44 @@ mod tests {
         assert_eq!(check(r#","accent":"nope""#), vec!["DIR_SB_ACCENT"]);
         assert_eq!(check(r#","accent":"arrow_up""#), vec!["DIR_SB_ACCENT"]);
         assert!(check(r#","accent":"arrow_up","accent_pos":{"x":1}"#).is_empty());
-        // Không có danh sách Lottie: chỉ cảnh báo, không chặn.
+    }
+
+    /// Hồi quy F2: thiếu thư mục Lottie thì accent phải CHẶN (lỗi), không chỉ cảnh báo.
+    /// Python crash ở đây, nên Rust không được fail-open.
+    #[test]
+    fn accent_missing_lottie_dir_blocks_fail_closed() {
         let (_, v) = validate_storyboard_text(&one_scene(r#","accent":"nope""#), None);
         assert_eq!(v.len(), 1);
-        assert_eq!(v[0].severity, crate::report::Severity::Warning);
+        assert_eq!(v[0].code, "DIR_SB_ACCENT_UNCHECKED");
+        assert_eq!(v[0].severity, crate::report::Severity::Error);
+    }
+
+    /// Không có `accent` thì không cần thư mục Lottie: không được chặn bài vô cớ.
+    #[test]
+    fn no_accent_needs_no_lottie_dir() {
+        let (_, v) = validate_storyboard_text(&one_scene(""), None);
+        assert!(v.iter().all(|x| x.code != "DIR_SB_ACCENT_UNCHECKED"));
+    }
+
+    /// `load_accent_names` trả `None` khi đường dẫn không tồn tại (không đọc được thì không kiểm được).
+    #[test]
+    fn load_accent_names_none_when_no_lottie_dir_above_lesson() {
+        let root = std::env::temp_dir().join(format!(
+            "izumi-accent-test-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| d.as_nanos())
+                .unwrap_or(0)
+        ));
+        let lesson = root.join("lessons/x");
+        std::fs::create_dir_all(&lesson).expect("tạo thư mục tạm");
+        let got = load_accent_names(&lesson);
+        let _ = std::fs::remove_dir_all(&root);
+        assert!(
+            got.is_none(),
+            "không có apps/intro/public/lottie phía trên thì phải là None"
+        );
     }
 
     #[test]
@@ -996,6 +1031,19 @@ mod constants_drift_tests {
         let mut out: Vec<String> = items.iter().map(|s| (*s).to_string()).collect();
         out.sort();
         out
+    }
+
+    /// Ngưỡng BGM không có hằng số tên riêng bên Python (nằm trong điều kiện `len(...) > 48`),
+    /// nên không xuất được vào golden. Thay vào đó kiểm trực tiếp mã nguồn Python: nếu Python
+    /// đổi ngưỡng mà Rust không đổi (hoặc ngược lại) thì test này đỏ.
+    #[test]
+    fn bgm_max_chars_matches_python_threshold() {
+        const PY_GATE: &str = include_str!("../../../apps/opencut/pipeline/2_gate_director.py");
+        assert!(
+            PY_GATE.contains("len(self.bgm.strip()) > 48"),
+            "Python gate không còn ngưỡng BGM 48 ký tự; đồng bộ BGM_MAX_CHARS"
+        );
+        assert_eq!(BGM_MAX_CHARS, 48, "BGM_MAX_CHARS phải khớp Python (48)");
     }
 
     #[test]

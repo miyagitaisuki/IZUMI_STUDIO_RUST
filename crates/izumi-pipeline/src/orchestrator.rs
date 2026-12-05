@@ -308,6 +308,18 @@ async fn run_plan_inner(
     })
 }
 
+/// Ghi `scene_bundle.json` vào `build/`. Tách riêng để lỗi I/O được gắn job `failed` ở `run_build`.
+fn write_build_bundle(
+    build_dir: &Path,
+    bundle_out: &Path,
+    bundle: &SceneBundle,
+) -> Result<(), PipelineError> {
+    fs::create_dir_all(build_dir)?;
+    let pretty = serde_json::to_string_pretty(bundle).map_err(SchemaError::Json)?;
+    fs::write(bundle_out, pretty)?;
+    Ok(())
+}
+
 pub async fn run_build(
     lesson_dir: &Path,
     cfg: &PipelineConfig,
@@ -327,11 +339,14 @@ pub async fn run_build(
     let job_id = Uuid::new_v4().to_string();
     db.create_job(&job_id, &bundle.lesson_code, "building", None)?;
 
+    // Job đã ở trạng thái `building`: mọi lỗi sau đây phải chuyển job sang `failed`,
+    // nếu không job sẽ kẹt ở `building` mãi (hồi quy từng có trước khi sửa).
     let build_dir = lesson_dir.join("build");
-    fs::create_dir_all(&build_dir)?;
     let bundle_out: PathBuf = build_dir.join("scene_bundle.json");
-    let pretty = serde_json::to_string_pretty(&bundle).map_err(SchemaError::Json)?;
-    fs::write(&bundle_out, pretty)?;
+    if let Err(err) = write_build_bundle(&build_dir, &bundle_out, &bundle) {
+        let _ = db.update_job_status(&job_id, "failed", Some(&err.to_string()));
+        return Err(err);
+    }
 
     if !dry_run {
         let guard =
@@ -415,6 +430,153 @@ mod preview_gate_tests {
         let dir = temp_dir("override");
         let report = verify_preview_gate(&dir, Some("manual review ok")).expect("override pass");
         assert_eq!(report.status, "overridden");
+        let _ = fs::remove_dir_all(&dir);
+    }
+}
+
+/// F3: khôi phục test đường lỗi của `run_build` (đã bị xóa ở d2f260a khi refactor) và kiểm
+/// trạng thái job `failed` thật trong DB. Các test này phải đỏ nếu job kẹt ở `building`.
+#[cfg(test)]
+mod run_build_error_tests {
+    use super::*;
+    use crate::clients::PipelineConfig;
+    use crate::lease_guard::LeaseError;
+    use crate::tests::sample_bundle;
+    use axum::http::StatusCode;
+    use izumi_db::IzumiDb;
+
+    fn temp_dir(tag: &str) -> PathBuf {
+        let dir =
+            std::env::temp_dir().join(format!("izumi_build_err_{tag}_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).expect("tạo thư mục tạm");
+        dir
+    }
+
+    /// Ghi director_plan.json + scenes.json hợp lệ để gate qua.
+    fn write_passing_gate_files(dir: &Path) {
+        let plan = serde_json::json!({
+            "lane": "creative",
+            "total_cues": 1,
+            "scenes": [{ "lane": "creative", "cues": [0] }],
+            "shorts": []
+        });
+        fs::write(dir.join("director_plan.json"), plan.to_string()).expect("ghi plan");
+        let scenes = serde_json::json!({
+            "scenes": [{ "kind": "vislib", "overlay": "camera_viewfinder" }]
+        });
+        fs::write(dir.join("scenes.json"), scenes.to_string()).expect("ghi scenes");
+    }
+
+    fn write_valid_bundle(dir: &Path) {
+        let json = serde_json::to_string_pretty(&sample_bundle()).expect("serialize bundle");
+        fs::write(dir.join("scene_bundle.json"), json).expect("ghi bundle");
+    }
+
+    /// Hub giả luôn trả HTTP 500, để đường lease trả `LeaseError::Client`.
+    async fn spawn_hub_500() -> String {
+        let app = axum::Router::new().fallback(|| async { StatusCode::INTERNAL_SERVER_ERROR });
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0")
+            .await
+            .expect("bind hub giả");
+        let addr = listener.local_addr().expect("địa chỉ hub giả");
+        tokio::spawn(async move {
+            let _ = axum::serve(listener, app).await;
+        });
+        format!("http://{addr}")
+    }
+
+    #[tokio::test]
+    async fn empty_lesson_dir_fails_gate_and_creates_no_job() {
+        let dir = temp_dir("empty");
+        let db = IzumiDb::open_in_memory().expect("db trong bộ nhớ");
+
+        let err = run_build(&dir, &PipelineConfig::default(), &db, true)
+            .await
+            .expect_err("thư mục rỗng phải trượt gate");
+        assert!(matches!(err, PipelineError::GateFailed { errors } if errors >= 1));
+        assert!(db.list_jobs(None, 10).expect("list jobs").is_empty());
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[tokio::test]
+    async fn invalid_bundle_json_is_schema_error_and_no_job() {
+        let dir = temp_dir("bad_json");
+        write_passing_gate_files(&dir);
+        fs::write(dir.join("scene_bundle.json"), "{không phải json").expect("ghi bundle hỏng");
+        let db = IzumiDb::open_in_memory().expect("db trong bộ nhớ");
+
+        let err = run_build(&dir, &PipelineConfig::default(), &db, true)
+            .await
+            .expect_err("bundle hỏng phải lỗi");
+        assert!(matches!(err, PipelineError::Schema(_)), "got: {err:?}");
+        assert!(db.list_jobs(None, 10).expect("list jobs").is_empty());
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[tokio::test]
+    async fn missing_bundle_file_is_schema_io_error_and_no_job() {
+        let dir = temp_dir("no_bundle");
+        write_passing_gate_files(&dir);
+        let db = IzumiDb::open_in_memory().expect("db trong bộ nhớ");
+
+        let err = run_build(&dir, &PipelineConfig::default(), &db, true)
+            .await
+            .expect_err("thiếu bundle phải lỗi");
+        assert!(matches!(err, PipelineError::Schema(_)), "got: {err:?}");
+        assert!(db.list_jobs(None, 10).expect("list jobs").is_empty());
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// Hồi quy: ghi `build/` lỗi SAU khi job đã tạo phải đánh dấu job `failed`, không kẹt `building`.
+    #[tokio::test]
+    async fn build_dir_write_failure_marks_job_failed_not_stuck_building() {
+        let dir = temp_dir("write_fail");
+        write_passing_gate_files(&dir);
+        write_valid_bundle(&dir);
+        // File tên `build` làm create_dir_all thất bại.
+        fs::write(dir.join("build"), "không phải thư mục").expect("tạo file chặn");
+        let db = IzumiDb::open_in_memory().expect("db trong bộ nhớ");
+
+        let err = run_build(&dir, &PipelineConfig::default(), &db, true)
+            .await
+            .expect_err("build/ không ghi được phải lỗi");
+        assert!(matches!(err, PipelineError::Io(_)), "got: {err:?}");
+
+        let jobs = db.list_jobs(None, 10).expect("list jobs");
+        assert_eq!(jobs.len(), 1);
+        assert_eq!(
+            jobs[0].status, "failed",
+            "job phải failed, không được kẹt building"
+        );
+        assert!(jobs[0].error_msg.is_some());
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// Hub trả 500 khi xin lease: lỗi phải là `Lease(Client)` và job `failed` có thông báo lỗi.
+    #[tokio::test]
+    async fn hub_http_500_on_lease_marks_job_failed() {
+        let dir = temp_dir("hub_500");
+        write_passing_gate_files(&dir);
+        write_valid_bundle(&dir);
+        let db = IzumiDb::open_in_memory().expect("db trong bộ nhớ");
+        let cfg = PipelineConfig {
+            hub_url: spawn_hub_500().await,
+            ..PipelineConfig::default()
+        };
+
+        let err = run_build(&dir, &cfg, &db, false)
+            .await
+            .expect_err("hub 500 phải làm build lỗi");
+        assert!(
+            matches!(err, PipelineError::Lease(LeaseError::Client(_))),
+            "got: {err:?}"
+        );
+
+        let jobs = db.list_jobs(None, 10).expect("list jobs");
+        assert_eq!(jobs.len(), 1);
+        assert_eq!(jobs[0].status, "failed");
+        assert!(jobs[0].error_msg.is_some());
         let _ = fs::remove_dir_all(&dir);
     }
 }
