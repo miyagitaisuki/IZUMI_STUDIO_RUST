@@ -4,9 +4,23 @@
 //! - [`validate`]: luật kiểm, mirror `validate.ts` cho các luật không cần ngữ cảnh ngoài file.
 //! - [`scan`]: quét một file hoặc cả thư mục `*.visuals.json`.
 //! - [`ops`]: kiểu và luật kiểm cấu trúc của `visuals.ops.json` (mục 4.2).
+//!
+//! Đợt 4.3a: port module nền của `apps/opencut/scripts/vislib/` (mức sàn là **Python**, golden
+//! `tests/golden_lessons/fixtures/vislib_core/`):
+//!
+//! - [`py`]: giá trị kiểu Python ([`PyValue`]/[`PyDict`] giữ thứ tự khóa) và `str`/`repr`/`round`/`strip`.
+//! - [`assets_fs`]: trait đọc đĩa ([`AssetFs`]) để test dùng cây giả.
+//! - [`presets`]: bảng hằng, `cast`, `resolve_sprite`, `bg_for_outfit` (`presets.py`).
+//! - [`profiles`]: `build_project_profile`, `get_project_lane` (`profiles.py`, không YAML).
+//! - [`guardrails`]: `validate_visuals` và các luật văn bản (`guardrails.py`). Khác [`validate`] (mirror TS).
 
+pub mod assets_fs;
 pub mod error;
+pub mod guardrails;
 pub mod ops;
+pub mod presets;
+pub mod profiles;
+pub mod py;
 pub mod scan;
 pub mod schema;
 pub mod validate;
@@ -16,8 +30,10 @@ use std::path::Path;
 use serde_json::Value;
 use ts_rs::TS;
 
+pub use assets_fs::{AssetFs, RealFs};
 pub use error::VislibError;
 pub use ops::{parse_ops, validate_ops, Op, OpsFile};
+pub use py::{PyDict, PyValue};
 pub use schema::VisualsFile;
 pub use validate::{Report, SKIPPED_RULES};
 
