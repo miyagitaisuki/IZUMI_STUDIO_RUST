@@ -1,11 +1,10 @@
-//! Golden 4.3b (PR 1): ca `timelock` trong `tests/golden_lessons/fixtures/vislib_core/timelock/expected.json`
+//! Golden 4.3b: mọi ca `timelock` trong `tests/golden_lessons/fixtures/vislib_core/timelock/expected.json`
 //! (do `tools/gen_vislib_core_golden.py` sinh từ Python, không sửa tay) chạy lại bằng Rust.
 //!
-//! Chưa phủ (PR 2, sẽ được đếm và in ra): `parse_script_lines`, `load_lesson_dir`, `save_text`, và `manifest_ops`
-//! có nguồn khác `direct` (loader đọc file, `from_audio_queries`, `from_script_fallback`, `from_project`,
-//! `from_timeline`, `from_audio_manifest`).
+//! PR 1: hàm thuần, `VoiceoverTracker`, `AudioManifest` trong bộ nhớ. PR 2: `from_audio_queries`,
+//! `from_script_fallback`, các loader đọc file, `save` và `parse_script_lines_for_manifest`.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use izumi_vislib::timelock::{
     self, AudioManifest, ManifestOptions, TimeInterpolator, Utterance, UtteranceRef, WordRef,
@@ -64,21 +63,6 @@ fn load_cases() -> Vec<Case> {
             }
         })
         .collect()
-}
-
-/// Ca thuộc phạm vi PR 1 (chạy được bằng API trong bộ nhớ).
-fn in_pr1(case: &Case) -> bool {
-    match case.func.as_str() {
-        "parse_script_lines" | "load_lesson_dir" | "save_text" => false,
-        "manifest_ops" => {
-            arg(case, 0)
-                .and_then(PyValue::as_dict)
-                .and_then(|d| d.get("from"))
-                .and_then(PyValue::as_str)
-                == Some("direct")
-        }
-        _ => true,
-    }
 }
 
 fn arg(case: &Case, i: usize) -> Option<&PyValue> {
@@ -189,18 +173,27 @@ fn outcome(r: Result<PyValue, VislibError>) -> PyValue {
     PyValue::Dict(d)
 }
 
-fn uref(v: &PyValue) -> UtteranceRef {
+/// `_resolve_cue_range`: chỉ `str` và `int` (không `bool`) là tham chiếu hợp lệ; còn lại là `TypeError`.
+fn uref(v: &PyValue) -> Result<UtteranceRef, VislibError> {
     match v {
-        PyValue::Str(s) => UtteranceRef::Id(s.clone()), // CLONE_REASON: `UtteranceRef` sở hữu chuỗi.
-        other => UtteranceRef::Cue(other.as_int_strict().expect("uid là str hoặc int")),
+        PyValue::Str(s) => Ok(UtteranceRef::Id(s.clone())), // CLONE_REASON: `UtteranceRef` sở hữu chuỗi.
+        PyValue::Int(i) => Ok(UtteranceRef::Cue(*i)),
+        other => Err(VislibError::PyTypeError {
+            py_type: "TypeError",
+            context: format!("Unsupported utterance reference: {}", other.type_name()),
+        }),
     }
 }
 
-fn uref_opt(op: &PyValue, key: &str) -> Option<UtteranceRef> {
-    op.as_dict()
+fn uref_opt(op: &PyValue, key: &str) -> Result<Option<UtteranceRef>, VislibError> {
+    match op
+        .as_dict()
         .and_then(|d| d.get(key))
         .filter(|v| !v.is_none())
-        .map(uref)
+    {
+        Some(v) => uref(v).map(Some),
+        None => Ok(None),
+    }
 }
 
 fn word_ref(v: &PyValue) -> WordRef {
@@ -248,20 +241,20 @@ fn manifest_op(man: &AudioManifest, op: &PyValue) -> Result<PyValue, VislibError
     let uid = || uref(op_field(op, "uid").expect("uid"));
     Ok(match str_field(op, "op") {
         "at" => PyValue::Dict(
-            man.at(&uid(), f64_or(op_field(op, "offset_s"), 0.0))?
+            man.at(&uid()?, f64_or(op_field(op, "offset_s"), 0.0))?
                 .to_dict(None),
         ),
-        "utterance" => PyValue::Dict(man.utterance(&uid())?.to_dict()),
+        "utterance" => PyValue::Dict(man.utterance(&uid()?)?.to_dict()),
         "span" => PyValue::Dict(
             man.span(
-                &uref(op_field(op, "start").expect("start")),
-                uref_opt(op, "end").as_ref(),
+                &uref(op_field(op, "start").expect("start"))?,
+                uref_opt(op, "end")?.as_ref(),
             )?
             .to_dict(),
         ),
         "word" => PyValue::Dict(
             man.word(
-                &uid(),
+                &uid()?,
                 &word_ref(op_field(op, "word_ref").expect("word_ref")),
             )?
             .to_dict(None),
@@ -269,8 +262,8 @@ fn manifest_op(man: &AudioManifest, op: &PyValue) -> Result<PyValue, VislibError
         "manifest_to_dict" => PyValue::Dict(man.to_dict()),
         "track" => {
             let tr = man.track(
-                &uref(op_field(op, "start").expect("start")),
-                uref_opt(op, "end").as_ref(),
+                &uref(op_field(op, "start").expect("start"))?,
+                uref_opt(op, "end")?.as_ref(),
             )?;
             let calls = list_of(op_field(op, "calls"));
             PyValue::List(
@@ -284,14 +277,41 @@ fn manifest_op(man: &AudioManifest, op: &PyValue) -> Result<PyValue, VislibError
     })
 }
 
-fn manifest_ops(case: &Case) -> Result<PyValue, VislibError> {
-    let src = arg(case, 0).expect("nguồn");
-    let utterances: Vec<Utterance> = list_of(src.as_dict().and_then(|d| d.get("utterances")))
-        .iter()
-        .map(utt_from)
-        .collect();
-    let d = src.as_dict().expect("nguồn là object");
-    let by_old: Vec<(i64, Vec<i64>)> = match d.get("by_old").and_then(PyValue::as_dict) {
+/// Thư mục tạm riêng cho một ca, xóa khi hết phạm vi.
+struct Scratch(PathBuf);
+
+impl Scratch {
+    fn new() -> Self {
+        static COUNTER: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+        let n = COUNTER.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        let dir = std::env::temp_dir().join(format!("vislib_tl_{}_{n}", std::process::id()));
+        std::fs::create_dir_all(&dir).expect("tạo thư mục tạm");
+        Scratch(dir)
+    }
+}
+
+impl Drop for Scratch {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
+/// `_write` của harness: chuỗi ghi nguyên văn, giá trị khác ghi JSON (không thụt lề).
+fn write_input(root: &Path, rel: &str, value: &PyValue) -> PathBuf {
+    let path = root.join(rel);
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).expect("tạo thư mục");
+    }
+    let text = match value {
+        PyValue::Str(s) => s.clone(),
+        other => timelock::dumps_indent2(other).expect("JSON đầu vào"),
+    };
+    std::fs::write(&path, text.as_bytes()).expect("ghi đầu vào");
+    path
+}
+
+fn by_old_of(v: Option<&PyValue>) -> Vec<(i64, Vec<i64>)> {
+    match v.and_then(PyValue::as_dict) {
         Some(m) => m
             .iter()
             .map(|(k, v)| {
@@ -304,26 +324,142 @@ fn manifest_ops(case: &Case) -> Result<PyValue, VislibError> {
             })
             .collect(),
         None => Vec::new(),
-    };
-    let opts = ManifestOptions {
-        lesson: d
-            .get("lesson")
-            .and_then(PyValue::as_str)
-            .unwrap_or("")
-            .to_owned(),
-        duration_s: d.get("duration_s").and_then(PyValue::as_number),
-        body_offset_s: f64_or(d.get("body_offset_s"), 0.0),
-        resolved: d.get("resolved").is_none_or(PyValue::truthy),
-        by_old,
-        ..ManifestOptions::default()
-    };
-    let man = AudioManifest::new(utterances, opts);
+    }
+}
+
+fn opt_lines(v: Option<&PyValue>) -> Option<&[PyValue]> {
+    v.filter(|x| !x.is_none()).and_then(PyValue::as_list)
+}
+
+/// `_build_manifest` của harness: dựng manifest từ một nguồn, ghi file phụ trợ vào `root`.
+fn build_manifest(src: &PyValue, root: &Path) -> Result<AudioManifest, VislibError> {
+    let d = src.as_dict().expect("nguồn là object");
+    let lines = opt_lines(d.get("lines"));
+    let by_old = by_old_of(d.get("by_old"));
+    let lesson = d.get("lesson").and_then(PyValue::as_str).unwrap_or("");
+    let present = |k: &str| d.get(k).filter(|v| !v.is_none());
+    match str_field(src, "from") {
+        "queries" => AudioManifest::from_audio_queries(
+            list_of(d.get("queries")),
+            lines,
+            &by_old,
+            timelock::QueryTiming {
+                same_speaker_gap_s: f64_or(d.get("same_speaker_gap_s"), 0.4),
+                turn_gap_s: f64_or(d.get("turn_gap_s"), 0.8),
+                initial_offset_s: f64_or(d.get("initial_offset_s"), 0.0),
+            },
+            lesson,
+        ),
+        "script" => AudioManifest::from_script_fallback(lines.unwrap_or(&[]), &by_old, lesson),
+        "project" => {
+            let proj = write_input(root, "p.project.json", d.get("project").expect("project"));
+            let words = present("words").map(|w| write_input(root, "w.words.json", w));
+            AudioManifest::from_project(&proj, lines, &by_old, words.as_deref())
+        }
+        "timeline" => {
+            let tl = write_input(
+                root,
+                "x.timeline.json",
+                d.get("timeline").expect("timeline"),
+            );
+            if let Some(aq) = present("audio_queries") {
+                write_input(root, "x.audio_queries.json", aq);
+            }
+            let words = present("words").map(|w| write_input(root, "x.words.json", w));
+            AudioManifest::from_timeline(&tl, lines, &by_old, words.as_deref(), lesson)
+        }
+        "audio_manifest" => {
+            let path = write_input(
+                root,
+                "x.audio_manifest.json",
+                d.get("manifest").expect("manifest"),
+            );
+            AudioManifest::from_audio_manifest(&path, &by_old)
+        }
+        "direct" => {
+            let utts = list_of(d.get("utterances")).iter().map(utt_from).collect();
+            Ok(AudioManifest::new(
+                utts,
+                ManifestOptions {
+                    lesson: lesson.to_owned(),
+                    duration_s: present("duration_s").and_then(PyValue::as_number),
+                    body_offset_s: f64_or(d.get("body_offset_s"), 0.0),
+                    resolved: d.get("resolved").is_none_or(PyValue::truthy),
+                    by_old,
+                    ..ManifestOptions::default()
+                },
+            ))
+        }
+        other => panic!("nguồn manifest lạ: {other}"),
+    }
+}
+
+fn manifest_ops(case: &Case) -> Result<PyValue, VislibError> {
+    let src = arg(case, 0).expect("nguồn");
+    let scratch = Scratch::new();
+    let man = build_manifest(src, &scratch.0)?;
     Ok(PyValue::List(
         list_of(arg(case, 1))
             .iter()
             .map(|op| outcome(manifest_op(&man, op)))
             .collect(),
     ))
+}
+
+fn save_text(case: &Case) -> Result<PyValue, VislibError> {
+    let scratch = Scratch::new();
+    let man = build_manifest(arg(case, 0).expect("nguồn"), &scratch.0)?;
+    let out = man.save(&scratch.0.join("sub").join("out.json"))?;
+    let text = std::fs::read_to_string(out).expect("đọc file đã ghi");
+    Ok(PyValue::Str(text.replace("\r\n", "\n")))
+}
+
+fn load_lesson_dir(case: &Case) -> Result<PyValue, VislibError> {
+    let files = arg(case, 0).and_then(PyValue::as_dict).expect("files");
+    let name = arg(case, 1).and_then(PyValue::as_str).expect("name");
+    let scratch = Scratch::new();
+    let root = &scratch.0;
+    for (rel, content) in files.iter() {
+        let value = match (rel == format!("{name}.tts.json"), content) {
+            (true, PyValue::Dict(tts)) => {
+                let mut fixed = PyDict::new();
+                for (k, v) in tts.iter() {
+                    let v = match (k, v.as_str()) {
+                        ("timeline", Some(t)) if t.starts_with("$LESSON/") => PyValue::Str(
+                            root.join(&t["$LESSON/".len()..])
+                                .to_string_lossy()
+                                .into_owned(),
+                        ),
+                        _ => v.clone(), // CLONE_REASON: dựng dict mới để thay đường dẫn.
+                    };
+                    fixed.insert(k, v);
+                }
+                PyValue::Dict(fixed)
+            }
+            _ => content.clone(), // CLONE_REASON: giữ nguyên nội dung đầu vào để ghi.
+        };
+        write_input(root, rel, &value);
+    }
+    let lines = opt_lines(arg(case, 2));
+    let by_old = by_old_of(arg(case, 3));
+    let man = AudioManifest::from_lesson_dir(root, name, lines, &by_old)?;
+    let mut out = PyDict::new();
+    out.insert("result", PyValue::Dict(man.to_dict()));
+    let source = man.source_path.as_ref().and_then(|p| {
+        Path::new(p)
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+    });
+    out.insert("source", source.map_or(PyValue::None, PyValue::Str));
+    Ok(PyValue::Dict(out))
+}
+
+fn parse_script(case: &Case) -> Result<PyValue, VislibError> {
+    let text = arg(case, 0).and_then(PyValue::as_str).expect("text");
+    let scratch = Scratch::new();
+    let path = write_input(&scratch.0, "s.txt", &PyValue::Str(text.to_owned()));
+    let lines = timelock::parse_script_lines_for_manifest(&path)?;
+    Ok(dict_list(lines.into_iter()))
 }
 
 fn run(case: &Case) -> Result<PyValue, VislibError> {
@@ -384,6 +520,9 @@ fn run(case: &Case) -> Result<PyValue, VislibError> {
             Ok(dict_list(utts.iter().map(Utterance::to_dict)))
         }
         "manifest_ops" => manifest_ops(case),
+        "save_text" => save_text(case),
+        "load_lesson_dir" => load_lesson_dir(case),
+        "parse_script_lines" => parse_script(case),
         other => panic!("timelock: hàm lạ {other}"),
     }
 }
@@ -393,12 +532,7 @@ fn timelock_golden() {
     let cases = load_cases();
     let mut failures = Vec::new();
     let mut ran = 0usize;
-    let mut skipped = 0usize;
     for case in &cases {
-        if !in_pr1(case) {
-            skipped += 1;
-            continue;
-        }
         ran += 1;
         let got = run(case);
         match (&case.ok, &case.raises, got) {
@@ -428,7 +562,7 @@ fn timelock_golden() {
             (None, None, _) => failures.push(format!("{}: ca thiếu ok/raises", case.id)),
         }
     }
-    eprintln!("timelock golden: chạy {ran} ca, bỏ qua {skipped} ca thuộc PR 2");
+    eprintln!("timelock golden: chạy {ran} ca");
     assert!(ran > 0, "không có ca PR 1 nào");
     assert!(
         failures.is_empty(),
