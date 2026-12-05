@@ -1,0 +1,773 @@
+{
+  "schema": "izumi.vislib.builder_golden/1",
+  "cases": [
+    {
+      "name": "int-cues-vn",
+      "script": "[1] こんにちは。 // Xin chào.\n[2] はじめまして。 // Rất vui được gặp.\n[1] 今日は天気がいいですね。 // Hôm nay trời đẹp nhỉ.\n[3] そうですね。 // Đúng vậy.\n[1] 一緒に勉強しましょう。 // Cùng học nào.\n[1] ありがとうございました。 // Cảm ơn.\n",
+      "splits": null,
+      "outfit": "izumi_teacher",
+      "utterances": [
+        {
+          "id": "u01",
+          "line_id": "L001",
+          "cue": 0,
+          "orig_cue": 0,
+          "role": "1",
+          "start_s": 0.0,
+          "end_s": 1.8,
+          "text": "こんにちは。",
+          "vi": "Xin chào."
+        },
+        {
+          "id": "u02",
+          "line_id": "L002",
+          "cue": 1,
+          "orig_cue": 1,
+          "role": "2",
+          "start_s": 2.0,
+          "end_s": 3.8,
+          "text": "はじめまして。",
+          "vi": "Rất vui được gặp."
+        },
+        {
+          "id": "u03",
+          "line_id": "L003",
+          "cue": 2,
+          "orig_cue": 2,
+          "role": "1",
+          "start_s": 4.0,
+          "end_s": 5.8,
+          "text": "今日は天気がいいですね。",
+          "vi": "Hôm nay trời đẹp nhỉ."
+        },
+        {
+          "id": "u04",
+          "line_id": "L004",
+          "cue": 3,
+          "orig_cue": 3,
+          "role": "3",
+          "start_s": 6.0,
+          "end_s": 7.8,
+          "text": "そうですね。",
+          "vi": "Đúng vậy."
+        },
+        {
+          "id": "u05",
+          "line_id": "L005",
+          "cue": 4,
+          "orig_cue": 4,
+          "role": "1",
+          "start_s": 8.0,
+          "end_s": 9.8,
+          "text": "一緒に勉強しましょう。",
+          "vi": "Cùng học nào."
+        },
+        {
+          "id": "u06",
+          "line_id": "L006",
+          "cue": 5,
+          "orig_cue": 5,
+          "role": "1",
+          "start_s": 10.0,
+          "end_s": 11.8,
+          "text": "ありがとうございました。",
+          "vi": "Cảm ơn."
+        }
+      ],
+      "calls": [
+        {
+          "m": "N",
+          "args": [
+            0
+          ]
+        },
+        {
+          "m": "E",
+          "args": [
+            2
+          ]
+        },
+        {
+          "m": "vn",
+          "args": [
+            0,
+            2
+          ],
+          "kwargs": {
+            "sprite": "explaining.png"
+          }
+        },
+        {
+          "m": "vn",
+          "args": [
+            3,
+            5
+          ],
+          "kwargs": {
+            "danmaku": {
+              "$pairs": [
+                [
+                  4,
+                  {
+                    "$tuple": [
+                      "ありがとう",
+                      "cảm ơn"
+                    ]
+                  }
+                ]
+              ]
+            },
+            "bubbles": {
+              "$pairs": [
+                [
+                  3,
+                  {
+                    "$tuple": [
+                      "そう",
+                      "vậy"
+                    ]
+                  }
+                ]
+              ]
+            },
+            "accent": "pink",
+            "hide_sprite": false
+          }
+        },
+        {
+          "m": "practice",
+          "args": [
+            1,
+            1
+          ],
+          "kwargs": {
+            "question": "Chọn đáp án",
+            "options": [
+              "a",
+              "b",
+              "c"
+            ],
+            "answer": 1,
+            "explain": "giải thích",
+            "delay": 2,
+            "title": "Thử",
+            "think": 4
+          }
+        },
+        {
+          "m": "dialogue",
+          "args": [
+            0,
+            1
+          ],
+          "kwargs": {
+            "background": "bg_office.webp",
+            "title": "Hội thoại"
+          }
+        },
+        {
+          "m": "conv",
+          "args": [
+            {
+              "template": "custom",
+              "id": "x"
+            },
+            2,
+            4
+          ],
+          "kwargs": {
+            "hide_sprite": true
+          }
+        },
+        {
+          "m": "intro",
+          "args": [
+            "Tiêu đề",
+            "Phụ đề",
+            "text",
+            "translation"
+          ]
+        },
+        {
+          "m": "outro",
+          "args": [
+            "Kết",
+            "Phụ",
+            "text",
+            "translation"
+          ]
+        },
+        {
+          "m": "compile",
+          "args": [
+            [
+              {
+                "$result": 2
+              },
+              {
+                "$result": 3
+              },
+              {
+                "$result": 4
+              }
+            ]
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "json": "0"
+        },
+        {
+          "json": "2"
+        },
+        {
+          "json": "{\n  \"template\": \"vn\",\n  \"cue\": 0,\n  \"until_cue\": 2,\n  \"background\": \"scenes/background/modern_japanese_office_interior_b299132a.webp\",\n  \"lines\": [\n    {\n      \"who\": \"いずみ先生\",\n      \"text\": \"こんにちは。\",\n      \"vi\": \"Xin chào.\",\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n    },\n    {\n      \"who\": \"ふみ\",\n      \"text\": \"はじめまして。\",\n      \"vi\": \"Rất vui được gặp.\",\n      \"sprite\": \"cast/fumi/fumi_office/O01_neutral.png\"\n    },\n    {\n      \"who\": \"いずみ先生\",\n      \"text\": \"今日は天気がいいですね。\",\n      \"vi\": \"Hôm nay trời đẹp nhỉ.\",\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n    }\n  ],\n  \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n}"
+        },
+        {
+          "json": "{\n  \"template\": \"vn\",\n  \"cue\": 3,\n  \"until_cue\": 5,\n  \"background\": \"scenes/background/modern_japanese_office_interior_b299132a.webp\",\n  \"lines\": [\n    {\n      \"who\": \"はな\",\n      \"text\": \"そうですね。\",\n      \"vi\": \"Đúng vậy.\",\n      \"sprite\": \"cast/hana/hana_office/O01_neutral.png\",\n      \"bubble\": {\n        \"word\": \"そう\",\n        \"meaning\": \"vậy\"\n      }\n    },\n    {\n      \"who\": \"いずみ先生\",\n      \"text\": \"一緒に勉強しましょう。\",\n      \"vi\": \"Cùng học nào.\",\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\",\n      \"danmaku\": [\n        {\n          \"word\": \"ありがとう\",\n          \"meaning\": \"cảm ơn\",\n          \"lane\": 0\n        }\n      ]\n    },\n    {\n      \"who\": \"いずみ先生\",\n      \"text\": \"ありがとうございました。\",\n      \"vi\": \"Cảm ơn.\",\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n    }\n  ],\n  \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\",\n  \"accent\": \"pink\"\n}"
+        },
+        {
+          "json": "{\n  \"template\": \"practice\",\n  \"cue\": 1,\n  \"until_cue\": 1,\n  \"title\": \"Thử\",\n  \"question\": \"Chọn đáp án\",\n  \"options\": [\n    \"a\",\n    \"b\",\n    \"c\"\n  ],\n  \"answer\": 1,\n  \"think\": 4,\n  \"delay\": 2,\n  \"explain\": \"giải thích\"\n}"
+        },
+        {
+          "json": "{\n  \"template\": \"dialogue\",\n  \"cue\": 0,\n  \"until_cue\": 1,\n  \"lines\": [\n    {\n      \"who\": \"いずみ先生\",\n      \"text\": \"こんにちは。\",\n      \"vi\": \"Xin chào.\",\n      \"cue\": 0\n    },\n    {\n      \"who\": \"ふみ\",\n      \"text\": \"はじめまして。\",\n      \"vi\": \"Rất vui được gặp.\",\n      \"cue\": 1\n    }\n  ],\n  \"layout\": \"bubbles\",\n  \"background\": \"bg_office.webp\",\n  \"title\": \"Hội thoại\"\n}"
+        },
+        {
+          "json": "{\n  \"template\": \"custom\",\n  \"id\": \"x\",\n  \"cue\": 2,\n  \"until_cue\": 4,\n  \"hide_sprite\": true\n}"
+        },
+        {
+          "json": "{\n  \"scene_type\": \"intro\",\n  \"avatar\": \"izumi-vn\",\n  \"sprite\": \"izumi-vn/izumi_teacher/O01_smile.png\",\n  \"video_bg\": \"scenes/intro/camera_moving_across_study_desk_b0533230.mp4\",\n  \"subtitle\": \"Phụ đề\",\n  \"title\": \"Tiêu đề\",\n  \"text\": \"text\",\n  \"translation\": \"translation\",\n  \"speaker\": 1431611904\n}"
+        },
+        {
+          "json": "{\n  \"scene_type\": \"outro\",\n  \"avatar\": \"izumi-vn\",\n  \"sprite\": \"izumi-vn/izumi_teacher/O01_smile.png\",\n  \"video_bg\": \"scenes/background/bg_residential_street_sunset.webp\",\n  \"subtitle\": \"Phụ\",\n  \"title\": \"Kết\",\n  \"text\": \"text\",\n  \"translation\": \"translation\",\n  \"speaker\": 1431611904\n}"
+        },
+        {
+          "json": "{\n  \"schema_version\": 2,\n  \"aspect\": \"16:9\",\n  \"scenes\": [\n    {\n      \"template\": \"vn\",\n      \"cue\": 0,\n      \"until_cue\": 2,\n      \"background\": \"scenes/background/modern_japanese_office_interior_b299132a.webp\",\n      \"lines\": [\n        {\n          \"who\": \"いずみ先生\",\n          \"text\": \"こんにちは。\",\n          \"vi\": \"Xin chào.\",\n          \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n        },\n        {\n          \"who\": \"ふみ\",\n          \"text\": \"はじめまして。\",\n          \"vi\": \"Rất vui được gặp.\",\n          \"sprite\": \"cast/fumi/fumi_office/O01_neutral.png\"\n        },\n        {\n          \"who\": \"いずみ先生\",\n          \"text\": \"今日は天気がいいですね。\",\n          \"vi\": \"Hôm nay trời đẹp nhỉ.\",\n          \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n        }\n      ],\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\",\n      \"layout\": {\n        \"aspect\": \"16:9\",\n        \"strategy\": \"vn_standard\",\n        \"font_scale\": 1.0,\n        \"has_furigana\": false,\n        \"line_height_factor\": 1.35,\n        \"estimated_height_px\": 320.0,\n        \"safe_height_px\": 750,\n        \"split_index\": 0,\n        \"split_total\": 1\n      }\n    },\n    {\n      \"template\": \"vn\",\n      \"cue\": 3,\n      \"until_cue\": 5,\n      \"background\": \"scenes/background/modern_japanese_office_interior_b299132a.webp\",\n      \"lines\": [\n        {\n          \"who\": \"はな\",\n          \"text\": \"そうですね。\",\n          \"vi\": \"Đúng vậy.\",\n          \"sprite\": \"cast/hana/hana_office/O01_neutral.png\",\n          \"bubble\": {\n            \"word\": \"そう\",\n            \"meaning\": \"vậy\"\n          }\n        },\n        {\n          \"who\": \"いずみ先生\",\n          \"text\": \"一緒に勉強しましょう。\",\n          \"vi\": \"Cùng học nào.\",\n          \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\",\n          \"danmaku\": [\n            {\n              \"word\": \"ありがとう\",\n              \"meaning\": \"cảm ơn\",\n              \"lane\": 0\n            }\n          ]\n        },\n        {\n          \"who\": \"いずみ先生\",\n          \"text\": \"ありがとうございました。\",\n          \"vi\": \"Cảm ơn.\",\n          \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n        }\n      ],\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\",\n      \"accent\": \"pink\",\n      \"sfx\": [\n        {\n          \"kind\": \"whoosh\",\n          \"at_s\": 0.0,\n          \"source\": \"auto_enrich\",\n          \"utterance_id\": \"u04\"\n        },\n        {\n          \"kind\": \"pop\",\n          \"at_s\": 0.8,\n          \"source\": \"auto_enrich\"\n        }\n      ],\n      \"layout\": {\n        \"aspect\": \"16:9\",\n        \"strategy\": \"vn_standard\",\n        \"font_scale\": 1.0,\n        \"has_furigana\": false,\n        \"line_height_factor\": 1.35,\n        \"estimated_height_px\": 320.0,\n        \"safe_height_px\": 750,\n        \"split_index\": 0,\n        \"split_total\": 1\n      }\n    },\n    {\n      \"template\": \"practice\",\n      \"cue\": 1,\n      \"until_cue\": 1,\n      \"title\": \"Thử\",\n      \"question\": \"Chọn đáp án\",\n      \"options\": [\n        \"a\",\n        \"b\",\n        \"c\"\n      ],\n      \"answer\": 1,\n      \"think\": 4,\n      \"delay\": 2,\n      \"explain\": \"giải thích\",\n      \"background\": \"scenes/background/modern_japanese_office_interior_b299132a.webp\",\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\",\n      \"overlay\": {\n        \"kind\": \"progress_pill\",\n        \"total\": 3\n      },\n      \"sfx\": [\n        {\n          \"kind\": \"whoosh\",\n          \"at_s\": 0.0,\n          \"source\": \"auto_enrich\",\n          \"utterance_id\": \"u02\"\n        },\n        {\n          \"kind\": \"pop\",\n          \"at_s\": 0.35,\n          \"source\": \"auto_enrich\",\n          \"utterance_id\": \"u02\"\n        },\n        {\n          \"kind\": \"ting\",\n          \"at_s\": 7.0,\n          \"source\": \"auto_enrich\",\n          \"at_reveal\": true\n        }\n      ],\n      \"layout\": {\n        \"aspect\": \"16:9\",\n        \"strategy\": \"standard\",\n        \"font_scale\": 1.0,\n        \"has_furigana\": false,\n        \"line_height_factor\": 1.35,\n        \"estimated_height_px\": 532.8,\n        \"safe_height_px\": 740,\n        \"split_index\": 0,\n        \"split_total\": 1\n      }\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "audio-anchor",
+      "script": "[1] こんにちは。 // Xin chào.\n[2] はじめまして。 // Rất vui được gặp.\n[1] 今日は天気がいいですね。 // Hôm nay trời đẹp nhỉ.\n[3] そうですね。 // Đúng vậy.\n[1] 一緒に勉強しましょう。 // Cùng học nào.\n[1] ありがとうございました。 // Cảm ơn.\n",
+      "splits": null,
+      "outfit": "izumi_teacher",
+      "utterances": [
+        {
+          "id": "u01",
+          "line_id": "L001",
+          "cue": 0,
+          "orig_cue": 0,
+          "role": "1",
+          "start_s": 0.0,
+          "end_s": 1.8,
+          "text": "こんにちは。",
+          "vi": "Xin chào."
+        },
+        {
+          "id": "u02",
+          "line_id": "L002",
+          "cue": 1,
+          "orig_cue": 1,
+          "role": "2",
+          "start_s": 2.0,
+          "end_s": 3.8,
+          "text": "はじめまして。",
+          "vi": "Rất vui được gặp."
+        },
+        {
+          "id": "u03",
+          "line_id": "L003",
+          "cue": 2,
+          "orig_cue": 2,
+          "role": "1",
+          "start_s": 4.0,
+          "end_s": 5.8,
+          "text": "今日は天気がいいですね。",
+          "vi": "Hôm nay trời đẹp nhỉ."
+        },
+        {
+          "id": "u04",
+          "line_id": "L004",
+          "cue": 3,
+          "orig_cue": 3,
+          "role": "3",
+          "start_s": 6.0,
+          "end_s": 7.8,
+          "text": "そうですね。",
+          "vi": "Đúng vậy."
+        },
+        {
+          "id": "u05",
+          "line_id": "L005",
+          "cue": 4,
+          "orig_cue": 4,
+          "role": "1",
+          "start_s": 8.0,
+          "end_s": 9.8,
+          "text": "一緒に勉強しましょう。",
+          "vi": "Cùng học nào."
+        },
+        {
+          "id": "u06",
+          "line_id": "L006",
+          "cue": 5,
+          "orig_cue": 5,
+          "role": "1",
+          "start_s": 10.0,
+          "end_s": 11.8,
+          "text": "ありがとうございました。",
+          "vi": "Cảm ơn."
+        }
+      ],
+      "calls": [
+        {
+          "m": "vn",
+          "args": [
+            "u01",
+            "u03"
+          ],
+          "kwargs": {
+            "sprite": "explaining.png",
+            "trigger_line_cut": {
+              "$at": [
+                "u02",
+                0.5
+              ]
+            }
+          }
+        },
+        {
+          "m": "vn",
+          "args": [],
+          "kwargs": {
+            "anchor": {
+              "$span": [
+                "u04",
+                "u05"
+              ]
+            },
+            "ink": [
+              {
+                "text": "chữ",
+                "anchor_ref": {
+                  "utterance_id": "u04",
+                  "offset_s": 0.2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "m": "practice",
+          "args": [],
+          "kwargs": {
+            "anchor": {
+              "$span": [
+                "u02",
+                "u02"
+              ]
+            },
+            "question": "Q",
+            "options": [
+              "x"
+            ],
+            "answer": 0
+          }
+        },
+        {
+          "m": "conv",
+          "args": [
+            {
+              "template": "custom",
+              "id": "y"
+            }
+          ],
+          "kwargs": {
+            "anchor": {
+              "$span": [
+                "u05",
+                "u06"
+              ]
+            },
+            "accent_at": {
+              "$at": [
+                "u05",
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "m": "compile",
+          "args": [
+            [
+              {
+                "$result": 0
+              },
+              {
+                "$result": 1
+              },
+              {
+                "$result": 2
+              },
+              {
+                "$result": 3
+              }
+            ]
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "json": "{\n  \"template\": \"vn\",\n  \"cue\": 0,\n  \"until_cue\": 2,\n  \"background\": \"scenes/background/modern_japanese_office_interior_b299132a.webp\",\n  \"lines\": [\n    {\n      \"who\": \"いずみ先生\",\n      \"text\": \"こんにちは。\",\n      \"vi\": \"Xin chào.\",\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n    },\n    {\n      \"who\": \"ふみ\",\n      \"text\": \"はじめまして。\",\n      \"vi\": \"Rất vui được gặp.\",\n      \"sprite\": \"cast/fumi/fumi_office/O01_neutral.png\"\n    },\n    {\n      \"who\": \"いずみ先生\",\n      \"text\": \"今日は天気がいいですね。\",\n      \"vi\": \"Hôm nay trời đẹp nhỉ.\",\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n    }\n  ],\n  \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\",\n  \"anchor\": {\n    \"start_utterance\": \"u01\",\n    \"end_utterance\": \"u03\",\n    \"cue\": 0,\n    \"until_cue\": 2,\n    \"start_s\": 0.0,\n    \"end_s\": 5.8,\n    \"duration_s\": 5.8,\n    \"beats\": [\n      0.0,\n      2.0,\n      4.0\n    ],\n    \"triggers\": {\n      \"line_cut\": {\n        \"utterance_id\": \"u02\",\n        \"cue\": 1,\n        \"abs_s\": 2.5,\n        \"at_s\": 2.5,\n        \"offset_s\": 0.5\n      }\n    }\n  }\n}"
+        },
+        {
+          "json": "{\n  \"template\": \"vn\",\n  \"cue\": 3,\n  \"until_cue\": 4,\n  \"background\": \"scenes/background/modern_japanese_office_interior_b299132a.webp\",\n  \"lines\": [\n    {\n      \"who\": \"はな\",\n      \"text\": \"そうですね。\",\n      \"vi\": \"Đúng vậy.\",\n      \"sprite\": \"cast/hana/hana_office/O01_neutral.png\"\n    },\n    {\n      \"who\": \"いずみ先生\",\n      \"text\": \"一緒に勉強しましょう。\",\n      \"vi\": \"Cùng học nào.\",\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n    }\n  ],\n  \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\",\n  \"anchor\": {\n    \"start_utterance\": \"u04\",\n    \"end_utterance\": \"u05\",\n    \"cue\": 3,\n    \"until_cue\": 4,\n    \"start_s\": 6.0,\n    \"end_s\": 9.8,\n    \"duration_s\": 3.8,\n    \"beats\": [\n      0.0,\n      2.0\n    ]\n  },\n  \"ink\": [\n    {\n      \"text\": \"chữ\",\n      \"anchor_ref\": {\n        \"utterance_id\": \"u04\",\n        \"offset_s\": 0.2,\n        \"abs_s\": 6.2,\n        \"cue\": 3\n      },\n      \"cue\": 0.2\n    }\n  ]\n}"
+        },
+        {
+          "json": "{\n  \"template\": \"practice\",\n  \"cue\": 1,\n  \"until_cue\": 1,\n  \"title\": \"Trắc nghiệm\",\n  \"question\": \"Q\",\n  \"options\": [\n    \"x\"\n  ],\n  \"answer\": 0,\n  \"think\": 5,\n  \"delay\": 1,\n  \"explain\": \"\",\n  \"anchor\": {\n    \"start_utterance\": \"u02\",\n    \"end_utterance\": \"u02\",\n    \"cue\": 1,\n    \"until_cue\": 1,\n    \"start_s\": 2.0,\n    \"end_s\": 3.8,\n    \"duration_s\": 1.8,\n    \"beats\": [\n      0.0\n    ]\n  }\n}"
+        },
+        {
+          "json": "{\n  \"template\": \"custom\",\n  \"id\": \"y\",\n  \"cue\": 4,\n  \"until_cue\": 5,\n  \"anchor\": {\n    \"start_utterance\": \"u05\",\n    \"end_utterance\": \"u06\",\n    \"cue\": 4,\n    \"until_cue\": 5,\n    \"start_s\": 8.0,\n    \"end_s\": 11.8,\n    \"duration_s\": 3.8,\n    \"beats\": [\n      0.0,\n      2.0\n    ]\n  },\n  \"accent_at\": 0.25\n}"
+        },
+        {
+          "json": "{\n  \"schema_version\": 2,\n  \"aspect\": \"16:9\",\n  \"scenes\": [\n    {\n      \"template\": \"vn\",\n      \"cue\": 0,\n      \"until_cue\": 2,\n      \"background\": \"scenes/background/modern_japanese_office_interior_b299132a.webp\",\n      \"lines\": [\n        {\n          \"who\": \"いずみ先生\",\n          \"text\": \"こんにちは。\",\n          \"vi\": \"Xin chào.\",\n          \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n        },\n        {\n          \"who\": \"ふみ\",\n          \"text\": \"はじめまして。\",\n          \"vi\": \"Rất vui được gặp.\",\n          \"sprite\": \"cast/fumi/fumi_office/O01_neutral.png\"\n        },\n        {\n          \"who\": \"いずみ先生\",\n          \"text\": \"今日は天気がいいですね。\",\n          \"vi\": \"Hôm nay trời đẹp nhỉ.\",\n          \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n        }\n      ],\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\",\n      \"anchor\": {\n        \"start_utterance\": \"u01\",\n        \"end_utterance\": \"u03\",\n        \"cue\": 0,\n        \"until_cue\": 2,\n        \"start_s\": 0.0,\n        \"end_s\": 5.8,\n        \"duration_s\": 5.8,\n        \"beats\": [\n          0.0,\n          2.0,\n          4.0\n        ],\n        \"triggers\": {\n          \"line_cut\": {\n            \"utterance_id\": \"u02\",\n            \"cue\": 1,\n            \"abs_s\": 2.5,\n            \"at_s\": 2.5,\n            \"offset_s\": 0.5\n          }\n        }\n      },\n      \"sfx\": [\n        {\n          \"kind\": \"pop\",\n          \"at_s\": 2.5,\n          \"source\": \"auto_enrich\",\n          \"utterance_id\": \"u02\"\n        }\n      ],\n      \"layout\": {\n        \"aspect\": \"16:9\",\n        \"strategy\": \"vn_standard\",\n        \"font_scale\": 1.0,\n        \"has_furigana\": false,\n        \"line_height_factor\": 1.35,\n        \"estimated_height_px\": 320.0,\n        \"safe_height_px\": 750,\n        \"split_index\": 0,\n        \"split_total\": 1\n      }\n    },\n    {\n      \"template\": \"vn\",\n      \"cue\": 3,\n      \"until_cue\": 4,\n      \"background\": \"scenes/background/modern_japanese_office_interior_b299132a.webp\",\n      \"lines\": [\n        {\n          \"who\": \"はな\",\n          \"text\": \"そうですね。\",\n          \"vi\": \"Đúng vậy.\",\n          \"sprite\": \"cast/hana/hana_office/O01_neutral.png\"\n        },\n        {\n          \"who\": \"いずみ先生\",\n          \"text\": \"一緒に勉強しましょう。\",\n          \"vi\": \"Cùng học nào.\",\n          \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n        }\n      ],\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\",\n      \"anchor\": {\n        \"start_utterance\": \"u04\",\n        \"end_utterance\": \"u05\",\n        \"cue\": 3,\n        \"until_cue\": 4,\n        \"start_s\": 6.0,\n        \"end_s\": 9.8,\n        \"duration_s\": 3.8,\n        \"beats\": [\n          0.0,\n          2.0\n        ]\n      },\n      \"ink\": [\n        {\n          \"text\": \"chữ\",\n          \"cue\": 0.2\n        }\n      ],\n      \"overlay\": {\n        \"kind\": \"dust_particles\",\n        \"opacity\": 0.35\n      },\n      \"sfx\": [\n        {\n          \"kind\": \"whoosh\",\n          \"at_s\": 0.0,\n          \"source\": \"auto_enrich\",\n          \"utterance_id\": \"u04\"\n        }\n      ],\n      \"layout\": {\n        \"aspect\": \"16:9\",\n        \"strategy\": \"vn_standard\",\n        \"font_scale\": 1.0,\n        \"has_furigana\": false,\n        \"line_height_factor\": 1.35,\n        \"estimated_height_px\": 320.0,\n        \"safe_height_px\": 750,\n        \"split_index\": 0,\n        \"split_total\": 1\n      }\n    },\n    {\n      \"template\": \"practice\",\n      \"cue\": 1,\n      \"until_cue\": 1,\n      \"title\": \"Trắc nghiệm\",\n      \"question\": \"Q\",\n      \"options\": [\n        \"x\"\n      ],\n      \"answer\": 0,\n      \"think\": 5,\n      \"delay\": 1,\n      \"explain\": \"\",\n      \"anchor\": {\n        \"start_utterance\": \"u02\",\n        \"end_utterance\": \"u02\",\n        \"cue\": 1,\n        \"until_cue\": 1,\n        \"start_s\": 2.0,\n        \"end_s\": 3.8,\n        \"duration_s\": 1.8,\n        \"beats\": [\n          0.0\n        ]\n      },\n      \"background\": \"scenes/background/modern_japanese_office_interior_b299132a.webp\",\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\",\n      \"overlay\": {\n        \"kind\": \"progress_pill\",\n        \"total\": 1\n      },\n      \"sfx\": [\n        {\n          \"kind\": \"whoosh\",\n          \"at_s\": 0.0,\n          \"source\": \"auto_enrich\",\n          \"utterance_id\": \"u02\"\n        },\n        {\n          \"kind\": \"pop\",\n          \"at_s\": 0.35,\n          \"source\": \"auto_enrich\",\n          \"utterance_id\": \"u02\"\n        },\n        {\n          \"kind\": \"ting\",\n          \"at_s\": 1.3,\n          \"source\": \"auto_enrich\",\n          \"at_reveal\": true\n        }\n      ],\n      \"layout\": {\n        \"aspect\": \"16:9\",\n        \"strategy\": \"standard\",\n        \"font_scale\": 1.0,\n        \"has_furigana\": false,\n        \"line_height_factor\": 1.35,\n        \"estimated_height_px\": 532.8,\n        \"safe_height_px\": 740,\n        \"split_index\": 0,\n        \"split_total\": 1\n      }\n    },\n    {\n      \"template\": \"custom\",\n      \"id\": \"y\",\n      \"cue\": 4,\n      \"until_cue\": 5,\n      \"anchor\": {\n        \"start_utterance\": \"u05\",\n        \"end_utterance\": \"u06\",\n        \"cue\": 4,\n        \"until_cue\": 5,\n        \"start_s\": 8.0,\n        \"end_s\": 11.8,\n        \"duration_s\": 3.8,\n        \"beats\": [\n          0.0,\n          2.0\n        ]\n      },\n      \"accent_at\": 0.25,\n      \"background\": \"scenes/background/modern_japanese_office_interior_b299132a.webp\",\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\",\n      \"sfx\": [\n        {\n          \"kind\": \"whoosh\",\n          \"at_s\": 0.0,\n          \"source\": \"auto_enrich\",\n          \"utterance_id\": \"u05\"\n        }\n      ],\n      \"layout\": {\n        \"aspect\": \"16:9\",\n        \"strategy\": \"standard\",\n        \"font_scale\": 1.0,\n        \"has_furigana\": false,\n        \"line_height_factor\": 1.35,\n        \"estimated_height_px\": 532.8,\n        \"safe_height_px\": 740,\n        \"split_index\": 0,\n        \"split_total\": 1\n      }\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "errors",
+      "script": "[1] こんにちは。 // Xin chào.\n[2] はじめまして。 // Rất vui được gặp.\n[1] 今日は天気がいいですね。 // Hôm nay trời đẹp nhỉ.\n[3] そうですね。 // Đúng vậy.\n[1] 一緒に勉強しましょう。 // Cùng học nào.\n[1] ありがとうございました。 // Cảm ơn.\n",
+      "splits": null,
+      "outfit": "izumi_teacher",
+      "utterances": [
+        {
+          "id": "u01",
+          "line_id": "L001",
+          "cue": 0,
+          "orig_cue": 0,
+          "role": "1",
+          "start_s": 0.0,
+          "end_s": 1.8,
+          "text": "こんにちは。",
+          "vi": "Xin chào."
+        },
+        {
+          "id": "u02",
+          "line_id": "L002",
+          "cue": 1,
+          "orig_cue": 1,
+          "role": "2",
+          "start_s": 2.0,
+          "end_s": 3.8,
+          "text": "はじめまして。",
+          "vi": "Rất vui được gặp."
+        },
+        {
+          "id": "u03",
+          "line_id": "L003",
+          "cue": 2,
+          "orig_cue": 2,
+          "role": "1",
+          "start_s": 4.0,
+          "end_s": 5.8,
+          "text": "今日は天気がいいですね。",
+          "vi": "Hôm nay trời đẹp nhỉ."
+        },
+        {
+          "id": "u04",
+          "line_id": "L004",
+          "cue": 3,
+          "orig_cue": 3,
+          "role": "3",
+          "start_s": 6.0,
+          "end_s": 7.8,
+          "text": "そうですね。",
+          "vi": "Đúng vậy."
+        },
+        {
+          "id": "u05",
+          "line_id": "L005",
+          "cue": 4,
+          "orig_cue": 4,
+          "role": "1",
+          "start_s": 8.0,
+          "end_s": 9.8,
+          "text": "一緒に勉強しましょう。",
+          "vi": "Cùng học nào."
+        },
+        {
+          "id": "u06",
+          "line_id": "L006",
+          "cue": 5,
+          "orig_cue": 5,
+          "role": "1",
+          "start_s": 10.0,
+          "end_s": 11.8,
+          "text": "ありがとうございました。",
+          "vi": "Cảm ơn."
+        }
+      ],
+      "calls": [
+        {
+          "m": "N",
+          "args": [
+            99
+          ]
+        },
+        {
+          "m": "E",
+          "args": [
+            7
+          ]
+        },
+        {
+          "m": "vn",
+          "args": [
+            null
+          ]
+        },
+        {
+          "m": "vn",
+          "args": [
+            5,
+            2
+          ]
+        },
+        {
+          "m": "intro",
+          "args": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "kwargs": {
+            "sprite": "nope.png"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "raises": "KeyError"
+        },
+        {
+          "raises": "KeyError"
+        },
+        {
+          "raises": "ValueError"
+        },
+        {
+          "json": "{\n  \"template\": \"vn\",\n  \"cue\": 5,\n  \"until_cue\": 2,\n  \"background\": \"scenes/background/modern_japanese_office_interior_b299132a.webp\",\n  \"lines\": [],\n  \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n}"
+        },
+        {
+          "json": "{\n  \"scene_type\": \"intro\",\n  \"avatar\": \"izumi-vn\",\n  \"sprite\": \"izumi-vn/izumi_teacher/O01_nope.png\",\n  \"video_bg\": \"scenes/intro/camera_moving_across_study_desk_b0533230.mp4\",\n  \"subtitle\": \"b\",\n  \"title\": \"a\",\n  \"text\": \"c\",\n  \"translation\": \"d\",\n  \"speaker\": 1431611904\n}"
+        }
+      ]
+    },
+    {
+      "name": "splits-no-audio",
+      "script": "[1] こんにちは。 // Xin chào.\n[2] はじめまして。 // Rất vui được gặp.\n[1] 今日は天気がいいですね。 // Hôm nay trời đẹp nhỉ.\n[3] そうですね。 // Đúng vậy.\n[1] 一緒に勉強しましょう。 // Cùng học nào.\n[1] ありがとうございました。 // Cảm ơn.\n",
+      "splits": [
+        0
+      ],
+      "outfit": "izumi_teacher",
+      "utterances": [],
+      "calls": [
+        {
+          "m": "N",
+          "args": [
+            0
+          ]
+        },
+        {
+          "m": "E",
+          "args": [
+            0
+          ]
+        },
+        {
+          "m": "vn",
+          "args": [
+            0,
+            1
+          ]
+        },
+        {
+          "m": "dialogue",
+          "args": [
+            2
+          ],
+          "kwargs": {
+            "hide_sprite": true
+          }
+        },
+        {
+          "m": "compile",
+          "args": [
+            [
+              {
+                "$result": 2
+              },
+              {
+                "$result": 3
+              }
+            ]
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "json": "0"
+        },
+        {
+          "json": "1"
+        },
+        {
+          "json": "{\n  \"template\": \"vn\",\n  \"cue\": 0,\n  \"until_cue\": 2,\n  \"background\": \"scenes/background/modern_japanese_office_interior_b299132a.webp\",\n  \"lines\": [\n    {\n      \"who\": \"いずみ先生\",\n      \"text\": \"こんにちは。\",\n      \"vi\": \"Xin chào.\",\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n    },\n    {\n      \"who\": \"ふみ\",\n      \"text\": \"はじめまして。\",\n      \"vi\": \"Rất vui được gặp.\",\n      \"sprite\": \"cast/fumi/fumi_office/O01_neutral.png\"\n    },\n    {\n      \"who\": \"いずみ先生\",\n      \"text\": \"今日は天気がいいですね。\",\n      \"vi\": \"Hôm nay trời đẹp nhỉ.\",\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n    }\n  ],\n  \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n}"
+        },
+        {
+          "json": "{\n  \"template\": \"dialogue\",\n  \"cue\": 3,\n  \"until_cue\": 3,\n  \"lines\": [\n    {\n      \"who\": \"はな\",\n      \"text\": \"そうですね。\",\n      \"vi\": \"Đúng vậy.\",\n      \"cue\": 3\n    }\n  ],\n  \"layout\": \"bubbles\",\n  \"hide_sprite\": true\n}"
+        },
+        {
+          "json": "{\n  \"schema_version\": 2,\n  \"aspect\": \"16:9\",\n  \"scenes\": [\n    {\n      \"template\": \"vn\",\n      \"cue\": 0,\n      \"until_cue\": 2,\n      \"background\": \"scenes/background/modern_japanese_office_interior_b299132a.webp\",\n      \"lines\": [\n        {\n          \"who\": \"いずみ先生\",\n          \"text\": \"こんにちは。\",\n          \"vi\": \"Xin chào.\",\n          \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n        },\n        {\n          \"who\": \"ふみ\",\n          \"text\": \"はじめまして。\",\n          \"vi\": \"Rất vui được gặp.\",\n          \"sprite\": \"cast/fumi/fumi_office/O01_neutral.png\"\n        },\n        {\n          \"who\": \"いずみ先生\",\n          \"text\": \"今日は天気がいいですね。\",\n          \"vi\": \"Hôm nay trời đẹp nhỉ.\",\n          \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n        }\n      ],\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\",\n      \"layout\": {\n        \"aspect\": \"16:9\",\n        \"strategy\": \"vn_standard\",\n        \"font_scale\": 1.0,\n        \"has_furigana\": false,\n        \"line_height_factor\": 1.35,\n        \"estimated_height_px\": 320.0,\n        \"safe_height_px\": 750,\n        \"split_index\": 0,\n        \"split_total\": 1\n      }\n    },\n    {\n      \"template\": \"dialogue\",\n      \"cue\": 3,\n      \"until_cue\": 3,\n      \"lines\": [\n        {\n          \"who\": \"はな\",\n          \"text\": \"そうですね。\",\n          \"vi\": \"Đúng vậy.\",\n          \"cue\": 3\n        }\n      ],\n      \"layout\": \"bubbles\",\n      \"hide_sprite\": true,\n      \"background\": \"scenes/background/modern_japanese_office_interior_b299132a.webp\",\n      \"sfx\": [\n        {\n          \"kind\": \"whoosh\",\n          \"at_s\": 0.0,\n          \"source\": \"auto_enrich\"\n        }\n      ],\n      \"layout_meta\": {\n        \"aspect\": \"16:9\",\n        \"strategy\": \"standard\",\n        \"font_scale\": 1.0,\n        \"has_furigana\": false,\n        \"line_height_factor\": 1.35,\n        \"estimated_height_px\": 532.8,\n        \"safe_height_px\": 740,\n        \"split_index\": 0,\n        \"split_total\": 1\n      }\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "board-ink-compile",
+      "script": "[1] こんにちは。 // Xin chào.\n[2] はじめまして。 // Rất vui được gặp.\n[1] 今日は天気がいいですね。 // Hôm nay trời đẹp nhỉ.\n[3] そうですね。 // Đúng vậy.\n[1] 一緒に勉強しましょう。 // Cùng học nào.\n[1] ありがとうございました。 // Cảm ơn.\n",
+      "splits": null,
+      "outfit": "izumi_teacher",
+      "utterances": [
+        {
+          "id": "u01",
+          "line_id": "L001",
+          "cue": 0,
+          "orig_cue": 0,
+          "role": "1",
+          "start_s": 0.0,
+          "end_s": 1.8,
+          "text": "こんにちは。",
+          "vi": "Xin chào."
+        },
+        {
+          "id": "u02",
+          "line_id": "L002",
+          "cue": 1,
+          "orig_cue": 1,
+          "role": "2",
+          "start_s": 2.0,
+          "end_s": 3.8,
+          "text": "はじめまして。",
+          "vi": "Rất vui được gặp."
+        },
+        {
+          "id": "u03",
+          "line_id": "L003",
+          "cue": 2,
+          "orig_cue": 2,
+          "role": "1",
+          "start_s": 4.0,
+          "end_s": 5.8,
+          "text": "今日は天気がいいですね。",
+          "vi": "Hôm nay trời đẹp nhỉ."
+        },
+        {
+          "id": "u04",
+          "line_id": "L004",
+          "cue": 3,
+          "orig_cue": 3,
+          "role": "3",
+          "start_s": 6.0,
+          "end_s": 7.8,
+          "text": "そうですね。",
+          "vi": "Đúng vậy."
+        },
+        {
+          "id": "u05",
+          "line_id": "L005",
+          "cue": 4,
+          "orig_cue": 4,
+          "role": "1",
+          "start_s": 8.0,
+          "end_s": 9.8,
+          "text": "一緒に勉強しましょう。",
+          "vi": "Cùng học nào."
+        },
+        {
+          "id": "u06",
+          "line_id": "L006",
+          "cue": 5,
+          "orig_cue": 5,
+          "role": "1",
+          "start_s": 10.0,
+          "end_s": 11.8,
+          "text": "ありがとうございました。",
+          "vi": "Cảm ơn."
+        }
+      ],
+      "calls": [
+        {
+          "m": "vn",
+          "args": [
+            0,
+            3
+          ],
+          "kwargs": {
+            "board": {
+              "rows": [
+                {
+                  "at": 1,
+                  "text": "dòng"
+                },
+                {
+                  "answerAt": "u03",
+                  "text": "đáp"
+                }
+              ],
+              "document": {
+                "marks": [
+                  {
+                    "at": 2,
+                    "label": "mốc"
+                  }
+                ]
+              }
+            },
+            "ink": [
+              {
+                "text": "ghi",
+                "anchor_ref": {
+                  "abs_s": 1.5
+                }
+              }
+            ]
+          }
+        },
+        {
+          "m": "compile",
+          "args": [
+            [
+              {
+                "$result": 0
+              }
+            ]
+          ],
+          "kwargs": {
+            "aspect": "9:16"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "json": "{\n  \"template\": \"vn\",\n  \"cue\": 0,\n  \"until_cue\": 3,\n  \"background\": \"scenes/background/modern_japanese_office_interior_b299132a.webp\",\n  \"lines\": [\n    {\n      \"who\": \"いずみ先生\",\n      \"text\": \"こんにちは。\",\n      \"vi\": \"Xin chào.\",\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n    },\n    {\n      \"who\": \"ふみ\",\n      \"text\": \"はじめまして。\",\n      \"vi\": \"Rất vui được gặp.\",\n      \"sprite\": \"cast/fumi/fumi_office/O01_neutral.png\"\n    },\n    {\n      \"who\": \"いずみ先生\",\n      \"text\": \"今日は天気がいいですね。\",\n      \"vi\": \"Hôm nay trời đẹp nhỉ.\",\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n    },\n    {\n      \"who\": \"はな\",\n      \"text\": \"そうですね。\",\n      \"vi\": \"Đúng vậy.\",\n      \"sprite\": \"cast/hana/hana_office/O01_neutral.png\"\n    }\n  ],\n  \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\",\n  \"board\": {\n    \"rows\": [\n      {\n        \"text\": \"dòng\",\n        \"atLine\": 1\n      },\n      {\n        \"text\": \"đáp\",\n        \"answerLine\": 2\n      }\n    ],\n    \"document\": {\n      \"marks\": [\n        {\n          \"label\": \"mốc\",\n          \"atLine\": 2\n        }\n      ]\n    }\n  },\n  \"ink\": [\n    {\n      \"text\": \"ghi\",\n      \"anchor_ref\": {\n        \"abs_s\": 1.5\n      },\n      \"cue\": 1.5\n    }\n  ]\n}"
+        },
+        {
+          "json": "{\n  \"schema_version\": 2,\n  \"aspect\": \"9:16\",\n  \"scenes\": [\n    {\n      \"template\": \"vn\",\n      \"cue\": 0,\n      \"until_cue\": 3,\n      \"background\": \"scenes/background/modern_japanese_office_interior_b299132a.webp\",\n      \"lines\": [\n        {\n          \"who\": \"いずみ先生\",\n          \"text\": \"こんにちは。\",\n          \"vi\": \"Xin chào.\",\n          \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n        },\n        {\n          \"who\": \"ふみ\",\n          \"text\": \"はじめまして。\",\n          \"vi\": \"Rất vui được gặp.\",\n          \"sprite\": \"cast/fumi/fumi_office/O01_neutral.png\"\n        },\n        {\n          \"who\": \"いずみ先生\",\n          \"text\": \"今日は天気がいいですね。\",\n          \"vi\": \"Hôm nay trời đẹp nhỉ.\",\n          \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\"\n        },\n        {\n          \"who\": \"はな\",\n          \"text\": \"そうですね。\",\n          \"vi\": \"Đúng vậy.\",\n          \"sprite\": \"cast/hana/hana_office/O01_neutral.png\"\n        }\n      ],\n      \"sprite\": \"izumi-vn/izumi_teacher/O01_explaining.png\",\n      \"board\": {\n        \"rows\": [\n          {\n            \"text\": \"dòng\",\n            \"atLine\": 1\n          },\n          {\n            \"text\": \"đáp\",\n            \"answerLine\": 2\n          }\n        ],\n        \"document\": {\n          \"marks\": [\n            {\n              \"label\": \"mốc\",\n              \"atLine\": 2\n            }\n          ]\n        }\n      },\n      \"ink\": [\n        {\n          \"text\": \"ghi\",\n          \"cue\": 1.5\n        }\n      ],\n      \"overlay\": {\n        \"kind\": \"dust_particles\",\n        \"opacity\": 0.35\n      },\n      \"layout\": {\n        \"aspect\": \"9:16\",\n        \"strategy\": \"vertical_stack\",\n        \"font_scale\": 1.0,\n        \"has_furigana\": false,\n        \"line_height_factor\": 1.35,\n        \"estimated_height_px\": 480.0,\n        \"safe_height_px\": 620,\n        \"split_index\": 0,\n        \"split_total\": 1\n      }\n    }\n  ]\n}"
+        }
+      ]
+    }
+  ]
+}

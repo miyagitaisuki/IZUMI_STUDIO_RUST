@@ -23,6 +23,7 @@
 pub mod asset_index;
 pub mod assets_fs;
 pub mod boards;
+pub mod builder;
 pub mod effects_menu;
 pub mod enrichment;
 pub mod error;

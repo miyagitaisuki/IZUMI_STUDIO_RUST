@@ -271,6 +271,7 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 | 4 | 4.3b (`timelock` → `izumi-vislib`, 2 PR: hàm thuần + tracker + manifest trong bộ nhớ; loader đọc file + `save`) | PR 1 xong (`e617e9c`), PR 2 xong (`4df80fa`), chờ CI và duyệt | `beece91`, `e617e9c`, `4df80fa` | Python vẫn là đường chạy thật (chỉ port). Quyết định đã duyệt: Unsupported cho NaN/Infinity, chữ số ngoài ASCII; `\s` mô phỏng đủ ``–`` |
 | 4 | 4.3c PR 1 (`layout_solver`, golden `vislib_layout` 1433 ca) | Đã merge (PR #47, merge `2d8cc50`) | `ae48b03` | Port bố cục 16:9/9:16 khớp Python trên mọi ca không thuộc D-A/D-B. Ngoại lệ đã duyệt: drill (int/float/bool qua `py_str`), `answer` int của `practice`, bỏ qua quét `custom_props` của `custom_scene`. Còn 41 ca D-B và 3 ca D-A (đều là ca viết tay cố ý). Không còn ca D-A thật trong kho bài |
 | 4 | 4.3c PR 2 (`enrichment`, golden `vislib_enrichment` 1289 ca) | Đang làm (chưa push) | `cf0bf5d` | Golden sinh từ `enrichment.py` (38 ca viết tay, 591 bài thật, 660 fuzz; 72 ca D-A). Port `izumi-vislib::enrichment` khớp tuyệt đối các ca không D-A; D-A: `float()` nhận bool/chuỗi, `utterance_id` không phải chuỗi. Hết 4.3c khi PR 2 merge |
+| 4 | 4.4 PR 1 (`izumi-vislib::builder` + golden Python `vislib_builder`) | Đang làm (Draft PR 1) | — | Port `Lesson` (vn, practice, dialogue, conv, intro/outro, compile). Chưa có custom_scene/check/save/short (PR 2 gồm replay + CLI `izumi vislib replay`) |
 | 5–8 | | Chưa bắt đầu | | |
 
 ## Báo cáo tiến độ — 2026-12-05 — Claude Code
