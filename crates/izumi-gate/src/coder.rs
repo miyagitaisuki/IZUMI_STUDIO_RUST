@@ -16,7 +16,8 @@ use crate::presets::load_overlay_presets;
 use crate::report::{GateMetrics, GateReport, GateViolation, Severity};
 use crate::structure::structure_violations;
 use crate::tsc::custom_scenes_tsc_error;
-use crate::tsx_ast::check_tsx_source;
+use crate::tsx_ast::{check_tsx_gate_extras, check_tsx_source};
+use crate::visuals_ast::{self, AstFinding};
 
 #[derive(Debug, Deserialize)]
 struct SceneManifest {
@@ -187,6 +188,20 @@ fn inspect_manifest_or_py(
                     Some("Dùng mẫu: from scripts.vislib import *, L = Lesson(__file__, ...), L.save(...)"),
                 ));
             }
+            // Luật AST bằng parser Ruff: DIRECTOR_REF, TIMING, HEX_COLOR, CHALK_GLYPH.
+            // Cú pháp lỗi đã dừng ở run_coder_gate, nên ở đây luôn parse được.
+            if let Ok(findings) = visuals_ast::audit(clean) {
+                for f in findings {
+                    violations.push(GateViolation::error(
+                        f.code,
+                        Some("make_visuals.py".to_string()),
+                        Some(f.line),
+                        None,
+                        f.message,
+                        Some("Dùng theme tones/presets, Audio-First L.audio.span/word hoặc cue index; không tham chiếu file director"),
+                    ));
+                }
+            }
             for cap in overlay_py_regex().captures_iter(clean) {
                 if let Some(m) = cap.get(1) {
                     let name = m.as_str();
@@ -248,6 +263,16 @@ fn inspect_manifest_or_py(
     }
 }
 
+/// Lỗi cú pháp của `make_visuals.py` khi bài dựng bằng make_visuals (không có scenes.json).
+fn make_visuals_syntax_error(lesson_dir: &Path) -> Option<AstFinding> {
+    if lesson_dir.join("scenes.json").is_file() {
+        return None;
+    }
+    let raw = fs::read(lesson_dir.join("make_visuals.py")).ok()?;
+    let text = String::from_utf8_lossy(&raw);
+    visuals_ast::audit(strip_bom(&text)).err()
+}
+
 pub fn run_coder_gate(lesson_dir: &Path, strict: bool, presets_file: Option<&Path>) -> GateReport {
     let started = Instant::now();
     let mut violations = Vec::new();
@@ -275,6 +300,27 @@ pub fn run_coder_gate(lesson_dir: &Path, strict: bool, presets_file: Option<&Pat
             );
         }
     };
+
+    // Nhánh SyntaxError của `audit_make_visuals`: Python dừng ngay với đúng một lỗi, không chạy luật khác.
+    if let Some(finding) = make_visuals_syntax_error(lesson_dir) {
+        violations.push(GateViolation::error(
+            finding.code,
+            Some("make_visuals.py".to_string()),
+            Some(finding.line),
+            None,
+            finding.message,
+            Some("Sửa lỗi cú pháp trong make_visuals.py rồi chạy lại gate"),
+        ));
+        let duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+        return GateReport::build(
+            "coder",
+            lesson_dir.display().to_string(),
+            strict,
+            duration_ms,
+            metrics,
+            violations,
+        );
+    }
 
     inspect_manifest_or_py(lesson_dir, &allowed_overlays, &mut metrics, &mut violations);
 
@@ -309,6 +355,7 @@ pub fn run_coder_gate(lesson_dir: &Path, strict: bool, presets_file: Option<&Pat
     let custom_dir = lesson_dir.join("custom_scenes");
     let mut tsx_files = Vec::new();
     if custom_dir.is_dir() {
+        // Đệ quy có chủ đích (nâng cấp an toàn so với glob 1 cấp của Python): không để file tsx lồng nhau lọt gate.
         for entry in WalkDir::new(&custom_dir).into_iter().flatten() {
             let path = entry.path();
             if path.is_file() && path.extension().and_then(|e| e.to_str()) == Some("tsx") {
@@ -343,8 +390,13 @@ pub fn run_coder_gate(lesson_dir: &Path, strict: bool, presets_file: Option<&Pat
             .unwrap_or(tsx_path)
             .display()
             .to_string();
-        match fs::read_to_string(tsx_path) {
-            Ok(content) => violations.extend(check_tsx_source(&rel, &content)),
+        // Đọc theo UTF-8, byte hỏng thành ký tự thay thế (như `errors="replace"` của Python).
+        match fs::read(tsx_path) {
+            Ok(bytes) => {
+                let content = String::from_utf8_lossy(&bytes);
+                violations.extend(map_tsx_codes(check_tsx_source(&rel, &content)));
+                violations.extend(check_tsx_gate_extras(&rel, &content));
+            }
             Err(err) => violations.push(GateViolation::error(
                 "CODER_TSX_READ",
                 Some(rel),
@@ -409,4 +461,20 @@ pub fn run_coder_gate(lesson_dir: &Path, strict: bool, presets_file: Option<&Pat
         metrics,
         violations,
     )
+}
+
+/// Đổi mã của bộ soi oxc sang tên báo cáo của gate Python (`TSX_IMPORT`, `TSX_API`).
+/// Mã không có trong Python (CODER_DYNAMIC_IMPORT, CODER_TSX_SYNTAX, CODER_RAW_FURIGANA) giữ nguyên.
+fn map_tsx_codes(violations: Vec<GateViolation>) -> Vec<GateViolation> {
+    violations
+        .into_iter()
+        .map(|mut v| {
+            v.code = match v.code.as_str() {
+                "CODER_UNSAFE_IMPORT" => "CODER_TSX_IMPORT".to_string(),
+                "CODER_UNSAFE_API" | "CODER_UNSAFE_REQUIRE" => "CODER_TSX_API".to_string(),
+                _ => v.code,
+            };
+            v
+        })
+        .collect()
 }

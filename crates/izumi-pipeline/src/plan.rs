@@ -83,9 +83,10 @@ pub struct Step {
 pub enum NativeStep {
     /// `izumi_gate::run_coder_gate` trên thư mục bài. Tương đương `pipeline/3_gate_coder.py`.
     ///
-    /// CHƯA ngang Python: `run_coder_gate` không kiểm `build/.approved_hash`, độ phủ storyboard
-    /// và luật lane `factory` mà `3_gate_coder.py` có. Vì vậy `build_lesson_plan` KHÔNG dùng
-    /// kiểu này làm mặc định; chỉ dùng khi đã port đủ luật và có parity.
+    /// Là mặc định của `build_lesson_plan` từ khi parity tổng (`parity_full`, 24 ca) xanh:
+    /// approval hash, độ phủ storyboard, lane factory, cú pháp và các luật TSX đều đã được port.
+    /// Thoát 1 khi FAIL như Python. Python vẫn là đường dự phòng bằng `native_gate_coder_step`
+    /// không dùng; xem README, mục Chặng 2.
     GateCoder { lesson_dir: PathBuf },
 }
 
@@ -477,19 +478,8 @@ pub fn build_lesson_plan(
 
     let mut steps = Vec::with_capacity(22);
 
-    // 1. gate coder
-    push_step(
-        &mut steps,
-        "gate coder",
-        py,
-        script_args(
-            repo,
-            "pipeline/3_gate_coder.py",
-            &[lesson_dir.join("make_visuals.py").display().to_string()],
-        ),
-        repo,
-        false,
-    );
+    // 1. gate coder (native: izumi_gate::run_coder_gate, parity với 3_gate_coder.py)
+    steps.push(native_gate_coder_step(py, repo, lesson_dir));
 
     // Optional: imeji assets
     if has_imeji_prompts(lesson_dir) {

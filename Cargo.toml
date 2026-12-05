@@ -29,6 +29,9 @@ jsonschema = { version = "0.64", default-features = false }
 oxc = { version = "0.160", features = ["ast_visit"] }
 proptest = "1"
 regex = "1"
+ruff_python_ast = "0.0.23"
+ruff_python_parser = "0.0.23"
+ruff_text_size = "0.0.23"
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
 rusqlite = { version = "0.43", features = ["bundled"] }
 serde = { version = "1", features = ["derive"] }
