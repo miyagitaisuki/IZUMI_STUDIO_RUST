@@ -53,7 +53,7 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
-### 2026-12-05: `opencut_ptc.py lesson --engine {python,rust}`: bước tts qua `izumi pipeline tts` (Chặng 3 · 3.2, hash ghi sau khi merge)
+### 2026-12-05: `opencut_ptc.py lesson --engine {python,rust}`: bước tts qua `izumi pipeline tts` (Chặng 3 · 3.2, PR #37, squash `526b310`)
 
 * Cờ mới `--engine`, mặc định `python` (không đổi hành vi). `rust` gọi `izumi pipeline tts` (binary đặt qua `IZUMI_RUST_BIN`, mặc định `izumi`) cho mỗi lần `textts_dialogue`. Vòng QC nghe lại vẫn chạy ở Python.
 * Cache khóa nội dung trong `scene_cache` (`tts:<sha256>`): cùng kịch bản, giọng và từ điển cách đọc thì không gọi textts lại.
