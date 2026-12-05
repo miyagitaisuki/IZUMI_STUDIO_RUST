@@ -6,6 +6,7 @@ use thiserror::Error;
 use tokio::process::Command;
 
 pub mod qc;
+pub mod units;
 
 pub const CONTACT_SHEET_RATIOS: [f64; 6] = [0.10, 0.25, 0.45, 0.65, 0.85, 0.95];
 pub const DEFAULT_TARGET_LUFS: f64 = -16.0;
@@ -43,6 +44,9 @@ pub enum MediaError {
 
     #[error("failed to parse loudnorm measurement: {0}")]
     ParseLoudness(String),
+
+    #[error("invalid fps (must be 1..=240): {0}")]
+    InvalidFps(u32),
 }
 
 pub fn compute_contact_sheet_timestamps(duration_sec: f64) -> Result<Vec<f64>, MediaError> {
