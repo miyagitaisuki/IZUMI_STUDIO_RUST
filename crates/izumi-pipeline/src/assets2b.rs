@@ -605,7 +605,9 @@ fn cached_asset(
         .map(|rel| remotion_from_relpath(&rel.to_string_lossy().replace('\\', "/")))
         .unwrap_or_default();
     Ok(Some(Asset {
-        // `scene_cache` không có cột asset_id: cột `scene_hash` giữ asset_id của IMEJI (xem README).
+        // TẠM THỜI (đã thầy duyệt, PR #33): `scene_cache` không có cột asset_id, nên cột `scene_hash`
+        // đang giữ asset_id của IMEJI. Chặng 5 sẽ chuẩn hóa bằng migration thêm cột `asset_id`
+        // (và trả `scene_hash` về đúng nghĩa băm cảnh). Xem README, mục PR #33.
         asset_id: entry.scene_hash,
         disk_path: entry.output_path,
         remotion_src,
