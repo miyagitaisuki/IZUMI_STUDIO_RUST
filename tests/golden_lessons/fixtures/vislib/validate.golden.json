@@ -1,0 +1,153 @@
+{
+  "biz-letter-ch1-bai3.short.visuals.json": {
+    "errors": [
+      "scenes[0] (grammar): join must be \"+\" or \"→\""
+    ],
+    "warnings": [
+      "scenes[0] (grammar): title should be Vietnamese (put Japanese terms in 「」): '宛名：会社と個人'",
+      "scenes[1] (examples): title should be Vietnamese (put Japanese terms in 「」): '例'"
+    ]
+  },
+  "biz-letter-ch2-bai4.visuals.json": {
+    "errors": [],
+    "warnings": [
+      "scenes[1] (vn): board.title should be Vietnamese (put Japanese terms in 「」): '企画・提案書とは'",
+      "scenes[2] (chart): title should be Vietnamese (put Japanese terms in 「」): 'データ提示による認知度アップ予測'",
+      "scenes[3] (vn): board.document.marks[0].label should be Vietnamese (put Japanese terms in 「」): '宛先・提出者'",
+      "scenes[3] (vn): board.document.marks[1].label should be Vietnamese (put Japanese terms in 「」): '新商品／新製品OK'",
+      "scenes[3] (vn): board.document.marks[2].label should be Vietnamese (put Japanese terms in 「」): 'ご検討をお願いいたします'",
+      "scenes[3] (vn): board.document.marks[3].label should be Vietnamese (put Japanese terms in 「」): 'に当たり＝その時期に'",
+      "scenes[3] (vn): board.document.marks[4].label should be Vietnamese (put Japanese terms in 「」): 'において＝硬い「で」'",
+      "scenes[3] (vn): board.document.marks[5].label should be Vietnamese (put Japanese terms in 「」): '期間・場所・内容'",
+      "scenes[3] (vn): board.document.marks[6].label should be Vietnamese (put Japanese terms in 「」): '人件費・添付資料'",
+      "scenes[4] (compare): title should be Vietnamese (put Japanese terms in 「」): '「いたす」は二番目の動詞だけ！'",
+      "scenes[4] (compare): left.title should be Vietnamese (put Japanese terms in 「」): '× くどい表現'",
+      "scenes[4] (compare): right.title should be Vietnamese (put Japanese terms in 「」): '○ 自然な敬語'",
+      "scenes[5] (vn): board.document.marks[0].label should be Vietnamese (put Japanese terms in 「」): '現状と改善策に分ける'",
+      "scenes[5] (vn): board.document.marks[1].label should be Vietnamese (put Japanese terms in 「」): '競争心を喚起する'",
+      "scenes[5] (vn): board.document.marks[2].label should be Vietnamese (put Japanese terms in 「」): '評価・開始時期'",
+      "scenes[5] (vn): board.document.marks[3].label should be Vietnamese (put Japanese terms in 「」): '張り出す＝掲げる'",
+      "scenes[5] (vn): board.document.marks[4].label should be Vietnamese (put Japanese terms in 「」): '見込まれる＝期待できる'",
+      "scenes[6] (vn): board.title should be Vietnamese (put Japanese terms in 「」): '作成のポイント（2点）'",
+      "scenes[7] (vn): board.title should be Vietnamese (put Japanese terms in 「」): 'よく使う表現バリエーション'",
+      "scenes[7] (vn): board.note should be Vietnamese (put Japanese terms in 「」): '課題の硬い表現：「〜が難しいようである」→「〜は困難と思われ'",
+      "scenes[8] (vn): board.title should be Vietnamese (put Japanese terms in 「」): '練習：職場改善の提案'",
+      "scenes[10] (practice): title should be Vietnamese (put Japanese terms in 「」): 'クイズ'",
+      "scenes[10] (practice): explain should be Vietnamese (put Japanese terms in 「」): '「いたす」は二番目の動詞だけに使うのが自然です。'",
+      "scenes[11] (vn): board.title should be Vietnamese (put Japanese terms in 「」): 'クイズ ② 社内提案書のあいさつ文'",
+      "scenes[12] (practice): title should be Vietnamese (put Japanese terms in 「」): 'クイズ'",
+      "scenes[12] (practice): explain should be Vietnamese (put Japanese terms in 「」): '現状分析・問題点・行動予定・効果予測・費用を具体化します。'"
+    ]
+  },
+  "biz-mail-ch4-1.visuals.json": {
+    "errors": [],
+    "warnings": [
+      "scenes[0] (vn): board.title should be Vietnamese (put Japanese terms in 「」): '第4章：ビジネスメールのマナー'",
+      "scenes[0] (vn): board.note should be Vietnamese (put Japanese terms in 「」): 'まずは「基本の書式」5つのパーツを確認！'",
+      "scenes[1] (email): title should be Vietnamese (put Japanese terms in 「」): '1. 基本の書式（見本メール全体像）'",
+      "scenes[1] (email): badges.subject should be Vietnamese (put Japanese terms in 「」): '② 件名'",
+      "scenes[1] (email): badges.attachment should be Vietnamese (put Japanese terms in 「」): '③ 添付'",
+      "scenes[1] (email): badges.body should be Vietnamese (put Japanese terms in 「」): '④ 本文'",
+      "scenes[1] (email): badges.signature should be Vietnamese (put Japanese terms in 「」): '⑤ 署名'",
+      "scenes[3] (vn): board.title should be Vietnamese (put Japanese terms in 「」): '項目①：CC・BCC の役割'",
+      "scenes[3] (vn): board.note should be Vietnamese (put Japanese terms in 「」): '受信者以外の関係者にも送りたいときに使う機能'",
+      "scenes[4] (compare): title should be Vietnamese (put Japanese terms in 「」): '項目①：TO と CC・BCC の違い'",
+      "scenes[4] (compare): left.title should be Vietnamese (put Japanese terms in 「」): 'TO（主な受信者）'",
+      "scenes[4] (compare): right.title should be Vietnamese (put Japanese terms in 「」): 'CC・BCC（関係者）'",
+      "scenes[8] (vn): board.title should be Vietnamese (put Japanese terms in 「」): '悪い件名の例 → 良い件名に直そう！'",
+      "scenes[8] (vn): board.note should be Vietnamese (put Japanese terms in 「」): 'いつ・何の件・どうしてほしいかを20字以内で！'",
+      "scenes[10] (grammar): title should be Vietnamese (put Japanese terms in 「」): '項目③：添付の事前確認と本文への書き方'",
+      "scenes[10] (grammar): parts[1].label should be Vietnamese (put Japanese terms in 「」): 'ファイル名＋拡張子'",
+      "scenes[10] (grammar): note should be Vietnamese (put Japanese terms in 「」): '確認例：「パワーポイントをお送りしてもよろしいでしょうか」「'",
+      "scenes[11] (email): title should be Vietnamese (put Japanese terms in 「」): '項目④：本文の5つの構成（A〜E）'",
+      "scenes[11] (email): badges.body should be Vietnamese (put Japanese terms in 「」): '④ 本文 A〜E'",
+      "scenes[12] (vn): board.title should be Vietnamese (put Japanese terms in 「」): 'B. あいさつ（相手別 5つの定番フレーズ）'",
+      "scenes[12] (vn): board.rows[1].vi should be Vietnamese (put Japanese terms in 「」): 'Dành cho khách hàng / ③ 社内向け：お'",
+      "scenes[12] (vn): board.rows[2].vi should be Vietnamese (put Japanese terms in 「」): '⑤ Lần đầu：初めてごあいさつをさせていただきます。'",
+      "scenes[14] (examples): title should be Vietnamese (put Japanese terms in 「」): 'D. 結びの文 ＆ E. 自分の名前'",
+      "scenes[14] (examples): note should be Vietnamese (put Japanese terms in 「」): '「以上／なにとぞ／では／今後とも＋よろしくお願いいたします」'",
+      "scenes[15] (compare): title should be Vietnamese (put Japanese terms in 「」): '項目⑤：署名（社外向け VS 社内向け）'",
+      "scenes[15] (compare): left.title should be Vietnamese (put Japanese terms in 「」): '社外向けの署名'",
+      "scenes[15] (compare): right.title should be Vietnamese (put Japanese terms in 「」): '社内向けの署名'",
+      "scenes[15] (compare): left has 4 items: the columns shrink; prefer board.style \"cards\" (one row per pair)",
+      "scenes[15] (compare): right has 4 items: the columns shrink; prefer board.style \"cards\" (one row per pair)",
+      "scenes[17] (vn): board.title should be Vietnamese (put Japanese terms in 「」): 'その他の注意点（送信前の4大チェック！）'",
+      "scenes[19] (dialogue): title should be Vietnamese (put Japanese terms in 「」): '実践会話①：件名・CC・挨拶のチェック'",
+      "scenes[20] (dialogue): title should be Vietnamese (put Japanese terms in 「」): '実践会話②：箇条書き・添付・結び・署名'",
+      "scenes[22] (practice): title should be Vietnamese (put Japanese terms in 「」): '実践クイズ①：わかりやすい件名'",
+      "scenes[22] (practice): explain should be Vietnamese (put Japanese terms in 「」): '「何の納期をどうしてほしいか（延期のお願い）」を20字以内で'",
+      "scenes[23] (practice): title should be Vietnamese (put Japanese terms in 「」): '実践クイズ②：文字化けの防止'",
+      "scenes[23] (practice): explain should be Vietnamese (put Japanese terms in 「」): '丸付き数字、ローマ数字、半角カタカナ、㈱などは機種依存文字な'",
+      "scenes[24] (practice): title should be Vietnamese (put Japanese terms in 「」): '実践クイズ③：添付ファイルのマナー'",
+      "scenes[24] (practice): explain should be Vietnamese (put Japanese terms in 「」): '容量が大きい時は分割・ZIP圧縮・サーバ利用を検討し、ウィル'",
+      "scenes[25] (vn): board.title should be Vietnamese (put Japanese terms in 「」): 'ビジネス文化 ＆ 今日のチャレンジ！'"
+    ]
+  },
+  "minna-19.visuals.json": {
+    "errors": [
+      "scenes[19] (dialogue): overlay.kind must be one of dust_particles, progress_pill, cinema_letterbox, white_flash, god_ray, luminous_ribbon, speedlines, impact_flash, camera_viewfinder, magical_transition, grid_notebook, washi_paper, next_stop_hud, line_badge, shutter_flash, eye_blink_reveal, chromatic_pulse, striped_iris_wipe",
+      "scenes[28] (vn): overlay.kind must be one of dust_particles, progress_pill, cinema_letterbox, white_flash, god_ray, luminous_ribbon, speedlines, impact_flash, camera_viewfinder, magical_transition, grid_notebook, washi_paper, next_stop_hud, line_badge, shutter_flash, eye_blink_reveal, chromatic_pulse, striped_iris_wipe"
+    ],
+    "warnings": [
+      "scenes[0] (title): title should be Vietnamese (put Japanese terms in 「」): '第19課 登った！'",
+      "scenes[0] (title): subtitle should be Vietnamese (put Japanese terms in 「」): '❌ 登りましたことがあります → ⭕ 登ったことがあります'",
+      "scenes[1] (vn): board.title should be Vietnamese (put Japanese terms in 「」): '経験を話そう'",
+      "scenes[2] (vn): lines[2].bubble.meaning should be Vietnamese (put Japanese terms in 「」): '3 mẫu cần dùng thể た'",
+      "scenes[3] (vn): board.title should be Vietnamese (put Japanese terms in 「」): '大切な動詞・名詞'",
+      "scenes[5] (compare): title should be Vietnamese (put Japanese terms in 「」): 'て形から た形へ'",
+      "scenes[5] (compare): left.title should be Vietnamese (put Japanese terms in 「」): 'て形（第14課）'",
+      "scenes[5] (compare): right.title should be Vietnamese (put Japanese terms in 「」): 'た形（第19課）'",
+      "scenes[6] (vn): board.title should be Vietnamese (put Japanese terms in 「」): '気をつける た形'",
+      "scenes[6] (vn): board.meaning should be Vietnamese (put Japanese terms in 「」): '❌ 行いた → ⭕ 行った'",
+      "scenes[6] (vn): board.note should be Vietnamese (put Japanese terms in 「」): '飲んで → 飲んだ'",
+      "scenes[8] (vn): board.title should be Vietnamese (put Japanese terms in 「」): 'た形に変えよう'",
+      "scenes[9] (grammar): title should be Vietnamese (put Japanese terms in 「」): 'Vた ことがあります'",
+      "scenes[9] (grammar): result.label should be Vietnamese (put Japanese terms in 「」): 'Đã từng leo (❌ 登りました)'",
+      "scenes[9] (grammar): note should be Vietnamese (put Japanese terms in 「」): '否定：一度も Vた ことがありません'",
+      "scenes[10] (image): title should be Vietnamese (put Japanese terms in 「」): '日本での経験'",
+      "scenes[11] (compare): title should be Vietnamese (put Japanese terms in 「」): '経験 と 過去の出来事'",
+      "scenes[11] (compare): left.title should be Vietnamese (put Japanese terms in 「」): '経験：たことがあります'",
+      "scenes[11] (compare): right.title should be Vietnamese (put Japanese terms in 「」): '出来事：ました'",
+      "scenes[12] (chart): title should be Vietnamese (put Japanese terms in 「」): '何をしたことがありますか'",
+      "scenes[13] (compare): title should be Vietnamese (put Japanese terms in 「」): '「て形」と「〜たり」'",
+      "scenes[13] (compare): left.title should be Vietnamese (put Japanese terms in 「」): '第16課：て形'",
+      "scenes[13] (compare): right.title should be Vietnamese (put Japanese terms in 「」): '第19課：〜たり'",
+      "scenes[14] (grammar): title should be Vietnamese (put Japanese terms in 「」): 'V1たり、V2たり します'",
+      "scenes[14] (grammar): note should be Vietnamese (put Japanese terms in 「」): '過去：〜しました ／ 希望：〜したいです'",
+      "scenes[15] (vn): board.title should be Vietnamese (put Japanese terms in 「」): '〜く ／ 〜に なります'",
+      "scenes[15] (vn): board.note should be Vietnamese (put Japanese terms in 「」): '例外：いい → よく なります'",
+      "scenes[17] (vn): board.title should be Vietnamese (put Japanese terms in 「」): '5秒で文を作ろう'",
+      "scenes[19] (dialogue): title should be Vietnamese (put Japanese terms in 「」): '冬の休みとダイエット'",
+      "scenes[19] (dialogue): more than 5 lines is crowded",
+      "scenes[20] (vn): board.title should be Vietnamese (put Japanese terms in 「」): 'ステップ2：まねして言おう'",
+      "scenes[22] (vn): board.title should be Vietnamese (put Japanese terms in 「」): 'ステップ3：なりきり会話'",
+      "scenes[24] (practice): title should be Vietnamese (put Japanese terms in 「」): 'クイズ 1/3：第19課'",
+      "scenes[24] (practice): explain should be Vietnamese (put Japanese terms in 「」): '「ことがあります」の前はた形：「登った」'",
+      "scenes[25] (practice): title should be Vietnamese (put Japanese terms in 「」): 'クイズ 2/3：第19課'",
+      "scenes[25] (practice): explain should be Vietnamese (put Japanese terms in 「」): '「〜たり、〜たりします」：動詞を二つとも「たり」に！'",
+      "scenes[26] (practice): title should be Vietnamese (put Japanese terms in 「」): 'クイズ 3/3：第19課'",
+      "scenes[26] (practice): explain should be Vietnamese (put Japanese terms in 「」): 'い形容詞＋なります：「い」を「く」に（高く）！'",
+      "scenes[27] (vn): board.title should be Vietnamese (put Japanese terms in 「」): '日本の伝統と挨拶'"
+    ]
+  },
+  "try-n2-48-52.visuals.json": {
+    "errors": [
+      "scenes[1] (vn): overlay.kind must be one of dust_particles, progress_pill, cinema_letterbox, white_flash, god_ray, luminous_ribbon, speedlines, impact_flash, camera_viewfinder, magical_transition, grid_notebook, washi_paper, next_stop_hud, line_badge, shutter_flash, eye_blink_reveal, chromatic_pulse, striped_iris_wipe",
+      "scenes[11] (vn): overlay.kind must be one of dust_particles, progress_pill, cinema_letterbox, white_flash, god_ray, luminous_ribbon, speedlines, impact_flash, camera_viewfinder, magical_transition, grid_notebook, washi_paper, next_stop_hud, line_badge, shutter_flash, eye_blink_reveal, chromatic_pulse, striped_iris_wipe",
+      "scenes[29] (vn): overlay.kind must be one of dust_particles, progress_pill, cinema_letterbox, white_flash, god_ray, luminous_ribbon, speedlines, impact_flash, camera_viewfinder, magical_transition, grid_notebook, washi_paper, next_stop_hud, line_badge, shutter_flash, eye_blink_reveal, chromatic_pulse, striped_iris_wipe"
+    ],
+    "warnings": [
+      "scenes[23] (dialogue): more than 5 lines is crowded"
+    ]
+  },
+  "try-n2-96-99.visuals.json": {
+    "errors": [],
+    "warnings": [
+      "scenes[1] (vn): board.title should be Vietnamese (put Japanese terms in 「」): 'Mở bài: 満員電車 (2) — Xe điện đầy'",
+      "scenes[19] (dialogue): more than 5 lines is crowded",
+      "scenes[25] (vn): board.rows[2].vi should be Vietnamese (put Japanese terms in 「」): 'Bắt buộc V-た / rối bời đan xen'",
+      "scenes[25] (vn): board.rows[0].vi is long (36 chars): it wraps",
+      "scenes[25] (vn): board.rows[1].vi is long (34 chars): it wraps"
+    ]
+  }
+}

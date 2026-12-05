@@ -4,6 +4,7 @@ mod hub_cmd;
 mod parity_cmd;
 mod step3_cmd;
 mod step4_cmd;
+mod vislib_cmd;
 
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -14,6 +15,7 @@ use hub_cmd::HubCommands;
 use parity_cmd::ParityCommands;
 use step3_cmd::{DbCommands, McpCommands, MediaCommands};
 use step4_cmd::{PipelineCommands, SyncCommands};
+use vislib_cmd::VislibCommands;
 
 #[derive(Debug, Parser)]
 #[command(name = "izumi", version, about = "Izumi Studio Rust CLI")]
@@ -82,6 +84,11 @@ enum Commands {
         #[command(subcommand)]
         command: SyncCommands,
     },
+    /// Validate visuals.json (schema + rules mirrored from validate.ts) and export its TS types
+    Vislib {
+        #[command(subcommand)]
+        command: VislibCommands,
+    },
 }
 
 pub(crate) fn resolve_root(root_arg: Option<PathBuf>) -> PathBuf {
@@ -131,5 +138,6 @@ async fn main() -> ExitCode {
         Commands::Mcp { command } => step3_cmd::run_mcp_command(command).await,
         Commands::Pipeline { command } => step4_cmd::run_pipeline_command(command).await,
         Commands::Sync { command } => step4_cmd::run_sync_command(command),
+        Commands::Vislib { command } => vislib_cmd::run_vislib_command(command),
     }
 }

@@ -1,0 +1,64 @@
+{
+  "scenes": [
+    {
+      "template": "grammar",
+      "cue": 75,
+      "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+      "title": "宛名{あてな}：会社{かいしゃ}と個人{こじん}",
+      "parts": [
+        {
+          "text": "会社名{かいしゃめい}＋御中{おんちゅう}",
+          "label": "gửi công ty",
+          "tone": "sky"
+        },
+        {
+          "text": "名前{なまえ}＋様{さま}",
+          "label": "gửi cá nhân",
+          "tone": "pink"
+        }
+      ],
+      "join": "／",
+      "note": "Không viết 「部長様」."
+    },
+    {
+      "template": "examples",
+      "cue": 77,
+      "until_cue": 80,
+      "title": "例{れい}",
+      "items": [
+        {
+          "text": "会社名{かいしゃめい}＋御中{おんちゅう}",
+          "translation": "gửi công ty",
+          "cue": 77
+        },
+        {
+          "text": "名前{なまえ}＋様{さま}",
+          "translation": "gửi cá nhân",
+          "cue": 78
+        },
+        {
+          "text": "フジマツ 御中{おんちゅう}／田中様{たなかさま}",
+          "translation": "ví dụ",
+          "cue": 79
+        }
+      ]
+    }
+  ],
+  "vn": [
+    {
+      "position": "start",
+      "cue": 53,
+      "until_cue": 53,
+      "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "lines": [
+        {
+          "cue": 53,
+          "who": "いずみ先生{せんせい}",
+          "text": "一{ひと}つ目。「様」と役職{やくしょく}を一緒{いっしょ}に書{か}くこと。「部長様」は、よく見{み}る間違{まちが}いです。",
+          "vi": "Lỗi thứ nhất: viết \"sama\" cùng chức vụ, như \"Buchō sama\". Đây là lỗi rất hay gặp."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2339 @@
+{
+  "schema_version": 2,
+  "aspect": "16:9",
+  "scenes": [
+    {
+      "template": "title",
+      "title": "Bài 10 (2): 96〜99",
+      "subtitle": "Cuộc chiến giành ghế & Biểu cảm N2",
+      "background": "scenes/background/bg_train_interior.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_surprised.png",
+      "badge": "N2",
+      "cue": 0,
+      "until_cue": 1,
+      "lineSprites": [
+        "cast/fumi/fumi_casual/O01_thinking.png",
+        "cast/hana/hana_casual/O01_surprised.png"
+      ],
+      "overlay": {
+        "kind": "impact_flash",
+        "color": "#FDE047"
+      },
+      "sfx": [
+        {
+          "kind": "impact_flash_hit"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.0,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent": "badge_sweat",
+      "accent_at": 0.0,
+      "accent_duration": 2.2,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 2,
+      "until_cue": 5,
+      "background": "scenes/background/japanese_train_station_platform___837bf4c0.webp",
+      "lines": [
+        {
+          "who": "ふみ",
+          "text": "生徒{せいと}が立{た}つか立{た}たないかのうちに、隣{となり}のおばさんに席{せき}を取{と}られてしまったんだ！",
+          "vi": "Cậu học sinh vừa đứng lên chưa kịp dứt thì bác gái bên cạnh đã chiếm mất ghế!",
+          "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+        },
+        {
+          "who": "はな",
+          "text": "あらら、おばさんたちが楽{たの}しげにおしゃべりする横{よこ}で、くやしいやらうらやましいやらですね。",
+          "vi": "Ôi chao, đứng cạnh các bác nói chuyện vui vẻ chắc anh vừa tiếc vừa ghen tị nhỉ.",
+          "sprite": "cast/hana/hana_casual/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "ふふ、乗客{じょうきゃく}が降{お}りたかと思{おも}うとすぐ次{つぎ}の人{ひと}が乗{の}る、第{だい}10課{か}後半{こうはん}の場面{ばめん}ですね！",
+          "vi": "Hihi, khách vừa xuống thoắt cái người sau đã lên, đúng là ngữ cảnh nửa sau Bài 10!",
+          "sprite": "izumi-vn/izumi_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "今日{きょう}は96番{ばん}から99番{ばん}までの4つの文法{ぶんぽう}を、3つの場面{ばめん}ずつ楽しく学{まな}びましょう！",
+          "vi": "Hôm nay ta cùng học 4 mẫu ngữ pháp từ 96 đến 99 qua 3 tình huống mỗi mẫu nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_happy.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+      "board": {
+        "title": "Mở bài: 満員電車 (2) — Xe điện đầy khách",
+        "kaiwa": [
+          {
+            "who": "ふみ",
+            "text": "生徒{せいと}が立{た}つ[[か]]立{た}たない[[かのうちに]]、隣{となり}のおばさんに席{せき}を取{と}られたんだ！",
+            "vi": "Học sinh vừa đứng dậy chưa kịp dứt thì bác gái bên cạnh đã chiếm mất ghế!",
+            "atLine": 0
+          },
+          {
+            "who": "はな",
+            "text": "おばさんたちが楽{たの}し[[げ]]におしゃべりする横{よこ}で、くやしい[[やら]]うらやましい[[やら]]ですね。",
+            "vi": "Đứng cạnh các bác nói chuyện vui vẻ chắc anh vừa tiếc vừa ghen tị nhỉ.",
+            "atLine": 1
+          },
+          {
+            "who": "いずみ先生",
+            "text": "乗客{じょうきゃく}が降{お}りた[[かと思{おも}うと]]すぐ次{つぎ}の人{ひと}が乗{の}る、第{だい}10課{か}後半{こうはん}です！",
+            "vi": "Khách vừa xuống thoắt cái người sau đã lên, đúng ngữ cảnh nửa sau Bài 10!",
+            "atLine": 2
+          },
+          {
+            "who": "いずみ先生",
+            "text": "96番{ばん}〜99番{ばん}の4つの文法{ぶんぽう}を3つの場面{ばめん}ずつ学{まな}びましょう！",
+            "vi": "Cùng học 4 mẫu 96〜99 qua 3 tình huống thực tế mỗi mẫu nhé!",
+            "atLine": 3
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "badge_aha",
+      "overlay": {
+        "kind": "cinema_letterbox"
+      },
+      "sfx": [
+        {
+          "kind": "whoosh"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u03"
+        },
+        {
+          "kind": "pop",
+          "at_s": 15.067,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 15.067,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "kaiwa_window",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 431.3,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "max_visible": 2
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 6,
+      "until_cue": 8,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "まず96番{ばん}、「～か～ないかのうちに」です。「前{まえ}の動作{どうさ}が終{お}わるのとほぼ同時{どうじ}に」を表{あらわ}します。",
+          "vi": "Đầu tiên là mẫu 96: ～か～ないかのうちに. Diễn tả việc sau xảy ra gần như đồng thời.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "まだ完全{かんぜん}に終{お}わっていないくらい短{みじか}い時間{じかん}のうちに、すぐ次{つぎ}のことが起{お}きる時{とき}に使{つか}います。",
+          "vi": "Dùng khi hành động trước chưa kịp dứt hẳn thì việc tiếp theo đã lập tức diễn ra.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "接続{せつぞく}は同{おな}じ動詞{どうし}の「辞書形{じしょけい}・タ形{けい}＋か＋ナイ形{けい}＋かのうちに」を繰{く}り返{かえ}す形{かたち}です。",
+          "vi": "Cách nối là lặp lại cùng một động từ theo dạng V-る hoặc V-た + か + V-ない + かのうちに.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "board": {
+        "template": "grammar",
+        "title": "Mẫu 96: 「～か～ないかのうちに」",
+        "parts": [
+          {
+            "text": "V-る / V-た",
+            "label": "Khẳng định",
+            "tone": "pink"
+          },
+          {
+            "text": "か ＋ V-ない",
+            "label": "Cùng 1 động từ",
+            "tone": "sky"
+          },
+          {
+            "text": "かのうちに",
+            "label": "Vừa mới ~ thì đã ~",
+            "tone": "sun"
+          }
+        ],
+        "join": "+",
+        "result": {
+          "text": "ほ",
+          "label": "ぼ"
+        },
+        "note": "Lặp lại cùng 1 động từ ở dạng khẳng định và phủ định; hành động trước chưa kịp dứt hẳn."
+      },
+      "accent": "badge_sparkle",
+      "overlay": {
+        "kind": "god_ray",
+        "opacity": 0.28
+      },
+      "accent_at": 0.0,
+      "accent_duration": 2.0,
+      "sfx": [
+        {
+          "kind": "pop",
+          "at_s": 0.0,
+          "source": "auto_enrich"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u07"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_board",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 480.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 9,
+      "until_cue": 12,
+      "background": "scenes/background/bg_train_interior.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}1、満員電車{まんいんでんしゃ}での席取{せきと}り合戦{がっせん}と、コンサート会場{かいじょう}の例{れい}を見{み}てみましょう。",
+          "vi": "Tình huống 1: Cùng xem ví dụ về cuộc chiến giành ghế trên tàu và buổi hòa nhạc.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "終点{しゅうてん}に着{つ}くまで眠{ねむ}っていた高校生{こうこうせい}が、席{せき}を立{た}つか立{た}たないかのうちに横{よこ}から座{すわ}られた。",
+          "vi": "Học sinh ngủ tới ga cuối vừa đứng dậy chưa kịp dứt thì người bên cạnh đã ngồi vào.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "早朝{そうちょう}から徹夜{てつや}シートに並{なら}んだ人{ひと}たちは、ドアが開{あ}くか開{あ}かないかのうちにどっと流{なが}れ込{こ}んだ。",
+          "vi": "Những người xếp hàng xuyên đêm từ sớm, cửa vừa hé mở đã ùa vào trong hội trường.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+          "danmaku": [
+            {
+              "word": "徹夜{てつや}",
+              "meaning": "Thức trắng đêm",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "ホームにいる乗客{じょうきゃく}が全員{ぜんいん}乗{の}り終{お}わるか終{お}わらないかのうちに、ドアが閉{し}まり始{はじ}めた。",
+          "vi": "Hành khách trên sân ga vừa bước lên chưa kịp xong hết thì cửa tàu đã bắt đầu đóng.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "board": {
+        "style": "chalkboard",
+        "title": "Mẫu 96 — TH1: Giành ghế & Xếp hàng",
+        "formula": "V-る / V-た ＋ か ＋ V-ない ＋ かのうちに",
+        "rows": [
+          {
+            "jp": "高校生{こうこうせい}が席{せき}を立{た}つ[[か]]立{た}たない[[かのうちに]]座{すわ}られた。",
+            "to": "Vừa đứng dậy chưa kịp dứt đã bị ngồi mất.",
+            "atLine": 1
+          },
+          {
+            "jp": "全員{ぜんいん}乗{の}り終{お}わる[[か]]終{お}わらない[[かのうちに]]閉{し}まった。",
+            "to": "Vừa lên tàu xong chưa kịp dứt thì cửa đóng.",
+            "atLine": 3
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "underline_draw",
+      "overlay": {
+        "kind": "camera_viewfinder",
+        "label": "REC ●"
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u10"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 0.25,
+          "source": "auto_enrich",
+          "utterance_id": "u10",
+          "duration_s": 1.4
+        },
+        {
+          "kind": "pop",
+          "at_s": 7.265,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 7.265,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "chalkboard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 267.6,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 13,
+      "until_cue": 17,
+      "background": "scenes/background/bg_izakaya_cozy.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}2、大好物{だいこうぶつ}の料理{りょうり}と9時{じ}のチャイムについての二人{ふたり}の会話{かいわ}です。",
+          "vi": "Tình huống 2: Hội thoại về món ăn khoái khẩu và tiếng chuông lúc 9 giờ.",
+          "sprite": "izumi-vn/izumi_casual/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "きのうの懇親会{こんしんかい}、料理{りょうり}のから揚{あ}げを見{み}ていたらあっという間{ま}になくなったよ！",
+          "vi": "Tiệc giao lưu hôm qua, anh vừa nhìn đĩa gà rán mà chớp mắt đã hết sạch sành sanh!",
+          "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+        },
+        {
+          "who": "はな",
+          "text": "みんなお腹{なか}が空{す}いていて、お皿{さら}に盛{も}られるか盛{も}られないかのうちに手{て}を伸{の}ばしていましたね。",
+          "vi": "Mọi người đang đói nên gà vừa bày ra đĩa chưa kịp xong là đã vươn tay gắp ngay.",
+          "sprite": "cast/hana/hana_casual/O01_neutral.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "しかも部長{ぶちょう}、9時{じ}になるかならないかのうちに、サッと帰{かえ}り支度{じたく}を始{はじ}めたよね。",
+          "vi": "Hơn nữa trưởng phòng vừa điểm 9 giờ chưa kịp dứt chuông đã thu dọn ra về ngay nhỉ.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+          "danmaku": [
+            {
+              "word": "帰{かえ}り支度{じたく}",
+              "meaning": "Sửa soạn ra về",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "はな",
+          "text": "はい、「終{お}わるか終{お}わらないかのうちに」のスピード感{かん}、すごく臨場感{りんじょうかん}があります！",
+          "vi": "Vâng, cảm giác tốc độ tức thì của mẫu 終わるか終わらないかのうちに thật sự rất sống động!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+      "board": {
+        "title": "Mẫu 96 — TH2: Đĩa gà rán & Đúng 9 giờ về",
+        "kaiwa": [
+          {
+            "who": "ふみ",
+            "text": "懇親会{こんしんかい}のから揚{あ}げ、あっという間{ま}になくなったよ！",
+            "vi": "Đĩa gà rán ở tiệc giao lưu hôm qua chớp mắt đã hết sạch!",
+            "atLine": 1
+          },
+          {
+            "who": "はな",
+            "text": "お皿{さら}に盛{も}られる[[か]]盛{も}られない[[かのうちに]]手{て}を伸{の}ばしていましたね。",
+            "vi": "Gà vừa bày ra đĩa chưa kịp xong là mọi người đã vươn tay gắp ngay.",
+            "atLine": 2
+          },
+          {
+            "who": "ふみ",
+            "text": "部長{ぶちょう}も9時{じ}になる[[か]]ならない[[かのうちに]]、帰{かえ}り支度{じたく}を始{はじ}めたよね。",
+            "vi": "Trưởng phòng vừa điểm 9 giờ chưa kịp dứt chuông đã thu dọn ra về ngay.",
+            "atLine": 3
+          },
+          {
+            "who": "はな",
+            "text": "「終{お}わるか終{お}わらないかのうちに」のスピード感{かん}がすごいですね！",
+            "vi": "Cảm giác tốc độ tức thì của mẫu này thật sự rất sống động!",
+            "atLine": 4
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "badge_exclaim",
+      "overlay": {
+        "kind": "washi_paper",
+        "opacity": 0.32
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u14"
+        },
+        {
+          "kind": "pop",
+          "at_s": 13.724,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 13.724,
+      "accent_duration": 2.2,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "kaiwa_window",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 390,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "max_visible": 2
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 18,
+      "until_cue": 21,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}3、試験{しけん}での見分{みわ}け方{かた}と注意点{ちゅういてん}を整理{せいり}しましょう！",
+          "vi": "Tình huống 3: Hãy cùng hệ thống lại cách nhận diện và lưu ý khi làm bài thi nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "前後{ぜんご}には必{かなら}ず「立{た}つか立{た}たないか」「開{あ}いたか開{あ}かないか」のように同{おな}じ動詞{どうし}が入{はい}ります。",
+          "vi": "Trước và sau chữ か bắt buộc phải lặp lại cùng một động từ như 立つか立たないか.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "そして後{うし}ろの文{ぶん}は「すでに起{お}きた事実{じじつ}」なので、意志{いし}や命令{めいれい}・依頼{いらい}は来{き}ません。",
+          "vi": "Mệnh đề sau luôn là sự việc đã diễn ra trên thực tế, không dùng câu mệnh lệnh.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "「同{おな}じ動詞{どうし}の肯定{こうてい}と否定{ひてい}＋かのうちに」という形{かたち}をしっかり覚{おぼ}えておきます！",
+          "vi": "Em sẽ nhớ kỹ cấu trúc khẳng định và phủ định của cùng một động từ cộng かのうちに!",
+          "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "board": {
+        "template": "compare",
+        "title": "Mẫu 96 — Quy tắc nhận diện khi thi JLPT N2",
+        "left": {
+          "title": "Cấu trúc ĐÚNG (Bắt buộc)",
+          "items": [
+            "Lặp lại CÙNG 1 động từ: 「立{た}つか立{た}たないかのうちに」",
+            "Vế trước: V-る hoặc V-た",
+            "Vế sau: sự việc đã xảy ra"
+          ],
+          "tone": "sky"
+        },
+        "right": {
+          "title": "Bẫy sai thường gặp",
+          "items": [
+            "Ghép 2 động từ khác nhau ở 2 vế",
+            "Dùng ý chí, mệnh lệnh (～てください) ở vế sau",
+            "Mẹo: Khẳng định + か + Phủ định + かのうちに"
+          ],
+          "tone": "sun"
+        }
+      },
+      "accent": "stamp_ok",
+      "overlay": {
+        "kind": "grid_notebook",
+        "opacity": 0.32
+      },
+      "accent_at": 0.0,
+      "accent_duration": 2.0,
+      "sfx": [
+        {
+          "kind": "pop",
+          "at_s": 0.0,
+          "source": "auto_enrich"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u19"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_board",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 480.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "custom_scene",
+      "kind": "custom_scene",
+      "id": "s07_grammar_97",
+      "lesson_id": "try-n2-96-99",
+      "cue": 22,
+      "until_cue": 25,
+      "custom_component": "GrammarBlueprintCard",
+      "custom_props": {
+        "patternIndex": 2,
+        "patternTotal": 4,
+        "title": "Mẫu 97: 「～げ」",
+        "patternBadge": "97 / N2",
+        "slots": [
+          {
+            "text": "A-い / A-な (bỏ い・な)",
+            "label": "Gốc tính từ",
+            "tone": "pink"
+          },
+          {
+            "text": "V-ます (một số ĐT)",
+            "label": "言いた・あり...",
+            "tone": "mint"
+          },
+          {
+            "text": "げ（な・に）",
+            "label": "Trông có vẻ ~",
+            "tone": "sun"
+          }
+        ],
+        "join": "+",
+        "resultText": "ナ形容詞{けいようし}と同{おな}じ",
+        "resultLabel": "Chia như tính từ đuôi ナ",
+        "note": "Diễn tả cảm xúc, thần thái của người khác lộ rõ qua nét mặt, giọng nói hoặc dáng vẻ.",
+        "registerTag": "Miêu tả biểu cảm / Văn viết N2"
+      },
+      "caption_safe": true,
+      "allow_static": false,
+      "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+      "anchor": {
+        "start_utterance": "u23",
+        "end_utterance": "u26",
+        "cue": 22,
+        "until_cue": 25,
+        "start_s": 167.264,
+        "end_s": 197.421,
+        "duration_s": 30.157,
+        "beats": [
+          0.0,
+          8.109,
+          16.237,
+          24.213
+        ]
+      },
+      "overlay": {
+        "kind": "luminous_ribbon"
+      },
+      "accent": "badge_question",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u23"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.8,
+          "source": "auto_enrich"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 26,
+      "until_cue": 30,
+      "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}1、電車内{でんしゃない}やカフェで見{み}かけた人{ひと}の様子{ようす}を描写{びょうしゃ}する会話{かいわ}です。",
+          "vi": "Tình huống 1: Hội thoại miêu tả dáng vẻ của mọi người trên tàu và ở quán cà phê.",
+          "sprite": "izumi-vn/izumi_casual/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "電車{でんしゃ}で僕{ぼく}の席{せき}に座{すわ}った2人{ふたり}のおばさん、すごく楽{たの}しげにおしゃべりしていたよ。",
+          "vi": "Hai bác gái ngồi vào chỗ trước mặt anh trên tàu cứ trò chuyện trông vui vẻ lắm.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "交番{こうばん}の前{まえ}でも、お巡{まわ}りさんが迷子{まいご}の男{おとこ}の子{こ}と優{やさ}しげに話{はなし}をしていましたよ。",
+          "vi": "Trước đồn cảnh sát, chú cảnh sát đang nói chuyện đầy hiền từ với bé trai bị lạc.",
+          "sprite": "cast/hana/hana_casual/O01_neutral.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "そういえば、さっき窓口{まどぐち}にいたお客{きゃく}さん、何{なに}か言{い}いたげな顔{かお}で立{た}っていたね。",
+          "vi": "Mà nhắc mới nhớ, vị khách ở quầy lúc nãy cứ đứng với vẻ mặt như muốn nói điều gì.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "はい、「言{い}いたげ」「意味{いみ}ありげ」のように動詞{どうし}につく形{かたち}もすごく自然{しぜん}ですね！",
+          "vi": "Vâng, những dạng gắn với động từ như 言いたげ hay 意味ありげ nghe cũng rất tự nhiên ạ!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+      "board": {
+        "title": "Mẫu 97 — TH1: Trò chuyện & Vẻ ngập ngừng",
+        "kaiwa": [
+          {
+            "who": "ふみ",
+            "text": "席{せき}に座{すわ}った2人{ふたり}のおばさん、すごく楽{たの}し[[げ]]におしゃべりしていたよ。",
+            "vi": "Hai bác gái ngồi vào chỗ cứ trò chuyện trông vui vẻ lắm.",
+            "atLine": 1
+          },
+          {
+            "who": "はな",
+            "text": "交番{こうばん}の前{まえ}でも、お巡{まわ}りさんが迷子{まいご}と優{やさ}し[[げ]]に話{はなし}をしていましたよ。",
+            "vi": "Trước đồn cảnh sát, chú cảnh sát đang nói chuyện đầy hiền từ với bé bị lạc.",
+            "atLine": 2
+          },
+          {
+            "who": "ふみ",
+            "text": "窓口{まどぐち}のお客{きゃく}さん、何{なに}か言{い}いた[[げ]]な顔{かお}で立{た}っていたね。",
+            "vi": "Vị khách ở quầy lúc nãy cứ đứng với vẻ mặt như muốn nói điều gì.",
+            "atLine": 3
+          },
+          {
+            "who": "はな",
+            "text": "「言{い}いた[[げ]]」「意味{いみ}あり[[げ]]」の形{かたち}もすごく自然{しぜん}ですね！",
+            "vi": "Các dạng gắn với động từ như 「言いたげ」「意味ありげ」 rất tự nhiên ạ!",
+            "atLine": 4
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "badge_heart",
+      "overlay": {
+        "kind": "cinema_letterbox"
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u27"
+        },
+        {
+          "kind": "pop",
+          "at_s": 6.895,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 6.895,
+      "accent_duration": 2.2,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "kaiwa_window",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 410.6,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "max_visible": 2
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 31,
+      "until_cue": 35,
+      "background": "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}2、職場{しょくば}での成功{せいこう}や映画{えいが}のワンシーンを表{あらわ}す4つの文{ぶん}を見{み}ましょう。",
+          "vi": "Tình huống 2: Cùng xem 4 câu miêu tả thành công nơi công sở và cảnh phim điện ảnh.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "プロジェクトメンバーは、誇{ほこ}らしげな表情{ひょうじょう}で実験{じっけん}に成功{せいこう}したことを報告{ほうこく}した。",
+          "vi": "Các thành viên dự án báo cáo việc thí nghiệm thành công với nét mặt đầy tự hào.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "映画{えいが}のラストシーンで、主人公{しゅじんこう}がさびしげにほほえむのが印象的{いんしょうてき}だった。",
+          "vi": "Trong cảnh cuối bộ phim, khoảnh khắc nhân vật chính mỉm cười buồn bã rất ấn tượng.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "また、彼女{かのじょ}は若{わか}いころ、買{か}い物{もの}や旅行{りょこう}に惜{お}しげもなくお金{かね}を使{つか}っていた。",
+          "vi": "Ngoài ra: Hồi trẻ, cô ấy từng tiêu tiền không tiếc tay cho mua sắm và du lịch.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+          "danmaku": [
+            {
+              "word": "惜{お}しげもなく",
+              "meaning": "Không chút tiếc tay",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "そして「彼女{かのじょ}はやっぱり涼{すず}しげなワンピースがいいですね」のように雰囲気{ふんいき}にも使{つか}えます。",
+          "vi": "Và cũng dùng cho trang phục hay bầu không khí như Chiếc váy trông thật mát mẻ.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "board": {
+        "style": "chalkboard",
+        "title": "Mẫu 97 — TH2: Công sở & Cảnh phim điện ảnh",
+        "formula": "A-い / A-な / V-ます ＋ げ（な・に・だ）",
+        "rows": [
+          {
+            "jp": "誇{ほこ}らし[[げ]]な表情{ひょうじょう}で成功{せいこう}を報告{ほうこく}した。",
+            "to": "Báo cáo thành công với nét mặt đầy tự hào.",
+            "atLine": 1
+          },
+          {
+            "jp": "買{か}い物{もの}や旅行{りょこう}に惜{お}し[[げ]]もなくお金{かね}を使{つか}った。",
+            "to": "Tiêu tiền không tiếc tay cho mua sắm, du lịch.",
+            "atLine": 3
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "circle_highlight",
+      "overlay": {
+        "kind": "camera_viewfinder",
+        "label": "REC ●"
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u32"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 0.25,
+          "source": "auto_enrich",
+          "utterance_id": "u32",
+          "duration_s": 1.4
+        },
+        {
+          "kind": "pop",
+          "at_s": 6.609,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 6.609,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "chalkboard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 267.6,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "custom_scene",
+      "kind": "custom_scene",
+      "id": "s10_compare_97_3",
+      "lesson_id": "try-n2-96-99",
+      "cue": 36,
+      "until_cue": 39,
+      "custom_component": "ContextSplitCompare",
+      "custom_props": {
+        "title": "Mẫu 97 — Phân biệt 「～げ」 và 「～ぎみ」",
+        "leftTitle": "「～げ」 (Biểu cảm / Dáng vẻ)",
+        "leftBadge": "NGƯỜI KHÁC",
+        "leftItems": [
+          {
+            "text": "Quan sát nét mặt, thái độ của người khác: 「楽{たの}しげ」「誇{ほこ}らしげ」",
+            "verdict": "ok"
+          },
+          {
+            "text": "Chia như tính từ đuôi ナ: 「～げなN」「～げにV」",
+            "verdict": "ok"
+          },
+          {
+            "text": "Không dùng cho triệu chứng sức khỏe bản thân: ×疲{つか}れげ",
+            "verdict": "ng"
+          }
+        ],
+        "rightTitle": "「～ぎみ」 (Triệu chứng / Xu hướng)",
+        "rightBadge": "SỨC KHỎE / BẢN THÂN",
+        "rightItems": [
+          {
+            "text": "Hơi có triệu chứng / xu hướng: 「疲{つか}れぎみ」「風邪{かぜ}ぎみ」",
+            "verdict": "ok"
+          },
+          {
+            "text": "Dùng được cho chính bản thân người nói (tình trạng cơ thể)",
+            "verdict": "ok"
+          },
+          {
+            "text": "Mẹo nhớ: Cơ thể bản thân → 「ぎみ」 | Nét mặt người khác → 「げ」",
+            "verdict": "info"
+          }
+        ],
+        "takeaway": "Sức khỏe bản thân chọn 「～ぎみ」; biểu cảm/dáng vẻ quan sát từ người khác chọn 「～げ」!"
+      },
+      "caption_safe": true,
+      "allow_static": false,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "anchor": {
+        "start_utterance": "u37",
+        "end_utterance": "u40",
+        "cue": 36,
+        "until_cue": 39,
+        "start_s": 270.098,
+        "end_s": 299.912,
+        "duration_s": 29.814,
+        "beats": [
+          0.0,
+          6.796,
+          14.203,
+          22.801
+        ]
+      },
+      "overlay": {
+        "kind": "grid_notebook",
+        "opacity": 0.32
+      },
+      "accent": "swap_arrows",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u37"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.8,
+          "source": "auto_enrich"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "custom_scene",
+      "kind": "custom_scene",
+      "id": "s11_grammar_98",
+      "lesson_id": "try-n2-96-99",
+      "cue": 40,
+      "until_cue": 43,
+      "custom_component": "GrammarBlueprintCard",
+      "custom_props": {
+        "patternIndex": 3,
+        "patternTotal": 4,
+        "title": "Mẫu 98: 「～やら～やら」",
+        "patternBadge": "98 / N2",
+        "slots": [
+          {
+            "text": "V-る/V-た・A-い・N",
+            "label": "Vế A",
+            "tone": "pink"
+          },
+          {
+            "text": "やら",
+            "label": "Nào là A...",
+            "tone": "sun"
+          },
+          {
+            "text": "… やら",
+            "label": "Nào là B...",
+            "tone": "sky"
+          }
+        ],
+        "join": "+",
+        "resultText": "大変{たいへん}・複雑{ふくざつ}",
+        "resultLabel": "Dồn dập vất vả / cảm xúc đan xen",
+        "note": "Khác với liệt kê 「～や～」 trung tính, 「～やら～やら」 luôn mang sắc thái rối bời hoặc ngổn ngang.",
+        "registerTag": "Cảm thán / Đời sống N2"
+      },
+      "caption_safe": true,
+      "allow_static": false,
+      "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+      "anchor": {
+        "start_utterance": "u41",
+        "end_utterance": "u44",
+        "cue": 40,
+        "until_cue": 43,
+        "start_s": 301.412,
+        "end_s": 331.763,
+        "duration_s": 30.351,
+        "beats": [
+          0.0,
+          8.945,
+          17.299,
+          25.126
+        ]
+      },
+      "overlay": {
+        "kind": "god_ray",
+        "opacity": 0.28
+      },
+      "accent": "badge_sparkle",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u41"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.8,
+          "source": "auto_enrich"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 44,
+      "until_cue": 48,
+      "background": "scenes/background/cozy_japanese_cafe_interior_illu__66a2b50f.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}1、複雑{ふくざつ}な感情{かんじょう}が入{い}り混{ま}じる2つのエピソードを会話{かいわ}で聞{き}きましょう。",
+          "vi": "Tình huống 1: Cùng nghe cuộc trò chuyện về 2 câu chuyện có nhiều cảm xúc đan xen.",
+          "sprite": "izumi-vn/izumi_casual/O01_thinking.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "電車{でんしゃ}で席{せき}を取{と}られて、隣{となり}で笑{わら}うおばさんを見{み}ていたら、くやしいやらうらやましいやらでさ。",
+          "vi": "Bị chiếm mất ghế trên tàu rồi nhìn hai bác cười nói, anh vừa tức lại vừa ghen tị.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "あはは、座{すわ}りたかったんですね！私{わたし}もこの前{まえ}、小学生{しょうがくせい}のころの作文{さくぶん}が新聞{しんぶん}に載{の}ったんです。",
+          "vi": "Haha, anh muốn ngồi chứ gì! Hôm trước bài văn hồi nhỏ của em cũng được đăng báo.",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "へえ、新聞{しんぶん}に載{の}るなんてすごいじゃないか！嬉{うれ}しかったでしょう？",
+          "vi": "Ồ, được đăng lên báo thì tuyệt quá còn gì! Chắc lúc đó em phải vui lắm nhỉ?",
+          "sprite": "cast/fumi/fumi_casual/O01_thinking.png"
+        },
+        {
+          "who": "はな",
+          "text": "それが、幼{おさな}い文章{ぶんしょう}をみんなに読{よ}まれて、うれしいやら恥{はず}かしいやらで顔{かお}が赤{あか}くなりました！",
+          "vi": "Ấy thế mà bài văn ngây ngô bị mọi người đọc nên em vừa mừng vừa xấu hổ đỏ cả mặt!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_thinking.png",
+      "board": {
+        "title": "Mẫu 98 — TH1: Cảm xúc đan xen lẫn lộn",
+        "kaiwa": [
+          {
+            "who": "ふみ",
+            "text": "隣{となり}で笑{わら}うおばさんを見{み}ていたら、くやしい[[やら]]うらやましい[[やら]]でさ。",
+            "vi": "Nhìn hai bác cười nói, anh vừa tức lại vừa ghen tị.",
+            "atLine": 1
+          },
+          {
+            "who": "はな",
+            "text": "私{わたし}も小学生{しょうがくせい}のころの作文{さくぶん}が新聞{しんぶん}に載{の}ったんです。",
+            "vi": "Hôm trước bài văn hồi tiểu học của em cũng được đăng lên báo.",
+            "atLine": 2
+          },
+          {
+            "who": "ふみ",
+            "text": "新聞{しんぶん}に載{の}るなんてすごいじゃないか！嬉{うれ}しかったでしょう？",
+            "vi": "Được đăng báo thì tuyệt quá còn gì! Chắc lúc đó em vui lắm nhỉ?",
+            "atLine": 3
+          },
+          {
+            "who": "はな",
+            "text": "幼{おさな}い文章{ぶんしょう}を読{よ}まれて、うれしい[[やら]]恥{はず}かしい[[やら]]で顔{かお}が赤{あか}くなりました！",
+            "vi": "Bài văn ngây ngô bị mọi người đọc nên em vừa mừng vừa xấu hổ đỏ cả mặt!",
+            "atLine": 4
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "badge_shy",
+      "overlay": {
+        "kind": "washi_paper",
+        "opacity": 0.32
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u45"
+        },
+        {
+          "kind": "pop",
+          "at_s": 31.013,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 31.013,
+      "accent_duration": 2.2,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "kaiwa_window",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 410.6,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "max_visible": 2
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 49,
+      "until_cue": 52,
+      "background": "scenes/background/bg_home_living_room.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}2、出費{しゅっぴ}やトラブルが重{かさ}なってパニックになる3つの文{ぶん}を見{み}ましょう。",
+          "vi": "Tình huống 2: Hãy cùng xem 3 câu diễn tả chi phí và sự cố dồn dập gây rối bời.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "部屋代{へやだい}やら交通費{こうつうひ}やら、日本{にほん}はとにかくお金{かね}がかかる。",
+          "vi": "Nào là tiền thuê phòng, nào là tiền đi lại, ở Nhật Bản quả thực tốn đủ thứ tiền.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "車{くるま}に酔{よ}った息子{むすこ}は、泣{な}くやらわめくやら、手{て}のつけられない状態{じょうたい}だった。",
+          "vi": "Cậu con trai bị say xe vừa khóc vừa la hét ầm ĩ, rơi vào cảnh không sao dỗ nổi.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+          "danmaku": [
+            {
+              "word": "わめく",
+              "meaning": "La hét ầm ĩ",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "新生活{しんせいかつ}の引{ひ}っ越{こ}しやら手続{てつづ}きやらで、今週{こんしゅう}は休{やす}む暇{ひま}もないほど忙{いそが}しい。",
+          "vi": "Nào là chuyển nhà, nào là làm thủ tục mới, tuần này bận đến mức không kịp nghỉ.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "board": {
+        "style": "chalkboard",
+        "title": "Mẫu 98 — TH2: Chi phí & Sự cố dồn dập",
+        "formula": "V-る・V-た / A-い / N ＋ やら ～ やら",
+        "rows": [
+          {
+            "jp": "部屋代{へやだい}[[やら]]交通費{こうつうひ}[[やら]]、日本{にほん}はとにかくお金{かね}がかかる。",
+            "to": "Nào tiền thuê phòng, nào tiền đi lại, ở Nhật quả thực tốn đủ thứ tiền.",
+            "atLine": 1
+          },
+          {
+            "jp": "車{くるま}に酔{よ}った息子{むすこ}は、泣{な}く[[やら]]わめく[[やら]]、手{て}のつけられない状態{じょうたい}だった。",
+            "to": "Cậu con trai say xe vừa khóc vừa la hét ầm ĩ, không sao dỗ nổi.",
+            "atLine": 2
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "underline_draw_blue",
+      "overlay": {
+        "kind": "camera_viewfinder",
+        "label": "REC ●"
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u50"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 0.25,
+          "source": "auto_enrich",
+          "utterance_id": "u50",
+          "duration_s": 1.4
+        },
+        {
+          "kind": "pop",
+          "at_s": 12.238,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 12.238,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "chalkboard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 267.6,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "custom_scene",
+      "kind": "custom_scene",
+      "id": "s14_compare_98_3",
+      "lesson_id": "try-n2-96-99",
+      "cue": 53,
+      "until_cue": 56,
+      "custom_component": "ContextSplitCompare",
+      "custom_props": {
+        "title": "Mẫu 98 — Phân biệt 「～やら～やら」 và 「～たり～たり」",
+        "leftTitle": "「～やら～やら」 (Rối bời / Hỗn độn)",
+        "leftBadge": "CẢM XÚC MẠNH",
+        "leftItems": [
+          {
+            "text": "Đi trực tiếp với N, A-い, V-る/V-た: 「ノロウイルスやらインフルエンザやら」",
+            "verdict": "ok"
+          },
+          {
+            "text": "2 kiểu chính: Vất vả dồn dập (～で大変だ) & Cảm xúc đan xen (複雑な気分)",
+            "verdict": "ok"
+          },
+          {
+            "text": "Không cần 「する」 ở cuối câu như 「～たり～たりする」",
+            "verdict": "info"
+          }
+        ],
+        "rightTitle": "「～たり～たり」 (Liệt kê trung tính)",
+        "rightBadge": "TRUNG TÍNH",
+        "rightItems": [
+          {
+            "text": "Liệt kê hành động/trạng thái bình thường, không nhấn mạnh sự hỗn loạn",
+            "verdict": "ok"
+          },
+          {
+            "text": "Không đi trực tiếp với danh từ trần mà phải chia 「Nだったり」",
+            "verdict": "ng"
+          },
+          {
+            "text": "Khi đề thi có dấu hiệu vất vả, bệnh tật hay hai cảm xúc trái ngược → chọn 「やら」",
+            "verdict": "info"
+          }
+        ],
+        "takeaway": "Gặp nhiều thứ dồn dập gây mệt mỏi hoặc hai cảm xúc đan xen → chọn 「～やら～やら」!"
+      },
+      "caption_safe": true,
+      "allow_static": false,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "anchor": {
+        "start_utterance": "u54",
+        "end_utterance": "u57",
+        "cue": 53,
+        "until_cue": 56,
+        "start_s": 399.318,
+        "end_s": 426.749,
+        "duration_s": 27.431,
+        "beats": [
+          0.0,
+          5.867,
+          13.904,
+          21.639
+        ]
+      },
+      "overlay": {
+        "kind": "grid_notebook",
+        "opacity": 0.32
+      },
+      "accent": "stamp_ok",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u54"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.8,
+          "source": "auto_enrich"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "custom_scene",
+      "kind": "custom_scene",
+      "id": "s15_grammar_99",
+      "lesson_id": "try-n2-96-99",
+      "cue": 57,
+      "until_cue": 60,
+      "custom_component": "GrammarBlueprintCard",
+      "custom_props": {
+        "patternIndex": 4,
+        "patternTotal": 4,
+        "title": "Mẫu 99 ★ ★ ★: 「～かと思うと／～かと思ったら」",
+        "patternBadge": "99 / N2",
+        "slots": [
+          {
+            "text": "V-た (Bắt buộc)",
+            "label": "Thể quá khứ",
+            "tone": "pink"
+          },
+          {
+            "text": "かと思{おも}うと",
+            "label": "Vừa mới nghĩ là ~",
+            "tone": "sun"
+          },
+          {
+            "text": "かと思{おも}ったら",
+            "label": "Thoắt cái đã ~",
+            "tone": "sky"
+          }
+        ],
+        "join": "+",
+        "resultText": "予想外{よそうがい}の素早{すばや}い変化{へんか}",
+        "resultLabel": "Biến chuyển bất ngờ chớp mắt",
+        "note": "Hàm chứa cảm giác ngạc nhiên của người nói trước thay đổi diễn ra cực nhanh nối tiếp ngay sau.",
+        "registerTag": "Trọng tâm 3 sao JLPT N2"
+      },
+      "caption_safe": true,
+      "allow_static": false,
+      "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+      "anchor": {
+        "start_utterance": "u58",
+        "end_utterance": "u61",
+        "cue": 57,
+        "until_cue": 60,
+        "start_s": 428.249,
+        "end_s": 457.29,
+        "duration_s": 29.041,
+        "beats": [
+          0.0,
+          7.36,
+          14.511,
+          22.58
+        ]
+      },
+      "overlay": {
+        "kind": "luminous_ribbon"
+      },
+      "accent": "badge_sparkle",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u58"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.8,
+          "source": "auto_enrich"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 61,
+      "until_cue": 65,
+      "background": "scenes/background/rainy_japanese_street_illustration_45b6d544.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}1、満員電車{まんいんでんしゃ}や自然界{しぜんかい}で一瞬{いっしゅん}のうちに場面{ばめん}が変{か}わる4つの例{れい}です。",
+          "vi": "Tình huống 1: 4 ví dụ khi khung cảnh trên tàu hoặc thiên nhiên thay đổi chớp mắt.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "駅{えき}に着{つ}いて乗客{じょうきゃく}が降{お}りたかと思{おも}うと、同{おな}じくらい大勢{おおぜい}の乗客{じょうきゃく}が乗{の}ってくる。",
+          "vi": "Tàu tới ga, vừa nghĩ khách đã xuống bớt thì một lượng khách đông y hệt lại ùa lên.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "海面{かいめん}を飛{と}んでいた鳥{とり}は急{きゅう}に海{うみ}に潜{もぐ}ったかと思{おも}うと、魚{さかな}を口{くち}にくわえて出{で}てきた。",
+          "vi": "Con chim đang bay trên biển vừa lao xuống nước thì thoắt cái đã ngậm cá bay lên.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+          "danmaku": [
+            {
+              "word": "潜{もぐ}る",
+              "meaning": "Lặn sâu xuống nước",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "空{そら}が光{ひか}ったかと思{おも}ったら、部屋{へや}の窓{まど}がビリビリと揺{ゆ}れるほど大{おお}きな雷{かみなり}が落{お}ちた。",
+          "vi": "Bầu trời vừa lóe sáng một cái thì tiếng sấm nổ vang làm rung cả cửa sổ căn phòng.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "また、広場{ひろば}で突然{とつぜん}音楽{おんがく}が流{なが}れ出{だ}したかと思{おも}うと、若者{わかもの}たちが一斉{いっせい}に踊{おど}り始{はじ}めた。",
+          "vi": "Ngoài ra: Ở quảng trường nhạc vừa vang lên thì các bạn trẻ đã đồng loạt nhảy múa.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "board": {
+        "style": "chalkboard",
+        "title": "Mẫu 99 — TH1: Thay đổi chớp mắt trên tàu & tự nhiên",
+        "formula": "V-た ＋ かと思うと ／ かと思ったら",
+        "rows": [
+          {
+            "jp": "鳥{とり}は急{きゅう}に海{うみ}に潜{もぐ}った[[かと思{おも}うと]]、魚{さかな}をくわえて出{で}てきた。",
+            "to": "Con chim vừa lao xuống biển thoắt cái đã ngậm cá bay lên.",
+            "atLine": 2
+          },
+          {
+            "jp": "空{そら}が光{ひか}った[[かと思{おも}ったら]]、窓{まど}が揺{ゆ}れるほど大{おお}きな雷{かみなり}が落{お}ちた。",
+            "to": "Trời vừa lóe sáng một cái thì tiếng sấm nổ vang rung cả cửa sổ.",
+            "atLine": 3
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "circle_highlight_blue",
+      "overlay": {
+        "kind": "camera_viewfinder",
+        "label": "REC ●"
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u62"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 0.25,
+          "source": "auto_enrich",
+          "utterance_id": "u62",
+          "duration_s": 1.4
+        },
+        {
+          "kind": "pop",
+          "at_s": 13.897,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 13.897,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "chalkboard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 324.3,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 66,
+      "until_cue": 70,
+      "background": "scenes/background/modern_japanese_office_interior___072c8801.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}2、忙{いそが}しい先輩{せんぱい}や元気{げんき}な男{おとこ}の子{こ}についての二人{ふたり}の会話{かいわ}です。",
+          "vi": "Tình huống 2: Hội thoại kể về người tiền bối bận rộn và cậu bé hiếu động.",
+          "sprite": "izumi-vn/izumi_casual/O01_happy.png"
+        },
+        {
+          "who": "はな",
+          "text": "林{はやし}さん、先週{せんしゅう}ようやく中国{ちゅうごく}出張{しゅっちょう}から帰国{きこく}したかと思{おも}ったら、今週{こんしゅう}はタイへ飛{と}んだそうですよ。",
+          "vi": "Anh Hayashi tuần trước vừa đi Trung Quốc về thì tuần này nghe nói đã bay đi Thái.",
+          "sprite": "cast/hana/hana_casual/O01_neutral.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "ええっ、本当{ほんとう}に忙{いそが}しい人{ひと}だね！うちでもこの間{あいだ}、甥{おい}っ子{こ}が遊{あそ}びに来{き}たんだけどさ。",
+          "vi": "Hả, đúng là người bận rộn thật! Hôm trước ở nhà anh, cậu cháu trai cũng sang chơi.",
+          "sprite": "cast/fumi/fumi_casual/O01_surprised.png"
+        },
+        {
+          "who": "はな",
+          "text": "かわいいでしょうね！どんな様子{ようす}だったんですか？",
+          "vi": "Chắc là đáng yêu lắm nhỉ! Cậu bé ở nhà anh thế nào hả anh?",
+          "sprite": "cast/hana/hana_casual/O01_thinking.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "夕食{ゆうしょく}を食べて「ごちそうさま」と言{い}ったかと思{おも}うと、すぐ部屋{へや}へ走{はし}って勉強{べんきょう}を始{はじ}めたよ！",
+          "vi": "Vừa ăn tối xong và nói cảm ơn bữa ăn là cậu bé chạy biến vào phòng học bài ngay!",
+          "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+      "board": {
+        "title": "Mẫu 99 — TH2: Tiền bối bận rộn & Cậu cháu hiếu động",
+        "kaiwa": [
+          {
+            "who": "はな",
+            "text": "林{はやし}さん、中国{ちゅうごく}出張{しゅっちょう}から帰国{きこく}した[[かと思{おも}ったら]]、今週{こんしゅう}はタイへ飛{と}んだそうですよ。",
+            "vi": "Anh Hayashi tuần trước vừa từ Trung Quốc về thì tuần này đã bay sang Thái.",
+            "atLine": 1
+          },
+          {
+            "who": "ふみ",
+            "text": "本当{ほんとう}に忙{いそが}しい人{ひと}だね！うちでも甥{おい}っ子{こ}が遊{あそ}びに来{き}たんだけどさ。",
+            "vi": "Đúng là người bận rộn thật! Hôm trước cậu cháu trai anh cũng sang chơi.",
+            "atLine": 2
+          },
+          {
+            "who": "はな",
+            "text": "かわいいでしょうね！どんな様子{ようす}だったんですか？",
+            "vi": "Chắc đáng yêu lắm nhỉ! Cậu bé thế nào hả anh?",
+            "atLine": 3
+          },
+          {
+            "who": "ふみ",
+            "text": "「ごちそうさま」と言{い}った[[かと思{おも}うと]]、すぐ部屋{へや}へ走{はし}って勉強{べんきょう}を始{はじ}めたよ！",
+            "vi": "Vừa ăn tối xong nói cảm ơn là chạy biến vào phòng học bài ngay!",
+            "atLine": 4
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "badge_aha",
+      "overlay": {
+        "kind": "cinema_letterbox"
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u67"
+        },
+        {
+          "kind": "pop",
+          "at_s": 7.598,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 7.598,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "kaiwa_window",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 410.6,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "max_visible": 2
+      }
+    },
+    {
+      "template": "custom_scene",
+      "kind": "custom_scene",
+      "id": "s18_compare_99_3",
+      "lesson_id": "try-n2-96-99",
+      "cue": 71,
+      "until_cue": 74,
+      "custom_component": "ContextSplitCompare",
+      "custom_props": {
+        "title": "Mẫu 99 — 2 Quy tắc vàng tuyệt đối không được nhầm",
+        "leftTitle": "Quy tắc 1 & 2 (Bắt buộc)",
+        "leftBadge": "CHUẨN N2",
+        "leftItems": [
+          {
+            "text": "Phía trước BẮT BUỘC dùng thể quá khứ 「V-た」 (không dùng V-る)",
+            "verdict": "ok"
+          },
+          {
+            "text": "Dùng khi quan sát hành động người khác hoặc hiện tượng tự nhiên",
+            "verdict": "ok"
+          },
+          {
+            "text": "Công thức: 「V-た ＋ かと思{おも}ったら ＋ 予想外{よそうがい}の素早{すばや}い変化{へんか}」",
+            "verdict": "info"
+          }
+        ],
+        "rightTitle": "Lỗi sai hay dính bẫy đề thi",
+        "rightBadge": "CẤM DÙNG",
+        "rightItems": [
+          {
+            "text": "Chia động từ thể từ điển V-る trước 「かと思{おも}うと」",
+            "verdict": "ng"
+          },
+          {
+            "text": "Dùng cho hành động có chủ ý của chính bản thân người nói",
+            "verdict": "ng"
+          },
+          {
+            "text": "Đề có 「V-る」 lặp phủ định → Mẫu 96 | Chỉ có 「V-た」 → Mẫu 99",
+            "verdict": "info"
+          }
+        ],
+        "takeaway": "Luôn dùng 「V-た」 ở phía trước và chỉ dùng cho hiện tượng tự nhiên hoặc hành động người khác!"
+      },
+      "caption_safe": true,
+      "allow_static": false,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "anchor": {
+        "start_utterance": "u72",
+        "end_utterance": "u75",
+        "cue": 71,
+        "until_cue": 74,
+        "start_s": 534.235,
+        "end_s": 564.623,
+        "duration_s": 30.388,
+        "beats": [
+          0.0,
+          6.878,
+          13.641,
+          22.762
+        ]
+      },
+      "overlay": {
+        "kind": "grid_notebook",
+        "opacity": 0.32
+      },
+      "accent": "swap_arrows",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u72"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.8,
+          "source": "auto_enrich"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 75,
+      "until_cue": 75,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "それでは、今日{きょう}学{まな}んだ96番{ばん}から99番{ばん}までの4つを全部{ぜんぶ}使{つか}った10回{かい}の会話{かいわ}を聞{き}きましょう！",
+          "vi": "Bây giờ, cùng nghe đoạn hội thoại 10 lượt dùng toàn bộ 4 mẫu từ 96 đến 99 nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_cheer.png",
+          "bubble": {
+            "word": "総合会話{そうごうかいわ}（10ターン）",
+            "meaning": "Cùng nghe hội thoại 10 lượt lồng trọn 4 mẫu 96〜99 nhé!"
+          }
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_cheer.png",
+      "overlay": {
+        "kind": "line_badge",
+        "label": "文法",
+        "color": "#D63329"
+      },
+      "sfx": [
+        {
+          "kind": "whoosh"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u76"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "dialogue",
+      "cue": 76,
+      "until_cue": 85,
+      "lines": [
+        {
+          "who": "はな",
+          "text": "ふみ先輩{せんぱい}、今朝{けさ}も急行電車{きゅうこうでんしゃ}の高校生{こうこうせい}の席{せき}、狙{ねら}ってみたんですか？",
+          "vi": "Anh Fumi ơi, sáng nay anh có canh chỗ ngồi của học sinh cấp ba trên tàu nữa không?",
+          "cue": 76
+        },
+        {
+          "who": "ふみ",
+          "text": "うん！でも電車{でんしゃ}が駅{えき}に着{つ}くか着{つ}かないかのうちに、ホームの乗客{じょうきゃく}が一気{いっき}に押{お}し寄{よ}せてね。",
+          "vi": "Có chứ! Nhưng tàu vừa chạm bến chưa kịp dừng hẳn thì khách trên sân ga đã ùa vào.",
+          "cue": 77
+        },
+        {
+          "who": "はな",
+          "text": "わあ、乗客{じょうきゃく}が降{お}りたかと思{おも}うと、すぐ次{つぎ}の波{なみ}が来{く}るのが満員電車{まんいんでんしゃ}ですもんね。",
+          "vi": "Chà, khách vừa xuống thoắt cái đợt sau đã ùa lên đúng là đặc sản tàu giờ cao điểm.",
+          "cue": 78
+        },
+        {
+          "who": "ふみ",
+          "text": "しかも前{まえ}の生徒{せいと}が立{た}つか立{た}たないかのうちに、また隣{となり}の人{ひと}にサッと座{すわ}られたよ。",
+          "vi": "Hơn nữa cậu học sinh vừa nhổm dậy chưa kịp dứt thì người bên cạnh lại ngồi mất.",
+          "cue": 79
+        },
+        {
+          "who": "はな",
+          "text": "あらら、座{すわ}れた人{ひと}はスマホを見{み}ながらすごく楽{たの}しげに笑{わら}っていたんじゃないですか？",
+          "vi": "Ôi chao, chắc người giành được ghế lại vừa xem điện thoại vừa cười đầy thích thú!",
+          "cue": 80
+        },
+        {
+          "who": "ふみ",
+          "text": "そうそう！それを見{み}ていたら、くやしいやらうらやましいやらでため息{いき}が出{で}ちゃったよ。",
+          "vi": "Đúng thế luôn! Nhìn cảnh đó làm anh vừa tiếc vừa ghen tị đến mức phải thở dài.",
+          "cue": 81
+        },
+        {
+          "who": "はな",
+          "text": "でも先輩{せんぱい}、きのうから電話{でんわ}やらメールやらの対応{たいおう}でずっと忙{いそが}しそうでしたね。",
+          "vi": "Mà anh ơi, từ hôm qua anh đã bận suốt nào là nghe điện thoại nào là gửi email.",
+          "cue": 82
+        },
+        {
+          "who": "ふみ",
+          "text": "うん、大{おお}きな企画{きかく}が終{お}わったかと思{おも}ったら、すぐ次{つぎ}のプロジェクトが始{はじ}まってね。",
+          "vi": "Ừ, dự án lớn vừa mới kết thúc một cái là thoắt cái dự án tiếp theo đã khởi động.",
+          "cue": 83
+        },
+        {
+          "who": "はな",
+          "text": "それでも会議{かいぎ}では誇{ほこ}らしげに企画{きかく}を発表{はっぴょう}していて、すごくかっこよかったですよ！",
+          "vi": "Vậy mà trong cuộc họp anh vẫn thuyết trình với vẻ mặt đầy tự hào, ngầu lắm đấy ạ!",
+          "cue": 84
+        },
+        {
+          "who": "ふみ",
+          "text": "ありがとう！はなちゃんに褒{ほ}められると、うれしいやら照{て}れくさいやらで元気{げんき}が出{で}るよ！",
+          "vi": "Cảm ơn em! Được Hana khen làm anh vừa vui vừa ngại nhưng có thêm bao tinh thần!",
+          "cue": 85
+        }
+      ],
+      "layout": "bubbles",
+      "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+      "title": "Hội thoại tổng hợp: Chuyện tàu sáng & Dự án mới",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u77"
+        }
+      ],
+      "layout_meta": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 86,
+      "until_cue": 86,
+      "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "さあ、教科書{きょうかしょ}156ページのチェック問題{もんだい}をベースにしたN2クイズを4問{よんもん}解{と}きましょう！",
+          "vi": "Nào, cùng giải 4 câu trắc nghiệm N2 dựa trên phần Check trang 156 sách giáo khoa!",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+          "bubble": {
+            "word": "N2チェック問題{もんだい}（4問{よんもん}）",
+            "meaning": "Giải nhanh 4 câu trắc nghiệm chuẩn JLPT N2 trang 156!"
+          }
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "overlay": {
+        "kind": "next_stop_hud",
+        "label": "Next lesson",
+        "opacity": 0.96
+      },
+      "sfx": [
+        {
+          "kind": "whoosh"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u87"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "custom_scene",
+      "kind": "custom_scene",
+      "id": "s22_quiz_1",
+      "lesson_id": "try-n2-96-99",
+      "cue": 87,
+      "until_cue": 88,
+      "custom_component": "QuizChallengeCard",
+      "custom_props": {
+        "questionIndex": 1,
+        "questionTotal": 4,
+        "title": "Trắc nghiệm JLPT N2 (Check tr.156)",
+        "question": "今度{こんど}の冬{ふゆ}はノロウイルス（　）インフルエンザ（　）で、欠席者{けっせきしゃ}が多{おお}かった。",
+        "options": [
+          "たり・たり",
+          "やら・やら",
+          "か・か",
+          "げ・げ"
+        ],
+        "answer": 1,
+        "explain": "Nhiều dịch bệnh dồn dập cùng lúc gây vất vả (đi trực tiếp với danh từ): dùng 「やら・やら」."
+      },
+      "caption_safe": true,
+      "allow_static": false,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "anchor": {
+        "start_utterance": "u88",
+        "end_utterance": "u89",
+        "cue": 87,
+        "until_cue": 88,
+        "start_s": 659.747,
+        "end_s": 679.061,
+        "duration_s": 19.314,
+        "beats": [
+          0.0,
+          12.049
+        ]
+      },
+      "overlay": {
+        "kind": "grid_notebook",
+        "opacity": 0.32
+      },
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u88"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "custom_scene",
+      "kind": "custom_scene",
+      "id": "s22_quiz_2",
+      "lesson_id": "try-n2-96-99",
+      "cue": 89,
+      "until_cue": 90,
+      "custom_component": "QuizChallengeCard",
+      "custom_props": {
+        "questionIndex": 2,
+        "questionTotal": 4,
+        "title": "Trắc nghiệm JLPT N2 (Check tr.156)",
+        "question": "タイ工場{こうじょう}が注文{ちゅうもん}を受{う}けた（　）、今度{こんど}はベトナム工場{こうじょう}と注文{ちゅうもん}が相次{あいつ}いだ。",
+        "options": [
+          "かのうちに",
+          "げに",
+          "かと思{おも}ったら",
+          "やら"
+        ],
+        "answer": 2,
+        "explain": "Đi sau V-た diễn tả đơn hàng liên tiếp đổ về nhanh bất ngờ: dùng 「かと思ったら」."
+      },
+      "caption_safe": true,
+      "allow_static": false,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "anchor": {
+        "start_utterance": "u90",
+        "end_utterance": "u91",
+        "cue": 89,
+        "until_cue": 90,
+        "start_s": 680.361,
+        "end_s": 699.861,
+        "duration_s": 19.5,
+        "beats": [
+          0.0,
+          12.404
+        ]
+      },
+      "overlay": {
+        "kind": "grid_notebook",
+        "opacity": 0.32
+      },
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u90"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "custom_scene",
+      "kind": "custom_scene",
+      "id": "s22_quiz_3",
+      "lesson_id": "try-n2-96-99",
+      "cue": 91,
+      "until_cue": 92,
+      "custom_component": "QuizChallengeCard",
+      "custom_props": {
+        "questionIndex": 3,
+        "questionTotal": 4,
+        "title": "Trắc nghiệm JLPT N2 (Check tr.156)",
+        "question": "電話{でんわ}の向{む}こうの彼女{かのじょ}の声{こえ}がなんだか悲{かな}し（　）だ。何{なに}かあったのだろうか。",
+        "options": [
+          "げ",
+          "ぎみ",
+          "やら",
+          "か"
+        ],
+        "answer": 0,
+        "explain": "Cảm nhận vẻ buồn bã của người khác qua giọng nói (bỏ い của 悲しい): dùng 「悲しげだ」."
+      },
+      "caption_safe": true,
+      "allow_static": false,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "anchor": {
+        "start_utterance": "u92",
+        "end_utterance": "u93",
+        "cue": 91,
+        "until_cue": 92,
+        "start_s": 701.161,
+        "end_s": 720.701,
+        "duration_s": 19.54,
+        "beats": [
+          0.0,
+          12.688
+        ]
+      },
+      "overlay": {
+        "kind": "grid_notebook",
+        "opacity": 0.32
+      },
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u92"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "practice",
+      "cue": 93,
+      "until_cue": 94,
+      "title": "Trắc nghiệm JLPT N2 (Check tr.156)",
+      "question": "乗客{じょうきゃく}が全員{ぜんいん}乗{の}り終{お}わる（　）終{お}わらない（　）のうちに、ドアが閉{し}まり始{はじ}めた。",
+      "options": [
+        "やら・やら",
+        "たり・たり",
+        "げ・げ",
+        "か・か"
+      ],
+      "answer": 3,
+      "think": 5,
+      "delay": 1,
+      "explain": "Lặp cặp khẳng định + phủ định của cùng 1 động từ diễn tả khoảnh khắc sát nút: 「か・か」.",
+      "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 4
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u94"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u94"
+        },
+        {
+          "kind": "ting",
+          "at_s": 7.0,
+          "source": "auto_enrich",
+          "at_reveal": true
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 95,
+      "until_cue": 98,
+      "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+      "lines": [
+        {
+          "who": "はな",
+          "text": "先生{せんせい}、今日{きょう}の4つの文法{ぶんぽう}をテストで見分{みわ}けるための最重要{さいじゅうよう}ポイントを教{おし}えてください！",
+          "vi": "Cô ơi, xin cô chỉ giúp những điểm cốt lõi nhất để nhận diện 4 mẫu hôm nay khi thi!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "①「～か～ないかのうちに」は必{かなら}ず同{おな}じ動詞{どうし}の肯定{こうてい}と否定{ひてい}をペアで並{なら}べます。",
+          "vi": "① Mẫu ～か～ないかのうちに bắt buộc lặp lại cặp khẳng định và phủ định của cùng 1 động từ.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "②「～げ」は他{ほか}の人{ひと}の表情{ひょうじょう}や様子{ようす}に使{つか}い、自分{じぶん}の体調{たいちょう}には「疲{つか}れぎみ」を使{つか}います。",
+          "vi": "② Mẫu ～げ dùng cho nét mặt người khác, còn sức khỏe bản thân phải dùng 疲れぎみ.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "③「～かと思{おも}うと」は必{かなら}ずタ形{けい}につけ、「～やら～やら」は混乱{こんらん}や複雑{ふくざつ}な感情{かんじょう}を表{あらわ}します！",
+          "vi": "③ Mẫu ～かと思うと luôn đi sau V-た, còn ～やら～やら diễn tả sự rối bời hoặc cảm xúc đan xen!",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "board": {
+        "title": "3 điểm cốt lõi nhận diện Bài 10 (96〜99)",
+        "style": "cards",
+        "rows": [
+          {
+            "jp": "「～か～ないかのうちに」",
+            "vi": "Cùng 1 động từ khẳng định + phủ định",
+            "icon": "⚡",
+            "atLine": 1
+          },
+          {
+            "jp": "「～げ」 vs 「～ぎみ」",
+            "vi": "Nét mặt người khác ≠ sức khỏe mình",
+            "icon": "🎭",
+            "atLine": 2
+          },
+          {
+            "jp": "「～かと思うと」 & 「やら」",
+            "vi": "Bắt buộc V-た / rối bời đan xen",
+            "icon": "🎯",
+            "atLine": 3
+          }
+        ]
+      },
+      "accent": "stamp_ng",
+      "overlay": {
+        "kind": "washi_paper",
+        "opacity": 0.32
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u96"
+        },
+        {
+          "kind": "pop",
+          "at_s": 7.996,
+          "source": "auto_enrich",
+          "utterance_id": "u97"
+        },
+        {
+          "kind": "pop",
+          "at_s": 14.878,
+          "source": "auto_enrich",
+          "utterance_id": "u98"
+        },
+        {
+          "kind": "pop",
+          "at_s": 23.029,
+          "source": "auto_enrich",
+          "utterance_id": "u99"
+        }
+      ],
+      "accent_at": 14.828,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "cards",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 416.3,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 99,
+      "until_cue": 109,
+      "background": "scenes/background/train_station_platform_illustration_5643beb8.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "最後{さいご}に、5秒{びょう}で日本語{にほんご}の文{ぶん}を完成{かんせい}させる瞬間{しゅんかん}作文{さくぶん}チャレンジを4問{よんもん}やりますよ！",
+          "vi": "Cuối cùng, chúng ta cùng làm 4 thử thách phản xạ đặt câu tiếng Nhật trong 5 giây!",
+          "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+          "bubble": {
+            "word": "瞬間作文{しゅんかんさくぶん}チャレンジ！",
+            "meaning": "4 câu phản xạ đặt câu nhanh trong 5 giây!"
+          }
+        },
+        {
+          "who": "いずみ先生",
+          "text": "問{とい}1。「～か～ないかのうちに」で、「9時{じ}になるとほぼ同時{どうじ}に彼{かれ}は帰{かえ}り支度{じたく}を始{はじ}めた」と言{い}ってみて！",
+          "vi": "Câu 1: Dùng ～か～ないかのうちに nói Vừa mới điểm 9 giờ anh ấy đã thu dọn ra về xem nào!",
+          "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+          "bubble": {
+            "word": "問{とい}1：9時{じ}になる・帰{かえ}り支度{じたく}",
+            "meaning": "Dùng 「～か～ないかのうちに」 trong 5 giây!"
+          }
+        },
+        {
+          "who": "ふみ",
+          "text": "「9時{じ}になるかならないかのうちに、彼{かれ}はサッと帰{かえ}り支度{じたく}を始{はじ}めた！」",
+          "vi": "'Vừa mới điểm 9 giờ hay chưa kịp sang 9 giờ, anh ấy đã thu dọn đồ đạc ra về ngay!'",
+          "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "問{とい}2。「～げ」を使{つか}って、「おばさんたちが楽{たの}しそうにおしゃべりしている」と言{い}ってみましょう！",
+          "vi": "Câu 2: Dùng ～げ để nói Các bác gái đang trò chuyện trông có vẻ rất vui vẻ nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+          "bubble": {
+            "word": "問{とい}2：おばさんたち・楽{たの}しそう",
+            "meaning": "Chuyển sang 「～げ」 để tả dáng vẻ vui vẻ!"
+          }
+        },
+        {
+          "who": "はな",
+          "text": "「おばさんたちが楽{たの}しげにおしゃべりしている。」",
+          "vi": "'Các bác gái đang trò chuyện với nhau trông có vẻ vô cùng vui vẻ.'",
+          "sprite": "cast/hana/hana_casual/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "問{とい}3。「～やら～やら」で、「部屋代{へやだい}や交通費{こうつうひ}など日本{にほん}はお金{かね}がかかる」と言{い}ってみて！",
+          "vi": "Câu 3: Dùng ～やら～やら để nói Nào tiền phòng nào tiền đi lại, ở Nhật rất tốn kém xem!",
+          "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+          "bubble": {
+            "word": "問{とい}3：部屋代{へやだい}・交通費{こうつうひ}",
+            "meaning": "Ghép với 「～やら～やら」 than tốn kém!"
+          }
+        },
+        {
+          "who": "ふみ",
+          "text": "「部屋代{へやだい}やら交通費{こうつうひ}やら、日本{にほん}はとにかくお金{かね}がかかるよ。」",
+          "vi": "'Nào là tiền thuê phòng, nào là tiền đi lại, ở Nhật quả thực tốn kém đủ thứ tiền.'",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "問{とい}4。「～かと思{おも}ったら」で、「空{そら}が光{ひか}った直後{ちょくご}に大{おお}きな雷{かみなり}が落{お}ちた」と言{い}ってみよう！",
+          "vi": "Câu 4: Dùng ～かと思ったら để nói Trời vừa mới lóe sáng thì tiếng sấm lớn đã giáng xuống!",
+          "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+          "bubble": {
+            "word": "問{とい}4：空{そら}が光{ひか}った・大{おお}きな雷{かみなり}",
+            "meaning": "Dùng 「～かと思ったら」 tả tiếng sấm bất ngờ!"
+          }
+        },
+        {
+          "who": "はな",
+          "text": "「空{そら}が光{ひか}ったかと思{おも}ったら、大{おお}きな雷{かみなり}が落{お}ちた！」",
+          "vi": "'Bầu trời vừa mới lóe sáng một cái thì ngay lập tức tiếng sấm lớn đã giáng xuống!'",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "素晴らしい！これで第{だい}10課{か}「満員電車{まんいんでんしゃ}」の後半{こうはん}96番{ばん}から99番{ばん}まで完全{かんぜん}制覇{せいは}ですね！",
+          "vi": "Tuyệt vời! Vậy là chúng ta đã chinh phục trọn vẹn các mẫu 96 đến 99 của Bài 10!",
+          "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+          "bubble": {
+            "word": "第{だい}10課{か}（96〜99）完全制覇{かんぜんせいは}！",
+            "meaning": "Hẹn gặp lại ở Bài 11 「ラーメンの紹介」 nhé!"
+          }
+        },
+        {
+          "who": "いずみ先生",
+          "text": "次回{じかい}の第{だい}11課{か}「ラーメンの紹介{しょうかい}」でも一緒{いっしょ}に楽しく学{まな}びましょう。さようなら！",
+          "vi": "Ở Bài 11 Giới thiệu mì Ramen tiếp theo, chúng ta lại cùng học vui nhé. Tạm biệt!",
+          "sprite": "izumi-vn/izumi_casual/O01_clap.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+      "accent": "confetti_burst",
+      "overlay": {
+        "kind": "luminous_ribbon"
+      },
+      "sfx": [
+        {
+          "kind": "ting"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u100"
+        },
+        {
+          "kind": "pop",
+          "at_s": 77.737,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 77.737,
+      "accent_duration": 2.6,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    }
+  ],
+  "audio_manifest": "try-n2-96-99.audio_manifest.json"
+}

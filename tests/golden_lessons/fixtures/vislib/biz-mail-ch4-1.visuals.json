@@ -1,0 +1,1298 @@
+{
+  "scenes": [
+    {
+      "template": "vn",
+      "cue": 0,
+      "until_cue": 4,
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "accent": "star",
+      "accent_at": 0.8,
+      "lines": [
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "日常{にちじょう}の業務{ぎょうむ}で、メールを使{つか}う機会{きかい}がとても増{ふ}えていますね。",
+          "vi": "Trong công việc hàng ngày, cơ hội dùng email ngày càng tăng lên.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+          "danmaku": [
+            {
+              "word": "業務{ぎょうむ}",
+              "meaning": "nghiệp vụ, công việc",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "でも表現{ひょうげん}がくだけ過{す}ぎると、「[[礼儀{れいぎ}知{し}らず]]」と思{おも}われます。",
+          "vi": "Nhưng nếu diễn đạt quá suồng sã, bạn sẽ bị coi là \"kẻ không biết lễ nghi\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_worried.png",
+          "danmaku": [
+            {
+              "word": "礼儀{れいぎ}知{し}らず",
+              "meaning": "kẻ không biết lễ nghi",
+              "lane": 1
+            }
+          ]
+        },
+        {
+          "who": "はな",
+          "text": "先輩{せんぱい}！山本様{やまもとさま}に会議{かいぎ}のメールを送{おく}るんですが、これでいいですか？",
+          "vi": "Tiền bối Fumi ơi! Em sắp gửi mail họp cho ngài Yamamoto, thế này được chưa ạ?",
+          "sprite": "izumi-vn/izumi_teacher/O01_listening.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "ちょっと待{ま}って、はなちゃん！[[件名{けんめい}]]も[[挨拶{あいさつ}]]もないまま送{おく}ってはダメよ。",
+          "vi": "Khoan đã Hana! Không có tiêu đề lẫn lời chào mà gửi đi là nguy to đấy.",
+          "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "大丈夫{だいじょうぶ}！まず東海電気{とうかいでんき}の小泉陽子{こいずみようこ}さんの見本{みほん}メールを見{み}ましょう。",
+          "vi": "Đừng lo! Trước hết cùng xem bức mail mẫu của chị Koizumi Yoko nhé.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        }
+      ],
+      "board": {
+        "title": "第{だい}4章{しょう}：ビジネスメールのマナー",
+        "formula": "分{わ}かりやすく ＋ [[失礼{しつれい}でない]] メールを書{か}こう！",
+        "kaiwa": [
+          {
+            "who": "はな",
+            "text": "山本様{やまもとさま}へ：明日{あした}会議{かいぎ}です！よろしく！",
+            "side": "left",
+            "atLine": 2,
+            "emotion": "surprised"
+          },
+          {
+            "who": "ふみ",
+            "text": "ストップ！件名{けんめい}・挨拶{あいさつ}・署名{しょめい}が抜{ぬ}けているわ！",
+            "side": "right",
+            "atLine": 3,
+            "emotion": "thinking"
+          }
+        ],
+        "note": "まずは「基本{きほん}の書式{しょしき}」5つのパーツを確認{かくにん}！"
+      }
+    },
+    {
+      "template": "email",
+      "cue": 5,
+      "until_cue": 8,
+      "title": "1. 基本{きほん}の書式{しょしき}（見本{みほん}メール全体像{ぜんたいぞう}）",
+      "windowTitle": "新規{しんき}メール — 東海電気{とうかいでんき} 小泉陽子{こいずみようこ}",
+      "to": "yamamoto-s@aaaa.co.jp",
+      "cc": "tanaka-y@aaaa.co.jp",
+      "subject": "販促{はんそく}イベント第{だい}2回{かい}打{う}ち合{あ}わせのご案内{あんない}",
+      "attachment": "kikaku.lzh (250KB)",
+      "badges": {
+        "cc": "① CC",
+        "subject": "② 件名",
+        "attachment": "③ 添付",
+        "body": "④ 本文",
+        "signature": "⑤ 署名"
+      },
+      "body": [
+        {
+          "tag": "A",
+          "text": "山本様{やまもとさま} （CC 田中様{たなかさま}）",
+          "tone": "sky"
+        },
+        {
+          "tag": "B",
+          "text": "いつも大変{たいへん}お世話{せわ}になっております。",
+          "tone": "mint"
+        },
+        {
+          "tag": "C",
+          "text": "7月{がつ}実施予定{じっしよてい}の販促{はんそく}イベント第{だい}2回{かい}打{う}ち合{あ}わせのご案内{あんない}（日時{にちじ}・場所{ばしょ}・議題{ぎだい}）",
+          "tone": "sun"
+        },
+        {
+          "tag": "D",
+          "text": "以上{いじょう}、取{と}り急{いそ}ぎ用件{ようけん}のみにて失礼{しつれい}いたします。",
+          "tone": "pink"
+        },
+        {
+          "tag": "E",
+          "text": "小泉{こいずみ}"
+        }
+      ],
+      "signature": [
+        "東海電気株式会社{とうかいでんきかぶしきがいしゃ} 営業部{えいぎょうぶ}販売促進課{はんばいそくしんか} 小泉陽子{こいずみようこ}",
+        "TEL: 03-XXXX-XXXX / e-mail: koizumi@tokai.co.jp"
+      ],
+      "accent": "check",
+      "accent_at": 1.0
+    },
+    {
+      "template": "vn",
+      "cue": 9,
+      "until_cue": 14,
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+      "lines": [
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "先{さき}に、見本{みほん}メールに出{で}てくる四{よっ}つの大切{たいせつ}な言葉{ことば}を覚{おぼ}えましょう。",
+          "vi": "Trước tiên, hãy nhớ 4 từ vựng quan trọng xuất hiện trong bức mail mẫu nhé.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "一{ひと}つ目{め}は「[[実施{じっし}]]」、計画{けいかく}などを実行{じっこう}するという意味{いみ}です。",
+          "vi": "Thứ nhất là 「実施」 (Thực hiện), nghĩa là triển khai kế hoạch hay sự kiện.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+          "bubble": {
+            "word": "実施{じっし}",
+            "meaning": "Thực hiện (Enforcement)"
+          },
+          "danmaku": [
+            {
+              "word": "実施{じっし}予定{よてい}",
+              "meaning": "dự kiến thực hiện",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "二{ふた}つ目{め}は「[[事前{じぜん}に]]」、物事{ものごと}が起{お}こる前{まえ}にあらかじめ、という意味{いみ}です。",
+          "vi": "Thứ hai là 「事前に」, nghĩa là trước khi sự việc diễn ra.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+          "bubble": {
+            "word": "事前{じぜん}に",
+            "meaning": "Trước khi sự việc xảy ra"
+          },
+          "danmaku": [
+            {
+              "word": "事前{じぜん}に確認{かくにん}",
+              "meaning": "xác nhận trước",
+              "lane": 1
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "三{みっ}つ目{め}は「[[取{と}り急{いそ}ぎ]]」、急{いそ}いでいるときに「まずは」と伝{つた}える言葉{ことば}です。",
+          "vi": "Thứ ba là 「取り急ぎ」, dùng khi gấp rút muốn nhắn \"Tạm thời xin báo trước\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+          "bubble": {
+            "word": "取{と}り急{いそ}ぎ",
+            "meaning": "Tạm thời, trong lúc gấp rút"
+          }
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "四{よっ}つ目{め}は「[[用件{ようけん}]]」、伝{つた}えたい仕事{しごと}の内容{ないよう}のことです。",
+          "vi": "Thứ tư là 「用件」 (Sự việc), tức là nội dung công việc chính cần truyền đạt.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+          "bubble": {
+            "word": "用件{ようけん}",
+            "meaning": "Sự việc, việc chính (Business)"
+          }
+        },
+        {
+          "who": "はな",
+          "text": "「[[取{と}り急{いそ}ぎ用件{ようけん}のみにて]]」、メールの最後{さいご}でよく見{み}ますね！",
+          "vi": "Cụm \"Tạm thời xin phép chỉ nêu sự việc chính\", em hay thấy ở cuối mail lắm!",
+          "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+        }
+      ]
+    },
+    {
+      "template": "vn",
+      "cue": 15,
+      "until_cue": 19,
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "background": "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+      "lines": [
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "では項目{こうもく}一{いち}、「シーシー」と「ビーシーシー」のマナーです。",
+          "vi": "Giờ ta vào Mục 1: Quy tắc dùng CC và BCC.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "先輩{せんぱい}、山本様{やまもとさま}にメールを送{おく}って、田中課長{たなかかちょう}をシーシーに入{い}れました！",
+          "vi": "Chị Fumi ơi, em gửi mail cho ngài Yamamoto và để trưởng phòng Tanaka ở CC rồi!",
+          "sprite": "izumi-vn/izumi_teacher/O01_listening.png"
+        },
+        {
+          "who": "はな",
+          "text": "でも、田中課長{たなかかちょう}から全然{ぜんぜん}返信{へんしん}が来{こ}ないんです。怒{おこ}っていますか？",
+          "vi": "Nhưng trưởng phòng Tanaka chẳng trả lời em gì cả. Có phải sếp giận không ạ?",
+          "sprite": "izumi-vn/izumi_teacher/O01_sad_cute.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "ううん、それで普通{ふつう}よ。返信{へんしん}の義務{ぎむ}があるのは「[[トゥー]]」の受信者{じゅしんしゃ}だけなの。",
+          "vi": "Không đâu, thế là bình thường. Chỉ người nhận chính ở TO mới cần trả lời thôi.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "そう！シーシーやビーシーシーは、関係者{かんけいしゃ}への[[情報{じょうほう}共有{きょうゆう}]]に使{つか}います。",
+          "vi": "Đúng vậy! CC và BCC dùng để chia sẻ thông tin cho những người có liên quan.",
+          "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+        }
+      ],
+      "board": {
+        "title": "項目{こうもく}①：CC・BCC の役割{やくわり}",
+        "kaiwa": [
+          {
+            "who": "はな",
+            "text": "CC の田中課長{たなかかちょう}から返信{へんしん}が来{こ}ない…怒{おこ}ってる？",
+            "side": "left",
+            "atLine": 2,
+            "emotion": "surprised"
+          },
+          {
+            "who": "ふみ",
+            "text": "TO は返信{へんしん}がマナー、CC・BCC は返信{へんしん}不要{ふよう}よ！",
+            "side": "right",
+            "atLine": 3,
+            "emotion": "neutral_smile"
+          }
+        ],
+        "note": "受信者{じゅしんしゃ}以外{いがい}の関係者{かんけいしゃ}にも送{おく}りたいときに使{つか}う機能{きのう}"
+      }
+    },
+    {
+      "template": "compare",
+      "cue": 20,
+      "until_cue": 21,
+      "title": "項目{こうもく}①：TO と CC・BCC の違{ちが}い",
+      "left": {
+        "title": "TO（主{おも}な受信者{じゅしんしゃ}）",
+        "tone": "mint",
+        "items": [
+          "メールの直接{ちょくせつ}の宛先{あてさき}",
+          "返信{へんしん}をするのがマナー",
+          "本文{ほんぶん}最初{さいしょ}に名前{なまえ}を書{か}く"
+        ]
+      },
+      "right": {
+        "title": "CC・BCC（関係者{かんけいしゃ}）",
+        "tone": "sky",
+        "items": [
+          "情報{じょうほう}共有{きょうゆう}のための宛先{あてさき}",
+          "返信{へんしん}しなくても問題{もんだい}なし",
+          "CC はあて名{な}の下{した}に（ ）書{が}き"
+        ]
+      },
+      "accent": "star",
+      "accent_at": 0.9
+    },
+    {
+      "template": "vn",
+      "cue": 22,
+      "until_cue": 24,
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "background": "scenes/background/modern_japanese_office_interior___072c8801.webp",
+      "lines": [
+        {
+          "who": "ふみ",
+          "text": "「山本様{やまもとさま}」の下{した}に、かっこ書{が}きで「[[（シーシー　田中様{たなかさま}）]]」と添{そ}えるのよ。",
+          "vi": "Ngay dưới \"Ngài Yamamoto\", em ghi thêm \"(CC Ngài Tanaka)\" trong ngoặc đơn nhé.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "あっ！本文{ほんぶん}には書{か}いていませんでした！すぐに入{い}れます！",
+          "vi": "Á! Trong nội dung thư em chưa ghi dòng đó! Để em thêm vào ngay ạ!",
+          "sprite": "izumi-vn/izumi_teacher/O01_dizzy.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "ちなみにビーシーシーは他{ほか}の人{ひと}に見{み}えないので、本文{ほんぶん}に書{か}いてはいけませんよ。",
+          "vi": "Nhân tiện, BCC là gửi ẩn danh nên tuyệt đối không ghi tên người BCC vào thư nhé.",
+          "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+        }
+      ],
+      "board": {
+        "email": {
+          "windowTitle": "項目{こうもく}①：CC を使{つか}ったときの本文{ほんぶん}",
+          "to": "yamamoto-s@aaaa.co.jp",
+          "cc": "tanaka-y@aaaa.co.jp",
+          "focus": "cc",
+          "badges": {
+            "cc": "① CC"
+          },
+          "body": [
+            {
+              "tag": "宛名",
+              "text": "山本様{やまもとさま}",
+              "tone": "sky"
+            },
+            {
+              "tag": "CC記述",
+              "text": "[[（CC 田中様{たなかさま}）]] ← すぐ下{した}に（ ）で記述{きじゅつ}！",
+              "tone": "sun"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 25,
+      "until_cue": 28,
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "background": "video/broll/16x9/broll_train_station_platform.mp4",
+      "accent": "cross",
+      "accent_at": 1.2,
+      "lines": [
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "次{つぎ}は項目{こうもく}二{に}、メールの顔{かお}になる「[[件名{けんめい}]]」の書{か}き方{かた}です！",
+          "vi": "Tiếp theo là Mục 2: Cách viết \"Tiêu đề email\" (件名) — bộ mặt của bức thư!",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "私{わたし}、件名{けんめい}に「【緊急{きんきゅう}】初{はじ}めましてはなです」って書{か}きました！",
+          "vi": "Em đã đặt tiêu đề là \"【Khẩn cấp】Xin chào lần đầu, tôi là Hana\" đó ạ!",
+          "sprite": "izumi-vn/izumi_teacher/O01_dizzy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "はなちゃん、一{いち}日{にち}に何十通{なんじゅっつう}もメールを受{う}け取{と}る相手{あいて}は、それじゃ開{あ}いてくれないわ。",
+          "vi": "Hana ơi, người nhận hàng chục mail mỗi ngày thấy tiêu đề đó sẽ chẳng mở ra đâu.",
+          "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "件名{けんめい}は[[一{ひと}目{め}で内容{ないよう}が分{わ}かる]]ように、具体的{ぐたいてき}に書{か}くのが鉄則{てっそく}です！",
+          "vi": "Quy tắc sắt đá là tiêu đề phải cụ thể để nhìn thoáng qua là hiểu ngay nội dung!",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        }
+      ],
+      "board": {
+        "email": {
+          "windowTitle": "項目{こうもく}②：件名{けんめい}（メールのタイトル）",
+          "to": "yamamoto-s@aaaa.co.jp",
+          "subject": "販促{はんそく}イベント第{だい}2回{かい}打{う}ち合{あ}わせのご案内{あんない}",
+          "focus": "subject",
+          "badges": {
+            "subject": "② 件名"
+          },
+          "body": [
+            "一{いち}日{にち}に何十通{なんじゅっつう}も受信{じゅしん}する相手{あいて}が、一{ひと}目{め}で内容{ないよう}を把握{はあく}できる件名{けんめい}に！"
+          ],
+          "callout": {
+            "badge": "はなの失敗{しっぱい}",
+            "bad": "【緊急{きんきゅう}】初{はじ}めましてはなです",
+            "good": "○○の担当者{たんとうしゃ}変更{へんこう}のお知{し}らせ",
+            "note": "用件{ようけん}を具体的{ぐたいてき}に！"
+          }
+        }
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 29,
+      "until_cue": 32,
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "background": "scenes/background/japanese_office_desk_workstation_78566478.webp",
+      "ink": [
+        {
+          "type": "kanji",
+          "text": "件",
+          "furigana": "けん",
+          "x": 0.12,
+          "y": 0.25,
+          "size": 0.17,
+          "cue": 0.3,
+          "duration": 1.6,
+          "sound": true
+        },
+        {
+          "type": "write",
+          "text": "1. 20字以内（短く！）",
+          "x": 0.23,
+          "y": 0.2,
+          "size": 0.044,
+          "cue": 1.8,
+          "duration": 1.6,
+          "sound": true
+        },
+        {
+          "type": "write",
+          "text": "2. キーワード（会議・回数・案内）",
+          "x": 0.23,
+          "y": 0.35,
+          "size": 0.036,
+          "cue": 3.8,
+          "duration": 2.0,
+          "sound": true
+        },
+        {
+          "type": "write",
+          "text": "3.「緊急」「重要」は本当に急ぐ時！",
+          "x": 0.23,
+          "y": 0.5,
+          "size": 0.036,
+          "cue": 6.2,
+          "duration": 2.0,
+          "sound": true
+        },
+        {
+          "type": "mark",
+          "kind": "underline",
+          "target": {
+            "x": 0.23,
+            "y": 0.2,
+            "w": 0.28,
+            "h": 0.055
+          },
+          "color": "#facc15",
+          "cue": 3.4,
+          "duration": 0.5,
+          "sound": true
+        }
+      ],
+      "lines": [
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "黒板{こくばん}に三{みっ}つのポイントを書{か}きますね。一{ひと}つ目{め}は「[[二十字{にじゅうじ}以内{いない}]]」で短{みじか}く！",
+          "vi": "Cô viết 3 điểm chính lên bảng nhé. Thứ nhất: Viết ngắn gọn \"trong vòng 20 ký tự\"!",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "長{なが}すぎると、メールソフトによっては全部{ぜんぶ}表示{ひょうじ}できなくなります。",
+          "vi": "Nếu dài quá, tùy phần mềm duyệt mail mà tiêu đề sẽ bị cắt mất không hiển thị hết.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "二{ふた}つ目{め}は、何{なん}の会議{かいぎ}か、何回目{なんかいめ}か、案内{あんない}か延期{えんき}か「[[キーワード]]」を入{い}れること！",
+          "vi": "Thứ hai: Đưa từ khóa vào, như họp việc gì, lần thứ mấy, thông báo hay báo hoãn!",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "三{みっ}つ目{め}、「[[緊急{きんきゅう}]]」や「[[重要{じゅうよう}]]」は本当{ほんとう}に急{いそ}ぐときだけ使{つか}います。",
+          "vi": "Thứ ba: \"Khẩn cấp\", \"Quan trọng\" chỉ dùng khi thật sự gấp; lạm dụng sẽ bị ngó lơ.",
+          "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+        }
+      ]
+    },
+    {
+      "template": "vn",
+      "cue": 33,
+      "until_cue": 40,
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "background": "scenes/background/modern_japanese_office_lounge_il__884ba68c.webp",
+      "accent": "check",
+      "accent_at": 2.0,
+      "lines": [
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "では、教科書{きょうかしょ}の「悪{わる}い件名{けんめい}の例{れい}」を一緒{いっしょ}に直{なお}してみましょう！",
+          "vi": "Nào, cùng sửa 3 \"Ví dụ tiêu đề không tốt\" trong sách giáo khoa nhé!",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "一{ひと}つ目{め}、「次回{じかい}ミーティングについて」。何{なん}の会議{かいぎ}か不明{ふめい}ですね。",
+          "vi": "Ví dụ 1: \"Về buổi họp sắp tới\". Không rõ là cuộc họp gì và khi nào.",
+          "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "「[[七月{しちがつ}定例{ていれい}販促{はんそく}ミーティングの案内{あんない}]]」に変{か}えると一{ひと}目{め}で分{わ}かるわ。",
+          "vi": "Đổi thành \"Hướng dẫn về cuộc họp bán hàng thường kỳ tháng 7\" là nhìn hiểu ngay.",
+          "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "二{ふた}つ目{め}、「まるまるの納期{のうき}の件{けん}」。納期{のうき}がどうしたのか分{わ}かりません。",
+          "vi": "Ví dụ 2: \"Về thời hạn giao hàng XX\". Không biết thời hạn giao hàng có vấn đề gì.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "延期{えんき}してほしいなら、「[[まるまるの納期{のうき}延期{えんき}のお願{ねが}い]]」と具体化{ぐたいか}しましょう。",
+          "vi": "Nếu muốn xin gia hạn, hãy cụ thể hóa thành \"Xin kéo dài thời hạn giao hàng XX\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "では三{みっ}つ目{め}はクイズです！「初{はじ}めまして山本{やまもと}です」はどう直{なお}す？五秒{ごびょう}で考{かんが}えて！",
+          "vi": "Ví dụ 3 là câu đố: \"Tôi là Yamamoto lần đầu liên lạc\" sửa thế nào trong 5 giây?",
+          "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "正解{せいかい}は「[[まるまるの担当者{たんとうしゃ}変更{へんこう}のお知{し}らせ・ごあいさつ]]」です！",
+          "vi": "Đáp án là: \"Thông báo thay đổi người phụ trách XX và lời chào\"!",
+          "sprite": "izumi-vn/izumi_teacher/O01_clap.png"
+        },
+        {
+          "who": "はな",
+          "text": "なるほど！「誰{だれ}か」ではなく「[[何{なん}の用件{ようけん}か]]」を書{か}くんですね！",
+          "vi": "Ra là vậy! Phải viết \"có việc gì\" chứ không chỉ viết \"tôi là ai\"!",
+          "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+        }
+      ],
+      "board": {
+        "title": "悪{わる}い件名{けんめい}の例{れい} → 良{よ}い件名{けんめい}に直{なお}そう！",
+        "drills": [
+          {
+            "word": "× 次回{じかい}会議{かいぎ}について",
+            "tail": "→ 7月{がつ}定例{ていれい}販促{はんそく}会議{かいぎ}の案内{あんない}",
+            "atLine": 1,
+            "answerLine": 2,
+            "mode": "quiz"
+          },
+          {
+            "word": "× ○○の納期{のうき}の件{けん}",
+            "tail": "→ ○○の納期{のうき}延期{えんき}のお願{ねが}い",
+            "atLine": 3,
+            "answerLine": 4,
+            "mode": "quiz"
+          },
+          {
+            "word": "× 初{はじ}めまして山本{やまもと}です",
+            "tail": "→ 担当者{たんとうしゃ}変更{へんこう}のお知{し}らせ",
+            "atLine": 5,
+            "answerLine": 6,
+            "mode": "quiz"
+          }
+        ],
+        "note": "いつ・何{なん}の件{けん}・どうしてほしいかを20字{じ}以内{いない}で！"
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 41,
+      "until_cue": 45,
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "background": "scenes/background/modern_office_meeting_room_illus__64b4629f.webp",
+      "lines": [
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "続{つづ}いて項目{こうもく}三{さん}、とても便利{べんり}な「[[添付{てんぷ}資料{しりょう}]]」のマナーです。",
+          "vi": "Tiếp theo là Mục 3: Quy tắc \"Đính kèm tài liệu\" (添付資料) vô cùng tiện lợi.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "私{わたし}、企画書{きかくしょ}のパワーポイントをそのままドンと送{おく}ろうとしていました！",
+          "vi": "Em đang định cứ thế đính kèm nguyên file PowerPoint kế hoạch nặng trịch gửi đi!",
+          "sprite": "izumi-vn/izumi_teacher/O01_dizzy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "ちょっと待{ま}って！[[容量{ようりょう}]]が大{おお}きすぎると相手{あいて}に迷惑{めいわく}だし、[[ウィルス]]も心配{しんぱい}よ。",
+          "vi": "Khoan đã! Dung lượng lớn quá sẽ gây phiền cho người nhận, lại còn lo nhiễm virus.",
+          "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "添付{てんぷ}ファイルには四{よっ}つのマナーがあります。一{ひと}つ目{め}は容量{ようりょう}に注意{ちゅうい}すること！",
+          "vi": "Đính kèm file có 4 quy tắc. Thứ nhất: Chú ý dung lượng file!",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+          "danmaku": [
+            {
+              "word": "容量{ようりょう}",
+              "meaning": "dung lượng file",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "大{おお}きいときは[[分割{ぶんかつ}]]して送{おく}る、[[圧縮{あっしゅく}]]して送{おく}る、またはサーバを利用{りよう}します。",
+          "vi": "Khi file lớn, hãy chia nhỏ để gửi, nén lại để gửi, hoặc sử dụng server trung gian.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+          "danmaku": [
+            {
+              "word": "圧縮{あっしゅく}・解凍{かいとう}",
+              "meaning": "nén & giải nén file",
+              "lane": 1
+            }
+          ]
+        }
+      ],
+      "board": {
+        "email": {
+          "windowTitle": "項目{こうもく}③：添付{てんぷ}資料{しりょう}の4大{だい}マナー",
+          "attachment": "kikaku.lzh (250KB) / kikaku.zip",
+          "focus": "attachment",
+          "badges": {
+            "attachment": "③ 添付"
+          },
+          "body": [
+            {
+              "tag": "1. 容量",
+              "text": "大{おお}きい時{とき}は分割{ぶんかつ}・ZIP圧縮{あっしゅく}・サーバ利用{りよう}",
+              "tone": "sun"
+            },
+            {
+              "tag": "2. 確認",
+              "text": "開{ひら}けるか・解凍{かいとう}ソフトがあるか事前{じぜん}確認{かくにん}",
+              "tone": "sky"
+            },
+            {
+              "tag": "3. 安全",
+              "text": "ウィルスチェックをしてから送{おく}る",
+              "tone": "mint"
+            },
+            {
+              "tag": "4. 本文",
+              "text": "本文{ほんぶん}に「ファイル名{めい}＋拡張子{かくちょうし}」を書{か}く",
+              "tone": "pink"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "grammar",
+      "cue": 46,
+      "until_cue": 50,
+      "title": "項目{こうもく}③：添付{てんぷ}の事前{じぜん}確認{かくにん}と本文{ほんぶん}への書{か}き方{かた}",
+      "parts": [
+        {
+          "text": "ファイルを1つ添付{てんぷ}",
+          "label": "Báo đính kèm trong thư",
+          "tone": "sky"
+        },
+        {
+          "text": "kikaku.lzh",
+          "label": "ファイル名{めい}＋拡張子{かくちょうし}",
+          "tone": "sun"
+        }
+      ],
+      "join": "+",
+      "result": {
+        "text": "事前{じぜん}にご確認{かくにん}をお願{ねが}いします",
+        "label": "Lịch sự & an toàn tuyệt đối!"
+      },
+      "note": "確認例{かくにんれい}：「パワーポイントをお送{おく}りしてもよろしいでしょうか」「ZIP形式{けいしき}で圧縮{あっしゅく}する予定{よてい}ですが問題{もんだい}ないでしょうか」",
+      "accent": "check",
+      "accent_at": 1.2
+    },
+    {
+      "template": "email",
+      "cue": 51,
+      "until_cue": 54,
+      "title": "項目{こうもく}④：本文{ほんぶん}の5つの構成{こうせい}（A〜E）",
+      "windowTitle": "本文{ほんぶん}の黄金{おうごん}フォーマット A → B → C → D → E",
+      "to": "yamamoto-s@aaaa.co.jp",
+      "subject": "販促{はんそく}イベント第{だい}2回{かい}打{う}ち合{あ}わせのご案内{あんない}",
+      "focus": "body",
+      "badges": {
+        "body": "④ 本文 A〜E"
+      },
+      "body": [
+        {
+          "tag": "A あて名",
+          "text": "山本様{やまもとさま}（共有{きょうゆう}アドレスでも誰宛{だれあ}てか明記{めいき}！返信時{へんしんじ}は省略可{しょうりゃくか}）",
+          "tone": "sky"
+        },
+        {
+          "tag": "B あいさつ",
+          "text": "いつも大変{たいへん}お世話{せわ}になっております。（季節{きせつ}の挨拶{あいさつ}は不要{ふよう}）",
+          "tone": "mint"
+        },
+        {
+          "tag": "C 主文",
+          "text": "改行{かいぎょう}・1行{ぎょう}空{あ}け・箇条書{かじょうが}きで読{よ}みやすく工夫{くふう}！",
+          "tone": "sun"
+        },
+        {
+          "tag": "D 結びの文",
+          "text": "以上{いじょう}、取{と}り急{いそ}ぎ用件{ようけん}のみにて失礼{しつれい}いたします。",
+          "tone": "pink"
+        },
+        {
+          "tag": "E 自分の名前",
+          "text": "小泉{こいずみ}（または最初{さいしょ}に「○○事業部{じぎょうぶ} 山本{やまもと}です」）",
+          "tone": "sky"
+        }
+      ],
+      "accent": "star",
+      "accent_at": 0.8
+    },
+    {
+      "template": "vn",
+      "cue": 55,
+      "until_cue": 65,
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "background": "scenes/background/modern_japanese_office_interior___4b9d2a32.webp",
+      "accent": "check",
+      "accent_at": 1.5,
+      "lines": [
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "次{つぎ}にビー「あいさつ」。ビジネス文書{ぶんしょ}のような「まるまるの候{こう}」という長{なが}い挨拶{あいさつ}は書{か}きません。",
+          "vi": "Tiếp theo là B \"Lời chào\": Không viết lời chào theo mùa dài dòng như văn bản giấy.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "はな",
+          "text": "えっ、じゃあ社外{しゃがい}の山本様{やまもとさま}にも「お疲{つか}れさまです！」でいいですか？",
+          "vi": "Ủa, vậy gửi cho khách hàng Yamamoto bên ngoài em cũng viết \"Otsukaresama desu!\" ạ?",
+          "sprite": "izumi-vn/izumi_teacher/O01_listening.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "ストップ！「[[お疲{つか}れさまです]]」は[[社内{しゃない}向{む}け]]よ！社外{しゃがい}のお客様{きゃくさま}には使{つか}わないで！",
+          "vi": "Dừng lại! \"Otsukaresama desu\" chỉ dùng trong nội bộ thôi! Đừng dùng cho khách!",
+          "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "相手{あいて}に合{あ}わせて挨拶{あいさつ}を使{つか}い分{わ}けます。一番{いちばん}使{つか}うのは「[[いつも大変{たいへん}お世話{せわ}になっております]]」！",
+          "vi": "Cùng phân biệt 5 câu chào. Dùng nhiều nhất là \"Cảm ơn vì luôn giúp đỡ chúng tôi\"!",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "お客様{きゃくさま}向{む}けなら「[[いつもご利用{りよう}いただきありがとうございます]]」。",
+          "vi": "Dành cho khách hàng sử dụng dịch vụ thì dùng \"Cảm ơn quý khách đã luôn sử dụng\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "社内{しゃない}向{む}けなら「[[お疲{つか}れさまです]]」。",
+          "vi": "Dành cho mail trong nội bộ công ty mới dùng \"Otsukaresama desu\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "最近{さいきん}会{あ}った相手{あいて}には「[[先日{せんじつ}はお忙{いそが}しい中{なか}お時間{じかん}をいただき、ありがとうございました]]」。",
+          "vi": "Với người vừa gặp gần đây: \"Hôm trước cảm ơn ngài đã dành thời gian dù bận rộn\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "初{はじ}めてメールする相手{あいて}には「[[初{はじ}めてごあいさつをさせていただきます]]。まるまると申{もう}します」です！",
+          "vi": "Với người lần đầu gửi mail: \"Xin phép gửi lời chào lần đầu. Tôi tên là...\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "では五秒{ごびょう}クイズ！初{はじ}めて連絡{れんらく}する取引先{とりひきさき}にはどの挨拶{あいさつ}を使{つか}う？",
+          "vi": "Giờ là câu đố 5 giây! Liên lạc lần đầu với đối tác thì dùng câu chào nào?",
+          "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "正解{せいかい}は「[[初{はじ}めてごあいさつをさせていただきます]]」！では普段{ふだん}の取引先{とりひきさき}には？",
+          "vi": "Đáp án là \"Xin phép gửi lời chào lần đầu\"! Thế còn đối tác thường ngày thì sao?",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "そう、「[[いつもお世話{せわ}になっております]]」ですね！バッチリです！",
+          "vi": "Đúng rồi, là \"Itsumo osewa ni natte orimasu\"! Chuẩn không cần chỉnh!",
+          "sprite": "izumi-vn/izumi_teacher/O01_clap.png"
+        }
+      ],
+      "board": {
+        "title": "B. あいさつ（相手別{あいてべつ} 5つの定番{ていばん}フレーズ）",
+        "rows": [
+          {
+            "jp": "① 普段{ふだん}の取引先{とりひきさき}：[[いつもお世話{せわ}になっております。]]",
+            "vi": "Câu phổ biến nhất (Most frequently used)"
+          },
+          {
+            "jp": "② お客様{きゃくさま}向{む}け：[[いつもご利用{りよう}（ご愛顧{あいこ}）いただきありがとうございます。]]",
+            "vi": "Dành cho khách hàng / ③ 社内向け：お疲れさまです。"
+          },
+          {
+            "jp": "④ 最近{さいきん}の出来事{できごと}：[[先日{せんじつ}はお忙{いそが}しい中{なか}お時間{じかん}をいただき…]]",
+            "vi": "⑤ Lần đầu：初めてごあいさつをさせていただきます。"
+          }
+        ],
+        "drills": [
+          {
+            "word": "初{はじ}めての相手{あいて}",
+            "tail": "→ 初{はじ}めてごあいさつを…",
+            "atLine": 8,
+            "answerLine": 9,
+            "mode": "quiz"
+          },
+          {
+            "word": "普段{ふだん}の取引先{とりひきさき}",
+            "tail": "→ いつもお世話{せわ}に…",
+            "atLine": 9,
+            "answerLine": 10,
+            "mode": "quiz"
+          }
+        ]
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 66,
+      "until_cue": 69,
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "background": "scenes/background/japanese_office_desk_workstation_f19018e5.webp",
+      "lines": [
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "次{つぎ}はシー「[[主文{しゅぶん}]]」。ダラダラ長{なが}く書{か}くと読{よ}みにくいので工夫{くふう}しましょう！",
+          "vi": "Tiếp theo là C \"Nội dung chính\": Viết dài dòng sẽ khó đọc nên cần trình bày khéo!",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "文{ぶん}の切{き}れ目{め}で[[改行{かいぎょう}]]して、段落{だんらく}ごとに[[一行{いちぎょう}空{あ}ける]]のがコツよ。",
+          "vi": "Mẹo là hãy xuống dòng ở chỗ ngắt câu, và cách 1 dòng trống giữa mỗi đoạn văn.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "日時{にちじ}や場所{ばしょ}は「[[箇条書{かじょうが}き]]」にして、長{なが}いメールには[[見出{みだ}し]]をつけましょう。",
+          "vi": "Thời gian, địa điểm nên viết thành \"gạch đầu dòng\", mail dài thì gắn tiêu đề phụ.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+          "danmaku": [
+            {
+              "word": "箇条書{かじょうが}き",
+              "meaning": "viết gạch đầu dòng",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "もし長{なが}いメールになる場合{ばあい}は、最初{さいしょ}に「[[少々{しょうしょう}長文{ちょうぶん}ですがお許{ゆる}しください]]」と断{ことわ}っておきます。",
+          "vi": "Nếu mail khá dài, ở đầu thư hãy viết câu xin phép: \"Xin thứ lỗi vì thư hơi dài\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+        }
+      ],
+      "board": {
+        "email": {
+          "windowTitle": "C. 主文{しゅぶん}を読みやすくする4つの工夫{くふう}",
+          "focus": "c",
+          "body": [
+            {
+              "tag": "C 主文",
+              "text": "「少々{しょうしょう}長文{ちょうぶん}ですがお許{ゆる}しください」（長文{ちょうぶん}の時{とき}）",
+              "tone": "pink"
+            },
+            {
+              "tag": "箇条書き",
+              "text": "1. 日時{にちじ}：○月{がつ}○日{にち}（木{もく}）13:30〜15:00",
+              "tone": "sun"
+            },
+            {
+              "tag": "箇条書き",
+              "text": "2. 場所{ばしょ}：弊社{へいしゃ}2F 第{だい}2会議室{かいぎしつ} ／ 3. 議題{ぎだい}：企画案検討{きかくあんけんとう}",
+              "tone": "mint"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "examples",
+      "cue": 70,
+      "until_cue": 74,
+      "title": "D. 結{むす}びの文{ぶん} ＆ E. 自分{じぶん}の名前{なまえ}",
+      "items": [
+        {
+          "text": "恐{おそ}れ入{い}りますが＋よろしくお願{ねが}いします",
+          "translation": "Khi nhờ vả / xin phép",
+          "cue": 71
+        },
+        {
+          "text": "以上{いじょう}、取{と}り急{いそ}ぎご用件{ようけん}のみにて失礼{しつれい}します",
+          "translation": "Khi báo tin gấp rút",
+          "cue": 72
+        },
+        {
+          "text": "ご不明{ふめい}な点{てん}は、ご遠慮{えんりょ}なくお問{と}い合{あ}わせ下{くだ}さい",
+          "translation": "Mời liên hệ nếu chưa rõ",
+          "cue": 73
+        },
+        {
+          "text": "○○事業部{じぎょうぶ} 山本{やまもと}です（名前{なまえ}）",
+          "translation": "E. Tên mình ở đầu/cuối thư",
+          "cue": 74
+        }
+      ],
+      "note": "「以上{いじょう}／なにとぞ／では／今後{こんご}とも＋よろしくお願{ねが}いいたします」を内容{ないよう}に合{あ}わせて選{えら}ぼう！",
+      "accent": "star",
+      "accent_at": 1.0
+    },
+    {
+      "template": "compare",
+      "cue": 75,
+      "until_cue": 78,
+      "title": "項目{こうもく}⑤：署名{しょめい}（社外向{しゃがいむ}け VS 社内向{しゃないむ}け）",
+      "left": {
+        "title": "社外向{しゃがいむ}けの署名{しょめい}",
+        "tone": "sun",
+        "items": [
+          "会社名{かいしゃめい}・部署名{ぶしょめい}・氏名{しめい}",
+          "会社{かいしゃ}住所{じゅうしょ}・TEL・FAX",
+          "メールアドレス・会社{かいしゃ}URL",
+          "一言{ひとこと}PRなどを入{い}れる"
+        ]
+      },
+      "right": {
+        "title": "社内向{しゃないむ}けの署名{しょめい}",
+        "tone": "mint",
+        "items": [
+          "部署名{ぶしょめい}・氏名{しめい}",
+          "内線{ないせん}番号{ばんごう}（소내선）",
+          "メールアドレスのみ",
+          "別々{べつべつ}に登録{とうろく}すると便利{べんり}"
+        ]
+      },
+      "accent": "check",
+      "accent_at": 1.0
+    },
+    {
+      "template": "vn",
+      "cue": 79,
+      "until_cue": 82,
+      "sprite": "izumi-vn/izumi_teacher/O01_worried.png",
+      "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+      "ink": [
+        {
+          "type": "write",
+          "text": "文字化け禁止！（機種依存文字）",
+          "x": 0.09,
+          "y": 0.16,
+          "size": 0.046,
+          "cue": 0.3,
+          "duration": 1.5,
+          "sound": true
+        },
+        {
+          "type": "write",
+          "text": "NG: 半角カナ・省略文字 (株)(有) No.",
+          "x": 0.09,
+          "y": 0.34,
+          "size": 0.036,
+          "cue": 2.0,
+          "duration": 1.8,
+          "sound": true
+        },
+        {
+          "type": "write",
+          "text": "NG: 丸付数字 (1)(2)・ローマ数字 I II",
+          "x": 0.09,
+          "y": 0.5,
+          "size": 0.036,
+          "cue": 4.2,
+          "duration": 1.8,
+          "sound": true
+        },
+        {
+          "type": "mark",
+          "kind": "underline",
+          "target": {
+            "x": 0.09,
+            "y": 0.16,
+            "w": 0.44,
+            "h": 0.055
+          },
+          "color": "#facc15",
+          "cue": 1.8,
+          "duration": 0.5,
+          "sound": true
+        }
+      ],
+      "lines": [
+        {
+          "who": "はな",
+          "text": "あっ、先輩{せんぱい}！私{わたし}が送{おく}ったテストメール、文字{もじ}が「？？？」に化{ば}けています！",
+          "vi": "Á, chị Fumi ơi! Bức mail nháp em gửi thử bị bể chữ thành dấu \"???\" hết rồi!",
+          "sprite": "izumi-vn/izumi_teacher/O01_dizzy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "それは「[[文字化{もじば}け]]」よ！はなちゃん、丸{まる}つき数字{すうじ}や「株式会社{かぶしきがいしゃ}」の省略{しょうりゃく}記号{きごう}を使{つか}ったでしょ？",
+          "vi": "Đó là lỗi \"Bể font chữ\"! Hana lại dùng số khoanh tròn và ký hiệu viết tắt chứ gì?",
+          "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "相手{あいて}のパソコンの機種{きしゅ}やフォントによって読{よ}めない「[[機種{きしゅ}依存{いぞん}文字{もじ}]]」は絶対{ぜったい}に使{つか}いません！",
+          "vi": "Tuyệt đối không dùng ký tự phụ thuộc máy vì máy người nhận có thể không đọc được!",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "[[半角{はんかく}カタカナ]]、[[省略{しょうりゃく}文字{もじ}や単位{たんい}]]、[[丸{まる}付{つ}き数字{すうじ}]]、[[ローマ数字{すうじ}]]はすべて禁止{きんし}です！",
+          "vi": "Katakana 1 byte, ký tự viết tắt/đơn vị, số khoanh tròn, số La Mã đều cấm dùng!",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        }
+      ]
+    },
+    {
+      "template": "vn",
+      "cue": 83,
+      "until_cue": 88,
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "background": "video/broll/16x9/broll_cafe_study.mp4",
+      "lines": [
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "二{ふた}つ目{め}の注意点{ちゅういてん}は「エイチティーエムエル形式{けいしき}」ではなく、「[[通常{つうじょう}テキスト形式{けいしき}]]」で書{か}くこと！",
+          "vi": "Lưu ý 2: Không dùng định dạng HTML màu mè, hãy viết bằng văn bản thường!",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "えっ、かわいいアニメーションのイラストも入{い}れちゃダメなんですか？",
+          "vi": "Ủa, chèn hình minh họa động dễ thương vào cũng không được sao ạ?",
+          "sprite": "izumi-vn/izumi_teacher/O01_sad_cute.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "設定{せってい}によってちゃんと表示{ひょうじ}されないことがあるから、ビジネスでは[[テキスト形式{けいしき}]]が常識{じょうしき}よ。",
+          "vi": "Tùy thiết lập máy mà đối phương không xem được, nên dùng Plain Text là quy chuẩn.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "三{みっ}つ目{め}は「[[注意{ちゅうい}したい表現{ひょうげん}]]」。メールは話{はな}し言葉{ことば}を織{お}り交{ま}ぜて親密{しんみつ}さを表{あらわ}すこともあります。",
+          "vi": "Lưu ý 3: \"Cách diễn đạt cần cẩn trọng\". Đôi khi có pha chút văn nói thân thiện.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "でも度{ど}が過{す}ぎると「手{て}を抜{ぬ}いている」と誤解{ごかい}されます！[[顔文字{かおもじ}]]や記号{きごう}の使{つか}いすぎも控{ひか}えましょう。",
+          "vi": "Nhưng quá đà sẽ bị coi là cẩu thả! Hãy tránh Kaomoji và không lạm dụng \"?\" \"!\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "そして四{よっ}つ目{め}は「[[誤字{ごじ}・変換{へんかん}ミス]]」！急{いそ}いで書{か}いたときほど、送{おく}る前{まえ}に必{かなら}ず一度{いちど}読{よ}み直{なお}しましょう！",
+          "vi": "Lưu ý 4: \"Lỗi gõ chữ & chuyển đổi\"! Trước khi gửi nhớ đọc soát lại ít nhất 1 lần!",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        }
+      ],
+      "board": {
+        "title": "その他{ほか}の注意点{ちゅういてん}（送信前{そうしんまえ}の4大{だい}チェック！）",
+        "rows": [
+          {
+            "jp": "① 文字化{もじば}け：半角{はんかく}カナ・㈱・①・Ⅰ などの[[機種{きしゅ}依存{いぞん}文字{もじ}]]は禁止{きんし}！",
+            "vi": "Không dùng ký tự đặc biệt gây bể font trên máy người nhận"
+          },
+          {
+            "jp": "② 形式{けいしき}：HTML形式{けいしき}ではなくシンプルな[[通常{つうじょう}テキスト形式{けいしき}]]で！",
+            "vi": "Viết bằng Plain Text, không chèn hình động màu mè"
+          },
+          {
+            "jp": "③ 表現{ひょうげん}＆誤字{ごじ}：[[顔文字{かおもじ}・「？」「！」]]を控{ひか}え、送信前{そうしんまえ}に[[一度{いちど}読{よ}み直{なお}す]]！",
+            "vi": "Không suồng sã, luôn đọc soát lỗi gõ chữ & chuyển đổi Kanji"
+          }
+        ]
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 89,
+      "until_cue": 89,
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+      "background": "scenes/background/modern_office_illustration_at_su__4106bfba.webp",
+      "lines": [
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "では、はなちゃんが書{か}き直{なお}したメールを、ふみ先輩{せんぱい}と最終{さいしゅう}チェックする会話{かいわ}を聞{き}きましょう！",
+          "vi": "Giờ hãy nghe hội thoại Hana cùng tiền bối Fumi kiểm duyệt lại bức mail nhé!",
+          "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+        }
+      ]
+    },
+    {
+      "template": "dialogue",
+      "cue": 90,
+      "until_cue": 93,
+      "title": "実践{じっせん}会話{かいわ}①：件名{けんめい}・CC・挨拶{あいさつ}のチェック",
+      "layout": "bubbles",
+      "lines": [
+        {
+          "who": "はな",
+          "text": "ふみ先輩{せんぱい}、山本様{やまもとさま}への打{う}ち合{あ}わせ案内{あんない}メールを書{か}き直{なお}しました！",
+          "side": "left"
+        },
+        {
+          "who": "ふみ",
+          "text": "見{み}せてごらん。件名{けんめい}は「販促{はんそく}イベント第二回{だいにかい}打{う}ち合{あ}わせのご案内{あんない}」、二十字{にじゅうじ}以内{いない}で明快{めいかい}ね。",
+          "side": "right"
+        },
+        {
+          "who": "はな",
+          "text": "はい！あて名{な}の「山本様{やまもとさま}」の下{した}に、「（シーシー　田中様{たなかさま}）」も入{い}れました。",
+          "side": "left"
+        },
+        {
+          "who": "ふみ",
+          "text": "挨拶{あいさつ}も「いつも大変{たいへん}お世話{せわ}になっております」に直{なお}っていてバッチリよ。",
+          "side": "right"
+        }
+      ],
+      "accent": "check",
+      "accent_at": 1.0
+    },
+    {
+      "template": "dialogue",
+      "cue": 94,
+      "until_cue": 97,
+      "title": "実践{じっせん}会話{かいわ}②：箇条書{かじょうが}き・添付{てんぷ}・結{むす}び・署名{しょめい}",
+      "layout": "bubbles",
+      "lines": [
+        {
+          "who": "はな",
+          "text": "日時{にちじ}・場所{ばしょ}・議題{ぎだい}は一二三{いちにさん}の数字{すうじ}で箇条書{かじょうが}きにして、丸{まる}付{つ}き数字{すうじ}はやめました！",
+          "side": "left"
+        },
+        {
+          "who": "ふみ",
+          "text": "添付{てんぷ}ファイル名{めい}も拡張子{かくちょうし}まで書{か}いてあるし、ウィルスチェックも済{す}んでいるわね。",
+          "side": "right"
+        },
+        {
+          "who": "はな",
+          "text": "結{むす}びには「恐{おそ}れ入{い}りますがまる月{がつ}まる日{にち}までにご連絡{れんらく}をお願{ねが}いいたします」と入{い}れました！",
+          "side": "left"
+        },
+        {
+          "who": "ふみ",
+          "text": "社外{しゃがい}向{む}けの署名{しょめい}も入{はい}っているし、誤字{ごじ}もゼロ！自信{じしん}を持{も}って送信{そうしん}ボタンを押{お}していいわよ！",
+          "side": "right"
+        }
+      ],
+      "accent": "star",
+      "accent_at": 1.0
+    },
+    {
+      "template": "vn",
+      "cue": 98,
+      "until_cue": 98,
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "lines": [
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "ここからは実践{じっせん}クイズ三本{さんぼん}勝負{しょうぶ}です！五秒{ごびょう}で正解{せいかい}を選{えら}んでくださいね！",
+          "vi": "Bây giờ là 3 câu đố thực chiến! Các bạn hãy chọn đáp án đúng trong 5 giây nhé!",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        }
+      ]
+    },
+    {
+      "template": "practice",
+      "cue": 99,
+      "until_cue": 99,
+      "title": "実践{じっせん}クイズ①：わかりやすい件名{けんめい}",
+      "question": "○○の納期{のうき}を延{の}ばしてほしい時{とき}、一番{いちばん}適切{てきせつ}な件名{けんめい}は？",
+      "options": [
+        "○○の納期{のうき}の件{けん}",
+        "○○の納期{のうき}延期{えんき}のお願{ねが}い",
+        "【緊急{きんきゅう}】初{はじ}めまして山本{やまもと}です"
+      ],
+      "answer": 1,
+      "delay": 4.2,
+      "think": 5,
+      "explain": "「何{なん}の納期{のうき}をどうしてほしいか（延期{えんき}のお願{ねが}い）」を20字{じ}以内{いない}で具体的{ぐたいてき}に書{か}きます！"
+    },
+    {
+      "template": "practice",
+      "cue": 100,
+      "until_cue": 100,
+      "title": "実践{じっせん}クイズ②：文字化{もじば}けの防止{ぼうし}",
+      "question": "文字化{もじば}けを防{ふせ}ぐため、ビジネスメールで使{つか}ってはいけないものは？",
+      "options": [
+        "1. 2. 3. などの半角{はんかく}数字{すうじ}",
+        "株式会社{かぶしきがいしゃ}（正式{せいしき}表記{ひょうき}）",
+        "丸{まる}付{つ}き数字{すうじ}（①②）や省略{しょうりゃく}記号{きごう}（㈱）"
+      ],
+      "answer": 2,
+      "delay": 4.5,
+      "think": 5,
+      "explain": "丸{まる}付{つ}き数字{すうじ}、ローマ数字{すうじ}、半角{はんかく}カタカナ、㈱などは機種{きしゅ}依存{いぞん}文字{もじ}なので使{つか}いません！"
+    },
+    {
+      "template": "practice",
+      "cue": 101,
+      "until_cue": 101,
+      "title": "実践{じっせん}クイズ③：添付{てんぷ}ファイルのマナー",
+      "question": "添付{てんぷ}ファイルを送{おく}る時{とき}のマナーとして【間違{まちが}っている】ものは？",
+      "options": [
+        "事前{じぜん}に相手{あいて}が開{ひら}けるか確認{かくにん}する",
+        "本文{ほんぶん}にファイル名{めい}と拡張子{かくちょうし}を書{か}く",
+        "重{おも}いファイルもそのまま無断{むだん}で送{おく}る"
+      ],
+      "answer": 2,
+      "delay": 4.5,
+      "think": 5,
+      "explain": "容量{ようりょう}が大{おお}きい時{とき}は分割{ぶんかつ}・ZIP圧縮{あっしゅく}・サーバ利用{りよう}を検討{けんとう}し、ウィルスチェックをして送{おく}ります！"
+    },
+    {
+      "template": "vn",
+      "cue": 102,
+      "until_cue": 107,
+      "sprite": "izumi-vn/izumi_teacher/O01_clap.png",
+      "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+      "accent": "star",
+      "accent_at": 1.0,
+      "lines": [
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "全問{ぜんもん}正解{せいかい}できましたか？間違{まちが}えやすいポイントをしっかり復習{ふくしゅう}しておきましょう！",
+          "vi": "Các bạn có trả lời đúng hết cả 3 câu không? Hãy ôn kỹ những điểm dễ nhầm này nhé!",
+          "sprite": "izumi-vn/izumi_teacher/O01_clap.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "最後{さいご}に、日本{にほん}のビジネス文化{ぶんか}豆知識{まめちしき}とコミュニケーションチャレンジです！",
+          "vi": "Cuối cùng là Góc văn hóa doanh nghiệp Nhật Bản và Thử thách giao tiếp!",
+          "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "日本{にほん}では、まだ一度{いちど}も会{あ}ったことがない取引先{とりひきさき}にも「[[いつもお世話{せわ}になっております]]」を使{つか}います。",
+          "vi": "Ở Nhật, dù chưa gặp mặt nhưng hai bên có giao dịch vẫn chào \"Luôn cảm ơn quý vị\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "これは個人{こじん}ではなく「[[会社{かいしゃ}同士{どうし}のご縁{えん}]]」に感謝{かんしゃ}する素敵{すてき}なマナーなんですよ。",
+          "vi": "Đó là nét văn hóa thể hiện lòng biết ơn với \"mối duyên hợp tác giữa hai công ty\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "ではチャレンジ！会議{かいぎ}を来週{らいしゅう}に延期{えんき}したいとき、二十字{にじゅうじ}以内{いない}でどんな件名{けんめい}をつけますか？",
+          "vi": "Thử thách: Muốn hoãn cuộc họp sang tuần sau, bạn đặt tiêu đề thế nào trong 20 chữ?",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生{せんせい}",
+          "text": "たとえば「[[七月{しちがつ}販促{はんそく}会議{かいぎ}の日程{にってい}変更{へんこう}のお願{ねが}い]]」と書{か}けば完璧{かんぺき}ですね！今日{きょう}の授業{じゅぎょう}はここまでです！",
+          "vi": "Ví dụ viết \"Xin đổi lịch họp bán hàng tháng 7\" là hoàn hảo! Bài học đến đây nhé!",
+          "sprite": "izumi-vn/izumi_teacher/O01_bow.png"
+        }
+      ],
+      "board": {
+        "title": "ビジネス文化{ぶんか} ＆ 今日{きょう}のチャレンジ！",
+        "formula": "会議{かいぎ}を延期{えんき}したいときの件名{けんめい}（20字{じ}以内{いない}）は？",
+        "rows": [
+          {
+            "jp": "豆知識{まめちしき}：「いつもお世話{せわ}になっております」＝ 会社{かいしゃ}同士{どうし}のご縁{えん}への感謝{かんしゃ}",
+            "vi": "Dùng cho mọi đối tác đã có giao dịch với công ty mình"
+          },
+          {
+            "jp": "解答例{かいとうれい}：[[7月{がつ}販促{はんそく}会議{かいぎ}の日程{にってい}変更{へんこう}のお願{ねが}い]]（16文字{もじ}）",
+            "vi": "Ngắn gọn, đủ từ khóa và dưới 20 ký tự!"
+          }
+        ]
+      }
+    }
+  ]
+}

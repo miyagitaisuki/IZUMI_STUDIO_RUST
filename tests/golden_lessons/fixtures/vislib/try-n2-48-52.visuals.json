@@ -1,0 +1,2635 @@
+{
+  "schema_version": 2,
+  "aspect": "16:9",
+  "scenes": [
+    {
+      "template": "title",
+      "title": "Bài 6 (1): 48〜52",
+      "subtitle": "Kể chuyện khó khăn & động viên bạn bè",
+      "background": "scenes/background/modern_japanese_office_interior___072c8801.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_surprised.png",
+      "badge": "TRY! N2",
+      "cue": 0,
+      "until_cue": 1,
+      "lineSprites": [
+        "cast/hana/hana_casual/O01_happy.png",
+        "cast/fumi/fumi_casual/O01_surprised.png"
+      ],
+      "overlay": {
+        "kind": "impact_flash",
+        "color": "#FDE047"
+      },
+      "sfx": [
+        {
+          "kind": "impact_flash_hit"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.0,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent": "badge_sweat",
+      "accent_at": 0.0,
+      "accent_duration": 2.2,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 2,
+      "until_cue": 5,
+      "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+      "lines": [
+        {
+          "who": "はな",
+          "text": "急{いそ}いで送{おく}ったばかりに…もう二度{にど}と急{いそ}ぐもんか！",
+          "vi": "Chỉ tại vội vàng gửi đi… từ nay quyết không vội nữa đâu!",
+          "sprite": "cast/hana/hana_casual/O01_thinking.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "まあまあ、今{いま}さら悩{なや}むことはないよ。取{と}り消{け}しできたんでしょ？",
+          "vi": "Thôi nào, giờ không cần lo nữa đâu. Cậu thu hồi tin nhắn kịp rồi mà?",
+          "sprite": "cast/fumi/fumi_casual/O01_thinking.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "ふふ、今{いま}の会話{かいわ}、もう第{だい}6課{か}の文法{ぶんぽう}だらけですね！",
+          "vi": "Hihi, mới mấy câu mà toàn ngữ pháp Bài 6 rồi đấy nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "48番{ばん}から52番{ばん}まで、各{かく}3つの場面{ばめん}で学{まな}びましょう。",
+          "vi": "Từ mẫu 48 đến 52, mỗi mẫu ta cùng học qua 3 tình huống nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_happy.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+      "board": {
+        "title": "Tình huống mở bài",
+        "kaiwa": [
+          {
+            "who": "はな",
+            "text": "急{いそ}いで送{おく}った[[ばかりに]]…もう二度{にど}と急{いそ}ぐ[[もんか]]！",
+            "vi": "Chỉ tại vội vàng gửi đi… quyết không vội nữa!",
+            "atLine": 0
+          },
+          {
+            "who": "ふみ",
+            "text": "今{いま}さら悩{なや}む[[ことはない]]よ。取{と}り消{け}しできたんでしょ？",
+            "vi": "Giờ không cần lo đâu. Thu hồi kịp rồi mà?",
+            "atLine": 1
+          },
+          {
+            "who": "いずみ先生",
+            "text": "今{いま}の会話{かいわ}、もう第{だい}6課{か}の文法{ぶんぽう}だらけですね！",
+            "vi": "Mới mấy câu đã toàn ngữ pháp Bài 6 rồi!",
+            "atLine": 2
+          },
+          {
+            "who": "いずみ先生",
+            "text": "48番{ばん}〜52番{ばん}、各{かく}3つの場面{ばめん}で学{まな}びましょう。",
+            "vi": "Học mẫu 48〜52 qua 3 tình huống nhé!",
+            "atLine": 3
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "badge_aha",
+      "overlay": {
+        "kind": "sunbeam_diagonal",
+        "opacity": 0.42
+      },
+      "sfx": [
+        {
+          "kind": "whoosh"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u03"
+        },
+        {
+          "kind": "pop",
+          "at_s": 11.864,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 11.864,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "kaiwa_window",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 390,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "max_visible": 2
+      }
+    },
+    {
+      "template": "grammar",
+      "title": "Mẫu 48: Chỉ vì ~ 「～ばかりに」",
+      "parts": [
+        {
+          "text": "普通形{ふつうけい}",
+          "label": "Thể thường",
+          "tone": "pink"
+        },
+        {
+          "text": "なAな／Nな",
+          "label": "Danh/Tính na",
+          "tone": "sky"
+        },
+        {
+          "text": "ばかりに",
+          "label": "Chỉ vì...",
+          "tone": "sun"
+        }
+      ],
+      "join": "+",
+      "result": {
+        "text": "悪{わる}い結果{けっか}",
+        "label": "Hối tiếc đáng tiếc"
+      },
+      "note": "Nặng sắc thái hối tiếc hơn 「～せいで」.",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "cue": 6,
+      "until_cue": 7,
+      "overlay": {
+        "kind": "grid_notebook",
+        "opacity": 0.32
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u07"
+        },
+        {
+          "kind": "pop",
+          "at_s": 5.242,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent": "badge_sparkle",
+      "accent_at": 5.242,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "horizontal_formula",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 593.6,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 8,
+      "until_cue": 14,
+      "background": "scenes/background/cozy_japanese_cafe_interior_illu__66a2b50f.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}1、バイト先{さき}でミスをしたはなさんの会話{かいわ}です。",
+          "vi": "Tình huống 1: Hội thoại khi Hana mắc lỗi ở chỗ làm thêm.",
+          "sprite": "izumi-vn/izumi_casual/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "はな、店{みせ}の倉庫{そうこ}が牛乳{ぎゅうにゅう}だらけだけど、何事{なにごと}？",
+          "vi": "Hana, kho quán toàn sữa bò thế này, có chuyện gì vậy?",
+          "sprite": "cast/fumi/fumi_casual/O01_thinking.png",
+          "danmaku": [
+            {
+              "word": "倉庫{そうこ}",
+              "meaning": "Nhà kho",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "はな",
+          "text": "ゼロを1つ多{おお}く打{う}ったばかりに、100本{ぽん}届{とど}いちゃって…。",
+          "vi": "Chỉ tại gõ dư một số 0 mà tận 100 hộp giao tới luôn...",
+          "sprite": "cast/hana/hana_casual/O01_thinking.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "うっかりしてたね。今日{きょう}は全員{ぜんいん}ミルク三昧{ざんまい}だ。",
+          "vi": "Cậu lơ đãng quá đấy. Hôm nay cả quán uống sữa thay cơm rồi.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+          "danmaku": [
+            {
+              "word": "三昧{ざんまい}",
+              "meaning": "Thỏa thích / ngập tràn",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "はな",
+          "text": "笑{わら}うことはないでしょ！店長{てんちょう}に謝{あやま}ってくるよ。",
+          "vi": "Đừng có cười nữa chứ! Để em đi xin lỗi quản lý đây.",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "はいはい、一緒{いっしょ}に謝{あやま}ってあげるから元気{げんき}出{だ}して。",
+          "vi": "Rồi rồi, anh đi xin lỗi cùng cho, tươi tỉnh lên nào.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "普通形{ふつうけい}につきますが、な形容詞{けいようし}と名詞{めいし}は「な」を付{つ}けます。",
+          "vi": "Đi với thể thường, riêng tính từ 「な」 và danh từ thì thêm 「な」.",
+          "sprite": "izumi-vn/izumi_casual/O01_happy.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+      "board": {
+        "title": "Tình huống 1: Đặt nhầm 100 hộp sữa",
+        "kaiwa": [
+          {
+            "who": "ふみ",
+            "text": "店{みせ}の倉庫{そうこ}が牛乳{ぎゅうにゅう}だらけだけど、何事{なにごと}？",
+            "vi": "Kho quán toàn sữa bò, chuyện gì vậy?",
+            "atLine": 1
+          },
+          {
+            "who": "はな",
+            "text": "ゼロを1つ多{おお}く打{う}った[[ばかりに]]、100本{ぽん}届{とど}いちゃって…。",
+            "vi": "Tại gõ dư một số 0 mà 100 hộp giao tới...",
+            "atLine": 2
+          },
+          {
+            "who": "ふみ",
+            "text": "今日{きょう}は全員{ぜんいん}ミルク三昧{ざんまい}だ。",
+            "vi": "Hôm nay cả quán uống sữa ngập tràn rồi.",
+            "atLine": 3
+          },
+          {
+            "who": "はな",
+            "text": "笑{わら}う[[ことはない]]でしょ！店長{てんちょう}に謝{あやま}ってくるよ。",
+            "vi": "Đừng cười nữa! Để em đi xin lỗi đây.",
+            "atLine": 4
+          },
+          {
+            "who": "ふみ",
+            "text": "一緒{いっしょ}に謝{あやま}ってあげるから元気{げんき}出{だ}して。",
+            "vi": "Anh đi xin lỗi cùng cho, tươi tỉnh lên.",
+            "atLine": 5
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "badge_exclaim",
+      "overlay": {
+        "kind": "camera_viewfinder",
+        "label": "REC ●"
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u09"
+        },
+        {
+          "kind": "pop",
+          "at_s": 11.685,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 11.685,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "kaiwa_window",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 390,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "max_visible": 2
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 15,
+      "until_cue": 20,
+      "background": "scenes/background/school_library_background_illust__32b81220.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}2、資格{しかく}試験{しけん}の苦{にが}い思{おも}い出{で}を聞{き}きましょう。",
+          "vi": "Tình huống 2: Nghe kỷ niệm đáng tiếc trong kỳ thi chứng chỉ nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "一年間{いちねんかん}、毎日{まいにち}遅{おそ}くまで試験{しけん}勉強{べんきょう}を続{つづ}けてきた。",
+          "vi": "Suốt một năm, ngày nào tôi cũng học thi đến tận khuya.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "しかし当日{とうじつ}、寝坊{ねぼう}したばかりに聴解{ちょうかい}が途中{とちゅう}からになった。",
+          "vi": "Thế nhưng hôm thi, chỉ vì ngủ quên mà phần nghe hiểu bị lỡ dở.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+          "danmaku": [
+            {
+              "word": "聴解{ちょうかい}",
+              "meaning": "Nghe hiểu",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "あと1点{てん}足{た}りないばかりに、不合格{ふごうかく}になってしまったのだ。",
+          "vi": "Chỉ vì thiếu đúng 1 điểm nữa thôi mà tôi đã bị trượt mất.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "先生{せんせい}、「合格{ごうかく}したばかりに」とは言{い}えないんですか？",
+          "vi": "Cô ơi, mình có nói 「合格したばかりに」 cho việc đỗ không ạ?",
+          "sprite": "cast/hana/hana_casual/O01_thinking.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "いい質問{しつもん}！良{よ}い結果{けっか}には使{つか}えないのが大切{たいせつ}な点{てん}です。",
+          "vi": "Câu hỏi hay! Điểm quan trọng là không dùng cho kết quả tốt nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "board": {
+        "style": "chalkboard",
+        "title": "Mẫu 48: Tình huống 2 & Lưu ý",
+        "formula": "寝坊{ねぼう}した[[ばかりに]]、聴解{ちょうかい}を逃{のが}した。",
+        "meaning": "Chỉ vì ngủ quên mà lỡ mất phần nghe hiểu.",
+        "note": "Cấm dùng cho kết quả tốt: 「合格{ごうかく}したばかりに」 ❌"
+      },
+      "accent": "stamp_ng",
+      "overlay": {
+        "kind": "dust_particles",
+        "opacity": 0.35
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u16"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 0.25,
+          "source": "auto_enrich",
+          "utterance_id": "u16",
+          "duration_s": 1.4
+        },
+        {
+          "kind": "pop",
+          "at_s": 28.274,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 28.274,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "chalkboard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 419.9,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 21,
+      "until_cue": 27,
+      "background": "scenes/background/rainy_japanese_street_illustration_45b6d544.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}3、カメラ好{ず}きな二人{ふたり}の週末{しゅうまつ}の会話{かいわ}です。",
+          "vi": "Tình huống 3: Hội thoại cuối tuần của hai bạn mê chụp ảnh.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "せっかく新{あたら}しいカメラを買{か}ったのに、外{そと}は土砂降{どしゃぶ}りだよ。",
+          "vi": "Mất công mua máy ảnh mới mà ngoài trời lại mưa như trút nước.",
+          "sprite": "cast/hana/hana_casual/O01_neutral.png",
+          "danmaku": [
+            {
+              "word": "土砂降{どしゃぶ}り",
+              "meaning": "Mưa như trút nước",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "ふみ",
+          "text": "台風{たいふう}が近{ちか}づいているばかりに、撮影{さつえい}会{かい}も中止{ちゅうし}だって。",
+          "vi": "Chỉ tại bão đang đến gần mà buổi chụp ảnh cũng bị hủy luôn rồi.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "今日{きょう}だけ休{やす}みなのに！運{うん}が悪{わる}いばかりに最悪{さいあく}だよ。",
+          "vi": "Chỉ có hôm nay được nghỉ thôi mà! Đúng là đen đủi hết chỗ nói.",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "じゃあ、カフェでケーキの撮影{さつえい}大会{たいかい}に切{き}り替{か}えようよ。",
+          "vi": "Thế thì đổi sang đại hội chụp ảnh bánh ngọt ở quán cà phê đi!",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "おっ、それならおいしいし最高{さいこう}だね！",
+          "vi": "Ồ, thế thì vừa ngon vừa hết ý luôn đấy!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "書{か}き言葉{ことば}では「～であるばかりに」の形{かたち}もよく出{で}ますよ。",
+          "vi": "Trong văn viết cũng rất hay gặp dạng 「～であるばかりに」 nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "board": {
+        "title": "Tình huống 3: Trời mưa hủy lịch chụp",
+        "kaiwa": [
+          {
+            "who": "はな",
+            "text": "新{あたら}しいカメラを買{か}ったのに、外{そと}は土砂降{どしゃぶ}りだよ。",
+            "vi": "Mua máy mới mà ngoài trời mưa như trút.",
+            "atLine": 1
+          },
+          {
+            "who": "ふみ",
+            "text": "台風{たいふう}が近{ちか}づいている[[ばかりに]]、撮影{さつえい}会{かい}も中止{ちゅうし}だって。",
+            "vi": "Tại bão đến gần mà buổi chụp cũng hủy.",
+            "atLine": 2
+          },
+          {
+            "who": "はな",
+            "text": "運{うん}が悪{わる}い[[ばかりに]]最悪{さいあく}だよ。",
+            "vi": "Đúng là đen đủi hết chỗ nói.",
+            "atLine": 3
+          },
+          {
+            "who": "ふみ",
+            "text": "カフェでケーキの撮影{さつえい}大会{たいかい}に切{き}り替{か}えようよ。",
+            "vi": "Đổi sang chụp bánh ngọt ở quán cà phê đi!",
+            "atLine": 4
+          },
+          {
+            "who": "はな",
+            "text": "それならおいしいし最高{さいこう}だね！",
+            "vi": "Thế thì vừa ngon vừa hết ý luôn!",
+            "atLine": 5
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "badge_sigh",
+      "overlay": {
+        "kind": "line_badge",
+        "label": "文法",
+        "color": "#D63329"
+      },
+      "sfx": [
+        {
+          "kind": "whoosh"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u22"
+        },
+        {
+          "kind": "pop",
+          "at_s": 17.333,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 17.333,
+      "accent_duration": 2.2,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "kaiwa_window",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 390,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "max_visible": 2
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 28,
+      "until_cue": 30,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "さて、友達{ともだち}が落ち込{おちこ}んでいるとき、どう励{はげ}ましますか？",
+          "vi": "Nào, khi bạn mình đang buồn bã thì ta động viên thế nào nhỉ?",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "49番{ばん}は「必要{ひつよう}ないよ」と優{やさ}しく言{い}う「～ことはない」です。",
+          "vi": "Mẫu 49 là 「～ことはない」, khuyên nhủ nhẹ nhàng \"không cần phải...\".",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "動詞{どうし}の辞書形{じしょけい}につき、相手{あいて}を安心{あんしん}させたり励{はげ}ますときに使{つか}います。",
+          "vi": "Đi với động từ thể từ điển, dùng khi muốn trấn an hoặc động viên đối phương.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "board": {
+        "style": "chalkboard",
+        "title": "Mẫu 49: Không cần 「～ことはない」",
+        "formula": "V辞書形{じしょけい} ＋ [[ことはない／こともない]]",
+        "meaning": "Không cần thiết phải ~ / Không làm ~ cũng được",
+        "note": "Trấn an, động viên nhẹ nhàng; đi với động từ thể từ điển."
+      },
+      "accent": "badge_question",
+      "overlay": {
+        "kind": "grid_notebook",
+        "opacity": 0.32
+      },
+      "sfx": [
+        {
+          "kind": "pop",
+          "at_s": 0.0,
+          "source": "auto_enrich"
+        },
+        {
+          "kind": "whoosh"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u29"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 0.25,
+          "source": "auto_enrich",
+          "utterance_id": "u29",
+          "duration_s": 1.4
+        }
+      ],
+      "accent_at": 0.0,
+      "accent_duration": 2.2,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "chalkboard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 411.3,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 31,
+      "until_cue": 37,
+      "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}1、発表{はっぴょう}前{まえ}に緊張{きんちょう}しているはなさんの会話{かいわ}です。",
+          "vi": "Tình huống 1: Hana đang hồi hộp trước giờ thuyết trình.",
+          "sprite": "izumi-vn/izumi_casual/O01_smile.png"
+        },
+        {
+          "who": "はな",
+          "text": "ふみ先輩{せんぱい}、緊張{きんちょう}でお腹{なか}が痛{いた}くなってきたよ…。",
+          "vi": "Anh Fumi ơi, em hồi hộp tới mức đau bụng luôn rồi nè...",
+          "sprite": "cast/hana/hana_casual/O01_thinking.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "そんなにおびえることはないよ。準備{じゅんび}は完璧{かんぺき}なんだから。",
+          "vi": "Không việc gì phải sợ thế đâu. Em chuẩn bị hoàn hảo rồi mà.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+          "danmaku": [
+            {
+              "word": "おびえる",
+              "meaning": "Sợ hãi, run sợ",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "はな",
+          "text": "でも、もし質問{しつもん}に答{こた}えられなかったらどうしよう。",
+          "vi": "Nhưng nhỡ em không trả lời được câu hỏi thì sao ạ?",
+          "sprite": "cast/hana/hana_casual/O01_neutral.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "完璧{かんぺき}を目{め}指{ざ}すことはないさ。笑顔{えがお}で話{はな}せば大丈夫{だいじょうぶ}！",
+          "vi": "Không cần phải nhắm tới sự hoàn hảo đâu. Cứ cười nói tự tin là ổn!",
+          "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+        },
+        {
+          "who": "はな",
+          "text": "うん！深呼吸{しんこきゅう}して、落{お}ち着{つ}いて話{はな}してみるね。",
+          "vi": "Vâng! Em sẽ hít thở sâu rồi bình tĩnh nói thử xem ạ.",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「心配{しんぱい}することはない」は相手{あいて}を安心{あんしん}させる定番{ていばん}です。",
+          "vi": "「心配することはない」 là câu quen thuộc để giúp người khác yên tâm.",
+          "sprite": "izumi-vn/izumi_casual/O01_smile.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_smile.png",
+      "board": {
+        "title": "Tình huống 1: Động viên trước giờ thi",
+        "kaiwa": [
+          {
+            "who": "はな",
+            "text": "緊張{きんちょう}でお腹{なか}が痛{いた}くなってきたよ…。",
+            "vi": "Em hồi hộp tới mức đau bụng luôn rồi...",
+            "atLine": 1
+          },
+          {
+            "who": "ふみ",
+            "text": "そんなにおびえる[[ことはない]]よ。準備{じゅんび}は完璧{かんぺき}なんだから。",
+            "vi": "Không việc gì phải sợ. Chuẩn bị hoàn hảo rồi.",
+            "atLine": 2
+          },
+          {
+            "who": "はな",
+            "text": "質問{しつもん}に答{こた}えられなかったらどうしよう。",
+            "vi": "Nhỡ không trả lời được câu hỏi thì sao ạ?",
+            "atLine": 3
+          },
+          {
+            "who": "ふみ",
+            "text": "完璧{かんぺき}を目{め}指{ざ}す[[ことはない]]さ。笑顔{えがお}で話{はな}せば大丈夫{だいじょうぶ}！",
+            "vi": "Không cần hoàn hảo đâu. Cứ cười tự tin là ổn!",
+            "atLine": 4
+          },
+          {
+            "who": "はな",
+            "text": "深呼吸{しんこきゅう}して、落{お}ち着{つ}いて話{はな}してみるね。",
+            "vi": "Em hít thở sâu rồi bình tĩnh nói thử xem ạ.",
+            "atLine": 5
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "badge_heart",
+      "overlay": {
+        "kind": "camera_viewfinder",
+        "label": "REC ●"
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u32"
+        },
+        {
+          "kind": "pop",
+          "at_s": 23.14,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 23.14,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "kaiwa_window",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 390,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "max_visible": 2
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 38,
+      "until_cue": 43,
+      "background": "scenes/background/bg_japanese_bookstore.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}2、書店{しょてん}で参考書{さんこうしょ}を選{えら}ぶ二人{ふたり}を見{み}てみましょう。",
+          "vi": "Tình huống 2: Cùng xem hai bạn chọn sách tham khảo ở hiệu sách nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "はな、かごの中{なか}が参考書{さんこうしょ}で山盛{やまも}りになってるけど！",
+          "vi": "Hana, giỏ hàng của em chất thành núi sách tham khảo rồi kìa!",
+          "sprite": "cast/fumi/fumi_casual/O01_happy.png",
+          "danmaku": [
+            {
+              "word": "山盛{やまも}り",
+              "meaning": "Chất cao như núi",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "はな",
+          "text": "合格{ごうかく}したいから、棚{たな}の本{ほん}を全部{ぜんぶ}買{か}おうと思{おも}って！",
+          "vi": "Vì muốn đỗ nên em định mua hết cả kệ sách luôn đấy!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "そんなに買{か}うこともないよ。まず1冊{いっさつ}をしっかりやりなよ。",
+          "vi": "Cũng không cần mua nhiều thế đâu. Làm kỹ 1 cuốn trước đã nào.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "たしかに…お財布{さいふ}の中{なか}も軽{かる}くなっちゃうもんね。",
+          "vi": "Công nhận... ví tiền cũng nhẹ hẫng đi mất thật.",
+          "sprite": "cast/hana/hana_casual/O01_thinking.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「～こともない」にすると、「絶対{ぜったい}ダメ」より柔{やわ}らかい響{ひび}きになります。",
+          "vi": "Đổi sang 「～こともない」 thì nghe nhẹ nhàng, bớt gắt hơn nữa.",
+          "sprite": "izumi-vn/izumi_casual/O01_happy.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+      "board": {
+        "title": "Tình huống 2: Núi sách ở hiệu sách",
+        "kaiwa": [
+          {
+            "who": "ふみ",
+            "text": "かごの中{なか}が参考書{さんこうしょ}で山盛{やまも}りになってるけど！",
+            "vi": "Giỏ hàng chất thành núi sách tham khảo rồi!",
+            "atLine": 1
+          },
+          {
+            "who": "はな",
+            "text": "棚{たな}の本{ほん}を全部{ぜんぶ}買{か}おうと思{おも}って！",
+            "vi": "Em định mua hết cả kệ sách luôn đấy!",
+            "atLine": 2
+          },
+          {
+            "who": "ふみ",
+            "text": "そんなに買{か}う[[こともない]]よ。まず1冊{いっさつ}をしっかりやりなよ。",
+            "vi": "Không cần mua nhiều thế đâu. Làm kỹ 1 cuốn đã.",
+            "atLine": 3
+          },
+          {
+            "who": "はな",
+            "text": "お財布{さいふ}の中{なか}も軽{かる}くなっちゃうもんね。",
+            "vi": "Ví tiền cũng nhẹ hẫng đi mất thật.",
+            "atLine": 4
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "badge_exclaim",
+      "overlay": {
+        "kind": "line_badge",
+        "label": "文法",
+        "color": "#D63329"
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u39"
+        },
+        {
+          "kind": "pop",
+          "at_s": 5.8,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 5.8,
+      "accent_duration": 2.2,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "kaiwa_window",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 390,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "max_visible": 2
+      }
+    },
+    {
+      "template": "compare",
+      "title": "Phân biệt 「ことはない」 vs 「なくてもいい」",
+      "left": {
+        "title": "「～ことはない」",
+        "items": [
+          "Khuyên nhủ, động viên bạn bè",
+          "Sắc thái nhẹ nhàng, an ủi",
+          "Tránh nói với cấp trên"
+        ],
+        "tone": "sky"
+      },
+      "right": {
+        "title": "「～なくてもいい」",
+        "items": [
+          "Cho phép, miễn nghĩa vụ",
+          "Khách quan, trung tính",
+          "Dùng được rộng hơn"
+        ],
+        "tone": "sun"
+      },
+      "background": "scenes/background/modern_workspace_illustration_4e302e95.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "cue": 44,
+      "until_cue": 49,
+      "lineSprites": [
+        "izumi-vn/izumi_casual/O01_pointing.png",
+        "izumi-vn/izumi_casual/O01_pointing.png",
+        "izumi-vn/izumi_casual/O01_pointing.png",
+        "cast/hana/hana_casual/O01_thinking.png",
+        "izumi-vn/izumi_casual/O01_pointing.png",
+        "izumi-vn/izumi_casual/O01_pointing.png"
+      ],
+      "overlay": {
+        "kind": "white_flash"
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u45"
+        },
+        {
+          "kind": "pop",
+          "at_s": 20.777,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent": "swap_arrows",
+      "accent_at": 20.777,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "side_by_side",
+        "font_scale": 0.88,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 690.6,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "grammar",
+      "title": "Mẫu 50: So với ~ 「～に比{くら}べて」",
+      "parts": [
+        {
+          "text": "名詞{めいし}",
+          "label": "Danh từ mốc",
+          "tone": "pink"
+        },
+        {
+          "text": "に比{くら}べて",
+          "label": "So với...",
+          "tone": "sky"
+        }
+      ],
+      "join": "+",
+      "result": {
+        "text": "違{ちが}いを対比{たいひ}",
+        "label": "So sánh chênh lệch"
+      },
+      "note": "Giống 「～より」 nhưng đối chiếu rõ 2 đối tượng hơn.",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "cue": 50,
+      "until_cue": 51,
+      "overlay": {
+        "kind": "grid_notebook",
+        "opacity": 0.32
+      },
+      "sfx": [
+        {
+          "kind": "whoosh"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u51"
+        },
+        {
+          "kind": "pop",
+          "at_s": 5.415,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent": "badge_sparkle",
+      "accent_at": 5.415,
+      "accent_duration": 2.2,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "horizontal_formula",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 658.9,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 52,
+      "until_cue": 58,
+      "background": "scenes/background/bg_school_hallway.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}1、日本語{にほんご}の成長{せいちょう}を振{ふ}り返{かえ}る二人{ふたり}の会話{かいわ}です。",
+          "vi": "Tình huống 1: Hai bạn nhìn lại sự tiến bộ tiếng Nhật của mình.",
+          "sprite": "izumi-vn/izumi_casual/O01_smile.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "はな、最近{さいきん}ニュースを聞{き}き取{と}れるようになったよね。",
+          "vi": "Hana, dạo này em nghe hiểu được tin tức rồi nhỉ.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "本当{ほんとう}ですか？去年{きょねん}に比{くら}べて語彙{ごい}が増{ふ}えたおかげかも！",
+          "vi": "Thật ạ? Chắc nhờ vốn từ tăng lên so với năm ngoái đấy ạ!",
+          "sprite": "cast/hana/hana_casual/O01_thinking.png",
+          "danmaku": [
+            {
+              "word": "語彙{ごい}",
+              "meaning": "Vốn từ vựng",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "ふみ",
+          "text": "去年{きょねん}は3単語{たんご}に1回{いっかい}「えっ？」って聞{き}き返{かえ}してたもんね。",
+          "vi": "Năm ngoái cứ 3 từ là em lại hỏi \"hả?\" một lần mà.",
+          "sprite": "cast/fumi/fumi_casual/O01_surprised.png"
+        },
+        {
+          "who": "はな",
+          "text": "もう、昔{むかし}と比{くら}べていじわる言{い}わないでくださいよ！",
+          "vi": "Thôi mà, đừng có đem chuyện ngày xưa ra trêu em nữa!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "ごめんごめん、すごく上達{じょうたつ}したって褒{ほ}めたんだよ。",
+          "vi": "Xin lỗi xin lỗi, anh đang khen em tiến bộ vượt bậc đấy chứ.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+          "danmaku": [
+            {
+              "word": "上達{じょうたつ}",
+              "meaning": "Tiến bộ, giỏi lên",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「名詞{めいし}＋に比{くら}べて」で、比{くら}べる基準{きじゅん}を明確{めいかく}にできます。",
+          "vi": "Dùng 「Danh từ + に比べて」 giúp nêu rõ mốc đối tượng đem so sánh.",
+          "sprite": "izumi-vn/izumi_casual/O01_smile.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_smile.png",
+      "board": {
+        "title": "Tình huống 1: Tiến bộ so với năm ngoái",
+        "kaiwa": [
+          {
+            "who": "ふみ",
+            "text": "最近{さいきん}ニュースを聞{き}き取{と}れるようになったよね。",
+            "vi": "Dạo này em nghe hiểu tin tức rồi nhỉ.",
+            "atLine": 1
+          },
+          {
+            "who": "はな",
+            "text": "去年{きょねん}[[に比{くら}べて]]語彙{ごい}が増{ふ}えたおかげかも！",
+            "vi": "Nhờ vốn từ tăng so với năm ngoái đấy ạ!",
+            "atLine": 2
+          },
+          {
+            "who": "ふみ",
+            "text": "去年{きょねん}は3単語{たんご}に1回{いっかい}「えっ？」って聞{き}き返{かえ}してたもんね。",
+            "vi": "Năm ngoái cứ 3 từ lại hỏi 'hả?' một lần.",
+            "atLine": 3
+          },
+          {
+            "who": "はな",
+            "text": "昔{むかし}[[と比{くら}べて]]いじわる言{い}わないでくださいよ！",
+            "vi": "Đừng đem chuyện xưa ra trêu em nữa!",
+            "atLine": 4
+          },
+          {
+            "who": "ふみ",
+            "text": "すごく上達{じょうたつ}したって褒{ほ}めたんだよ。",
+            "vi": "Anh đang khen em tiến bộ vượt bậc đấy.",
+            "atLine": 5
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "badge_shy",
+      "overlay": {
+        "kind": "sunbeam_diagonal",
+        "opacity": 0.42
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u53"
+        },
+        {
+          "kind": "pop",
+          "at_s": 23.406,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 23.406,
+      "accent_duration": 2.2,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "kaiwa_window",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 390,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "max_visible": 2
+      }
+    },
+    {
+      "template": "chart",
+      "title": "Tình huống 2: Tokyo vs Địa phương",
+      "kind": "bar",
+      "items": [
+        {
+          "label": "Tiền nhà Tokyo",
+          "value": 85,
+          "tone": "pink"
+        },
+        {
+          "label": "Tiền nhà Quê",
+          "value": 40,
+          "tone": "sky"
+        },
+        {
+          "label": "Giao thông Tokyo",
+          "value": 95,
+          "tone": "mint"
+        },
+        {
+          "label": "Giao thông Quê",
+          "value": 45,
+          "tone": "sun"
+        }
+      ],
+      "highlight": 2,
+      "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_confident.png",
+      "cue": 59,
+      "until_cue": 63,
+      "overlay": {
+        "kind": "next_stop_hud",
+        "label": "Next lesson",
+        "opacity": 0.96
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u60"
+        },
+        {
+          "kind": "pop",
+          "at_s": 23.043,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent": "star",
+      "accent_at": 23.043,
+      "accent_duration": 2.2,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "compare",
+      "title": "Phân biệt 「に比{くら}べて」 vs 「に対{たい}して」",
+      "left": {
+        "title": "「～に比{くら}べて」",
+        "items": [
+          "So sánh mức độ hơn/kém",
+          "Đi với danh từ mốc so sánh",
+          "去年{きょねん}に比{くら}べて暖{あたた}かい"
+        ],
+        "tone": "sky"
+      },
+      "right": {
+        "title": "「～に対{たい}して」",
+        "items": [
+          "Đối lập hai mặt / hướng tới",
+          "Không nhất thiết so hơn kém",
+          "Tránh nhầm 「によって」 (tùy theo)"
+        ],
+        "tone": "sun"
+      },
+      "background": "scenes/background/bg_japanese_ramen_shop.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "cue": 64,
+      "until_cue": 70,
+      "lineSprites": [
+        "izumi-vn/izumi_casual/O01_pointing.png",
+        "cast/hana/hana_casual/O01_neutral.png",
+        "cast/fumi/fumi_casual/O01_neutral.png",
+        "cast/hana/hana_casual/O01_happy.png",
+        "cast/hana/hana_casual/O01_thinking.png",
+        "izumi-vn/izumi_casual/O01_pointing.png",
+        "izumi-vn/izumi_casual/O01_pointing.png"
+      ],
+      "overlay": {
+        "kind": "line_badge",
+        "label": "文法",
+        "color": "#D63329"
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u65"
+        },
+        {
+          "kind": "pop",
+          "at_s": 30.827,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent": "badge_aha",
+      "accent_at": 30.827,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "side_by_side",
+        "font_scale": 0.78,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 651.5,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 71,
+      "until_cue": 73,
+      "background": "scenes/background/bg_school_rooftop.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "誰{だれ}かにからかわれたり負{ま}けそうなとき、どう言{い}い返{かえ}しますか？",
+          "vi": "Khi bị ai trêu chọc hay sắp thua cuộc, bạn đáp trả thế nào?",
+          "sprite": "izumi-vn/izumi_casual/O01_confident.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "51番{ばん}は強{つよ}い決意{けつい}や否定{ひてい}を表{あらわ}す「～ものか・～もんか」です。",
+          "vi": "Mẫu 51 là 「～ものか・～もんか」, thể hiện quyết tâm hoặc phủ định mạnh.",
+          "sprite": "izumi-vn/izumi_casual/O01_confident.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「絶対{ぜったい}に～しない！」という強{つよ}い決意{けつい}や、相手{あいて}への反論{はんろん}を表{あらわ}します。",
+          "vi": "Thể hiện quyết tâm \"tuyệt đối không ~!\" hoặc phản bác mạnh mẽ lời đối phương.",
+          "sprite": "izumi-vn/izumi_casual/O01_confident.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_confident.png",
+      "board": {
+        "style": "chalkboard",
+        "title": "Mẫu 51: Quyết không 「～ものか・もんか」",
+        "formula": "Vる・いA・なAな・Nな ＋ [[ものか／もんか]]",
+        "meaning": "Quyết không ~! / Làm gì có chuyện ~!",
+        "note": "Nhấn mạnh quyết tâm bản thân hoặc phản bác mạnh lời đối phương."
+      },
+      "accent": "badge_question",
+      "overlay": {
+        "kind": "speedlines"
+      },
+      "sfx": [
+        {
+          "kind": "anime_speed_whoosh"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.0,
+          "source": "auto_enrich"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u72"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 0.25,
+          "source": "auto_enrich",
+          "utterance_id": "u72",
+          "duration_s": 1.4
+        }
+      ],
+      "accent_at": 0.0,
+      "accent_duration": 2.2,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "chalkboard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 439.9,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 74,
+      "until_cue": 79,
+      "background": "scenes/background/school_library_illustration_3735c31f.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}1、模擬{もぎ}試験{しけん}の前{まえ}の熱{あつ}い独{どく}白{はく}を聞{き}いてみましょう。",
+          "vi": "Tình huống 1: Nghe đoạn độc thoại đầy khí thế trước kỳ thi thử nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "正直{しょうじき}、最近{さいきん}は毎日{まいにち}問題集{もんだいしゅう}ばかりで嫌{いや}になることもある。",
+          "vi": "Thú thật dạo này ngày nào cũng ôm đề luyện nên có lúc thấy nản lắm.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "でも、ここまで努力{どりょく}してきて途中{とちゅう}で諦{あきら}めるものか！",
+          "vi": "Nhưng đã cố gắng đến mức này rồi, quyết không bỏ cuộc giữa chừng!",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+          "danmaku": [
+            {
+              "word": "諦{あきら}める",
+              "meaning": "Từ bỏ, bỏ cuộc",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "次{つぎ}の本番{ほんばん}では、絶対{ぜったい}に合格{ごうかく}して笑顔{えがお}で帰{かえ}るんだ。",
+          "vi": "Kỳ thi thật sắp tới nhất định mình sẽ đỗ và mỉm cười trở về.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「絶対{ぜったい}～しない！」と自分{じぶん}に誓{ちか}う気持{きも}ちが表{あらわ}れます。",
+          "vi": "Thể hiện tâm trạng tự thề với bản thân \"tuyệt đối không làm ~!\".",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "な形容詞{けいようし}と名詞{めいし}には「な」を挟{はさ}むのを忘{わす}れないでね。",
+          "vi": "Nhớ chèn 「な」 vào giữa tính từ 「な」 và danh từ nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "board": {
+        "style": "chalkboard",
+        "title": "Tình huống 1: Quyết tâm thi thử N2",
+        "formula": "Vる・いA / なAな・Nな ＋ [[ものか／もんか]]",
+        "meaning": "Quyết không ~ / Làm gì có chuyện ~!",
+        "note": "Ghi nhớ chèn 「な」 sau tính từ 「な」 và danh từ."
+      },
+      "accent": "badge_sparkle",
+      "overlay": {
+        "kind": "dust_particles",
+        "opacity": 0.35
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u75"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 0.25,
+          "source": "auto_enrich",
+          "utterance_id": "u75",
+          "duration_s": 1.4
+        },
+        {
+          "kind": "pop",
+          "at_s": 11.878,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 11.878,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "chalkboard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 396.7,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 80,
+      "until_cue": 86,
+      "background": "scenes/background/bg_konbini_interior.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}2、アルバイトでからかわれたときの反論{はんろん}です。",
+          "vi": "Tình huống 2: Màn phản pháo khi bị trêu chuyện làm thêm.",
+          "sprite": "izumi-vn/izumi_casual/O01_surprised.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "はな、ケーキ屋{や}のバイトって箱{はこ}に詰{つ}めるだけで楽{らく}そうだよね。",
+          "vi": "Hana, làm thêm ở tiệm bánh chỉ việc xếp vào hộp chắc nhàn lắm nhỉ.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+          "danmaku": [
+            {
+              "word": "詰{つ}める",
+              "meaning": "Đóng gói, xếp vào",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "はな",
+          "text": "楽{らく}なもんか！クリスマス前{まえ}は1日{いちにち}500箱{はこ}も詰{つ}めるんだよ！",
+          "vi": "Nhàn cái nỗi gì! Trước Giáng sinh một ngày xếp tận 500 hộp đấy!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "えっ、500箱{はこ}！？それじゃあ休憩{きゅうけい}する暇{ひま}もないね。",
+          "vi": "Hả, 500 hộp cơ á?! Thế thì chẳng có lúc nào nghỉ luôn nhỉ.",
+          "sprite": "cast/fumi/fumi_casual/O01_surprised.png"
+        },
+        {
+          "who": "はな",
+          "text": "そうだよ！楽{らく}な仕事{しごと}なもんか、腰{こし}がパンパンなんだから。",
+          "vi": "Đúng rồi! Làm gì có việc nào nhàn, lưng em nhức mỏi luôn đây này.",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "失礼{しつれい}しました！今度{こんど}ショートケーキ買{か}いに行{い}くよ。",
+          "vi": "Anh xin lỗi! Lần tới anh qua ủng hộ bánh kem nhé.",
+          "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "相手{あいて}の言{い}ったことを「絶対{ぜったい}違{ちが}う！」と否定{ひてい}するときにも使{つか}います。",
+          "vi": "Cũng dùng khi bác bỏ thẳng thừng lời đối phương: \"làm gì có chuyện đó!\".",
+          "sprite": "izumi-vn/izumi_casual/O01_surprised.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_surprised.png",
+      "board": {
+        "title": "Tình huống 2: Phản pháo 「楽{らく}なもんか！」",
+        "kaiwa": [
+          {
+            "who": "ふみ",
+            "text": "ケーキ屋{や}のバイトって箱{はこ}に詰{つ}めるだけで楽{らく}そうだよね。",
+            "vi": "Làm thêm tiệm bánh xếp hộp chắc nhàn lắm nhỉ.",
+            "atLine": 1
+          },
+          {
+            "who": "はな",
+            "text": "楽{らく}[[なもんか]]！1日{いちにち}500箱{はこ}も詰{つ}めるんだよ！",
+            "vi": "Nhàn cái nỗi gì! Một ngày xếp tận 500 hộp đấy!",
+            "atLine": 2
+          },
+          {
+            "who": "ふみ",
+            "text": "500箱{はこ}！？休憩{きゅうけい}する暇{ひま}もないね。",
+            "vi": "500 hộp cơ á?! Chẳng có lúc nào nghỉ luôn nhỉ.",
+            "atLine": 3
+          },
+          {
+            "who": "はな",
+            "text": "楽{らく}な仕事{しごと}[[なもんか]]、腰{こし}がパンパンなんだから。",
+            "vi": "Làm gì có việc nào nhàn, lưng nhức mỏi đây.",
+            "atLine": 4
+          },
+          {
+            "who": "ふみ",
+            "text": "失礼{しつれい}しました！今度{こんど}買{か}いに行{い}くよ。",
+            "vi": "Anh xin lỗi! Lần tới anh qua ủng hộ nhé.",
+            "atLine": 5
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "badge_angry",
+      "overlay": {
+        "kind": "impact_flash",
+        "color": "#FDE047"
+      },
+      "sfx": [
+        {
+          "kind": "impact_flash_hit"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u81"
+        },
+        {
+          "kind": "pop",
+          "at_s": 11.417,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 11.417,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "kaiwa_window",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 390,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "max_visible": 2
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 87,
+      "until_cue": 92,
+      "background": "scenes/background/daytime_japanese_shopping_street__d8b2ad45.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}3、サービスが悪{わる}い店{みせ}を出{で}たあとの会話{かいわ}です。",
+          "vi": "Tình huống 3: Hội thoại sau khi bước ra khỏi một quán phục vụ tệ.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "注文{ちゅうもん}を3回{さんかい}も間違{まちが}えるなんて、ひどい店{みせ}だったね。",
+          "vi": "Nhầm đơn tận 3 lần, đúng là quán tệ thật sự nhỉ.",
+          "sprite": "cast/hana/hana_casual/O01_neutral.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "ああ、あんな対応{たいおう}の悪{わる}い店{みせ}には二度{にど}と来{く}るもんか！",
+          "vi": "Ừ, cái quán thái độ tệ thế này thề không bao giờ quay lại!",
+          "sprite": "cast/fumi/fumi_casual/O01_happy.png",
+          "danmaku": [
+            {
+              "word": "二度{にど}と",
+              "meaning": "Không bao giờ nữa",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "はな",
+          "text": "丁寧{ていねい}に言{い}いたいときは「～ものですか」になりますか？",
+          "vi": "Khi muốn nói lịch sự thì đổi thành 「～ものですか」 đúng không cô?",
+          "sprite": "cast/hana/hana_casual/O01_thinking.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "そうです！話{はな}し言葉{ことば}は「もんか」、丁寧{ていねい}形{けい}は「もんですか」です。",
+          "vi": "Đúng rồi! Văn nói là 「もんか」, còn lịch sự là 「もんですか」.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "ただし、かなり強{つよ}い否定{ひてい}なので目上{めうえ}の人{ひと}には注意{ちゅうい}しましょう。",
+          "vi": "Tuy nhiên vì phủ định rất mạnh nên cẩn trọng khi nói với người trên nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "board": {
+        "title": "Tình huống 3: 「もんか」 vs 「もんですか」",
+        "kaiwa": [
+          {
+            "who": "はな",
+            "text": "注文{ちゅうもん}を3回{さんかい}も間違{まちが}えるなんて、ひどい店{みせ}だったね。",
+            "vi": "Nhầm đơn tận 3 lần, đúng là quán tệ thật.",
+            "atLine": 1
+          },
+          {
+            "who": "ふみ",
+            "text": "あんな店{みせ}には二度{にど}と来{く}る[[もんか]]！",
+            "vi": "Cái quán tệ thế này thề không bao giờ quay lại!",
+            "atLine": 2
+          },
+          {
+            "who": "はな",
+            "text": "丁寧{ていねい}に言{い}いたいときは「～[[ものですか]]」になりますか？",
+            "vi": "Muốn nói lịch sự thì đổi thành 「～ものですか」 ạ?",
+            "atLine": 3
+          },
+          {
+            "who": "いずみ先生",
+            "text": "話{はな}し言葉{ことば}は「[[もんか]]」、丁寧{ていねい}形{けい}は「[[もんですか]]」です。",
+            "vi": "Văn nói là 「もんか」, lịch sự là 「もんですか」.",
+            "atLine": 4
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "badge_exclaim",
+      "overlay": {
+        "kind": "line_badge",
+        "label": "文法",
+        "color": "#D63329"
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u88"
+        },
+        {
+          "kind": "pop",
+          "at_s": 22.615,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 22.615,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "kaiwa_window",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 390,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "max_visible": 2
+      }
+    },
+    {
+      "template": "grammar",
+      "title": "Mẫu 52: Lẽ thường 「～というものだ」",
+      "parts": [
+        {
+          "text": "N / 普通形{ふつうけい}",
+          "label": "Danh từ / Thể thường",
+          "tone": "pink"
+        },
+        {
+          "text": "というものだ",
+          "label": "Đó mới là...",
+          "tone": "mint"
+        }
+      ],
+      "join": "+",
+      "result": {
+        "text": "一般{いっぱん}的{てき}な本質{ほんしつ}",
+        "label": "Chân lý, lẽ thường"
+      },
+      "note": "Không phải ý kiến cá nhân mà là nhận định chung.",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "cue": 93,
+      "until_cue": 94,
+      "overlay": {
+        "kind": "luminous_ribbon"
+      },
+      "sfx": [
+        {
+          "kind": "whoosh"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u94"
+        },
+        {
+          "kind": "pop",
+          "at_s": 6.184,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent": "star",
+      "accent_at": 6.184,
+      "accent_duration": 2.2,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "horizontal_formula",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 593.6,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 95,
+      "until_cue": 101,
+      "background": "scenes/background/bg_family_restaurant.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}1、試験{しけん}前{まえ}に友達{ともだち}と助{たす}け合{あ}う場面{ばめん}です。",
+          "vi": "Tình huống 1: Lúc bạn bè giúp đỡ nhau trước kỳ thi.",
+          "sprite": "izumi-vn/izumi_casual/O01_happy.png"
+        },
+        {
+          "who": "はな",
+          "text": "ふみ先輩{せんぱい}、わざわざノートを貸{か}してくれてありがとう！",
+          "vi": "Anh Fumi, cảm ơn anh đã cất công cho em mượn vở ghi nhé!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "困{こま}ったときに助{たす}け合{あ}うのが仲間{なかま}というものだよ。",
+          "vi": "Lúc khó khăn giúp đỡ lẫn nhau mới gọi là đồng đội chứ.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "かっこいい！じゃあお礼{れい}に今日{きょう}の昼{ひる}は私{わたし}がおごります！",
+          "vi": "Ngầu quá đi! Vậy để cảm ơn, trưa nay em mời anh ăn nhé!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "いや、後輩{こうはい}におごらせるのは先輩{せんぱい}として恥{は}ずかしいものだよ。",
+          "vi": "Ấy, để đàn em trả tiền thì làm tiền bối ngại chết mất.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "えへへ、それじゃあ遠慮{えんりょ}なく割り勘{わりかん}にしましょう！",
+          "vi": "Hehe, thế thì tụi mình cứ chia đôi cho thoải mái nha!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png",
+          "danmaku": [
+            {
+              "word": "割り勘{わりかん}",
+              "meaning": "Chia đều tiền ăn",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「名詞{めいし}＋というものだ」は、「それが本来{ほんらい}の姿{すがた}だ」と響{ひび}きます。",
+          "vi": "「Danh từ + というものだ」 mang sắc thái \"đó mới đúng là bản chất\".",
+          "sprite": "izumi-vn/izumi_casual/O01_happy.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+      "board": {
+        "title": "Tình huống 1: Giúp nhau mới là đồng đội",
+        "kaiwa": [
+          {
+            "who": "はな",
+            "text": "わざわざノートを貸{か}してくれてありがとう！",
+            "vi": "Cảm ơn anh đã cất công cho em mượn vở ghi!",
+            "atLine": 1
+          },
+          {
+            "who": "ふみ",
+            "text": "困{こま}ったときに助{たす}け合{あ}うのが仲間{なかま}[[というものだ]]よ。",
+            "vi": "Khó khăn giúp nhau mới gọi là đồng đội chứ.",
+            "atLine": 2
+          },
+          {
+            "who": "はな",
+            "text": "お礼{れい}に今日{きょう}の昼{ひる}は私{わたし}がおごります！",
+            "vi": "Để cảm ơn, trưa nay em mời anh ăn nhé!",
+            "atLine": 3
+          },
+          {
+            "who": "ふみ",
+            "text": "後輩{こうはい}におごらせるのは恥{は}ずかしい[[ものだ]]よ。",
+            "vi": "Để đàn em trả tiền thì tiền bối ngại chết.",
+            "atLine": 4
+          },
+          {
+            "who": "はな",
+            "text": "それじゃあ遠慮{えんりょ}なく割り勘{わりかん}にしましょう！",
+            "vi": "Thế thì tụi mình cứ chia đôi cho thoải mái nha!",
+            "atLine": 5
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "badge_heart",
+      "overlay": {
+        "kind": "camera_viewfinder",
+        "label": "REC ●"
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u96"
+        },
+        {
+          "kind": "pop",
+          "at_s": 11.427,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 11.427,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "kaiwa_window",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 390,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "max_visible": 2
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 102,
+      "until_cue": 107,
+      "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "場面{ばめん}2、ちょっと甘{あま}い計画{けいかく}にツッコミを入{い}れる会話{かいわ}です。",
+          "vi": "Tình huống 2: Màn \"chỉnh nhẹ\" kế hoạch hơi mơ mộng của Hana.",
+          "sprite": "izumi-vn/izumi_casual/O01_smile.png"
+        },
+        {
+          "who": "はな",
+          "text": "あと1週間{しゅうかん}だけど、エヌツー満点{まんてん}を目指{めざ}そうかな！",
+          "vi": "Chỉ còn 1 tuần nữa thôi, hay em đặt mục tiêu N2 điểm tuyệt đối nha!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "まったく勉強{べんきょう}せずに満点{まんてん}なんて、期待{きたい}しすぎというものだよ。",
+          "vi": "Không chịu học mà đòi điểm tuyệt đối, thế là kỳ vọng quá đà rồi đấy.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "うっ…正論{せいろん}すぎて言{い}い返{かえ}せないです。",
+          "vi": "Ực... nói chí lý quá làm em chẳng cãi lại được câu nào.",
+          "sprite": "cast/hana/hana_casual/O01_thinking.png",
+          "danmaku": [
+            {
+              "word": "正論{せいろん}",
+              "meaning": "Lẽ phải, lời chí lý",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "ふみ",
+          "text": "まずは過去問{かこもん}から地道{じみち}にいこう。それが近道{ちかみち}というものさ。",
+          "vi": "Trước hết cứ cày đề cũ từ từ đi. Đó mới là đường tắt đấy.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "動詞{どうし}・い形容詞{けいようし}は普通形{ふつうけい}、な形容詞{けいようし}は「だ」でつなぎます。",
+          "vi": "Động từ và tính từ 「い」 dùng thể thường, tính từ 「な」 gắn 「だ」.",
+          "sprite": "izumi-vn/izumi_casual/O01_smile.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_smile.png",
+      "board": {
+        "title": "Tình huống 2: Kỳ vọng quá đà rồi!",
+        "kaiwa": [
+          {
+            "who": "はな",
+            "text": "あと1週間{しゅうかん}だけど、エヌツー満点{まんてん}を目指{めざ}そうかな！",
+            "vi": "Còn 1 tuần nữa, em đặt mục tiêu N2 điểm tối đa nha!",
+            "atLine": 1
+          },
+          {
+            "who": "ふみ",
+            "text": "勉強{べんきょう}せずに満点{まんてん}なんて、期待{きたい}しすぎ[[というものだ]]よ。",
+            "vi": "Chưa học mà đòi điểm tuyệt đối, kỳ vọng quá đà rồi.",
+            "atLine": 2
+          },
+          {
+            "who": "はな",
+            "text": "うっ…正論{せいろん}すぎて言{い}い返{かえ}せないです。",
+            "vi": "Ực... nói chí lý quá làm em chẳng cãi lại được.",
+            "atLine": 3
+          },
+          {
+            "who": "ふみ",
+            "text": "過去問{かこもん}から地道{じみち}にいこう。それが近道{ちかみち}[[というもの]]さ。",
+            "vi": "Cứ cày đề cũ từ từ đi. Đó mới là đường tắt đấy.",
+            "atLine": 4
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "badge_sweat",
+      "overlay": {
+        "kind": "white_flash"
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u103"
+        },
+        {
+          "kind": "pop",
+          "at_s": 17.372,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 17.372,
+      "accent_duration": 2.2,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "kaiwa_window",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 390,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "max_visible": 2
+      }
+    },
+    {
+      "template": "compare",
+      "title": "Phân biệt 「というものだ」 vs 「と思{おも}う」",
+      "left": {
+        "title": "「～というものだ」",
+        "items": [
+          "Nhận định chung, lẽ thường",
+          "Không mang tính ý kiến riêng",
+          "Hợp câu chiêm nghiệm, châm ngôn"
+        ],
+        "tone": "sky"
+      },
+      "right": {
+        "title": "「～と思{おも}う」",
+        "items": [
+          "Cảm nghĩ, ý kiến cá nhân",
+          "Có thể khác với số đông",
+          "Dùng tự do trong hội thoại"
+        ],
+        "tone": "sun"
+      },
+      "background": "scenes/background/bg_riverside_sunset.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_confident.png",
+      "cue": 108,
+      "until_cue": 113,
+      "overlay": {
+        "kind": "luminous_ribbon"
+      },
+      "sfx": [
+        {
+          "kind": "ethereal_swell"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u109"
+        },
+        {
+          "kind": "pop",
+          "at_s": 22.955,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent": "badge_aha",
+      "accent_at": 22.955,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "side_by_side",
+        "font_scale": 0.78,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 651.5,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 114,
+      "until_cue": 114,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "では、5つの文法{ぶんぽう}が全部{ぜんぶ}入{はい}ったまとめの会話{かいわ}を聞{き}きましょう！",
+          "vi": "Bây giờ hãy cùng nghe đoạn hội thoại tổng hợp đủ cả 5 mẫu nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+          "bubble": {
+            "word": "総{そう}まとめ会話{かいわ}",
+            "meaning": "Hội thoại tổng hợp: Trước kỳ thi N2"
+          }
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+      "overlay": {
+        "kind": "line_badge",
+        "label": "文法",
+        "color": "#D63329"
+      },
+      "sfx": [
+        {
+          "kind": "whoosh"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u115"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "dialogue",
+      "cue": 115,
+      "until_cue": 122,
+      "lines": [
+        {
+          "who": "はな",
+          "text": "ふみ先輩{せんぱい}、昨日{きのう}の模試{もし}、自己採点{じこさいてん}してみたんだけど…。",
+          "vi": "Anh Fumi, bài thi thử hôm qua em tự chấm điểm rồi mà...",
+          "cue": 115
+        },
+        {
+          "who": "ふみ",
+          "text": "どうだった？前{まえ}より手応{てごた}えあったんじゃない？",
+          "vi": "Sao rồi? Hẳn là làm chắc tay hơn lần trước chứ?",
+          "cue": 116
+        },
+        {
+          "who": "はな",
+          "text": "見直{みなお}しを忘{わす}れた[[ばかりに]]、ケアレスミスが3つもあったの！",
+          "vi": "Chỉ tại quên kiểm tra lại bài mà sai vặt tận 3 câu luôn!",
+          "cue": 117
+        },
+        {
+          "who": "ふみ",
+          "text": "そんなことで落ち込{おちこ}む[[ことはない]]よ。先月{せんげつ}[[に比{くら}べて]]点{てん}は上{あ}がってるだろ？",
+          "vi": "Không việc gì phải buồn vì chuyện đó đâu. So với tháng trước điểm tăng rồi nhỉ?",
+          "cue": 118
+        },
+        {
+          "who": "はな",
+          "text": "うん、読解{どっかい}は10点{てん}アップ！このまま本番{ほんばん}でも負{ま}ける[[もんか]]！",
+          "vi": "Dạ, phần đọc hiểu tăng 10 điểm! Cứ thế thi thật em quyết không thua đâu!",
+          "cue": 119
+        },
+        {
+          "who": "ふみ",
+          "text": "その調子{ちょうし}！ミスに気{き}づくのも、実力{じつりょく}がついた証拠{しょうこ}[[というものだ]]よ。",
+          "vi": "Đúng tinh thần đó! Nhận ra lỗi sai cũng chính là bằng chứng lên tay rồi đấy.",
+          "cue": 120
+        },
+        {
+          "who": "はな",
+          "text": "はい！あと2週間{にしゅうかん}、気合{きあ}いを入れ直{いれなお}してがんばります！",
+          "vi": "Vâng ạ! Còn 2 tuần nữa, em sẽ xốc lại tinh thần cố gắng hết mình!",
+          "cue": 121
+        },
+        {
+          "who": "ふみ",
+          "text": "よし、今日{きょう}はコーヒーおごるからもう一踏{ひとふ}ん張{ば}りしよう！",
+          "vi": "Được rồi, hôm nay anh mời cà phê nên mình ráng thêm chút nữa nhé!",
+          "cue": 122
+        }
+      ],
+      "layout": "bubbles",
+      "background": "scenes/background/school_library_background_illust__32b81220.webp",
+      "title": "Hội thoại: Ôn tập trước kỳ thi",
+      "hide_sprite": true,
+      "overlay": {
+        "kind": "cinema_letterbox"
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u116"
+        }
+      ],
+      "layout_meta": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 123,
+      "until_cue": 123,
+      "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "ここからはエヌツーレベルの確認{かくにん}テストを3問{さんもん}やりましょう！",
+          "vi": "Giờ mình cùng làm 3 câu trắc nghiệm kiểm tra trình độ N2 nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_confident.png",
+          "bubble": {
+            "word": "実力{じつりょく}チェック！",
+            "meaning": "Kiểm tra nhanh trình độ N2"
+          }
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_confident.png",
+      "overlay": {
+        "kind": "next_stop_hud",
+        "label": "Next lesson",
+        "opacity": 0.96
+      },
+      "sfx": [
+        {
+          "kind": "whoosh"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u124"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "practice",
+      "cue": 124,
+      "until_cue": 125,
+      "title": "Trắc nghiệm 1/3: JLPT N2",
+      "question": "急{いそ}いで家{いえ}を出{で}た（　）、スマホを忘{わす}れてしまった。",
+      "options": [
+        "おかげで",
+        "ばかりに",
+        "ことに",
+        "ものの"
+      ],
+      "answer": 1,
+      "think": 5,
+      "delay": 5.2,
+      "explain": "Dẫn ra kết quả đáng tiếc (quên điện thoại): dùng 「ばかりに」.",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "sfx": [
+        {
+          "kind": "ting"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u125"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u125"
+        },
+        {
+          "kind": "ting",
+          "at_s": 11.2,
+          "source": "auto_enrich",
+          "at_reveal": true
+        }
+      ],
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 4
+      },
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "practice",
+      "cue": 126,
+      "until_cue": 127,
+      "title": "Trắc nghiệm 2/3: JLPT N2",
+      "question": "この町{まち}は5年前{ごねんまえ}（　）、緑{みどり}がとても増{ふ}えましたね。",
+      "options": [
+        "に比{くら}べて",
+        "に対{たい}して",
+        "について",
+        "にとって"
+      ],
+      "answer": 0,
+      "think": 5,
+      "delay": 5.8,
+      "explain": "So sánh sự thay đổi của thị trấn với mốc 5 năm trước: dùng 「に比{くら}べて」.",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "sfx": [
+        {
+          "kind": "ting"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u127"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u127"
+        },
+        {
+          "kind": "ting",
+          "at_s": 11.8,
+          "source": "auto_enrich",
+          "at_reveal": true
+        }
+      ],
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 4
+      },
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "practice",
+      "cue": 128,
+      "until_cue": 129,
+      "title": "Trắc nghiệm 3/3: JLPT N2",
+      "question": "そんな小{ちい}さなミス、気{き}に（　）よ。次{つぎ}がんばろう！",
+      "options": [
+        "するばかりだ",
+        "するものか",
+        "することはない",
+        "というものだ"
+      ],
+      "answer": 2,
+      "think": 5,
+      "delay": 6.2,
+      "explain": "Khuyên nhủ động viên \"không cần phải bận tâm\": dùng 「することはない」.",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "sfx": [
+        {
+          "kind": "ting"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u129"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u129"
+        },
+        {
+          "kind": "ting",
+          "at_s": 12.2,
+          "source": "auto_enrich",
+          "at_reveal": true
+        }
+      ],
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 4
+      },
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 130,
+      "until_cue": 133,
+      "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+      "lines": [
+        {
+          "who": "はな",
+          "text": "先生{せんせい}、宿題{しゅくだい}を忘{わす}れるもんか！って先生{せんせい}に言{い}ってもいいですか？",
+          "vi": "Cô ơi, em nói với thầy cô câu \"Quên bài tập cái nỗi gì!\" được không ạ?",
+          "sprite": "cast/hana/hana_casual/O01_thinking.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "こらこら、はな！それ言{い}ったら絶対{ぜったい}怒{おこ}られるって！",
+          "vi": "Này này Hana! Nói câu đó là chắc chắn bị mắng đấy nhé!",
+          "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「もんか」は友達{ともだち}専用{せんよう}、「ことはない」も目上{めうえ}には避{さ}けましょう。",
+          "vi": "「もんか」 chỉ dùng với bạn bè, 「ことはない」 cũng tránh dùng với người trên nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "また、「ばかりに」は悪{わる}い結果{けっか}専用{せんよう}。良{よ}い結果{けっか}には「おかげで」を使{つか}います。",
+          "vi": "Ngoài ra 「ばかりに」 chỉ dùng cho kết quả xấu; kết quả tốt dùng 「おかげで」.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "board": {
+        "title": "Lưu ý văn phong N2 (48〜52)",
+        "style": "cards",
+        "rows": [
+          {
+            "jp": "「～もんか」",
+            "vi": "Chỉ dùng với bạn thân",
+            "icon": "🚫",
+            "atLine": 2
+          },
+          {
+            "jp": "「～ことはない」",
+            "vi": "Tránh dùng với người trên",
+            "icon": "⚠️",
+            "atLine": 2
+          },
+          {
+            "jp": "「～ばかりに」",
+            "vi": "Chỉ dùng cho kết quả xấu",
+            "icon": "📌",
+            "atLine": 3
+          }
+        ]
+      },
+      "accent": "stamp_ng",
+      "overlay": {
+        "kind": "washi_paper",
+        "opacity": 0.32
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u131"
+        },
+        {
+          "kind": "pop",
+          "at_s": 7.223,
+          "source": "auto_enrich"
+        },
+        {
+          "kind": "pop",
+          "at_s": 12.709,
+          "source": "auto_enrich",
+          "utterance_id": "u133"
+        },
+        {
+          "kind": "pop",
+          "at_s": 18.442,
+          "source": "auto_enrich",
+          "utterance_id": "u134"
+        }
+      ],
+      "accent_at": 7.223,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "cards",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 416.3,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 134,
+      "until_cue": 140,
+      "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "最後{さいご}に、自分{じぶん}の言葉{ことば}で答{こた}える会話{かいわ}チャレンジです！",
+          "vi": "Cuối cùng là thử thách tự đặt câu trả lời bằng lời của chính bạn!",
+          "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+          "bubble": {
+            "word": "会話{かいわ}チャレンジ！",
+            "meaning": "Thử thách đặt câu của riêng bạn!"
+          }
+        },
+        {
+          "who": "いずみ先生",
+          "text": "問{とい}1。「～ばかりに」を使{つか}って、最近{さいきん}の失敗{しっぱい}を1つ言{い}ってみて！",
+          "vi": "Câu 1: Hãy thử dùng 「～ばかりに」 kể một lỗi nhỏ gần đây của bạn xem!",
+          "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+          "bubble": {
+            "word": "問{とい}1：「～ばかりに」",
+            "meaning": "Kể 1 lỗi nhỏ gần đây trong 5 giây!"
+          }
+        },
+        {
+          "who": "ふみ",
+          "text": "僕{ぼく}なら「目覚{めざ}ましを止{と}めたばかりに遅刻{ちこく}した」かな！",
+          "vi": "Nếu là mình thì \"Chỉ tại tắt báo thức mà bị đi muộn\" chẳng hạn!",
+          "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "問{とい}2。「～に比{くら}べて」で、去年{きょねん}と今年{ことし}の自分{じぶん}を比{くら}べてみましょう！",
+          "vi": "Câu 2: Dùng 「～に比べて」 so sánh bản thân năm ngoái và năm nay thử nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+          "bubble": {
+            "word": "問{とい}2：「～に比{くら}べて」",
+            "meaning": "So sánh năm ngoái và năm nay trong 5 giây!"
+          }
+        },
+        {
+          "who": "はな",
+          "text": "「去年{きょねん}に比{くら}べて漢字{かんじ}が読{よ}めるようになった」…バッチリですね！",
+          "vi": "\"So với năm ngoái mình đọc được nhiều chữ Hán hơn\"... chuẩn luôn!",
+          "sprite": "cast/hana/hana_casual/O01_thinking.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "今日{きょう}の48番{ばん}から52番{ばん}、ぜひ次{つぎ}の53番{ばん}とあわせて復習{ふくしゅう}してね。",
+          "vi": "5 mẫu từ 48 đến 52 hôm nay, nhớ ôn nối tiếp cùng phần 53–59 nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+          "bubble": {
+            "word": "48〜52 クリア！",
+            "meaning": "Nhớ ôn nối tiếp phần 53〜59 nhé!"
+          }
+        },
+        {
+          "who": "いずみ先生",
+          "text": "みんなで支{ささ}え合{あ}えば合格{ごうかく}できます。お疲れ様{おつかれさま}でした！",
+          "vi": "Cùng nâng đỡ nhau thì chắc chắn sẽ đỗ. Vất vả cho mọi người rồi!",
+          "sprite": "izumi-vn/izumi_casual/O01_clap.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+      "accent": "confetti_burst",
+      "overlay": {
+        "kind": "sparkle_dust",
+        "opacity": 0.55
+      },
+      "sfx": [
+        {
+          "kind": "ting"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u135"
+        },
+        {
+          "kind": "pop",
+          "at_s": 36.903,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 36.903,
+      "accent_duration": 2.6,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    }
+  ],
+  "audio_manifest": "try-n2-48-52.audio_manifest.json"
+}

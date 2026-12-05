@@ -1,0 +1,1489 @@
+{
+  "schema_version": 2,
+  "aspect": "16:9",
+  "scenes": [
+    {
+      "template": "vn",
+      "cue": 0,
+      "until_cue": 4,
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "みなさん、こんにちは！いずみ先生{せんせい}です。今日{きょう}は「企画{きかく}・提案書{ていあんしょ}」を勉強{べんきょう}します。",
+          "vi": "Xin chào các bạn! Cô là Izumi. Hôm nay ta học \"bản kế hoạch, đề xuất\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "はな",
+          "text": "先生{せんせい}！新商品{しんしょうひん}を駅前{えきまえ}で配{くば}るイベント、いいと思{おも}うんです！",
+          "vi": "Cô ơi! Em nghĩ làm sự kiện phát thử sản phẩm mới trước ga hay lắm ạ!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "おもしろいアイデアだね。でも、口{くち}で言{い}うだけじゃ上司{じょうし}は認{みと}めてくれないよ。",
+          "vi": "Ý tưởng hay đấy. Nhưng chỉ nói miệng thì cấp trên không duyệt đâu.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "ですよね…。じゃあ、「企画{きかく}・提案書{ていあんしょ}」にまとめるんですね！",
+          "vi": "Đúng rồi nhỉ... Vậy em phải viết thành \"bản kế hoạch, đề xuất\" đúng không!",
+          "sprite": "cast/hana/hana_office/O01_thinking.png",
+          "danmaku": [
+            {
+              "word": "企画・提案書{きかくていあんしょ}",
+              "meaning": "bản kế hoạch, đề xuất",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "そのとおりです。今日{きょう}は、上司{じょうし}に納得{なっとく}してもらえる書{か}き方{かた}を見{み}ていきましょう。",
+          "vi": "Chính xác. Hôm nay mình xem cách viết để cấp trên đồng ý nhé.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        }
+      ],
+      "anchor": {
+        "start_utterance": "u01",
+        "end_utterance": "u05",
+        "cue": 0,
+        "until_cue": 4,
+        "start_s": 2.0,
+        "end_s": 32.108,
+        "duration_s": 30.108,
+        "beats": [
+          0.0,
+          7.675,
+          12.994,
+          18.831,
+          24.463
+        ]
+      },
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 5,
+      "until_cue": 11,
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "企画{きかく}・提案書{ていあんしょ}は、業務{ぎょうむ}の促進{そくしん}や改善{かいぜん}の計画{けいかく}を上司{じょうし}に出{だ}す書類{しょるい}です。",
+          "vi": "Là văn bản trình cấp trên kế hoạch thúc đẩy hoặc cải thiện công việc.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "新製品{しんせいひん}の開発{かいはつ}や販促{はんそく}イベントなど、全社的{ぜんしゃてき}な大{おお}きい企画{きかく}もあります。",
+          "vi": "Có kế hoạch lớn toàn công ty như phát triển sản phẩm mới, xúc tiến bán hàng.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "社内向{しゃないむ}けのキャンペーンなど、小規模{しょうきぼ}なものまで内容{ないよう}はさまざまです。",
+          "vi": "Cũng có các kế hoạch quy mô nhỏ như chiến dịch nội bộ công ty.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "目的{もくてき}は、内容{ないよう}を実現{じつげん}させることです。説得力{せっとくりょく}のある文書{ぶんしょ}にします。",
+          "vi": "Mục đích là biến ý tưởng thành hiện thực, nên cần có sức thuyết phục.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "単{たん}なるアイデアだけじゃだめなんだよね。",
+          "vi": "Không thể chỉ nêu ý tưởng suông được nhỉ.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "はい。現状分析{げんじょうぶんせき}、問題点{もんだいてん}、改善{かいぜん}の行動予定{こうどうよてい}を書{か}きます。",
+          "vi": "Đúng vậy. Cần viết phân tích hiện trạng, vấn đề và kế hoạch hành động.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "さらに、効果予測{こうかよそく}や費用{ひよう}も書{か}き入{い}れましょう。",
+          "vi": "Ngoài ra, hãy ghi rõ hiệu quả dự kiến và chi phí nữa.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        }
+      ],
+      "anchor": {
+        "start_utterance": "u06",
+        "end_utterance": "u12",
+        "cue": 5,
+        "until_cue": 11,
+        "start_s": 35.108,
+        "end_s": 71.293,
+        "duration_s": 36.185,
+        "beats": [
+          0.0,
+          6.535,
+          12.641,
+          17.785,
+          24.443,
+          27.073,
+          32.793
+        ]
+      },
+      "board": {
+        "title": "企画{きかく}・提案書{ていあんしょ}とは",
+        "style": "cards",
+        "rows": [
+          {
+            "jp": "業務{ぎょうむ}の促進{そくしん}・改善{かいぜん}の計画{けいかく}",
+            "vi": "kế hoạch thúc đẩy, cải thiện",
+            "icon": "📋",
+            "atLine": 0
+          },
+          {
+            "jp": "全社的{ぜんしゃてき}〜社内{しゃない}の小企画{しょうきかく}まで",
+            "vi": "từ quy mô lớn đến nhỏ",
+            "icon": "🏢",
+            "atLine": 1
+          },
+          {
+            "jp": "目的{もくてき}＝実現{じつげん}させること",
+            "vi": "mục đích là hiện thực hóa",
+            "icon": "🎯",
+            "atLine": 3
+          },
+          {
+            "jp": "単{たん}なるアイデアだけではNG",
+            "vi": "chỉ có ý tưởng suông là NG",
+            "icon": "💡",
+            "atLine": 4
+          },
+          {
+            "jp": "現状分析{げんじょうぶんせき}・問題点{もんだいてん}・行動予定{こうどうよてい}",
+            "vi": "hiện trạng, vấn đề, kế hoạch",
+            "icon": "🔍",
+            "atLine": 5
+          },
+          {
+            "jp": "効果予測{こうかよそく}・費用{ひよう}も明記{めいき}",
+            "vi": "ghi rõ hiệu quả và chi phí",
+            "icon": "💴",
+            "atLine": 6
+          }
+        ]
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 6
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u06"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.05,
+          "source": "auto_enrich",
+          "utterance_id": "u06"
+        },
+        {
+          "kind": "pop",
+          "at_s": 6.585,
+          "source": "auto_enrich",
+          "utterance_id": "u07"
+        },
+        {
+          "kind": "pop",
+          "at_s": 17.835,
+          "source": "auto_enrich",
+          "utterance_id": "u09"
+        },
+        {
+          "kind": "pop",
+          "at_s": 24.493,
+          "source": "auto_enrich",
+          "utterance_id": "u10"
+        },
+        {
+          "kind": "pop",
+          "at_s": 27.123,
+          "source": "auto_enrich",
+          "utterance_id": "u11"
+        },
+        {
+          "kind": "pop",
+          "at_s": 32.843,
+          "source": "auto_enrich",
+          "utterance_id": "u12"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "cards",
+        "font_scale": 0.88,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 737.5,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "chart",
+      "title": "データ提示{ていじ}による認知度{にんちど}アップ予測{よそく}",
+      "kind": "bar",
+      "items": [
+        {
+          "label": "試飲前{しいんまえ}",
+          "value": 28
+        },
+        {
+          "label": "1週目{しゅうめ}",
+          "value": 46
+        },
+        {
+          "label": "2週目{しゅうめ}",
+          "value": 64
+        },
+        {
+          "label": "目標{もくひょう}",
+          "value": 82
+        }
+      ],
+      "highlight": 3,
+      "unit": "%",
+      "cue": 12,
+      "until_cue": 13,
+      "anchor": {
+        "start_utterance": "u13",
+        "end_utterance": "u14",
+        "cue": 12,
+        "until_cue": 13,
+        "start_s": 71.693,
+        "end_s": 80.471,
+        "duration_s": 8.778,
+        "beats": [
+          0.0,
+          4.953
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u13"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u13"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 432.0,
+        "safe_height_px": 600,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 14,
+      "until_cue": 27,
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "background": "scenes/background/modern_japanese_company_meeting___a688a78f.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "ケース一{いち}は、新商品{しんしょうひん}の緑茶{りょくちゃ}「清風{せいふう}グリーン」の販促{はんそく}イベント企画案{きかくあん}です。",
+          "vi": "Ví dụ 1 là đề án sự kiện xúc tiến bán trà xanh mới \"Seifū Green\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "宛先{あてさき}は「営業企画課長{えいぎょうきかくかちょう} 佐藤{さとう}健太{けんた}殿{どの}」。右{みぎ}に日付{ひづけ}と提出者{ていしゅつしゃ}です。",
+          "vi": "Gửi Trưởng phòng Kế hoạch Kinh doanh Satō. Bên phải là ngày và người nộp.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "件名{けんめい}は「新商品{しんしょうひん}『清風{せいふう}グリーン』販促{はんそく}イベント企画案{きかくあん}」です。",
+          "vi": "Tiêu đề là \"Đề án sự kiện xúc tiến bán sản phẩm mới Seifū Green\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "「新商品{しんしょうひん}」と「新製品{しんせいひん}」は、どちらを使{つか}ってもいいよ。",
+          "vi": "\"Shinshōhin\" hay \"shinseihin\" dùng từ nào cũng được nhé.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「販促{はんそく}イベント」は販売数{はんばいすう}を増{ふ}やす特別{とくべつ}な活動{かつどう}です。",
+          "vi": "\"Hansoku ibento\" là hoạt động đặc biệt nhằm tăng lượng bán ra.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "類似{るいじ}のものに「店頭{てんとう}キャンペーン」「集客{しゅうきゃく}イベント」があります。",
+          "vi": "Tương tự có \"chiến dịch tại cửa hàng\", \"sự kiện thu hút khách\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "前文{ぜんぶん}は「下記{かき}のとおりまとめましたので、ご検討{けんとう}をお願{ねが}いいたします」です。",
+          "vi": "Mở đầu: \"Tôi đã tổng hợp như bên dưới, kính mong anh/chị xem xét\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「企画趣旨{きかくしゅし}」には、ターゲットやキャッチフレーズ、目的{もくてき}を書{か}きます。",
+          "vi": "Phần \"mục đích kế hoạch\" ghi đối tượng mục tiêu, khẩu hiệu, mục tiêu.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「発売開始{はつばいかいし}に当{あ}たり、駅前広場{えきまえひろば}において試飲会{しいんかい}を行{おこな}い、認知度{にんちど}を上{あ}げる」。",
+          "vi": "\"Nhân dịp mở bán, tổ chức uống thử tại quảng trường để tăng độ nhận diện\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+          "danmaku": [
+            {
+              "word": "認知度{にんちど}",
+              "meaning": "độ nhận diện",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "はな",
+          "text": "「〜に当{あ}たり」と「〜において」、どちらもかたい表現{ひょうげん}ですね！",
+          "vi": "\"~ni atari\" và \"~ni oite\" đều là cách diễn đạt trang trọng nhỉ!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「に当{あ}たり」は「ちょうどその時期{じき}に」という意味{いみ}です。",
+          "vi": "\"Ni atari\" có nghĩa là \"đúng vào dịp, thời điểm đó\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「において」は場所{ばしょ}を表{あらわ}す「で」の硬{かた}い表現{ひょうげん}です。",
+          "vi": "\"Ni oite\" là cách nói trang trọng hơn của trợ từ \"de\" chỉ nơi chốn.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「企画概要{きかくがいよう}」では、実施期間{じっしきかん}、時間{じかん}、場所{ばしょ}、主{おも}な内容{ないよう}を書{か}きます。",
+          "vi": "Phần \"khái quát\" ghi thời gian thực hiện, địa điểm và nội dung chính.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "さらに「経費{けいひ}」で人件費{じんけんひ}やグッズ代{だい}、最後{さいご}に「添付資料{てんぷしりょう}」を書{か}きます。",
+          "vi": "Tiếp theo nêu \"chi phí\" gồm nhân công, quà tặng, cuối là \"tài liệu đính kèm\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        }
+      ],
+      "anchor": {
+        "start_utterance": "u15",
+        "end_utterance": "u28",
+        "cue": 14,
+        "until_cue": 27,
+        "start_s": 83.471,
+        "end_s": 156.211,
+        "duration_s": 72.74,
+        "beats": [
+          0.0,
+          5.739,
+          12.161,
+          17.302,
+          21.873,
+          26.645,
+          31.256,
+          37.107,
+          42.313,
+          48.867,
+          53.584,
+          57.193,
+          61.323,
+          67.505
+        ]
+      },
+      "board": {
+        "document": {
+          "kind": "企画{きかく}・提案書{ていあんしょ}（販促{はんそく}イベント）",
+          "lines": [
+            {
+              "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+              "align": "right",
+              "size": "small"
+            },
+            {
+              "text": "営業企画課長{えいぎょうきかくかちょう}　佐藤{さとう}健太{けんた}殿{どの}",
+              "id": "to"
+            },
+            {
+              "text": "マーケティング課{か}　高橋{たかはし}あや",
+              "id": "from",
+              "align": "right"
+            },
+            {
+              "text": "新商品{しんしょうひん}「清風{せいふう}グリーン」販促{はんそく}イベント企画案{きかくあん}",
+              "id": "ttl",
+              "size": "title"
+            },
+            {
+              "text": "下記{かき}のとおりまとめましたので、ご検討{けんとう}をお願{ねが}いいたします。",
+              "id": "pre"
+            },
+            {
+              "text": "《企画趣旨{きかくしゅし}》　発売開始{はつばいかいし}に当{あ}たり、駅前広場{えきまえひろば}において",
+              "id": "shu"
+            },
+            {
+              "text": "試飲会{しいんかい}を行{おこな}い、認知度{にんちど}を上{あ}げることを目的{もくてき}とする。",
+              "id": "shu2",
+              "indent": 1
+            },
+            {
+              "text": "《企画概要{きかくがいよう}》　実施期間{じっしきかん}：〇月{がつ}の土日{どにち}計{けい}4日間{かかん}",
+              "id": "gai"
+            },
+            {
+              "text": "実施場所{じっしばしょ}：中央駅前{ちゅうおうえきまえ}　内容{ないよう}：緑茶{りょくちゃ}試飲{しいん}・アンケート",
+              "id": "gai2",
+              "indent": 1
+            },
+            {
+              "text": "《経費{けいひ}》　人件費{じんけんひ}・PRグッズ代{だい}・その他{た}",
+              "id": "kei"
+            },
+            {
+              "text": "《添付資料{てんぷしりょう}》　アンケート案{あん}、試飲{しいん}ブース図面{ずめん}",
+              "id": "ten"
+            }
+          ],
+          "marks": [
+            {
+              "target": "to",
+              "label": "宛先{あてさき}・提出者{ていしゅつしゃ}",
+              "atLine": 1
+            },
+            {
+              "target": "ttl",
+              "label": "新商品{しんしょうひん}／新製品{しんせいひん}OK",
+              "atLine": 3
+            },
+            {
+              "target": "pre",
+              "label": "ご検討{けんとう}をお願{ねが}いいたします",
+              "atLine": 6
+            },
+            {
+              "target": "shu",
+              "label": "に当{あ}たり＝その時期{じき}に",
+              "atLine": 10
+            },
+            {
+              "target": "shu2",
+              "label": "において＝硬{かた}い「で」",
+              "atLine": 11
+            },
+            {
+              "target": "gai",
+              "label": "期間{きかん}・場所{ばしょ}・内容{ないよう}",
+              "atLine": 12
+            },
+            {
+              "target": "kei",
+              "label": "人件費{じんけんひ}・添付資料{てんぷしりょう}",
+              "atLine": 13
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u15"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_board",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 480.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "compare",
+      "title": "「いたす」は二番目{にばんめ}の動詞{どうし}だけ！",
+      "left": {
+        "title": "× くどい表現{ひょうげん}",
+        "items": [
+          "作成{さくせい}いたしましたので提出{ていしゅつ}いたします",
+          "「いたす」を二度{にど}続{つづ}ける"
+        ],
+        "tone": "pink"
+      },
+      "right": {
+        "title": "○ 自然{しぜん}な敬語{けいご}",
+        "items": [
+          "作成{さくせい}しましたので提出{ていしゅつ}いたします",
+          "二番目{にばんめ}の動詞{どうし}だけ「いたす」"
+        ],
+        "tone": "mint"
+      },
+      "cue": 28,
+      "until_cue": 32,
+      "anchor": {
+        "start_utterance": "u29",
+        "end_utterance": "u33",
+        "cue": 28,
+        "until_cue": 32,
+        "start_s": 159.211,
+        "end_s": 184.775,
+        "duration_s": 25.564,
+        "beats": [
+          0.0,
+          5.031,
+          10.894,
+          16.336,
+          20.933
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u29"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u29"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "side_by_side",
+        "font_scale": 0.88,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 533.3,
+        "safe_height_px": 600,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 33,
+      "until_cue": 39,
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "background": "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "「提案理由{ていあんりゆう}」は「現状{げんじょう}」と「改善策{かいぜんさく}」の二{ふた}つに分{わ}けて書{か}きます。",
+          "vi": "Phần \"lý do đề xuất\" chia rõ thành hai mục: hiện trạng và biện pháp.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "現状{げんじょう}は「部署{ぶしょ}ごとの作業{さぎょう}が多{おお}く、ほかの社員{しゃいん}の工夫{くふう}を知{し}りにくい」。",
+          "vi": "Hiện trạng: làm theo từng phòng nên khó biết sáng kiến của đồng nghiệp.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "改善策{かいぜんさく}は「優秀{ゆうしゅう}な工夫{くふう}を表彰{ひょうしょう}し、いい意味{いみ}の競争心{きょうそうしん}を喚起{かんき}する」。",
+          "vi": "Biện pháp: tuyên dương sáng kiến tốt để khơi dậy tinh thần thi đua.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「実施要領{じっしようりょう}」には評価内容{ひょうかないよう}、評価者{ひょうかしゃ}、開始時期{かいしじき}、その他{た}を書{か}きます。",
+          "vi": "Phần \"thể lệ\" ghi tiêu chí, người chấm, thời gian bắt đầu và mục khác.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「受賞者{じゅしょうしゃ}の名前{なまえ}を張{は}り出{だ}す」。「張{は}り出{だ}す」は紙{かみ}に書{か}いて掲{かか}げることです。",
+          "vi": "\"Dán tên người đạt giải\". \"Haridasu\" là dán thông báo công khai.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「期待{きたい}できる効果{こうか}」は「切磋琢磨{せっさたくま}し合{あ}い、向上心{こうじょうしん}が高{たか}まることが見込{みこ}まれる」。",
+          "vi": "\"Hiệu quả kỳ vọng\": cùng thi đua rèn luyện, dự kiến tăng tinh thần cầu tiến.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "「見込{みこ}まれる」は「予想{よそう}できる・期待{きたい}できる」という意味{いみ}で、定番{ていばん}だよ。",
+          "vi": "\"Mikomareru\" nghĩa là \"dự kiến, kỳ vọng được\", rất hay dùng đấy.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png",
+          "danmaku": [
+            {
+              "word": "見込{みこ}まれる",
+              "meaning": "dự kiến, kỳ vọng được",
+              "lane": 0
+            }
+          ]
+        }
+      ],
+      "anchor": {
+        "start_utterance": "u34",
+        "end_utterance": "u40",
+        "cue": 33,
+        "until_cue": 39,
+        "start_s": 185.175,
+        "end_s": 224.368,
+        "duration_s": 39.193,
+        "beats": [
+          0.0,
+          4.967,
+          10.493,
+          16.137,
+          22.241,
+          27.853,
+          34.457
+        ]
+      },
+      "board": {
+        "document": {
+          "kind": "企画提案書{きかくていあんしょ}（社内改善{しゃないかいぜん}）",
+          "lines": [
+            {
+              "text": "HR第{だい}28号{ごう}　20××年{ねん}〇月{がつ}〇日{にち}",
+              "align": "right",
+              "size": "small"
+            },
+            {
+              "text": "人材開発{じんざいかいはつ}マネージャー　木村{きむら}美咲{みさき}様{さま}"
+            },
+            {
+              "text": "人材開発{じんざいかいはつ}グループ　林{はやし}亮{りょう}",
+              "align": "right"
+            },
+            {
+              "text": "月間{げっかん}ナイス改善賞{かいぜんしょう}　企画提案書{きかくていあんしょ}",
+              "size": "title"
+            },
+            {
+              "text": "■ 提案理由{ていあんりゆう}（現状{げんじょう}）部署{ぶしょ}ごとの作業{さぎょう}で工夫{くふう}を知{し}りにくい。",
+              "id": "r1"
+            },
+            {
+              "text": "（改善策{かいぜんさく}）優秀{ゆうしゅう}な工夫{くふう}を表彰{ひょうしょう}し競争心{きょうそうしん}を喚起{かんき}する。",
+              "id": "r2",
+              "indent": 1
+            },
+            {
+              "text": "■ 実施要領{じっしようりょう}　評価{ひょうか}：効率{こうりつ}・独創性{どくそうせい}　開始{かいし}：〇月{がつ}1日{ついたち}〜",
+              "id": "yo"
+            },
+            {
+              "text": "その他{た}：受賞者{じゅしょうしゃ}の名前{なまえ}を社内{しゃない}に張{は}り出{だ}す。",
+              "id": "ha",
+              "indent": 1
+            },
+            {
+              "text": "■ 期待{きたい}できる効果{こうか}",
+              "id": "ko"
+            },
+            {
+              "text": "切磋琢磨{せっさたくま}し向上心{こうじょうしん}が高{たか}まることが見込{みこ}まれる。",
+              "id": "ko2",
+              "indent": 1
+            },
+            {
+              "text": "■ 添付書類{てんぷしょるい}　評価{ひょうか}シート案{あん}1部{ぶ}、記念品{きねんひん}一覧{いちらん}1部{ぶ}"
+            }
+          ],
+          "marks": [
+            {
+              "target": "r1",
+              "label": "現状{げんじょう}と改善策{かいぜんさく}に分{わ}ける",
+              "atLine": 0
+            },
+            {
+              "target": "r2",
+              "label": "競争心{きょうそうしん}を喚起{かんき}する",
+              "atLine": 2
+            },
+            {
+              "target": "yo",
+              "label": "評価{ひょうか}・開始時期{かいしじき}",
+              "atLine": 3
+            },
+            {
+              "target": "ha",
+              "label": "張{は}り出{だ}す＝掲{かか}げる",
+              "atLine": 4
+            },
+            {
+              "target": "ko",
+              "label": "見込{みこ}まれる＝期待{きたい}できる",
+              "atLine": 5
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u34"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_board",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 480.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 40,
+      "until_cue": 43,
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+      "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "作成{さくせい}のポイントは二{ふた}つです。",
+          "vi": "Có hai điểm chính khi soạn.",
+          "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "一{ひと}つ目{め}。社内文書{しゃないぶんしょ}なので、あいさつ文{ぶん}は必要{ひつよう}なく、すぐ本題{ほんだい}に入{はい}ります。",
+          "vi": "Một: là văn bản nội bộ nên không cần chào hỏi, vào thẳng vấn đề chính.",
+          "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "二{ふた}つ目{め}。提案理由{ていあんりゆう}を明確{めいかく}にすると説得力{せっとくりょく}が増{ま}します。",
+          "vi": "Hai: làm rõ lý do đề xuất sẽ tăng tính thuyết phục.",
+          "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "一段落{いちだんらく}で長{なが}く書{か}くと逆効果{ぎゃくこうか}。現状{げんじょう}・問題点{もんだいてん}・解決方法{かいけつほうほう}に分{わ}けます。",
+          "vi": "Viết dồn một đoạn dài sẽ phản tác dụng; hãy chia mục rõ ràng.",
+          "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+        }
+      ],
+      "anchor": {
+        "start_utterance": "u41",
+        "end_utterance": "u44",
+        "cue": 40,
+        "until_cue": 43,
+        "start_s": 227.368,
+        "end_s": 249.005,
+        "duration_s": 21.637,
+        "beats": [
+          0.0,
+          2.694,
+          9.415,
+          14.83
+        ]
+      },
+      "board": {
+        "title": "作成{さくせい}のポイント（2点{てん}）",
+        "style": "cards",
+        "rows": [
+          {
+            "jp": "社内文書{しゃないぶんしょ}＝あいさつ文{ぶん}は不要{ふよう}",
+            "vi": "không cần câu chào mở đầu",
+            "icon": "✂️",
+            "atLine": 1
+          },
+          {
+            "jp": "すぐに本題{ほんだい}に入{はい}る",
+            "vi": "vào thẳng vấn đề chính",
+            "icon": "⚡",
+            "atLine": 1
+          },
+          {
+            "jp": "提案理由{ていあんりゆう}を明確{めいかく}にする",
+            "vi": "nêu rõ lý do để thuyết phục",
+            "icon": "🎯",
+            "atLine": 2
+          },
+          {
+            "jp": "一段落{いちだんらく}で長{なが}く書{か}くと逆効果{ぎゃくこうか}",
+            "vi": "dồn 1 đoạn sẽ phản tác dụng",
+            "icon": "⚠️",
+            "atLine": 3
+          },
+          {
+            "jp": "現状{げんじょう}・問題点{もんだいてん}・解決方法{かいけつほうほう}に分{わ}ける",
+            "vi": "chia mục rõ ràng để dễ đọc",
+            "icon": "📑",
+            "atLine": 3
+          }
+        ]
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 5
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u41"
+        },
+        {
+          "kind": "pop",
+          "at_s": 2.744,
+          "source": "auto_enrich",
+          "utterance_id": "u42"
+        },
+        {
+          "kind": "pop",
+          "at_s": 9.465,
+          "source": "auto_enrich",
+          "utterance_id": "u43"
+        },
+        {
+          "kind": "pop",
+          "at_s": 14.88,
+          "source": "auto_enrich",
+          "utterance_id": "u44"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "cards",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 678.6,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 44,
+      "until_cue": 48,
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "次{つぎ}に、よく使{つか}う表現{ひょうげん}のバリエーションを見{み}ましょう。",
+          "vi": "Tiếp theo, cùng xem các cách diễn đạt hay dùng.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「ご検討{けんとう}をお願{ねが}いいたします」は「ご検討{けんとう}のほどよろしくお願{ねが}いいたします」にもなります。",
+          "vi": "\"Go-kentō o onegai itashimasu\" có thể thêm \"no hodo\" cho trang trọng.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "「下記{かき}の要領{ようりょう}でご提案{ていあん}いたします」や「〜していただきたく、ご提案{ていあん}いたします」も便利{べんり}だよ。",
+          "vi": "\"Xin đề xuất theo thể thức dưới đây\" hay \"mong quý vị thực hiện\" cũng tiện.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "許可{きょか}をもらいたいときは「ご承認{しょうにん}いただきたくお願{ねが}いいたします」を使{つか}います。",
+          "vi": "Khi muốn xin phê duyệt thì dùng \"go-shōnin itadakitaku onegai itashimasu\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "課題{かだい}を述{の}べるときは「〜が難{むずか}しいようである」を「〜は困難{こんなん}と思{おも}われる」にします。",
+          "vi": "Nêu khó khăn thì đổi sang \"konnan to omowareru\" cho trang trọng hơn.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        }
+      ],
+      "anchor": {
+        "start_utterance": "u45",
+        "end_utterance": "u49",
+        "cue": 44,
+        "until_cue": 48,
+        "start_s": 249.405,
+        "end_s": 277.442,
+        "duration_s": 28.037,
+        "beats": [
+          0.0,
+          3.947,
+          10.67,
+          17.027,
+          22.559
+        ]
+      },
+      "board": {
+        "style": "chalkboard",
+        "title": "よく使{つか}う表現{ひょうげん}バリエーション",
+        "formula": "[[ご検討{けんとう}のほど]]よろしくお願{ねが}いいたします\n[[下記{かき}の要領{ようりょう}で]]ご提案{ていあん}いたします\n[[ご承認{しょうにん}いただきたく]]お願{ねが}いいたします",
+        "meaning": "Kính mong xem xét / Đề xuất theo thể thức dưới / Mong phê duyệt",
+        "note": "課題の硬い表現：「〜が難しいようである」→「〜は[[困難{こんなん}と思{おも}われる]]」"
+      },
+      "overlay": {
+        "kind": "dust_particles",
+        "opacity": 0.35
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u45"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 0.25,
+          "source": "auto_enrich",
+          "utterance_id": "u45",
+          "duration_s": 1.4
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "chalkboard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 652.1,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 49,
+      "until_cue": 53,
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "background": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "では、練習{れんしゅう}です。職場{しょくば}で改善{かいぜん}したい点{てん}を見{み}つけて提案{ていあん}を作{つく}りましょう。",
+          "vi": "Bây giờ luyện tập. Hãy tìm điểm cần cải thiện ở công ty để đề xuất nhé.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "社内{しゃない}の共有{きょうゆう}フォルダが散{ち}らかっていて、資料{しりょう}を探{さが}すのに時間{じかん}がかかります！",
+          "vi": "Thư mục dùng chung công ty bừa bộn quá, tìm tài liệu rất mất thời gian ạ!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "いいね！それが「問題点{もんだいてん}」だよ。じゃあ、改善方法{かいぜんほうほう}はどうする？",
+          "vi": "Hay đấy! Đó là \"điểm tồn tại\". Vậy biện pháp cải thiện là gì nào?",
+          "sprite": "cast/fumi/fumi_office/O01_thinking.png"
+        },
+        {
+          "who": "はな",
+          "text": "ファイル名{めい}に日付{ひづけ}と部署名{ぶしょめい}を付{つ}け、月{つき}に一度{いちど}整理{せいり}します！",
+          "vi": "Đặt tên file kèm ngày và phòng ban, rồi dọn dẹp mỗi tháng một lần!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "素晴{すば}らしいです！「探{さが}す時間{じかん}の短縮{たんしゅく}が見込{みこ}まれる」と足{た}せば完璧{かんぺき}です。",
+          "vi": "Tuyệt vời! Thêm \"dự kiến rút ngắn thời gian tìm kiếm\" là hoàn hảo.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        }
+      ],
+      "anchor": {
+        "start_utterance": "u50",
+        "end_utterance": "u54",
+        "cue": 49,
+        "until_cue": 53,
+        "start_s": 280.442,
+        "end_s": 309.007,
+        "duration_s": 28.565,
+        "beats": [
+          0.0,
+          6.41,
+          12.516,
+          18.147,
+          23.161
+        ]
+      },
+      "board": {
+        "title": "練習{れんしゅう}：職場改善{しょくばかいぜん}の提案{ていあん}",
+        "kaiwa": [
+          {
+            "who": "はな",
+            "text": "共有{きょうゆう}フォルダが散{ち}らかって探{さが}しにくい！",
+            "vi": "Thư mục chung bừa bộn khó tìm!",
+            "atLine": 1
+          },
+          {
+            "who": "ふみ",
+            "text": "それが「問題点{もんだいてん}」。改善方法{かいぜんほうほう}は？",
+            "vi": "Đó là vấn đề. Giải pháp thì sao?",
+            "atLine": 2
+          },
+          {
+            "who": "はな",
+            "text": "日付{ひづけ}＋部署名{ぶしょめい}のルールで月{つき}1整理{せいり}！",
+            "vi": "Quy tắc ngày+phòng ban, dọn mỗi tháng!",
+            "atLine": 3
+          },
+          {
+            "who": "いずみ",
+            "text": "「時間短縮{じかんたんしゅく}が見込{みこ}まれる」で完璧{かんぺき}！",
+            "vi": "Thêm dự kiến rút ngắn thời gian là chuẩn!",
+            "atLine": 4
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u50"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "kaiwa_window",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 390,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "max_visible": 2
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 54,
+      "until_cue": 55,
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "では、クイズで復習{ふくしゅう}しましょう！",
+          "vi": "Bây giờ cùng ôn tập qua câu đố nhé!",
+          "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+        },
+        {
+          "who": "はな",
+          "text": "はい！全問{ぜんもん}正解{せいかい}をめざします！",
+          "vi": "Vâng! Em sẽ cố trả lời đúng hết!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        }
+      ],
+      "anchor": {
+        "start_utterance": "u55",
+        "end_utterance": "u56",
+        "cue": 54,
+        "until_cue": 55,
+        "start_s": 312.007,
+        "end_s": 317.44,
+        "duration_s": 5.433,
+        "beats": [
+          0.0,
+          2.983
+        ]
+      },
+      "ink": [
+        {
+          "type": "write",
+          "text": "企画・提案書 ＝ 説得力",
+          "x": 0.24,
+          "y": 0.2,
+          "size": 0.05,
+          "duration": 1.8,
+          "sound": true,
+          "cue": 0.3
+        },
+        {
+          "type": "write",
+          "text": "現状・問題点・改善策",
+          "x": 0.24,
+          "y": 0.37,
+          "size": 0.06,
+          "duration": 1.8,
+          "sound": true,
+          "cue": 1.8
+        }
+      ],
+      "overlay": {
+        "kind": "dust_particles",
+        "opacity": 0.35
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u55"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 0.3,
+          "source": "auto_enrich",
+          "duration_s": 1.8
+        },
+        {
+          "kind": "chalk",
+          "at_s": 1.8,
+          "source": "auto_enrich",
+          "duration_s": 1.8
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "practice",
+      "cue": 56,
+      "until_cue": 57,
+      "title": "クイズ",
+      "question": "「作成する」と「提出する」の正しいつなぎ方は？",
+      "options": [
+        "作成しましたので提出いたします",
+        "作成いたしましたので提出いたします",
+        "作成しますので提出しました"
+      ],
+      "answer": 0,
+      "think": 5,
+      "delay": 1,
+      "explain": "「いたす」は二番目の動詞だけに使うのが自然です。",
+      "anchor": {
+        "start_utterance": "u57",
+        "end_utterance": "u58",
+        "cue": 56,
+        "until_cue": 57,
+        "start_s": 318.04,
+        "end_s": 334.809,
+        "duration_s": 16.769,
+        "beats": [
+          0.0,
+          10.979
+        ]
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 3
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u57"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u57"
+        },
+        {
+          "kind": "ting",
+          "at_s": 7.7,
+          "source": "auto_enrich",
+          "at_reveal": true
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 432.0,
+        "safe_height_px": 600,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 58,
+      "until_cue": 59,
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "第二問{だいにもん}。社内{しゃない}の企画{きかく}・提案書{ていあんしょ}に、長{なが}いあいさつ文{ぶん}は必要{ひつよう}でしょうか？",
+          "vi": "Câu 2. Trong bản kế hoạch, đề xuất nội bộ có cần câu chào hỏi dài không?",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "答{こた}えは、必要{ひつよう}ありません。社内文書{しゃないぶんしょ}なので、すぐ本題{ほんだい}に入{はい}ります。",
+          "vi": "Đáp án: không cần. Là văn bản nội bộ nên vào thẳng vấn đề chính.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        }
+      ],
+      "anchor": {
+        "start_utterance": "u59",
+        "end_utterance": "u60",
+        "cue": 58,
+        "until_cue": 59,
+        "start_s": 335.209,
+        "end_s": 351.991,
+        "duration_s": 16.782,
+        "beats": [
+          0.0,
+          11.017
+        ]
+      },
+      "board": {
+        "title": "クイズ ② 社内提案書のあいさつ文",
+        "drills": [
+          {
+            "prompt": "長{なが}いあいさつ文{ぶん}は必要{ひつよう}？",
+            "answer": "不要{ふよう}！すぐ本題{ほんだい}へ",
+            "word": "長{なが}いあいさつ文{ぶん}は必要{ひつよう}？",
+            "tail": "不要{ふよう}！すぐ本題{ほんだい}へ",
+            "mode": "quiz",
+            "atLine": 1
+          }
+        ],
+        "mode": "quiz"
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 1
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u59"
+        },
+        {
+          "kind": "pop",
+          "at_s": 11.067,
+          "source": "auto_enrich",
+          "utterance_id": "u60"
+        },
+        {
+          "kind": "ting",
+          "at_s": 17.232,
+          "source": "auto_enrich",
+          "utterance_id": "u61"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "grid_2col",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 288.2,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "columns": 2
+      }
+    },
+    {
+      "template": "practice",
+      "cue": 60,
+      "until_cue": 62,
+      "title": "クイズ",
+      "question": "説得力を上げるために、アイデア以外に書くことは？",
+      "options": [
+        "自分の趣味や感想",
+        "現状分析・行動予定・効果予測・費用",
+        "長い季節のあいさつ"
+      ],
+      "answer": 1,
+      "think": 5,
+      "delay": 1,
+      "explain": "現状分析・問題点・行動予定・効果予測・費用を具体化します。",
+      "anchor": {
+        "start_utterance": "u61",
+        "end_utterance": "u63",
+        "cue": 60,
+        "until_cue": 62,
+        "start_s": 352.391,
+        "end_s": 371.186,
+        "duration_s": 18.795,
+        "beats": [
+          0.0,
+          10.613,
+          16.939
+        ]
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 3
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u61"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u61"
+        },
+        {
+          "kind": "ting",
+          "at_s": 7.7,
+          "source": "auto_enrich",
+          "at_reveal": true
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 432.0,
+        "safe_height_px": 600,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 63,
+      "until_cue": 66,
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+      "background": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "まとめです。企画{きかく}・提案書{ていあんしょ}は、アイデアだけでなく実行可能{じっこうかのう}な内容{ないよう}にしましょう。",
+          "vi": "Tóm tắt: bản kế hoạch, đề xuất cần khả thi và thuyết phục, không chỉ ý tưởng.",
+          "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+          "danmaku": [
+            {
+              "word": "実行可能{じっこうかのう}",
+              "meaning": "có tính khả thi",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "ふみ",
+          "text": "次{つぎ}は第{だい}二章{にしょう}の最後{さいご}、「始末書{しまつしょ}」を勉強{べんきょう}するよ。",
+          "vi": "Buổi sau là bài cuối chương 2: \"văn bản giải trình — shimatsusho\".",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "ありがとうございました！また次回{じかい}もがんばります！",
+          "vi": "Cảm ơn cô và anh Fumi! Lần sau em cũng sẽ cố gắng!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "それでは、またね。ばいばい！",
+          "vi": "Vậy nhé, hẹn gặp lại. Tạm biệt!",
+          "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+        }
+      ],
+      "anchor": {
+        "start_utterance": "u64",
+        "end_utterance": "u67",
+        "cue": 63,
+        "until_cue": 66,
+        "start_s": 374.186,
+        "end_s": 392.004,
+        "duration_s": 17.818,
+        "beats": [
+          0.0,
+          7.332,
+          11.276,
+          15.433
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u64"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    }
+  ],
+  "audio_manifest": "biz-letter-ch2-bai4.audio_manifest.json"
+}

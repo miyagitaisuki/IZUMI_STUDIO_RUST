@@ -9,6 +9,7 @@ members = [
     "crates/izumi-media",
     "crates/izumi-pipeline",
     "crates/izumi-sync",
+    "crates/izumi-vislib",
 ]
 exclude = ["apps/izumi-ui/src-tauri"]
 
