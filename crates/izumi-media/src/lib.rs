@@ -5,6 +5,7 @@ use std::time::Duration;
 use thiserror::Error;
 use tokio::process::Command;
 
+pub mod mix;
 pub mod qc;
 pub mod units;
 
