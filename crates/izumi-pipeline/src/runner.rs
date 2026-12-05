@@ -134,7 +134,17 @@ async fn run_native_step(
     log_path: &Path,
     started: Instant,
 ) -> Result<StepRunResult, RunnerError> {
-    let NativeStep::GateCoder { lesson_dir } = native;
+    let lesson_dir = match native {
+        NativeStep::GateCoder { lesson_dir } => lesson_dir,
+        NativeStep::VislibToml {
+            lesson_dir,
+            name,
+            public_dir,
+        } => {
+            return run_vislib_toml_step(step, lesson_dir, name, public_dir, log_path, started)
+                .await;
+        }
+    };
     // CLONE_REASON: spawn_blocking cần sở hữu đường dẫn vào closure
     let dir = lesson_dir.clone();
     let report = tokio::task::spawn_blocking(move || izumi_gate::run_coder_gate(&dir, false, None))
@@ -178,6 +188,60 @@ async fn run_native_step(
         // CLONE_REASON: StepRunResult sở hữu đường dẫn log
         log_path: log_path.to_path_buf(),
     })
+}
+
+/// Chạy bước `vislib_toml` trong tiến trình (Mục 4.6). Log do `izumi_pipeline::vislib_toml` ghi.
+async fn run_vislib_toml_step(
+    step: &Step,
+    lesson_dir: &Path,
+    name: &str,
+    public_dir: &Path,
+    log_path: &Path,
+    started: Instant,
+) -> Result<StepRunResult, RunnerError> {
+    // CLONE_REASON: spawn_blocking cần sở hữu đường dẫn vào closure
+    let (dir, lesson, public, log) = (
+        lesson_dir.to_path_buf(),
+        name.to_string(),
+        public_dir.to_path_buf(),
+        log_path.to_path_buf(),
+    );
+    let result = tokio::task::spawn_blocking(move || {
+        crate::vislib_toml::run_vislib_toml(&dir, &lesson, &public, &log, &izumi_vislib::RealFs)
+    })
+    .await
+    .map_err(|err| RunnerError::Native {
+        // CLONE_REASON: RunnerError::Native sở hữu label
+        label: step.label.clone(),
+        message: err.to_string(),
+    })?;
+
+    let duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+    match result {
+        Ok(_) => Ok(StepRunResult {
+            // CLONE_REASON: StepRunResult sở hữu label
+            label: step.label.clone(),
+            exit_code: 0,
+            duration_ms,
+            timed_out: false,
+            // CLONE_REASON: StepRunResult sở hữu đường dẫn log
+            log_path: log_path.to_path_buf(),
+        }),
+        Err(crate::vislib_toml::VislibTomlError::Rejected { .. }) => {
+            Err(RunnerError::NonZeroExit {
+                // CLONE_REASON: RunnerError::NonZeroExit sở hữu label
+                label: step.label.clone(),
+                exit_code: 1,
+                // CLONE_REASON: RunnerError::NonZeroExit sở hữu đường dẫn log
+                log_path: log_path.to_path_buf(),
+            })
+        }
+        Err(err) => Err(RunnerError::Native {
+            // CLONE_REASON: RunnerError::Native sở hữu label
+            label: step.label.clone(),
+            message: err.to_string(),
+        }),
+    }
 }
 
 /// Execute a single `Step` with per-step timeout, tree kill on timeout, and log streaming

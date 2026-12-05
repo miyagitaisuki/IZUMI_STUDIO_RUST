@@ -54,3 +54,10 @@ check = true
 
 1. `cargo test -p izumi-vislib --test visuals_toml_golden` (dịch và so byte với `expected/`).
 2. Gate: `izumi_vislib::visuals_toml::check` (cùng luật `validate_visuals` của gate Coder).
+
+## Dựng bài
+
+- `izumi build lessons/<ten>` dựng từ `visuals.toml` qua bước `vislib_toml` (không cần `make_visuals.py`).
+- Bài có cả `visuals.toml` và `make_visuals.py` thì dừng báo lỗi; chọn bằng `--visuals toml` hoặc `--visuals make`.
+- Log: `lessons/<ten>/_logs/vislib_toml.log` (JSON lines, dòng cuối là tóm tắt). Lỗi gate ghi kèm chỉ số cảnh và nhãn (`id` hoặc `template`).
+

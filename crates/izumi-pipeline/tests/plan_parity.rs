@@ -103,6 +103,7 @@ fn assert_matches_golden(golden_file: &str, stage: BuildStage, expected_steps: u
         stage,
         title_override: None,
         level: "N5".to_string(),
+        visuals: izumi_pipeline::plan::VisualsSource::Auto,
     };
     let actual_raw = build_lesson_plan(&lesson, &env, &opts).expect("build rust plan");
     let actual_norm = normalize_plan(

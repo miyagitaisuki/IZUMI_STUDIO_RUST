@@ -36,12 +36,26 @@ impl PlanEnv {
     }
 }
 
+/// Nguồn sinh `.visuals.json` của bài (Mục 4.6): `make_visuals.py` hoặc `visuals.toml`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum VisualsSource {
+    /// `visuals.toml` nếu có; có cả hai file thì báo lỗi (không tự chọn).
+    #[default]
+    Auto,
+    /// Luôn dùng `make_visuals.py`.
+    Make,
+    /// Luôn dùng `visuals.toml`.
+    Toml,
+}
+
 /// Options for `build_lesson_plan`.
 #[derive(Debug, Clone)]
 pub struct PlanOptions {
     pub stage: BuildStage,
     pub title_override: Option<String>,
     pub level: String,
+    pub visuals: VisualsSource,
 }
 
 impl Default for PlanOptions {
@@ -50,6 +64,7 @@ impl Default for PlanOptions {
             stage: BuildStage::Full,
             title_override: None,
             level: "N5".to_string(),
+            visuals: VisualsSource::Auto,
         }
     }
 }
@@ -88,6 +103,51 @@ pub enum NativeStep {
     /// Thoát 1 khi FAIL như Python. Python vẫn là đường dự phòng bằng `native_gate_coder_step`
     /// không dùng; xem README, mục Chặng 2.
     GateCoder { lesson_dir: PathBuf },
+    /// Dịch `visuals.toml` (Mục 4.6): gate `izumi_vislib::visuals_toml::check`, rồi ghi `<bai>.visuals.json`.
+    /// Log vào `<bai>/_logs/vislib_toml.log`: JSON lines và một dòng tóm tắt.
+    VislibToml {
+        lesson_dir: PathBuf,
+        name: String,
+        public_dir: PathBuf,
+    },
+}
+
+/// Bước `vislib_toml` (native): thay cho `gate coder` + `make_visuals` khi bài dùng `visuals.toml`.
+pub fn native_vislib_toml_step(lesson_dir: &Path, name: &str, public_dir: &Path) -> Step {
+    Step {
+        label: "vislib_toml".to_string(),
+        program: "izumi-vislib".to_string(),
+        args: vec![lesson_dir.join("visuals.toml").display().to_string()],
+        cwd: lesson_dir.to_path_buf(),
+        needs_gpu: false,
+        timeout_s: step_timeout_s("vislib_toml"),
+        inputs: Vec::new(),
+        outputs: Vec::new(),
+        native: Some(NativeStep::VislibToml {
+            lesson_dir: lesson_dir.to_path_buf(),
+            name: name.to_string(),
+            public_dir: public_dir.to_path_buf(),
+        }),
+    }
+}
+
+/// Chọn nguồn visuals. `Auto` với cả hai file là lỗi: không tự đoán.
+pub fn resolve_visuals_source(lesson_dir: &Path, choice: VisualsSource) -> Result<bool, PlanError> {
+    let has_toml = lesson_dir.join("visuals.toml").is_file();
+    let has_make = lesson_dir.join("make_visuals.py").is_file();
+    match choice {
+        VisualsSource::Make => Ok(false),
+        VisualsSource::Toml if !has_toml => Err(PlanError::Validation(format!(
+            "{}: không có visuals.toml (đã chọn --visuals toml)",
+            lesson_dir.display()
+        ))),
+        VisualsSource::Toml => Ok(true),
+        VisualsSource::Auto if has_toml && has_make => Err(PlanError::Validation(format!(
+            "{}: có cả visuals.toml và make_visuals.py; chỉ giữ một file hoặc chọn bằng --visuals toml|make",
+            lesson_dir.display()
+        ))),
+        VisualsSource::Auto => Ok(has_toml),
+    }
 }
 
 /// Bước "gate coder" dạng native, cùng `program`/`args` Python tương đương với bước subprocess.
@@ -478,8 +538,18 @@ pub fn build_lesson_plan(
 
     let mut steps = Vec::with_capacity(22);
 
-    // 1. gate coder (native: izumi_gate::run_coder_gate, parity với 3_gate_coder.py)
-    steps.push(native_gate_coder_step(py, repo, lesson_dir));
+    let use_toml = resolve_visuals_source(lesson_dir, opts.visuals)?;
+    if use_toml {
+        // Thay cho gate coder + make_visuals: gate TOML nằm trong chính bước này.
+        steps.push(native_vislib_toml_step(
+            lesson_dir,
+            &name,
+            &intro_app.join("public"),
+        ));
+    } else {
+        // 1. gate coder (native: izumi_gate::run_coder_gate, parity với 3_gate_coder.py)
+        steps.push(native_gate_coder_step(py, repo, lesson_dir));
+    }
 
     // Optional: imeji assets
     if has_imeji_prompts(lesson_dir) {
@@ -532,15 +602,17 @@ pub fn build_lesson_plan(
         );
     }
 
-    // 2. make_visuals
-    push_step(
-        &mut steps,
-        "make_visuals",
-        py,
-        vec![lesson_dir.join("make_visuals.py").display().to_string()],
-        repo,
-        false,
-    );
+    // 2. make_visuals (bài dùng visuals.toml đã có bước vislib_toml ở trên)
+    if !use_toml {
+        push_step(
+            &mut steps,
+            "make_visuals",
+            py,
+            vec![lesson_dir.join("make_visuals.py").display().to_string()],
+            repo,
+            false,
+        );
+    }
 
     // 3. tts
     // CLONE_REASON: ptc_base dùng chung cho 3 bước tts, scenes và render

@@ -6,7 +6,7 @@ use clap::Subcommand;
 use izumi_db::IzumiDb;
 use izumi_pipeline::clients::PipelineConfig;
 use izumi_pipeline::orchestrator::{run_plan_with_db, verify_preview_gate};
-use izumi_pipeline::plan::{build_lesson_plan, BuildStage, PlanEnv, PlanOptions};
+use izumi_pipeline::plan::{build_lesson_plan, BuildStage, PlanEnv, PlanOptions, VisualsSource};
 use izumi_pipeline::schema::{export_typescript_types, SceneBundle};
 
 #[derive(Debug, Subcommand)]
@@ -119,6 +119,10 @@ pub struct BuildArgs {
     #[arg(long)]
     pub bundle_only: bool,
 
+    /// Nguồn visuals: `auto` (visuals.toml nếu có; cả hai file thì báo lỗi), `make` hoặc `toml`
+    #[arg(long, default_value = "auto")]
+    pub visuals: String,
+
     #[arg(long, default_value = "workspace/opencut.db")]
     pub db: PathBuf,
 
@@ -189,6 +193,7 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                 override_preview_gate,
                 repo_dir,
                 bundle_only,
+                visuals,
                 db,
                 hub_url,
             } = *args;
@@ -206,8 +211,16 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                 .await
                 .map(|m| m.is_file())
                 .unwrap_or(false);
+            let has_visuals_toml = tokio::fs::metadata(lesson_dir.join("visuals.toml"))
+                .await
+                .map(|m| m.is_file())
+                .unwrap_or(false);
             let use_lesson_plan = !bundle_only
-                && (has_make_visuals || plan_json || list_steps || from_step.is_some());
+                && (has_make_visuals
+                    || has_visuals_toml
+                    || plan_json
+                    || list_steps
+                    || from_step.is_some());
 
             if use_lesson_plan {
                 let parsed_stage = match parse_build_stage(&stage) {
@@ -227,10 +240,20 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                     bun_bin: "bun".to_string(),
                     node_bin: "node".to_string(),
                 };
+                let visuals = match parse_visuals_source(&visuals) {
+                    Some(v) => v,
+                    None => {
+                        eprintln!(
+                            "Invalid --visuals '{visuals}' (expected 'auto', 'make' or 'toml')"
+                        );
+                        return ExitCode::from(2);
+                    }
+                };
                 let opts = PlanOptions {
                     stage: parsed_stage,
                     title_override: title,
                     level,
+                    visuals,
                 };
                 let plan = match build_lesson_plan(&abs_lesson, &env, &opts) {
                     Ok(p) => p,
@@ -374,6 +397,15 @@ pub fn run_sync_command(cmd: SyncCommands) -> ExitCode {
                 ExitCode::from(1)
             }
         },
+    }
+}
+
+fn parse_visuals_source(raw: &str) -> Option<VisualsSource> {
+    match raw {
+        "auto" => Some(VisualsSource::Auto),
+        "make" => Some(VisualsSource::Make),
+        "toml" => Some(VisualsSource::Toml),
+        _ => None,
     }
 }
 

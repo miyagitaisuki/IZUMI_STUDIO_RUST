@@ -1292,6 +1292,7 @@ dependencies = [
  "hex",
  "izumi-db",
  "izumi-gate",
+ "izumi-vislib",
  "reqwest",
  "serde",
  "serde_json",

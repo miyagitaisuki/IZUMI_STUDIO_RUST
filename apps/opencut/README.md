@@ -54,6 +54,10 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
 ### 2026-12-05: Luật Remotion cho Coder và đồng bộ skill Remotion 4.0.548 (`remotion-coder.md`)
+### 2026-12-06: Quy tắc 5 cho phép `visuals.toml` (PR 4.6 draft, nhánh `claude/chang4-4-6-pr1`)
+
+`.visuals.json` sinh từ `make_visuals.py` hoặc `visuals.toml` (không cả hai). `izumi build` dựng TOML qua bước native `vislib_toml`; log tại `<bai>/_logs/vislib_toml.log`. Chi tiết: `CLAUDE.md` mục 5.
+
 
 Thêm `.agent/rules/remotion-coder.md` (luật ghi đè render/studio của skill Remotion cho vai Coder), trỏ tới từ mục Coder của `video-pipeline.md`. Đồng bộ `.claude/skills/remotion-*` lên upstream 4.0.548 (thêm `remotion-best-practices`, `remotion-elements`; bỏ bản lồng `remotion-markup/remotion-maps`). `build_pack.ps1` chép `remotion-coder.md` vào `01_QUY-TAC`. Hash: `a4e4a0c`.
 

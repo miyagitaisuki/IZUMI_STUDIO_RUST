@@ -974,3 +974,37 @@ pub fn check(
     }
     out
 }
+
+/// Nhãn từng cảnh của `visuals.toml` theo thứ tự (`id`, không có thì `template`, không có thì rỗng).
+/// Dùng cho log của bước native `vislib_toml` (Mục 4.6): chỉ số cảnh + nhãn, không dựa vào dòng TOML.
+pub fn scene_labels(text: &str) -> Vec<String> {
+    let Ok(doc) = text.parse::<DocumentMut>() else {
+        return Vec::new();
+    };
+    let label = |get: &dyn Fn(&str) -> Option<String>| -> String {
+        get("id").or_else(|| get("template")).unwrap_or_default()
+    };
+    let Some(item) = doc.get("scene") else {
+        return Vec::new();
+    };
+    if let Some(tables) = item.as_array_of_tables() {
+        return tables
+            .iter()
+            .map(|t| label(&|k| t.get(k).and_then(Item::as_str).map(str::to_owned)))
+            .collect();
+    }
+    if let Some(values) = item.as_array() {
+        return values
+            .iter()
+            .map(|v| {
+                label(&|k| {
+                    v.as_inline_table()
+                        .and_then(|t| t.get(k))
+                        .and_then(Value::as_str)
+                        .map(str::to_owned)
+                })
+            })
+            .collect();
+    }
+    Vec::new()
+}
