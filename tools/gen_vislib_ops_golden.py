@@ -32,6 +32,25 @@ def _comparable(path: Path) -> dict:
     return doc
 
 
+def _first_diff(a: object, b: object, where: str = "") -> str:
+    """Vị trí khác đầu tiên giữa hai giá trị JSON (để báo lỗi CI đọc được)."""
+    if type(a) is not type(b):
+        return f"{where or '/'}: kiểu {type(a).__name__} ≠ {type(b).__name__}"
+    if isinstance(a, dict):
+        for key in sorted(set(a) | set(b)):
+            if key not in a or key not in b:
+                return f"{where}/{key}: chỉ có ở một bên"
+            if a[key] != b[key]:
+                return _first_diff(a[key], b[key], f"{where}/{key}")
+    elif isinstance(a, list):
+        if len(a) != len(b):
+            return f"{where}: độ dài {len(a)} ≠ {len(b)}"
+        for i, (x, y) in enumerate(zip(a, b)):
+            if x != y:
+                return _first_diff(x, y, f"{where}[{i}]")
+    return f"{where or '/'}: {str(a)[:120]!r} ≠ {str(b)[:120]!r}"
+
+
 def _committed_ops_equal(committed: Path, fresh: Path) -> bool:
     if not committed.is_file():
         return False
@@ -70,7 +89,12 @@ def main(argv: list[str]) -> int:
             target_ops = case / f"{case.name}.visuals.ops.json"
             plain_dir = Path(res["plain_dir"])
             if args.check:
-                if not _committed_ops_equal(target_ops, fresh_ops) or not _expected_matches(case, plain_dir, res["outputs"]):
+                if not _committed_ops_equal(target_ops, fresh_ops):
+                    why = _first_diff(_comparable(target_ops), _comparable(fresh_ops)) if target_ops.is_file() else "thiếu file golden"
+                    print(f"LỆCH ops {case.name}: {why}", file=sys.stderr)
+                    drift.append(case.name)
+                elif not _expected_matches(case, plain_dir, res["outputs"]):
+                    print(f"LỆCH expected {case.name}: đầu ra {sorted(res['outputs'])} khác golden", file=sys.stderr)
                     drift.append(case.name)
                 continue
             shutil.copy2(fresh_ops, target_ops)
