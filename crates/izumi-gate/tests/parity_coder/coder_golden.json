@@ -3,33 +3,35 @@
     "ok": false,
     "strict_ok": false,
     "expected_codes": [
-      "CODER_TSX_TSC"
+      "CODER_TSX_STRUCTURE"
     ],
-    "description": "Balanced 50/50 scenes.json + matching SHA256 + clean TSX with RubyText | Cập nhật: luật tsc (CODER_TSX_TSC) của gate Python bắt TS2307 (import không resolve trong tsconfig gate); đã đối chiếu: Python cho cùng lỗi."
+    "description": "Balanced 50/50 scenes.json + matching SHA256 + clean TSX with RubyText | Cập nhật: luật tsc (CODER_TSX_TSC) của gate Python bắt TS2307 (import không resolve trong tsconfig gate); đã đối chiếu: Python cho cùng lỗi. | PR #25: mã TSX đổi sang tên Python (đã đối chiếu từng ca bằng audit_custom_scenes của 3_gate_coder.py); TSX_TSC bỏ vì Python chỉ chạy tsc khi luật tĩnh không lỗi."
   },
   "02_valid_bare_kit_imports": {
     "ok": false,
     "strict_ok": false,
     "expected_codes": [
-      "CODER_TSX_TSC"
+      "CODER_TSX_IMPORT",
+      "CODER_TSX_STRUCTURE"
     ],
-    "description": "Bare allowlisted imports: custom-kit, sketch-kit, CustomSceneShell | Cập nhật: luật tsc (CODER_TSX_TSC) của gate Python bắt TS2307 (import không resolve trong tsconfig gate); đã đối chiếu: Python cho cùng lỗi."
+    "description": "Bare allowlisted imports: custom-kit, sketch-kit, CustomSceneShell | Cập nhật: luật tsc (CODER_TSX_TSC) của gate Python bắt TS2307 (import không resolve trong tsconfig gate); đã đối chiếu: Python cho cùng lỗi. | PR #25: mã TSX đổi sang tên Python (đã đối chiếu từng ca bằng audit_custom_scenes của 3_gate_coder.py); TSX_TSC bỏ vì Python chỉ chạy tsc khi luật tĩnh không lỗi."
   },
   "03_valid_relative_helper_import": {
     "ok": false,
     "strict_ok": false,
     "expected_codes": [
-      "CODER_TSX_TSC"
+      "CODER_TSX_IMPORT",
+      "CODER_TSX_STRUCTURE"
     ],
-    "description": "Local relative ./helper import without parent traversal | Cập nhật: luật tsc (CODER_TSX_TSC) của gate Python bắt TS2307 (import không resolve trong tsconfig gate); đã đối chiếu: Python cho cùng lỗi."
+    "description": "Local relative ./helper import without parent traversal | Cập nhật: luật tsc (CODER_TSX_TSC) của gate Python bắt TS2307 (import không resolve trong tsconfig gate); đã đối chiếu: Python cho cùng lỗi. | PR #25: mã TSX đổi sang tên Python (đã đối chiếu từng ca bằng audit_custom_scenes của 3_gate_coder.py); TSX_TSC bỏ vì Python chỉ chạy tsc khi luật tĩnh không lỗi."
   },
   "04_valid_parse_ruby_helper": {
     "ok": false,
     "strict_ok": false,
     "expected_codes": [
-      "CODER_TSX_TSC"
+      "CODER_TSX_STRUCTURE"
     ],
-    "description": "Raw furigana string inside parseRuby() call is allowed | Cập nhật: luật tsc (CODER_TSX_TSC) của gate Python bắt TS2307 (import không resolve trong tsconfig gate); đã đối chiếu: Python cho cùng lỗi."
+    "description": "Raw furigana string inside parseRuby() call is allowed | Cập nhật: luật tsc (CODER_TSX_TSC) của gate Python bắt TS2307 (import không resolve trong tsconfig gate); đã đối chiếu: Python cho cùng lỗi. | PR #25: mã TSX đổi sang tên Python (đã đối chiếu từng ca bằng audit_custom_scenes của 3_gate_coder.py); TSX_TSC bỏ vì Python chỉ chạy tsc khi luật tĩnh không lỗi."
   },
   "05_valid_py_mode_balanced": {
     "ok": false,
@@ -47,41 +49,48 @@
     "ok": false,
     "strict_ok": false,
     "expected_codes": [
-      "CODER_UNSAFE_IMPORT"
+      "CODER_TSX_IMPORT",
+      "CODER_TSX_API",
+      "CODER_TSX_STRUCTURE"
     ],
-    "description": "Forbidden node:fs import"
+    "description": "Forbidden node:fs import | PR #25: mã TSX đổi sang tên Python (đã đối chiếu từng ca bằng audit_custom_scenes của 3_gate_coder.py); TSX_TSC bỏ vì Python chỉ chạy tsc khi luật tĩnh không lỗi."
   },
   "08_import_external_pkg": {
     "ok": false,
     "strict_ok": false,
     "expected_codes": [
-      "CODER_UNSAFE_IMPORT"
+      "CODER_TSX_IMPORT",
+      "CODER_TSX_STRUCTURE"
     ],
-    "description": "Forbidden third-party package import (axios)"
+    "description": "Forbidden third-party package import (axios) | PR #25: mã TSX đổi sang tên Python (đã đối chiếu từng ca bằng audit_custom_scenes của 3_gate_coder.py); TSX_TSC bỏ vì Python chỉ chạy tsc khi luật tĩnh không lỗi."
   },
   "09_import_parent_traversal": {
     "ok": false,
     "strict_ok": false,
     "expected_codes": [
-      "CODER_UNSAFE_IMPORT"
+      "CODER_TSX_IMPORT",
+      "CODER_TSX_STRUCTURE"
     ],
-    "description": "Forbidden parent directory traversal import"
+    "description": "Forbidden parent directory traversal import | PR #25: mã TSX đổi sang tên Python (đã đối chiếu từng ca bằng audit_custom_scenes của 3_gate_coder.py); TSX_TSC bỏ vì Python chỉ chạy tsc khi luật tĩnh không lỗi."
   },
   "10_export_from_unsafe": {
     "ok": false,
     "strict_ok": false,
     "expected_codes": [
-      "CODER_UNSAFE_IMPORT"
+      "CODER_TSX_IMPORT",
+      "CODER_TSX_API",
+      "CODER_TSX_STRUCTURE"
     ],
-    "description": "Forbidden re-export from node:path"
+    "description": "Forbidden re-export from node:path | PR #25: mã TSX đổi sang tên Python (đã đối chiếu từng ca bằng audit_custom_scenes của 3_gate_coder.py); TSX_TSC bỏ vì Python chỉ chạy tsc khi luật tĩnh không lỗi."
   },
   "11_export_all_unsafe": {
     "ok": false,
     "strict_ok": false,
     "expected_codes": [
-      "CODER_UNSAFE_IMPORT"
+      "CODER_TSX_IMPORT",
+      "CODER_TSX_STRUCTURE"
     ],
-    "description": "Forbidden export * from external package"
+    "description": "Forbidden export * from external package | PR #25: mã TSX đổi sang tên Python (đã đối chiếu từng ca bằng audit_custom_scenes của 3_gate_coder.py); TSX_TSC bỏ vì Python chỉ chạy tsc khi luật tĩnh không lỗi."
   },
   "12_dynamic_import": {
     "ok": false,
@@ -95,33 +104,37 @@
     "ok": false,
     "strict_ok": false,
     "expected_codes": [
-      "CODER_UNSAFE_REQUIRE"
+      "CODER_TSX_API",
+      "CODER_TSX_STRUCTURE"
     ],
-    "description": "Forbidden CommonJS require()"
+    "description": "Forbidden CommonJS require() | PR #25: mã TSX đổi sang tên Python (đã đối chiếu từng ca bằng audit_custom_scenes của 3_gate_coder.py); TSX_TSC bỏ vì Python chỉ chạy tsc khi luật tĩnh không lỗi."
   },
   "14_unsafe_eval_and_fetch": {
     "ok": false,
     "strict_ok": false,
     "expected_codes": [
-      "CODER_UNSAFE_API"
+      "CODER_TSX_API",
+      "CODER_TSX_STRUCTURE"
     ],
-    "description": "Forbidden eval() and fetch() identifiers"
+    "description": "Forbidden eval() and fetch() identifiers | PR #25: mã TSX đổi sang tên Python (đã đối chiếu từng ca bằng audit_custom_scenes của 3_gate_coder.py); TSX_TSC bỏ vì Python chỉ chạy tsc khi luật tĩnh không lỗi."
   },
   "15_unsafe_global_prop": {
     "ok": false,
     "strict_ok": false,
     "expected_codes": [
-      "CODER_UNSAFE_API"
+      "CODER_TSX_API",
+      "CODER_TSX_STRUCTURE"
     ],
-    "description": "Forbidden window.open and globalThis['eval'] access"
+    "description": "Forbidden window.open and globalThis['eval'] access | PR #25: mã TSX đổi sang tên Python (đã đối chiếu bằng audit_custom_scenes của 3_gate_coder.py); TSX_TSC bỏ vì Python chỉ chạy tsc khi luật tĩnh không lỗi."
   },
   "16_unsafe_dangerously_set_html": {
     "ok": false,
     "strict_ok": false,
     "expected_codes": [
-      "CODER_UNSAFE_API"
+      "CODER_TSX_API",
+      "CODER_TSX_STRUCTURE"
     ],
-    "description": "Forbidden JSX dangerouslySetInnerHTML attribute"
+    "description": "Forbidden JSX dangerouslySetInnerHTML attribute | PR #25: mã TSX đổi sang tên Python (đã đối chiếu bằng audit_custom_scenes của 3_gate_coder.py); TSX_TSC bỏ vì Python chỉ chạy tsc khi luật tĩnh không lỗi."
   },
   "17_raw_furigana_jsx_text": {
     "ok": false,

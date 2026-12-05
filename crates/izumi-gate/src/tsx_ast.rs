@@ -2,9 +2,9 @@ use std::sync::OnceLock;
 
 use oxc::allocator::Allocator;
 use oxc::ast::ast::{
-    CallExpression, ComputedMemberExpression, ExportAllDeclaration, ExportFromDeclaration,
-    Expression, IdentifierReference, ImportDeclaration, ImportExpression, JSXAttribute,
-    JSXAttributeName, JSXElement, JSXElementName, JSXExpressionContainer, JSXText,
+    Argument, CallExpression, ComputedMemberExpression, ExportAllDeclaration,
+    ExportFromDeclaration, Expression, IdentifierReference, ImportDeclaration, ImportExpression,
+    JSXAttribute, JSXAttributeName, JSXElement, JSXElementName, JSXExpressionContainer, JSXText,
     StaticMemberExpression, StringLiteral, TemplateLiteral,
 };
 use oxc::ast_visit::{walk, Visit};
@@ -14,20 +14,6 @@ use regex::Regex;
 
 use crate::hash::strip_bom;
 use crate::report::GateViolation;
-
-const ALLOWED_IMPORTS: &[&str] = &[
-    "react",
-    "remotion",
-    "custom-kit",
-    "sketch-kit",
-    "CustomSceneShell",
-    "./custom-kit",
-    "./sketch-kit",
-    "./CustomSceneShell",
-    "../custom-kit",
-    "../sketch-kit",
-    "../CustomSceneShell",
-];
 
 const FORBIDDEN_IDENTIFIERS: &[&str] = &[
     "eval",
@@ -69,14 +55,22 @@ fn offset_to_line_col(source: &str, offset: u32) -> (u32, u32) {
     (line, col)
 }
 
+/// Cùng quy tắc với `_is_allowed_tsx_import` của Python: react, remotion và @remotion/*,
+/// và custom-kit / sketch-kit (có hoặc không đường dẫn tương đối, có hoặc không đuôi .ts/.tsx).
+/// Không cho phép file tương đối tùy ý (`./helper`) hay tên trần (`CustomSceneShell`) như bản cũ.
 fn is_import_allowed(specifier: &str) -> bool {
-    if specifier.starts_with("node:") {
-        return false;
-    }
-    if ALLOWED_IMPORTS.contains(&specifier) {
+    if specifier == "react" || specifier.starts_with("react/") {
         return true;
     }
-    specifier.starts_with("./") && !specifier.contains("..")
+    if specifier == "remotion" || specifier.starts_with("@remotion/") {
+        return true;
+    }
+    let slashed = specifier.replace('\\', "/");
+    let without_ts = slashed.strip_suffix(".ts").unwrap_or(&slashed);
+    let norm = without_ts.strip_suffix(".tsx").unwrap_or(without_ts);
+    matches!(norm, "custom-kit" | "sketch-kit")
+        || norm.ends_with("/custom-kit")
+        || norm.ends_with("/sketch-kit")
 }
 
 struct TsxVisitor<'src> {
@@ -352,4 +346,161 @@ pub fn check_tsx_source(file_label: &str, raw_source: &str) -> Vec<GateViolation
         }
     }
     visitor.violations
+}
+
+/// Module Node builtin bị cấm. Python báo kép (lỗi import + lỗi API), bản này giữ nguyên cách báo đó.
+const NODE_BUILTINS: &[&str] = &["fs", "path", "os", "http", "https", "net", "child_process"];
+/// API mà gate Python cấm nhưng bản oxc chưa có (`setTimeout(`, `WebSocket`...).
+const EXTRA_FORBIDDEN_CALLS: &[&str] = &["setTimeout", "setInterval", "requestAnimationFrame"];
+const EXTRA_FORBIDDEN_IDENTIFIERS: &[&str] = &["WebSocket", "child_process"];
+
+/// Pass oxc bổ sung cho các luật Python có mà `check_tsx_source` chưa có:
+/// - `CODER_TSX_API`: API bị cấm còn thiếu, và module Node builtin báo kép như Python;
+/// - `CODER_TSX_STRUCTURE`: phải thật sự gọi `useVideoConfig()` và có `data-audit-role=` trên JSX.
+///   Kiểm bằng AST nên chú thích hay chuỗi chứa chữ đó không được tính (chặt hơn substring của Python).
+pub fn check_tsx_gate_extras(file_label: &str, raw_source: &str) -> Vec<GateViolation> {
+    let source = strip_bom(raw_source);
+    let allocator = Allocator::default();
+    let ret = Parser::new(&allocator, source, SourceType::tsx()).parse();
+
+    let mut visitor = ExtrasVisitor {
+        file: file_label.to_string(),
+        source,
+        violations: Vec::new(),
+        has_use_video_config: false,
+        has_audit_role: false,
+    };
+    visitor.visit_program(&ret.program);
+
+    if !visitor.has_use_video_config {
+        visitor.push(
+            "CODER_TSX_STRUCTURE",
+            0,
+            "must call `useVideoConfig()` for responsive 16:9 / 9:16 layout",
+        );
+    }
+    if !visitor.has_audit_role {
+        visitor.push(
+            "CODER_TSX_STRUCTURE",
+            0,
+            "must include at least one `data-audit-role=` attribute",
+        );
+    }
+    visitor.violations
+}
+
+struct ExtrasVisitor<'src> {
+    file: String,
+    source: &'src str,
+    violations: Vec<GateViolation>,
+    has_use_video_config: bool,
+    has_audit_role: bool,
+}
+
+impl ExtrasVisitor<'_> {
+    fn push(&mut self, code: &str, offset: u32, message: &str) {
+        let (line, col) = offset_to_line_col(self.source, offset);
+        self.violations.push(GateViolation::error(
+            code,
+            Some(self.file.clone()), // CLONE_REASON: GateViolation sở hữu tên file; self chỉ được mượn
+            Some(line),
+            Some(col),
+            message,
+            Some("Sửa theo luật gate Coder (xem docs/LO-TRINH-RUST.md)"),
+        ));
+    }
+
+    /// Module bị cấm: `node:*` báo một lần cho tiền tố, và thêm một lần nếu là module builtin.
+    fn check_module(&mut self, spec: &str, offset: u32) {
+        if let Some(bare) = spec.strip_prefix("node:") {
+            self.push("CODER_TSX_API", offset, "forbidden API/pattern `node:*`");
+            if NODE_BUILTINS.contains(&bare) {
+                self.push(
+                    "CODER_TSX_API",
+                    offset,
+                    &format!("forbidden API/pattern `{bare}`"),
+                );
+            }
+        } else if NODE_BUILTINS.contains(&spec) {
+            self.push(
+                "CODER_TSX_API",
+                offset,
+                &format!("forbidden API/pattern `{spec}`"),
+            );
+        }
+    }
+}
+
+impl<'a> Visit<'a> for ExtrasVisitor<'_> {
+    fn visit_import_declaration(&mut self, it: &ImportDeclaration<'a>) {
+        if let Some(spec) = it.source.value.as_str() {
+            self.check_module(spec, it.source.span.start);
+        }
+        walk::walk_import_declaration(self, it);
+    }
+
+    fn visit_export_from_declaration(&mut self, it: &ExportFromDeclaration<'a>) {
+        if let Some(spec) = it.source.value.as_str() {
+            self.check_module(spec, it.source.span.start);
+        }
+        walk::walk_export_from_declaration(self, it);
+    }
+
+    fn visit_call_expression(&mut self, it: &CallExpression<'a>) {
+        if let Expression::Identifier(callee) = &it.callee {
+            let name = callee.name.as_str();
+            if name == "useVideoConfig" {
+                self.has_use_video_config = true;
+            }
+            if EXTRA_FORBIDDEN_CALLS.contains(&name) {
+                self.push(
+                    "CODER_TSX_API",
+                    it.span.start,
+                    &format!("forbidden API/pattern `{name}(`"),
+                );
+            }
+            if name == "require" {
+                if let Some(Argument::StringLiteral(lit)) = it.arguments.first() {
+                    if let Some(spec) = lit.value.as_str() {
+                        self.check_module(spec, it.span.start);
+                    }
+                }
+            }
+        }
+        walk::walk_call_expression(self, it);
+    }
+
+    fn visit_identifier_reference(&mut self, it: &IdentifierReference<'a>) {
+        let name = it.name.as_str();
+        if EXTRA_FORBIDDEN_IDENTIFIERS.contains(&name) {
+            self.push(
+                "CODER_TSX_API",
+                it.span.start,
+                &format!("forbidden API/pattern `{name}`"),
+            );
+        }
+        walk::walk_identifier_reference(self, it);
+    }
+
+    fn visit_static_member_expression(&mut self, it: &StaticMemberExpression<'a>) {
+        if let Expression::Identifier(obj) = &it.object {
+            if obj.name.as_str() == "Math" && it.property.name.as_str() == "random" {
+                self.push(
+                    "CODER_TSX_API",
+                    it.span.start,
+                    "forbidden API/pattern `Math.random(`",
+                );
+            }
+        }
+        walk::walk_static_member_expression(self, it);
+    }
+
+    fn visit_jsx_attribute(&mut self, it: &JSXAttribute<'a>) {
+        if let JSXAttributeName::Identifier(id) = &it.name {
+            if id.name.as_str() == "data-audit-role" {
+                self.has_audit_role = true;
+            }
+        }
+        walk::walk_jsx_attribute(self, it);
+    }
 }

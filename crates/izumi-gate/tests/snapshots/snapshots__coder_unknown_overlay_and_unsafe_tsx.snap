@@ -6,7 +6,7 @@ expression: report
   "gate": "coder",
   "lesson_dir": "[lesson_dir]",
   "passed": false,
-  "error_count": 3,
+  "error_count": 7,
   "warning_count": 0,
   "duration_ms": 0,
   "metrics": {
@@ -27,7 +27,7 @@ expression: report
       "hint": "Use one of the 17 allowlisted presets.OVERLAY constants"
     },
     {
-      "code": "CODER_UNSAFE_IMPORT",
+      "code": "CODER_TSX_IMPORT",
       "severity": "error",
       "file": "custom_scenes/Bad.tsx",
       "line": 1,
@@ -36,13 +36,49 @@ expression: report
       "hint": "Only react, remotion, ./custom-kit, ./sketch-kit, and local scene helpers"
     },
     {
-      "code": "CODER_UNSAFE_API",
+      "code": "CODER_TSX_API",
       "severity": "error",
       "file": "custom_scenes/Bad.tsx",
       "line": 2,
       "column": 32,
       "message": "Forbidden unsafe identifier 'eval' used in custom scene",
       "hint": "Remove network/eval/unsafe DOM APIs from Remotion scenes"
+    },
+    {
+      "code": "CODER_TSX_API",
+      "severity": "error",
+      "file": "custom_scenes/Bad.tsx",
+      "line": 1,
+      "column": 16,
+      "message": "forbidden API/pattern `node:*`",
+      "hint": "Sửa theo luật gate Coder (xem docs/LO-TRINH-RUST.md)"
+    },
+    {
+      "code": "CODER_TSX_API",
+      "severity": "error",
+      "file": "custom_scenes/Bad.tsx",
+      "line": 1,
+      "column": 16,
+      "message": "forbidden API/pattern `fs`",
+      "hint": "Sửa theo luật gate Coder (xem docs/LO-TRINH-RUST.md)"
+    },
+    {
+      "code": "CODER_TSX_STRUCTURE",
+      "severity": "error",
+      "file": "custom_scenes/Bad.tsx",
+      "line": 1,
+      "column": 1,
+      "message": "must call `useVideoConfig()` for responsive 16:9 / 9:16 layout",
+      "hint": "Sửa theo luật gate Coder (xem docs/LO-TRINH-RUST.md)"
+    },
+    {
+      "code": "CODER_TSX_STRUCTURE",
+      "severity": "error",
+      "file": "custom_scenes/Bad.tsx",
+      "line": 1,
+      "column": 1,
+      "message": "must include at least one `data-audit-role=` attribute",
+      "hint": "Sửa theo luật gate Coder (xem docs/LO-TRINH-RUST.md)"
     }
   ]
 }

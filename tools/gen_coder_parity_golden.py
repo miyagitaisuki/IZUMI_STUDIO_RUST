@@ -53,6 +53,7 @@ CODE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("TSX_STRUCTURE", re.compile(r"must call `useVideoConfig|must include at least one `data-audit-role=")),
     ("TSX_TSC", re.compile(r"tsc --noEmit failed")),
     ("TIMING", re.compile(r"hardcoded numeric timing")),
+    ("CHALK_GLYPH", re.compile(r"chalk\('write'")),
     ("HEX_COLOR", re.compile(r"hardcoded hex color")),
 )
 

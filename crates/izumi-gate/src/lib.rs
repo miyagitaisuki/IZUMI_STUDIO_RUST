@@ -11,6 +11,7 @@ pub mod storyboard;
 pub mod structure;
 pub mod tsc;
 pub mod tsx_ast;
+pub mod visuals_ast;
 
 use std::path::Path;
 use std::time::Instant;
