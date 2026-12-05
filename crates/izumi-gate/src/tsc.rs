@@ -71,18 +71,18 @@ fn find_intro_dir(lesson: &Path) -> Option<PathBuf> {
 fn tsconfig_json(intro: &Path, tsx_files: &[PathBuf]) -> Value {
     let mut include = d_ts_files(intro);
     include.extend(tsx_files.iter().map(|p| path_text(&abs_or_same(p))));
-    let custom_kit = path_text(&intro.join("src").join("lesson").join("custom-kit.ts"));
-    let sketch_kit = path_text(&intro.join("src").join("lesson").join("sketch-kit.tsx"));
+    let custom_kit = intro.join("src").join("lesson").join("custom-kit.ts");
+    let sketch_kit = intro.join("src").join("lesson").join("sketch-kit.tsx");
     json!({
         "extends": path_text(&intro.join("tsconfig.json")),
         "compilerOptions": {
             "noEmit": true,
             "baseUrl": path_text(intro),
             "paths": {
-                "custom-kit": [custom_kit.clone()],
-                "@lesson/custom-kit": [custom_kit],
-                "sketch-kit": [sketch_kit.clone()],
-                "@lesson/sketch-kit": [sketch_kit],
+                "custom-kit": [path_text(&custom_kit)],
+                "@lesson/custom-kit": [path_text(&custom_kit)],
+                "sketch-kit": [path_text(&sketch_kit)],
+                "@lesson/sketch-kit": [path_text(&sketch_kit)],
             },
         },
         "include": include,
