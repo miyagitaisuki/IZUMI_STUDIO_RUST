@@ -84,6 +84,28 @@
       "codes": {
         "COVERAGE_COUNT": 1
       }
+    },
+    "15_factory_tsx_only": {
+      "exit_code": 1,
+      "codes": {
+        "LANE_FACTORY": 1
+      }
+    },
+    "16_factory_custom_scene_only": {
+      "exit_code": 1,
+      "codes": {
+        "LANE_FACTORY": 1
+      }
+    },
+    "17_factory_lane_normalized": {
+      "exit_code": 1,
+      "codes": {
+        "LANE_FACTORY": 1
+      }
+    },
+    "18_creative_custom_scene_only": {
+      "exit_code": 0,
+      "codes": {}
     }
   }
 }

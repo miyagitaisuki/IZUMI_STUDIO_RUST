@@ -11,6 +11,7 @@ use walkdir::WalkDir;
 use crate::approval::{approval_violation, APPROVAL_FILE};
 use crate::coverage::coverage_violations;
 use crate::hash::{sha256_normalized, strip_bom};
+use crate::lane::{is_factory_lane, lane_violations};
 use crate::presets::load_overlay_presets;
 use crate::report::{GateMetrics, GateReport, GateViolation};
 use crate::tsx_ast::check_tsx_source;
@@ -308,7 +309,25 @@ pub fn run_coder_gate(lesson_dir: &Path, strict: bool, presets_file: Option<&Pat
         tsx_files.sort();
     }
 
-    for tsx_path in &tsx_files {
+    // Luật lane factory (port 3_gate_coder.py): ở lane factory, Python chỉ báo vi phạm lane rồi dừng,
+    // không kiểm từng file TSX nữa.
+    for v in lane_violations(lesson_dir) {
+        let code = match v.code {
+            "LANE_FACTORY" => "CODER_LANE_FACTORY",
+            _ => "CODER_LANE_UNREADABLE",
+        };
+        violations.push(GateViolation::error(
+            code,
+            Some(v.file.to_string()),
+            None,
+            None,
+            v.message,
+            Some("Bài lane factory không được dùng custom_scene hoặc custom_scenes/*.tsx"),
+        ));
+    }
+    let factory = is_factory_lane(lesson_dir).unwrap_or(false);
+
+    for tsx_path in tsx_files.iter().filter(|_| !factory) {
         let rel = tsx_path
             .strip_prefix(lesson_dir)
             .unwrap_or(tsx_path)
