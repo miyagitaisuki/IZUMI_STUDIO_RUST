@@ -61,6 +61,14 @@ impl PyDict {
         self.items.iter().find(|(k, _)| k == key).map(|(_, v)| v)
     }
 
+    /// `d[key]` để sửa tại chỗ (giữ vị trí khóa).
+    pub fn get_mut(&mut self, key: &str) -> Option<&mut PyValue> {
+        self.items
+            .iter_mut()
+            .find(|(k, _)| k == key)
+            .map(|(_, v)| v)
+    }
+
     /// `key in d`.
     pub fn contains_key(&self, key: &str) -> bool {
         self.items.iter().any(|(k, _)| k == key)
