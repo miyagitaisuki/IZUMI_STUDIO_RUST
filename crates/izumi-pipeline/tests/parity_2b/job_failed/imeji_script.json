@@ -1,0 +1,29 @@
+{
+  "GET /system/health": [
+    [
+      200,
+      {
+        "status": "ok"
+      }
+    ]
+  ],
+  "POST /image/generate": [
+    [
+      202,
+      {
+        "status": "queued",
+        "job_id": "job_bad"
+      }
+    ]
+  ],
+  "GET /jobs/job_bad": [
+    [
+      200,
+      {
+        "job_id": "job_bad",
+        "status": "failed",
+        "error_message": "GPU OOM"
+      }
+    ]
+  ]
+}

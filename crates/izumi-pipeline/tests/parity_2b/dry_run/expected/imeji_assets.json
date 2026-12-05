@@ -1,0 +1,25 @@
+{
+  "bgm": null,
+  "images": {
+    "s01": [
+      {
+        "dry_run": true,
+        "request": {
+          "prompt": "a red fox",
+          "width": 512
+        }
+      }
+    ]
+  },
+  "lesson_id": "parity-2b-dry",
+  "sfx": {
+    "s01": [
+      {
+        "dry_run": true,
+        "request": {
+          "prompt": "footsteps"
+        }
+      }
+    ]
+  }
+}

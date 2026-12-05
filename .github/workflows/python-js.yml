@@ -52,6 +52,10 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: python tools/gen_coder_parity_golden.py --check
+      - name: Golden parity bước 2b (2b_gen_assets.py với IMEJI giả) phải khớp golden đã commit
+        env:
+          PYTHONUTF8: "1"
+        run: python tools/gen_2b_parity_golden.py --check
       - name: schemas/storyboard.schema.json phải khớp mô hình Pydantic hiện tại
         env:
           PYTHONUTF8: "1"

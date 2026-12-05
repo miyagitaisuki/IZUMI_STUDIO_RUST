@@ -1,0 +1,60 @@
+{
+  "GET /system/health": [
+    [
+      200,
+      {
+        "status": "ok"
+      }
+    ]
+  ],
+  "POST /system/unload": [
+    [
+      200,
+      {
+        "ok": true
+      }
+    ]
+  ],
+  "POST /image/generate": [
+    [
+      202,
+      {
+        "status": "queued",
+        "job_id": "job_img"
+      }
+    ]
+  ],
+  "GET /jobs/job_img": [
+    [
+      200,
+      {
+        "job_id": "job_img",
+        "status": "processing"
+      }
+    ],
+    [
+      200,
+      {
+        "job_id": "job_img",
+        "status": "processing"
+      }
+    ],
+    [
+      200,
+      {
+        "job_id": "job_img",
+        "status": "completed",
+        "asset_id": "img_dusk"
+      }
+    ]
+  ],
+  "GET /image/img_dusk?meta=true": [
+    [
+      200,
+      {
+        "asset_id": "img_dusk",
+        "file_relpath": "images/dusk.png"
+      }
+    ]
+  ]
+}

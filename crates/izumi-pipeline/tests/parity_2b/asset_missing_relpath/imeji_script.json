@@ -1,0 +1,37 @@
+{
+  "GET /system/health": [
+    [
+      200,
+      {
+        "status": "ok"
+      }
+    ]
+  ],
+  "POST /system/unload": [
+    [
+      200,
+      {
+        "ok": true
+      }
+    ]
+  ],
+  "POST /image/generate": [
+    [
+      200,
+      {
+        "status": "completed",
+        "asset_id": "img_empty",
+        "cache_hit": false
+      }
+    ]
+  ],
+  "GET /image/img_empty?meta=true": [
+    [
+      200,
+      {
+        "asset_id": "img_empty",
+        "file_relpath": ""
+      }
+    ]
+  ]
+}

@@ -1,0 +1,158 @@
+[
+  {
+    "body": {
+      "height": 512,
+      "negative_prompt": "",
+      "prompt": "a red fox in a forest",
+      "seed": 42,
+      "semantic_reuse": true,
+      "style_preset": "ui_flat",
+      "tags": [
+        "parity-2b-basic",
+        "s01"
+      ],
+      "use_cache": true,
+      "wait": true,
+      "wait_timeout_sec": 120.0,
+      "width": 512
+    },
+    "method": "POST",
+    "path": "/image/generate"
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/image/img_fox?meta=true"
+  },
+  {
+    "body": {
+      "negative_prompt": "",
+      "prompt": "a blue lantern",
+      "seed": 43,
+      "semantic_reuse": true,
+      "style_preset": "ui_flat",
+      "tags": [
+        "parity-2b-basic",
+        "s01"
+      ],
+      "use_cache": true,
+      "wait": true,
+      "wait_timeout_sec": 120.0
+    },
+    "method": "POST",
+    "path": "/image/generate"
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/image/img_lantern?meta=true"
+  },
+  {
+    "body": {
+      "negative_prompt": "",
+      "prompt": "a paper crane",
+      "seed": 44,
+      "semantic_reuse": true,
+      "style_preset": "ui_flat",
+      "tags": [
+        "parity-2b-basic",
+        "s01"
+      ],
+      "use_cache": true,
+      "wait": true,
+      "wait_timeout_sec": 120.0
+    },
+    "method": "POST",
+    "path": "/image/generate"
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/image/img_crane?meta=true"
+  },
+  {
+    "body": {
+      "category": "game_fx",
+      "duration_sec": 2.5,
+      "prompt": "door creak",
+      "seed": 42,
+      "semantic_reuse": true,
+      "tags": [
+        "parity-2b-basic",
+        "s01",
+        "sfx"
+      ],
+      "use_cache": true,
+      "wait": true,
+      "wait_timeout_sec": 90.0
+    },
+    "method": "POST",
+    "path": "/audio/sfx"
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/jobs/job_door"
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/jobs/job_door"
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/audio/sfx_door?meta=true"
+  },
+  {
+    "body": {
+      "category": "game_fx",
+      "prompt": "footsteps",
+      "seed": 43,
+      "semantic_reuse": true,
+      "tags": [
+        "parity-2b-basic",
+        "s01",
+        "sfx"
+      ],
+      "use_cache": true,
+      "wait": true,
+      "wait_timeout_sec": 90.0
+    },
+    "method": "POST",
+    "path": "/audio/sfx"
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/audio/sfx_steps?meta=true"
+  },
+  {
+    "body": {
+      "category": "game_fx",
+      "prompt": "bell chime",
+      "seed": 42,
+      "semantic_reuse": true,
+      "tags": [
+        "parity-2b-basic",
+        "s02",
+        "sfx"
+      ],
+      "use_cache": true,
+      "wait": true,
+      "wait_timeout_sec": 90.0
+    },
+    "method": "POST",
+    "path": "/audio/sfx"
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/audio/sfx_bell?meta=true"
+  },
+  {
+    "body": {},
+    "method": "POST",
+    "path": "/system/unload"
+  }
+]
