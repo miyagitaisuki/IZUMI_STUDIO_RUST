@@ -94,7 +94,7 @@ nhất quán qua hai DB hoặc textts bỏ được `numpy<2` (README, lộ trì
 |---|---|---|
 | **core** | Đường chạy thật mỗi bài; sửa phải có test, CI xanh | `hub/izumi`, `apps/opencut/{pipeline,scripts,apps/intro/src/lesson}`, `services/textts`, `services/imeji` (v2), `packages/line_cut` |
 | **beta** | Dùng được, đang hoàn thiện | `packages/izumi_blender`, các style đã nối vào bài (`OVERLAY.*` trong `vislib/CATALOG.md`), trợ lý Aoi |
-| **lab** | Thử nghiệm, không bài nào phụ thuộc | Hiệu ứng trong `apps/opencut/apps/intro/src/styles/chua-dung.json`, `apps/opencut/workspace/style_clones/`, `apps/opencut/style_recipes/`, `colab/` |
+| **lab** | Thử nghiệm, không bài nào phụ thuộc | Hiệu ứng trong `apps/opencut/apps/intro/src/styles/chua-dung.json`, `apps/opencut/workspace/style_clones/`, `apps/opencut/style_recipes/` |
 | **deprecated** | Chờ xóa, không thêm tính năng | IMEJI v1 (8001, chỉ bật khi `IMEJI_V1_ALLOW=1`; xóa sau một chu kỳ chạy ổn trên RTX 5060 Ti, kèm `services/imeji/tests/test_ptc_client.py` và các đường v1 trong `opencut_ptc.py`) |
 
 Thử nghiệm **mới** ghi vào bảng này ở hàng `lab` ngay từ đầu (hoặc vào một danh sách kiểu `chua-dung.json`); lên
