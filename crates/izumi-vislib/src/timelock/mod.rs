@@ -8,7 +8,10 @@
 
 pub mod audio_query;
 pub mod interp;
+pub mod load;
 pub mod manifest;
+pub mod save;
+pub mod script;
 pub mod text;
 pub mod tracker;
 
@@ -22,9 +25,12 @@ pub use audio_query::{
     audio_query_duration, mora_timings_from_audio_query, moras_from_audio_query,
 };
 pub use interp::TimeInterpolator;
+pub use load::{build_audio_manifest_from_timeline, QueryTiming};
 pub use manifest::{
     normalize_utterance_index, AudioManifest, ManifestOptions, UtteranceRef, WordRef,
 };
+pub use save::dumps_indent2;
+pub use script::{parse_script_lines_for_manifest, parse_script_text};
 pub use text::{clean_text_for_tts, plain_text, reading_text, strip_bookmarks, to_katakana};
 pub use tracker::VoiceoverTracker;
 
