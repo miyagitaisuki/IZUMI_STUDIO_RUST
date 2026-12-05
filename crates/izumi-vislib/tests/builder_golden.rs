@@ -194,6 +194,7 @@ fn run_call(
             &str_arg(2),
             &str_arg(3),
             kwarg("sprite").map_or("wave.png", text),
+            kwarg("video_bg").map_or(izumi_vislib::presets::DEFAULT_INTRO_BG, text),
         ),
         "outro" => lesson.outro(
             &str_arg(0),
@@ -201,6 +202,7 @@ fn run_call(
             &str_arg(2),
             &str_arg(3),
             kwarg("sprite").map_or("cheer.png", text),
+            kwarg("video_bg").map_or(izumi_vislib::presets::DEFAULT_OUTRO_BG, text),
         ),
         "compile" => {
             let scenes: Vec<PyValue> = items(&args[0])

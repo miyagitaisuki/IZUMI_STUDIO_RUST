@@ -13,14 +13,15 @@ use std::path::{Path, PathBuf};
 use crate::assets_fs::AssetFs;
 use crate::enrichment::{self, EnrichAudio, SpriteCtx};
 use crate::error::VislibError;
+use crate::guardrails::{validate_visuals, Findings, ValidateOptions};
 use crate::layout_solver::LayoutSolver;
 use crate::presets::{
-    bg_for_outfit, cast, izumi_prefix, lookup, resolve_sprite, PresetsState, DEFAULT_INTRO_BG,
-    DEFAULT_OUTRO_BG, SPEAKER_IZUMI, WHO,
+    bg_for_outfit, cast, izumi_prefix, lookup, resolve_sprite, PresetsState, SPEAKER_IZUMI, WHO,
 };
 use crate::py::fmt::{py_repr_str, py_round};
 use crate::py::{py_float, py_index, unpack_exact, PyDict, PyValue};
 use crate::timelock::manifest::UtteranceRef;
+use crate::timelock::save::dumps_indent2;
 use crate::timelock::{AudioManifest, TimeAnchor};
 use crate::timepoint::TimePoint;
 
@@ -207,6 +208,12 @@ pub struct Lesson<'a> {
     pub outfits: Vec<String>,
     /// Thư mục `public` của intro (`_PUBLIC_DIR`).
     pub public_dir: PathBuf,
+    /// Thư mục bài (`Lesson.dir`), nơi có `custom_scenes/`. Rỗng nếu chưa gán qua [`Lesson::with_dir`].
+    pub dir: PathBuf,
+    /// `_FALLBACK_BG_DIR` của `guardrails.py` (dùng khi kiểm nền).
+    pub fallback_bg_dir: PathBuf,
+    /// `ACCENTS` (tên file `lottie/*.json` không đuôi), dùng khi kiểm `accent`.
+    pub accents: Vec<String>,
     fs: &'a dyn AssetFs,
 }
 
@@ -276,6 +283,7 @@ impl<'a> Lesson<'a> {
                 old += 1;
             }
         }
+        let fallback_bg_dir = public_dir.clone(); // CLONE_REASON: mặc định; gán lại qua `with_check_env`.
         Ok(Self {
             name: name.to_owned(),     // CLONE_REASON: `Lesson` sở hữu tên bài.
             outfit: outfit.to_owned(), // CLONE_REASON: như trên.
@@ -286,6 +294,9 @@ impl<'a> Lesson<'a> {
             presets,
             outfits,
             public_dir,
+            dir: PathBuf::new(),
+            fallback_bg_dir,
+            accents: Vec::new(),
             fs,
         })
     }
@@ -885,7 +896,7 @@ impl<'a> Lesson<'a> {
         Ok(PyValue::Dict(d))
     }
 
-    /// `intro(...)`: dữ liệu intro (chưa ghi file; ghi file ở PR 2).
+    /// `intro(...)`: dữ liệu intro. Ghi `<bài>.intro.json` qua [`Lesson::card_file`] khi `save=True`.
     ///
     /// # Errors
     ///
@@ -897,6 +908,7 @@ impl<'a> Lesson<'a> {
         text: &str,
         translation: &str,
         sprite: &str,
+        video_bg: &str,
     ) -> R<PyValue> {
         self.scene_card(
             "intro",
@@ -905,11 +917,11 @@ impl<'a> Lesson<'a> {
             text,
             translation,
             sprite,
-            DEFAULT_INTRO_BG,
+            video_bg,
         )
     }
 
-    /// `outro(...)`: dữ liệu outro (chưa ghi file; ghi file ở PR 2).
+    /// `outro(...)`: dữ liệu outro. Ghi `<bài>.outro.json` qua [`Lesson::card_file`] khi `save=True`.
     ///
     /// # Errors
     ///
@@ -921,6 +933,7 @@ impl<'a> Lesson<'a> {
         text: &str,
         translation: &str,
         sprite: &str,
+        video_bg: &str,
     ) -> R<PyValue> {
         self.scene_card(
             "outro",
@@ -929,7 +942,7 @@ impl<'a> Lesson<'a> {
             text,
             translation,
             sprite,
-            DEFAULT_OUTRO_BG,
+            video_bg,
         )
     }
 
@@ -1064,4 +1077,438 @@ impl EnrichAudio for AudioManifest {
                 start_s: u.start_s,
             })
     }
+}
+
+/// Tệp do `save`, `intro`/`outro` (khi `save=True`) hoặc `short` ghi: tên tương đối với thư mục bài.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct OutFile {
+    /// Tên file trong thư mục bài, ví dụ `bai.visuals.json`.
+    pub name: String,
+    /// Nội dung đúng như `json.dump(..., indent=2, ensure_ascii=False)` (không có dòng mới cuối).
+    pub text: String,
+}
+
+/// Đối số `span` của [`Lesson::custom_scene`].
+#[derive(Debug, Clone)]
+pub enum SceneSpan {
+    /// `(start, end)`: hai cue gốc hoặc mã câu.
+    Pair(CueRef, CueRef),
+    /// Một cue gốc hoặc mã câu.
+    Single(CueRef),
+    /// `TimeAnchor` đã giải (`L.audio.span(...)`).
+    Anchor(TimeAnchor),
+}
+
+/// Đối số của [`Lesson::custom_scene`] (khớp chữ ký Python).
+#[derive(Debug, Clone)]
+pub struct CustomSceneArgs {
+    /// `id`.
+    pub id: String,
+    /// `component`: tên PascalCase của file `custom_scenes/<component>.tsx`.
+    pub component: String,
+    /// `span`.
+    pub span: SceneSpan,
+    /// `props`.
+    pub props: Option<PyValue>,
+    /// `caption_safe`.
+    pub caption_safe: bool,
+    /// `allow_static`.
+    pub allow_static: bool,
+    /// `background`; `None` hoặc rỗng thì lấy nền mặc định của trang phục.
+    pub background: Option<PyValue>,
+    /// `overlay`.
+    pub overlay: Option<PyValue>,
+    /// `accent`.
+    pub accent: Option<String>,
+    /// `notes`.
+    pub notes: Option<String>,
+}
+
+/// Đối số `grammar` của [`Lesson::short`] (dict Python giữ nguyên thứ tự khóa).
+pub type GrammarSpec = PyDict;
+
+/// Tùy chọn của [`Lesson::save`] (khớp chữ ký Python).
+#[derive(Debug, Clone)]
+pub struct SaveOpts {
+    /// `check`.
+    pub check: bool,
+    /// `strict`.
+    pub strict: bool,
+    /// `auto_enrich`.
+    pub auto_enrich: bool,
+    /// `aspect`.
+    pub aspect: String,
+    /// `emit_short` hoặc `OPENCUT_SHORT=1` (caller đọc môi trường, thư viện không đọc).
+    pub emit_short: bool,
+}
+
+impl Default for SaveOpts {
+    fn default() -> Self {
+        Self {
+            check: true,
+            strict: false,
+            auto_enrich: true,
+            aspect: "16:9".to_owned(),
+            emit_short: false,
+        }
+    }
+}
+
+/// Kết quả [`Lesson::save`]: `visuals.json` và (nếu có) `visuals_9x16.json`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SaveOutput {
+    /// `<bài>.visuals.json`.
+    pub main: OutFile,
+    /// `<bài>.visuals_9x16.json` khi `emit_short`.
+    pub short: Option<OutFile>,
+}
+
+/// `re.match(r"^[A-Z][A-Za-z0-9]*$", s)`.
+fn is_pascal_identifier(s: &str) -> bool {
+    let mut chars = s.chars();
+    matches!(chars.next(), Some(c) if c.is_ascii_uppercase())
+        && chars.all(|c| c.is_ascii_alphanumeric())
+}
+
+/// Lấy cue gốc của một tuple ví dụ `(text, translation, cue)`.
+fn example_cue(item: &PyValue) -> R<i64> {
+    let parts = unpack_exact(item, 3)?;
+    parts[2]
+        .as_int_strict()
+        .ok_or_else(|| VislibError::PyTypeError {
+            py_type: "TypeError",
+            context: "cue ví dụ phải là số nguyên".to_owned(),
+        })
+}
+
+fn dict_req<'d>(d: &'d PyDict, key: &str) -> R<&'d PyValue> {
+    d.get(key)
+        .ok_or_else(|| VislibError::PyKeyError(py_repr_str(key)))
+}
+
+impl<'a> Lesson<'a> {
+    /// Gán thư mục bài (`Lesson.dir`): nơi `custom_scenes/` nằm.
+    #[must_use]
+    pub fn with_dir(mut self, dir: PathBuf) -> Self {
+        self.dir = dir;
+        self
+    }
+
+    /// Gán tham số kiểm (`_FALLBACK_BG_DIR`, `ACCENTS`) đọc lúc import ở Python.
+    #[must_use]
+    pub fn with_check_env(mut self, fallback_bg_dir: PathBuf, accents: Vec<String>) -> Self {
+        self.fallback_bg_dir = fallback_bg_dir;
+        self.accents = accents;
+        self
+    }
+
+    /// `custom_scene(...)`: dựng một cảnh tham chiếu `custom_scenes/<component>.tsx`.
+    ///
+    /// Lane luôn là `creative` (không đọc `project.yaml`, xem báo cáo PR 2).
+    ///
+    /// # Errors
+    ///
+    /// [`VislibError::PyValueError`] khi `component` không phải PascalCase;
+    /// [`VislibError::Io`] (`NotFound`) khi thiếu file `custom_scenes/<component>.tsx` (đúng chữ hoa/thường);
+    /// [`VislibError::Unsupported`] khi `span` là `TimePoint` (chưa port, xem báo cáo).
+    pub fn custom_scene(&self, a: &CustomSceneArgs) -> R<PyValue> {
+        if !is_pascal_identifier(&a.component) {
+            return Err(VislibError::PyValueError(format!(
+                "custom_scene component must be PascalCase identifier (got {})",
+                py_repr_str(&a.component)
+            )));
+        }
+        let custom_dir = self.dir.join("custom_scenes");
+        let expected = format!("{}.tsx", a.component);
+        // Thư mục bài là đĩa thật (Python: os.listdir), không đi qua đĩa tài nguyên dùng chung.
+        let lesson_fs = crate::assets_fs::RealFs;
+        let present = lesson_fs.is_dir(&custom_dir)
+            && lesson_fs
+                .list_dir(&custom_dir)
+                .map(|names| names.contains(&expected))
+                .unwrap_or(false);
+        if !present {
+            let path = custom_dir.join(&expected);
+            return Err(VislibError::Io {
+                source: std::io::Error::new(
+                    std::io::ErrorKind::NotFound,
+                    format!(
+                        "Missing custom scene component (exact case required): {}",
+                        path.display()
+                    ),
+                ),
+                path,
+            });
+        }
+        let (start_new, end_new, anchor) = match &a.span {
+            SceneSpan::Pair(s, e) => {
+                self.resolve_anchor_and_cues(Some(s), Some(e), None, None, None)?
+            }
+            SceneSpan::Single(s) => {
+                self.resolve_anchor_and_cues(Some(s), None, None, None, None)?
+            }
+            SceneSpan::Anchor(t) => {
+                let arg = AnchorArg::Resolved(t.clone()); // CLONE_REASON: `AnchorArg` sở hữu bản sao.
+                self.resolve_anchor_and_cues(None, None, Some(&arg), None, None)?
+            }
+        };
+        let mut d = PyDict::new();
+        d.insert("template", PyValue::Str("custom_scene".to_owned()));
+        d.insert("kind", PyValue::Str("custom_scene".to_owned()));
+        d.insert("id", PyValue::Str(a.id.clone())); // CLONE_REASON: chuỗi thuộc scene.
+        d.insert("lesson_id", PyValue::Str(self.name.clone())); // CLONE_REASON: như trên.
+        d.insert("cue", PyValue::Int(start_new));
+        d.insert("until_cue", PyValue::Int(end_new));
+        d.insert("custom_component", PyValue::Str(a.component.clone())); // CLONE_REASON: như trên.
+        let props = match &a.props {
+            Some(p) if p.truthy() => p.clone(), // CLONE_REASON: deepcopy của Python.
+            _ => PyValue::Dict(PyDict::new()),
+        };
+        d.insert("custom_props", props);
+        d.insert("caption_safe", PyValue::Bool(a.caption_safe));
+        d.insert("allow_static", PyValue::Bool(a.allow_static));
+        let background = match &a.background {
+            Some(b) if b.truthy() => b.clone(), // CLONE_REASON: nền trả ra scene.
+            _ => self.default_bg.clone(),       // CLONE_REASON: như trên.
+        };
+        d.insert("background", background);
+        if let Some(t) = &anchor {
+            d.insert("anchor", PyValue::Dict(t.to_dict()));
+        }
+        if let Some(o) = &a.overlay {
+            d.insert("overlay", o.clone()); // CLONE_REASON: deepcopy của Python.
+        }
+        if let Some(acc) = &a.accent {
+            d.insert("accent", PyValue::Str(acc.clone())); // CLONE_REASON: như trên.
+        }
+        if let Some(n) = &a.notes {
+            d.insert("notes", PyValue::Str(n.clone())); // CLONE_REASON: như trên.
+        }
+        Ok(PyValue::Dict(d))
+    }
+
+    /// `check(scenes, strict)`: kiểm guardrail. Trả lỗi và cảnh báo; `strict` và có lỗi thì báo lỗi như Python.
+    ///
+    /// # Errors
+    ///
+    /// [`VislibError::PyValueError`] khi `strict` và có lỗi kiểm (thông điệp như `ValueError` của Python).
+    pub fn check(&self, scenes: &PyValue, strict: bool, check_assets: bool) -> R<Findings> {
+        let mut data = PyDict::new();
+        data.insert("scenes", scenes.clone()); // CLONE_REASON: `validate_visuals` nhận `PyValue` sở hữu.
+        let data = PyValue::Dict(data);
+        let opts = ValidateOptions {
+            cue_count: if self.lines.is_empty() {
+                None
+            } else {
+                Some(self.lines.len() as i64)
+            },
+            public_dir: &self.public_dir,
+            check_assets,
+            skip_asset_check: false,
+            fallback_bg_dir: &self.fallback_bg_dir,
+            lane: "creative",
+            accents: &self.accents,
+        };
+        let findings = validate_visuals(&data, &opts, self.fs)?;
+        if strict && !findings.errors.is_empty() {
+            return Err(VislibError::PyValueError(format!(
+                "vislib guardrail failed with {} error(s): {}",
+                findings.errors.len(),
+                findings.errors[0]
+            )));
+        }
+        Ok(findings)
+    }
+
+    /// `save(scenes, check, strict, auto_enrich, aspect, emit_short)`: kiểm, dựng, trả nội dung các file cần ghi.
+    ///
+    /// Thư viện không ghi đĩa; caller ghi [`SaveOutput`] vào thư mục bài.
+    ///
+    /// # Errors
+    ///
+    /// Lỗi kiểm (khi `strict`), enrichment, bố cục, hoặc ghi JSON (`NaN`/`Infinity`).
+    pub fn save(&self, scenes: &PyValue, opts: &SaveOpts) -> R<SaveOutput> {
+        if opts.check {
+            self.check(scenes, opts.strict, true)?;
+        }
+        let payload = self.compile(
+            scenes,
+            &CompileOpts {
+                aspect: opts.aspect.clone(), // CLONE_REASON: tùy chọn dùng hai lần.
+                auto_enrich: opts.auto_enrich,
+            },
+        )?;
+        let main = OutFile {
+            name: format!("{}.visuals.json", self.name),
+            text: dumps_indent2(&payload)?,
+        };
+        let short = if opts.emit_short {
+            let p = self.compile(
+                scenes,
+                &CompileOpts {
+                    aspect: "9:16".to_owned(),
+                    auto_enrich: opts.auto_enrich,
+                },
+            )?;
+            Some(OutFile {
+                name: format!("{}.visuals_9x16.json", self.name),
+                text: dumps_indent2(&p)?,
+            })
+        } else {
+            None
+        };
+        Ok(SaveOutput { main, short })
+    }
+
+    /// Ghi `<bài>.<kind>.json` cho intro/outro khi `save=True` (`kind` là `"intro"` hoặc `"outro"`).
+    ///
+    /// # Errors
+    ///
+    /// Lỗi ghi JSON (`NaN`/`Infinity`).
+    pub fn card_file(&self, kind: &str, data: &PyValue) -> R<OutFile> {
+        Ok(OutFile {
+            name: format!("{}.{kind}.json", self.name),
+            text: dumps_indent2(data)?,
+        })
+    }
+
+    /// `short(L, start, grammar, examples, bg, sprite, examples_title)`: dựng `<bài>.short.visuals.json`.
+    ///
+    /// Trả về cue của grammar (`g["cue"]`, như Python) và file cần ghi.
+    ///
+    /// # Errors
+    ///
+    /// [`VislibError::PyValueError`] khi ví dụ bắt đầu trước grammar, hoặc mở đầu VN không kết thúc trước grammar;
+    /// [`VislibError::PyKeyError`] khi thiếu khóa grammar hoặc cue không có trong `by_old`.
+    pub fn short(
+        &self,
+        start: (i64, i64),
+        grammar: &GrammarSpec,
+        examples: &[PyValue],
+        bg: &PyValue,
+        sprite: &str,
+        examples_title: Option<&str>,
+    ) -> R<(i64, OutFile)> {
+        let (a, b) = start;
+        let first = examples.first().ok_or_else(|| VislibError::PyTypeError {
+            py_type: "IndexError",
+            context: "list index out of range".to_owned(),
+        })?;
+        let grammar_cue =
+            dict_req(grammar, "cue")?
+                .as_int_strict()
+                .ok_or_else(|| VislibError::PyTypeError {
+                    py_type: "TypeError",
+                    context: "cue grammar phải là số nguyên".to_owned(),
+                })?;
+        if example_cue(first)? < grammar_cue {
+            return Err(VislibError::PyValueError(format!(
+                "short(): examples start at cue {}, before the grammar cue {grammar_cue}",
+                example_cue(first)?
+            )));
+        }
+        if b >= grammar_cue {
+            return Err(VislibError::PyValueError(format!(
+                "short(): opening VN span ({a}..{b}) must end before grammar cue {grammar_cue}"
+            )));
+        }
+        let mut lines = Vec::new();
+        for o in a..=b {
+            for &i in self.by_old_get(o)? {
+                let ln = self.line_at(i)?;
+                let who = if ln.who == "いずみ先生" {
+                    "いずみ先生{せんせい}".to_owned()
+                } else {
+                    ln.who.clone() // CLONE_REASON: entry sở hữu tên vai.
+                };
+                let mut entry = PyDict::new();
+                entry.insert("cue", PyValue::Int(i));
+                entry.insert("who", PyValue::Str(who));
+                entry.insert("text", PyValue::Str(ln.text.clone())); // CLONE_REASON: như trên.
+                entry.insert("vi", PyValue::Str(ln.vi.clone())); // CLONE_REASON: như trên.
+                if self.presets.cast.contains_key(&ln.who) {
+                    let sp = cast(&self.presets, &ln.who, &ln.text)?;
+                    entry.insert("sprite", PyValue::Str(sp));
+                }
+                lines.push(PyValue::Dict(entry));
+            }
+        }
+        let mut parts = Vec::new();
+        for part in py_iter_of(dict_req(grammar, "parts")?)? {
+            let p = unpack_exact(&part, 3)?;
+            let mut pd = PyDict::new();
+            pd.insert("text", p[0].clone()); // CLONE_REASON: giá trị thuộc scene.
+            pd.insert("label", p[1].clone()); // CLONE_REASON: như trên.
+            pd.insert("tone", p[2].clone()); // CLONE_REASON: như trên.
+            parts.push(PyValue::Dict(pd));
+        }
+        let mut g = PyDict::new();
+        g.insert("template", PyValue::Str("grammar".to_owned()));
+        g.insert("cue", PyValue::Int(self.n(grammar_cue)?));
+        g.insert("background", bg.clone()); // CLONE_REASON: nền thuộc scene.
+        g.insert("title", dict_req(grammar, "title")?.clone()); // CLONE_REASON: như trên.
+        g.insert("parts", PyValue::List(parts));
+        let join = match grammar.get("join") {
+            Some(v) => v.clone(), // CLONE_REASON: giá trị thuộc scene.
+            None => PyValue::Str("+".to_owned()),
+        };
+        g.insert("join", join);
+        if let Some(res) = grammar.get("result").filter(|v| v.truthy()) {
+            let r = unpack_exact(res, 2)?;
+            let mut rd = PyDict::new();
+            rd.insert("text", r[0].clone()); // CLONE_REASON: giá trị thuộc scene.
+            rd.insert("label", r[1].clone()); // CLONE_REASON: như trên.
+            g.insert("result", PyValue::Dict(rd));
+        }
+        if let Some(note) = grammar.get("note").filter(|v| v.truthy()) {
+            g.insert("note", note.clone()); // CLONE_REASON: giá trị thuộc scene.
+        }
+        let last = examples.last().ok_or_else(|| VislibError::PyTypeError {
+            py_type: "IndexError",
+            context: "list index out of range".to_owned(),
+        })?;
+        let mut items = Vec::new();
+        for item in examples {
+            let p = unpack_exact(item, 3)?;
+            let mut idict = PyDict::new();
+            idict.insert("text", p[0].clone()); // CLONE_REASON: giá trị thuộc scene.
+            idict.insert("translation", p[1].clone()); // CLONE_REASON: như trên.
+            idict.insert("cue", PyValue::Int(self.n(example_cue(item)?)?));
+            items.push(PyValue::Dict(idict));
+        }
+        let mut ex = PyDict::new();
+        ex.insert("template", PyValue::Str("examples".to_owned()));
+        ex.insert("cue", PyValue::Int(self.n(example_cue(first)?)?));
+        ex.insert("until_cue", PyValue::Int(self.e(example_cue(last)?)?));
+        let title = match examples_title {
+            Some(t) if !t.is_empty() => t,
+            _ => "Ví dụ",
+        };
+        ex.insert("title", PyValue::Str(title.to_owned())); // CLONE_REASON: chuỗi thuộc scene.
+        ex.insert("items", PyValue::List(items));
+        let mut vn = PyDict::new();
+        vn.insert("position", PyValue::Str("start".to_owned()));
+        vn.insert("cue", PyValue::Int(self.n(a)?));
+        vn.insert("until_cue", PyValue::Int(self.e(b)?));
+        vn.insert("background", bg.clone()); // CLONE_REASON: nền thuộc scene.
+        vn.insert("sprite", PyValue::Str(self.sprite_for(sprite)?));
+        vn.insert("lines", PyValue::List(lines));
+        let mut data = PyDict::new();
+        data.insert(
+            "scenes",
+            PyValue::List(vec![PyValue::Dict(g), PyValue::Dict(ex)]),
+        );
+        data.insert("vn", PyValue::List(vec![PyValue::Dict(vn)]));
+        let data = PyValue::Dict(data);
+        let file = OutFile {
+            name: format!("{}.short.visuals.json", self.name),
+            text: dumps_indent2(&data)?,
+        };
+        Ok((self.n(grammar_cue)?, file))
+    }
+}
+
+/// Lặp một list Python (lỗi `TypeError` nếu không phải list/tuple).
+fn py_iter_of(value: &PyValue) -> R<Vec<PyValue>> {
+    Ok(crate::py::py_iter(value)?.into_owned())
 }

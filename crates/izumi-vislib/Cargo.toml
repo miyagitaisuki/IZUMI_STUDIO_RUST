@@ -8,6 +8,7 @@ publish = false
 [dependencies]
 serde.workspace = true
 regex.workspace = true
+sha2.workspace = true
 # float_roundtrip: số thực đọc đúng từng bit như `float()` của Python (golden so `repr`).
 serde_json = { workspace = true, features = ["float_roundtrip"] }
 thiserror.workspace = true
