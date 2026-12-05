@@ -231,6 +231,8 @@ struct Ctx<'a> {
     fs: &'a dyn AssetFs,
     emit_short: bool,
     files: Vec<OutFile>,
+    /// `false` khi phát lại ops không có `result` (đường biên dịch `visuals.toml`): bỏ so kết quả.
+    verify: bool,
 }
 
 impl<'a> Ctx<'a> {
@@ -593,6 +595,20 @@ fn sha256_text(text: &str) -> String {
 ///
 /// Schema sai, JSON ops thiếu trường, hoặc `load_audio`/`Lesson::new` lỗi trước khi phát op đầu tiên.
 pub fn replay<'a>(doc: &PyValue, input: &ReplayInput<'a>) -> RR<ReplayReport> {
+    replay_ops(doc, input, true)
+}
+
+/// Biên dịch ops không có `result` (ops do `visuals.toml` sinh ra): chạy như [`replay`] nhưng không so
+/// kết quả với bản ghi. Chỉ dùng cho đường đầu vào viết tay; ops ghi từ Python luôn đi qua [`replay`].
+///
+/// # Errors
+///
+/// Như [`replay`].
+pub fn compile_ops<'a>(doc: &PyValue, input: &ReplayInput<'a>) -> RR<ReplayReport> {
+    replay_ops(doc, input, false)
+}
+
+fn replay_ops<'a>(doc: &PyValue, input: &ReplayInput<'a>, verify: bool) -> RR<ReplayReport> {
     let d = doc
         .as_dict()
         .ok_or_else(|| unsupported("ops không phải dict"))?;
@@ -631,6 +647,7 @@ pub fn replay<'a>(doc: &PyValue, input: &ReplayInput<'a>) -> RR<ReplayReport> {
         fs: input.fs,
         emit_short: emit_short_env,
         files: Vec::new(),
+        verify,
     };
     let mut report = ReplayReport {
         lesson: name.clone(), // CLONE_REASON: báo cáo giữ tên.
@@ -815,14 +832,15 @@ fn replay_op<'a>(
         (Ok(_), Some(_)) => Err(format!("op {opid} ({fn_name}) phải lỗi nhưng không lỗi")),
         (Ok(ret), None) => {
             let expected = expected.unwrap_or(PyValue::None);
-            let same = match (opaque_name(&expected), &ret) {
-                (Some(name), Ret::Obj(o)) => o.type_name() == name,
-                (Some(_), Ret::Val(_)) => false,
-                (None, _) => match (ctx.val(&expected), &ret) {
-                    (Ok(want), Ret::Val(v)) => want.py_eq(v),
-                    _ => false,
-                },
-            };
+            let same = !ctx.verify
+                || match (opaque_name(&expected), &ret) {
+                    (Some(name), Ret::Obj(o)) => o.type_name() == name,
+                    (Some(_), Ret::Val(_)) => false,
+                    (None, _) => match (ctx.val(&expected), &ret) {
+                        (Ok(want), Ret::Val(v)) => want.py_eq(v),
+                        _ => false,
+                    },
+                };
             if !same {
                 let want = match ctx.val(&expected) {
                     Ok(v) => format!("{v:?}"),

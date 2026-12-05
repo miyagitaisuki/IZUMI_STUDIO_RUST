@@ -1,0 +1,31 @@
+# Bản viết tay của tests/golden_lessons/fixtures/vislib_ops/synth-04-audio-custom-short/make_visuals.py
+schema = "izumi.visuals.toml/1"
+outfit = "izumi_teacher"
+
+[[scene]]
+call = "vn"
+anchor = { span = [0, 1] }
+bg = "CLASS"
+sprite = "explaining.png"
+
+[[scene]]
+call = "custom_scene"
+id = "cs1"
+component = "DemoCard"
+span = [2, 3]
+props = { title = "Demo" }
+
+[[scene]]
+call = "conv"
+data = { template = "title", title = "Phần 2" }
+cue = 4
+until = 5
+accent_at = { at = 2 }
+
+[short]
+start = [0, 1]
+grammar = { cue = 4, title = "Mẫu câu", parts = [["A", "a", "sky"]], result = ["AB", "kết quả"] }
+examples = [["これは本です", "đây là sách", 4], ["それは何ですか", "cái đó là gì", 5]]
+
+[save]
+check = true
