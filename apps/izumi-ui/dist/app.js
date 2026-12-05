@@ -97,3 +97,92 @@ document.getElementById("btnLoadJobs").addEventListener("click", async () => {
     out.textContent = `Load jobs failed: ${err}`;
   }
 });
+
+// ---- 5. Custom Scenes Approval (TSX) ----
+// Nhãn tiếng Việt cho từng trạng thái backend trả về (khớp TsxApprovalStatus trong src-tauri/src/main.rs).
+const TSX_STATUS_LABEL = {
+  unapproved: "Chưa duyệt",
+  approved: "Đã duyệt (khớp hash)",
+  changed_after_approval: "Đã bị sửa sau khi duyệt (lệch hash)",
+  tsx_error: "Đang có lỗi TSX",
+  nothing_to_approve: "Không có TSX để duyệt",
+};
+
+// Hash chỉ hiển thị 12 ký tự; giá trị đầy đủ vẫn gửi nguyên cho backend.
+const shortHash = (h) => (h ? h.slice(0, 12) : "-");
+
+// Lần xem trước gần nhất: { lessonDir, view }. Nút duyệt chỉ dùng hash của lần này.
+let tsxPreview = null;
+
+function tsxMessage(text) {
+  const el = document.createElement("div");
+  el.className = "tsx-msg";
+  el.textContent = text;
+  return el;
+}
+
+function renderTsx(lessonDir, view) {
+  tsxPreview = { lessonDir, view };
+  const box = document.getElementById("tsxStatus");
+  const files = document.getElementById("tsxFiles");
+
+  box.textContent = "";
+  const badge = document.createElement("span");
+  badge.className = "tsx-badge";
+  badge.dataset.status = view.status;
+  badge.textContent = TSX_STATUS_LABEL[view.status] ?? view.status;
+  box.append(badge);
+  if (view.message) box.append(tsxMessage(view.message));
+
+  if (view.files.length === 0) {
+    files.textContent = "Chưa có danh sách file.";
+  } else {
+    const lines = view.files.map((f) => `${shortHash(f.sha256)}  ${f.path}`);
+    lines.push("", `Hash gộp (${view.files.length} file): ${shortHash(view.aggregate_sha256)}`);
+    files.textContent = lines.join("\n");
+  }
+
+  // Chỉ bật khi gate TSX qua (có hash gộp) và chưa duyệt đúng bản này.
+  document.getElementById("btnConfirmTsx").disabled = !(view.can_approve && view.aggregate_sha256);
+}
+
+document.getElementById("btnPreviewTsx").addEventListener("click", async () => {
+  const box = document.getElementById("tsxStatus");
+  if (!requireTauri(box)) return;
+  const lessonDir = document.getElementById("lessonDir").value;
+  document.getElementById("btnConfirmTsx").disabled = true;
+  box.textContent = "Đang kiểm tra TSX (gate Coder + tsc)...";
+  try {
+    const view = await invoke("preview_tsx_approval", { lessonDir });
+    renderTsx(lessonDir, view);
+  } catch (err) {
+    tsxPreview = null;
+    box.textContent = `Lỗi: ${err}`;
+    document.getElementById("tsxFiles").textContent = "Chưa có danh sách file.";
+  }
+});
+
+document.getElementById("btnConfirmTsx").addEventListener("click", async () => {
+  const box = document.getElementById("tsxStatus");
+  if (!requireTauri(box) || !tsxPreview?.view.can_approve) return;
+  const { lessonDir, view } = tsxPreview;
+  const ok = window.confirm(
+    `Duyệt ${view.files.length} file TSX (hash gộp ${shortHash(view.aggregate_sha256)})?\n` +
+      "Sau khi duyệt, mọi sửa TSX sẽ bị gate chặn cho đến khi duyệt lại."
+  );
+  if (!ok) return;
+
+  document.getElementById("btnConfirmTsx").disabled = true;
+  try {
+    const result = await invoke("confirm_tsx_approval", {
+      lessonDir,
+      expectedDigest: view.aggregate_sha256,
+    });
+    renderTsx(lessonDir, result);
+    box.append(tsxMessage("Đã ghi build/.approved_tsx_hash."));
+  } catch (err) {
+    tsxPreview = null;
+    box.textContent = `Không duyệt được: ${err}`;
+    box.append(tsxMessage("Bấm \"Xem trạng thái TSX\" để kiểm tra lại."));
+  }
+});
