@@ -16,7 +16,7 @@ use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 
-use crate::clients::ClientError;
+use crate::clients::{get_with_retry, ClientError, GET_RETRY_BACKOFF};
 
 const ASSEMBLE_PATH: &str = "/api/v1/assemble";
 const CHECK_AUDIO_PATH: &str = "/api/v1/check-audio";
@@ -530,6 +530,8 @@ const LESSON_PATH: &str = "/api/v1/lesson";
 pub struct TexttsClient {
     base_url: String,
     client: reqwest::Client,
+    retry_backoff: Vec<Duration>,
+    get_timeout: Option<Duration>,
 }
 
 impl TexttsClient {
@@ -537,7 +539,21 @@ impl TexttsClient {
         Self {
             base_url: base_url.into().trim_end_matches('/').to_string(),
             client: reqwest::Client::new(),
+            retry_backoff: GET_RETRY_BACKOFF.to_vec(),
+            get_timeout: None,
         }
+    }
+
+    /// Ghi đè khoảng chờ thử lại GET (test dùng khoảng ngắn để chạy nhanh).
+    pub fn with_retry_backoff(mut self, backoff: Vec<Duration>) -> Self {
+        self.retry_backoff = backoff;
+        self
+    }
+
+    /// Ghi đè timeout của mọi GET (test timeout không phải chờ 10–15 s).
+    pub fn with_get_timeout(mut self, timeout: Duration) -> Self {
+        self.get_timeout = Some(timeout);
+        self
     }
 
     pub async fn health(&self) -> Result<TexttsHealth, ClientError> {
@@ -603,16 +619,9 @@ impl TexttsClient {
         timeout: Duration,
     ) -> Result<T, ClientError> {
         let endpoint = format!("{}{}", self.base_url, path);
-        let resp = self
-            .client
-            .get(&endpoint)
-            .timeout(timeout)
-            .send()
-            .await
-            .map_err(|source| ClientError::Http {
-                endpoint: endpoint.clone(), // CLONE_REASON: closure map_err chỉ chạy ở đường lỗi; endpoint còn dùng ở nhánh Status/InvalidResponse
-                source,
-            })?;
+        // GET có retry giới hạn (xem clients::get_with_retry); POST không đi qua đây.
+        let timeout = self.get_timeout.unwrap_or(timeout);
+        let resp = get_with_retry(&self.client, &endpoint, timeout, &self.retry_backoff).await?;
         decode(endpoint, resp).await
     }
 
@@ -639,7 +648,7 @@ impl TexttsClient {
 }
 
 /// Đọc phản hồi: lỗi HTTP thành `Status` (kèm thân lỗi), JSON sai thành `InvalidResponse`.
-async fn decode<T: for<'de> Deserialize<'de>>(
+pub(crate) async fn decode<T: for<'de> Deserialize<'de>>(
     endpoint: String,
     resp: reqwest::Response,
 ) -> Result<T, ClientError> {
