@@ -1,7 +1,7 @@
 ---
 name: remotion-render
 description: Export a Remotion video, still image, or editable OpenTimelineIO timeline
-version: 4.0.545
+version: 4.0.548
 ---
 
 ## General rendering strategy
@@ -36,7 +36,7 @@ See https://www.remotion.dev/docs/passing-props.md.
 
 ## License key
 
-Companies that need a Remotion license (`remotion-license` skill) should
+Companies that need a [Remotion license](../remotion-license/SKILL.md) should
 pass their license key to every render. Replace `YOUR_API_KEY` in this example
 with that license key. If the user qualifies for the free license, pass
 `free-license` instead.

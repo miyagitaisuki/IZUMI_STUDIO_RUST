@@ -333,3 +333,11 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 (3) Golden 5.1 MB (bài thật được chạy hai lần: có và không audio). Có thể rút gọn nếu thầy thấy nặng.
 (4) `utterance_id` có chữ `0`/`false` cũng bị coi là D-A (quét đầu vào trước, không phân biệt giá trị sai).
 **Bước tiếp theo:** (1) ⚠️ Thầy duyệt golden 5.1 MB hoặc yêu cầu rút gọn. (2) ⚠️ Thầy duyệt Ready + merge PR 2 khi CI xanh toàn bộ (3.10/3.12/3.15). (3) Sau merge PR 2 đóng 4.3c; chuyển sang 4.3d theo lộ trình.
+
+## Báo cáo tiến độ — 2026-12-05 — Claude Code (Remotion cho Coder)
+**Chặng / mục:** Ngoài lộ trình Rust · skill Remotion cho vai Coder (theo quyết định của thầy: Coder, có, có, nhánh riêng + Draft PR)
+**Đã xong:** đồng bộ `apps/opencut/.claude/skills/remotion-*` lên upstream 4.0.548; thêm `apps/opencut/.agent/rules/remotion-coder.md`; thêm con trỏ vào mục Coder của `video-pipeline.md`; `build_pack.ps1` chép `remotion-coder.md`; `SKILL-CODER.md` trỏ tới file này; gói Drive đã làm mới. Commit và PR: ghi trong PR, hash điền sau commit.
+**Kiểm chứng:** `python -m unittest tools/test_architecture.py` 11/11 OK (chạy trước và sau khi sửa). `python -m unittest discover -p "test_*.py"` trong `workspace/gemini-drive-pack` 9/9 OK. `python -m unittest scripts/test_assets.py` (trong `apps/opencut`) 5/5 OK. `build_pack.ps1` chạy bằng PowerShell 7.4.6 trên Linux qua bản sao tạm (chỉ đổi đường dẫn Windows sang Linux): thoát 0, 65 file. Bản sao trong gói khớp nguồn (`cmp`).
+**Chưa xong / lệch:** (1) `01_QUY-TAC/assets.md` không sinh lại được trên Linux (nó quét kho media của máy Windows); đã khôi phục từ git, cần chạy `build_pack.ps1` trên máy Windows để sinh lại nếu muốn. (2) `apps/opencut/skills-lock.json` vẫn ghi commit `6f55706` và mã băm cũ, vì đồng bộ làm thủ công và chưa xác minh được công thức băm; cần `npx skills` hoặc quyết định riêng. (3) Chưa upload gói Drive (chờ merge theo yêu cầu của thầy).
+**Bước tiếp theo:** 1. ⚠️ Thầy duyệt Draft PR và xem CI. 2. ⚠️ Sau khi merge vào `main`: chạy `upload_pack.ps1 -Update` để đẩy gói Drive. 3. ⚠️ Quyết định về `skills-lock.json` và `assets.md` (chạy trên máy Windows).
+

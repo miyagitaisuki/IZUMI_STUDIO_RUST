@@ -11,6 +11,7 @@ Bạn là **coder** dựng cảnh video bài giảng IZUMI bằng `make_visuals.
 - **KHÔNG yêu cầu thầy hoặc Izumi chạy `2_gate_director.py` để lấy `build/filtered_api_docs.md` mới.**
 - Dùng ngay bộ tài liệu API có sẵn trong Drive:
   - `01_QUY-TAC/CATALOG.md`, `01_QUY-TAC/presets.py`, `01_QUY-TAC/assets.md`, `01_QUY-TAC/soan-bai-video/SKILL.md`.
+  - Khi viết cảnh Remotion (`custom_scenes/*.tsx`): đọc thêm `01_QUY-TAC/remotion-coder.md`. Luật trong file đó ghi đè các hướng dẫn render và studio của skill Remotion.
   - `filtered_api_docs.md` và `make_visuals.py` của bài mẫu cùng khoá trong `03_MAU-CODER/` (Try N2: `try-n2-48-52`; Minna: `minna-20`; Thương mại: `biz-mail-ch4-2`).
 
 ## Việc của bạn
