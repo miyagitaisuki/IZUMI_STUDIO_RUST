@@ -30,6 +30,8 @@ STDLIB_EXCEPTIONS: dict[str, set[str]] = {
     # Bộ sinh golden 4.3a phải chạy chính code Python cần port (`apps/opencut/scripts/vislib`, gói trong repo,
     # bản thân chỉ dùng thư viện chuẩn) để ghi kết quả thật (quy tắc 13); không kéo thư viện ngoài.
     "tools/gen_vislib_core_golden.py": {"scripts"},
+    # Bộ sinh golden layout_solver (4.3c PR 1): cùng lý do, nhập `scripts.vislib.layout_solver` để ghi kết quả thật.
+    "tools/gen_vislib_layout_golden.py": {"scripts"},
 }
 # Tên gói Python của các dịch vụ: `apps` không import thẳng (gọi qua izumi_client / HTTP).
 SERVICE_PACKAGES = {"imeji", "textts", "ai_tools"}

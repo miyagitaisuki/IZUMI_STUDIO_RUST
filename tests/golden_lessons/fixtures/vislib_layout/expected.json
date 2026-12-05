@@ -741,6 +741,468 @@
    }
   },
   {
+   "id": "hand:vn-drills-scalar-text-16x9",
+   "fn": "solve_scene",
+   "kwargs": {
+    "aspect": "16:9"
+   },
+   "args": [
+    {
+     "template": "vn",
+     "cue": 0,
+     "until_cue": 3,
+     "lines": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "board": {
+      "title": "練習",
+      "drills": [
+       {
+        "word": 3,
+        "tail": 2.5,
+        "atLine": 0
+       },
+       {
+        "prompt": 10,
+        "answer": true,
+        "atLine": 1
+       },
+       {
+        "word": "x",
+        "tail": null,
+        "atLine": 2
+       },
+       {
+        "word": 0,
+        "answer": -1.0,
+        "atLine": 3
+       }
+      ]
+     }
+    }
+   ],
+   "ok": [
+    {
+     "template": "vn",
+     "cue": 0,
+     "until_cue": 3,
+     "lines": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "board": {
+      "title": "練習",
+      "drills": [
+       {
+        "word": 3,
+        "tail": 2.5,
+        "atLine": 0
+       },
+       {
+        "prompt": 10,
+        "answer": true,
+        "atLine": 1
+       },
+       {
+        "word": "x",
+        "tail": null,
+        "atLine": 2
+       },
+       {
+        "word": 0,
+        "answer": -1.0,
+        "atLine": 3
+       }
+      ]
+     },
+     "layout": {
+      "aspect": "16:9",
+      "strategy": "grid_2col",
+      "font_scale": 1.0,
+      "has_furigana": false,
+      "line_height_factor": 1.35,
+      "estimated_height_px": 321.8,
+      "safe_height_px": 750,
+      "split_index": 0,
+      "split_total": 1,
+      "columns": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "hand:vn-drills-scalar-text-9x16",
+   "fn": "solve_scene",
+   "kwargs": {
+    "aspect": "9:16"
+   },
+   "args": [
+    {
+     "template": "vn",
+     "cue": 0,
+     "until_cue": 3,
+     "lines": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "board": {
+      "title": "練習",
+      "drills": [
+       {
+        "word": 3,
+        "tail": 2.5,
+        "atLine": 0
+       },
+       {
+        "prompt": 10,
+        "answer": true,
+        "atLine": 1
+       },
+       {
+        "word": "x",
+        "tail": null,
+        "atLine": 2
+       },
+       {
+        "word": 0,
+        "answer": -1.0,
+        "atLine": 3
+       }
+      ]
+     }
+    }
+   ],
+   "ok": [
+    {
+     "template": "vn",
+     "cue": 0,
+     "until_cue": 3,
+     "lines": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "board": {
+      "title": "練習",
+      "drills": [
+       {
+        "word": 3,
+        "tail": 2.5,
+        "atLine": 0
+       },
+       {
+        "prompt": 10,
+        "answer": true,
+        "atLine": 1
+       },
+       {
+        "word": "x",
+        "tail": null,
+        "atLine": 2
+       },
+       {
+        "word": 0,
+        "answer": -1.0,
+        "atLine": 3
+       }
+      ]
+     },
+     "layout": {
+      "aspect": "9:16",
+      "strategy": "vertical_stack",
+      "font_scale": 1.0,
+      "has_furigana": false,
+      "line_height_factor": 1.35,
+      "estimated_height_px": 426.8,
+      "safe_height_px": 620,
+      "split_index": 0,
+      "split_total": 1,
+      "columns": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "hand:vn-drills-scalar-split-9x16",
+   "fn": "solve_scene",
+   "kwargs": {
+    "aspect": "9:16"
+   },
+   "args": [
+    {
+     "template": "vn",
+     "cue": 0,
+     "until_cue": 8,
+     "lines": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h",
+      "i"
+     ],
+     "board": {
+      "title": "練習",
+      "drills": [
+       {
+        "word": 0,
+        "tail": 0.0,
+        "atLine": 0
+       },
+       {
+        "word": 1,
+        "tail": 1.5,
+        "atLine": 1
+       },
+       {
+        "word": 2,
+        "tail": 3.0,
+        "atLine": 2
+       },
+       {
+        "word": 3,
+        "tail": 4.5,
+        "atLine": 3
+       },
+       {
+        "word": 4,
+        "tail": 6.0,
+        "atLine": 4
+       },
+       {
+        "word": 5,
+        "tail": 7.5,
+        "atLine": 5
+       },
+       {
+        "word": 6,
+        "tail": 9.0,
+        "atLine": 6
+       },
+       {
+        "word": 7,
+        "tail": 10.5,
+        "atLine": 7
+       },
+       {
+        "word": 8,
+        "tail": 12.0,
+        "atLine": 8
+       }
+      ]
+     }
+    }
+   ],
+   "ok": [
+    {
+     "template": "vn",
+     "cue": 0,
+     "until_cue": 2,
+     "lines": [
+      "a",
+      "b",
+      "c"
+     ],
+     "board": {
+      "title": "練習",
+      "drills": [
+       {
+        "word": 0,
+        "tail": 0.0,
+        "atLine": 0
+       },
+       {
+        "word": 1,
+        "tail": 1.5,
+        "atLine": 1
+       },
+       {
+        "word": 2,
+        "tail": 3.0,
+        "atLine": 2
+       },
+       {
+        "word": 3,
+        "tail": 4.5,
+        "atLine": 2
+       }
+      ]
+     },
+     "layout": {
+      "aspect": "9:16",
+      "strategy": "auto_split",
+      "font_scale": 1.0,
+      "has_furigana": false,
+      "line_height_factor": 1.35,
+      "estimated_height_px": 426.8,
+      "safe_height_px": 620,
+      "split_index": 0,
+      "split_total": 3,
+      "columns": 1,
+      "render_mode": "vertical_stack"
+     }
+    },
+    {
+     "template": "vn",
+     "cue": 3,
+     "until_cue": 5,
+     "lines": [
+      "d",
+      "e",
+      "f"
+     ],
+     "board": {
+      "title": "練習",
+      "drills": [
+       {
+        "word": 4,
+        "tail": 6.0,
+        "atLine": 1
+       },
+       {
+        "word": 5,
+        "tail": 7.5,
+        "atLine": 2
+       },
+       {
+        "word": 6,
+        "tail": 9.0,
+        "atLine": 2
+       },
+       {
+        "word": 7,
+        "tail": 10.5,
+        "atLine": 2
+       }
+      ]
+     },
+     "layout": {
+      "aspect": "9:16",
+      "strategy": "auto_split",
+      "font_scale": 1.0,
+      "has_furigana": false,
+      "line_height_factor": 1.35,
+      "estimated_height_px": 426.8,
+      "safe_height_px": 620,
+      "split_index": 1,
+      "split_total": 3,
+      "columns": 1,
+      "render_mode": "vertical_stack"
+     }
+    },
+    {
+     "template": "vn",
+     "cue": 6,
+     "until_cue": 8,
+     "lines": [
+      "g",
+      "h",
+      "i"
+     ],
+     "board": {
+      "title": "練習",
+      "drills": [
+       {
+        "word": 8,
+        "tail": 12.0,
+        "atLine": 2
+       }
+      ]
+     },
+     "layout": {
+      "aspect": "9:16",
+      "strategy": "auto_split",
+      "font_scale": 1.0,
+      "has_furigana": false,
+      "line_height_factor": 1.35,
+      "estimated_height_px": 189.2,
+      "safe_height_px": 620,
+      "split_index": 2,
+      "split_total": 3,
+      "columns": 1,
+      "render_mode": "vertical_stack"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hand:vn-drills-list-answer-9x16",
+   "fn": "solve_scene",
+   "kwargs": {
+    "aspect": "9:16"
+   },
+   "args": [
+    {
+     "template": "vn",
+     "cue": 0,
+     "until_cue": 1,
+     "lines": [
+      "a",
+      "b"
+     ],
+     "board": {
+      "title": "練習",
+      "drills": [
+       {
+        "word": "a",
+        "answer": [
+         1
+        ],
+        "atLine": 0
+       }
+      ]
+     }
+    }
+   ],
+   "ok": [
+    {
+     "template": "vn",
+     "cue": 0,
+     "until_cue": 1,
+     "lines": [
+      "a",
+      "b"
+     ],
+     "board": {
+      "title": "練習",
+      "drills": [
+       {
+        "word": "a",
+        "answer": [
+         1
+        ],
+        "atLine": 0
+       }
+      ]
+     },
+     "layout": {
+      "aspect": "9:16",
+      "strategy": "vertical_stack",
+      "font_scale": 1.0,
+      "has_furigana": false,
+      "line_height_factor": 1.35,
+      "estimated_height_px": 189.2,
+      "safe_height_px": 620,
+      "split_index": 0,
+      "split_total": 1,
+      "columns": 1
+     }
+    }
+   ],
+   "rust_expect": "unsupported:D-A"
+  },
+  {
    "id": "real:tests/golden_lessons/fixtures/short-blender-sample/short-blender-sample.short.visuals.json:16:9:all",
    "fn": "solve_scenes",
    "args": [

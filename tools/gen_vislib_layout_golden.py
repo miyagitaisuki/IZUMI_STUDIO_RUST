@@ -12,7 +12,8 @@ Nguồn ca:
 
 Mỗi ca có thể có `rust_expect`:
 - `unsupported:D-A`: đầu vào có giá trị không phải chuỗi ở trường chữ, hoặc cue/thời gian không phải số nguyên/số thực
-  (Python ép kiểu được, Rust từ chối, theo quyết định D-A);
+  (Python ép kiểu được, Rust từ chối, theo quyết định D-A). Ngoại lệ hẹp đã duyệt: `int`/`float`/`bool` ở
+  `word`/`prompt`/`tail`/`answer` của mục `board.drills` không thuộc D-A (f-string của Python, Rust dùng `py_str`);
 - `unsupported:D-B`: Python tạo cắt cue với `n_parts > max(1, số cue)` (quyết định D-B, Rust trả `Unsupported`).
   Điều kiện ghi nhận bằng cách bọc `_allocate_cue_slices` trong lúc chạy, không suy đoán từ đầu vào.
 
@@ -118,19 +119,32 @@ TEXT_KEYS = frozenset({
 NUM_KEYS = frozenset({"cue", "until_cue", "start_s", "end_s", "duration_s", "at", "accent_at", "think", "delay"})
 
 
-def _has_non_numeric_or_text(case: dict[str, Any]) -> bool:
-    """Điều kiện D-A: trường chữ không phải chuỗi (trừ None) hoặc trường số là bool/chuỗi."""
+DRILL_TEXT_KEYS = frozenset({"word", "prompt", "tail", "answer"})
 
-    def walk(v: Any) -> bool:
+
+def _has_non_numeric_or_text(case: dict[str, Any]) -> bool:
+    """Điều kiện D-A: trường chữ không phải chuỗi (trừ None) hoặc trường số là bool/chuỗi.
+
+    Ngoại lệ hẹp đã duyệt: `int`/`float`/`bool` ở `word`/`prompt`/`tail`/`answer` của mục `board.drills`
+    không tính là D-A, vì solver đưa chúng qua f-string `f"{word} {tail}"` (cùng kết quả với `str()`).
+    """
+
+    def walk(v: Any, drill_item: bool = False) -> bool:
         if isinstance(v, dict):
             for k, x in v.items():
                 if k in NUM_KEYS and (isinstance(x, bool) or isinstance(x, str)):
                     return True
                 if k in TEXT_KEYS and x is not None and not isinstance(x, (str, list, dict)):
-                    return True
+                    drill_scalar = drill_item and k in DRILL_TEXT_KEYS and isinstance(x, (int, float, bool))
+                    if not drill_scalar:
+                        return True
                 if k in TEXT_KEYS and isinstance(x, list) and any(
                         y is not None and not isinstance(y, (str, dict)) for y in x):
                     return True
+                if k == "drills" and isinstance(x, list):
+                    if any(walk(y, drill_item=True) for y in x):
+                        return True
+                    continue
                 if walk(x):
                     return True
         elif isinstance(v, list):
@@ -355,7 +369,7 @@ def main(argv: list[str]) -> int:
             continue
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
-        n_cases = data.count(b'"id":')
+        n_cases = len(json.loads(data.decode("utf-8"))["cases"])
         print(f"OK {rel}: {n_cases} ca")
     if drift:
         print("LỆCH golden layout_solver. Chạy `python tools/gen_vislib_layout_golden.py` rồi commit.", file=sys.stderr)

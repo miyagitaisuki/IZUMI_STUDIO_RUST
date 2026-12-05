@@ -74,7 +74,7 @@ doi-chieu.md (lệch = lỗ hổng kịch bản) ──► backup Drive ──(t
 | Luật | Vì sao | Kiểm |
 |---|---|---|
 | `hub/` chỉ dùng thư viện chuẩn | Chạy được trên máy mới trước khi cài gì; hub hỏng là mọi thứ dừng | CI |
-| `tools/` chỉ dùng thư viện chuẩn. **Ngoại lệ:** `tools/qwen_mcp_server.py` cần gói `mcp` | Công cụ bảo trì phải chạy được ở mọi nơi | CI (ngoại lệ có tên; hết dùng thì CI nhắc xóa) |
+| `tools/` chỉ dùng thư viện chuẩn. **Ngoại lệ:** `tools/qwen_mcp_server.py` cần gói `mcp`; các bộ sinh golden `tools/gen_vislib_core_golden.py` và `tools/gen_vislib_layout_golden.py` import gói `scripts` (code Python cần đối chiếu, trong repo, chỉ dùng stdlib) | Công cụ bảo trì phải chạy được ở mọi nơi | CI (ngoại lệ có tên; hết dùng thì CI nhắc xóa) |
 | `packages/izumi_blender/cli.py` chỉ dùng thư viện chuẩn | Hub gọi nó bằng python của hub | CI |
 | `apps/opencut/scripts/`: **không** import thư viện ngoài ở đầu file; thư viện nặng (PIL, numpy, librosa, faster_whisper...) import **trong hàm** và khai báo trong extras của `apps/opencut/pyproject.toml` | Lõi chạy bằng python trơn (job CI `hub-tests` chạy các bộ test lõi không cài thư viện nào); tính năng nặng chỉ cần khi dùng | CI |
 | `services` **không** import `hub` | Dịch vụ chạy độc lập được (có GUI, có test riêng); hub gọi chúng qua HTTP | CI |

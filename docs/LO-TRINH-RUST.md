@@ -269,6 +269,7 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 | 4 | 4.3a PR 1 (`py`, `presets`, `profiles`, `guardrails`, golden `vislib_core`) | DONE (PR #42, merge `01b336d`) | `3ab37ce`, `e81d7b5` | Port nền vislib, PR 1 trong 2 PR xếp chồng (D9) |
 | 4 | 4.3a PR 2 (`timepoint`, `boards`, `effects_menu`, `asset_index`) | Đang làm (PR draft) | `3f9c49b`, `af6d038` | Golden 4 module khớp tuyệt đối Python (1700 ca). Rust chặt hơn Python ở các ca `Unsupported` (D7), golden không sinh các ca đó |
 | 4 | 4.3b (`timelock` → `izumi-vislib`, 2 PR: hàm thuần + tracker + manifest trong bộ nhớ; loader đọc file + `save`) | PR 1 xong (`e617e9c`), PR 2 xong (`4df80fa`), chờ CI và duyệt | `beece91`, `e617e9c`, `4df80fa` | Python vẫn là đường chạy thật (chỉ port). Quyết định đã duyệt: Unsupported cho NaN/Infinity, chữ số ngoài ASCII; `\s` mô phỏng đủ ``–`` |
+| 4 | 4.3c PR 1 (`layout_solver`, golden `vislib_layout` 1428 ca) | Đang làm (chờ duyệt D-A của `practice`) | hash ghi khi commit | Port bố cục 16:9/9:16 khớp Python trên mọi ca không thuộc D-A/D-B. Ngoại lệ drill (int/float/bool qua `py_str`) đã làm và có ca viết tay. Ca D-A (102, trong đó 68 là `answer` chỉ số của cảnh `practice`) và D-B (41) trả `Unsupported`. ⚠️ Chưa merge: thầy quyết về D-A của `practice` |
 | 5–8 | | Chưa bắt đầu | | |
 
 ## Báo cáo tiến độ — 2026-12-05 — Claude Code
@@ -298,6 +299,20 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 **Kiểm chứng:** `cargo test --workspace` pass (gồm `timelock_golden`: 1655 ca PR 1 khớp Python, 90 ca PR 2 bỏ qua; 16 unit test timelock); `cargo fmt --check` OK; `cargo clippy --workspace --all-targets -D warnings` OK; `RUSTDOCFLAGS="-D warnings" cargo doc` OK; `cargo deny check` OK; `tools/review.ps1 -StrictUnwrap` (unwrap = 0); `python -m ruff check .` OK; `tools/test_architecture.py` 11/11; `tools/sync_agent_rules.py --check` OK; `gen_vislib_core_golden.py --check` OK.
 **Chưa xong / lệch:** (1) Chưa port `from_audio_queries` và `from_script_fallback` (trong bộ nhớ, không đọc file); chúng nằm ngoài golden Rust hiện tại, nên chưa được kiểm. (2) Các loader đọc file, `save`, `parse_script_lines_for_manifest` thuộc PR 2 như kế hoạch. (3) Harness coi `start_s`/`end_s` là float, Rust nhận f64; lệch kiểu int/float của Python không được mô phỏng (đã nêu trong tài liệu module). (4) `normalize_utterance_index` với đầu vào số nguyên là đồng nhất, test runner xử lý trực tiếp vì API Rust chỉ nhận chuỗi. (5) Chưa chạy trên CI.
 **Bước tiếp theo:** (1) Thầy duyệt chuyển `from_audio_queries` và `from_script_fallback` sang PR 2 (nhóm khởi tạo và loader của `AudioManifest`). (2) Viết PR 2: `from_audio_queries`, `from_script_fallback`, `from_audio_manifest`, `from_timeline`, `from_project`, `from_lesson_dir`, `save`, `parse_script_lines_for_manifest`, kèm golden các ca tương ứng. (3) ⚠️ Khi CI PR 1 (#44) xanh toàn bộ, thầy duyệt merge.
+
+## Báo cáo tiến độ — 2026-12-05 — Claude Code (4.3c PR 1)
+**Chặng / mục:** Chặng 4 · 4.3c, PR 1 (nhánh `claude/chang4-3c-pr1`; commit golden `ef31e4e`).
+**Đã xong:** `izumi-vislib::layout_solver` (16:9 và 9:16: compare, grammar, email, vn, generic; đo chữ; `allocate_cue_slices`; `slice_anchor`); golden `vislib_layout` do `tools/gen_vislib_layout_golden.py` sinh (1424 ca, `--check` trong CI trên 3.10/3.12/3.15); `tests/layout_golden.rs` (khớp tuyệt đối, kiểm drift hằng và regex); `tests/layout_props.rs` (proptest: không panic, `font_scale` thuộc `FONT_SCALE_STEPS`, cắt cue liền nhau không chồng lấn).
+**Kiểm chứng:** `cargo fmt --all -- --check` OK; `cargo clippy --workspace --all-targets -- -D warnings` OK; `cargo test --workspace` OK; `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps` OK; `cargo deny check` OK. Python 3.10 và 3.15 chạy được cục bộ, 3.12 chưa chạy được cục bộ (CI sẽ kiểm).
+**Chưa xong / lệch:**
+(1) ⚠️ D-A của `practice`: ngoại lệ drill đã làm (int/float/bool qua `py_str`, đã duyệt), nhưng golden vẫn đánh dấu 102 ca D-A. 68 ca là `answer` (chỉ số đáp án, kiểu int) của cảnh `practice` (quiz), 6 ca `custom_scene`, 1 ca `vn`, còn lại là cảnh lồng trong `solve_scenes`. Python layout không đọc `answer` của cảnh `practice` (chỉ đi qua nguyên); nên Rust hiện từ chối mọi bài có quiz `practice` với đáp án int. Đính chính: bản trước ghi xung đột ở drill của `biz-letter-ch2-bai4`, nhưng file đó có drill `answer` là chuỗi, không phải số. Cần thầy quyết: nới D-A cho `answer` của `practice` (ngoại lệ thứ hai) hay giữ.
+(2) 11/16 ca ops 4.2 chưa chạy lại được cục bộ (thiếu `yaml`, thiếu `BOKEH_WARM`/`SUNBEAM_DIAGONAL`).
+(3) Trường email 16:9 có override `atLine` chạm D-B ở mức cấp phát.
+(4) Rust chặt hơn Python ở các trường số không thuộc NUM (`x`, `y`, `size`, `atLine`) khi nhận chuỗi → `Unsupported` (D7).
+(5) `TypeError`/`AttributeError` chỉ so loại ngoại lệ, không so thông điệp.
+(6) `solve_scenes` chỉ nhận list/tuple.
+(7) `.github/workflows/python-js.yml` chưa được kiểm YAML cục bộ.
+**Bước tiếp theo:** (1) ⚠️ Thầy quyết D-A của `practice` ở mục (1) trên; nếu nới, đổi bộ sinh golden và `layout_solver` rồi sinh lại `expected.json`. (2) ⚠️ Thầy quyết định có chấp nhận các mục (4)–(6) như khác biệt có chủ đích không. (3) Sau khi thầy duyệt, mở draft PR và chạy CI; PR 2 (`enrichment.py`) làm sau khi PR 1 merge.
 
 ## Báo cáo tiến độ — 2026-12-05 — Claude Code (4.3b PR 2)
 **Chặng / mục:** Chặng 4 · 4.3b, PR 2 (nhánh `chang4-3b-pr2`, commit `4df80fa`, từ `origin/main` `0b9c7b1`).
