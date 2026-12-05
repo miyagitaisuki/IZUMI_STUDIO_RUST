@@ -1,7 +1,5 @@
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::Duration;
 
-use serde_json::json;
 use thiserror::Error;
 
 use crate::clients::{ClientError, HubLeaseClient};
@@ -63,38 +61,6 @@ impl Drop for GpuLeaseGuard {
                     tracing::warn!(%lease_id, %err, "Failed to auto-release GPU lease in Drop");
                 }
             });
-        }
-    }
-}
-
-/// Best-effort eviction of local Ollama (Aoi) models (`keep_alive = 0`) before GPU steps.
-pub async fn evict_ollama_aoi(ollama_url: &str) {
-    let base = ollama_url.trim_end_matches('/');
-    let ps_url = format!("{base}/api/ps");
-    let client = reqwest::Client::new();
-    let Ok(resp) = client
-        .get(&ps_url)
-        .timeout(Duration::from_secs(2))
-        .send()
-        .await
-    else {
-        return;
-    };
-    let Ok(val) = resp.json::<serde_json::Value>().await else {
-        return;
-    };
-    let Some(models) = val.get("models").and_then(serde_json::Value::as_array) else {
-        return;
-    };
-    let gen_url = format!("{base}/api/generate");
-    for model in models {
-        if let Some(name) = model.get("name").and_then(serde_json::Value::as_str) {
-            let _ = client
-                .post(&gen_url)
-                .timeout(Duration::from_secs(3))
-                .json(&json!({ "model": name, "keep_alive": 0 }))
-                .send()
-                .await;
         }
     }
 }
