@@ -47,6 +47,10 @@ const RUST_ONLY_ALLOWED: &[&str] = &[
     "CODER_EMPTY_SCENES",
     // Python không chặn `import('...')` động, nên có thể nạp module bị cấm lúc chạy.
     "CODER_DYNAMIC_IMPORT",
+    // P1 #11 (PR #27): TSX của bài phải có `build/.approved_tsx_hash` do thầy duyệt và khớp băm.
+    // Python không có khóa này, nên TSX sửa sau khi duyệt lọt Python. Ca `19_tsc_valid` được
+    // thêm file duyệt (trạng thái đã duyệt), kỳ vọng của Python giữ nguyên.
+    "CODER_APPROVAL_TSX",
 ];
 
 /// Mã Rust phải báo ít nhất bằng số Python báo; nhiều hơn chỉ được phép nếu nằm trong

@@ -16,6 +16,7 @@ use crate::presets::load_overlay_presets;
 use crate::report::{GateMetrics, GateReport, GateViolation, Severity};
 use crate::structure::structure_violations;
 use crate::tsc::custom_scenes_tsc_error;
+use crate::tsx_approval::{tsx_approval_violation, TSX_APPROVAL_FILE};
 use crate::tsx_ast::{check_tsx_gate_extras, check_tsx_source};
 use crate::visuals_ast::{self, AstFinding};
 
@@ -382,6 +383,21 @@ pub fn run_coder_gate(lesson_dir: &Path, strict: bool, presets_file: Option<&Pat
         ));
     }
     let factory = is_factory_lane(lesson_dir).unwrap_or(false);
+
+    // Khóa duyệt TSX (P1 #11): TSX của bài phải được thầy duyệt và chưa đổi sau khi duyệt.
+    // Lane factory đã cấm TSX ở trên, nên chỉ kiểm khi không phải factory.
+    if !factory {
+        if let Some(msg) = tsx_approval_violation(lesson_dir, &tsx_files) {
+            violations.push(GateViolation::error(
+                "CODER_APPROVAL_TSX",
+                Some(TSX_APPROVAL_FILE.to_string()),
+                None,
+                None,
+                msg,
+                Some("Thầy duyệt lại custom_scenes/*.tsx rồi ghi build/.approved_tsx_hash"),
+            ));
+        }
+    }
 
     let tsx_checked_from = violations.len();
     for tsx_path in tsx_files.iter().filter(|_| !factory) {

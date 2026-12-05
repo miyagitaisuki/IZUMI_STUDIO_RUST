@@ -6,7 +6,7 @@ expression: report
   "gate": "coder",
   "lesson_dir": "[lesson_dir]",
   "passed": false,
-  "error_count": 7,
+  "error_count": 8,
   "warning_count": 0,
   "duration_ms": 0,
   "metrics": {
@@ -25,6 +25,15 @@ expression: report
       "column": null,
       "message": "Unknown presets.OVERLAY constant 'unknown_overlay_xyz'",
       "hint": "Use one of the 17 allowlisted presets.OVERLAY constants"
+    },
+    {
+      "code": "CODER_APPROVAL_TSX",
+      "severity": "error",
+      "file": "build/.approved_tsx_hash",
+      "line": null,
+      "column": null,
+      "message": "tsx approval: chưa có build/.approved_tsx_hash — thầy cần duyệt custom_scenes/*.tsx trước khi render",
+      "hint": "Thầy duyệt lại custom_scenes/*.tsx rồi ghi build/.approved_tsx_hash"
     },
     {
       "code": "CODER_TSX_IMPORT",
