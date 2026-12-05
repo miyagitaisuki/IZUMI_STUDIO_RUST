@@ -59,7 +59,8 @@ sys.path.insert(0, str(OPENCUT))
 
 from scripts.vislib import asset_index, boards, effects_menu, guardrails, presets, profiles, timelock  # noqa: E402
 
-MODULES = ("py", "presets", "profiles", "guardrails", "timepoint", "boards", "effects_menu", "asset_index")
+MODULES = ("py", "presets", "profiles", "guardrails", "timepoint", "boards", "effects_menu", "asset_index",
+           "timelock")
 SOURCES = ("presets.py", "profiles.py", "guardrails.py", "timelock.py", "boards.py", "effects_menu.py",
            "asset_index.py")
 
@@ -339,6 +340,8 @@ def fuzz_cases(module: str, rng: random.Random) -> list[dict[str, Any]]:
         out += fuzz_boards(rng)
     elif module == "effects_menu":
         out += fuzz_effects(rng)
+    elif module == "timelock":
+        out += fuzz_timelock(rng)
     elif module == "presets":
         for i, s in enumerate(fuzz_strings(rng, 200)):
             out.append({"id": f"fuzz:cast:{i}", "fn": "cast", "args": ["ふみ", s]})
@@ -536,6 +539,317 @@ def constants() -> dict[str, Any]:
             "LISTED_ELSEWHERE": list(asset_index._LISTED_ELSEWHERE),
         },
     })
+
+
+# ---------------------------------------------------------------- timelock (4.3b)
+#
+# Ca `timelock` nhận JSON thuần (không có khóa số: `by_old` dạng `{"0": [...]}` được đổi thành khóa int ở đây).
+# Các nguồn đọc file (`from_project`, `from_timeline`, `from_audio_manifest`, `from_lesson_dir`,
+# `parse_script_lines_for_manifest`) được chạy trên thư mục tạm dựng từ JSON trong ca; ca không phụ thuộc máy.
+# Ca `manifest_ops` trả kết quả từng thao tác (`{"ok": ...}` hoặc `{"raises": ...}`) để một lỗi không che các
+# thao tác sau. Newline của `save` được chuẩn hoá về LF: `write_text` của Python ghi CRLF trên Windows.
+
+TL_TEXT_POOL = FUZZ_POOL + "\x1c\x1d\x1e\x1f　\t{食|た}食{た}[[承]]"
+
+
+def _by_old(d: Any) -> dict[int, list[int]] | None:
+    if d is None:
+        return None
+    return {int(k): list(v) for k, v in d.items()}
+
+
+def _wt(d: dict[str, Any]) -> timelock.WordTiming:
+    return timelock.WordTiming(id=d["id"], text=d["text"], start_s=d["start_s"], end_s=d["end_s"],
+                               interpolated=d.get("interpolated", False))
+
+
+def _utt(d: dict[str, Any]) -> timelock.Utterance:
+    return timelock.Utterance(
+        id=d["id"], line_id=d.get("line_id", "L001"), cue=d["cue"], orig_cue=d.get("orig_cue", d["cue"]),
+        role=d.get("role", "1"), start_s=d["start_s"], end_s=d["end_s"], text=d.get("text", ""), vi=d.get("vi", ""),
+        words=[_wt(w) for w in d.get("words", [])], moras=[_wt(w) for w in d.get("moras", [])])
+
+
+def _write(root: Path, rel: str, value: Any) -> Path:
+    """Ghi chuỗi thô đúng từng byte, hoặc JSON (`ensure_ascii=False`); trả đường dẫn."""
+    path = root / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+    path.write_bytes(data.encode("utf-8"))
+    return path
+
+
+def _plain(value: Any) -> Any:
+    if isinstance(value, list):
+        return [_plain(v) for v in value]
+    if isinstance(value, dict):
+        return {k: _plain(v) for k, v in value.items()}
+    if hasattr(value, "to_dict"):
+        return value.to_dict()
+    return value
+
+
+def _outcome(fn: Callable[[], Any]) -> dict[str, Any]:
+    try:
+        return {"ok": _plain(fn())}
+    except Exception as exc:  # noqa: BLE001 - golden ghi lại mọi ngoại lệ Python
+        return {"raises": _exc(exc)}
+
+
+def interpolator_case(text: str, boundaries: list[dict[str, Any]], start_s: Any, end_s: Any,
+                      use_reading: bool = False, probes: list[Any] = ()) -> dict[str, Any]:
+    it = timelock.TimeInterpolator.from_boundaries(text, [_wt(b) for b in boundaries], start_s, end_s,
+                                                   use_reading=use_reading)
+    return {"xs": it.xs, "ys": it.ys, "values": [it.interpolate(float(p)) for p in probes]}
+
+
+def interpolator_raw(xs: list[Any], ys: list[Any], probes: list[Any] = ()) -> dict[str, Any]:
+    it = timelock.TimeInterpolator(xs, ys)
+    return {"xs": it.xs, "ys": it.ys, "values": [it.interpolate(float(p)) for p in probes]}
+
+
+def attach_words_case(utterances: list[dict[str, Any]], words_data: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    utts = [_utt(u) for u in utterances]
+    timelock._attach_words_from_whisper(utts, words_data)
+    return _plain([u.to_dict() for u in utts])
+
+
+def parse_script_lines(text: str) -> list[dict[str, str]]:
+    with tempfile.TemporaryDirectory(prefix="vislib_tl_") as tmp:
+        return timelock.parse_script_lines_for_manifest(_write(Path(tmp), "s.txt", text))
+
+
+def _build_manifest(src: dict[str, Any], root: Path) -> timelock.AudioManifest:
+    kind = src["from"]
+    lines = src.get("lines")
+    by_old = _by_old(src.get("by_old"))
+    lesson = src.get("lesson", "")
+    if kind == "queries":
+        return timelock.AudioManifest.from_audio_queries(
+            src["queries"], lines=lines, by_old=by_old,
+            same_speaker_gap_s=src.get("same_speaker_gap_s", 0.4), turn_gap_s=src.get("turn_gap_s", 0.8),
+            initial_offset_s=src.get("initial_offset_s", 0.0), lesson=lesson)
+    if kind == "script":
+        return timelock.AudioManifest.from_script_fallback(lines or [], by_old=by_old, lesson=lesson)
+    if kind == "project":
+        proj = _write(root, "p.project.json", src["project"])
+        words = _write(root, "w.words.json", src["words"]) if src.get("words") is not None else None
+        return timelock.AudioManifest.from_project(proj, lines=lines, by_old=by_old, words_path=words)
+    if kind == "timeline":
+        tl = _write(root, "x.timeline.json", src["timeline"])
+        if src.get("audio_queries") is not None:
+            _write(root, "x.audio_queries.json", src["audio_queries"])
+        words = _write(root, "x.words.json", src["words"]) if src.get("words") is not None else None
+        return timelock.AudioManifest.from_timeline(tl, lines=lines, by_old=by_old, words_path=words, lesson=lesson)
+    if kind == "audio_manifest":
+        path = _write(root, "x.audio_manifest.json", src["manifest"])
+        return timelock.AudioManifest.from_audio_manifest(path, by_old=by_old)
+    if kind == "direct":
+        return timelock.AudioManifest(
+            [_utt(u) for u in src["utterances"]], lesson=lesson, duration_s=src.get("duration_s"),
+            body_offset_s=src.get("body_offset_s", 0.0), resolved=src.get("resolved", True), by_old=by_old)
+    raise SystemExit(f"timelock: nguồn không rõ {kind!r}")
+
+
+def _tracker_call(tracker: timelock.VoiceoverTracker, c: dict[str, Any]) -> Any:
+    name = c["call"]
+    if name == "duration":
+        return tracker.duration
+    if name == "time_of_bookmark":
+        return tracker.time_of_bookmark(c["mark"])
+    if name == "time_until_bookmark":
+        return tracker.time_until_bookmark(c["mark"], c.get("from_s", 0.0))
+    if name == "remaining":
+        return tracker.get_remaining_duration(c.get("elapsed_s", 0.0), c.get("buff", 0.0))
+    if name == "point_at_bookmark":
+        return tracker.point_at_bookmark(c["mark"], c.get("offset_s", 0.0))
+    if name == "point_at_text":
+        return tracker.point_at_text(c["text"], c.get("offset_s", 0.0))
+    if name == "bookmarks":
+        return sorted(tracker.bookmark_times)
+    raise SystemExit(f"timelock: lời gọi tracker không rõ {name!r}")
+
+
+def _manifest_op(man: timelock.AudioManifest, op: dict[str, Any]) -> Any:
+    kind = op["op"]
+    if kind == "at":
+        return man.at(op["uid"], op.get("offset_s", 0.0))
+    if kind == "utterance":
+        return man.utterance(op["uid"])
+    if kind == "span":
+        return man.span(op["start"], op.get("end"))
+    if kind == "word":
+        return man.word(op["uid"], op["word_ref"])
+    if kind == "manifest_to_dict":
+        return man.to_dict()
+    if kind == "track":
+        tracker = man.track(op["start"], op.get("end"))
+        return [_outcome(lambda c=c: _tracker_call(tracker, c)) for c in op.get("calls", [])]
+    raise SystemExit(f"timelock: thao tác không rõ {kind!r}")
+
+
+def manifest_ops(source: dict[str, Any], ops: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    with tempfile.TemporaryDirectory(prefix="vislib_tl_") as tmp:
+        man = _build_manifest(source, Path(tmp))
+        return [_outcome(lambda op=op: _manifest_op(man, op)) for op in ops]
+
+
+def load_lesson_dir(files: dict[str, Any], name: str, lines: Any = None, by_old: Any = None) -> dict[str, Any]:
+    with tempfile.TemporaryDirectory(prefix="vislib_tl_") as tmp:
+        root = Path(tmp)
+        tts = files.get(f"{name}.tts.json")
+        if isinstance(tts, dict) and str(tts.get("timeline", "")).startswith("$LESSON/"):
+            tts["timeline"] = str(root / tts["timeline"][len("$LESSON/"):])
+        for rel, content in files.items():
+            _write(root, rel, content)
+        man = timelock.AudioManifest.from_lesson_dir(root, name, lines=lines, by_old=_by_old(by_old))
+        return {"result": man.to_dict(), "source": Path(man.source_path).name if man.source_path else None}
+
+
+def save_text(source: dict[str, Any]) -> str:
+    with tempfile.TemporaryDirectory(prefix="vislib_tl_") as tmp:
+        root = Path(tmp)
+        man = _build_manifest(source, root)
+        out = man.save(root / "sub" / "out.json")
+        return out.read_bytes().decode("utf-8").replace("\r\n", "\n")
+
+
+FUNCS["timelock"] = {
+    "clean_text_for_tts": timelock.clean_text_for_tts,
+    "normalize_utterance_index": timelock.normalize_utterance_index,
+    "audio_query_duration": timelock.audio_query_duration,
+    "mora_timings": lambda aq, utterance_start_s=0.0: _plain(
+        timelock.mora_timings_from_audio_query(aq, utterance_start_s=utterance_start_s)),
+    "moras_from_audio_query": lambda aq, utterance_start_s=0.0: _plain(
+        timelock.moras_from_audio_query(aq, utterance_start_s=utterance_start_s)),
+    "interpolator": interpolator_case,
+    "interpolator_raw": interpolator_raw,
+    "interpolate_words": lambda u: _plain(timelock._interpolate_words(_utt(u))),
+    "attach_words": attach_words_case,
+    "parse_script_lines": parse_script_lines,
+    "load_lesson_dir": load_lesson_dir,
+    "manifest_ops": manifest_ops,
+    "save_text": save_text,
+}
+
+
+def _tl_uid(rng: random.Random) -> Any:
+    return rng.choice(("u01", "u02", "u03", "L001", "L002", "u1", "U3", "l2", "u00", "x", "", " u02 ", -1, 0, 1, 2,
+                       5, "u-1"))
+
+
+def _rand_aq(rng: random.Random) -> dict[str, Any]:
+    def num() -> Any:
+        return rng.choice((0, 0.0, 0.05, 0.1, 0.25, 0.5, 1, 1.5, None, False, "0.2", True))
+
+    phrases: list[dict[str, Any]] = []
+    for _ in range(rng.randint(0, 4)):
+        moras = [{"text": rng.choice(("ふ", "み", "ン", "a", "ka", "", "キ", "シ")),
+                  "consonant_length": num(), "vowel_length": num()} for _ in range(rng.randint(0, 5))]
+        ap: dict[str, Any] = {"moras": moras}
+        if rng.random() < 0.5:
+            ap["pause_mora"] = {"consonant_length": num(), "vowel_length": num()}
+        phrases.append(ap)
+    aq: dict[str, Any] = {"accent_phrases": phrases}
+    if rng.random() < 0.8:
+        aq["speedScale"] = rng.choice((1.0, 0.8, 1.25, 1.5, 2, 0, -1, None, "1.5", False))
+    if rng.random() < 0.8:
+        aq["prePhonemeLength"] = rng.choice((0.0, 0.1, 0.3, None))
+    if rng.random() < 0.8:
+        aq["postPhonemeLength"] = rng.choice((0.0, 0.2, None))
+    return aq
+
+
+def _rand_text(rng: random.Random, n: int = 30) -> str:
+    text = "".join(rng.choice(TL_TEXT_POOL) for _ in range(rng.randint(0, n)))
+    if rng.random() < 0.25:
+        pos = rng.randint(0, len(text))
+        text = text[:pos] + f"<bookmark mark='m{rng.randint(1, 2)}'/>" + text[pos:]
+    return text
+
+
+def _rand_lines(rng: random.Random, n: int) -> list[dict[str, Any]]:
+    return [{"role": rng.choice(("1", "2")), "text": _rand_text(rng), "vi": _rand_text(rng, 8)} for _ in range(n)]
+
+
+def _rand_source(rng: random.Random) -> dict[str, Any]:
+    n = rng.randint(0, 4)
+    queries = [_rand_aq(rng) for _ in range(n)]
+    return {"from": "queries", "queries": queries, "lines": _rand_lines(rng, n) if rng.random() < 0.8 else None,
+            "same_speaker_gap_s": rng.choice((0.4, 0, 0.1)), "turn_gap_s": rng.choice((0.8, 0.25)),
+            "initial_offset_s": rng.choice((0.0, 1.5)), "lesson": "fz"}
+
+
+def _rand_op(rng: random.Random) -> dict[str, Any]:
+    kind = rng.choice(("at", "span", "word", "utterance", "track", "word", "track"))
+    if kind == "at":
+        return {"op": "at", "uid": _tl_uid(rng), "offset_s": rng.choice((0.0, 0.1, -0.2))}
+    if kind == "span":
+        return {"op": "span", "start": _tl_uid(rng), "end": rng.choice((None, _tl_uid(rng)))}
+    if kind == "word":
+        ref = rng.choice(("w01", "w02", "m001", "m002", "m9", 0, 1, 3, "ふ", "みん", "x", "", "w00"))
+        return {"op": "word", "uid": _tl_uid(rng), "word_ref": ref}
+    if kind == "utterance":
+        return {"op": "utterance", "uid": _tl_uid(rng)}
+    calls = [{"call": "duration"}, {"call": "bookmarks"},
+             {"call": "time_of_bookmark", "mark": rng.choice(("m1", "m2", "nope"))},
+             {"call": "time_until_bookmark", "mark": rng.choice(("m1", "m2")), "from_s": rng.choice((0.0, 0.5))},
+             {"call": "remaining", "elapsed_s": rng.choice((0.0, 0.3)), "buff": rng.choice((0.0, 0.1))},
+             {"call": "point_at_bookmark", "mark": rng.choice(("m1", "m2", "nope")), "offset_s": 0.05},
+             {"call": "point_at_text", "text": rng.choice(("ふ", "みん", "承", "x", "")), "offset_s": 0.0}]
+    return {"op": "track", "start": _tl_uid(rng), "end": rng.choice((None, _tl_uid(rng))),
+            "calls": rng.sample(calls, rng.randint(1, 4))}
+
+
+def fuzz_timelock(rng: random.Random) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for i in range(300):
+        out.append({"id": f"fuzz:clean:{i}", "fn": "clean_text_for_tts", "args": [_rand_text(rng)]})
+        out.append({"id": f"fuzz:uid:{i}", "fn": "normalize_utterance_index",
+                    "args": [rng.choice(("u01", "L001", "U1", "l0", "u00", "x", " u3 ", "u+1", "L 2", "", "uu1"))
+                             if i % 4 else rng.choice((-1, 0, 7, True, None, 2.0))]})
+    for i in range(200):
+        aq = _rand_aq(rng)
+        start = rng.choice((0.0, 0.5, 1.25, 3))
+        out.append({"id": f"fuzz:duration:{i}", "fn": "audio_query_duration", "args": [aq]})
+        out.append({"id": f"fuzz:mora:{i}", "fn": "mora_timings", "args": [aq], "kwargs": {"utterance_start_s": start}})
+        out.append({"id": f"fuzz:moras:{i}", "fn": "moras_from_audio_query", "args": [aq],
+                    "kwargs": {"utterance_start_s": start}})
+    for i in range(200):
+        text = _rand_text(rng)
+        bounds = []
+        t = 0.0
+        for k in range(rng.randint(0, 5)):
+            dur = round(rng.uniform(0.0, 0.8), 3) if rng.random() < 0.9 else round(rng.uniform(-0.5, 0.2), 3)
+            bounds.append({"id": f"w{k + 1:02d}", "text": _rand_text(rng, 5), "start_s": round(t, 3),
+                           "end_s": round(t + dur, 3)})
+            t += dur
+        start, end = rng.choice((0.0, 0.25, 1, 4.5)), rng.choice((0.0, 2.0, 3, 9.75))
+        probes = [round(rng.uniform(-1, 40), 2) for _ in range(6)]
+        out.append({"id": f"fuzz:interp:{i}", "fn": "interpolator",
+                    "args": [text, bounds, start, end, rng.random() < 0.3, probes]})
+    for i in range(80):
+        n = rng.randint(0, 4)
+        xs = sorted(round(rng.uniform(0, 10), 2) for _ in range(n))
+        ys = [round(rng.uniform(0, 10), 2) for _ in range(n + rng.choice((0, 0, 1)))]
+        out.append({"id": f"fuzz:interp_raw:{i}", "fn": "interpolator_raw",
+                    "args": [xs, ys, [round(rng.uniform(-1, 12), 2) for _ in range(4)]]})
+    for i in range(80):
+        utt = {"id": "u01", "cue": 0, "start_s": 0.0, "end_s": round(rng.uniform(0.5, 6), 2), "text": _rand_text(rng)}
+        out.append({"id": f"fuzz:words:{i}", "fn": "interpolate_words", "args": [utt]})
+    for i in range(80):
+        n = rng.randint(0, 3)
+        utts = [{"id": f"u{k + 1:02d}", "cue": k, "start_s": float(k), "end_s": k + 0.9, "text": _rand_text(rng, 12)}
+                for k in range(n)]
+        words = [{"start": round(rng.uniform(0, n + 1), 2), "end": round(rng.uniform(0, n + 1.5), 2),
+                  "text": rng.choice(("ふ", " み ", "", "ン"))} for _ in range(rng.randint(0, 6))]
+        out.append({"id": f"fuzz:attach:{i}", "fn": "attach_words", "args": [utts, words]})
+    for i in range(60):
+        out.append({"id": f"fuzz:manifest:{i}", "fn": "manifest_ops",
+                    "args": [_rand_source(rng), [_rand_op(rng) for _ in range(rng.randint(3, 8))]]})
+    for i in range(20):
+        out.append({"id": f"fuzz:save:{i}", "fn": "save_text", "args": [_rand_source(rng)]})
+    return out
 
 
 # ---------------------------------------------------------------- ghi / kiểm
