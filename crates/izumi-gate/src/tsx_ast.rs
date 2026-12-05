@@ -504,3 +504,45 @@ impl<'a> Visit<'a> for ExtrasVisitor<'_> {
         walk::walk_jsx_attribute(self, it);
     }
 }
+
+#[cfg(test)]
+mod custom_scene_shell_guard_tests {
+    use super::*;
+    use crate::report::Severity;
+
+    fn unsafe_import_count(src: &str) -> usize {
+        check_tsx_source("custom_scenes/Probe.tsx", src)
+            .iter()
+            .filter(|v| v.code == "CODER_UNSAFE_IMPORT" && v.severity == Severity::Error)
+            .count()
+    }
+
+    /// F1 (bất biến vĩnh viễn): tên trần `CustomSceneShell` KHÔNG được import, mọi dạng cú pháp.
+    /// Python `_is_allowed_tsx_import` chỉ cho react, remotion, @remotion/*, custom-kit, sketch-kit.
+    /// Commit 13bd67a từng thêm `CustomSceneShell` vào allowlist; test này chặn việc đó tái diễn.
+    #[test]
+    fn default_named_namespace_and_side_effect_imports_of_custom_scene_shell_are_blocked() {
+        let cases = [
+            "import X from 'CustomSceneShell';\n",
+            "import { CustomSceneShell } from 'CustomSceneShell';\n",
+            "import * as X from 'CustomSceneShell';\n",
+            "import 'CustomSceneShell';\n",
+        ];
+        for src in cases {
+            assert!(
+                unsafe_import_count(src) >= 1,
+                "phải chặn import CustomSceneShell trong: {src:?}"
+            );
+        }
+    }
+
+    /// Kiểm đối chứng: custom-kit vẫn được phép, nên test trên không chỉ đúng vì allowlist rỗng.
+    #[test]
+    fn custom_kit_import_is_still_allowed() {
+        assert_eq!(
+            unsafe_import_count("import { Shell } from 'custom-kit';\n"),
+            0,
+            "custom-kit phải được phép như Python"
+        );
+    }
+}

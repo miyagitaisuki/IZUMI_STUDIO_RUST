@@ -19,7 +19,7 @@ mod tests {
         export_typescript_types, BundleSceneKind, DialogueCue, SceneBundle, SceneSpec, VideoAspect,
     };
 
-    fn sample_bundle() -> SceneBundle {
+    pub(crate) fn sample_bundle() -> SceneBundle {
         SceneBundle {
             lesson_code: "try-n2-1-8".to_string(),
             series: "TRY! N2".to_string(),
