@@ -13,7 +13,8 @@ use crate::coverage::coverage_violations;
 use crate::hash::{sha256_normalized, strip_bom};
 use crate::lane::{is_factory_lane, lane_violations};
 use crate::presets::load_overlay_presets;
-use crate::report::{GateMetrics, GateReport, GateViolation};
+use crate::report::{GateMetrics, GateReport, GateViolation, Severity};
+use crate::tsc::custom_scenes_tsc_error;
 use crate::tsx_ast::check_tsx_source;
 
 #[derive(Debug, Deserialize)]
@@ -327,6 +328,7 @@ pub fn run_coder_gate(lesson_dir: &Path, strict: bool, presets_file: Option<&Pat
     }
     let factory = is_factory_lane(lesson_dir).unwrap_or(false);
 
+    let tsx_checked_from = violations.len();
     for tsx_path in tsx_files.iter().filter(|_| !factory) {
         let rel = tsx_path
             .strip_prefix(lesson_dir)
@@ -343,6 +345,24 @@ pub fn run_coder_gate(lesson_dir: &Path, strict: bool, presets_file: Option<&Pat
                 format!("Failed to read TSX file: {err}"),
                 None,
             )),
+        }
+    }
+
+    // Luật tsc (port `_run_tsc_on_custom_scenes`): chỉ chạy khi có tsx, không ở lane factory,
+    // và các kiểm TSX của bài không báo lỗi (như `if run_tsc and not errors` trong Python).
+    let tsx_clean = !violations[tsx_checked_from..]
+        .iter()
+        .any(|v| v.severity == Severity::Error);
+    if !factory && !tsx_files.is_empty() && tsx_clean {
+        if let Some(msg) = custom_scenes_tsc_error(lesson_dir, &tsx_files) {
+            violations.push(GateViolation::error(
+                "CODER_TSX_TSC",
+                Some("custom_scenes".to_string()),
+                None,
+                None,
+                msg,
+                Some("Sửa lỗi TypeScript trong custom_scenes/*.tsx rồi chạy lại gate"),
+            ));
         }
     }
 

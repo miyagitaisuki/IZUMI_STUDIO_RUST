@@ -151,6 +151,10 @@ jobs:
           python -m unittest apps/opencut/scripts/test_vislib_v2_short.py -v
           python -m unittest apps/opencut/scripts/test_lesson_qc_video.py -v
           python -m unittest apps/opencut/scripts/test_gate2_structure.py -v
+      - name: Check gate Coder tsc golden matches the Python gate (needs bun + node_modules)
+        env:
+          PYTHONUTF8: "1"
+        run: python tools/gen_coder_parity_golden.py --tsc --check
 
   services:
     name: textts & IMEJI service tests (uv.lock)

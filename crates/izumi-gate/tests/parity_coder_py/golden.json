@@ -1,6 +1,7 @@
 {
   "source": "apps/opencut/pipeline/3_gate_coder.py",
   "generator": "tools/gen_coder_parity_golden.py",
+  "run_tsc": false,
   "cases": {
     "01_pass_creative": {
       "exit_code": 0,
@@ -104,6 +105,14 @@
       }
     },
     "18_creative_custom_scene_only": {
+      "exit_code": 0,
+      "codes": {}
+    },
+    "19_tsc_valid": {
+      "exit_code": 0,
+      "codes": {}
+    },
+    "20_tsc_type_error": {
       "exit_code": 0,
       "codes": {}
     }

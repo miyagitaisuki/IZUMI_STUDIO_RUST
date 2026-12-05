@@ -1,0 +1,122 @@
+{
+  "source": "apps/opencut/pipeline/3_gate_coder.py",
+  "generator": "tools/gen_coder_parity_golden.py",
+  "run_tsc": true,
+  "cases": {
+    "01_pass_creative": {
+      "exit_code": 0,
+      "codes": {}
+    },
+    "02_hash_missing": {
+      "exit_code": 1,
+      "codes": {
+        "APPROVAL_HASH": 1
+      }
+    },
+    "03_hash_stale": {
+      "exit_code": 1,
+      "codes": {
+        "APPROVAL_HASH": 1
+      }
+    },
+    "04_coverage_component": {
+      "exit_code": 1,
+      "codes": {
+        "COVERAGE_COMPONENT": 1
+      }
+    },
+    "05_coverage_count": {
+      "exit_code": 1,
+      "codes": {
+        "COVERAGE_COUNT": 1
+      }
+    },
+    "06_factory_custom_scene": {
+      "exit_code": 1,
+      "codes": {
+        "LANE_FACTORY": 2
+      }
+    },
+    "07_tsx_forbidden_import": {
+      "exit_code": 1,
+      "codes": {
+        "TSX_API": 1,
+        "TSX_IMPORT": 1
+      }
+    },
+    "08_tsx_structure": {
+      "exit_code": 1,
+      "codes": {
+        "TSX_STRUCTURE": 2
+      }
+    },
+    "09_no_vislib_import": {
+      "exit_code": 1,
+      "codes": {
+        "VISLIB_IMPORT": 1
+      }
+    },
+    "10_director_ref": {
+      "exit_code": 1,
+      "codes": {
+        "DIRECTOR_REF": 1
+      }
+    },
+    "11_hex_color": {
+      "exit_code": 1,
+      "codes": {
+        "HEX_COLOR": 1
+      }
+    },
+    "12_timing_literal": {
+      "exit_code": 1,
+      "codes": {
+        "TIMING": 1
+      }
+    },
+    "13_coverage_ignores_comment_string": {
+      "exit_code": 1,
+      "codes": {
+        "COVERAGE_COUNT": 1
+      }
+    },
+    "14_coverage_bare_call_not_attr": {
+      "exit_code": 1,
+      "codes": {
+        "COVERAGE_COUNT": 1
+      }
+    },
+    "15_factory_tsx_only": {
+      "exit_code": 1,
+      "codes": {
+        "LANE_FACTORY": 1
+      }
+    },
+    "16_factory_custom_scene_only": {
+      "exit_code": 1,
+      "codes": {
+        "LANE_FACTORY": 1
+      }
+    },
+    "17_factory_lane_normalized": {
+      "exit_code": 1,
+      "codes": {
+        "LANE_FACTORY": 1
+      }
+    },
+    "18_creative_custom_scene_only": {
+      "exit_code": 0,
+      "codes": {}
+    },
+    "19_tsc_valid": {
+      "exit_code": 0,
+      "codes": {}
+    },
+    "20_tsc_type_error": {
+      "exit_code": 1,
+      "codes": {
+        "TSX_TSC": 1
+      }
+    }
+  }
+}

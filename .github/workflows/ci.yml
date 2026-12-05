@@ -35,6 +35,14 @@ jobs:
       - name: Cache Cargo dependencies
         uses: Swatinem/rust-cache@v2
 
+      # Luật tsc của gate Coder (CODER_TSX_TSC) chạy `bun x tsc` ở apps/opencut/apps/intro,
+      # nên test Rust cần node_modules của workspace (quy tắc 7: cài ở gốc repo).
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install workspace dependencies (bun, for gate tsc parity)
+        run: bun install --frozen-lockfile
+
       - name: "[1/8] Check rustfmt"
         run: cargo fmt --all -- --check
 

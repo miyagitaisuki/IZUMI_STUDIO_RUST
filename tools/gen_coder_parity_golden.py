@@ -1,33 +1,42 @@
 #!/usr/bin/env python3
-"""Sinh golden parity cho gate Coder: chạy đúng `apps/opencut/pipeline/3_gate_coder.py` trên từng ca.
+"""Sinh golden parity cho gate Coder từ `apps/opencut/pipeline/3_gate_coder.py` (`audit_make_visuals`).
 
-Golden (`crates/izumi-gate/tests/parity_coder_py/golden.json`) ghi, cho mỗi ca:
-  - exit_code: mã thoát của gate Python (0 = PASS, 1 = FAIL; giống `main()` khi không có --hook);
-  - codes: số lượng lỗi theo mã ổn định (CODER_* phía Rust sẽ so với các mã này).
+Hai golden:
+  - `golden.json` (mặc định): chạy gate với `run_tsc=False`. Không phụ thuộc máy (không cần bun/tsc).
+  - `golden_tsc.json` (`--tsc`): chạy gate với `run_tsc=True`, kiểm luật `tsc --noEmit` thật.
+    Cần `bun install --frozen-lockfile` ở gốc repo; script dừng nếu tsc không chạy được,
+    để không ghi lỗi môi trường vào golden.
+
+Mỗi ca ghi exit_code (0 = PASS, 1 = FAIL, như main()) và số lỗi theo mã ổn định.
+
+  python tools/gen_coder_parity_golden.py            # ghi golden.json
+  python tools/gen_coder_parity_golden.py --check    # CI: đỏ nếu golden.json lệch gate Python
+  python tools/gen_coder_parity_golden.py --tsc      # ghi golden_tsc.json (cần bun + node_modules)
+  python tools/gen_coder_parity_golden.py --tsc --check
 
 Không sửa golden bằng tay: sửa fixture hoặc gate Python, rồi chạy lại script này.
-  python tools/gen_coder_parity_golden.py          # ghi golden
-  python tools/gen_coder_parity_golden.py --check  # CI: đỏ nếu golden đã commit lệch gate Python
-
 Chỉ dùng thư viện chuẩn (quy tắc 6). Gate Python tự cần pyyaml (đọc project.yaml).
 """
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
-import os
 import re
 import subprocess
 import sys
 from pathlib import Path
+from types import ModuleType
 
 REPO = Path(__file__).resolve().parent.parent
 GATE = REPO / "apps" / "opencut" / "pipeline" / "3_gate_coder.py"
+INTRO = REPO / "apps" / "opencut" / "apps" / "intro"
 FIXTURES = REPO / "crates" / "izumi-gate" / "tests" / "parity_coder_py"
 GOLDEN = FIXTURES / "golden.json"
+GOLDEN_TSC = FIXTURES / "golden_tsc.json"
 
-# Thứ tự quan trọng: khớp mẫu đầu tiên thắng. Mỗi dòng lỗi Python phải rơi vào một mã,
-# nếu không script dừng hẳn để không lặng lẽ bỏ sót luật mới.
+# Thứ tự quan trọng: khớp mẫu đầu tiên thắng. Lỗi Python không khớp mẫu nào thì dừng hẳn,
+# để không lặng lẽ bỏ sót luật mới.
 CODE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("FILE_NOT_FOUND", re.compile(r"^file not found")),
     ("SYNTAX", re.compile(r"SyntaxError")),
@@ -47,9 +56,6 @@ CODE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("HEX_COLOR", re.compile(r"hardcoded hex color")),
 )
 
-# Dòng lỗi Python có dạng "  - <thông điệp>" sau dòng tiêu đề "[3_gate_coder] FAIL ...".
-ERROR_LINE = re.compile(r"^  - (.*)$")
-
 
 def classify(message: str) -> str:
     for code, pat in CODE_PATTERNS:
@@ -61,36 +67,53 @@ def classify(message: str) -> str:
     )
 
 
-def run_gate(make_visuals: Path) -> tuple[int, dict[str, int]]:
-    env = dict(os.environ, PYTHONUTF8="1")
+def load_gate() -> ModuleType:
+    """Nạp 3_gate_coder.py trong tiến trình: cùng hàm `audit_make_visuals` mà CLI gọi."""
+    spec = importlib.util.spec_from_file_location("gate_coder_3", GATE)
+    if spec is None or spec.loader is None:
+        raise SystemExit(f"Không nạp được {GATE}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def preflight_tsc(gate: ModuleType) -> None:
+    """Dừng nếu `bun x tsc` không chạy được: golden tsc không được ghi khi môi trường thiếu công cụ."""
     proc = subprocess.run(
-        [sys.executable, str(GATE), str(make_visuals)],
+        [gate._bun_exe(), "x", "tsc", "--version"],
+        cwd=str(INTRO),
         capture_output=True,
         text=True,
-        encoding="utf-8",
-        env=env,
         check=False,
     )
+    if proc.returncode != 0:
+        raise SystemExit(
+            "Không chạy được `bun x tsc` ở apps/opencut/apps/intro. "
+            "Chạy `bun install --frozen-lockfile` ở gốc repo rồi thử lại."
+        )
+
+
+def run_gate(gate: ModuleType, make_visuals: Path, *, run_tsc: bool) -> tuple[int, dict[str, int]]:
+    ok, errors, _stats = gate.audit_make_visuals(make_visuals, run_tsc=run_tsc)
     codes: dict[str, int] = {}
-    for line in proc.stderr.splitlines():
-        m = ERROR_LINE.match(line)
-        if m:
-            code = classify(m.group(1))
-            codes[code] = codes.get(code, 0) + 1
-    return proc.returncode, dict(sorted(codes.items()))
+    for message in errors:
+        code = classify(message)
+        codes[code] = codes.get(code, 0) + 1
+    return (0 if ok else 1), dict(sorted(codes.items()))
 
 
-def build_golden() -> dict:
+def build_golden(gate: ModuleType, *, run_tsc: bool) -> dict:
     cases: dict[str, dict] = {}
     for case_dir in sorted(p for p in FIXTURES.iterdir() if p.is_dir()):
         mv = case_dir / "make_visuals.py"
         if not mv.is_file():
             continue
-        exit_code, codes = run_gate(mv)
+        exit_code, codes = run_gate(gate, mv, run_tsc=run_tsc)
         cases[case_dir.name] = {"exit_code": exit_code, "codes": codes}
     return {
         "source": "apps/opencut/pipeline/3_gate_coder.py",
         "generator": "tools/gen_coder_parity_golden.py",
+        "run_tsc": run_tsc,
         "cases": cases,
     }
 
@@ -101,24 +124,30 @@ def render(golden: dict) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--tsc", action="store_true", help="Sinh golden_tsc.json với tsc thật (cần bun + node_modules)")
     parser.add_argument("--check", action="store_true", help="Không ghi; thoát 1 nếu golden lệch gate Python")
     args = parser.parse_args(argv)
 
-    text = render(build_golden())
+    gate = load_gate()
+    if args.tsc:
+        preflight_tsc(gate)
+    target = GOLDEN_TSC if args.tsc else GOLDEN
+    text = render(build_golden(gate, run_tsc=args.tsc))
+
     if args.check:
-        current = GOLDEN.read_text(encoding="utf-8") if GOLDEN.is_file() else ""
+        current = target.read_text(encoding="utf-8") if target.is_file() else ""
         if current != text:
             print(
-                f"{GOLDEN.relative_to(REPO)} lệch gate Python hiện tại. "
-                "Chạy `python tools/gen_coder_parity_golden.py` rồi commit.",
+                f"{target.relative_to(REPO)} lệch gate Python hiện tại. "
+                "Chạy lại script (không --check) rồi commit.",
                 file=sys.stderr,
             )
             return 1
-        print(f"OK: {GOLDEN.relative_to(REPO)} khớp gate Python")
+        print(f"OK: {target.relative_to(REPO)} khớp gate Python")
         return 0
 
-    GOLDEN.write_text(text, encoding="utf-8")
-    print(f"Đã ghi {GOLDEN.relative_to(REPO)}")
+    target.write_text(text, encoding="utf-8")
+    print(f"Đã ghi {target.relative_to(REPO)}")
     return 0
 
 
