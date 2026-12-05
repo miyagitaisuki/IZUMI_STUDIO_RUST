@@ -1203,6 +1203,169 @@
    "rust_expect": "unsupported:D-A"
   },
   {
+   "id": "hand:practice-answer-int-16x9",
+   "fn": "solve_scene",
+   "kwargs": {
+    "aspect": "16:9"
+   },
+   "args": [
+    {
+     "template": "practice",
+     "cue": 0,
+     "until_cue": 2,
+     "title": "クイズ",
+     "question": "「作成する」の読み方は？",
+     "options": [
+      "さくせい",
+      "さくしゅう",
+      "さくじょう"
+     ],
+     "answer": 0,
+     "think": 5,
+     "delay": 1,
+     "explain": "作成{さくせい}は「さくせい」と読みます。"
+    }
+   ],
+   "ok": [
+    {
+     "template": "practice",
+     "cue": 0,
+     "until_cue": 2,
+     "title": "クイズ",
+     "question": "「作成する」の読み方は？",
+     "options": [
+      "さくせい",
+      "さくしゅう",
+      "さくじょう"
+     ],
+     "answer": 0,
+     "think": 5,
+     "delay": 1,
+     "explain": "作成{さくせい}は「さくせい」と読みます。",
+     "layout": {
+      "aspect": "16:9",
+      "strategy": "standard",
+      "font_scale": 1.0,
+      "has_furigana": true,
+      "line_height_factor": 1.62,
+      "estimated_height_px": 532.8,
+      "safe_height_px": 740,
+      "split_index": 0,
+      "split_total": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "hand:practice-answer-int-9x16",
+   "fn": "solve_scene",
+   "kwargs": {
+    "aspect": "9:16"
+   },
+   "args": [
+    {
+     "template": "practice",
+     "cue": 0,
+     "until_cue": 2,
+     "title": "クイズ",
+     "question": "「作成する」の読み方は？",
+     "options": [
+      "さくせい",
+      "さくしゅう",
+      "さくじょう"
+     ],
+     "answer": 2,
+     "think": 5,
+     "delay": 1,
+     "explain": "作成{さくせい}は「さくせい」と読みます。"
+    }
+   ],
+   "ok": [
+    {
+     "template": "practice",
+     "cue": 0,
+     "until_cue": 2,
+     "title": "クイズ",
+     "question": "「作成する」の読み方は？",
+     "options": [
+      "さくせい",
+      "さくしゅう",
+      "さくじょう"
+     ],
+     "answer": 2,
+     "think": 5,
+     "delay": 1,
+     "explain": "作成{さくせい}は「さくせい」と読みます。",
+     "layout": {
+      "aspect": "9:16",
+      "strategy": "vertical_stack",
+      "font_scale": 0.88,
+      "has_furigana": true,
+      "line_height_factor": 1.62,
+      "estimated_height_px": 756.0,
+      "safe_height_px": 1050,
+      "split_index": 0,
+      "split_total": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "hand:practice-answer-bool-9x16",
+   "fn": "solve_scene",
+   "kwargs": {
+    "aspect": "9:16"
+   },
+   "args": [
+    {
+     "template": "practice",
+     "cue": 0,
+     "until_cue": 2,
+     "title": "クイズ",
+     "question": "「作成する」の読み方は？",
+     "options": [
+      "さくせい",
+      "さくしゅう",
+      "さくじょう"
+     ],
+     "answer": true,
+     "think": 5,
+     "delay": 1,
+     "explain": "作成{さくせい}は「さくせい」と読みます。"
+    }
+   ],
+   "ok": [
+    {
+     "template": "practice",
+     "cue": 0,
+     "until_cue": 2,
+     "title": "クイズ",
+     "question": "「作成する」の読み方は？",
+     "options": [
+      "さくせい",
+      "さくしゅう",
+      "さくじょう"
+     ],
+     "answer": true,
+     "think": 5,
+     "delay": 1,
+     "explain": "作成{さくせい}は「さくせい」と読みます。",
+     "layout": {
+      "aspect": "9:16",
+      "strategy": "vertical_stack",
+      "font_scale": 0.88,
+      "has_furigana": true,
+      "line_height_factor": 1.62,
+      "estimated_height_px": 756.0,
+      "safe_height_px": 1050,
+      "split_index": 0,
+      "split_total": 1
+     }
+    }
+   ],
+   "rust_expect": "unsupported:D-A"
+  },
+  {
    "id": "real:tests/golden_lessons/fixtures/short-blender-sample/short-blender-sample.short.visuals.json:16:9:all",
    "fn": "solve_scenes",
    "args": [
@@ -4803,8 +4966,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/biz-letter-ch2-bai4.visuals.json#0:16:9",
@@ -7443,8 +7605,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/biz-letter-ch2-bai4.visuals.json#11:16:9",
@@ -7764,8 +7925,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/biz-letter-ch2-bai4.visuals.json#13:16:9",
@@ -11068,8 +11228,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/biz-letter-ch2-bai4.visuals.json#0:9:16",
@@ -13875,8 +14034,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/biz-letter-ch2-bai4.visuals.json#11:9:16",
@@ -14196,8 +14354,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/biz-letter-ch2-bai4.visuals.json#13:9:16",
@@ -17254,8 +17411,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/biz-mail-ch4-1.visuals.json#0:16:9",
@@ -20174,8 +20330,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/biz-mail-ch4-1.visuals.json#23:16:9",
@@ -20229,8 +20384,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/biz-mail-ch4-1.visuals.json#24:16:9",
@@ -20284,8 +20438,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/biz-mail-ch4-1.visuals.json#25:16:9",
@@ -23398,8 +23551,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/biz-mail-ch4-1.visuals.json#0:9:16",
@@ -26389,8 +26541,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/biz-mail-ch4-1.visuals.json#23:9:16",
@@ -26444,8 +26595,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/biz-mail-ch4-1.visuals.json#24:9:16",
@@ -26499,8 +26649,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/biz-mail-ch4-1.visuals.json#25:9:16",
@@ -31717,8 +31866,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/minna-19.visuals.json#0:16:9",
@@ -36433,8 +36581,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/minna-19.visuals.json#25:16:9",
@@ -36559,8 +36706,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/minna-19.visuals.json#26:16:9",
@@ -36685,8 +36831,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/minna-19.visuals.json#27:16:9",
@@ -42559,8 +42704,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/minna-19.visuals.json#0:9:16",
@@ -47661,8 +47805,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/minna-19.visuals.json#25:9:16",
@@ -47787,8 +47930,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/minna-19.visuals.json#26:9:16",
@@ -47913,8 +48055,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/minna-19.visuals.json#27:9:16",
@@ -53597,8 +53738,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/try-n2-48-52.visuals.json#0:16:9",
@@ -58504,8 +58644,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/try-n2-48-52.visuals.json#26:16:9",
@@ -58630,8 +58769,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/try-n2-48-52.visuals.json#27:16:9",
@@ -58756,8 +58894,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/try-n2-48-52.visuals.json#28:16:9",
@@ -64640,8 +64777,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/try-n2-48-52.visuals.json#0:9:16",
@@ -69731,8 +69867,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/try-n2-48-52.visuals.json#26:9:16",
@@ -69857,8 +69992,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/try-n2-48-52.visuals.json#27:9:16",
@@ -69983,8 +70117,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/try-n2-48-52.visuals.json#28:9:16",
@@ -79562,8 +79695,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/try-n2-96-99.visuals.json#25:16:9",
@@ -89205,8 +89337,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib/try-n2-96-99.visuals.json#25:9:16",
@@ -92381,8 +92512,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch1/expected/biz-letter-ch1.visuals.json#0:16:9",
@@ -93438,8 +93568,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch1/expected/biz-letter-ch1.visuals.json#6:16:9",
@@ -93554,8 +93683,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch1/expected/biz-letter-ch1.visuals.json#7:16:9",
@@ -94671,8 +94799,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch1/expected/biz-letter-ch1.visuals.json#15:16:9",
@@ -94787,8 +94914,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch1/expected/biz-letter-ch1.visuals.json#16:16:9",
@@ -94905,8 +95031,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch1/expected/biz-letter-ch1.visuals.json#17:16:9",
@@ -95021,8 +95146,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch1/expected/biz-letter-ch1.visuals.json#18:16:9",
@@ -95137,8 +95261,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch1/expected/biz-letter-ch1.visuals.json#19:16:9",
@@ -98072,8 +98195,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch1/expected/biz-letter-ch1.visuals.json#0:9:16",
@@ -99183,8 +99305,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch1/expected/biz-letter-ch1.visuals.json#6:9:16",
@@ -99299,8 +99420,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch1/expected/biz-letter-ch1.visuals.json#7:9:16",
@@ -100476,8 +100596,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch1/expected/biz-letter-ch1.visuals.json#15:9:16",
@@ -100592,8 +100711,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch1/expected/biz-letter-ch1.visuals.json#16:9:16",
@@ -100710,8 +100828,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch1/expected/biz-letter-ch1.visuals.json#17:9:16",
@@ -100826,8 +100943,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch1/expected/biz-letter-ch1.visuals.json#18:9:16",
@@ -100942,8 +101058,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch1/expected/biz-letter-ch1.visuals.json#19:9:16",
@@ -104015,8 +104130,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai1/expected/biz-letter-ch3-bai1.visuals.json#0:16:9",
@@ -106520,8 +106634,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai1/expected/biz-letter-ch3-bai1.visuals.json#10:16:9",
@@ -106791,8 +106904,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai1/expected/biz-letter-ch3-bai1.visuals.json#12:16:9",
@@ -110149,8 +110261,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai1/expected/biz-letter-ch3-bai1.visuals.json#0:9:16",
@@ -112778,8 +112889,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai1/expected/biz-letter-ch3-bai1.visuals.json#10:9:16",
@@ -113049,8 +113159,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai1/expected/biz-letter-ch3-bai1.visuals.json#12:9:16",
@@ -116299,8 +116408,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai2/expected/biz-letter-ch3-bai2.visuals.json#0:16:9",
@@ -118820,8 +118928,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai2/expected/biz-letter-ch3-bai2.visuals.json#10:16:9",
@@ -119091,8 +119198,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai2/expected/biz-letter-ch3-bai2.visuals.json#12:16:9",
@@ -122471,8 +122577,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai2/expected/biz-letter-ch3-bai2.visuals.json#0:9:16",
@@ -125122,8 +125227,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai2/expected/biz-letter-ch3-bai2.visuals.json#10:9:16",
@@ -125393,8 +125497,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai2/expected/biz-letter-ch3-bai2.visuals.json#12:9:16",
@@ -128661,8 +128764,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai3/expected/biz-letter-ch3-bai3.visuals.json#0:16:9",
@@ -131200,8 +131302,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai3/expected/biz-letter-ch3-bai3.visuals.json#10:16:9",
@@ -131471,8 +131572,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai3/expected/biz-letter-ch3-bai3.visuals.json#12:16:9",
@@ -134869,8 +134969,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai3/expected/biz-letter-ch3-bai3.visuals.json#0:9:16",
@@ -137538,8 +137637,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai3/expected/biz-letter-ch3-bai3.visuals.json#10:9:16",
@@ -137809,8 +137907,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai3/expected/biz-letter-ch3-bai3.visuals.json#12:9:16",
@@ -141095,8 +141192,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai4/expected/biz-letter-ch3-bai4.visuals.json#0:16:9",
@@ -143652,8 +143748,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai4/expected/biz-letter-ch3-bai4.visuals.json#10:16:9",
@@ -143923,8 +144018,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai4/expected/biz-letter-ch3-bai4.visuals.json#12:16:9",
@@ -147397,8 +147491,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai4/expected/biz-letter-ch3-bai4.visuals.json#0:9:16",
@@ -150142,8 +150235,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai4/expected/biz-letter-ch3-bai4.visuals.json#10:9:16",
@@ -150413,8 +150505,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai4/expected/biz-letter-ch3-bai4.visuals.json#12:9:16",
@@ -153679,8 +153770,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai5/expected/biz-letter-ch3-bai5.visuals.json#0:16:9",
@@ -156216,8 +156306,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai5/expected/biz-letter-ch3-bai5.visuals.json#10:16:9",
@@ -156487,8 +156576,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai5/expected/biz-letter-ch3-bai5.visuals.json#12:16:9",
@@ -159883,8 +159971,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai5/expected/biz-letter-ch3-bai5.visuals.json#0:9:16",
@@ -162550,8 +162637,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai5/expected/biz-letter-ch3-bai5.visuals.json#10:9:16",
@@ -162821,8 +162907,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-letter-ch3-bai5/expected/biz-letter-ch3-bai5.visuals.json#12:9:16",
@@ -166019,8 +166104,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-mail-ch4-2/expected/biz-mail-ch4-2.visuals.json#0:16:9",
@@ -168186,8 +168270,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-mail-ch4-2/expected/biz-mail-ch4-2.visuals.json#16:16:9",
@@ -171091,8 +171174,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-mail-ch4-2/expected/biz-mail-ch4-2.visuals.json#0:9:16",
@@ -173310,8 +173392,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/biz-mail-ch4-2/expected/biz-mail-ch4-2.visuals.json#16:9:16",
@@ -174117,8 +174198,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/synth-01-basic/expected/synth-01-basic.visuals.json#0:16:9",
@@ -174503,8 +174583,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/synth-01-basic/expected/synth-01-basic.visuals.json:9:16:all",
@@ -174869,8 +174948,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/synth-01-basic/expected/synth-01-basic.visuals.json#0:9:16",
@@ -175255,8 +175333,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:tests/golden_lessons/fixtures/vislib_ops/synth-02-patch-global-conv/expected/synth-02-patch-global-conv.visuals.json:16:9:all",
@@ -181214,8 +181291,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:apps/opencut/apps/intro/scenes/minna-05.visuals.json#0:16:9",
@@ -181995,8 +182071,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:apps/opencut/apps/intro/scenes/minna-05.visuals.json#12:16:9",
@@ -182048,8 +182123,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:apps/opencut/apps/intro/scenes/minna-05.visuals.json#13:16:9",
@@ -182101,8 +182175,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:apps/opencut/apps/intro/scenes/minna-05.visuals.json#14:16:9",
@@ -182966,8 +183039,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:apps/opencut/apps/intro/scenes/minna-05.visuals.json#0:9:16",
@@ -183747,8 +183819,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:apps/opencut/apps/intro/scenes/minna-05.visuals.json#12:9:16",
@@ -183800,8 +183871,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:apps/opencut/apps/intro/scenes/minna-05.visuals.json#13:9:16",
@@ -183853,8 +183923,7 @@
       "split_total": 1
      }
     }
-   ],
-   "rust_expect": "unsupported:D-A"
+   ]
   },
   {
    "id": "real:apps/opencut/apps/intro/scenes/minna-05.visuals.json#14:9:16",

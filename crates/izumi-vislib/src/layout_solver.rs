@@ -8,7 +8,8 @@
 //! - D-A: trường chữ/số sai kiểu (`bool`/chuỗi ở trường số; `int`/`float`/`bool` ở trường chữ) →
 //!   [`VislibError::Unsupported`] trước khi chạy. Chuỗi, `None`, list/dict ở trường chữ được xử lý như Python.
 //!   Ngoại lệ hẹp đã duyệt: `int`/`float`/`bool` ở `word`/`prompt`/`tail`/`answer` của mục `board.drills`
-//!   đi qua `str()` như f-string của Python (`py_str`).
+//!   đi qua `str()` như f-string của Python (`py_str`). Đã duyệt thêm: `answer` kiểu `int` của cảnh
+//!   `practice` (chỉ số đáp án) không thuộc D-A, layout chỉ đi qua nguyên.
 //! - D-B: cắt cue với `n_parts > max(1, số cue)` → [`VislibError::Unsupported`] (xem [`allocate_cue_slices`]).
 //! - D-C: không kiểm tràn khung ở 16:9 compare; cờ `fits` trả đúng như Python.
 //! - D-D: giữ nguyên quirk Python (`l_items[-1:]`, `sub_email[0]`), không sửa ngầm.
@@ -477,7 +478,12 @@ fn walk_dict(d: &PyDict, drill_item: bool) -> bool {
             let drill_scalar = drill_item
                 && DRILL_TEXT_KEYS.contains(&k)
                 && matches!(x, PyValue::Int(_) | PyValue::Float(_) | PyValue::Bool(_));
+            // Chỉ số đáp án của cảnh `practice` (int): layout chỉ đi qua nguyên (đã duyệt).
+            let practice_index = k == "answer"
+                && matches!(x, PyValue::Int(_))
+                && d.get("template").and_then(PyValue::as_str) == Some("practice");
             if !drill_scalar
+                && !practice_index
                 && !matches!(
                     x,
                     PyValue::None | PyValue::Str(_) | PyValue::List(_) | PyValue::Dict(_)

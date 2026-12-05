@@ -13,7 +13,7 @@ Nguồn ca:
 Mỗi ca có thể có `rust_expect`:
 - `unsupported:D-A`: đầu vào có giá trị không phải chuỗi ở trường chữ, hoặc cue/thời gian không phải số nguyên/số thực
   (Python ép kiểu được, Rust từ chối, theo quyết định D-A). Ngoại lệ hẹp đã duyệt: `int`/`float`/`bool` ở
-  `word`/`prompt`/`tail`/`answer` của mục `board.drills` không thuộc D-A (f-string của Python, Rust dùng `py_str`);
+  `word`/`prompt`/`tail`/`answer` của mục `board.drills` không thuộc D-A (f-string của Python, Rust dùng `py_str`); và `answer` kiểu int của cảnh `practice` (chỉ số đáp án, layout chỉ đi qua nguyên, đã duyệt);
 - `unsupported:D-B`: Python tạo cắt cue với `n_parts > max(1, số cue)` (quyết định D-B, Rust trả `Unsupported`).
   Điều kiện ghi nhận bằng cách bọc `_allocate_cue_slices` trong lúc chạy, không suy đoán từ đầu vào.
 
@@ -136,7 +136,10 @@ def _has_non_numeric_or_text(case: dict[str, Any]) -> bool:
                     return True
                 if k in TEXT_KEYS and x is not None and not isinstance(x, (str, list, dict)):
                     drill_scalar = drill_item and k in DRILL_TEXT_KEYS and isinstance(x, (int, float, bool))
-                    if not drill_scalar:
+                    # Chỉ số đáp án của cảnh `practice` (int, không bool): layout chỉ đi qua nguyên (đã duyệt).
+                    practice_index = (k == "answer" and isinstance(x, int) and not isinstance(x, bool)
+                                      and v.get("template") == "practice")
+                    if not drill_scalar and not practice_index:
                         return True
                 if k in TEXT_KEYS and isinstance(x, list) and any(
                         y is not None and not isinstance(y, (str, dict)) for y in x):
