@@ -168,6 +168,9 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: python tools/gen_coder_parity_golden.py --tsc --check
+      - name: Check vislib golden matches validate.ts (bất đối xứng đi lên, Chặng 4 · 4.1)
+        working-directory: apps/opencut/apps/intro
+        run: bun run scripts/vislib_golden.ts --check
 
   services:
     name: textts & IMEJI service tests (uv.lock)

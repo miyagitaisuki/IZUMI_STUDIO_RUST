@@ -53,6 +53,11 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
+### 2026-12-05: `scripts/vislib_golden.ts` sinh golden cho `izumi-vislib` từ `validate.ts` (Chặng 4 · 4.1, chưa commit)
+
+- `apps/opencut/apps/intro/scripts/vislib_golden.ts`: chạy `validate.ts` trên 6 fixture trong `tests/golden_lessons/fixtures/vislib/`, ghi `validate.golden.json`. `--check` để CI so khớp (đã thêm vào `python-js.yml`).
+- Không sửa `validate.ts`; luật Rust chỉ được báo lỗi là tập con của golden.
+
 ### 2026-12-05: `opencut_ptc.py lesson --engine {python,rust}`: bước tts qua `izumi pipeline tts` (Chặng 3 · 3.2, PR #37, squash `526b310`)
 
 * Cờ mới `--engine`, mặc định `python` (không đổi hành vi). `rust` gọi `izumi pipeline tts` (binary đặt qua `IZUMI_RUST_BIN`, mặc định `izumi`) cho mỗi lần `textts_dialogue`. Vòng QC nghe lại vẫn chạy ở Python.

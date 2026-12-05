@@ -85,6 +85,8 @@ jobs:
           if (Test-Path $genDir) {
             cargo run -p izumi-cli -- pipeline export-ts $genDir
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            cargo run -p izumi-cli -- vislib export-ts --out "$genDir/vislib"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             git diff --exit-code -- $genDir
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             $untracked = git status --porcelain -- $genDir

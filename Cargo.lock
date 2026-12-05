@@ -1207,6 +1207,7 @@ dependencies = [
  "izumi-media",
  "izumi-pipeline",
  "izumi-sync",
+ "izumi-vislib",
  "reqwest",
  "serde",
  "serde_json",
@@ -1313,6 +1314,18 @@ dependencies = [
  "serde_json",
  "sha2",
  "thiserror",
+ "walkdir",
+]
+
+[[package]]
+name = "izumi-vislib"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "ts-rs",
  "walkdir",
 ]
 
@@ -3085,6 +3098,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e640d9b0964e9d39df633548591090ab92f7a4567bc31d3891af23471a3365c6"
 dependencies = [
  "lazy_static",
+ "serde_json",
  "thiserror",
  "ts-rs-macros",
 ]

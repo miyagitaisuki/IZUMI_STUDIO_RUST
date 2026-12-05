@@ -1,0 +1,2537 @@
+{
+  "schema_version": 2,
+  "aspect": "16:9",
+  "scenes": [
+    {
+      "template": "title",
+      "title": "第{だい}19課{か} 登{のぼ}った！",
+      "subtitle": "❌ 登{のぼ}りましたことがあります → ⭕ 登{のぼ}ったことがあります",
+      "background": "scenes/background/japanese_train_station_platform___837bf4c0.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_surprised.png",
+      "badge": "NG!",
+      "cue": 0,
+      "until_cue": 1,
+      "overlay": {
+        "kind": "impact_flash",
+        "color": "#FDE047"
+      },
+      "sfx": [
+        {
+          "kind": "impact_flash_hit"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.0,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent": "badge_sweat",
+      "accent_at": 0.0,
+      "accent_duration": 2.2,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 2,
+      "until_cue": 7,
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+      "lines": [
+        {
+          "who": "はな",
+          "text": "えっ？昔{むかし}のことだから「ました」でいいんじゃないですか？",
+          "vi": "Ủa, chuyện ngày xưa thì dùng 'mashita' chẳng phải đúng rồi sao ạ?",
+          "sprite": "cast/hana/hana_casual/O01_surprised.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "経験{けいけん}を言{い}う時{とき}は、特別{とくべつ}な形{かたち}に変{か}えるんだよ。先生{せんせい}！",
+          "vi": "Khi kể trải nghiệm phải đổi sang dạng riêng đấy. Cô Izumi ơi!",
+          "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "いい疑問{ぎもん}ですね！今日{きょう}は「た形{けい}」を使{つか}う第{だい}19課{か}です。",
+          "vi": "Câu hỏi hay lắm! Hôm nay mình học Bài 19 dùng thể 'ta' nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "まず、二{ふた}人{り}の自然{しぜん}な会話{かいわ}を聞{き}いてみましょう。",
+          "vi": "Trước hết cùng nghe hai bạn nói chuyện tự nhiên ra sao nha.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "はなさん、富士山{ふじさん}に登{のぼ}ったことがありますか。",
+          "vi": "Hana ơi, em đã từng leo núi Phú Sĩ bao giờ chưa?",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "はい！去年{きょねん}登{のぼ}りました。だんだん寒{さむ}くなりましたよ。",
+          "vi": "Dạ rồi! Năm ngoái em leo đấy. Càng lên càng lạnh dần anh ạ.",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        }
+      ],
+      "board": {
+        "title": "経験{けいけん}を話{はな}そう",
+        "kaiwa": [
+          {
+            "who": "はな",
+            "text": "昔{むかし}のことだから「ました」でいいんじゃないですか？",
+            "vi": "Chuyện ngày xưa dùng 'mashita' được mà?",
+            "atLine": 0
+          },
+          {
+            "who": "ふみ",
+            "text": "経験{けいけん}を言{い}う時{とき}は、特別{とくべつ}な形{かたち}だよ。先生{せんせい}！",
+            "vi": "Kể trải nghiệm phải đổi sang dạng riêng đấy!",
+            "atLine": 1
+          },
+          {
+            "who": "いずみ先生",
+            "text": "いい疑問{ぎもん}ですね！今日{きょう}は「た形{けい}」の第{だい}19課{か}です。",
+            "vi": "Câu hỏi hay! Hôm nay học thể 'ta' Bài 19 nhé.",
+            "atLine": 2
+          },
+          {
+            "who": "ふみ",
+            "text": "はなさん、富士山{ふじさん}に登{のぼ}ったことがありますか。",
+            "vi": "Hana đã từng leo núi Phú Sĩ bao giờ chưa?",
+            "atLine": 4
+          },
+          {
+            "who": "はな",
+            "text": "はい！去年{きょねん}登{のぼ}りました。だんだん寒{さむ}くなりましたよ。",
+            "vi": "Rồi ạ! Năm ngoái em leo, trời lạnh dần lên đấy.",
+            "atLine": 5
+          }
+        ],
+        "reveal": true
+      },
+      "accent": "badge_aha",
+      "overlay": {
+        "kind": "camera_viewfinder",
+        "label": "REC ●"
+      },
+      "sfx": [
+        {
+          "kind": "camera_shutter"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u03"
+        },
+        {
+          "kind": "pop",
+          "at_s": 11.905,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 11.905,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "kaiwa_window",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 390,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "max_visible": 2
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 8,
+      "until_cue": 11,
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "はな",
+          "text": "先生{せんせい}、「登{のぼ}りました」と「登{のぼ}った」はどう違{ちが}うんですか。",
+          "vi": "Thưa cô, 'noborimashita' với 'nobotta' khác nhau chỗ nào ạ?",
+          "sprite": "cast/hana/hana_casual/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「ました」は一{いち}回{かい}の出来事{できごと}、「た形{けい}」は中身{なかみ}の部品{ぶひん}です。",
+          "vi": "'Mashita' kể một lần cụ thể, còn thể 'ta' là mảnh ghép đa năng đấy.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+          "bubble": {
+            "word": "「ました」vs「た形{けい}」",
+            "meaning": "Một lần cụ thể vs Mảnh ghép"
+          }
+        },
+        {
+          "who": "いずみ先生",
+          "text": "それがないと経験{けいけん}も休{やす}みの予定{よてい}も上手{じょうず}に言{い}えません。",
+          "vi": "Không có nó thì chẳng kể được trải nghiệm hay cuối tuần làm gì đâu.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+          "bubble": {
+            "word": "経験{けいけん}・休日{きゅうじつ}・変化{へんか}",
+            "meaning": "3 mẫu cần dùng thể た"
+          }
+        },
+        {
+          "who": "いずみ先生",
+          "text": "まず今日{きょう}使{つか}う大切{たいせつ}な言葉{ことば}から覚{おぼ}えましょう。",
+          "vi": "Trước tiên mình nắm ngay các từ vựng cốt lõi của bài nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+          "bubble": {
+            "word": "第{だい}19課{か}の言葉{ことば}",
+            "meaning": "Xem từ vựng ngay nhé!"
+          }
+        }
+      ],
+      "accent": "badge_question",
+      "overlay": {
+        "kind": "washi_paper",
+        "opacity": 0.32
+      },
+      "sfx": [
+        {
+          "kind": "pop",
+          "at_s": 0.0,
+          "source": "auto_enrich"
+        },
+        {
+          "kind": "whoosh"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u09"
+        }
+      ],
+      "accent_at": 0.0,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 12,
+      "until_cue": 16,
+      "sprite": "izumi-vn/izumi_casual/O01_smile.png",
+      "background": "scenes/background/shrine_entrance_with_cherry_blos__ea2df22e.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "まずは、よく使{つか}う動詞{どうし}と文化{ぶんか}の言葉{ことば}を六{むっ}つ見{み}ましょう。",
+          "vi": "Đầu tiên cùng xem 6 động từ và từ văn hóa hay dùng nhất nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_smile.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "山{やま}に登{のぼ}ります。ホテルに泊{と}まります。",
+          "vi": "Leo núi là 'noborimasu'. Trọ ở khách sạn là 'tomarimasu'.",
+          "sprite": "izumi-vn/izumi_casual/O01_smile.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "掃除{そうじ}します、洗濯{せんたく}します。家事{かじ}のセットですね。",
+          "vi": "Dọn dẹp 'souji shimasu', giặt giũ 'sentaku shimasu' — bộ đôi việc nhà.",
+          "sprite": "izumi-vn/izumi_casual/O01_smile.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "練習{れんしゅう}します。そして相撲{すもう}とお茶{ちゃ}も覚{おぼ}えましょう。",
+          "vi": "Luyện tập 'renshuu shimasu'. Nhớ thêm đấu vật Sumo và trà đạo nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_smile.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "「山{やま}に」「ホテルに」、助詞{じょし}の「に」がポイントですね！",
+          "vi": "Đi với 'yama ni' và 'hoteru ni', trợ từ 'ni' là điểm chốt đấy!",
+          "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+        }
+      ],
+      "board": {
+        "title": "大切{たいせつ}な動詞{どうし}・名詞{めいし}",
+        "style": "cards",
+        "rows": [
+          {
+            "jp": "登{のぼ}ります",
+            "vi": "Leo núi, lên",
+            "icon": "⛰️",
+            "atLine": 1
+          },
+          {
+            "jp": "泊{と}まります",
+            "vi": "Trọ, ở lại",
+            "icon": "🏨",
+            "atLine": 1
+          },
+          {
+            "jp": "掃除{そうじ}します",
+            "vi": "Dọn dẹp",
+            "icon": "🧹",
+            "atLine": 2
+          },
+          {
+            "jp": "洗濯{せんたく}します",
+            "vi": "Giặt giũ",
+            "icon": "🧺",
+            "atLine": 2
+          },
+          {
+            "jp": "練習{れんしゅう}します",
+            "vi": "Luyện tập",
+            "icon": "🎯",
+            "atLine": 3
+          },
+          {
+            "jp": "相撲{すもう}・お茶{ちゃ}",
+            "vi": "Vật Sumo / Trà đạo",
+            "icon": "🍵",
+            "atLine": 3
+          }
+        ]
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 6
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u13"
+        },
+        {
+          "kind": "pop",
+          "at_s": 5.461,
+          "source": "auto_enrich",
+          "utterance_id": "u14"
+        },
+        {
+          "kind": "pop",
+          "at_s": 9.912,
+          "source": "auto_enrich",
+          "utterance_id": "u15"
+        },
+        {
+          "kind": "pop",
+          "at_s": 15.417,
+          "source": "auto_enrich",
+          "utterance_id": "u16"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "cards",
+        "font_scale": 0.88,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 737.5,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 17,
+      "until_cue": 21,
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "background": "imeji-images/minna19_street_winter.png",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "次{つぎ}は、変化{へんか}や気持{きも}ちを表{あらわ}す言葉{ことば}です。",
+          "vi": "Tiếp theo là các từ chỉ trạng thái và sự thay đổi nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+          "bubble": {
+            "word": "状態{じょうたい}・副詞{ふくし}",
+            "meaning": "Từ chỉ trạng thái & phó từ"
+          }
+        },
+        {
+          "who": "いずみ先生",
+          "text": "眠{ねむ}い、強{つよ}いと弱{よわ}い。そして体{からだ}の調子{ちょうし}ですね。",
+          "vi": "Buồn ngủ (nemui), mạnh-yếu (tsuyoi-yowai) và tình trạng (choushi).",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+          "danmaku": [
+            {
+              "word": "眠{ねむ}い",
+              "meaning": "buồn ngủ",
+              "lane": 0
+            },
+            {
+              "word": "強{つよ}い ↔ 弱{よわ}い",
+              "meaning": "mạnh ↔ yếu",
+              "lane": 1
+            }
+          ],
+          "bubble": {
+            "word": "体{からだ}の調子{ちょうし}",
+            "meaning": "Tình trạng sức khỏe"
+          }
+        },
+        {
+          "who": "はな",
+          "text": "「だんだん」「もうすぐ」。あと「一度{いちど}もあります」ですか？",
+          "vi": "'Dandan' (dần dần), 'mousugu' (sắp). Còn nói 'ichidomo arimasu' đúng không ạ?",
+          "sprite": "cast/hana/hana_casual/O01_thinking.png",
+          "danmaku": [
+            {
+              "word": "だんだん・もうすぐ",
+              "meaning": "dần dần / sắp",
+              "lane": 0
+            },
+            {
+              "word": "一度{いちど}も〜ない",
+              "meaning": "chưa một lần nào",
+              "lane": 1
+            }
+          ]
+        },
+        {
+          "who": "ふみ",
+          "text": "あぶない！「一度{いちど}も」の後{うし}ろは「ありません」と否定{ひてい}だよ！",
+          "vi": "Cẩn thận! Sau 'ichidomo' bắt buộc đi với phủ định 'arimasen' nhé!",
+          "sprite": "cast/fumi/fumi_casual/O01_happy.png",
+          "bubble": {
+            "word": "一度{いちど}も ＋ ありません",
+            "meaning": "Luôn đi với phủ định!"
+          }
+        },
+        {
+          "who": "いずみ先生",
+          "text": "ナイスフォロー！これで言葉{ことば}はばっちり、文法{ぶんぽう}へ行{い}きましょう。",
+          "vi": "Nhắc chuẩn lắm Fumi! Đủ vốn từ rồi, giờ mình sang phần ngữ pháp nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+          "bubble": {
+            "word": "言葉{ことば} OK!",
+            "meaning": "Vào ngữ pháp nhé!"
+          }
+        }
+      ],
+      "accent": "badge_exclaim",
+      "overlay": {
+        "kind": "grid_notebook",
+        "opacity": 0.32
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u18"
+        },
+        {
+          "kind": "pop",
+          "at_s": 17.296,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 17.296,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "compare",
+      "title": "て形{けい}から た形{けい}へ",
+      "left": {
+        "title": "て形{けい}（第{だい}14課{か}）",
+        "items": [
+          "書{か}[[いて]]",
+          "飲{の}[[んで]]",
+          "食{た}べ[[て]]・し[[て]]"
+        ],
+        "tone": "sky"
+      },
+      "right": {
+        "title": "た形{けい}（第{だい}19課{か}）",
+        "items": [
+          "書{か}[[いた]]",
+          "飲{の}[[んだ]]",
+          "食{た}べ[[た]]・し[[た]]"
+        ],
+        "tone": "pink"
+      },
+      "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_confident.png",
+      "cue": 22,
+      "until_cue": 24,
+      "overlay": {
+        "kind": "white_flash"
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u23"
+        },
+        {
+          "kind": "pop",
+          "at_s": 5.693,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent": "swap_arrows",
+      "accent_at": 5.693,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "side_by_side",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 594.9,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 25,
+      "until_cue": 27,
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "はな",
+          "text": "じゃあ先生{せんせい}、「行{い}きます」は「いいた」になりますか？",
+          "vi": "Vậy thưa cô, 'ikimasu' bỏ đuôi đổi thành 'iita' đúng không ạ?",
+          "sprite": "cast/hana/hana_casual/O01_thinking.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "おっと！て形{けい}は「行{い}って」でしょ？だから「行{い}った」だよ。",
+          "vi": "Ấy chết! Thể 'te' là 'itte' cơ mà, nên phải là 'itta' chứ!",
+          "sprite": "cast/fumi/fumi_casual/O01_thinking.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "その通{とお}り！例外{れいがい}の「行{い}った」と濁点{だくてん}の「飲{の}んだ」は黒板{こくばん}に書{か}きますね。",
+          "vi": "Chuẩn luôn! Ngoại lệ 'itta' và âm đục 'nonda' để cô viết thẳng lên bảng nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        }
+      ],
+      "board": {
+        "style": "chalkboard",
+        "title": "気{き}をつける た形{けい}",
+        "formula": "[[て]] → [[た]] ／ [[で]] → [[だ]]",
+        "meaning": "❌ 行{い}いた → ⭕ [[行{い}った]]",
+        "note": "飲{の}んで → 飲{の}[[んだ]]"
+      },
+      "accent": "badge_sweat",
+      "overlay": {
+        "kind": "dust_particles",
+        "opacity": 0.35
+      },
+      "sfx": [
+        {
+          "kind": "chalk"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u26"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 0.25,
+          "source": "auto_enrich",
+          "utterance_id": "u26",
+          "duration_s": 1.4
+        },
+        {
+          "kind": "pop",
+          "at_s": 5.49,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 5.49,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "chalkboard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 425.9,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 28,
+      "until_cue": 31,
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "一{ひと}つ目{め}、書{か}いては「書{か}いた」。てが「た」になります。",
+          "vi": "Thứ nhất: 'kaite' thành 'kaita'. 'Te' biến thành 'ta' nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "二{ふた}つ目{め}、飲{の}んでは「飲{の}んだ」。濁点{だくてん}を忘{わす}れないでね。",
+          "vi": "Thứ hai: 'nonde' thành 'nonda'. Đừng quên dấu ten-ten 'da' nha.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "三{みっ}つ目{め}、行{い}っては「行{い}った」。これでた形{けい}は完璧{かんぺき}です！",
+          "vi": "Thứ ba: 'itte' thành 'itta'. Vậy là nắm trọn thể 'ta' rồi đó!",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "さあ、声{こえ}に出{だ}して三秒{さんびょう}でた形{けい}に変{か}えてみましょう。",
+          "vi": "Nào, cùng đọc to đổi sang thể 'ta' trong 3 giây nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+          "bubble": {
+            "word": "た形{けい} OK!",
+            "meaning": "Luyện đổi nhanh nhé!"
+          }
+        }
+      ],
+      "ink": [
+        {
+          "type": "write",
+          "text": "1. 書く ： 書いた",
+          "x": 0.24,
+          "y": 0.2,
+          "size": 0.055,
+          "duration": 1.8,
+          "sound": true,
+          "cue": 0.0
+        },
+        {
+          "type": "write",
+          "text": "2. 飲む ： 飲んだ",
+          "x": 0.24,
+          "y": 0.37,
+          "size": 0.055,
+          "duration": 1.8,
+          "sound": true,
+          "cue": 5.755
+        },
+        {
+          "type": "write",
+          "text": "3. 行く ： 行った",
+          "x": 0.24,
+          "y": 0.54,
+          "size": 0.055,
+          "duration": 1.8,
+          "sound": true,
+          "cue": 11.382
+        }
+      ],
+      "overlay": {
+        "kind": "dust_particles",
+        "opacity": 0.35
+      },
+      "sfx": [
+        {
+          "kind": "chalk"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u29",
+          "duration_s": 1.8
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u29"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 5.755,
+          "source": "auto_enrich",
+          "utterance_id": "u30",
+          "duration_s": 1.8
+        },
+        {
+          "kind": "chalk",
+          "at_s": 11.382,
+          "source": "auto_enrich",
+          "utterance_id": "u31",
+          "duration_s": 1.8
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 32,
+      "until_cue": 40,
+      "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+      "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+      "lines": [
+        {
+          "who": "ふみ",
+          "text": "一問目{いちもんめ}。登{のぼ}ります。",
+          "vi": "Câu 1: noborimasu (leo).",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "登{のぼ}った！",
+          "vi": "Nobotta!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "二問目{にもんめ}。泊{と}まります。",
+          "vi": "Câu 2: tomarimasu (trọ).",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "泊{と}まった、ですね。",
+          "vi": "Là 'tomatta' nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "三問目{さんもんめ}。呼{よ}びます。",
+          "vi": "Câu 3: yobimasu (gọi).",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "呼{よ}んで、だから「呼{よ}んだ」です！",
+          "vi": "Là 'yonde' nên đổi thành 'yonda' ạ!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "ラスト！来{き}ます。",
+          "vi": "Câu cuối! Kimasu (đến).",
+          "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "来{き}て、なので「来{き}た」です。バッチリ！",
+          "vi": "Kite đổi thành 'kita'. Chuẩn không cần chỉnh!",
+          "sprite": "izumi-vn/izumi_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "では、この「た形{けい}」で最初{さいしょ}の疑問{ぎもん}を解決{かいけつ}しましょう！",
+          "vi": "Giờ dùng ngay thể 'ta' vừa chia để giải quyết thắc mắc đầu bài nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_happy.png"
+        }
+      ],
+      "board": {
+        "title": "た形{けい}に変{か}えよう",
+        "drills": [
+          {
+            "prompt": "登{のぼ}ります",
+            "answer": "→ 登{のぼ}った",
+            "word": "登{のぼ}ります",
+            "tail": "→ 登{のぼ}った",
+            "mode": "attach",
+            "atLine": 1
+          },
+          {
+            "prompt": "泊{と}まります",
+            "answer": "→ 泊{と}まった",
+            "word": "泊{と}まります",
+            "tail": "→ 泊{と}まった",
+            "mode": "attach",
+            "atLine": 3
+          },
+          {
+            "prompt": "呼{よ}びます",
+            "answer": "→ 呼{よ}んだ",
+            "word": "呼{よ}びます",
+            "tail": "→ 呼{よ}んだ",
+            "mode": "attach",
+            "atLine": 5
+          },
+          {
+            "prompt": "来{き}ます",
+            "answer": "→ 来{き}た",
+            "word": "来{き}ます",
+            "tail": "→ 来{き}た",
+            "mode": "attach",
+            "atLine": 7
+          }
+        ],
+        "mode": "attach"
+      },
+      "accent": "star",
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 4
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u33"
+        },
+        {
+          "kind": "pop",
+          "at_s": 4.977,
+          "source": "auto_enrich",
+          "utterance_id": "u34"
+        },
+        {
+          "kind": "pop",
+          "at_s": 12.21,
+          "source": "auto_enrich",
+          "utterance_id": "u36"
+        },
+        {
+          "kind": "pop",
+          "at_s": 20.183,
+          "source": "auto_enrich",
+          "utterance_id": "u38"
+        },
+        {
+          "kind": "pop",
+          "at_s": 28.52,
+          "source": "auto_enrich",
+          "utterance_id": "u40"
+        },
+        {
+          "kind": "pop",
+          "at_s": 32.649,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 32.649,
+      "accent_duration": 2.2,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "grid_2col",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 340.2,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "columns": 2
+      }
+    },
+    {
+      "template": "grammar",
+      "title": "Vた ことがあります",
+      "parts": [
+        {
+          "text": "Vた形{けい}",
+          "label": "Kinh nghiệm",
+          "tone": "pink"
+        },
+        {
+          "text": "こと",
+          "label": "Việc đã qua",
+          "tone": "sky"
+        },
+        {
+          "text": "があります",
+          "label": "Có",
+          "tone": "mint"
+        }
+      ],
+      "join": "+",
+      "result": {
+        "text": "登{のぼ}ったことがあります",
+        "label": "Đã từng leo (❌ 登りました)"
+      },
+      "note": "否定{ひてい}：一度{いちど}も Vた ことがありません",
+      "background": "scenes/background/japanese_train_station_platform___837bf4c0.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "cue": 41,
+      "until_cue": 45,
+      "overlay": {
+        "kind": "god_ray",
+        "opacity": 0.28
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u42"
+        },
+        {
+          "kind": "pop",
+          "at_s": 11.709,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent": "badge_sparkle",
+      "accent_at": 11.709,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "horizontal_formula",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 603.9,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "image",
+      "title": "日本{にほん}での経験{けいけん}",
+      "images": [
+        {
+          "src": "imeji-images/minna19_sumo.webp",
+          "caption": "相撲{すもう}を見{み}たことがあります"
+        },
+        {
+          "src": "imeji-images/minna19_fujisan.webp",
+          "caption": "富士山{ふじさん}に登{のぼ}ったことがあります"
+        }
+      ],
+      "background": "scenes/background/bg_park_sunny.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+      "cue": 46,
+      "until_cue": 48,
+      "overlay": {
+        "kind": "camera_viewfinder",
+        "label": "REC ●"
+      },
+      "sfx": [
+        {
+          "kind": "camera_shutter"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u47"
+        },
+        {
+          "kind": "pop",
+          "at_s": 5.87,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent": "badge_heart",
+      "accent_at": 5.87,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "compare",
+      "title": "経験{けいけん} と 過去{かこ}の出来事{できごと}",
+      "left": {
+        "title": "経験{けいけん}：[[たことがあります]]",
+        "items": [
+          "人生{じんせい}のスタンプ",
+          "時間{じかん}は言{い}わない",
+          "富士山{ふじさん}に登{のぼ}ったことがあります"
+        ],
+        "tone": "pink"
+      },
+      "right": {
+        "title": "出来事{できごと}：[[ました]]",
+        "items": [
+          "ある日{ひ}の事実{じじつ}",
+          "去年{きょねん}・きのう等{など}",
+          "二年{にねん}前{まえ}に 登{のぼ}りました"
+        ],
+        "tone": "sky"
+      },
+      "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "cue": 49,
+      "until_cue": 52,
+      "overlay": {
+        "kind": "white_flash"
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u50"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "side_by_side",
+        "font_scale": 0.88,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 716.7,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "chart",
+      "title": "何{なに}をしたことがありますか",
+      "kind": "bar",
+      "items": [
+        {
+          "label": "富士山{ふじさん}に登{のぼ}る",
+          "value": 25,
+          "tone": "sky"
+        },
+        {
+          "label": "相撲{すもう}を見{み}る",
+          "value": 20,
+          "tone": "pink"
+        },
+        {
+          "label": "温泉{おんせん}に泊{と}まる",
+          "value": 40,
+          "tone": "sun"
+        },
+        {
+          "label": "お茶{ちゃ}を習{なら}う",
+          "value": 15,
+          "tone": "mint"
+        }
+      ],
+      "highlight": 2,
+      "unit": "%",
+      "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_smile.png",
+      "cue": 53,
+      "until_cue": 55,
+      "overlay": {
+        "kind": "washi_paper",
+        "opacity": 0.32
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u54"
+        },
+        {
+          "kind": "pop",
+          "at_s": 6.154,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent": "star",
+      "accent_at": 6.154,
+      "accent_duration": 2.2,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "compare",
+      "title": "「て形{けい}」と「〜たり」",
+      "left": {
+        "title": "第{だい}16課{か}：[[て形{けい}]]",
+        "items": [
+          "順番{じゅんばん}どおり（1→2）",
+          "全部{ぜんぶ}つながる",
+          "買{か}って、帰{かえ}ります"
+        ],
+        "tone": "sky",
+        "style": "sequence"
+      },
+      "right": {
+        "title": "第{だい}19課{か}：[[〜たり]]",
+        "items": [
+          "代表{だいひょう}だけ例{れい}に出{だ}す",
+          "順番{じゅんばん}はバラバラ",
+          "見{み}たり、買{か}ったりします"
+        ],
+        "tone": "sun",
+        "style": "scatter"
+      },
+      "background": "video/broll/16x9/broll_sakura_walk.mp4",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "cue": 56,
+      "until_cue": 58,
+      "overlay": {
+        "kind": "magical_transition"
+      },
+      "sfx": [
+        {
+          "kind": "pop",
+          "at_s": 0.0,
+          "source": "auto_enrich"
+        },
+        {
+          "kind": "whoosh"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u57"
+        }
+      ],
+      "accent": "badge_question",
+      "accent_at": 0.0,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "side_by_side",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 682.4,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "grammar",
+      "title": "V1たり、V2たり します",
+      "parts": [
+        {
+          "text": "V1た+り",
+          "label": "Việc 1",
+          "tone": "pink"
+        },
+        {
+          "text": "V2た+り",
+          "label": "Việc 2",
+          "tone": "sky"
+        },
+        {
+          "text": "します",
+          "label": "Chia thì ở đây",
+          "tone": "mint"
+        }
+      ],
+      "join": "+",
+      "result": {
+        "text": "掃除{そうじ}したり、洗濯{せんたく}したりします",
+        "label": "Làm những việc như dọn dẹp, giặt giũ"
+      },
+      "note": "過去{かこ}：〜しました ／ 希望{きぼう}：〜したいです",
+      "background": "scenes/background/japanese_office_desk_workstation_f19018e5.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_confident.png",
+      "cue": 59,
+      "until_cue": 62,
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 3
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u60"
+        },
+        {
+          "kind": "pop",
+          "at_s": 11.648,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent": "badge_aha",
+      "accent_at": 11.648,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "horizontal_formula",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 583.9,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 63,
+      "until_cue": 66,
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "background": "scenes/background/snowy_japanese_neighborhood_stre__deda92c2.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "第{だい}八課{はちか}の「寒{さむ}いです」は、今{いま}そのままの状態{じょうたい}でしたよね。",
+          "vi": "Ở Bài 8, 'samui desu' chỉ tả trạng thái đứng yên ngay lúc đó thôi.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「だんだん寒{さむ}くなります」は、AからBへ変{か}わる動{うご}きを表{あらわ}します。",
+          "vi": "Còn 'dandan samuku narimasu' diễn tả quá trình chuyển dần từ ấm sang lạnh đấy.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "い形容詞{けいようし}は「く」、な形容詞{けいようし}と名詞{めいし}は「に」＋「なります」です。",
+          "vi": "Tính từ đuôi 'i' đổi sang 'ku', còn tính từ 'na' và danh từ gắn 'ni' nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "じゃあ先生{せんせい}、「暑{あつ}い」も「暑{あつ}いに なります」って言{い}えますか？",
+          "vi": "Thế thưa cô, 'atsui' có nói là 'atsui ni narimasu' được không ạ?",
+          "sprite": "cast/hana/hana_casual/O01_thinking.png"
+        }
+      ],
+      "board": {
+        "style": "chalkboard",
+        "title": "〜く ／ 〜に なります",
+        "formula": "いA：〜[[く]] なります\nなA・N：〜[[に]] なります",
+        "meaning": "Trở nên / Trở thành (từ A sang B)",
+        "note": "例外{れいがい}：いい → [[よく]] なります"
+      },
+      "overlay": {
+        "kind": "dust_particles",
+        "opacity": 0.35
+      },
+      "sfx": [
+        {
+          "kind": "chalk"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u64"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 0.25,
+          "source": "auto_enrich",
+          "utterance_id": "u64",
+          "duration_s": 1.4
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "chalkboard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 405.3,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 67,
+      "until_cue": 70,
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "だめですよ！い形容詞{けいようし}の「い」は自分{じぶん}で「く」に変身{へんしん}します。",
+          "vi": "Không được nha! Chữ 'i' ở tính từ đuôi 'i' tự biến hình thành 'ku' cơ.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "だから「暑{あつ}くなる」「寒{さむ}くなる」。な形容詞{けいようし}と名詞{めいし}は「元気{げんき}になる」です。",
+          "vi": "Nên thành 'atsuku naru', 'samuku naru'. Còn 'na-Adj' và danh từ thì gắn 'ni'.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "そして第{だい}12課{か}と同{おな}じく、「いい」だけは「よくなります」ですよ。",
+          "vi": "Và y như Bài 12 nhé, riêng chữ 'ii' phải đổi thành 'yoku narimasu' nha.",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "第{だい}19課{か}の文型{ぶんけい}が全部{ぜんぶ}そろいました。五秒{ごびょう}テストで試{ため}しましょう！",
+          "vi": "Đủ cả 3 mẫu Bài 19 rồi. Cùng thử phản xạ nhanh 5 giây thôi!",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+          "bubble": {
+            "word": "3つの文型{ぶんけい} OK!",
+            "meaning": "Luyện phản xạ 5 giây!"
+          }
+        }
+      ],
+      "ink": [
+        {
+          "type": "write",
+          "text": "1. 寒い ： 寒くなる",
+          "x": 0.24,
+          "y": 0.2,
+          "size": 0.05,
+          "duration": 1.8,
+          "sound": true,
+          "cue": 0.0
+        },
+        {
+          "type": "write",
+          "text": "2. 元気 ： 元気になる",
+          "x": 0.24,
+          "y": 0.37,
+          "size": 0.046,
+          "duration": 1.8,
+          "sound": true,
+          "cue": 6.144
+        },
+        {
+          "type": "write",
+          "text": "3. いい ： よくなる",
+          "x": 0.24,
+          "y": 0.54,
+          "size": 0.05,
+          "duration": 1.8,
+          "sound": true,
+          "cue": 13.058
+        }
+      ],
+      "accent": "badge_exclaim",
+      "overlay": {
+        "kind": "dust_particles",
+        "opacity": 0.35
+      },
+      "sfx": [
+        {
+          "kind": "chalk"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u68",
+          "duration_s": 1.8
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.0,
+          "source": "auto_enrich"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u68"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 6.144,
+          "source": "auto_enrich",
+          "utterance_id": "u69",
+          "duration_s": 1.8
+        },
+        {
+          "kind": "chalk",
+          "at_s": 13.058,
+          "source": "auto_enrich",
+          "utterance_id": "u70",
+          "duration_s": 1.8
+        }
+      ],
+      "accent_at": 0.0,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 71,
+      "until_cue": 80,
+      "sprite": "izumi-vn/izumi_casual/O01_cheer.png",
+      "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "ヒントを見{み}て、五秒{ごびょう}で文{ぶん}を作{つく}ってみましょう！",
+          "vi": "Nhìn gợi ý và đặt thành câu hoàn chỉnh trong 5 giây nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_cheer.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "一問目{いちもんめ}。北海道{ほっかいどう}、行{い}く、経験{けいけん}。",
+          "vi": "Câu 1: Hokkaido, đi, trải nghiệm.",
+          "sprite": "izumi-vn/izumi_casual/O01_cheer.png"
+        },
+        {
+          "who": "はな",
+          "text": "北海道{ほっかいどう}へ行{い}ったことがあります！",
+          "vi": "Tôi đã từng đi Hokkaido ạ!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "二問目{にもんめ}。京都{きょうと}、お寺{てら}を見{み}る、お茶{ちゃ}を飲{の}む。",
+          "vi": "Câu 2: Kyoto, ngắm chùa, uống trà.",
+          "sprite": "izumi-vn/izumi_casual/O01_cheer.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "京都{きょうと}でお寺{てら}を見{み}たり、お茶{ちゃ}を飲{の}んだりします。",
+          "vi": "Ở Kyoto tôi ngắm chùa, uống trà vân vân.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "三問目{さんもんめ}。日本語{にほんご}、上手{じょうず}、なった。",
+          "vi": "Câu 3: tiếng Nhật, giỏi, đã trở nên.",
+          "sprite": "izumi-vn/izumi_casual/O01_cheer.png"
+        },
+        {
+          "who": "はな",
+          "text": "日本語{にほんご}が上手{じょうず}になりました！",
+          "vi": "Tiếng Nhật đã giỏi lên rồi ạ!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "四問目{よんもんめ}。体{からだ}の調子{ちょうし}、いい、なった。",
+          "vi": "Câu 4: tình trạng cơ thể, tốt, đã trở nên.",
+          "sprite": "izumi-vn/izumi_casual/O01_cheer.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "体{からだ}の調子{ちょうし}がよくなりました！",
+          "vi": "Sức khỏe đã tốt lên rồi!",
+          "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "お見事{みごと}！では、いよいよ会話{かいわ}の三{みっ}つのステップです。",
+          "vi": "Quá xuất sắc! Giờ mình bước vào phần Hội thoại 3 bước nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_cheer.png"
+        }
+      ],
+      "board": {
+        "title": "5秒{ごびょう}で文{ぶん}を作{つく}ろう",
+        "drills": [
+          {
+            "prompt": "北海道{ほっかいどう}・行{い}く（経験{けいけん}）",
+            "answer": "→ 北海道{ほっかいどう}へ行{い}ったことがあります",
+            "word": "北海道{ほっかいどう}・行{い}く（経験{けいけん}）",
+            "tail": "→ 北海道{ほっかいどう}へ行{い}ったことがあります",
+            "mode": "quiz",
+            "atLine": 1,
+            "answerLine": 2
+          },
+          {
+            "prompt": "京都{きょうと}・お寺{てら}・お茶{ちゃ}",
+            "answer": "→ 京都{きょうと}でお寺{てら}を見{み}たりお茶{ちゃ}を飲{の}んだりします",
+            "word": "京都{きょうと}・お寺{てら}・お茶{ちゃ}",
+            "tail": "→ 京都{きょうと}でお寺{てら}を見{み}たりお茶{ちゃ}を飲{の}んだりします",
+            "mode": "quiz",
+            "atLine": 3,
+            "answerLine": 4
+          },
+          {
+            "prompt": "日本語{にほんご}・上手{じょうず}・なる",
+            "answer": "→ 日本語{にほんご}が上手{じょうず}になりました",
+            "word": "日本語{にほんご}・上手{じょうず}・なる",
+            "tail": "→ 日本語{にほんご}が上手{じょうず}になりました",
+            "mode": "quiz",
+            "atLine": 5,
+            "answerLine": 6
+          },
+          {
+            "prompt": "体{からだ}の調子{ちょうし}・いい・なる",
+            "answer": "→ 体{からだ}の調子{ちょうし}がよくなりました",
+            "word": "体{からだ}の調子{ちょうし}・いい・なる",
+            "tail": "→ 体{からだ}の調子{ちょうし}がよくなりました",
+            "mode": "quiz",
+            "atLine": 7,
+            "answerLine": 8
+          }
+        ],
+        "mode": "quiz"
+      },
+      "accent": "timer_ring",
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 4
+      },
+      "sfx": [
+        {
+          "kind": "ting"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u72"
+        },
+        {
+          "kind": "pop",
+          "at_s": 4.632,
+          "source": "auto_enrich",
+          "utterance_id": "u73"
+        },
+        {
+          "kind": "ting",
+          "at_s": 13.292,
+          "source": "auto_enrich",
+          "utterance_id": "u74"
+        },
+        {
+          "kind": "pop",
+          "at_s": 17.107,
+          "source": "auto_enrich",
+          "utterance_id": "u75"
+        },
+        {
+          "kind": "ting",
+          "at_s": 25.747,
+          "source": "auto_enrich",
+          "utterance_id": "u76"
+        },
+        {
+          "kind": "pop",
+          "at_s": 30.392,
+          "source": "auto_enrich",
+          "utterance_id": "u77"
+        },
+        {
+          "kind": "ting",
+          "at_s": 39.047,
+          "source": "auto_enrich",
+          "utterance_id": "u78"
+        },
+        {
+          "kind": "pop",
+          "at_s": 42.816,
+          "source": "auto_enrich",
+          "utterance_id": "u79"
+        },
+        {
+          "kind": "ting",
+          "at_s": 51.585,
+          "source": "auto_enrich",
+          "utterance_id": "u80"
+        }
+      ],
+      "accent_at": 4.582,
+      "accent_duration": 5.0,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "grid_2col",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 450.3,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "columns": 2
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 81,
+      "until_cue": 81,
+      "sprite": "izumi-vn/izumi_casual/O01_smile.png",
+      "background": "video/broll/16x9/broll_cafe_study.mp4",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "ステップ一{いち}。まずふみさんとはなさんの会話{かいわ}を通{とお}して聞{き}きましょう。",
+          "vi": "Bước 1: Trước tiên cùng nghe trọn vẹn đoạn trò chuyện giữa Fumi và Hana nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_smile.png",
+          "bubble": {
+            "word": "ステップ1：聞{き}こう",
+            "meaning": "Nghe trọn vẹn hội thoại"
+          }
+        }
+      ],
+      "overlay": {
+        "kind": "line_badge",
+        "label": "会話",
+        "color": "#D63329"
+      },
+      "sfx": [
+        {
+          "kind": "whoosh"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u82"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "dialogue",
+      "cue": 82,
+      "until_cue": 89,
+      "lines": [
+        {
+          "who": "ふみ",
+          "text": "もうすぐ冬{ふゆ}ですね。寒{さむ}くなりましたね。",
+          "vi": "Sắp vào đông rồi nhỉ. Trời trở lạnh rồi đấy.",
+          "cue": 82
+        },
+        {
+          "who": "はな",
+          "text": "そうですね。私{わたし}は冬{ふゆ}の山{やま}に登{のぼ}ったことがありません。",
+          "vi": "Vâng ạ. Em thì chưa từng leo núi vào mùa đông bao giờ.",
+          "cue": 83
+        },
+        {
+          "who": "ふみ",
+          "text": "休{やす}みの日{ひ}はよく何{なに}をしますか。",
+          "vi": "Ngày nghỉ Hana thường làm gì thế?",
+          "cue": 84
+        },
+        {
+          "who": "はな",
+          "text": "家{うち}でアニメを見{み}たり、お菓子{かし}を作{つく}ったりします。",
+          "vi": "Em ở nhà xem anime, làm bánh kẹo các kiểu ạ.",
+          "cue": 85
+        },
+        {
+          "who": "ふみ",
+          "text": "楽{たの}しそうですね。運動{うんどう}もしますか。",
+          "vi": "Nghe vui thế. Em có tập thể dục luôn không?",
+          "cue": 86
+        },
+        {
+          "who": "はな",
+          "text": "いいえ。寒{さむ}くなりましたから、あまり外{そと}へ出{で}ません。",
+          "vi": "Không ạ. Trời lạnh rồi nên em chẳng mấy khi ra ngoài.",
+          "cue": 87
+        },
+        {
+          "who": "ふみ",
+          "text": "あはは。じゃあケーキを食{た}べすぎないようにね。",
+          "vi": "Haha. Vậy coi chừng ăn bánh nhiều quá đấy nha.",
+          "cue": 88
+        },
+        {
+          "who": "はな",
+          "text": "うっ…ダイエットは、あしたから頑張{がんば}ります！",
+          "vi": "Á... chuyện ăn kiêng để... từ ngày mai em cố gắng ạ!",
+          "cue": 89
+        }
+      ],
+      "layout": "bubbles",
+      "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+      "title": "冬{ふゆ}の休{やす}みとダイエット",
+      "overlay": {
+        "kind": "bokeh_warm",
+        "opacity": 0.45
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.0,
+          "source": "auto_enrich"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u83"
+        }
+      ],
+      "accent": "audio_wave",
+      "accent_at": 0.0,
+      "accent_duration": 2.6,
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "layout_meta": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 90,
+      "until_cue": 94,
+      "sprite": "izumi-vn/izumi_casual/O01_listening.png",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "ステップ二{に}。今度{こんど}は聞{き}いた後{あと}で、声{こえ}に出{だ}してまねしましょう！",
+          "vi": "Bước 2: Giờ nghe xong từng câu rồi đọc to nhại theo ngữ điệu nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_listening.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "もうすぐ冬{ふゆ}ですね。寒{さむ}くなりましたね。",
+          "vi": "Sắp vào đông rồi nhỉ. Trời trở lạnh rồi đấy.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "冬{ふゆ}の山{やま}に登{のぼ}ったことがありません。",
+          "vi": "Tôi chưa từng leo núi vào mùa đông bao giờ.",
+          "sprite": "cast/hana/hana_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "アニメを見{み}たり、お菓子{かし}を作{つく}ったりします。",
+          "vi": "Tôi xem anime, làm bánh kẹo vân vân.",
+          "sprite": "cast/hana/hana_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "ダイエットは、あしたから頑張{がんば}ります！",
+          "vi": "Việc ăn kiêng thì từ ngày mai tôi sẽ cố gắng!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        }
+      ],
+      "board": {
+        "title": "ステップ2：まねして言{い}おう",
+        "drills": [
+          {
+            "prompt": "もうすぐ冬{ふゆ}ですね。",
+            "answer": "寒{さむ}くなりましたね。",
+            "word": "もうすぐ冬{ふゆ}ですね。",
+            "tail": "寒{さむ}くなりましたね。",
+            "mode": "attach",
+            "atLine": 1
+          },
+          {
+            "prompt": "冬{ふゆ}の山{やま}に",
+            "answer": "登{のぼ}ったことがありません。",
+            "word": "冬{ふゆ}の山{やま}に",
+            "tail": "登{のぼ}ったことがありません。",
+            "mode": "attach",
+            "atLine": 2
+          },
+          {
+            "prompt": "アニメを見{み}たり、",
+            "answer": "お菓子{かし}を作{つく}ったりします。",
+            "word": "アニメを見{み}たり、",
+            "tail": "お菓子{かし}を作{つく}ったりします。",
+            "mode": "attach",
+            "atLine": 3
+          },
+          {
+            "prompt": "ダイエットは、",
+            "answer": "あしたから頑張{がんば}ります！",
+            "word": "ダイエットは、",
+            "tail": "あしたから頑張{がんば}ります！",
+            "mode": "attach",
+            "atLine": 4
+          }
+        ],
+        "mode": "attach"
+      },
+      "accent": "mic_speak",
+      "overlay": {
+        "kind": "grid_notebook",
+        "opacity": 0.32
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u91"
+        },
+        {
+          "kind": "pop",
+          "at_s": 6.531,
+          "source": "auto_enrich",
+          "utterance_id": "u92"
+        },
+        {
+          "kind": "pop",
+          "at_s": 12.422,
+          "source": "auto_enrich",
+          "utterance_id": "u93"
+        },
+        {
+          "kind": "pop",
+          "at_s": 17.829,
+          "source": "auto_enrich",
+          "utterance_id": "u94"
+        },
+        {
+          "kind": "pop",
+          "at_s": 23.891,
+          "source": "auto_enrich",
+          "utterance_id": "u95"
+        }
+      ],
+      "accent_at": 6.481,
+      "accent_duration": 3.2,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "grid_2col",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 450.3,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "columns": 2
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 95,
+      "until_cue": 96,
+      "sprite": "izumi-vn/izumi_casual/O01_confident.png",
+      "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "リズムが上手{じょうず}ですね。最後{さいご}はステップ三{さん}です！",
+          "vi": "Nhịp nói hay lắm! Cuối cùng là Bước 3 thực chiến nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_confident.png",
+          "bubble": {
+            "word": "ステップ3：実践{じっせん}",
+            "meaning": "Bước 3: Đóng vai thực chiến!"
+          }
+        },
+        {
+          "who": "いずみ先生",
+          "text": "あなたは「はな」役{やく}で、五秒{ごびょう}でふみさんに答{こた}えてね。",
+          "vi": "Bạn hãy đóng vai Hana, nhìn gợi ý và trả lời anh Fumi trong 5 giây nha!",
+          "sprite": "izumi-vn/izumi_casual/O01_confident.png",
+          "bubble": {
+            "word": "あなたは「はな」役{やく}",
+            "meaning": "Đóng vai Hana trả lời trong 5s!"
+          }
+        }
+      ],
+      "overlay": {
+        "kind": "next_stop_hud",
+        "label": "Step 3: Roleplay",
+        "opacity": 0.96
+      },
+      "sfx": [
+        {
+          "kind": "whoosh"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u96"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 97,
+      "until_cue": 103,
+      "sprite": "izumi-vn/izumi_casual/O01_cheer.png",
+      "background": "scenes/background/bg_park_sunny.webp",
+      "lines": [
+        {
+          "who": "ふみ",
+          "text": "相撲{すもう}を見{み}たことがありますか。",
+          "vi": "Bạn đã từng xem đấu vật Sumo chưa?",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "いいえ、一度{いちど}もありません。",
+          "vi": "Chưa, tôi chưa từng xem lần nào cả.",
+          "sprite": "cast/hana/hana_casual/O01_neutral.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "日曜日{にちようび}はいつも何{なに}をしますか。",
+          "vi": "Chủ nhật bạn thường làm những gì?",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "本{ほん}を読{よ}んだり、散歩{さんぽ}したりします。",
+          "vi": "Tôi đọc sách, đi dạo vân vân ạ.",
+          "sprite": "cast/hana/hana_casual/O01_neutral.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "日本語{にほんご}、どうですか。",
+          "vi": "Tiếng Nhật của bạn dạo này sao rồi?",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "おかげさまで、少{すこ}し上手{じょうず}になりました！",
+          "vi": "Nhờ anh mà cũng khá lên một chút rồi ạ!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "三{みっ}つのステップ、大成功{だいせいこう}ですね！",
+          "vi": "Hoàn thành xuất sắc cả 3 bước hội thoại rồi đấy!",
+          "sprite": "izumi-vn/izumi_casual/O01_cheer.png"
+        }
+      ],
+      "board": {
+        "title": "ステップ3：なりきり会話{かいわ}",
+        "drills": [
+          {
+            "prompt": "相撲{すもう}・見{み}た？",
+            "answer": "→ いいえ、一度{いちど}もありません",
+            "word": "相撲{すもう}・見{み}た？",
+            "tail": "→ いいえ、一度{いちど}もありません",
+            "mode": "quiz",
+            "atLine": 0,
+            "answerLine": 1
+          },
+          {
+            "prompt": "日曜日{にちようび}・何{なに}？",
+            "answer": "→ 本{ほん}を読{よ}んだり散歩{さんぽ}したりします",
+            "word": "日曜日{にちようび}・何{なに}？",
+            "tail": "→ 本{ほん}を読{よ}んだり散歩{さんぽ}したりします",
+            "mode": "quiz",
+            "atLine": 2,
+            "answerLine": 3
+          },
+          {
+            "prompt": "日本語{にほんご}・どう？",
+            "answer": "→ おかげさまで上手{じょうず}になりました",
+            "word": "日本語{にほんご}・どう？",
+            "tail": "→ おかげさまで上手{じょうず}になりました",
+            "mode": "quiz",
+            "atLine": 4,
+            "answerLine": 5
+          }
+        ],
+        "mode": "quiz"
+      },
+      "accent": "badge_sparkle",
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 3
+      },
+      "sfx": [
+        {
+          "kind": "ting"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u98"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.05,
+          "source": "auto_enrich",
+          "utterance_id": "u98"
+        },
+        {
+          "kind": "ting",
+          "at_s": 6.641,
+          "source": "auto_enrich",
+          "utterance_id": "u99"
+        },
+        {
+          "kind": "pop",
+          "at_s": 10.473,
+          "source": "auto_enrich",
+          "utterance_id": "u100"
+        },
+        {
+          "kind": "ting",
+          "at_s": 17.689,
+          "source": "auto_enrich",
+          "utterance_id": "u101"
+        },
+        {
+          "kind": "pop",
+          "at_s": 22.069,
+          "source": "auto_enrich",
+          "utterance_id": "u102"
+        },
+        {
+          "kind": "pop",
+          "at_s": 28.539,
+          "source": "auto_enrich"
+        },
+        {
+          "kind": "ting",
+          "at_s": 28.589,
+          "source": "auto_enrich",
+          "utterance_id": "u103"
+        }
+      ],
+      "accent_at": 28.539,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "grid_2col",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 450.3,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "columns": 2
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 104,
+      "until_cue": 105,
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "最後{さいご}に三問{さんもん}のクイズで、ひっかけを見抜{みぬ}けるか試{ため}しましょう。",
+          "vi": "Cuối cùng mình thử thách 3 câu trắc nghiệm xem có vượt qua hết các bẫy không nhé!",
+          "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+          "bubble": {
+            "word": "クイズに挑戦{ちょうせん}！",
+            "meaning": "Thử thách 3 câu trắc nghiệm"
+          }
+        },
+        {
+          "who": "はな",
+          "text": "もう「ましたことがあります」には騙{だま}されませんよ！",
+          "vi": "Em thề không bị lừa bởi 'mashita koto ga arimasu' nữa đâu ạ!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png",
+          "bubble": {
+            "word": "ひっかけ注意{ちゅうい}！",
+            "meaning": "Cẩn thận bẫy Bài 19 nhé!"
+          }
+        }
+      ],
+      "overlay": {
+        "kind": "white_flash"
+      },
+      "sfx": [
+        {
+          "kind": "whoosh"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u105"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "practice",
+      "cue": 106,
+      "until_cue": 107,
+      "title": "クイズ 1/3：第{だい}19課{か}",
+      "question": "富士山{ふじさん}に（　）ことがあります。",
+      "options": [
+        "登{のぼ}りました",
+        "登{のぼ}った",
+        "登{のぼ}る",
+        "登{のぼ}って"
+      ],
+      "answer": 1,
+      "think": 5,
+      "delay": 3.9,
+      "explain": "「ことがあります」の前{まえ}はた形{けい}：「登{のぼ}った」",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "sfx": [
+        {
+          "kind": "ting"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u107"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u107"
+        },
+        {
+          "kind": "ting",
+          "at_s": 9.9,
+          "source": "auto_enrich",
+          "at_reveal": true
+        }
+      ],
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 4
+      },
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "practice",
+      "cue": 108,
+      "until_cue": 109,
+      "title": "クイズ 2/3：第{だい}19課{か}",
+      "question": "松田{まつだ}さんは休{やす}みの日{ひ}に、うちで本{ほん}を読{よ}んだり、音楽{おんがく}を（　）します。",
+      "options": [
+        "聞{き}いて",
+        "聞{き}きます",
+        "聞{き}いた",
+        "聞{き}いたり"
+      ],
+      "answer": 3,
+      "think": 5,
+      "delay": 7.1,
+      "explain": "「〜たり、〜たりします」：動詞{どうし}を二{ふた}つとも「たり」に！",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "sfx": [
+        {
+          "kind": "ting"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u109"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u109"
+        },
+        {
+          "kind": "ting",
+          "at_s": 13.1,
+          "source": "auto_enrich",
+          "at_reveal": true
+        }
+      ],
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 4
+      },
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "practice",
+      "cue": 110,
+      "until_cue": 111,
+      "title": "クイズ 3/3：第{だい}19課{か}",
+      "question": "電車{でんしゃ}の切符{きっぷ}が去年{きょねん}より（　）なりました。",
+      "options": [
+        "高{たか}い",
+        "高{たか}く",
+        "高{たか}いに",
+        "高{たか}くて"
+      ],
+      "answer": 1,
+      "think": 5,
+      "delay": 4.5,
+      "explain": "い形容詞{けいようし}＋なります：「い」を「く」に（高{たか}く）！",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+      "sfx": [
+        {
+          "kind": "ting"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u111"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u111"
+        },
+        {
+          "kind": "ting",
+          "at_s": 10.5,
+          "source": "auto_enrich",
+          "at_reveal": true
+        }
+      ],
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 4
+      },
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 112,
+      "until_cue": 115,
+      "sprite": "izumi-vn/izumi_casual/O01_smile.png",
+      "background": "scenes/background/shrine_entrance_with_cherry_blos__ea2df22e.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "ここで日本{にほん}の文化{ぶんか}とマナーを二{ふた}つ紹介{しょうかい}します。",
+          "vi": "Cô giới thiệu thêm 2 nét văn hóa gắn liền với Bài 19 nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_smile.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "一{ひと}つ目{め}は相撲{すもう}や茶道{さどう}。旅行{りょこう}でぜひ体験{たいけん}してみてくださいね。",
+          "vi": "Thứ nhất là Sumo và Trà đạo — có dịp sang Nhật nhớ trải nghiệm thử nha.",
+          "sprite": "izumi-vn/izumi_casual/O01_smile.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "二{ふた}つ目{め}。「上手{じょうず}ですね」と言{い}われたら「まだまだです」と謙遜{けんそん}します。",
+          "vi": "Thứ hai: khi được khen giỏi rồi, người Nhật hay đáp khiêm tốn 'mada mada desu'.",
+          "sprite": "izumi-vn/izumi_casual/O01_smile.png"
+        },
+        {
+          "who": "はな",
+          "text": "「おかげさまで」と合{あ}わせると、すごく素敵{すてき}な返事{へんじ}になりますね！",
+          "vi": "Ghép cùng 'okagesamade' nghe lịch sự và tinh tế quá cô nhỉ!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        }
+      ],
+      "board": {
+        "title": "日本{にほん}の伝統{でんとう}と挨拶{あいさつ}",
+        "style": "cards",
+        "rows": [
+          {
+            "jp": "相撲{すもう}・茶道{さどう}",
+            "vi": "Võ sĩ Sumo & Trà đạo Nhật",
+            "icon": "🥋",
+            "atLine": 1
+          },
+          {
+            "jp": "おかげさまで・まだまだです",
+            "vi": "Đáp khiêm nhường khi được khen",
+            "icon": "🙇",
+            "atLine": 2
+          }
+        ]
+      },
+      "accent": "badge_heart",
+      "overlay": {
+        "kind": "luminous_ribbon"
+      },
+      "sfx": [
+        {
+          "kind": "ethereal_swell"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u113"
+        },
+        {
+          "kind": "pop",
+          "at_s": 4.738,
+          "source": "auto_enrich",
+          "utterance_id": "u114"
+        },
+        {
+          "kind": "pop",
+          "at_s": 11.052,
+          "source": "auto_enrich",
+          "utterance_id": "u115"
+        }
+      ],
+      "accent_at": 11.002,
+      "accent_duration": 2.4,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "cards",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 328.6,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 116,
+      "until_cue": 122,
+      "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+      "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "最後{さいご}にあなたの番{ばん}です！二{ふた}つの質問{しつもん}に声{こえ}で答{こた}えてね。",
+          "vi": "Cuối cùng đến lượt bạn! Hãy trả lời to 2 câu hỏi sau nhé.",
+          "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+          "bubble": {
+            "word": "あなたの番{ばん}です！",
+            "meaning": "2 câu thử thách giao tiếp mở!"
+          }
+        },
+        {
+          "who": "いずみ先生",
+          "text": "一{ひと}つ目{め}。日本{にほん}で何{なに}をしたことがありますか。",
+          "vi": "Câu 1: Bạn đã từng làm gì ở Nhật (hoặc muốn làm gì)?",
+          "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+          "bubble": {
+            "word": "日本{にほん}で何{なに}をした？",
+            "meaning": "Trả lời to trong 6 giây!"
+          }
+        },
+        {
+          "who": "ふみ",
+          "text": "僕{ぼく}は北海道{ほっかいどう}でスキーをしたことがあります。最高{さいこう}でしたよ！",
+          "vi": "Tớ thì từng trượt tuyết ở Hokkaido rồi, tuyệt vời luôn đấy!",
+          "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "二{ふた}つ目{め}。休{やす}みの日{ひ}はよく何{なに}をしますか。",
+          "vi": "Câu 2: Vào ngày nghỉ bạn thường làm những gì?",
+          "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+          "bubble": {
+            "word": "休{やす}みの日{ひ}は何{なに}をする？",
+            "meaning": "Trả lời to trong 6 giây!"
+          }
+        },
+        {
+          "who": "いずみ先生",
+          "text": "今日{きょう}は経験{けいけん}、代表{だいひょう}動作{どうさ}、そして変化{へんか}の三{みっ}つをマスターしました！",
+          "vi": "Hôm nay mình đã làm chủ cả 3 mẫu: trải nghiệm, liệt kê và thay đổi rồi!",
+          "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+          "bubble": {
+            "word": "第{だい}19課{か} クリア！",
+            "meaning": "Trải nghiệm・Liệt kê・Biến đổi"
+          }
+        },
+        {
+          "who": "はな",
+          "text": "もう「登{のぼ}りましたことがあります」とは言{い}いません！",
+          "vi": "Em thề từ nay không bao giờ nói nhầm 'noborimashita koto ga arimasu' nữa ạ!",
+          "sprite": "cast/hana/hana_casual/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "コメント欄{らん}にもあなたの経験{けいけん}を書{か}いてね。また次{つぎ}の授業{じゅぎょう}で！",
+          "vi": "Hãy bình luận chia sẻ trải nghiệm của bạn nhé. Hẹn gặp lại ở bài sau!",
+          "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+          "bubble": {
+            "word": "コメントで教{おし}えてね！",
+            "meaning": "Hẹn gặp lại ở bài sau!"
+          }
+        }
+      ],
+      "accent": "confetti_burst",
+      "overlay": {
+        "kind": "bokeh_warm",
+        "opacity": 0.45
+      },
+      "sfx": [
+        {
+          "kind": "pop"
+        },
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u117"
+        },
+        {
+          "kind": "pop",
+          "at_s": 31.624,
+          "source": "auto_enrich"
+        }
+      ],
+      "accent_at": 31.624,
+      "accent_duration": 2.6,
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    }
+  ],
+  "audio_manifest": "minna-19.audio_manifest.json"
+}

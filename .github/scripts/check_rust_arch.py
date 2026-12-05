@@ -28,6 +28,7 @@ ALLOWED_INTERNAL_DEPS: dict[str, set[str]] = {
     "izumi-db": set(),
     "izumi-media": set(),
     "izumi-sync": set(),
+    "izumi-vislib": set(),
     "izumi-hub": {"izumi-db"},
     "izumi-mcp": {"izumi-db", "izumi-gate", "izumi-hub", "izumi-media"},
     "izumi-pipeline": {"izumi-db", "izumi-gate", "izumi-hub", "izumi-media", "izumi-sync"},
@@ -39,6 +40,7 @@ ALLOWED_INTERNAL_DEPS: dict[str, set[str]] = {
         "izumi-media",
         "izumi-pipeline",
         "izumi-sync",
+        "izumi-vislib",
     },
 }
 
