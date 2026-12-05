@@ -115,6 +115,28 @@
     "20_tsc_type_error": {
       "exit_code": 0,
       "codes": {}
+    },
+    "21_missing_lesson_init": {
+      "exit_code": 1,
+      "codes": {
+        "LESSON_INIT": 1
+      }
+    },
+    "22_missing_save_call": {
+      "exit_code": 1,
+      "codes": {
+        "SAVE_CALL": 1
+      }
+    },
+    "23_vislib_submodule_import": {
+      "exit_code": 0,
+      "codes": {}
+    },
+    "24_vislib_only_in_comment": {
+      "exit_code": 1,
+      "codes": {
+        "VISLIB_IMPORT": 1
+      }
     }
   }
 }

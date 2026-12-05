@@ -36,6 +36,8 @@ pub struct CallScan {
     pub scene_calls: usize,
     /// Số lời gọi dạng thuộc tính `X.custom_scene(...)`, tương đương `custom_scene_calls` của Python.
     pub custom_scene_calls: usize,
+    /// Có `import scripts.vislib[...]` hoặc `from scripts.vislib[...] import ...` (cấu trúc, `has_vislib_import`).
+    pub vislib_import: bool,
 }
 
 #[derive(Clone, PartialEq)]
@@ -78,6 +80,48 @@ fn skip_string(chars: &[char], i: usize) -> usize {
     chars.len()
 }
 
+/// Module của dòng `import`/`from` (nếu đúng cú pháp import) và vị trí cuối dòng.
+///
+/// `from` chỉ là import khi cùng dòng có `import` sau tên module, nên `yield from gen()` không bị nhầm.
+fn import_line(chars: &[char], start: usize, keyword: &str) -> Option<(Vec<String>, usize)> {
+    let end = chars[start..]
+        .iter()
+        .position(|&c| c == '\n')
+        .map_or(chars.len(), |p| start + p);
+    let line: String = chars[start..end].iter().collect();
+    let modules = if keyword == "from" {
+        let rest = line.trim_start();
+        let module = leading_dotted(rest);
+        let after = rest[module.len()..].trim_start();
+        if module.is_empty() || !after.starts_with("import") {
+            return None;
+        }
+        vec![module]
+    } else {
+        let names: Vec<String> = line
+            .split(',')
+            .map(|part| leading_dotted(part.trim_start()))
+            .filter(|name| !name.is_empty())
+            .collect();
+        if names.is_empty() {
+            return None;
+        }
+        names
+    };
+    Some((modules, end))
+}
+
+/// Tên dạng `a.b.c` ở đầu chuỗi (bỏ phần sau khoảng trắng, `as`, `(`, `#`...).
+fn leading_dotted(text: &str) -> String {
+    text.chars()
+        .take_while(|c| is_ident_char(*c) || *c == '.')
+        .collect()
+}
+
+fn is_vislib_module(module: &str) -> bool {
+    module == "scripts.vislib" || module.starts_with("scripts.vislib.")
+}
+
 /// Quét lời gọi trong mã Python. Không chạy mã; chỉ tokenizer thô.
 pub fn scan_calls(source: &str) -> CallScan {
     let chars: Vec<char> = source.chars().collect();
@@ -103,6 +147,17 @@ pub fn scan_calls(source: &str) -> CallScan {
                 i += 1;
             }
             let name: String = chars[start..i].iter().collect();
+            if (name == "from" || name == "import") && last != Last::Dot {
+                if let Some((modules, eol)) = import_line(&chars, i, &name) {
+                    if modules.iter().any(|m| is_vislib_module(m)) {
+                        scan.vislib_import = true;
+                    }
+                    // Bỏ qua phần còn lại của dòng import (tên, alias) để không đếm nhầm.
+                    i = eol;
+                    last = Last::Other;
+                    continue;
+                }
+            }
             let mut k = i;
             while k < chars.len() && chars[k].is_whitespace() {
                 k += 1;
