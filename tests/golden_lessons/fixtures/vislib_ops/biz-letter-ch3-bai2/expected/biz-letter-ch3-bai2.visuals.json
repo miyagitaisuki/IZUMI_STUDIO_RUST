@@ -1,0 +1,1474 @@
+{
+  "schema_version": 2,
+  "aspect": "16:9",
+  "scenes": [
+    {
+      "template": "vn",
+      "cue": 0,
+      "until_cue": 4,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "lines": [
+        {
+          "who": "はな",
+          "text": "先輩{せんぱい}、お客様{きゃくさま}に違{ちが}う商品{しょうひん}を送{おく}ってしまいました…。",
+          "vi": "Anh ơi, em gửi nhầm hàng cho khách rồi...",
+          "sprite": "cast/hana/hana_office/O01_thinking.png"
+        },
+        {
+          "who": "はな",
+          "text": "「システムの不具合{ふぐあい}のせいです」って書{か}けば、大丈夫{だいじょうぶ}ですよね？",
+          "vi": "Em viết \"do lỗi hệ thống\" là ổn đúng không ạ?",
+          "sprite": "cast/hana/hana_office/O01_thinking.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "それは逆効果{ぎゃくこうか}だよ。まず、自分{じぶん}たちの非{ひ}を素直{すなお}に認{みと}めないと。",
+          "vi": "Phản tác dụng đấy. Trước hết phải thẳng thắn nhận lỗi của mình.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "そうですね。今日{きょう}は第{だい}三章{さんしょう}の二{に}、「詫{わ}び状{じょう}」を勉強{べんきょう}します。",
+          "vi": "Đúng vậy. Hôm nay học Chương 3 phần 2: \"Thư xin lỗi\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_worried.png",
+          "danmaku": [
+            {
+              "word": "詫{わ}び状{じょう}",
+              "meaning": "thư xin lỗi",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "相手{あいて}の怒{いか}りを静{しず}め、信頼{しんらい}を取{と}り戻{もど}す書{か}き方{かた}を見{み}ていきましょう。",
+          "vi": "Cùng xem cách viết làm dịu cơn giận và lấy lại niềm tin của đối phương.",
+          "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_worried.png",
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 5,
+      "until_cue": 11,
+      "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "詫{わ}び状{じょう}は、トラブルが起{お}きたとき、自分{じぶん}のミスを認{みと}めて謝{あやま}る文書{ぶんしょ}です。",
+          "vi": "Thư xin lỗi là văn bản nhận lỗi và xin lỗi khi xảy ra sự cố.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "一番{いちばん}の目的{もくてき}は、相手{あいて}の怒{いか}りを静{しず}めること。誠実{せいじつ}さが何{なに}より大切{たいせつ}です。",
+          "vi": "Mục đích số một là làm dịu cơn giận. Sự chân thành quan trọng hơn hết.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "やむを得{え}ない事情{じじょう}があっても、言{い}い訳{わけ}っぽい表現{ひょうげん}はしないほうがいいね。",
+          "vi": "Dù có lý do bất khả kháng, cũng đừng viết kiểu biện minh.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "構成{こうせい}は、まず謝罪{しゃざい}の気持{きも}ちを誠実{せいじつ}に述{の}べて、次{つぎ}に今後{こんご}の改善策{かいぜんさく}や決意{けつい}です。",
+          "vi": "Bố cục: trước là lời xin lỗi chân thành, sau là biện pháp cải thiện và quyết tâm.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "原因{げんいん}が分{わ}かっていれば説明{せつめい}します。まだ調査中{ちょうさちゅう}でも、謝罪{しゃざい}だけは早急{さっきゅう}に。",
+          "vi": "Biết nguyên nhân thì giải thích. Dù còn đang điều tra, vẫn phải xin lỗi ngay.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "手紙{てがみ}を送{おく}ったあと、担当者{たんとうしゃ}が直接{ちょくせつ}訪問{ほうもん}して謝{あやま}ることも大切{たいせつ}だよ。",
+          "vi": "Gửi thư xong, người phụ trách nên đến tận nơi xin lỗi.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "書面{しょめん}と訪問{ほうもん}、両方{りょうほう}で誠意{せいい}を見{み}せるんですね！",
+          "vi": "Cả thư lẫn đến tận nơi, đều để thể hiện thành ý nhỉ!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "board": {
+        "title": "詫{わ}び状{じょう}の基本{きほん}",
+        "style": "cards",
+        "rows": [
+          {
+            "jp": "ミスを認{みと}めて謝{あやま}る文書{ぶんしょ}",
+            "vi": "nhận lỗi và xin lỗi",
+            "icon": "🙇",
+            "atLine": 0
+          },
+          {
+            "jp": "目的{もくてき}：怒{いか}りを静{しず}める",
+            "vi": "làm dịu cơn giận",
+            "icon": "🧊",
+            "atLine": 1
+          },
+          {
+            "jp": "言{い}い訳{わけ}・弁解{べんかい}はNG",
+            "vi": "không biện minh",
+            "icon": "⚠️",
+            "atLine": 2
+          },
+          {
+            "jp": "謝罪{しゃざい}＋改善策{かいぜんさく}・決意{けつい}",
+            "vi": "xin lỗi + cải thiện",
+            "icon": "📝",
+            "atLine": 3
+          },
+          {
+            "jp": "調査中{ちょうさちゅう}でも謝罪{しゃざい}は早急{さっきゅう}に",
+            "vi": "đang điều tra vẫn xin lỗi",
+            "icon": "⏱️",
+            "atLine": 4
+          },
+          {
+            "jp": "担当者{たんとうしゃ}が直接{ちょくせつ}訪問{ほうもん}",
+            "vi": "đến tận nơi xin lỗi",
+            "icon": "🚶",
+            "atLine": 5
+          }
+        ]
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 6
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u06"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.05,
+          "source": "auto_enrich",
+          "utterance_id": "u06"
+        },
+        {
+          "kind": "pop",
+          "at_s": 5.473,
+          "source": "auto_enrich",
+          "utterance_id": "u07"
+        },
+        {
+          "kind": "pop",
+          "at_s": 10.742,
+          "source": "auto_enrich",
+          "utterance_id": "u08"
+        },
+        {
+          "kind": "pop",
+          "at_s": 16.319,
+          "source": "auto_enrich",
+          "utterance_id": "u09"
+        },
+        {
+          "kind": "pop",
+          "at_s": 22.05,
+          "source": "auto_enrich",
+          "utterance_id": "u10"
+        },
+        {
+          "kind": "pop",
+          "at_s": 27.627,
+          "source": "auto_enrich",
+          "utterance_id": "u11"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "cards",
+        "font_scale": 0.88,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 737.5,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 12,
+      "until_cue": 26,
+      "background": "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "ケース一{いち}は、注文{ちゅうもん}と違{ちが}う商品{しょうひん}を納品{のうひん}してしまったときの詫{わ}び状{じょう}です。",
+          "vi": "Ví dụ 1: thư xin lỗi khi giao hàng khác với đơn đặt.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "差出人{さしだしにん}はつばさ商会{しょうかい}の西村{にしむら}課長{かちょう}、宛先{あてさき}はみなと工務店{こうむてん}の岡田様{おかださま}です。",
+          "vi": "Người gửi: ông Nishimura (Tsubasa Shōkai); người nhận: ông Okada (Minato Kōmuten).",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "件名{けんめい}は「誤納品{ごのうひん}のお詫{わ}び」。何{なに}についての謝罪{しゃざい}か、一目{ひとめ}で分{わ}かります。",
+          "vi": "Tiêu đề \"Xin lỗi về việc giao nhầm hàng\": nhìn là biết xin lỗi việc gì.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「〇月{がつ}〇日{にち}付{づけ}にてご注文{ちゅうもん}いただきました」。「付{づけ}」は、その日付{ひづけ}の、という意味{いみ}です。",
+          "vi": "\"Đơn đặt hàng đề ngày...\": \"zuke\" nghĩa là \"đề ngày\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "「付{つけ}」と書{か}いて「づけ」と読{よ}むよ。文書{ぶんしょ}を出{だ}した日{ひ}を表{あらわ}すんだ。",
+          "vi": "Viết 付 đọc \"zuke\", chỉ ngày phát hành văn bản.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png",
+          "danmaku": [
+            {
+              "word": "付{づけ}",
+              "meaning": "đề ngày",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "次{つぎ}に事実{じじつ}。「百台{ひゃくだい}のうち二十台{にじゅうだい}が、型番{かたばん}の異{こと}なる商品{しょうひん}でございました」。",
+          "vi": "Tiếp là sự việc: \"Trong 100 chiếc có 20 chiếc khác mã hàng\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「誠{まこと}に申{もう}し訳{わけ}ございません」。事実{じじつ}を書{か}いたら、すぐに謝{あやま}ります。",
+          "vi": "\"Thành thật xin lỗi\". Viết xong sự việc thì xin lỗi ngay.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "原因{げんいん}は「弊社{へいしゃ}にて調査{ちょうさ}いたしましたところ、出荷時{しゅっかじ}の確認不足{かくにんぶそく}によるもの」。",
+          "vi": "Nguyên nhân: \"Chúng tôi điều tra thì do thiếu kiểm tra khi xuất hàng\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "「システムのせい」じゃなくて、「確認不足{かくにんぶそく}」と自分{じぶん}の非{ひ}を書{か}くんですね。",
+          "vi": "Không phải \"do hệ thống\" mà ghi lỗi của mình là \"thiếu kiểm tra\" nhỉ.",
+          "sprite": "cast/hana/hana_office/O01_neutral.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "そう。詫{わ}び状{じょう}では、自分{じぶん}の会社{かいしゃ}は「弊社{へいしゃ}」と書{か}くのが基本{きほん}だよ。",
+          "vi": "Đúng. Trong thư xin lỗi, công ty mình viết là \"heisha\" là cơ bản.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "対応{たいおう}も書{か}きます。「正{ただ}しい商品{しょうひん}は、本日{ほんじつ}発送{はっそう}いたしました」。",
+          "vi": "Ghi cả cách xử lý: \"Hàng đúng đã được gửi đi hôm nay\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "決意{けつい}は「今後{こんご}は出荷前{しゅっかまえ}の確認{かくにん}を徹底{てってい}し、二度{にど}とこのような手違{てちが}いのないよう努{つと}めます」。",
+          "vi": "Quyết tâm: \"Từ nay kiểm tra kỹ trước khi xuất, không để nhầm lẫn lặp lại\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+          "danmaku": [
+            {
+              "word": "手違{てちが}い",
+              "meaning": "nhầm lẫn",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「何卒{なにとぞ}ご容赦{ようしゃ}くださいますよう、お願{ねが}い申{もう}し上{あ}げます」。「容赦{ようしゃ}」は許{ゆる}すことです。",
+          "vi": "\"Kính mong quý vị lượng thứ\". \"Yōsha\" nghĩa là tha thứ.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "最後{さいご}は「まずは取{と}り急{いそ}ぎ書面{しょめん}にてお詫{わ}び申{もう}し上{あ}げます」。",
+          "vi": "Cuối: \"Trước mắt, xin gửi lời xin lỗi bằng văn bản\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "「まずは書面{しょめん}で」には、後日{ごじつ}直接{ちょくせつ}伺{うかが}って謝{あやま}るという意味{いみ}も含{ふく}まれているんだ。",
+          "vi": "\"Trước mắt bằng văn bản\" hàm ý sau đó sẽ đến tận nơi xin lỗi.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "board": {
+        "document": {
+          "kind": "詫{わ}び状{じょう}（誤納品{ごのうひん}）",
+          "lines": [
+            {
+              "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+              "align": "right",
+              "size": "small"
+            },
+            {
+              "text": "株式会社{かぶしきがいしゃ}みなと工務店{こうむてん}　資材部{しざいぶ}　岡田{おかだ}様{さま}",
+              "id": "to"
+            },
+            {
+              "text": "株式会社{かぶしきがいしゃ}つばさ商会{しょうかい}　営業部{えいぎょうぶ}課長{かちょう}　西村{にしむら}",
+              "id": "from",
+              "align": "right"
+            },
+            {
+              "text": "誤納品{ごのうひん}のお詫{わ}び",
+              "id": "tt",
+              "size": "title"
+            },
+            {
+              "text": "拝啓{はいけい}　時下{じか}ますますご清栄{せいえい}のこととお喜{よろこ}び申{もう}し上{あ}げます。",
+              "id": "a1"
+            },
+            {
+              "text": "さて、〇月{がつ}〇日{にち}付{づけ}にてご注文{ちゅうもん}いただきました",
+              "id": "a2",
+              "indent": 1
+            },
+            {
+              "text": "「L-50」100台{だい}のうち20台{だい}が別{べつ}の型番{かたばん}でございました。",
+              "id": "a3"
+            },
+            {
+              "text": "誠{まこと}に申{もう}し訳{わけ}ございません。弊社{へいしゃ}にて調査{ちょうさ}いたしましたところ、",
+              "id": "a4"
+            },
+            {
+              "text": "出荷時{しゅっかじ}の確認不足{かくにんぶそく}によるものと判明{はんめい}いたしました。",
+              "id": "a6"
+            },
+            {
+              "text": "正{ただ}しい商品{しょうひん}は、本日{ほんじつ}発送{はっそう}いたしました。",
+              "id": "a7",
+              "indent": 1
+            },
+            {
+              "text": "今後{こんご}は出荷前{しゅっかまえ}の確認{かくにん}を徹底{てってい}し、二度{にど}とこのような",
+              "id": "a8",
+              "indent": 1
+            },
+            {
+              "text": "手違{てちが}いのないよう努{つと}めてまいります。",
+              "id": "a9"
+            },
+            {
+              "text": "何卒{なにとぞ}ご容赦{ようしゃ}くださいますよう、お願{ねが}い申{もう}し上{あ}げます。",
+              "id": "a10",
+              "indent": 1
+            },
+            {
+              "text": "まずは取{と}り急{いそ}ぎ書面{しょめん}にてお詫{わ}び申{もう}し上{あ}げます。",
+              "id": "a11"
+            },
+            {
+              "text": "敬具{けいぐ}",
+              "align": "right"
+            }
+          ],
+          "marks": [
+            {
+              "target": "tt",
+              "label": "件名{けんめい}で内容{ないよう}が分{わ}かる",
+              "atLine": 2
+            },
+            {
+              "target": "a2",
+              "label": "付{づけ}＝その日付{ひづけ}の",
+              "atLine": 3
+            },
+            {
+              "target": "a3",
+              "label": "事実{じじつ}を具体的{ぐたいてき}に",
+              "atLine": 5
+            },
+            {
+              "target": "a4",
+              "label": "すぐに謝罪{しゃざい}",
+              "atLine": 6
+            },
+            {
+              "target": "a6",
+              "label": "原因{げんいん}＝自社{じしゃ}の非{ひ}",
+              "atLine": 7
+            },
+            {
+              "target": "a7",
+              "label": "対応{たいおう}済{ず}み",
+              "atLine": 10
+            },
+            {
+              "target": "a8",
+              "label": "今後{こんご}の決意{けつい}",
+              "atLine": 11
+            },
+            {
+              "target": "a10",
+              "label": "容赦{ようしゃ}＝許{ゆる}す",
+              "atLine": 12
+            },
+            {
+              "target": "a11",
+              "label": "まずは書面{しょめん}にて",
+              "atLine": 13
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u13"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_board",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 480.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 27,
+      "until_cue": 29,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "ここで、詫{わ}び状{じょう}の流{なが}れを黒板{こくばん}にまとめます。",
+          "vi": "Cô tóm trình tự thư xin lỗi lên bảng.",
+          "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "事実{じじつ}、お詫{わ}び、原因{げんいん}、対応{たいおう}、今後{こんご}の決意{けつい}。そして最後{さいご}にもう一度{いちど}お詫{わ}びです。",
+          "vi": "Sự việc, xin lỗi, nguyên nhân, xử lý, quyết tâm. Cuối cùng xin lỗi thêm lần nữa.",
+          "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+        },
+        {
+          "who": "はな",
+          "text": "言{い}い訳{わけ}の入{はい}る場所{ばしょ}は、どこにもないですね！",
+          "vi": "Chẳng có chỗ nào cho lời biện minh cả nhỉ!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+      "ink": [
+        {
+          "type": "write",
+          "text": "事実・お詫び",
+          "x": 0.24,
+          "y": 0.2,
+          "size": 0.062,
+          "duration": 1.8,
+          "sound": true,
+          "cue": 0.4
+        },
+        {
+          "type": "write",
+          "text": "原因・対応",
+          "x": 0.24,
+          "y": 0.37,
+          "size": 0.062,
+          "duration": 1.8,
+          "sound": true,
+          "cue": 2.0
+        },
+        {
+          "type": "write",
+          "text": "決意・お詫び",
+          "x": 0.24,
+          "y": 0.54,
+          "size": 0.062,
+          "duration": 1.8,
+          "sound": true,
+          "cue": 3.6
+        }
+      ],
+      "overlay": {
+        "kind": "dust_particles",
+        "opacity": 0.35
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u28"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 0.4,
+          "source": "auto_enrich",
+          "duration_s": 1.8
+        },
+        {
+          "kind": "chalk",
+          "at_s": 2.0,
+          "source": "auto_enrich",
+          "duration_s": 1.8
+        },
+        {
+          "kind": "chalk",
+          "at_s": 3.6,
+          "source": "auto_enrich",
+          "duration_s": 1.8
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 30,
+      "until_cue": 42,
+      "background": "scenes/background/modern_japanese_company_meeting___a688a78f.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "ケース二{に}は、相手{あいて}から先{さき}に届{とど}いた手紙{てがみ}に答{こた}える詫{わ}び状{じょう}です。",
+          "vi": "Ví dụ 2: thư xin lỗi trả lời thư đối phương gửi trước.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "あさひ食品{しょくひん}の村上様{むらかみさま}から、「同{おな}じ代金{だいきん}を二回{にかい}請求{せいきゅう}された」と連絡{れんらく}がありました。",
+          "vi": "Ông Murakami (Asahi Shokuhin) báo \"bị đòi cùng một khoản tiền hai lần\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "相手{あいて}から先{さき}に文書{ぶんしょ}が届{とど}いた場合{ばあい}、頭語{とうご}は「拝復{はいふく}」、結語{けつご}は「敬具{けいぐ}」です。",
+          "vi": "Khi đối phương gửi thư trước, mở đầu \"Haifuku\", kết \"Keigu\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "「拝復{はいふく}」は、返事{へんじ}の手紙{てがみ}のための頭語{とうご}なんだ。",
+          "vi": "\"Haifuku\" là từ mở đầu dành cho thư trả lời.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「ご指摘{してき}の件{けん}、さっそく調査{ちょうさ}いたしましたところ」。すぐに対応{たいおう}した誠意{せいい}が伝{つた}わります。",
+          "vi": "\"Về điều quý vị chỉ ra, chúng tôi đã lập tức điều tra\": thể hiện thành ý.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+          "danmaku": [
+            {
+              "word": "指摘{してき}",
+              "meaning": "điều được chỉ ra",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「当方{とうほう}の入力{にゅうりょく}ミスにより、二重{にじゅう}に請求{せいきゅう}しておりました」。",
+          "vi": "\"Do lỗi nhập liệu phía chúng tôi, đã lập hóa đơn hai lần\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "ケース一{いち}は「弊社{へいしゃ}」でしたが、ここは「当方{とうほう}」なんですね。",
+          "vi": "Ví dụ 1 dùng \"heisha\", ở đây lại là \"tōhō\" nhỉ.",
+          "sprite": "cast/hana/hana_office/O01_neutral.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "「当方{とうほう}」は「こちら」「私{わたし}ども」の意味{いみ}。担当者{たんとうしゃ}のミスなら、こちらが合{あ}う場合{ばあい}もあるよ。",
+          "vi": "\"Tōhō\" là \"phía chúng tôi\". Lỗi của người phụ trách thì từ này có khi hợp hơn.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「訂正{ていせい}した請求書{せいきゅうしょ}を同封{どうふう}いたしましたので、ご査収{さしゅう}ください」。対応{たいおう}も忘{わす}れずに。",
+          "vi": "\"Gửi kèm hóa đơn đã đính chính, mong quý vị kiểm nhận\": nhớ ghi xử lý.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+          "danmaku": [
+            {
+              "word": "査収{さしゅう}",
+              "meaning": "kiểm tra rồi nhận",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「今後{こんご}はチェック体制{たいせい}を強化{きょうか}いたします」。具体的{ぐたいてき}な改善策{かいぜんさく}で、信頼{しんらい}が戻{もど}ります。",
+          "vi": "\"Từ nay sẽ tăng cường khâu kiểm tra\": biện pháp cụ thể lấy lại niềm tin.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「ご迷惑{めいわく}をおかけしましたこと、重{かさ}ねて深{ふか}くお詫{わ}び申{もう}し上{あ}げます」。",
+          "vi": "\"Một lần nữa, thành thật xin lỗi vì đã gây phiền hà\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "「重{かさ}ねて」で、最後{さいご}にもう一度{いちど}謝{あやま}るんだね。",
+          "vi": "Dùng \"kasanete\" để xin lỗi thêm một lần ở cuối.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "はな",
+          "text": "拝復{はいふく}、調査{ちょうさ}、原因{げんいん}、対応{たいおう}、改善策{かいぜんさく}、お詫{わ}び。全部{ぜんぶ}そろっています！",
+          "vi": "Haifuku, điều tra, nguyên nhân, xử lý, cải thiện, xin lỗi — đủ cả!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "board": {
+        "document": {
+          "kind": "詫{わ}び状{じょう}（返信{へんしん}：二重{にじゅう}請求{せいきゅう}）",
+          "lines": [
+            {
+              "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+              "align": "right",
+              "size": "small"
+            },
+            {
+              "text": "株式会社{かぶしきがいしゃ}あさひ食品{しょくひん}　総務部{そうむぶ}　村上{むらかみ}様{さま}",
+              "id": "to2"
+            },
+            {
+              "text": "株式会社{かぶしきがいしゃ}つばさ商会{しょうかい}　経理課{けいりか}　小林{こばやし}",
+              "id": "from2",
+              "align": "right"
+            },
+            {
+              "text": "二重{にじゅう}請求{せいきゅう}のお詫{わ}び",
+              "id": "tt2",
+              "size": "title"
+            },
+            {
+              "text": "拝復{はいふく}　貴社{きしゃ}ますますご清栄{せいえい}のこととお喜{よろこ}び申{もう}し上{あ}げます。",
+              "id": "c1"
+            },
+            {
+              "text": "さて、ご指摘{してき}の件{けん}、さっそく調査{ちょうさ}いたしましたところ、",
+              "id": "c2",
+              "indent": 1
+            },
+            {
+              "text": "当方{とうほう}の入力{にゅうりょく}ミスにより、二重{にじゅう}に請求{せいきゅう}しておりました。",
+              "id": "c3"
+            },
+            {
+              "text": "大変{たいへん}申{もう}し訳{わけ}ございません。",
+              "id": "c4"
+            },
+            {
+              "text": "訂正{ていせい}した請求書{せいきゅうしょ}を同封{どうふう}いたしましたので、ご査収{さしゅう}ください。",
+              "id": "c5",
+              "indent": 1
+            },
+            {
+              "text": "今後{こんご}はチェック体制{たいせい}を強化{きょうか}いたします。",
+              "id": "c6",
+              "indent": 1
+            },
+            {
+              "text": "ご迷惑{めいわく}をおかけしましたこと、重{かさ}ねて深{ふか}くお詫{わ}び申{もう}し上{あ}げます。",
+              "id": "c7"
+            },
+            {
+              "text": "敬具{けいぐ}",
+              "align": "right"
+            }
+          ],
+          "marks": [
+            {
+              "target": "c1",
+              "label": "拝復{はいふく}＝返事{へんじ}の頭語{とうご}",
+              "atLine": 2
+            },
+            {
+              "target": "c2",
+              "label": "さっそく＝すぐ対応{たいおう}",
+              "atLine": 4
+            },
+            {
+              "target": "c3",
+              "label": "当方{とうほう}＝こちら",
+              "atLine": 5
+            },
+            {
+              "target": "c5",
+              "label": "訂正{ていせい}・同封{どうふう}",
+              "atLine": 8
+            },
+            {
+              "target": "c6",
+              "label": "具体的{ぐたいてき}な改善策{かいぜんさく}",
+              "atLine": 9
+            },
+            {
+              "target": "c7",
+              "label": "重{かさ}ねてお詫{わ}び",
+              "atLine": 10
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u31"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_board",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 480.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 43,
+      "until_cue": 46,
+      "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "作成{さくせい}のポイントは二{ふた}つです。",
+          "vi": "Có 2 điểm khi soạn.",
+          "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "一{ひと}つ目{め}。原因{げんいん}が分{わ}からなくても、迷惑{めいわく}をかけたことはすぐに謝{あやま}り、対応{たいおう}します。",
+          "vi": "Một: dù chưa rõ nguyên nhân, vẫn xin lỗi và xử lý ngay.",
+          "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "不明{ふめい}なときは「調査中{ちょうさちゅう}」と書{か}いて、理解{りかい}を求{もと}めます。",
+          "vi": "Chưa rõ thì ghi \"đang điều tra\" và mong đối phương thông cảm.",
+          "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "二{ふた}つ目{め}。完全{かんぜん}にこちらの失敗{しっぱい}なら、事実{じじつ}を述{の}べて丁寧{ていねい}に謝{あやま}ります。",
+          "vi": "Hai: nếu hoàn toàn là lỗi bên mình, nêu sự việc và xin lỗi lịch sự.",
+          "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+      "board": {
+        "title": "作成{さくせい}のポイント",
+        "style": "cards",
+        "rows": [
+          {
+            "jp": "原因{げんいん}不明{ふめい}でもすぐ謝罪{しゃざい}",
+            "vi": "chưa rõ vẫn xin lỗi ngay",
+            "icon": "⏱️",
+            "atLine": 1
+          },
+          {
+            "jp": "不明{ふめい}なら「調査中{ちょうさちゅう}」",
+            "vi": "chưa rõ: “đang điều tra”",
+            "icon": "🔍",
+            "atLine": 2
+          },
+          {
+            "jp": "自社{じしゃ}の失敗{しっぱい}は事実{じじつ}＋謝罪{しゃざい}",
+            "vi": "lỗi mình: sự việc + xin lỗi",
+            "icon": "🙇",
+            "atLine": 3
+          },
+          {
+            "jp": "言{い}い訳{わけ}はしない",
+            "vi": "không biện minh",
+            "icon": "🚫",
+            "atLine": 3
+          }
+        ]
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 4
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u44"
+        },
+        {
+          "kind": "pop",
+          "at_s": 2.55,
+          "source": "auto_enrich",
+          "utterance_id": "u45"
+        },
+        {
+          "kind": "pop",
+          "at_s": 8.588,
+          "source": "auto_enrich",
+          "utterance_id": "u46"
+        },
+        {
+          "kind": "pop",
+          "at_s": 12.78,
+          "source": "auto_enrich",
+          "utterance_id": "u47"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "cards",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 566.1,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "compare",
+      "title": "お詫{わ}びのバリエーション",
+      "left": {
+        "title": "基本{きほん}",
+        "items": [
+          "誠{まこと}に申{もう}し訳{わけ}ございません",
+          "このような手違{てちが}いのないよう",
+          "まずは書面{しょめん}にてお詫{わ}び申{もう}し上{あ}げます"
+        ],
+        "tone": "sky"
+      },
+      "right": {
+        "title": "言{い}い換{か}え",
+        "items": [
+          "お詫{わ}びの言葉{ことば}もございません",
+          "このような不手際{ふてぎわ}のないよう",
+          "お詫{わ}びかたがたご挨拶{あいさつ}に伺{うかが}います"
+        ],
+        "tone": "mint"
+      },
+      "cue": 47,
+      "until_cue": 51,
+      "lineSprites": [
+        "izumi-vn/izumi_teacher/O01_explaining.png",
+        "izumi-vn/izumi_teacher/O01_explaining.png",
+        "izumi-vn/izumi_teacher/O01_explaining.png",
+        "izumi-vn/izumi_teacher/O01_explaining.png",
+        "cast/fumi/fumi_office/O01_neutral.png"
+      ],
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u48"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u48"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "side_by_side",
+        "font_scale": 0.78,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 719.7,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 52,
+      "until_cue": 54,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "敬語{けいご}の練習{れんしゅう}です。授受表現{じゅじゅひょうげん}で、誰{だれ}が何{なに}をするのか確認{かくにん}しましょう。",
+          "vi": "Luyện kính ngữ: với cách nói cho–nhận, ai làm gì?",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「ご注文{ちゅうもん}いただきました」。注文{ちゅうもん}したのは相手{あいて}です。",
+          "vi": "\"Go-chūmon itadakimashita\": người đặt hàng là đối phương.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「ご容赦{ようしゃ}くださいますよう」。許{ゆる}すのも相手{あいて}ですね。",
+          "vi": "\"Go-yōsha kudasaimasu yō\": người tha thứ cũng là đối phương.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "board": {
+        "title": "授受表現{じゅじゅひょうげん}：誰{だれ}がする？",
+        "style": "cards",
+        "rows": [
+          {
+            "jp": "ご注文{ちゅうもん}いただきました",
+            "vi": "người đặt hàng: đối phương",
+            "icon": "👉",
+            "atLine": 1
+          },
+          {
+            "jp": "ご容赦{ようしゃ}くださいますよう",
+            "vi": "người tha thứ: đối phương",
+            "icon": "👉",
+            "atLine": 2
+          }
+        ]
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 2
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u53"
+        },
+        {
+          "kind": "pop",
+          "at_s": 5.165,
+          "source": "auto_enrich",
+          "utterance_id": "u54"
+        },
+        {
+          "kind": "pop",
+          "at_s": 9.357,
+          "source": "auto_enrich",
+          "utterance_id": "u55"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "cards",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 341.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 55,
+      "until_cue": 60,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "では問題{もんだい}。「ご査収{さしゅう}ください」。確認{かくにん}して受{う}け取{と}るのは誰{だれ}？",
+          "vi": "Câu hỏi: \"Go-sashū kudasai\" — ai kiểm tra rồi nhận?",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "相手{あいて}です！請求書{せいきゅうしょ}を受{う}け取{と}るのは、あさひ食品{しょくひん}ですから。",
+          "vi": "Là đối phương! Người nhận hóa đơn là Asahi Shokuhin.",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "正解{せいかい}！次{つぎ}。「ご挨拶{あいさつ}に伺{うかが}いたく存{ぞん}じます」。伺{うかが}うのは誰{だれ}？",
+          "vi": "Đúng! Tiếp: \"Go-aisatsu ni ukagaitaku zonjimasu\" — ai đến?",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "自分{じぶん}だよ。「伺{うかが}う」は「行{い}く」の謙譲語{けんじょうご}だからね。",
+          "vi": "Là mình. \"Ukagau\" là khiêm nhường ngữ của \"iku\".",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "最後{さいご}。「ご指摘{してき}いただいた件{けん}」。指摘{してき}したのは？",
+          "vi": "Câu cuối: \"Go-shiteki itadaita ken\" — ai chỉ ra?",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "相手{あいて}の村上様{むらかみさま}です！",
+          "vi": "Là ông Murakami bên kia ạ!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "board": {
+        "title": "クイズ：誰{だれ}がする？",
+        "drills": [
+          {
+            "prompt": "ご査収{さしゅう}ください",
+            "answer": "受{う}け取{と}る人{ひと}：相手{あいて}",
+            "word": "ご査収{さしゅう}ください",
+            "tail": "受{う}け取{と}る人{ひと}：相手{あいて}",
+            "mode": "quiz",
+            "atLine": 1
+          },
+          {
+            "prompt": "ご挨拶{あいさつ}に伺{うかが}いたく",
+            "answer": "伺{うかが}う人{ひと}：自分{じぶん}",
+            "word": "ご挨拶{あいさつ}に伺{うかが}いたく",
+            "tail": "伺{うかが}う人{ひと}：自分{じぶん}",
+            "mode": "quiz",
+            "atLine": 3
+          },
+          {
+            "prompt": "ご指摘{してき}いただいた件{けん}",
+            "answer": "指摘{してき}した人{ひと}：相手{あいて}",
+            "word": "ご指摘{してき}いただいた件{けん}",
+            "tail": "指摘{してき}した人{ひと}：相手{あいて}",
+            "mode": "quiz",
+            "atLine": 5
+          }
+        ],
+        "mode": "quiz"
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 3
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u56"
+        },
+        {
+          "kind": "pop",
+          "at_s": 4.704,
+          "source": "auto_enrich",
+          "utterance_id": "u57"
+        },
+        {
+          "kind": "ting",
+          "at_s": 9.204,
+          "source": "auto_enrich",
+          "utterance_id": "u58"
+        },
+        {
+          "kind": "pop",
+          "at_s": 13.704,
+          "source": "auto_enrich",
+          "utterance_id": "u59"
+        },
+        {
+          "kind": "ting",
+          "at_s": 17.742,
+          "source": "auto_enrich",
+          "utterance_id": "u60"
+        },
+        {
+          "kind": "pop",
+          "at_s": 21.627,
+          "source": "auto_enrich",
+          "utterance_id": "u61"
+        },
+        {
+          "kind": "ting",
+          "at_s": 23.512,
+          "source": "auto_enrich",
+          "utterance_id": "u62"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "grid_2col",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 395.2,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "columns": 2
+      }
+    },
+    {
+      "template": "practice",
+      "cue": 61,
+      "until_cue": 63,
+      "title": "Trắc nghiệm",
+      "question": "納品が遅れた原因が、まだ分かりません。どう書きますか？",
+      "options": [
+        "原因が分かってから、お詫びの手紙を出す",
+        "原因は現在調査中でございますが、まずはお詫び申し上げます",
+        "原因が不明なので、こちらに責任はございません"
+      ],
+      "answer": 1,
+      "think": 5,
+      "delay": 1,
+      "explain": "原因が不明でも、迷惑をかけたことはすぐに謝り、「調査中」と伝えます。",
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 3
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u62"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u62"
+        },
+        {
+          "kind": "ting",
+          "at_s": 7.0,
+          "source": "auto_enrich",
+          "at_reveal": true
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 64,
+      "until_cue": 65,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "二問目{にもんめ}。「もう二度{にど}としません」を詫{わ}び状{じょう}らしく言{い}うと？",
+          "vi": "Câu 2: \"Sẽ không bao giờ làm nữa\" nói kiểu thư xin lỗi?",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "答{こた}えは「二度{にど}とこのような不手際{ふてぎわ}のないよう、万全{ばんぜん}を尽{つ}くします」です。",
+          "vi": "Đáp án: \"Chúng tôi sẽ dốc toàn lực để sơ suất này không lặp lại\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "board": {
+        "title": "応用練習{おうようれんしゅう}②",
+        "drills": [
+          {
+            "prompt": "もう二度{にど}としません",
+            "answer": "二度{にど}とこのような不手際{ふてぎわ}のないよう万全{ばんぜん}を尽{つ}くします",
+            "word": "もう二度{にど}としません",
+            "tail": "二度{にど}とこのような不手際{ふてぎわ}のないよう万全{ばんぜん}を尽{つ}くします",
+            "mode": "quiz",
+            "atLine": 1
+          }
+        ],
+        "mode": "quiz"
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 1
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u65"
+        },
+        {
+          "kind": "pop",
+          "at_s": 4.55,
+          "source": "auto_enrich",
+          "utterance_id": "u66"
+        },
+        {
+          "kind": "ting",
+          "at_s": 10.127,
+          "source": "auto_enrich",
+          "utterance_id": "u67"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "grid_2col",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 288.2,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "columns": 2
+      }
+    },
+    {
+      "template": "practice",
+      "cue": 66,
+      "until_cue": 68,
+      "title": "Trắc nghiệm",
+      "question": "配送会社のミスで、届くのが遅れました。正しいのはどれ？",
+      "options": [
+        "配送会社のミスですので、そちらにお問い合わせください",
+        "配送会社が遅れたため、仕方ありませんでした",
+        "弊社の手配が不十分で、誠に申し訳ございません"
+      ],
+      "answer": 2,
+      "think": 5,
+      "delay": 1,
+      "explain": "お客様から見れば、どこのミスでもこちらの責任です。他社のせいにしません。",
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 3
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u67"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u67"
+        },
+        {
+          "kind": "ting",
+          "at_s": 7.0,
+          "source": "auto_enrich",
+          "at_reveal": true
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 69,
+      "until_cue": 70,
+      "background": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "今日{きょう}のまとめです。詫{わ}び状{じょう}は、言{い}い訳{わけ}をせず、素直{すなお}に謝{あやま}ることが一番{いちばん}です。",
+          "vi": "Tóm tắt: thư xin lỗi quan trọng nhất là không biện minh, thẳng thắn xin lỗi.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "事実{じじつ}、お詫{わ}び、原因{げんいん}、対応{たいおう}、決意{けつい}。返事{へんじ}なら「拝復{はいふく}」。そして、素早{すばや}く出{だ}すことです。",
+          "vi": "Sự việc, xin lỗi, nguyên nhân, xử lý, quyết tâm; trả lời: \"Haifuku\"; gửi sớm.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "board": {
+        "title": "今日{きょう}のまとめ",
+        "style": "cards",
+        "rows": [
+          {
+            "jp": "言{い}い訳{わけ}せず素直{すなお}に謝{あやま}る",
+            "vi": "không biện minh",
+            "icon": "🙇",
+            "atLine": 0
+          },
+          {
+            "jp": "事実{じじつ}→お詫{わ}び→原因{げんいん}→対応{たいおう}→決意{けつい}",
+            "vi": "trình tự 5 bước",
+            "icon": "📝",
+            "atLine": 1
+          },
+          {
+            "jp": "返事{へんじ}なら「拝復{はいふく}」",
+            "vi": "thư trả lời: Haifuku",
+            "icon": "✉️",
+            "atLine": 1
+          },
+          {
+            "jp": "素早{すばや}く出{だ}す",
+            "vi": "gửi thật sớm",
+            "icon": "⏱️",
+            "atLine": 1
+          }
+        ]
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 4
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u70"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.05,
+          "source": "auto_enrich",
+          "utterance_id": "u70"
+        },
+        {
+          "kind": "pop",
+          "at_s": 5.781,
+          "source": "auto_enrich",
+          "utterance_id": "u71"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "cards",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 566.1,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 71,
+      "until_cue": 73,
+      "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+      "lines": [
+        {
+          "who": "ふみ",
+          "text": "はなさん、さっきのお詫{わ}び、どう書{か}き直{なお}す？",
+          "vi": "Hana, lời xin lỗi lúc nãy em sửa lại thế nào?",
+          "sprite": "cast/fumi/fumi_office/O01_thinking.png"
+        },
+        {
+          "who": "はな",
+          "text": "「弊社{へいしゃ}の確認不足{かくにんぶそく}により、誠{まこと}に申{もう}し訳{わけ}ございません」。システムのせいにはしません！",
+          "vi": "\"Do chúng tôi thiếu kiểm tra, thành thật xin lỗi\". Không đổ cho hệ thống nữa!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "次回{じかい}は第{だい}三章{さんしょう}の三{さん}、「通知{つうち}・案内状{あんないじょう}」です。お楽{たの}しみに！",
+          "vi": "Bài sau: Chương 3 phần 3, \"Thông báo và thư mời\". Hẹn gặp lại!",
+          "sprite": "izumi-vn/izumi_teacher/O01_clap.png",
+          "danmaku": [
+            {
+              "word": "案内状{あんないじょう}",
+              "meaning": "thư mời",
+              "lane": 0
+            }
+          ]
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_clap.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u72"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    }
+  ]
+}

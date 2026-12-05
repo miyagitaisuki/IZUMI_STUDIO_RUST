@@ -1,0 +1,256 @@
+{
+  "lesson_id": "biz-letter-ch3-bai4",
+  "level": "N2",
+  "profile": "business_email",
+  "aspect": "16:9",
+  "style_recipe": "default",
+  "scenes": [
+    {
+      "scene_id": "s01_hook_dekimasen",
+      "background": "BG.OFFICE",
+      "main_component": "vn",
+      "overlay": [
+        "danmaku:回答",
+        "sfx:whoosh"
+      ],
+      "anchor": "u01..u05",
+      "cue_start": 0,
+      "cue_end": 4,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "「できません」の一言{ひとこと}？"
+      ],
+      "notes": "Khách đòi giảm 15%, Hana muốn trả lời cụt."
+    },
+    {
+      "scene_id": "s02_what_is_kaito_cards",
+      "background": "BG.SEMINAR",
+      "main_component": "cards",
+      "overlay": [
+        "progress_pill",
+        "sfx:pop"
+      ],
+      "anchor": "u06..u12",
+      "cue_start": 5,
+      "cue_end": 11,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "回答{かいとう}の文書{ぶんしょ}とは",
+        "承諾{しょうだく}・断{ことわ}り・譲歩{じょうほ}"
+      ],
+      "notes": "6 thẻ: trả lời, 3 loại, chấp thuận rõ ràng, từ chối uyển chuyển, cảm ơn, nhượng bộ."
+    },
+    {
+      "scene_id": "s03_case1_price_reply_doc",
+      "background": "BG.MEETING",
+      "main_component": "doc",
+      "overlay": [
+        "danmaku:貴信",
+        "danmaku:高騰",
+        "marks_highlight",
+        "sfx:pop"
+      ],
+      "anchor": "u13..u27",
+      "cue_start": 12,
+      "cue_end": 26,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "拝復{はいふく}・貴信{きしん}",
+        "いたしかねます・しかしながら"
+      ],
+      "notes": "Ví dụ 1 tự soạn: やまびこ家具 石井 → くすのきホーム 中島様, từ chối giảm 15%, đề xuất 5%."
+    },
+    {
+      "scene_id": "s04_refusal_flow_chalk",
+      "background": "BG.CLASS",
+      "main_component": "vn",
+      "overlay": [
+        "dust_particles",
+        "sfx:chalk"
+      ],
+      "anchor": "u28..u30",
+      "cue_start": 27,
+      "cue_end": 29,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "感謝{かんしゃ}・努力{どりょく}",
+        "お詫{わ}び・断{ことわ}り・理由{りゆう}",
+        "代{か}わりの案{あん}"
+      ],
+      "notes": "Phấn: trình tự thư từ chối."
+    },
+    {
+      "scene_id": "s05_case2_order_accept_doc",
+      "background": "BG.WORKSPACE",
+      "main_component": "doc",
+      "overlay": [
+        "danmaku:用命",
+        "danmaku:備考",
+        "marks_highlight",
+        "sfx:pop"
+      ],
+      "anchor": "u31..u43",
+      "cue_start": 30,
+      "cue_end": 42,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "確{たし}かに承{うけたまわ}りました",
+        "支払{しはら}いは備考{びこう}に"
+      ],
+      "notes": "Ví dụ 2 tự soạn: やまびこ家具 → あおいインテリア 吉川様, nhận đơn sofa S-2 ×30."
+    },
+    {
+      "scene_id": "s06_points_cards",
+      "background": "BG.LOUNGE",
+      "main_component": "cards",
+      "overlay": [
+        "progress_pill",
+        "sfx:pop"
+      ],
+      "anchor": "u44..u47",
+      "cue_start": 43,
+      "cue_end": 46,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "作成{さくせい}のポイント"
+      ],
+      "notes": "Từ chối áy náy; chấp thuận nhanh, không kẻ cả; hiệu lực pháp lý; thanh toán ở ghi chú."
+    },
+    {
+      "scene_id": "s07_variation_compare",
+      "background": "BG.CLASS",
+      "main_component": "compare",
+      "overlay": [
+        "sfx:whoosh",
+        "before_after"
+      ],
+      "anchor": "u48..u52",
+      "cue_start": 47,
+      "cue_end": 51,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "回答{かいとう}のバリエーション"
+      ],
+      "notes": "3 cặp câu hồi đáp ↔ thay thế."
+    },
+    {
+      "scene_id": "s08_juju_cards",
+      "background": "BG.CLASS",
+      "main_component": "cards",
+      "overlay": [
+        "progress_pill",
+        "sfx:pop"
+      ],
+      "anchor": "u53..u55",
+      "cue_start": 52,
+      "cue_end": 54,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "授受表現{じゅじゅひょうげん}：誰{だれ}がする？"
+      ],
+      "notes": "検討させていただきました / ご理解いただき."
+    },
+    {
+      "scene_id": "s09_juju_quiz_drills",
+      "background": "BG.CLASS",
+      "main_component": "drills",
+      "overlay": [
+        "countdown",
+        "sfx:ting"
+      ],
+      "anchor": "u56..u61",
+      "cue_start": 55,
+      "cue_end": 60,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "クイズ：誰{だれ}がする？"
+      ],
+      "notes": "値引きをさせていただきたい / ご注文いただきました / ご了承いただけますよう."
+    },
+    {
+      "scene_id": "s10_apply_q1_practice",
+      "background": "BG.CLASS",
+      "main_component": "practice",
+      "overlay": [
+        "countdown",
+        "sfx:ting"
+      ],
+      "anchor": "u62..u64",
+      "cue_start": 61,
+      "cue_end": 63,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "取材{しゅざい}を断{ことわ}る：書{か}き出{だ}し"
+      ],
+      "notes": "Mở đầu bằng lời cảm ơn."
+    },
+    {
+      "scene_id": "s11_apply_q2_drills",
+      "background": "BG.CLASS",
+      "main_component": "drills",
+      "overlay": [
+        "countdown",
+        "sfx:ting"
+      ],
+      "anchor": "u65..u66",
+      "cue_start": 64,
+      "cue_end": 65,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "その日{ひ}は無理{むり}です"
+      ],
+      "notes": "Đổi sang 先約があり、お受けいたしかねます."
+    },
+    {
+      "scene_id": "s12_apply_q3_practice",
+      "background": "BG.CLASS",
+      "main_component": "practice",
+      "overlay": [
+        "countdown",
+        "sfx:ting"
+      ],
+      "anchor": "u67..u69",
+      "cue_start": 66,
+      "cue_end": 68,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "関係{かんけい}を大切{たいせつ}にする一文{いちぶん}"
+      ],
+      "notes": "またの機会がございましたら."
+    },
+    {
+      "scene_id": "s13_summary_cards",
+      "background": "BG.OFFICE2",
+      "main_component": "cards",
+      "overlay": [
+        "progress_pill",
+        "sfx:pop"
+      ],
+      "anchor": "u70..u71",
+      "cue_start": 69,
+      "cue_end": 70,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "今日{きょう}のまとめ"
+      ],
+      "notes": "4 thẻ tổng kết."
+    },
+    {
+      "scene_id": "s14_rewrite_and_next",
+      "background": "BG.DESK",
+      "main_component": "vn",
+      "overlay": [
+        "danmaku:督促状",
+        "sfx:whoosh"
+      ],
+      "anchor": "u72..u74",
+      "cue_start": 71,
+      "cue_end": 73,
+      "outfit": "izumi_teacher",
+      "text_lines": [
+        "次回{じかい}：請求状{せいきゅうじょう}・督促状{とくそくじょう}"
+      ],
+      "notes": "Hana viết lại câu từ chối; hẹn bài 請求状・督促状."
+    }
+  ]
+}

@@ -1,0 +1,1466 @@
+{
+  "schema_version": 2,
+  "aspect": "16:9",
+  "scenes": [
+    {
+      "template": "vn",
+      "cue": 0,
+      "until_cue": 4,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "みなさん、こんにちは！今日{きょう}から第{だい}三章{さんしょう}、社外{しゃがい}に出{だ}す文書{ぶんしょ}を勉強{べんきょう}します。",
+          "vi": "Xin chào! Từ hôm nay ta vào Chương 3: văn bản gửi ra ngoài công ty.",
+          "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+        },
+        {
+          "who": "はな",
+          "text": "先輩{せんぱい}、取引先{とりひきさき}に「カタログを送{おく}ってください」って書{か}いてもいいですか？",
+          "vi": "Anh ơi, em viết cho đối tác \"Hãy gửi catalog cho tôi\" được không ạ?",
+          "sprite": "cast/hana/hana_office/O01_thinking.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "うーん、それだと命令{めいれい}みたいに聞{き}こえるよ。相手{あいて}は頼{たの}まれる側{がわ}だからね。",
+          "vi": "Ừm, như vậy nghe như ra lệnh đấy. Đối phương là người được nhờ mà.",
+          "sprite": "cast/fumi/fumi_office/O01_thinking.png"
+        },
+        {
+          "who": "はな",
+          "text": "えっ、丁寧{ていねい}に頼{たの}んだつもりだったのに…！",
+          "vi": "Ơ, em tưởng thế là nhờ lịch sự rồi chứ...!",
+          "sprite": "cast/hana/hana_office/O01_surprised.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "今日{きょう}は、相手{あいて}が気持{きも}ちよく引{ひ}き受{う}けてくれる「依頼状{いらいじょう}」の書{か}き方{かた}です。",
+          "vi": "Hôm nay học cách viết \"công văn đề nghị\" để đối phương vui lòng nhận lời.",
+          "sprite": "izumi-vn/izumi_teacher/O01_worried.png",
+          "danmaku": [
+            {
+              "word": "依頼状{いらいじょう}",
+              "meaning": "công văn đề nghị",
+              "lane": 0
+            }
+          ]
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_worried.png",
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 5,
+      "until_cue": 11,
+      "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "依頼状{いらいじょう}は、相手{あいて}に何{なに}かをお願{ねが}いしたいときに書{か}く文書{ぶんしょ}です。",
+          "vi": "Công văn đề nghị là văn bản viết khi muốn nhờ đối phương làm việc gì đó.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "新{あたら}しい取引{とりひき}の申{もう}し込{こ}み、見積{みつ}もりや資料{しりょう}の送付{そうふ}、講演{こうえん}の依頼{いらい}などです。",
+          "vi": "Ví dụ: đề nghị giao dịch mới, xin gửi báo giá hay tài liệu, mời diễn giả...",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "大切{たいせつ}なのは、一方的{いっぽうてき}に要求{ようきゅう}する書{か}き方{かた}にしないことです。",
+          "vi": "Điều quan trọng là không viết theo kiểu đơn phương đòi hỏi.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "相手{あいて}は、引{ひ}き受{う}けるかどうか考{かんが}える時間{じかん}が必要{ひつよう}だよね。",
+          "vi": "Đối phương cần thời gian để cân nhắc có nhận lời hay không nhỉ.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "そうです。返事{へんじ}の期限{きげん}は、相手{あいて}の状況{じょうきょう}を考{かんが}えて、ゆとりを持{も}って決{き}めます。",
+          "vi": "Đúng vậy. Hạn trả lời phải đặt rộng rãi, có tính đến hoàn cảnh đối phương.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "そして、引{ひ}き受{う}けてもらったら、必{かなら}ずお礼{れい}の気持{きも}ちを伝{つた}えましょう。",
+          "vi": "Và khi được nhận lời, nhất định phải gửi lời cảm ơn.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "はな",
+          "text": "頼{たの}みっぱなしはダメなんですね！",
+          "vi": "Nhờ xong rồi bỏ đó là không được nhỉ!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "board": {
+        "title": "依頼状{いらいじょう}の基本{きほん}",
+        "style": "cards",
+        "rows": [
+          {
+            "jp": "お願{ねが}いするための文書{ぶんしょ}",
+            "vi": "văn bản để nhờ việc",
+            "icon": "🙏",
+            "atLine": 0
+          },
+          {
+            "jp": "取引{とりひき}・見積{みつ}もり・講演{こうえん}など",
+            "vi": "giao dịch, báo giá, diễn giả…",
+            "icon": "📦",
+            "atLine": 1
+          },
+          {
+            "jp": "一方的{いっぽうてき}な要求{ようきゅう}はNG",
+            "vi": "không đơn phương đòi hỏi",
+            "icon": "⚠️",
+            "atLine": 2
+          },
+          {
+            "jp": "期限{きげん}はゆとりを持{も}って",
+            "vi": "hạn trả lời rộng rãi",
+            "icon": "⏳",
+            "atLine": 4
+          },
+          {
+            "jp": "引{ひ}き受{う}けてもらったらお礼{れい}",
+            "vi": "được nhận lời thì cảm ơn",
+            "icon": "💐",
+            "atLine": 5
+          }
+        ]
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 5
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u06"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.05,
+          "source": "auto_enrich",
+          "utterance_id": "u06"
+        },
+        {
+          "kind": "pop",
+          "at_s": 4.704,
+          "source": "auto_enrich",
+          "utterance_id": "u07"
+        },
+        {
+          "kind": "pop",
+          "at_s": 10.127,
+          "source": "auto_enrich",
+          "utterance_id": "u08"
+        },
+        {
+          "kind": "pop",
+          "at_s": 18.973,
+          "source": "auto_enrich",
+          "utterance_id": "u10"
+        },
+        {
+          "kind": "pop",
+          "at_s": 24.704,
+          "source": "auto_enrich",
+          "utterance_id": "u11"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "cards",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 678.6,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 12,
+      "until_cue": 26,
+      "background": "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "では、ケース一{いち}。事務用{じむよう}チェアの見積書{みつもりしょ}をお願{ねが}いする依頼状{いらいじょう}です。",
+          "vi": "Ví dụ 1: công văn đề nghị gửi báo giá ghế văn phòng.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "差出人{さしだしにん}はみどり精機{せいき}の佐野{さの}さん、宛先{あてさき}は北斗{ほくと}オフィスの高田様{たかださま}です。",
+          "vi": "Người gửi là anh Sano (Midori Seiki), người nhận là ông Takada (Hokuto Office).",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "頭語{とうご}は「拝啓{はいけい}」、結語{けつご}は「敬具{けいぐ}」。お願{ねが}いの文書{ぶんしょ}なので、丁寧{ていねい}な組{く}み合{あ}わせです。",
+          "vi": "Mở đầu \"Haikei\", kết \"Keigu\". Thư nhờ vả nên dùng cặp trang trọng.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "「前略{ぜんりゃく}」と「草々{そうそう}」は省略{しょうりゃく}の意味{いみ}だから、依頼状{いらいじょう}には使{つか}わないよ。",
+          "vi": "\"Zenryaku\" và \"Sōsō\" mang nghĩa lược bớt, nên không dùng cho thư nhờ vả.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png",
+          "danmaku": [
+            {
+              "word": "前略{ぜんりゃく}・草々{そうそう}",
+              "meaning": "lược bớt nghi thức",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "次{つぎ}は「時下{じか}」。「この頃{ごろ}」という意味{いみ}で、季節{きせつ}に関係{かんけい}なく使{つか}えます。",
+          "vi": "Tiếp là \"Jika\": nghĩa \"dạo này\", dùng được bất kể mùa nào.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "季節{きせつ}のあいさつを考{かんが}えなくていいから、便利{べんり}ですね！",
+          "vi": "Không phải nghĩ lời chào theo mùa, tiện quá!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "本文{ほんぶん}は行{ぎょう}を変{か}えて、一字{いちじ}下{さ}げて「さて」から始{はじ}めるのが一般的{いっぱんてき}です。",
+          "vi": "Thân thư xuống dòng, lùi một chữ và thường bắt đầu bằng \"Sate\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「つきましては、下記{かき}の条件{じょうけん}にてお見積{みつ}もりをご送付{そうふ}くださいますよう…」。",
+          "vi": "\"Vì vậy, kính mong quý công ty gửi báo giá theo các điều kiện dưới đây...\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "「送{おく}ってください」が「ご送付{そうふ}くださいますようお願{ねが}い申{もう}し上{あ}げます」になるんだ。",
+          "vi": "\"Okutte kudasai\" trở thành \"go-sōfu kudasaimasu yō onegai mōshiagemasu\".",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "急{いそ}ぐ場合{ばあい}は、「〇月{がつ}〇日{にち}までに」と日付{ひづけ}を書{か}くほうがいいです。",
+          "vi": "Nếu gấp thì nên ghi rõ ngày: \"trước ngày ... tháng ...\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "ただし、「ご多忙中{たぼうちゅう}恐縮{きょうしゅく}ではございますが」と、ひと言{こと}添{そ}えます。",
+          "vi": "Nhưng nhớ thêm câu \"Biết quý vị bận rộn, thật ngại quá nhưng...\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+          "danmaku": [
+            {
+              "word": "恐縮{きょうしゅく}",
+              "meaning": "áy náy, ngại",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "はな",
+          "text": "期限{きげん}を書{か}くときも、クッション言葉{ことば}が大事{だいじ}なんですね。",
+          "vi": "Kể cả khi ghi hạn, câu đệm cũng quan trọng nhỉ.",
+          "sprite": "cast/hana/hana_office/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "最後{さいご}に、「記{き}」の下{した}に品名{ひんめい}や数量{すうりょう}などの条件{じょうけん}を箇条書{かじょうが}きにします。",
+          "vi": "Cuối cùng, dưới chữ \"Ki\" liệt kê các điều kiện như tên hàng, số lượng.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "箇条書{かじょうが}きは、「以上{いじょう}」で締{し}めるのを忘{わす}れないでね。",
+          "vi": "Đừng quên kết phần liệt kê bằng chữ \"Ijō\" nhé.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "見積{みつ}もりの依頼{いらい}では、内容{ないよう}や条件{じょうけん}をできるだけ詳{くわ}しく書{か}くのがポイントです。",
+          "vi": "Khi xin báo giá, mấu chốt là ghi nội dung, điều kiện càng chi tiết càng tốt.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "board": {
+        "document": {
+          "kind": "依頼状{いらいじょう}（見積書{みつもりしょ}送付{そうふ}の依頼{いらい}）",
+          "lines": [
+            {
+              "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+              "align": "right",
+              "size": "small"
+            },
+            {
+              "text": "株式会社{かぶしきがいしゃ}北斗{ほくと}オフィス　営業部{えいぎょうぶ}　高田{たかだ}様{さま}",
+              "id": "to"
+            },
+            {
+              "text": "株式会社{かぶしきがいしゃ}みどり精機{せいき}　購買部{こうばいぶ}　佐野{さの}",
+              "id": "from",
+              "align": "right"
+            },
+            {
+              "text": "見積書{みつもりしょ}送付{そうふ}のお願{ねが}い",
+              "size": "title"
+            },
+            {
+              "text": "拝啓{はいけい}　時下{じか}ますますご清栄{せいえい}のこととお喜{よろこ}び申{もう}し上{あ}げます。",
+              "id": "h1"
+            },
+            {
+              "text": "さて、弊社{へいしゃ}の事務用{じむよう}チェア更新{こうしん}にあたり、",
+              "id": "s1",
+              "indent": 1
+            },
+            {
+              "text": "つきましては、下記{かき}の条件{じょうけん}にてお見積{みつ}もりを",
+              "id": "s2"
+            },
+            {
+              "text": "ご送付{そうふ}くださいますようお願{ねが}い申{もう}し上{あ}げます。",
+              "id": "s2b"
+            },
+            {
+              "text": "ご多忙中{たぼうちゅう}恐縮{きょうしゅく}ではございますが、",
+              "id": "s3",
+              "indent": 1
+            },
+            {
+              "text": "〇月{がつ}〇日{にち}までにお送{おく}りいただければ幸{さいわ}いです。",
+              "id": "s3b"
+            },
+            {
+              "text": "敬具{けいぐ}",
+              "align": "right"
+            },
+            {
+              "text": "記{き}",
+              "id": "ki",
+              "align": "center"
+            },
+            {
+              "text": "品名{ひんめい}：事務用{じむよう}チェア「AX-20」　数量{すうりょう}：120脚{きゃく}",
+              "id": "i1"
+            },
+            {
+              "text": "納期{のうき}：〇月{がつ}〇日{にち}　納品場所{のうひんばしょ}：弊社{へいしゃ}本社{ほんしゃ}",
+              "id": "i2"
+            },
+            {
+              "text": "以上{いじょう}",
+              "id": "end",
+              "align": "right"
+            }
+          ],
+          "marks": [
+            {
+              "target": "to",
+              "label": "宛名{あてな}は「様{さま}」",
+              "atLine": 1
+            },
+            {
+              "target": "h1",
+              "label": "拝啓{はいけい}・時下{じか}（季節{きせつ}不問{ふもん}）",
+              "atLine": 2
+            },
+            {
+              "target": "s1",
+              "label": "「さて」で本文{ほんぶん}へ",
+              "atLine": 6
+            },
+            {
+              "target": "s2b",
+              "label": "ご送付{そうふ}くださいますよう",
+              "atLine": 8
+            },
+            {
+              "target": "s3b",
+              "label": "〇日{にち}までに＝急{いそ}ぎ",
+              "atLine": 9
+            },
+            {
+              "target": "s3",
+              "label": "クッション言葉{ことば}",
+              "atLine": 10
+            },
+            {
+              "target": "ki",
+              "label": "記{き}〜以上{いじょう}に条件{じょうけん}",
+              "atLine": 12
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u13"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_board",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 480.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 27,
+      "until_cue": 29,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "ここで、依頼状{いらいじょう}の型{かた}を黒板{こくばん}にまとめましょう。",
+          "vi": "Giờ cô tóm khung công văn đề nghị lên bảng nhé.",
+          "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "拝啓{はいけい}、あいさつ、「さて」と用件{ようけん}、お願{ねが}い、敬具{けいぐ}。最後{さいご}に記{き}と以上{いじょう}です。",
+          "vi": "Haikei, lời chào, \"sate\" và nội dung, lời nhờ, Keigu. Cuối cùng là \"Ki\" và \"Ijō\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+        },
+        {
+          "who": "はな",
+          "text": "型{かた}を覚{おぼ}えれば、どんな依頼状{いらいじょう}でも書{か}けそうです！",
+          "vi": "Nhớ khung này thì thư nhờ vả nào em cũng viết được!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+      "ink": [
+        {
+          "type": "write",
+          "text": "拝啓・あいさつ",
+          "x": 0.24,
+          "y": 0.2,
+          "size": 0.062,
+          "duration": 1.8,
+          "sound": true,
+          "cue": 0.4
+        },
+        {
+          "type": "write",
+          "text": "さて・用件・お願い",
+          "x": 0.24,
+          "y": 0.37,
+          "size": 0.062,
+          "duration": 1.8,
+          "sound": true,
+          "cue": 2.2
+        },
+        {
+          "type": "write",
+          "text": "敬具・記・以上",
+          "x": 0.24,
+          "y": 0.54,
+          "size": 0.062,
+          "duration": 1.8,
+          "sound": true,
+          "cue": 4.0
+        }
+      ],
+      "overlay": {
+        "kind": "dust_particles",
+        "opacity": 0.35
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u28"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 0.4,
+          "source": "auto_enrich",
+          "duration_s": 1.8
+        },
+        {
+          "kind": "chalk",
+          "at_s": 2.2,
+          "source": "auto_enrich",
+          "duration_s": 1.8
+        },
+        {
+          "kind": "chalk",
+          "at_s": 4.0,
+          "source": "auto_enrich",
+          "duration_s": 1.8
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 30,
+      "until_cue": 42,
+      "background": "scenes/background/japanese_corporate_reception_lob__15d3f439.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "ケース二{に}は、取引先{とりひきさき}のお店{みせ}に、試食会{ししょくかい}への協力{きょうりょく}をお願{ねが}いする依頼状{いらいじょう}です。",
+          "vi": "Ví dụ 2: thư nhờ cửa hàng đối tác hợp tác tổ chức buổi dùng thử.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "差出人{さしだしにん}はひかりフーズの森{もり}さん、宛先{あてさき}はまるいちストアの長谷川様{はせがわさま}です。",
+          "vi": "Người gửi: chị Mori (Hikari Foods); người nhận: ông Hasegawa (Maruichi Store).",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「平素{へいそ}は格別{かくべつ}のお引{ひ}き立{た}てを賜{たまわ}り」。いつもの感謝{かんしゃ}を伝{つた}える決{き}まり文句{もんく}です。",
+          "vi": "\"Heiso wa kakubetsu no o-hikitate o tamawari\": câu cố định cảm ơn sự ủng hộ.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "「平素{へいそ}」は「いつも」、「誠{まこと}に」は「本当{ほんとう}に」の改{あらた}まった言{い}い方{かた}だよ。",
+          "vi": "\"Heiso\" là \"itsumo\", \"makoto ni\" là \"hontō ni\" nói trang trọng.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png",
+          "danmaku": [
+            {
+              "word": "誠{まこと}に",
+              "meaning": "thật sự (trang trọng)",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "業務{ぎょうむ}ではなく相手{あいて}に手間{てま}をかけるお願{ねが}いなので、より丁寧{ていねい}に書{か}きます。",
+          "vi": "Vì nhờ việc ngoài nghiệp vụ, làm phiền đối phương, nên phải viết lịch sự hơn.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「貴店{きてん}にて試食会{ししょくかい}を開催{かいさい}させていただきたく」。自分{じぶん}がすることは謙譲語{けんじょうご}です。",
+          "vi": "\"Xin phép tổ chức buổi dùng thử tại quý cửa hàng\": việc mình làm thì khiêm nhường.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "お店{みせ}なら、「貴社{きしゃ}」じゃなくて「貴店{きてん}」なんですね。",
+          "vi": "Với cửa hàng thì không phải \"kisha\" mà là \"kiten\" nhỉ.",
+          "sprite": "cast/hana/hana_office/O01_neutral.png",
+          "danmaku": [
+            {
+              "word": "貴店{きてん}",
+              "meaning": "quý cửa hàng",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「お差{さ}し支{つか}えのない日程{にってい}を」。相手{あいて}にとって都合{つごう}の悪{わる}くない範囲{はんい}で、という意味{いみ}です。",
+          "vi": "\"Lịch nào không gây trở ngại\": nghĩa là trong phạm vi tiện cho đối phương.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「同封{どうふう}の用紙{ようし}にご記入{きにゅう}の上{うえ}」。返信用{へんしんよう}の用紙{ようし}や封筒{ふうとう}を一緒{いっしょ}に入{い}れておきます。",
+          "vi": "\"Điền vào giấy gửi kèm\": gửi sẵn mẫu và phong bì trả lời.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "切手{きって}を貼{は}った返信用{へんしんよう}封筒{ふうとう}を入{い}れるのも、相手{あいて}への配慮{はいりょ}だね。",
+          "vi": "Gửi kèm phong bì trả lời đã dán tem cũng là sự chu đáo với đối phương.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「勝手{かって}ながら〇日{にち}までにご返送{へんそう}いただけますでしょうか」。期限{きげん}をお願{ねが}いする言{い}い方{かた}です。",
+          "vi": "\"Xin phép đặt hạn, quý vị gửi lại trước ngày... được không?\": cách nhờ kèm hạn.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "最後{さいご}の「重{かさ}ねて」は、二{ふた}つのことを頼{たの}むときや、繰{く}り返{かえ}してお願{ねが}いするときに使{つか}います。",
+          "vi": "Chữ \"kasanete\" cuối thư dùng khi nhờ hai việc hoặc nhắc lại lời nhờ.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "ここでは「試食会{ししょくかい}」と「返送{へんそう}の期限{きげん}」、二{ふた}つのお願{ねが}いですね！",
+          "vi": "Ở đây là hai lời nhờ: buổi dùng thử và hạn gửi lại!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "board": {
+        "document": {
+          "kind": "依頼状{いらいじょう}（協力{きょうりょく}の依頼{いらい}）",
+          "lines": [
+            {
+              "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+              "align": "right",
+              "size": "small"
+            },
+            {
+              "text": "株式会社{かぶしきがいしゃ}まるいちストア　店舗運営部{てんぽうんえいぶ}　長谷川{はせがわ}様{さま}",
+              "id": "to2"
+            },
+            {
+              "text": "株式会社{かぶしきがいしゃ}ひかりフーズ　商品開発課{しょうひんかいはつか}　森{もり}",
+              "id": "from2",
+              "align": "right"
+            },
+            {
+              "text": "試食会{ししょくかい}開催{かいさい}へのご協力{きょうりょく}のお願{ねが}い",
+              "size": "title"
+            },
+            {
+              "text": "拝啓{はいけい}　貴店{きてん}ますますご繁盛{はんじょう}のこととお喜{よろこ}び申{もう}し上{あ}げます。",
+              "id": "b1"
+            },
+            {
+              "text": "平素{へいそ}は格別{かくべつ}のお引{ひ}き立{た}てを賜{たまわ}り、誠{まこと}にありがとうございます。",
+              "id": "b2"
+            },
+            {
+              "text": "さて、弊社{へいしゃ}では来月{らいげつ}、新{しん}ドレッシングを発売{はつばい}いたします。",
+              "id": "b3",
+              "indent": 1
+            },
+            {
+              "text": "つきましては、貴店{きてん}にて試食会{ししょくかい}を開催{かいさい}させていただきたく、",
+              "id": "b4"
+            },
+            {
+              "text": "ご協力{きょうりょく}を賜{たまわ}りますようお願{ねが}い申{もう}し上{あ}げます。",
+              "id": "b5"
+            },
+            {
+              "text": "お差{さ}し支{つか}えのない日程{にってい}を、同封{どうふう}の用紙{ようし}にご記入{きにゅう}の上、",
+              "id": "b6",
+              "indent": 1
+            },
+            {
+              "text": "勝手{かって}ながら〇月{がつ}〇日{にち}までにご返送{へんそう}いただけますでしょうか。",
+              "id": "b7"
+            },
+            {
+              "text": "重{かさ}ねてお願{ねが}い申{もう}し上{あ}げます。",
+              "id": "b8",
+              "indent": 1
+            },
+            {
+              "text": "敬具{けいぐ}",
+              "align": "right"
+            }
+          ],
+          "marks": [
+            {
+              "target": "to2",
+              "label": "宛名{あてな}・差出人{さしだしにん}",
+              "atLine": 1
+            },
+            {
+              "target": "b2",
+              "label": "平素{へいそ}＝いつも",
+              "atLine": 2
+            },
+            {
+              "target": "b4",
+              "label": "させていただきたく",
+              "atLine": 5
+            },
+            {
+              "target": "b6",
+              "label": "差{さ}し支{つか}えない範囲{はんい}・同封{どうふう}",
+              "atLine": 7
+            },
+            {
+              "target": "b7",
+              "label": "勝手{かって}ながら＋期限{きげん}",
+              "atLine": 10
+            },
+            {
+              "target": "b8",
+              "label": "重{かさ}ねて＝2つのお願{ねが}い",
+              "atLine": 11
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u31"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_board",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 480.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 43,
+      "until_cue": 46,
+      "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "ここで、作成{さくせい}のポイントを三{みっ}つにまとめます。",
+          "vi": "Giờ tóm lại 3 điểm khi soạn.",
+          "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "一{ひと}つ目{め}、見積{みつ}もりの依頼{いらい}は、内容{ないよう}と条件{じょうけん}を詳{くわ}しく書{か}くこと。",
+          "vi": "Một: xin báo giá thì ghi nội dung và điều kiện thật chi tiết.",
+          "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "二{ふた}つ目{め}、協力{きょうりょく}をお願{ねが}いするときは、目的{もくてき}をはっきり書{か}くこと。",
+          "vi": "Hai: khi nhờ hợp tác, ghi rõ mục đích.",
+          "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "三{みっ}つ目{め}、返信用{へんしんよう}封筒{ふうとう}を同封{どうふう}するなどの配慮{はいりょ}と、引{ひ}き受{う}けてもらった後{あと}のお礼状{れいじょう}です。",
+          "vi": "Ba: chu đáo như gửi kèm phong bì trả lời, và gửi thư cảm ơn khi được nhận lời.",
+          "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+      "board": {
+        "title": "作成{さくせい}のポイント",
+        "style": "cards",
+        "rows": [
+          {
+            "jp": "内容{ないよう}・条件{じょうけん}は詳{くわ}しく",
+            "vi": "ghi rõ nội dung, điều kiện",
+            "icon": "📋",
+            "atLine": 1
+          },
+          {
+            "jp": "協力{きょうりょく}依頼{いらい}は目的{もくてき}を明確{めいかく}に",
+            "vi": "nêu rõ mục đích",
+            "icon": "🎯",
+            "atLine": 2
+          },
+          {
+            "jp": "返信用{へんしんよう}封筒{ふうとう}を同封{どうふう}",
+            "vi": "gửi kèm phong bì trả lời",
+            "icon": "✉️",
+            "atLine": 3
+          },
+          {
+            "jp": "引{ひ}き受{う}けてもらったらお礼状{れいじょう}",
+            "vi": "nhận lời rồi thì cảm ơn",
+            "icon": "💐",
+            "atLine": 3
+          }
+        ]
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 4
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u44"
+        },
+        {
+          "kind": "pop",
+          "at_s": 3.781,
+          "source": "auto_enrich",
+          "utterance_id": "u45"
+        },
+        {
+          "kind": "pop",
+          "at_s": 8.435,
+          "source": "auto_enrich",
+          "utterance_id": "u46"
+        },
+        {
+          "kind": "pop",
+          "at_s": 13.243,
+          "source": "auto_enrich",
+          "utterance_id": "u47"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "cards",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 566.1,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "compare",
+      "title": "依頼{いらい}のバリエーション",
+      "left": {
+        "title": "基本{きほん}",
+        "items": [
+          "ご多忙中{たぼうちゅう}恐縮{きょうしゅく}ですが",
+          "〇日{にち}までにお送{おく}りいただければ幸{さいわ}いです",
+          "何卒{なにとぞ}よろしくお願{ねが}い申{もう}し上{あ}げます"
+        ],
+        "tone": "sky"
+      },
+      "right": {
+        "title": "言{い}い換{か}え",
+        "items": [
+          "ご多忙{たぼう}のところ恐{おそ}れ入{い}りますが",
+          "できるだけ早{はや}くご回答{かいとう}いただけますか",
+          "ご検討{けんとう}のほどお願{ねが}いいたします"
+        ],
+        "tone": "mint"
+      },
+      "cue": 47,
+      "until_cue": 51,
+      "lineSprites": [
+        "izumi-vn/izumi_teacher/O01_explaining.png",
+        "izumi-vn/izumi_teacher/O01_explaining.png",
+        "izumi-vn/izumi_teacher/O01_explaining.png",
+        "izumi-vn/izumi_teacher/O01_explaining.png",
+        "cast/fumi/fumi_office/O01_neutral.png"
+      ],
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u48"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u48"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "side_by_side",
+        "font_scale": 0.78,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 719.7,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 52,
+      "until_cue": 54,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "次{つぎ}は敬語{けいご}の練習{れんしゅう}です。授受表現{じゅじゅひょうげん}で、誰{だれ}が何{なに}をするのか考{かんが}えましょう。",
+          "vi": "Tiếp theo luyện kính ngữ: với cách nói cho–nhận, ai làm gì?",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "例{たと}えば「資料{しりょう}をお送{おく}りいただく」。送{おく}るのは相手{あいて}です。",
+          "vi": "Ví dụ \"o-okuri itadaku\": người gửi là đối phương.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「資料{しりょう}を送{おく}らせていただく」なら、送{おく}るのは自分{じぶん}ですね。",
+          "vi": "Còn \"okurasete itadaku\" thì người gửi là mình.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "board": {
+        "title": "授受表現{じゅじゅひょうげん}：誰{だれ}がする？",
+        "style": "cards",
+        "rows": [
+          {
+            "jp": "資料{しりょう}をお送{おく}りいただく",
+            "vi": "người gửi: đối phương",
+            "icon": "👉",
+            "atLine": 1
+          },
+          {
+            "jp": "ご送付{そうふ}くださる",
+            "vi": "người gửi: đối phương",
+            "icon": "👉",
+            "atLine": 1
+          },
+          {
+            "jp": "資料{しりょう}を送{おく}らせていただく",
+            "vi": "người gửi: mình",
+            "icon": "🙋",
+            "atLine": 2
+          },
+          {
+            "jp": "開催{かいさい}させていただく",
+            "vi": "người tổ chức: mình",
+            "icon": "🙋",
+            "atLine": 2
+          }
+        ]
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 4
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u53"
+        },
+        {
+          "kind": "pop",
+          "at_s": 5.319,
+          "source": "auto_enrich",
+          "utterance_id": "u54"
+        },
+        {
+          "kind": "pop",
+          "at_s": 9.665,
+          "source": "auto_enrich",
+          "utterance_id": "u55"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "cards",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 566.1,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 55,
+      "until_cue": 60,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "では問題{もんだい}。「ご送付{そうふ}くださいますよう」。送付{そうふ}するのは誰{だれ}？",
+          "vi": "Câu hỏi: \"go-sōfu kudasaimasu yō\" — ai là người gửi?",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "相手{あいて}です！「くださる」は、相手{あいて}がしてくれることだから！",
+          "vi": "Là đối phương! Vì \"kudasaru\" là việc người ta làm cho mình!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "正解{せいかい}！次{つぎ}。「試食会{ししょくかい}を開催{かいさい}させていただきたく」。開催{かいさい}するのは誰{だれ}？",
+          "vi": "Đúng! Tiếp: \"kaisai sasete itadakitaku\" — ai tổ chức?",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "自分{じぶん}、つまりひかりフーズだね。「させていただく」は自分{じぶん}の行為{こうい}だよ。",
+          "vi": "Là mình, tức Hikari Foods. \"Sasete itadaku\" là hành động của mình.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "最後{さいご}。「ご返送{へんそう}いただけますでしょうか」。返送{へんそう}するのは？",
+          "vi": "Câu cuối: \"go-hensō itadakemasu deshō ka\" — ai gửi lại?",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "はな",
+          "text": "相手{あいて}のお店{みせ}です！",
+          "vi": "Là cửa hàng đối tác ạ!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "board": {
+        "title": "クイズ：誰{だれ}がする？",
+        "drills": [
+          {
+            "prompt": "ご送付{そうふ}くださいますよう",
+            "answer": "送{おく}る人{ひと}：相手{あいて}",
+            "word": "ご送付{そうふ}くださいますよう",
+            "tail": "送{おく}る人{ひと}：相手{あいて}",
+            "mode": "quiz",
+            "atLine": 1
+          },
+          {
+            "prompt": "開催{かいさい}させていただきたく",
+            "answer": "開催{かいさい}する人{ひと}：自分{じぶん}",
+            "word": "開催{かいさい}させていただきたく",
+            "tail": "開催{かいさい}する人{ひと}：自分{じぶん}",
+            "mode": "quiz",
+            "atLine": 3
+          },
+          {
+            "prompt": "ご返送{へんそう}いただけますか",
+            "answer": "返送{へんそう}する人{ひと}：相手{あいて}",
+            "word": "ご返送{へんそう}いただけますか",
+            "tail": "返送{へんそう}する人{ひと}：相手{あいて}",
+            "mode": "quiz",
+            "atLine": 5
+          }
+        ],
+        "mode": "quiz"
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 3
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u56"
+        },
+        {
+          "kind": "pop",
+          "at_s": 4.704,
+          "source": "auto_enrich",
+          "utterance_id": "u57"
+        },
+        {
+          "kind": "ting",
+          "at_s": 9.358,
+          "source": "auto_enrich",
+          "utterance_id": "u58"
+        },
+        {
+          "kind": "pop",
+          "at_s": 14.627,
+          "source": "auto_enrich",
+          "utterance_id": "u59"
+        },
+        {
+          "kind": "ting",
+          "at_s": 20.204,
+          "source": "auto_enrich",
+          "utterance_id": "u60"
+        },
+        {
+          "kind": "pop",
+          "at_s": 24.858,
+          "source": "auto_enrich",
+          "utterance_id": "u61"
+        },
+        {
+          "kind": "ting",
+          "at_s": 26.589,
+          "source": "auto_enrich",
+          "utterance_id": "u62"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "grid_2col",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 450.3,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "columns": 2
+      }
+    },
+    {
+      "template": "practice",
+      "cue": 61,
+      "until_cue": 63,
+      "title": "Trắc nghiệm",
+      "question": "「パンフレットを送ってもらえますか」を依頼状の言い方にすると？",
+      "options": [
+        "パンフレットを送ってくださいませ",
+        "パンフレットをご送付いただけますでしょうか",
+        "パンフレットを送っていただけ"
+      ],
+      "answer": 1,
+      "think": 5,
+      "delay": 1,
+      "explain": "相手の行為に「ご〜いただけますでしょうか」で丁寧にお願いします。",
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 3
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u62"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u62"
+        },
+        {
+          "kind": "ting",
+          "at_s": 7.0,
+          "source": "auto_enrich",
+          "at_reveal": true
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 64,
+      "until_cue": 65,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "二問目{にもんめ}。「忙{いそが}しいのに悪{わる}いけど」。依頼状{いらいじょう}らしく言{い}うと？",
+          "vi": "Câu 2: \"Biết anh bận mà ngại ghê\" — nói kiểu công văn thì sao?",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "答{こた}えは一番{いちばん}、「ご多忙中{たぼうちゅう}恐縮{きょうしゅく}ではございますが」です。",
+          "vi": "Đáp án số 1: \"Go-tabōchū kyōshuku de wa gozaimasu ga\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "board": {
+        "title": "応用練習{おうようれんしゅう}②",
+        "drills": [
+          {
+            "prompt": "忙{いそが}しいのに悪{わる}いけど",
+            "answer": "ご多忙中{たぼうちゅう}恐縮{きょうしゅく}ではございますが",
+            "word": "忙{いそが}しいのに悪{わる}いけど",
+            "tail": "ご多忙中{たぼうちゅう}恐縮{きょうしゅく}ではございますが",
+            "mode": "quiz",
+            "atLine": 1
+          }
+        ],
+        "mode": "quiz"
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 1
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u65"
+        },
+        {
+          "kind": "pop",
+          "at_s": 4.55,
+          "source": "auto_enrich",
+          "utterance_id": "u66"
+        },
+        {
+          "kind": "ting",
+          "at_s": 8.896,
+          "source": "auto_enrich",
+          "utterance_id": "u67"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "grid_2col",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 288.2,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "columns": 2
+      }
+    },
+    {
+      "template": "practice",
+      "cue": 66,
+      "until_cue": 68,
+      "title": "Trắc nghiệm",
+      "question": "「来週の金曜までに返事をください」を依頼状らしく言うと？",
+      "options": [
+        "来週の金曜までに返事をしてください",
+        "来週の金曜までに返事をお願いね",
+        "〇日までにご返信いただければ幸いです"
+      ],
+      "answer": 2,
+      "think": 5,
+      "delay": 1,
+      "explain": "期限は日付で示し、「〜いただければ幸いです」でやわらかくお願いします。",
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 3
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u67"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u67"
+        },
+        {
+          "kind": "ting",
+          "at_s": 7.0,
+          "source": "auto_enrich",
+          "at_reveal": true
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 69,
+      "until_cue": 70,
+      "background": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "今日{きょう}のまとめです。依頼状{いらいじょう}は、相手{あいて}の立場{たちば}に立{た}って丁寧{ていねい}にお願{ねが}いする文書{ぶんしょ}です。",
+          "vi": "Tóm tắt: công văn đề nghị là thư nhờ vả lịch sự, đặt mình vào vị trí đối phương.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "拝啓{はいけい}と敬具{けいぐ}、「さて」で本文{ほんぶん}、期限{きげん}にはクッション言葉{ことば}、そして最後{さいご}はお礼{れい}です。",
+          "vi": "Haikei–Keigu, \"sate\" mở thân thư, câu đệm khi ghi hạn, cuối cùng là cảm ơn.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "board": {
+        "title": "今日{きょう}のまとめ",
+        "style": "cards",
+        "rows": [
+          {
+            "jp": "相手{あいて}の立場{たちば}で丁寧{ていねい}に",
+            "vi": "đặt mình vào vị trí đối phương",
+            "icon": "🤝",
+            "atLine": 0
+          },
+          {
+            "jp": "拝啓{はいけい}〜敬具{けいぐ}・「さて」で本文{ほんぶん}",
+            "vi": "Haikei–Keigu, “sate” mở thư",
+            "icon": "✒️",
+            "atLine": 1
+          },
+          {
+            "jp": "期限{きげん}にはクッション言葉{ことば}",
+            "vi": "câu đệm khi ghi hạn",
+            "icon": "⏳",
+            "atLine": 1
+          },
+          {
+            "jp": "最後{さいご}はお礼{れい}",
+            "vi": "cuối cùng là cảm ơn",
+            "icon": "💐",
+            "atLine": 1
+          }
+        ]
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 4
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u70"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.05,
+          "source": "auto_enrich",
+          "utterance_id": "u70"
+        },
+        {
+          "kind": "pop",
+          "at_s": 6.088,
+          "source": "auto_enrich",
+          "utterance_id": "u71"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "cards",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 566.1,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 71,
+      "until_cue": 73,
+      "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+      "lines": [
+        {
+          "who": "ふみ",
+          "text": "はなさん、さっきのメール、もう一度{いちど}書{か}き直{なお}してみたら？",
+          "vi": "Hana này, thử viết lại cái thư lúc nãy xem?",
+          "sprite": "cast/fumi/fumi_office/O01_thinking.png"
+        },
+        {
+          "who": "はな",
+          "text": "はい！「カタログをご送付{そうふ}いただけますでしょうか」。これで完璧{かんぺき}です！",
+          "vi": "Vâng! \"Katarogu o go-sōfu itadakemasu deshō ka\". Thế là hoàn hảo!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "次回{じかい}は第{だい}三章{さんしょう}の二{に}、「詫{わ}び状{じょう}」です。ミスをしたときの謝{あやま}り方{かた}を学{まな}びましょう。",
+          "vi": "Bài sau: Chương 3 phần 2, \"Thư xin lỗi\" — học cách xin lỗi khi mắc lỗi.",
+          "sprite": "izumi-vn/izumi_teacher/O01_clap.png",
+          "danmaku": [
+            {
+              "word": "詫{わ}び状{じょう}",
+              "meaning": "thư xin lỗi",
+              "lane": 0
+            }
+          ]
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_clap.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u72"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+## Mở bài: Rắc rối thực tế
+[3] 先生{せんせい}、あした暇{ひま}？ // Cô ơi, mai rảnh không?
+[2] ストップ、はなさん！先生{せんせい}に「暇{ひま}？」はＮＧだよ！ // Khoan đã Hana! Hỏi cô là 'hima?' là thất lễ đấy!
+[pause=3000]
+## Tình huống mở bài
+[3] えっ？さっき先輩{せんぱい}も友達{ともだち}に「あした暇{ひま}？」って言{い}ったのに！ // Ủa, ban nãy anh Fumi cũng hỏi bạn là 'ashita hima?' mà!
+[2] あれは同{おな}じ年{とし}の友達{ともだち}だよ。先生{せんせい}にはだめなんだ。先生{せんせい}！ // Đó là bạn cùng tuổi mà, nói với cô không được đâu. Cô Izumi ơi!
+[1] はは、大丈夫{だいじょうぶ}ですよ。文法{ぶんぽう}は正{ただ}しいですが、相手{あいて}が違{ちが}うんです。 // Haha, không sao đâu. Ngữ pháp đúng rồi, chỉ nhầm người nghe thôi.
+[1] 今日{きょう}は親{した}しい会話{かいわ}の「普通形{ふつうけい}」、第{だい}20課{か}を学{まな}びましょう！ // Hôm nay mình học Bài 20: thể thường dùng khi nói thân mật nhé!
+[2] まずは自然{しぜん}な友達{ともだち}会話{かいわ}を聞{き}いてみよう。冬休{ふゆやす}み、どうするの？ // Nghe thử câu nói thân mật tự nhiên nhé: Nghỉ đông cậu làm gì?
+[3] 北海道{ほっかいどう}へ行{い}きたいけど、チケットが高{たか}いよ。 // Tớ muốn đi Hokkaido nhưng vé đắt lắm cậu ạ.
+[pause=4000]
+## Lý do cần học
+[3] 先生{せんせい}、ずっと「です・ます」だけ使{つか}えば安全{あんぜん}じゃないですか。 // Thưa cô, cứ dùng mãi 'desu/masu' cho an toàn thì sao ạ?
+[1] いい質問{しつもん}ですね！でもアニメや映画{えいが}、友達{ともだち}との話{はなし}は全部{ぜんぶ}普通形{ふつうけい}です。 // Câu hỏi hay lắm! Nhưng anime, phim và bạn bè đều dùng thể thường.
+[1] 知{し}らないと聞{き}き取{と}れないし、友達{ともだち}にも遠{とお}く感{かん}じられてしまいます。 // Không biết thì nghe chẳng hiểu, mà nói với bạn lại nghe xa cách lắm.
+[1] まず今日{きょう}使{つか}う大切{たいせつ}な言葉{ことば}から見{み}ていきましょう。 // Trước hết mình nắm nhanh các từ vựng cốt lõi của Bài 20 nhé!
+[pause=4000]
+## Từ vựng: Động từ và Xưng hô
+[1] まずはよく使{つか}う動詞{どうし}と、親{した}しい呼{よ}び方{かた}を六{むっ}つ覚{おぼ}えましょう。 // Đầu tiên cùng nhớ 6 động từ và cách xưng hô thân mật nhé.
+[1] ビザが要{い}ります。ネットで調{しら}べます。パソコンを修理{しゅうり}します。 // Cần là 'irimasu', tra cứu 'shirabemasu', sửa chữa 'shuuri shimasu'.
+[1] そして自分{じぶん}のことは「僕{ぼく}」、相手{あいて}は「君{きみ}」。言葉{ことば}も大切{たいせつ}ですね。 // Tự xưng là 'boku', gọi bạn là 'kimi'. Thêm từ 'kotoba' (từ ngữ) nữa.
+[2] 「僕{ぼく}」と「君{きみ}」は主{おも}に男{おとこ}の人{ひと}が友達{ともだち}や年下{としした}に使{つか}うよ！ // 'Boku' và 'kimi' chủ yếu con trai dùng với bạn hoặc người nhỏ hơn nhé!
+[1] 先生{せんせい}や上司{じょうし}には使{つか}わないように気{き}をつけましょうね。 // Nhớ cẩn thận đừng dùng 'kimi' với thầy cô hay cấp trên nha!
+[pause=4000]
+## Từ vựng: Văn nói và Đời sống
+[1] 次{つぎ}は会話{かいわ}でよく出{で}る言葉{ことば}です。物価{ぶっか}、着物{きもの}、どっち、みんなで。 // Tiếp là từ hay gặp trong giao tiếp: vật giá, kimono, cái nào, cùng nhau.
+[1] それから「〜が」の普通{ふつう}の形{かたち}「〜けど」。返事{へんじ}の「うん」と「ううん」です。 // Còn có '~kedo' (nhưng), cùng cặp trả lời 'un' (ừ) và 'uun' (không).
+[3] 先生{せんせい}、はいが「ううん」で、いいえが「うん」ですよね？ // Cô ơi, 'vâng' là 'uun' còn 'không' là 'un' đúng không ạ?
+[2] 逆{ぎゃく}だよ！短{みじか}い「うん」が「はい」、長{なが}い「ううん」が「いいえ」なんだ！ // Ngược rồi Hana! Ngắn 'un' là ừ, còn kéo dài 'uun' mới là không nhé!
+[1] いい確認{かくにん}でしたね！言葉{ことば}はバッチリ、文法{ぶんぽう}に進{すす}みましょう。 // Nhắc đúng chỗ lắm! Vốn từ ổn rồi, giờ mình vào ngữ pháp nhé!
+[pause=4000]
+## Ngữ pháp 1: Thể thường của Động từ
+[1] 「普通形{ふつうけい}」と聞{き}くと、新{あたら}しい変化{へんか}を覚{おぼ}えるのかと不安{ふあん}ですよね。 // Nghe 'thể thường', chắc nhiều bạn lo phải học thêm bảng chia mới nhỉ?
+[1] 実{じつ}は四{よっ}つのうち三{みっ}つは、もう勉強{べんきょう}した形{かたち}なんです！ // Thật ra 3 trong 4 ô các bạn đều đã học hết từ các bài trước rồi!
+[1] 第{だい}18課{か}の辞書形{じしょけい}、第{だい}17課{か}のない形{けい}、第{だい}19課{か}のた形{けい}。 // Thể từ điển Bài 18, thể 'nai' Bài 17 và thể 'ta' Bài 19 đó!
+[1] 新{あたら}しいのは過去{かこ}否定{ひてい}だけ。「ない」を「なかった」に変{か}えます！ // Ô mới duy nhất là quá khứ phủ định: đổi 'nai' thành 'nakatta' thôi!
+[pause=3000]
+## So sánh: Thể lịch sự và Thể thường Động từ
+[1] 「行{い}きます」で比{くら}べましょう。行{い}く、行{い}かない、行{い}った、行{い}かなかった。 // Thử ghép với 'ikimasu': iku, ikanai, itta, và ikanakatta nhé.
+[3] あっ、過去{かこ}否定{ひてい}は「行{い}かないかった」じゃだめなんですか？ // Ủa, quá khứ phủ định nói 'ikanaikatta' không được sao cô?
+[2] 「ない」はい形容詞{けいようし}と同{おな}じだよ。「い」を消{け}して「かった」にするんだ！ // 'Nai' chia y hệt tính từ đuôi 'i': bỏ 'i' rồi gắn 'katta' mới đúng!
+[pause=3000]
+## Viết bảng phấn: Mẹo và bẫy Động từ
+[1] とても大切{たいせつ}なポイントなので、黒板{こくばん}に三{みっ}つ書{か}いて整理{せいり}しますね。 // Điểm này rất hay nhầm nên cô viết 3 dòng lên bảng chốt gọn lại nhé.
+[1] 一{ひと}つ目{め}、「飲{の}む・飲{の}まない」。二{ふた}つ目{め}、「飲{の}んだ・飲{の}まなかった」。 // Một là 'nomu / nomanai'. Hai là 'nonda / nomanakatta'.
+[1] 三{みっ}つ目{め}のわな！「ある」の否定{ひてい}は「あらない」ではなく「ない・なかった」です！ // Và bẫy thứ ba: phủ định của 'aru' là 'nai / nakatta', không phải 'aranai'!
+[1] これで動詞{どうし}の普通形{ふつうけい}は完璧{かんぺき}。声{こえ}に出{だ}して三秒{さんびょう}で練習{れんしゅう}しましょう！ // Thế là xong động từ rồi! Cùng đọc to đổi nhanh trong 3 giây nhé!
+[pause=4000]
+## Luyện chia nhanh Động từ sang Thể thường
+[2] 一問目{いちもんめ}。食{た}べます。 // Câu 1: tabemasu (ăn).
+[pause=3000]
+[3] 食{た}べる！ // Taberu!
+[2] 二問目{にもんめ}。飲{の}みません。 // Câu 2: nomimasen (không uống).
+[pause=3000]
+[1] 飲{の}まない、ですね。 // Là 'nomanai' nhé.
+[2] 三問目{さんもんめ}。調{しら}べました。 // Câu 3: shirabemashita (đã tra cứu).
+[pause=3000]
+[3] た形{けい}だから、調{しら}べた！ // Dùng thể 'ta' nên là 'shirabeta'!
+[2] ラスト！行{い}きませんでした。 // Câu cuối! Ikimasen deshita (đã không đi).
+[pause=3000]
+[1] 行{い}かなかった、大正解{だいせいかい}です！ // 'Ikanakatta', chuẩn xác tuyệt đối!
+[1] 動詞{どうし}はばっちり。では「高{たか}いです」や「暇{ひま}です」はどう変{か}わるでしょうか。 // Động từ ngon lành rồi. Thế còn 'takai desu' hay 'hima desu' thì sao nhỉ?
+[pause=4000]
+## Ngữ pháp 2: Tính từ và Danh từ ở Thể thường
+[1] 「です」は丁寧{ていねい}なコートだと思{おも}ってください。コートを脱{ぬ}ぐとどうなるでしょう。 // Hãy coi 'desu' như chiếc áo khoác lịch sự. Cởi ra sẽ thế nào nhỉ?
+[1] い形容詞{けいようし}はそのまま。「高{たか}い・高{たか}くない・高{たか}かった・高{たか}くなかった」。 // Tính từ 'i' tự đứng vững luôn: takai, takakunai, takakatta, takakunakatta.
+[1] 第{だい}12課{か}の過去{かこ}から「です」を取{と}るだけなので簡単{かんたん}ですね！ // Chỉ việc bỏ 'desu' khỏi dạng Bài 12 đã học là xong ngay!
+[1] 一方{いっぽう}、な形容詞{けいようし}と名詞{めいし}は「です」の代{か}わりに「だ」を付{つ}けます。 // Còn tính từ 'na' và danh từ phải gắn 'da' vào thay cho chữ 'desu'.
+[1] 暇{ひま}だ、暇{ひま}じゃない、暇{ひま}だった、暇{ひま}じゃなかった。雨{あめ}も同{おな}じです。 // Hima da, hima ja nai, hima datta, hima ja nakatta. Danh từ 'ame' y hệt nhé.
+[pause=3000]
+## Bẫy thường gặp: Không gắn だ sau Tính từ い
+[3] 先生{せんせい}、全部{ぜんぶ}に「だ」を付{つ}けて「高{たか}いだ」って言{い}ってもいいですか？ // Cô ơi, cứ gắn 'da' hết cho dễ nhớ, nói 'takaida' được không ạ?
+[2] だめだよ！い形容詞{けいようし}の後{うし}ろに「だ」は絶対{ぜったい}NG！ // Không được đâu! Tuyệt đối không gắn 'da' sau tính từ đuôi 'i' nha!
+[1] その通{とお}り！そして「いい」は「よかった・よくない」に変{か}わりますよ。 // Chuẩn luôn! Và nhớ ngoại lệ 'ii' đổi thành 'yokatta / yokunai' nhé.
+[pause=3000]
+## Luyện đổi nhanh Tính từ và Danh từ
+[2] 一問目{いちもんめ}。おいしいです。 // Câu 1: oishii desu (ngon).
+[pause=3000]
+[3] おいしい！「だ」は付{つ}けません！ // Oishii! Không gắn 'da' đâu nhé!
+[2] 二問目{にもんめ}。暇{ひま}じゃありません。 // Câu 2: hima ja arimasen (không rảnh).
+[pause=3000]
+[1] 暇{ひま}じゃない、ですね。 // Là 'hima ja nai' nhé.
+[2] 三問目{さんもんめ}。雨{あめ}でした。 // Câu 3: ame deshita (đã mưa).
+[pause=3000]
+[3] 雨{あめ}だった！ // Ame datta!
+[2] ラスト！よくありませんでした。 // Câu cuối! Yoku arimasen deshita (đã không tốt).
+[pause=3000]
+[1] よくなかった、完璧{かんぺき}です！ // 'Yokunakatta', chuẩn không cần chỉnh!
+[1] これで全部{ぜんぶ}の普通形{ふつうけい}ができました。では友達{ともだち}に質問{しつもん}する時{とき}はどうでしょう。 // Đủ hết thể thường rồi! Vậy lúc đặt câu hỏi với bạn bè thì nói sao nhỉ?
+[pause=4000]
+## Ngữ pháp 3: Tình huống trò chuyện thân mật
+[1] スマホのメッセージや、友達{ともだち}同士{どうし}の会話{かいわ}を思{おも}い出{だ}してみてください。 // Thử nhớ lại lúc nhắn tin điện thoại hay trò chuyện giữa bạn bè nhé.
+[3] あっ、じゃあ「あした暇{ひま}だか？」とか「暇{ひま}だ？」って聞{き}くんですか？ // À, vậy mình hỏi là 'ashita hima da ka?' hay 'hima da?' đúng không cô?
+[2] それだと、ちょっときつく聞{き}こえちゃうんだよ。 // Nói thế nghe hơi gắt và cứng đấy Hana ạ.
+[1] そこで大切{たいせつ}になるのが、親{した}しい会話{かいわ}のルールです！ // Vì vậy ta cần nắm ngay quy tắc vàng của văn nói thân mật nhé!
+[pause=3000]
+## Quy tắc câu hỏi thân mật: Bỏ か và だ
+[1] なぜ友達{ともだち}に「行{い}くか？」「暇{ひま}だ？」と言{い}わないのでしょうか。 // Tại sao với bạn bè ta không nói 'iku ka?' hay 'hima da?' nhỉ?
+[1] 「か」は強{つよ}すぎ、「だ」はかたく響{ひび}くからです。 // Vì chữ 'ka' nghe hơi cộc, còn chữ 'da' thì cứng khi đặt câu hỏi.
+[1] 質問{しつもん}のときは「か」と「だ」を消{け}して、最後{さいご}を上{あ}げるだけでＯＫ！ // Khi hỏi thân mật, chỉ cần bỏ 'ka', bỏ 'da' rồi lên giọng cuối câu thôi!
+[1] あした暇{ひま}？――うん、暇{ひま}だよ。 // Mai rảnh không? — Ừ, tớ rảnh đấy.
+[1] コーヒー飲{の}む？――ううん、飲{の}まない。 // Uống cà phê không? — Không, tớ không uống.
+[pause=3000]
+## Viết bảng phấn: Ba mẹo nói tự nhiên
+[1] さらに自然{しぜん}に聞{き}こえるコツを、黒板{こくばん}に三{みっ}つまとめますね。 // Cô chốt thêm 3 mẹo nhỏ lên bảng để nói nghe tự nhiên như người bản xứ nhé.
+[1] 一{ひと}つ目{め}、「を・へ・が」はよく省{はぶ}きます。「コーヒー飲{の}む？」のように短{みじか}くなります。 // Một là hay lược trợ từ 'wo/e/ga', gọn thành 'koohii nomu?'.
+[1] 二{ふた}つ目{め}、「〜が」は「〜けど」に。三{みっ}つ目{め}、「どうしますか」は「どうするの？」です。 // Hai là đổi '~ga' thành '~kedo'. Ba là hỏi kế hoạch mềm mại bằng '~no?'.
+[1] これで親{した}しい会話{かいわ}の道具{どうぐ}は全部{ぜんぶ}そろいました。次{つぎ}は使{つか}い分{わ}けです！ // Thế là đủ đồ nghề văn nói rồi! Giờ giải quyết câu hỏi: dùng với ai?
+[pause=4000]
+## Ngữ pháp 4: Dùng thể thường với ai
+[1] 最初{さいしょ}のはなさんの失敗{しっぱい}を思{おも}い出{だ}しましょう。誰{だれ}に普通形{ふつうけい}を使{つか}いますか。 // Nhớ lại cú hụt đầu bài của Hana nhé. Thể thường dùng với ai mới đúng?
+[1] 友達{ともだち}・家族{かぞく}・年下{としした}には普通形{ふつうけい}。先生{せんせい}・先輩{せんぱい}・初対面{しょたいめん}は丁寧形{ていねいけい}です。 // Bạn bè, gia đình dùng thể thường; thầy cô, tiền bối, người lạ dùng lịch sự.
+[3] なるほど！先生{せんせい}には「あした暇{ひま}ですか」、友達{ともだち}には「あした暇{ひま}？」ですね！ // À hiểu rồi! Với cô là 'ashita hima desu ka', với bạn mới là 'ashita hima?' ạ!
+[1] 完璧{かんぺき}です！グラフでも相手{あいて}ごとの目安{めやす}を見{み}てみましょう。 // Chuẩn luôn! Cùng nhìn biểu đồ mức độ dùng thể thường theo từng đối tượng nhé.
+[pause=3000]
+## Biểu đồ mức độ dùng Thể thường
+[1] 家族{かぞく}や親友{しんゆう}はほとんど普通形{ふつうけい}ですが、先輩{せんぱい}は許可{きょか}をもらってから。 // Với gia đình, bạn thân gần như dùng hoàn toàn; còn tiền bối phải chờ cho phép.
+[2] 先生{せんせい}やお客様{きゃくさま}はゼロパーセント！迷{まよ}ったら「です・ます」が安心{あんしん}だね。 // Thầy cô và khách hàng là 0% luôn! Phân vân thì cứ 'desu/masu' cho chắc nhé.
+[1] 第{だい}20課{か}の文法{ぶんぽう}がそろいました！五秒{ごびょう}テストで一気{いっき}に試{ため}しましょう！ // Đủ trọn bộ ngữ pháp Bài 20 rồi! Thử sức ngay với bài đổi nhanh 5 giây nhé!
+[pause=4000]
+## Luyện đổi câu nhanh 5 giây
+[1] 丁寧{ていねい}な文{ぶん}を、五秒{ごびょう}で友達{ともだち}への言{い}い方{かた}に変{か}えてみましょう！ // Hãy đổi câu lịch sự thành cách nói với bạn bè trong 5 giây nhé!
+[1] 一問目{いちもんめ}。日本{にほん}へ行{い}きますか。 // Câu 1: Nihon e ikimasu ka. (Bạn đi Nhật không?)
+[pause=5000]
+[3] 日本{にほん}、行{い}く？ // Nihon, iku? (Lược 'e', bỏ 'ka' lên giọng!)
+[1] 二問目{にもんめ}。きのう、忙{いそが}しくありませんでした。 // Câu 2: Kinou, isogashiku arimasen deshita. (Hôm qua không bận.)
+[pause=5000]
+[2] きのう、忙{いそが}しくなかった。 // Kinou, isogashikunakatta.
+[1] 三問目{さんもんめ}。このパソコン、要{い}りますか。 // Câu 3: Kono pasokon, irimasu ka. (Cần máy tính này không?)
+[pause=5000]
+[3] このパソコン、要{い}る？ // Kono pasokon, iru?
+[1] 四問目{よんもんめ}。冬休{ふゆやす}みはどうしますか。 // Câu 4: Fuyuyasumi wa dou shimasu ka. (Nghỉ đông định làm gì?)
+[pause=5000]
+[2] 冬休{ふゆやす}み、どうするの？ // Fuyuyasumi, dou suru no?
+[1] すごく自然{しぜん}です！いよいよ会話{かいわ}の三{みっ}つのステップに入{はい}りましょう！ // Tự nhiên quá luôn! Giờ mình bước vào Hội thoại 3 bước nhé!
+[pause=4000]
+## Hội thoại — Bước 1: Nghe trọn vẹn
+[1] ステップ一{いち}。ふみさんとはなさんの冬休{ふゆやす}みの会話{かいわ}を通{とお}して聞{き}きましょう。 // Bước 1: Cùng nghe trọn vẹn đoạn trò chuyện về kỳ nghỉ đông của Fumi và Hana nhé.
+[pause=3000]
+## Hội thoại mẫu: Kế hoạch nghỉ đông
+[2] はなさん、冬休{ふゆやす}みはどうするの？ // Hana ơi, nghỉ đông em định làm gì thế?
+[3] 北海道{ほっかいどう}へ行{い}きたいんですが、まだ決{き}めていません。 // Em muốn đi Hokkaido nhưng vẫn chưa quyết định ạ.
+[2] はなさん、もう友達{ともだち}だから、タメ口{ぐち}でいいよ！ // Hana này, mình là bạn rồi, em cứ nói thể thường cho thoải mái nhé!
+[3] えっ、ほんと？北海道{ほっかいどう}へ行{い}きたいけど、チケットが高{たか}いよ。 // Ủa thật ạ? Em muốn đi Hokkaido nhưng vé đắt quá anh ạ.
+[2] うん、冬{ふゆ}は高{たか}いよね。もうホテル調{しら}べた？ // Ừ, mùa đông đắt thật nhỉ. Em đã tìm khách sạn chưa?
+[3] ううん、まだ。きのうは忙{いそが}しくて調{しら}べなかった。 // Chưa ạ. Hôm qua em bận quá nên chưa tra cứu.
+[2] 僕{ぼく}もまだなんだ。よかったら、みんなで一緒{いっしょ}に調{しら}べない？ // Anh cũng chưa này. Nếu được, cả nhóm mình cùng tra cứu nhé?
+[3] うん、いいね！あしたカフェへ行{い}く？ // Ừ, hay quá! Mai mình ra quán cà phê nhé?
+[pause=4000]
+## Hội thoại — Bước 2: Nghe và nhắc lại
+[1] ステップ二{に}。今度{こんど}は聞{き}いた後{あと}で、声{こえ}に出{だ}してまねしましょう！ // Bước 2: Giờ nghe từng câu rồi đọc to nhại theo đúng ngữ điệu nhé!
+[2] 冬休{ふゆやす}み、どうするの？ // Nghỉ đông cậu định làm gì thế?
+[pause=3000]
+[3] 北海道{ほっかいどう}へ行{い}きたいけど、チケットが高{たか}いよ。 // Tớ muốn đi Hokkaido nhưng vé đắt lắm.
+[pause=3000]
+[3] ううん、きのうは調{しら}べなかった。 // Không, hôm qua tớ không tra cứu.
+[pause=3000]
+[3] うん、いいね！あしたカフェへ行{い}く？ // Ừ, hay quá! Mai đi quán cà phê không?
+[pause=3000]
+[pause=2000]
+## Hội thoại — Dẫn vào Đóng vai
+[1] 語尾{ごび}の上{あ}げ方{かた}が上手{じょうず}ですね！最後{さいご}はステップ三{さん}です。 // Lên giọng cuối câu hay lắm! Cuối cùng là Bước 3 thực chiến nhé.
+[1] あなたは友達{ともだち}役{やく}で、五秒{ごびょう}でふみさんに答{こた}えてみてね。 // Bạn hãy đóng vai bạn thân, nhìn gợi ý và đáp lại Fumi trong 5 giây nha!
+[pause=3000]
+## Hội thoại — Bước 3: Đóng vai
+[2] あした、暇{ひま}？ // Mai rảnh không?
+[pause=5000]
+[3] うん、暇{ひま}だよ！ // Ừ, tớ rảnh đấy!
+[2] コーヒー飲{の}む？ // Uống cà phê không?
+[pause=5000]
+[3] ううん、今{いま}は飲{の}まない。 // Không, bây giờ tớ không uống.
+[2] きのうのテスト、難{むずか}しかった？ // Bài kiểm tra hôm qua có khó không?
+[pause=5000]
+[3] ううん、あまり難{むずか}しくなかったよ。 // Không, không khó lắm đâu.
+[1] 三{みっ}つのステップ、大成功{だいせいこう}です！自然{しぜん}に話{はな}せましたね。 // Hoàn thành trọn vẹn cả 3 bước hội thoại rồi! Nói tự nhiên lắm đấy.
+[pause=4000]
+## Dẫn luyện tập trắc nghiệm
+[1] 最後{さいご}に三問{さんもん}のクイズで、ひっかけを見抜{みぬ}けるか試{ため}しましょう。 // Cuối cùng thử sức 3 câu trắc nghiệm xem có vượt qua hết các bẫy không nhé!
+[3] 「高{たか}いだ」や「暇{ひま}だ？」には、もう騙{だま}されませんよ！ // Em thề không bị lừa bởi 'takaida' hay 'hima da?' nữa đâu ạ!
+[pause=3000]
+## Trắc nghiệm 3 câu
+[1] 第一問{だいいちもん}。「あした、どれが入{はい}りますか」――「うん、暇{ひま}だよ」。 // Câu 1: Hỏi thân mật 'Mai rảnh không?', chọn đáp án nào điền vào chỗ trống?
+[pause=5000]
+[1] 正解{せいかい}はB、「暇{ひま}」です。親{した}しい質問{しつもん}では「だ」と「か」を消{け}します！ // Đáp án B 'hima'! Câu hỏi thân mật của tính từ 'na' bỏ cả 'da' lẫn 'ka' nhé.
+[1] 第二問{だいにもん}。きのう、雨{あめ}だったから、どこへも…どれが入{はい}りますか。 // Câu 2: Hôm qua trời mưa nên tôi chẳng đi đâu cả... chọn dạng nào?
+[pause=5000]
+[1] 正解{せいかい}はD、「行{い}かなかった」です。「ない」を「なかった」に変{か}えますよ。 // Đáp án D 'ikanakatta'! Đổi đuôi 'nai' sang 'nakatta' là chuẩn nhé.
+[1] 第三問{だいさんもん}。「そのパソコン、高{たか}かった？」――「ううん、どれが入{はい}りますか」。 // Câu 3: 'Cái máy tính đó có đắt không?' — 'Không, ...' chọn đáp án nào?
+[pause=5000]
+[1] 正解{せいかい}はC、「高{たか}くなかったよ」です。「ううん」なので過去{かこ}の否定{ひてい}ですね！ // Đáp án C 'takakunakatta yo'! 'Uun' là phủ định, đi với quá khứ tính từ 'i' nhé.
+[pause=4000]
+## Góc văn hóa Nhật Bản
+[1] ここで日本{にほん}の「タメ口{ぐち}」文化{ぶんか}を二{ふた}つ紹介{しょうかい}します。 // Cô chia sẻ thêm 2 nét văn hóa cực quan trọng về 'tameguchi' (nói thân mật) nhé.
+[1] 一{ひと}つ目{め}。年上{としうえ}には勝手{かって}に普通形{ふつうけい}にせず、「タメ口{ぐち}でいいよ」を待{ま}ちます。 // Thứ nhất: không tự ý nói trống không với người trên, hãy đợi họ cho phép trước.
+[1] 二{ふた}つ目{め}。普通形{ふつうけい}は友達{ともだち}だけでなく、日記{にっき}や新聞{しんぶん}でも使{つか}われます。 // Thứ hai: thể thường không chỉ dùng với bạn bè mà còn viết nhật ký, báo chí nữa.
+[3] 「タメ口{ぐち}でいいよ」って言{い}われると、一気{いっき}に距離{きょり}が近{ちか}づいて嬉{うれ}しいですね！ // Được nghe câu 'cứ nói thể thường đi' cảm giác thân thiết hẳn luôn cô nhỉ!
+[pause=4000]
+## Thử thách giao tiếp và Tổng kết
+[1] 最後{さいご}にあなたの番{ばん}です！友達{ともだち}になったつもりで、二{ふた}つ答{こた}えてね。 // Cuối cùng đến lượt bạn! Hãy đóng vai nói chuyện với bạn thân và đáp 2 câu nhé.
+[1] 一{ひと}つ目{め}。冬休{ふゆやす}み、どうするの？ // Câu 1: Nghỉ đông cậu định làm gì thế?
+[pause=6000]
+[2] 僕{ぼく}は実家{じっか}へ帰{かえ}って、おいしいものをたくさん食{た}べるよ！ // Tớ thì về quê rồi ăn thật nhiều món ngon luôn!
+[1] 二{ふた}つ目{め}。きのう、忙{いそが}しかった？ // Câu 2: Hôm qua cậu có bận không?
+[pause=6000]
+[1] 今日{きょう}は普通形{ふつうけい}と親{した}しい会話{かいわ}、相手{あいて}の選{えら}び方{かた}をマスターしました！ // Hôm nay mình đã làm chủ thể thường, văn nói thân mật và cách chọn người nghe!
+[3] もう先生{せんせい}に「あした暇{ひま}？」とは言{い}いません！ // Từ giờ em thề không bao giờ hỏi cô 'ashita hima?' nữa đâu ạ!
+[1] コメント欄{らん}にも普通形{ふつうけい}で予定{よてい}を書{か}いてね。また次{つぎ}の授業{じゅぎょう}で！ // Hãy bình luận kế hoạch của bạn bằng thể thường nhé. Hẹn gặp lại ở bài sau!

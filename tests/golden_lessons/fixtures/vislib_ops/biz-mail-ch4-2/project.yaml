@@ -1,0 +1,24 @@
+version: 1
+lesson: biz-mail-ch4-2
+title: ビジネスメール ② 文例（連絡・お礼・お知らせ）
+profile: business_email
+level: N2
+style_recipe: default
+outfit: izumi_teacher
+preferred_components:
+- email
+- compare
+- chalk
+- cards
+annotation_rules:
+  focus_underline: line_cut_strike_impolite
+  red_circled: keigo_callout_with_ting
+short_strategy: focus_zoom
+pedagogy:
+  furigana: rare_kanji_only
+  max_chars_per_line: 36
+  aivis_speed: 1.02
+  kaiwa_frequency: low
+audio:
+  engine: aivis
+  speed_scale: 1.02

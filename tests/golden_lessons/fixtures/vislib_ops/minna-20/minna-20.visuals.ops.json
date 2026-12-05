@@ -1,0 +1,529 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "minna-20",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "make_visuals.py",
+   "sha256": "c19f31e4629f1757e8376573acb6de0dce5d62dde355b2124d50543e5d1cfca1"
+  },
+  {
+   "path": "minna-20.script.txt",
+   "sha256": "5c61052153838db163081f33cc8d6be7899ac4eb8c94ed40ab2f528e63875163"
+  },
+  {
+   "path": "minna-20.script.vi.txt",
+   "sha256": "1fd31283ffc497329217e4baf0c356168eb3ad6b2f3e6f3d9b0cb81888e0114b"
+  },
+  {
+   "path": "minna-20.words.json",
+   "sha256": "5a4b1325cfc1834bda64656f577de2d0c20275509a25e43975d9ded146fd3dc1"
+  },
+  {
+   "path": "storyboard.json",
+   "sha256": "5d458992f9716b8e14b0abafefc2f11d042ad911e63255e3f54bf44a985ddf85"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "global_patch",
+   "module": "scripts.vislib.presets",
+   "name": "CAST",
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/ふみ",
+     "value": "cast/fumi/fumi_casual/O01_"
+    },
+    {
+     "op": "replace",
+     "path": "/はな",
+     "value": "cast/hana/hana_casual/O01_"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "minna-20",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {
+    "outfit": "izumi_school",
+    "warn_script": true
+   },
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.intro",
+   "args": [
+    {
+     "$ref": 2
+    }
+   ],
+   "kwargs": {
+    "title": "Bài 20: Thể thường 「普通形{ふつうけい}」",
+    "subtitle": "Ngữ pháp & Hội thoại N5",
+    "text": "「先生{せんせい}、あした暇{ひま}？」。この一言{ひとこと}、どこが危{あぶ}ないでしょうか？",
+    "translation": "'Cô ơi, mai rảnh không?' — Một câu hỏi ngắn thế này, sai ở chỗ nào nhỉ?",
+    "sprite": "surprised.png",
+    "video_bg": "video/hooks/16x9/hook_classroom_desk.mp4",
+    "save": true
+   },
+   "result": {
+    "scene_type": "intro",
+    "avatar": "izumi-vn",
+    "sprite": "izumi-vn/izumi_school/O01_surprised.png",
+    "video_bg": "video/hooks/16x9/hook_classroom_desk.mp4",
+    "subtitle": "Ngữ pháp & Hội thoại N5",
+    "title": "Bài 20: Thể thường 「普通形{ふつうけい}」",
+    "text": "「先生{せんせい}、あした暇{ひま}？」。この一言{ひとこと}、どこが危{あぶ}ないでしょうか？",
+    "translation": "'Cô ơi, mai rảnh không?' — Một câu hỏi ngắn thế này, sai ở chỗ nào nhỉ?",
+    "speaker": 1431611904
+   }
+  },
+  {
+   "id": 4,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.outro",
+   "args": [
+    {
+     "$ref": 2
+    }
+   ],
+   "kwargs": {
+    "title": "Hẹn gặp lại ở bài sau!",
+    "subtitle": "Cùng ôn lại nhé",
+    "text": "今日{きょう}の普通形{ふつうけい}と親{した}しい会話{かいわ}、ぜひ友達{ともだち}と使{つか}ってみてくださいね！",
+    "translation": "Hãy thử áp dụng thể thường và cách nói thân mật hôm nay với bạn bè nhé!",
+    "sprite": "cheer.png",
+    "save": true
+   },
+   "result": {
+    "scene_type": "outro",
+    "avatar": "izumi-vn",
+    "sprite": "izumi-vn/izumi_school/O01_cheer.png",
+    "video_bg": "scenes/background/bg_residential_street_sunset.webp",
+    "subtitle": "Cùng ôn lại nhé",
+    "title": "Hẹn gặp lại ở bài sau!",
+    "text": "今日{きょう}の普通形{ふつうけい}と親{した}しい会話{かいわ}、ぜひ友達{ともだち}と使{つか}ってみてくださいね！",
+    "translation": "Hãy thử áp dụng thể thường và cách nói thân mật hôm nay với bạn bè nhé!",
+    "speaker": 1431611904
+   }
+  },
+  {
+   "id": 5,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:title_card",
+   "args": [
+    "Bài 20: 「暇{ひま}？」"
+   ],
+   "kwargs": {
+    "subtitle": "Đúng ngữ pháp nhưng sai người nghe!"
+   },
+   "result": {
+    "template": "title",
+    "title": "Bài 20: 「暇{ひま}？」",
+    "subtitle": "Đúng ngữ pháp nhưng sai người nghe!"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "patch",
+   "target": {
+    "$ref": 5
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "title",
+      "title": "Bài 20: 「暇{ひま}？」",
+      "subtitle": "Đúng ngữ pháp nhưng sai người nghe!",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_school",
+    "surprised.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_school/O01_surprised.png"
+  },
+  {
+   "id": 8,
+   "kind": "patch",
+   "target": {
+    "$ref": 5
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "title",
+      "title": "Bài 20: 「暇{ひま}？」",
+      "subtitle": "Đúng ngữ pháp nhưng sai người nghe!",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_school/O01_surprised.png",
+      "badge": "NG!"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "kind": "prop",
+   "fn": "scripts.vislib.builder:Lesson.audio",
+   "args": [
+    {
+     "$ref": 2
+    }
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "AudioManifest"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    0
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 2
+    },
+    {
+     "$ref": 5
+    },
+    0,
+    1
+   ],
+   "kwargs": {
+    "overlay": {
+     "kind": "impact_flash",
+     "color": "#FDE047"
+    },
+    "sfx": [
+     {
+      "kind": "impact_flash_hit"
+     }
+    ],
+    "accent": "badge_sweat",
+    "accent_at": {
+     "$ref": 10
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "$ref": 5
+   }
+  },
+  {
+   "id": 12,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Tình huống: Nhầm người nghe",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "さっき先輩{せんぱい}も友達{ともだち}に「あした暇{ひま}？」って言{い}ったのに！",
+       "Ban nãy anh Fumi cũng hỏi bạn thế mà!",
+       2
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "あれは同{おな}じ年{とし}の友達{ともだち}だよ。先生{せんせい}にはだめなんだ。",
+       "Đó là bạn cùng tuổi, nói với cô không được đâu.",
+       3
+      ]
+     },
+     {
+      "$tuple": [
+       "いずみ先生",
+       "大丈夫{だいじょうぶ}ですよ。文法{ぶんぽう}は正{ただ}しいですが、相手{あいて}が違{ちが}うんです。",
+       "Không sao, ngữ pháp đúng nhưng nhầm người nghe.",
+       4
+      ]
+     },
+     {
+      "$tuple": [
+       "いずみ先生",
+       "今日{きょう}は親{した}しい会話{かいわ}の「普通形{ふつうけい}」、第{だい}20課{か}です！",
+       "Hôm nay mình học thể thường Bài 20 nhé!",
+       5
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "冬休{ふゆやす}み、どうするの？",
+       "Nghỉ đông cậu định làm gì thế?",
+       6
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "北海道{ほっかいどう}へ行{い}きたいけど、チケットが高{たか}いよ。",
+       "Tớ muốn đi Hokkaido nhưng vé đắt lắm.",
+       7
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Tình huống: Nhầm người nghe",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "さっき先輩{せんぱい}も友達{ともだち}に「あした暇{ひま}？」って言{い}ったのに！",
+      "vi": "Ban nãy anh Fumi cũng hỏi bạn thế mà!",
+      "at": 2
+     },
+     {
+      "who": "ふみ",
+      "text": "あれは同{おな}じ年{とし}の友達{ともだち}だよ。先生{せんせい}にはだめなんだ。",
+      "vi": "Đó là bạn cùng tuổi, nói với cô không được đâu.",
+      "at": 3
+     },
+     {
+      "who": "いずみ先生",
+      "text": "大丈夫{だいじょうぶ}ですよ。文法{ぶんぽう}は正{ただ}しいですが、相手{あいて}が違{ちが}うんです。",
+      "vi": "Không sao, ngữ pháp đúng nhưng nhầm người nghe.",
+      "at": 4
+     },
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}は親{した}しい会話{かいわ}の「普通形{ふつうけい}」、第{だい}20課{か}です！",
+      "vi": "Hôm nay mình học thể thường Bài 20 nhé!",
+      "at": 5
+     },
+     {
+      "who": "ふみ",
+      "text": "冬休{ふゆやす}み、どうするの？",
+      "vi": "Nghỉ đông cậu định làm gì thế?",
+      "at": 6
+     },
+     {
+      "who": "はな",
+      "text": "北海道{ほっかいどう}へ行{い}きたいけど、チケットが高{たか}いよ。",
+      "vi": "Tớ muốn đi Hokkaido nhưng vé đắt lắm.",
+      "at": 7
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 13,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    4
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    2,
+    7
+   ],
+   "kwargs": {
+    "bg": "scenes/background/bg_school_hallway.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 12
+    },
+    "overlay": {
+     "kind": "speedlines"
+    },
+    "sfx": [
+     {
+      "kind": "anime_speed_whoosh"
+     }
+    ],
+    "accent": "badge_aha",
+    "accent_at": {
+     "$ref": 13
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "template": "vn",
+    "cue": 2,
+    "until_cue": 7,
+    "background": "scenes/background/bg_school_hallway.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "えっ？さっき先輩{せんぱい}も友達{ともだち}に「あした暇{ひま}？」って言{い}ったのに！",
+      "vi": "Ủa, ban nãy anh Fumi cũng hỏi bạn là 'ashita hima?' mà!",
+      "sprite": "cast/hana/hana_casual/O01_surprised.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "あれは同{おな}じ年{とし}の友達{ともだち}だよ。先生{せんせい}にはだめなんだ。先生{せんせい}！",
+      "vi": "Đó là bạn cùng tuổi mà, nói với cô không được đâu. Cô Izumi ơi!",
+      "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "はは、大丈夫{だいじょうぶ}ですよ。文法{ぶんぽう}は正{ただ}しいですが、相手{あいて}が違{ちが}うんです。",
+      "vi": "Haha, không sao đâu. Ngữ pháp đúng rồi, chỉ nhầm người nghe thôi.",
+      "sprite": "izumi-vn/izumi_school/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}は親{した}しい会話{かいわ}の「普通形{ふつうけい}」、第{だい}20課{か}を学{まな}びましょう！",
+      "vi": "Hôm nay mình học Bài 20: thể thường dùng khi nói thân mật nhé!",
+      "sprite": "izumi-vn/izumi_school/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "まずは自然{しぜん}な友達{ともだち}会話{かいわ}を聞{き}いてみよう。冬休{ふゆやす}み、どうするの？",
+      "vi": "Nghe thử câu nói thân mật tự nhiên nhé: Nghỉ đông cậu làm gì?",
+      "sprite": "cast/fumi/fumi_casual/O01_thinking.png"
+     },
+     {
+      "who": "はな",
+      "text": "北海道{ほっかいどう}へ行{い}きたいけど、チケットが高{たか}いよ。",
+      "vi": "Tớ muốn đi Hokkaido nhưng vé đắt lắm cậu ạ.",
+      "sprite": "cast/hana/hana_casual/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_school/O01_pointing.png",
+    "board": {
+     "title": "Tình huống: Nhầm người nghe",
+     "kaiwa": [
+      {
+       "who": "はな",
+       "text": "さっき先輩{せんぱい}も友達{ともだち}に「あした暇{ひま}？」って言{い}ったのに！",
+       "vi": "Ban nãy anh Fumi cũng hỏi bạn thế mà!",
+       "atLine": 0
+      },
+      {
+       "who": "ふみ",
+       "text": "あれは同{おな}じ年{とし}の友達{ともだち}だよ。先生{せんせい}にはだめなんだ。",
+       "vi": "Đó là bạn cùng tuổi, nói với cô không được đâu.",
+       "atLine": 1
+      },
+      {
+       "who": "いずみ先生",
+       "text": "大丈夫{だいじょうぶ}ですよ。文法{ぶんぽう}は正{ただ}しいですが、相手{あいて}が違{ちが}うんです。",
+       "vi": "Không sao, ngữ pháp đúng nhưng nhầm người nghe.",
+       "atLine": 2
+      },
+      {
+       "who": "いずみ先生",
+       "text": "今日{きょう}は親{した}しい会話{かいわ}の「普通形{ふつうけい}」、第{だい}20課{か}です！",
+       "vi": "Hôm nay mình học thể thường Bài 20 nhé!",
+       "atLine": 3
+      },
+      {
+       "who": "ふみ",
+       "text": "冬休{ふゆやす}み、どうするの？",
+       "vi": "Nghỉ đông cậu định làm gì thế?",
+       "atLine": 4
+      },
+      {
+       "who": "はな",
+       "text": "北海道{ほっかいどう}へ行{い}きたいけど、チケットが高{たか}いよ。",
+       "vi": "Tớ muốn đi Hokkaido nhưng vé đắt lắm.",
+       "atLine": 5
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_aha",
+    "overlay": {
+     "kind": "speedlines"
+    },
+    "sfx": [
+     {
+      "kind": "anime_speed_whoosh"
+     }
+    ],
+    "accent_at": 9.0,
+    "accent_duration": 2.4
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "path": "minna-20.intro.json",
+   "sha256": "e4a67a5beb687e0bf9ed890a1d0708ea7404cedf9b6157aef6466ef26920a247",
+   "op": 3
+  },
+  {
+   "path": "minna-20.outro.json",
+   "sha256": "cd287693339c69485d3e16fafa30d08d5493a28e5ead07f55c265c2f25a839aa",
+   "op": 4
+  }
+ ],
+ "raised": "AttributeError",
+ "complete": true,
+ "issues": []
+}

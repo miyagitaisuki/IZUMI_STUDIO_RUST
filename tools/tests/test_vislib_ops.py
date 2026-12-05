@@ -16,13 +16,19 @@ import unittest
 from pathlib import Path
 
 _TOOLS = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(_TOOLS))
-import vislib_ops  # noqa: E402
 
-_GEN_SPEC = importlib.util.spec_from_file_location("gen_vislib_ops_golden", _TOOLS / "gen_vislib_ops_golden.py")
-assert _GEN_SPEC and _GEN_SPEC.loader
-gen = importlib.util.module_from_spec(_GEN_SPEC)
-_GEN_SPEC.loader.exec_module(gen)
+
+def _load(name: str):
+    """Nạp module cùng thư mục `tools/` theo đường dẫn (không dùng `import` để kiểm stdlib-only đúng)."""
+    spec = importlib.util.spec_from_file_location(name, _TOOLS / f"{name}.py")
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+vislib_ops = _load("vislib_ops")
+gen = _load("gen_vislib_ops_golden")
 
 CASES = sorted(p for p in vislib_ops.FIXTURES.iterdir() if p.is_dir() and (p / "make_visuals.py").is_file())
 
@@ -82,9 +88,12 @@ class VislibOpsRecorderTest(unittest.TestCase):
                 break
         self.assertTrue(tampered)
         ops_path.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
-        report = vislib_ops.run_replay(ops_path, self.tmp / "tampered-work")
+        work = self.tmp / "tampered-work"
+        vislib_ops.stage(vislib_ops.FIXTURES / "synth-01-basic", work)  # phát lại cần đầu vào của bài
+        report = vislib_ops.run_replay(ops_path, work)
         self.assertFalse(report["ok"])
-        self.assertIn("op 2", report["mismatch"] or "")  # báo đúng op bị sửa, không nuốt lỗi
+        self.assertIn("op 2", report["mismatch"] or "")
+        self.assertIn("kết quả khác bản ghi", report["mismatch"] or "")
 
     def test_recorder_keeps_arguments_unchanged(self) -> None:
         # Ghi không được sửa đối số: ops ghi lại phải phản ánh đúng giá trị truyền vào `vn` (cue 0..2).

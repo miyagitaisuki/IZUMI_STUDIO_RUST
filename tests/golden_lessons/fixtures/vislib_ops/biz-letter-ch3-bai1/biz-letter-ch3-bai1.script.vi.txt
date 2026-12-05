@@ -1,0 +1,108 @@
+# Chặng 1: Mở bài — "Gửi catalog cho tôi đi" có thất lễ không?
+[1] みなさん、こんにちは！今日{きょう}から第{だい}三章{さんしょう}、社外{しゃがい}に出{だ}す文書{ぶんしょ}を勉強{べんきょう}します。 // Xin chào! Từ hôm nay ta vào Chương 3: văn bản gửi ra ngoài công ty.
+[3] 先輩{せんぱい}、取引先{とりひきさき}に「カタログを送{おく}ってください」って書{か}いてもいいですか？ // Anh ơi, em viết cho đối tác "Hãy gửi catalog cho tôi" được không ạ?
+[2] うーん、それだと命令{めいれい}みたいに聞{き}こえるよ。相手{あいて}は頼{たの}まれる側{がわ}だからね。 // Ừm, như vậy nghe như ra lệnh đấy. Đối phương là người được nhờ mà.
+[3] えっ、丁寧{ていねい}に頼{たの}んだつもりだったのに…！ // Ơ, em tưởng thế là nhờ lịch sự rồi chứ...!
+[1] 今日{きょう}は、相手{あいて}が気持{きも}ちよく引{ひ}き受{う}けてくれる「依頼状{いらいじょう}」の書{か}き方{かた}です。 // Hôm nay học cách viết "công văn đề nghị" để đối phương vui lòng nhận lời.
+[pause=3000]
+
+# Chặng 2: Công văn đề nghị (依頼状) là gì
+[1] 依頼状{いらいじょう}は、相手{あいて}に何{なに}かをお願{ねが}いしたいときに書{か}く文書{ぶんしょ}です。 // Công văn đề nghị là văn bản viết khi muốn nhờ đối phương làm việc gì đó.
+[1] 新{あたら}しい取引{とりひき}の申{もう}し込{こ}み、見積{みつ}もりや資料{しりょう}の送付{そうふ}、講演{こうえん}の依頼{いらい}などです。 // Ví dụ: đề nghị giao dịch mới, xin gửi báo giá hay tài liệu, mời diễn giả...
+[1] 大切{たいせつ}なのは、一方的{いっぽうてき}に要求{ようきゅう}する書{か}き方{かた}にしないことです。 // Điều quan trọng là không viết theo kiểu đơn phương đòi hỏi.
+[2] 相手{あいて}は、引{ひ}き受{う}けるかどうか考{かんが}える時間{じかん}が必要{ひつよう}だよね。 // Đối phương cần thời gian để cân nhắc có nhận lời hay không nhỉ.
+[1] そうです。返事{へんじ}の期限{きげん}は、相手{あいて}の状況{じょうきょう}を考{かんが}えて、ゆとりを持{も}って決{き}めます。 // Đúng vậy. Hạn trả lời phải đặt rộng rãi, có tính đến hoàn cảnh đối phương.
+[1] そして、引{ひ}き受{う}けてもらったら、必{かなら}ずお礼{れい}の気持{きも}ちを伝{つた}えましょう。 // Và khi được nhận lời, nhất định phải gửi lời cảm ơn.
+[3] 頼{たの}みっぱなしはダメなんですね！ // Nhờ xong rồi bỏ đó là không được nhỉ!
+[pause=3000]
+
+# Chặng 3: Ví dụ 1 — Xin gửi báo giá ghế văn phòng (tự soạn)
+[1] では、ケース一{いち}。事務用{じむよう}チェアの見積書{みつもりしょ}をお願{ねが}いする依頼状{いらいじょう}です。 // Ví dụ 1: công văn đề nghị gửi báo giá ghế văn phòng.
+[1] 差出人{さしだしにん}はみどり精機{せいき}の佐野{さの}さん、宛先{あてさき}は北斗{ほくと}オフィスの高田様{たかださま}です。 // Người gửi là anh Sano (Midori Seiki), người nhận là ông Takada (Hokuto Office).
+[1] 頭語{とうご}は「拝啓{はいけい}」、結語{けつご}は「敬具{けいぐ}」。お願{ねが}いの文書{ぶんしょ}なので、丁寧{ていねい}な組{く}み合{あ}わせです。 // Mở đầu "Haikei", kết "Keigu". Thư nhờ vả nên dùng cặp trang trọng.
+[2] 「前略{ぜんりゃく}」と「草々{そうそう}」は省略{しょうりゃく}の意味{いみ}だから、依頼状{いらいじょう}には使{つか}わないよ。 // "Zenryaku" và "Sōsō" mang nghĩa lược bớt, nên không dùng cho thư nhờ vả.
+[1] 次{つぎ}は「時下{じか}」。「この頃{ごろ}」という意味{いみ}で、季節{きせつ}に関係{かんけい}なく使{つか}えます。 // Tiếp là "Jika": nghĩa "dạo này", dùng được bất kể mùa nào.
+[3] 季節{きせつ}のあいさつを考{かんが}えなくていいから、便利{べんり}ですね！ // Không phải nghĩ lời chào theo mùa, tiện quá!
+[1] 本文{ほんぶん}は行{ぎょう}を変{か}えて、一字{いちじ}下{さ}げて「さて」から始{はじ}めるのが一般的{いっぱんてき}です。 // Thân thư xuống dòng, lùi một chữ và thường bắt đầu bằng "Sate".
+[1] 「つきましては、下記{かき}の条件{じょうけん}にてお見積{みつ}もりをご送付{そうふ}くださいますよう…」。 // "Vì vậy, kính mong quý công ty gửi báo giá theo các điều kiện dưới đây...".
+[2] 「送{おく}ってください」が「ご送付{そうふ}くださいますようお願{ねが}い申{もう}し上{あ}げます」になるんだ。 // "Okutte kudasai" trở thành "go-sōfu kudasaimasu yō onegai mōshiagemasu".
+[1] 急{いそ}ぐ場合{ばあい}は、「〇月{がつ}〇日{にち}までに」と日付{ひづけ}を書{か}くほうがいいです。 // Nếu gấp thì nên ghi rõ ngày: "trước ngày ... tháng ...".
+[1] ただし、「ご多忙中{たぼうちゅう}恐縮{きょうしゅく}ではございますが」と、ひと言{こと}添{そ}えます。 // Nhưng nhớ thêm câu "Biết quý vị bận rộn, thật ngại quá nhưng...".
+[3] 期限{きげん}を書{か}くときも、クッション言葉{ことば}が大事{だいじ}なんですね。 // Kể cả khi ghi hạn, câu đệm cũng quan trọng nhỉ.
+[1] 最後{さいご}に、「記{き}」の下{した}に品名{ひんめい}や数量{すうりょう}などの条件{じょうけん}を箇条書{かじょうが}きにします。 // Cuối cùng, dưới chữ "Ki" liệt kê các điều kiện như tên hàng, số lượng.
+[2] 箇条書{かじょうが}きは、「以上{いじょう}」で締{し}めるのを忘{わす}れないでね。 // Đừng quên kết phần liệt kê bằng chữ "Ijō" nhé.
+[1] 見積{みつ}もりの依頼{いらい}では、内容{ないよう}や条件{じょうけん}をできるだけ詳{くわ}しく書{か}くのがポイントです。 // Khi xin báo giá, mấu chốt là ghi nội dung, điều kiện càng chi tiết càng tốt.
+[pause=3000]
+
+# Chặng 4: Bảng phấn — khung công văn đề nghị
+[1] ここで、依頼状{いらいじょう}の型{かた}を黒板{こくばん}にまとめましょう。 // Giờ cô tóm khung công văn đề nghị lên bảng nhé.
+[1] 拝啓{はいけい}、あいさつ、「さて」と用件{ようけん}、お願{ねが}い、敬具{けいぐ}。最後{さいご}に記{き}と以上{いじょう}です。 // Haikei, lời chào, "sate" và nội dung, lời nhờ, Keigu. Cuối cùng là "Ki" và "Ijō".
+[3] 型{かた}を覚{おぼ}えれば、どんな依頼状{いらいじょう}でも書{か}けそうです！ // Nhớ khung này thì thư nhờ vả nào em cũng viết được!
+[pause=3000]
+
+# Chặng 5: Ví dụ 2 — Nhờ cửa hàng đối tác tổ chức buổi dùng thử (tự soạn)
+[1] ケース二{に}は、取引先{とりひきさき}のお店{みせ}に、試食会{ししょくかい}への協力{きょうりょく}をお願{ねが}いする依頼状{いらいじょう}です。 // Ví dụ 2: thư nhờ cửa hàng đối tác hợp tác tổ chức buổi dùng thử.
+[1] 差出人{さしだしにん}はひかりフーズの森{もり}さん、宛先{あてさき}はまるいちストアの長谷川様{はせがわさま}です。 // Người gửi: chị Mori (Hikari Foods); người nhận: ông Hasegawa (Maruichi Store).
+[1] 「平素{へいそ}は格別{かくべつ}のお引{ひ}き立{た}てを賜{たまわ}り」。いつもの感謝{かんしゃ}を伝{つた}える決{き}まり文句{もんく}です。 // "Heiso wa kakubetsu no o-hikitate o tamawari": câu cố định cảm ơn sự ủng hộ.
+[2] 「平素{へいそ}」は「いつも」、「誠{まこと}に」は「本当{ほんとう}に」の改{あらた}まった言{い}い方{かた}だよ。 // "Heiso" là "itsumo", "makoto ni" là "hontō ni" nói trang trọng.
+[1] 業務{ぎょうむ}ではなく相手{あいて}に手間{てま}をかけるお願{ねが}いなので、より丁寧{ていねい}に書{か}きます。 // Vì nhờ việc ngoài nghiệp vụ, làm phiền đối phương, nên phải viết lịch sự hơn.
+[1] 「貴店{きてん}にて試食会{ししょくかい}を開催{かいさい}させていただきたく」。自分{じぶん}がすることは謙譲語{けんじょうご}です。 // "Xin phép tổ chức buổi dùng thử tại quý cửa hàng": việc mình làm thì khiêm nhường.
+[3] お店{みせ}なら、「貴社{きしゃ}」じゃなくて「貴店{きてん}」なんですね。 // Với cửa hàng thì không phải "kisha" mà là "kiten" nhỉ.
+[1] 「お差{さ}し支{つか}えのない日程{にってい}を」。相手{あいて}にとって都合{つごう}の悪{わる}くない範囲{はんい}で、という意味{いみ}です。 // "Lịch nào không gây trở ngại": nghĩa là trong phạm vi tiện cho đối phương.
+[1] 「同封{どうふう}の用紙{ようし}にご記入{きにゅう}の上{うえ}」。返信用{へんしんよう}の用紙{ようし}や封筒{ふうとう}を一緒{いっしょ}に入{い}れておきます。 // "Điền vào giấy gửi kèm": gửi sẵn mẫu và phong bì trả lời.
+[2] 切手{きって}を貼{は}った返信用{へんしんよう}封筒{ふうとう}を入{い}れるのも、相手{あいて}への配慮{はいりょ}だね。 // Gửi kèm phong bì trả lời đã dán tem cũng là sự chu đáo với đối phương.
+[1] 「勝手{かって}ながら〇日{にち}までにご返送{へんそう}いただけますでしょうか」。期限{きげん}をお願{ねが}いする言{い}い方{かた}です。 // "Xin phép đặt hạn, quý vị gửi lại trước ngày... được không?": cách nhờ kèm hạn.
+[1] 最後{さいご}の「重{かさ}ねて」は、二{ふた}つのことを頼{たの}むときや、繰{く}り返{かえ}してお願{ねが}いするときに使{つか}います。 // Chữ "kasanete" cuối thư dùng khi nhờ hai việc hoặc nhắc lại lời nhờ.
+[3] ここでは「試食会{ししょくかい}」と「返送{へんそう}の期限{きげん}」、二{ふた}つのお願{ねが}いですね！ // Ở đây là hai lời nhờ: buổi dùng thử và hạn gửi lại!
+[pause=3000]
+
+# Chặng 6: Ba điểm khi soạn
+[1] ここで、作成{さくせい}のポイントを三{みっ}つにまとめます。 // Giờ tóm lại 3 điểm khi soạn.
+[1] 一{ひと}つ目{め}、見積{みつ}もりの依頼{いらい}は、内容{ないよう}と条件{じょうけん}を詳{くわ}しく書{か}くこと。 // Một: xin báo giá thì ghi nội dung và điều kiện thật chi tiết.
+[1] 二{ふた}つ目{め}、協力{きょうりょく}をお願{ねが}いするときは、目的{もくてき}をはっきり書{か}くこと。 // Hai: khi nhờ hợp tác, ghi rõ mục đích.
+[1] 三{みっ}つ目{め}、返信用{へんしんよう}封筒{ふうとう}を同封{どうふう}するなどの配慮{はいりょ}と、引{ひ}き受{う}けてもらった後{あと}のお礼状{れいじょう}です。 // Ba: chu đáo như gửi kèm phong bì trả lời, và gửi thư cảm ơn khi được nhận lời.
+[pause=3000]
+
+# Chặng 7: Cách nói thay thế
+[1] 同{おな}じお願{ねが}いでも、言{い}い方{かた}はいろいろあります。 // Cùng một lời nhờ, có nhiều cách nói.
+[1] 「ご多忙中{たぼうちゅう}恐縮{きょうしゅく}ですが」は、「ご多忙{たぼう}のところ恐{おそ}れ入{い}りますが」とも言{い}えます。 // "Go-tabōchū kyōshuku desu ga" còn nói là "Go-tabō no tokoro osoreirimasu ga".
+[1] 期限{きげん}がないときは、「できるだけ早{はや}くご回答{かいとう}いただけますでしょうか」と書{か}きます。 // Khi không có hạn cụ thể: "Quý vị có thể trả lời sớm nhất có thể không?".
+[1] 「何卒{なにとぞ}よろしくお願{ねが}い申{もう}し上{あ}げます」は、「ご検討{けんとう}のほど、よろしくお願{ねが}いいたします」。 // "Nanitozo yoroshiku..." có thể đổi thành "Kính mong quý vị xem xét".
+[2] 期限{きげん}がはっきりあるときと、ないときで使{つか}い分{わ}けるといいね。 // Nên dùng tùy lúc có hạn rõ ràng hay không nhé.
+[pause=3000]
+
+# Chặng 8: Luyện kính ngữ — cho/nhận: ai làm gì?
+[1] 次{つぎ}は敬語{けいご}の練習{れんしゅう}です。授受表現{じゅじゅひょうげん}で、誰{だれ}が何{なに}をするのか考{かんが}えましょう。 // Tiếp theo luyện kính ngữ: với cách nói cho–nhận, ai làm gì?
+[1] 例{たと}えば「資料{しりょう}をお送{おく}りいただく」。送{おく}るのは相手{あいて}です。 // Ví dụ "o-okuri itadaku": người gửi là đối phương.
+[1] 「資料{しりょう}を送{おく}らせていただく」なら、送{おく}るのは自分{じぶん}ですね。 // Còn "okurasete itadaku" thì người gửi là mình.
+[1] では問題{もんだい}。「ご送付{そうふ}くださいますよう」。送付{そうふ}するのは誰{だれ}？ // Câu hỏi: "go-sōfu kudasaimasu yō" — ai là người gửi?
+[pause=5000]
+[3] 相手{あいて}です！「くださる」は、相手{あいて}がしてくれることだから！ // Là đối phương! Vì "kudasaru" là việc người ta làm cho mình!
+[1] 正解{せいかい}！次{つぎ}。「試食会{ししょくかい}を開催{かいさい}させていただきたく」。開催{かいさい}するのは誰{だれ}？ // Đúng! Tiếp: "kaisai sasete itadakitaku" — ai tổ chức?
+[pause=5000]
+[2] 自分{じぶん}、つまりひかりフーズだね。「させていただく」は自分{じぶん}の行為{こうい}だよ。 // Là mình, tức Hikari Foods. "Sasete itadaku" là hành động của mình.
+[1] 最後{さいご}。「ご返送{へんそう}いただけますでしょうか」。返送{へんそう}するのは？ // Câu cuối: "go-hensō itadakemasu deshō ka" — ai gửi lại?
+[pause=5000]
+[3] 相手{あいて}のお店{みせ}です！ // Là cửa hàng đối tác ạ!
+[pause=3000]
+
+# Chặng 9: Luyện tập ứng dụng — đổi cách nói thường sang kính ngữ
+[1] 最後{さいご}は応用練習{おうようれんしゅう}。普通{ふつう}の言{い}い方{かた}を、依頼状{いらいじょう}の敬語{けいご}に直{なお}しましょう。 // Cuối cùng là luyện tập ứng dụng: chuyển cách nói thường sang kính ngữ.
+[1] 一問目{いちもんめ}。「パンフレットを送{おく}ってもらえますか」。正{ただ}しいのはどれ？ // Câu 1: "Gửi tôi tờ rơi được không?" — câu nào đúng?
+[pause=5000]
+[1] 答{こた}えは二番{にばん}、「パンフレットをご送付{そうふ}いただけますでしょうか」です。 // Đáp án số 2: "Panfuretto o go-sōfu itadakemasu deshō ka".
+[1] 二問目{にもんめ}。「忙{いそが}しいのに悪{わる}いけど」。依頼状{いらいじょう}らしく言{い}うと？ // Câu 2: "Biết anh bận mà ngại ghê" — nói kiểu công văn thì sao?
+[pause=5000]
+[1] 答{こた}えは一番{いちばん}、「ご多忙中{たぼうちゅう}恐縮{きょうしゅく}ではございますが」です。 // Đáp án số 1: "Go-tabōchū kyōshuku de wa gozaimasu ga".
+[1] 三問目{さんもんめ}。「来週{らいしゅう}の金曜{きんよう}までに返事{へんじ}をください」。 // Câu 3: "Trả lời trước thứ Sáu tuần sau nhé".
+[pause=5000]
+[1] 答{こた}えは三番{さんばん}、「〇日{にち}までにご返信{へんしん}いただければ幸{さいわ}いです」です。 // Đáp án số 3: "Nếu quý vị trả lời trước ngày... thì thật quý".
+[3] 全部{ぜんぶ}相手{あいて}がすることなのに、自分{じぶん}がお願{ねが}いする形{かたち}になっていますね！ // Toàn là việc đối phương làm, nhưng đều viết thành lời mình nhờ nhỉ!
+[pause=3000]
+
+# Chặng 10: Tổng kết
+[1] 今日{きょう}のまとめです。依頼状{いらいじょう}は、相手{あいて}の立場{たちば}に立{た}って丁寧{ていねい}にお願{ねが}いする文書{ぶんしょ}です。 // Tóm tắt: công văn đề nghị là thư nhờ vả lịch sự, đặt mình vào vị trí đối phương.
+[1] 拝啓{はいけい}と敬具{けいぐ}、「さて」で本文{ほんぶん}、期限{きげん}にはクッション言葉{ことば}、そして最後{さいご}はお礼{れい}です。 // Haikei–Keigu, "sate" mở thân thư, câu đệm khi ghi hạn, cuối cùng là cảm ơn.
+[2] はなさん、さっきのメール、もう一度{いちど}書{か}き直{なお}してみたら？ // Hana này, thử viết lại cái thư lúc nãy xem?
+[3] はい！「カタログをご送付{そうふ}いただけますでしょうか」。これで完璧{かんぺき}です！ // Vâng! "Katarogu o go-sōfu itadakemasu deshō ka". Thế là hoàn hảo!
+[1] 次回{じかい}は第{だい}三章{さんしょう}の二{に}、「詫{わ}び状{じょう}」です。ミスをしたときの謝{あやま}り方{かた}を学{まな}びましょう。 // Bài sau: Chương 3 phần 2, "Thư xin lỗi" — học cách xin lỗi khi mắc lỗi.
