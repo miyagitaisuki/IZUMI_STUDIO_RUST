@@ -100,8 +100,7 @@ fn read_json(path: &Path) -> Result<PyValue, VislibError> {
         path: path.to_path_buf(),
         source,
     })?;
-    let text = String::from_utf8_lossy(&bytes);
-    let text = text.strip_prefix('\u{feff}').unwrap_or(&text);
+    let text = super::script::decode_utf8_sig(&bytes)?;
     PyValue::from_json_str(text).map_err(|e| VislibError::PyValueError(e.to_string()))
 }
 

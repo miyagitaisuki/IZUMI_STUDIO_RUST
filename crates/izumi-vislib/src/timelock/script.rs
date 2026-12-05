@@ -60,8 +60,35 @@ pub fn parse_script_lines_for_manifest(path: &Path) -> Result<Vec<PyDict>, Visli
         path: path.to_path_buf(),
         source,
     })?;
-    let text = String::from_utf8_lossy(&bytes);
-    Ok(parse_script_text(
-        text.strip_prefix('\u{feff}').unwrap_or(&text),
-    ))
+    let text = decode_utf8_sig(&bytes)?;
+    Ok(parse_script_text(text))
+}
+
+/// `open(encoding="utf-8-sig")`: bỏ BOM; byte không phải UTF-8 thì báo `ValueError` (Python: `UnicodeDecodeError`).
+pub(crate) fn decode_utf8_sig(bytes: &[u8]) -> Result<&str, VislibError> {
+    let text = std::str::from_utf8(bytes)
+        .map_err(|e| VislibError::PyValueError(format!("'utf-8' codec can't decode: {e}")))?;
+    Ok(text.strip_prefix('\u{feff}').unwrap_or(text))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn invalid_utf8_file_is_value_error_not_lossy() {
+        let dir = std::env::temp_dir().join(format!("vislib_script_utf8_{}", std::process::id()));
+        std::fs::create_dir_all(&dir).expect("tạo thư mục tạm");
+        let path = dir.join("bad.txt");
+        std::fs::write(&path, [b'[', b'1', b']', b' ', 0xff, 0xfe, b'x']).expect("ghi file");
+        let err = parse_script_lines_for_manifest(&path).err();
+        let _ = std::fs::remove_dir_all(&dir);
+        assert_eq!(err.and_then(|e| e.py_exception_type()), Some("ValueError"));
+    }
+
+    #[test]
+    fn bom_is_stripped_before_parsing() {
+        let text = decode_utf8_sig("\u{feff}[1] あ".as_bytes()).expect("utf-8 hợp lệ");
+        assert_eq!(parse_script_text(text).len(), 1);
+    }
 }
