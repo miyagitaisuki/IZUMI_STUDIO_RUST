@@ -53,6 +53,12 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
+### 2026-12-05: `4_build.py` có cờ `--engine {python,rust}`; khóa shot Blender v2 băm nội dung (PR #35, hash ghi sau khi merge)
+
+* `_shot_key` v2 băm nội dung tài sản thay vì `mtime`; `touch` không còn làm dựng lại shot. Thứ tự file theo chuỗi POSIX để khớp Rust. Tham số `root` (mặc định gốc repo) để golden dùng fixture.
+* `--engine {python,rust}`, mặc định `python` (không đổi hành vi). `rust` gọi `izumi pipeline blender-shots` (binary đặt qua `IZUMI_RUST_BIN`, mặc định `izumi`) trước khi Python xin lease, rồi bỏ qua các bước shot đã làm.
+* Golden: `tools/gen_blender_key_golden.py --check` chạy trong CI (job `gate-parity-golden`).
+
 ### 2026-12-05: `2b_gen_assets.py` có cờ `--engine {python,rust}` (PR #33, hash ghi khi commit)
 
 Thêm cờ `--engine`; mặc định `python`, không đổi hành vi. `--engine rust` gọi `izumi pipeline assets2b` (binary đặt qua `IZUMI_RUST_BIN`, mặc định `izumi`), cùng đầu ra `build/imeji_assets.json` và mục docs. Lệnh catalog `gen_assets` có tham số `engine`. Golden đối chứng: `crates/izumi-pipeline/tests/parity_2b/`, sinh bởi `tools/gen_2b_parity_golden.py`.

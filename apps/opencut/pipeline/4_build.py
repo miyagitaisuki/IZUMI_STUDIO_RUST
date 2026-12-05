@@ -100,12 +100,25 @@ def _shot_output(lesson: Path, spec: Path) -> Path:
     return INTRO_APP / "public" / "blender-shots" / lesson.name / f"{spec.stem}.mp4"
 
 
-def _shot_key(spec: Path) -> str:
-    """Đổi khi file mô tả, script dựng shot, hoặc file mà shot trỏ tới đổi."""
-    digest = hashlib.sha256(spec.read_bytes())
-    package = REPO.parent.parent / "packages" / "izumi_blender"
-    for source in sorted(package.rglob("*.py")):
+SHOT_KEY_VERSION = b"izumi-blender-shot-v2\n"
+
+
+def _shot_key(spec: Path, *, root: Path | None = None) -> str:
+    """Khóa băm NỘI DUNG (v2, Chặng 3 · 3.4): đổi khi spec, mã `packages/izumi_blender/**/*.py`,
+    hoặc nội dung file tài sản mà spec trỏ tới đổi. Không dùng mtime/đường dẫn tuyệt đối,
+    nên `touch` không làm dựng lại và copy repo sang máy khác không đổi khóa.
+    Rust (`izumi_pipeline::blender::shot_key`) tính đúng cùng công thức; golden: tools/gen_blender_key_golden.py."""
+    root = (REPO.parent.parent if root is None else root).resolve()
+    opencut = root / "apps" / "opencut"
+    package = root / "packages" / "izumi_blender"
+    digest = hashlib.sha256(SHOT_KEY_VERSION)
+    digest.update(b"spec\0")
+    digest.update(spec.read_bytes())
+    # Sắp theo chuỗi POSIX (không theo từng phần đường dẫn) để Rust (BTreeMap theo byte) cho cùng thứ tự.
+    for source in sorted(package.rglob("*.py"), key=lambda q: q.relative_to(package).as_posix()):
+        digest.update(b"py\0" + source.relative_to(package).as_posix().encode() + b"\0")
         digest.update(source.read_bytes())
+        digest.update(b"\0")
 
     def walk(value):
         if isinstance(value, dict):
@@ -117,16 +130,19 @@ def _shot_key(spec: Path) -> str:
         elif isinstance(value, str):
             yield value
 
+    # Tập tài sản đã sắp xếp: thứ tự khóa JSON không ảnh hưởng khóa (Rust không giữ thứ tự khóa).
+    assets: dict[str, str] = {}
     for text in walk(json.loads(spec.read_text(encoding="utf-8"))):
-        for base in (spec.parent, REPO, REPO.parent.parent):
+        for base in (spec.parent, opencut, root):
             try:
                 path = base / text
                 if path.is_file():
-                    info = path.stat()
-                    digest.update(f"{path}|{info.st_size}|{info.st_mtime_ns}".encode())
+                    assets[text] = hashlib.sha256(path.read_bytes()).hexdigest()
                     break
             except (OSError, ValueError):
                 break
+    for text in sorted(assets):
+        digest.update(b"asset\0" + text.encode() + b"\0" + assets[text].encode() + b"\0")
     return digest.hexdigest()
 
 
@@ -612,9 +628,22 @@ def _write_build_timing(lesson: Path, stage: str, level: str, step_timings: list
     return out
 
 
+def _run_rust_shots(lesson: Path) -> int:
+    """Gọi bản Rust `izumi pipeline blender-shots` (Chặng 3 · 3.4): cache khóa nội dung + một lease GPU cho cả chuỗi shot.
+    Chạy TRƯỚC khi Python xin lease của cả bài, để hai bên không tranh lease của nhau."""
+    binary = os.environ.get("IZUMI_RUST_BIN", "izumi")
+    try:
+        return subprocess.run([binary, "pipeline", "blender-shots", str(lesson)], cwd=REPO, check=False).returncode
+    except FileNotFoundError:
+        print(f"[4_build] KHÓA CỨNG: không tìm thấy '{binary}' cho --engine rust (đặt IZUMI_RUST_BIN)", file=sys.stderr)
+        return 2
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("lesson_dir", type=Path)
+    parser.add_argument("--engine", choices=("python", "rust"), default="python",
+                        help="python (mặc định): dựng shot Blender bằng Python; rust: để izumi-pipeline dựng shot")
     parser.add_argument("--stage", choices=("preview", "all"), default="all")
     parser.add_argument("--title")
     parser.add_argument("--level", default="N5")
@@ -662,6 +691,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[4_build] KHÓA CỨNG (Aoi Preview QC): {gate_msg}", file=sys.stderr)
             return 2
 
+    if not args.dry_run and args.engine == "rust":
+        rc = _run_rust_shots(lesson)
+        if rc:
+            print(f"[4_build] --engine rust: dựng shot lỗi (exit {rc}), dừng.", file=sys.stderr)
+            return rc
+
     lease_held = False
     if not args.dry_run:
         sync_custom_scenes(lesson)
@@ -696,7 +731,13 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[4_build] {done + 1}. {label}: {subprocess.list2cmdline(command)}", flush=True)
             spec = lesson / "blender_shots" / f"{label.removeprefix('blender ')}.json"
             is_shot = label.startswith("blender ")
-            if not args.dry_run and is_shot and _shot_is_current(lesson, spec):
+            if not args.dry_run and is_shot and args.engine == "rust":
+                print(f"[4_build] bỏ qua '{label}': đã dựng bằng --engine rust", flush=True)
+                step_timings.append({
+                    "index": done + 1, "label": label, "needs_gpu": step_needs_gpu,
+                    "skipped": True, "exit_code": 0, "elapsed_s": 0.0,
+                })
+            elif not args.dry_run and is_shot and _shot_is_current(lesson, spec):
                 print(f"[4_build] bỏ qua '{label}': file mô tả không đổi", flush=True)
                 step_timings.append({
                     "index": done + 1, "label": label, "needs_gpu": step_needs_gpu,

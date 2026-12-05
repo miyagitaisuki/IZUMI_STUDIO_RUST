@@ -19,6 +19,18 @@ pub enum PipelineCommands {
     Build(Box<BuildArgs>),
     /// Bước 2b native: sinh ảnh/SFX qua IMEJI v2 từ storyboard đã duyệt (thay `2b_gen_assets.py`)
     Assets2b(Box<Assets2bArgs>),
+    /// Bước 3.4 native: dựng shot Blender (blender_shots/*.json) với cache khóa nội dung và một lease GPU cho cả lô
+    BlenderShots(Box<BlenderShotsArgs>),
+}
+
+#[derive(Debug, clap::Args)]
+pub struct BlenderShotsArgs {
+    /// Thư mục bài (chứa blender_shots/*.json)
+    pub lesson_dir: PathBuf,
+
+    /// Chỉ liệt kê shot nào cần dựng, không khởi chạy Blender, không xin lease
+    #[arg(long)]
+    pub dry_run: bool,
 }
 
 #[derive(Debug, clap::Args)]
@@ -141,6 +153,7 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
             }
         },
         PipelineCommands::Assets2b(args) => run_assets2b(*args).await,
+        PipelineCommands::BlenderShots(args) => run_blender_shots(*args).await,
         PipelineCommands::Build(args) => {
             let BuildArgs {
                 lesson_dir,
@@ -365,6 +378,56 @@ fn infer_opencut_repo_dir(lesson_dir: &Path) -> PathBuf {
 }
 
 /// Bước 2b native: đọc cấu hình, chạy `izumi_pipeline::assets2b::run`, in đúng dòng kết quả như `2b_gen_assets.py`.
+async fn run_blender_shots(args: BlenderShotsArgs) -> ExitCode {
+    let root = crate::resolve_root(None);
+    let hub_url = PipelineConfig::default().hub_url;
+    let mut cfg = izumi_pipeline::blender::BlenderShotsConfig::new(&root, hub_url);
+    cfg.dry_run = args.dry_run;
+    cfg.python_bin = std::env::var("IZUMI_PYTHON")
+        .ok()
+        .filter(|v| !v.trim().is_empty())
+        .unwrap_or_else(|| "python".to_string());
+    cfg.blender_bin = std::env::var("BLENDER_BIN")
+        .ok()
+        .filter(|v| !v.trim().is_empty());
+
+    let db_path = root.join("workspace").join("opencut.db");
+    let db = match IzumiDb::open(&db_path) {
+        Ok(db) => db,
+        Err(err) => {
+            eprintln!(
+                "[blender_shots] FAIL: không mở được {}: {err}",
+                db_path.display()
+            );
+            return ExitCode::from(1);
+        }
+    };
+
+    let name = args
+        .lesson_dir
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    match izumi_pipeline::blender::run_shots(&args.lesson_dir, &cfg, &db).await {
+        Ok(outcome) => {
+            for shot in &outcome.shots {
+                println!(
+                    "[blender_shots] {:?}: {} -> {}",
+                    shot.status,
+                    shot.stem,
+                    shot.output.display()
+                );
+            }
+            println!("[blender_shots] OK: {name} ({} shot)", outcome.shots.len());
+            ExitCode::from(0)
+        }
+        Err(err) => {
+            eprintln!("[blender_shots] FAIL: {name}: {err}");
+            ExitCode::from(1)
+        }
+    }
+}
+
 async fn run_assets2b(args: Assets2bArgs) -> ExitCode {
     let root = crate::resolve_root(None);
     let imeji_url = args

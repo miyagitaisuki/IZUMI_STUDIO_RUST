@@ -1,0 +1,15 @@
+{
+  "duration": 3.0,
+  "background": {
+    "image": "../assets/bg.png"
+  },
+  "layers": [
+    {
+      "image": "../../../../../assets/logo.png",
+      "depth": 1
+    },
+    {
+      "image": "missing/none.png"
+    }
+  ]
+}
