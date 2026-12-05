@@ -16,7 +16,8 @@ use regex::Regex;
 use crate::assets_fs::AssetFs;
 use crate::error::VislibError;
 use crate::py::{
-    py_len, py_prefix_chars, py_repr, py_split, py_str, py_str_or_empty, py_strip, PyDict, PyValue,
+    py_len, py_prefix_chars, py_repr, py_split, py_str, py_str_or_empty, py_strip, seq, PyDict,
+    PyValue,
 };
 
 /// `TEMPLATES`.
@@ -421,21 +422,21 @@ fn get<'a>(d: &'a PyDict, key: &str) -> &'a PyValue {
     d.get(key).unwrap_or(&NONE)
 }
 
-/// Duyệt `for x in value` của Python: list/tuple theo phần tử, chuỗi theo ký tự, dict theo khóa.
+/// Duyệt `for x in value` của Python, gắn tiền tố `what` vào thông điệp lỗi (dùng chung [`py_iter`] của `seq`).
 fn py_iter<'a>(value: &'a PyValue, what: &str) -> Result<Vec<Cow<'a, PyValue>>, VislibError> {
-    match value {
-        PyValue::List(items) | PyValue::Tuple(items) => {
-            Ok(items.iter().map(Cow::Borrowed).collect())
-        }
-        PyValue::Str(s) => Ok(s
-            .chars()
-            .map(|c| Cow::Owned(PyValue::Str(c.to_string())))
-            .collect()),
-        PyValue::Dict(d) => Ok(d.keys().map(|k| Cow::Owned(PyValue::from(k))).collect()),
-        other => Err(VislibError::type_error(format!(
-            "{what}: '{}' object is not iterable",
-            other.type_name()
-        ))),
+    match seq::py_iter(value).map_err(|e| prefix_context(e, what))? {
+        Cow::Borrowed(items) => Ok(items.iter().map(Cow::Borrowed).collect()),
+        Cow::Owned(items) => Ok(items.into_iter().map(Cow::Owned).collect()),
+    }
+}
+
+fn prefix_context(err: VislibError, what: &str) -> VislibError {
+    match err {
+        VislibError::PyTypeError { py_type, context } => VislibError::PyTypeError {
+            py_type,
+            context: format!("{what}: {context}"),
+        },
+        other => other,
     }
 }
 
