@@ -1,0 +1,145 @@
+{
+  "GET /system/health": [
+    [
+      200,
+      {
+        "status": "ok"
+      }
+    ]
+  ],
+  "POST /system/unload": [
+    [
+      200,
+      {
+        "ok": true
+      }
+    ]
+  ],
+  "POST /image/generate": [
+    [
+      200,
+      {
+        "status": "completed",
+        "asset_id": "img_fox",
+        "cache_hit": false,
+        "provider": "sd"
+      }
+    ],
+    [
+      200,
+      {
+        "status": "completed",
+        "asset_id": "img_lantern",
+        "cache_hit": false,
+        "provider": "sd"
+      }
+    ],
+    [
+      200,
+      {
+        "status": "completed",
+        "asset_id": "img_crane",
+        "cache_hit": true,
+        "provider": "sd"
+      }
+    ]
+  ],
+  "GET /image/img_fox?meta=true": [
+    [
+      200,
+      {
+        "asset_id": "img_fox",
+        "file_relpath": "images/fox.png"
+      }
+    ]
+  ],
+  "GET /image/img_lantern?meta=true": [
+    [
+      200,
+      {
+        "asset_id": "img_lantern",
+        "file_relpath": "images/lantern.png"
+      }
+    ]
+  ],
+  "GET /image/img_crane?meta=true": [
+    [
+      200,
+      {
+        "asset_id": "img_crane",
+        "file_relpath": "images/crane.png"
+      }
+    ]
+  ],
+  "POST /audio/sfx": [
+    [
+      202,
+      {
+        "status": "queued",
+        "job_id": "job_door"
+      }
+    ],
+    [
+      200,
+      {
+        "status": "completed",
+        "asset_id": "sfx_steps",
+        "cache_hit": false,
+        "provider": "audiogen"
+      }
+    ],
+    [
+      200,
+      {
+        "status": "completed",
+        "asset_id": "sfx_bell",
+        "cache_hit": false,
+        "provider": "audiogen"
+      }
+    ]
+  ],
+  "GET /jobs/job_door": [
+    [
+      200,
+      {
+        "job_id": "job_door",
+        "status": "processing"
+      }
+    ],
+    [
+      200,
+      {
+        "job_id": "job_door",
+        "status": "completed",
+        "asset_id": "sfx_door"
+      }
+    ]
+  ],
+  "GET /audio/sfx_door?meta=true": [
+    [
+      200,
+      {
+        "asset_id": "sfx_door",
+        "file_relpath": "audio/door.wav"
+      }
+    ]
+  ],
+  "GET /audio/sfx_steps?meta=true": [
+    [
+      200,
+      {
+        "asset_id": "sfx_steps",
+        "file_relpath": "audio/steps.wav"
+      }
+    ]
+  ],
+  "GET /audio/sfx_bell?meta=true": [
+    [
+      200,
+      {
+        "asset_id": "sfx_bell",
+        "file_relpath": "audio/bell.wav"
+      }
+    ]
+  ]
+}

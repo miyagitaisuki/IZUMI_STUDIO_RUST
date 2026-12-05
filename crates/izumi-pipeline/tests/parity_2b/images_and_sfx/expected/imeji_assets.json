@@ -1,0 +1,62 @@
+{
+  "bgm": null,
+  "images": {
+    "s01": [
+      {
+        "asset_id": "img_fox",
+        "cache_hit": false,
+        "caption": "Cáo đỏ",
+        "disk_path": "<ASSETS>/images/fox.png",
+        "prompt": "a red fox in a forest",
+        "remotion_src": "imeji-images/fox.png"
+      },
+      {
+        "asset_id": "img_lantern",
+        "cache_hit": false,
+        "caption": "",
+        "disk_path": "<ASSETS>/images/lantern.png",
+        "prompt": "a blue lantern",
+        "remotion_src": "imeji-images/lantern.png"
+      },
+      {
+        "asset_id": "img_crane",
+        "cache_hit": true,
+        "caption": "",
+        "disk_path": "<ASSETS>/images/crane.png",
+        "prompt": "a paper crane",
+        "remotion_src": "imeji-images/crane.png"
+      }
+    ]
+  },
+  "lesson_id": "parity-2b-basic",
+  "sfx": {
+    "s01": [
+      {
+        "asset_id": "sfx_door",
+        "cache_hit": false,
+        "disk_path": "<ASSETS>/audio/door.wav",
+        "key": "door",
+        "prompt": "door creak",
+        "remotion_src": "imeji-audio/door.wav"
+      },
+      {
+        "asset_id": "sfx_steps",
+        "cache_hit": false,
+        "disk_path": "<ASSETS>/audio/steps.wav",
+        "key": "s01_sfx_1",
+        "prompt": "footsteps",
+        "remotion_src": "imeji-audio/steps.wav"
+      }
+    ],
+    "s02": [
+      {
+        "asset_id": "sfx_bell",
+        "cache_hit": false,
+        "disk_path": "<ASSETS>/audio/bell.wav",
+        "key": "s02_sfx_0",
+        "prompt": "bell chime",
+        "remotion_src": "imeji-audio/bell.wav"
+      }
+    ]
+  }
+}

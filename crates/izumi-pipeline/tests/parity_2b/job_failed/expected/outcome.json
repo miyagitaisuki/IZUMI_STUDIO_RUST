@@ -1,0 +1,4 @@
+{
+  "error_contains": "job 'job_bad' failed: GPU OOM",
+  "ok": false
+}

@@ -53,6 +53,10 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
+### 2026-12-05: `2b_gen_assets.py` có cờ `--engine {python,rust}` (PR #33, hash ghi khi commit)
+
+Thêm cờ `--engine`; mặc định `python`, không đổi hành vi. `--engine rust` gọi `izumi pipeline assets2b` (binary đặt qua `IZUMI_RUST_BIN`, mặc định `izumi`), cùng đầu ra `build/imeji_assets.json` và mục docs. Lệnh catalog `gen_assets` có tham số `engine`. Golden đối chứng: `crates/izumi-pipeline/tests/parity_2b/`, sinh bởi `tools/gen_2b_parity_golden.py`.
+
 ### 2026-12-02: `2_gate_director.py` thêm `role`/`source` và cảnh báo cấu trúc bài (commit `58a43e85`)
 
 - Cảnh báo (chưa chặn) khi thiếu quiz, thiếu CTA, hook ước > 15 s, cảnh kiến thức thiếu `source`; `source` sai định dạng thì FAIL. Brief luật 9. Test: `scripts/test_gate2_structure.py`. Chi tiết ở README gốc.

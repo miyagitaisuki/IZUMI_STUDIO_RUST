@@ -1,0 +1,25 @@
+{
+  "bgm": null,
+  "images": {
+    "s01": [
+      {
+        "asset_id": "img_same_1",
+        "cache_hit": false,
+        "caption": "",
+        "disk_path": "<ASSETS>/images/same_1.png",
+        "prompt": "same prompt",
+        "remotion_src": "imeji-images/same_1.png"
+      },
+      {
+        "asset_id": "img_same_2",
+        "cache_hit": true,
+        "caption": "",
+        "disk_path": "<ASSETS>/images/same_2.png",
+        "prompt": "same prompt",
+        "remotion_src": "imeji-images/same_2.png"
+      }
+    ]
+  },
+  "lesson_id": "parity-2b-repeat",
+  "sfx": {}
+}

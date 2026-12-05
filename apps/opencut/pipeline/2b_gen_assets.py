@@ -17,6 +17,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import subprocess
 from pathlib import Path
 import sys
 from typing import Any
@@ -74,15 +76,39 @@ def _append_assets_to_filtered_docs(lesson_dir: Path, manifest: dict[str, Any]) 
         docs_path.write_text(raw + "\n".join(lines) + "\n", encoding="utf-8")
 
 
+def _run_rust_engine(lesson_dir: Path, *, dry_run: bool, keep_vram: bool) -> int:
+    """Gọi bản Rust `izumi pipeline assets2b`. Cổng duyệt và ghi file do Rust làm; Python chỉ chuyển tiếp mã thoát."""
+    binary = os.environ.get("IZUMI_RUST_BIN", "izumi")
+    cmd = [binary, "pipeline", "assets2b", str(lesson_dir)]
+    if dry_run:
+        cmd.append("--dry-run")
+    if keep_vram:
+        cmd.append("--keep-vram")
+    try:
+        return subprocess.run(cmd, cwd=REPO, check=False).returncode
+    except FileNotFoundError:
+        print(f"[2b_gen_assets] FAIL: không tìm thấy '{binary}' (đặt IZUMI_RUST_BIN)", file=sys.stderr)
+        return 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("target", help="Path to <lesson_dir> or <lesson_dir>/storyboard.json")
     parser.add_argument("--dry-run", action="store_true", help="Inspect asset requests without calling GPU generation")
     parser.add_argument("--keep-vram", action="store_true", help="Do not call /system/unload after batch completion")
+    parser.add_argument(
+        "--engine",
+        choices=("python", "rust"),
+        default="python",
+        help="python: đường cũ (mặc định). rust: gọi `izumi pipeline assets2b` (Chặng 3 · 3.3), cùng đầu ra.",
+    )
     args = parser.parse_args(argv)
 
     target = Path(args.target).resolve()
     lesson_dir = target.parent if target.name == "storyboard.json" else target
+
+    if args.engine == "rust":
+        return _run_rust_engine(lesson_dir, dry_run=args.dry_run, keep_vram=args.keep_vram)
 
     ok, msg = _verify_approved(lesson_dir)
     if not ok:

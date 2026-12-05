@@ -1,0 +1,53 @@
+[
+  {
+    "body": {
+      "negative_prompt": "",
+      "prompt": "same prompt",
+      "seed": 42,
+      "semantic_reuse": true,
+      "style_preset": "ui_flat",
+      "tags": [
+        "parity-2b-repeat",
+        "s01"
+      ],
+      "use_cache": true,
+      "wait": true,
+      "wait_timeout_sec": 120.0
+    },
+    "method": "POST",
+    "path": "/image/generate"
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/image/img_same_1?meta=true"
+  },
+  {
+    "body": {
+      "negative_prompt": "",
+      "prompt": "same prompt",
+      "seed": 43,
+      "semantic_reuse": true,
+      "style_preset": "ui_flat",
+      "tags": [
+        "parity-2b-repeat",
+        "s01"
+      ],
+      "use_cache": true,
+      "wait": true,
+      "wait_timeout_sec": 120.0
+    },
+    "method": "POST",
+    "path": "/image/generate"
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/image/img_same_2?meta=true"
+  },
+  {
+    "body": {},
+    "method": "POST",
+    "path": "/system/unload"
+  }
+]

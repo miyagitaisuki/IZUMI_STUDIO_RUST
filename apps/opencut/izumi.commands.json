@@ -251,11 +251,12 @@
       "name": "gen_assets",
       "description": "Sinh ảnh và sound effect (SFX) cho bài theo storyboard.json (image_prompt, sfx_prompts) qua IMEJI v2; ghi build/imeji_assets.json (không sinh BGM).",
       "cwd": ".",
-      "argv": ["{python}", "pipeline/2b_gen_assets.py", {"pos": "target"}, {"flag": "--dry-run", "param": "dry_run"}, {"flag": "--keep-vram", "param": "keep_vram"}],
+      "argv": ["{python}", "pipeline/2b_gen_assets.py", {"pos": "target"}, {"flag": "--dry-run", "param": "dry_run"}, {"flag": "--keep-vram", "param": "keep_vram"}, {"opt": "--engine", "param": "engine"}],
       "params": {
         "target": {"type": "string", "format": "path", "description": "lessons/<ten> hoặc lessons/<ten>/storyboard.json"},
         "dry_run": {"type": "boolean"},
-        "keep_vram": {"type": "boolean", "description": "không nhả VRAM sau khi xong"}
+        "keep_vram": {"type": "boolean", "description": "không nhả VRAM sau khi xong"},
+        "engine": {"type": "string", "enum": ["python", "rust"], "description": "python (mặc định): đường cũ; rust: bản native `izumi pipeline assets2b`, cùng đầu ra"}
       },
       "required": ["target"],
       "timeout": 3600

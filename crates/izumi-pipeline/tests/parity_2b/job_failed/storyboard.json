@@ -1,0 +1,9 @@
+{
+  "lesson_id": "parity-2b-fail",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "image_prompt": "broken prompt"
+    }
+  ]
+}

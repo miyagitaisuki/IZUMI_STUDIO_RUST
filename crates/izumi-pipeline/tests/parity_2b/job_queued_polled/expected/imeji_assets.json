@@ -1,0 +1,17 @@
+{
+  "bgm": null,
+  "images": {
+    "s01": [
+      {
+        "asset_id": "img_dusk",
+        "cache_hit": false,
+        "caption": "",
+        "disk_path": "<ASSETS>/images/dusk.png",
+        "prompt": "lantern at dusk",
+        "remotion_src": "imeji-images/dusk.png"
+      }
+    ]
+  },
+  "lesson_id": "parity-2b-poll",
+  "sfx": {}
+}

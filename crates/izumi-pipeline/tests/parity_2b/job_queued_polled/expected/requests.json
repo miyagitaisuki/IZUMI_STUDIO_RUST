@@ -1,0 +1,45 @@
+[
+  {
+    "body": {
+      "negative_prompt": "",
+      "prompt": "lantern at dusk",
+      "seed": 42,
+      "semantic_reuse": true,
+      "style_preset": "ui_flat",
+      "tags": [
+        "parity-2b-poll",
+        "s01"
+      ],
+      "use_cache": true,
+      "wait": true,
+      "wait_timeout_sec": 120.0
+    },
+    "method": "POST",
+    "path": "/image/generate"
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/jobs/job_img"
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/jobs/job_img"
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/jobs/job_img"
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/image/img_dusk?meta=true"
+  },
+  {
+    "body": {},
+    "method": "POST",
+    "path": "/system/unload"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "bgm": null,
+  "images": {
+    "s01": [
+      {
+        "asset_id": "img_empty",
+        "cache_hit": false,
+        "caption": "",
+        "disk_path": "",
+        "prompt": "asset without path",
+        "remotion_src": ""
+      }
+    ]
+  },
+  "lesson_id": "parity-2b-norel",
+  "sfx": {}
+}

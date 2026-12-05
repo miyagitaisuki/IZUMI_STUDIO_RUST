@@ -1,0 +1,54 @@
+{
+  "GET /system/health": [
+    [
+      200,
+      {
+        "status": "ok"
+      }
+    ]
+  ],
+  "POST /system/unload": [
+    [
+      200,
+      {
+        "ok": true
+      }
+    ]
+  ],
+  "POST /image/generate": [
+    [
+      200,
+      {
+        "status": "completed",
+        "asset_id": "img_same_1",
+        "cache_hit": false
+      }
+    ],
+    [
+      200,
+      {
+        "status": "completed",
+        "asset_id": "img_same_2",
+        "cache_hit": true
+      }
+    ]
+  ],
+  "GET /image/img_same_1?meta=true": [
+    [
+      200,
+      {
+        "asset_id": "img_same_1",
+        "file_relpath": "images/same_1.png"
+      }
+    ]
+  ],
+  "GET /image/img_same_2?meta=true": [
+    [
+      200,
+      {
+        "asset_id": "img_same_2",
+        "file_relpath": "images/same_2.png"
+      }
+    ]
+  ]
+}

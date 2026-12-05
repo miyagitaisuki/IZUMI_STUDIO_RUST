@@ -1,0 +1,36 @@
+{
+  "lesson_id": "parity-2b-basic",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "image_prompt": {
+        "prompt": "a red fox in a forest",
+        "width": 512,
+        "height": 512,
+        "style_preset": "ui_flat",
+        "caption": "Cáo đỏ"
+      },
+      "image_prompts": [
+        "a blue lantern",
+        "a paper crane"
+      ],
+      "sfx_prompts": [
+        {
+          "prompt": "door creak",
+          "key": "door",
+          "duration_sec": 2.5
+        },
+        "footsteps"
+      ]
+    },
+    {
+      "scene_id": "s02",
+      "sfx_prompts": [
+        {
+          "prompt": "bell chime",
+          "category": "game_fx"
+        }
+      ]
+    }
+  ]
+}

@@ -17,6 +17,30 @@ pub enum PipelineCommands {
     ExportTs { out_dir: PathBuf },
     /// Run Gate checks, validate bundle/plan, and orchestrate lesson build
     Build(Box<BuildArgs>),
+    /// Bước 2b native: sinh ảnh/SFX qua IMEJI v2 từ storyboard đã duyệt (thay `2b_gen_assets.py`)
+    Assets2b(Box<Assets2bArgs>),
+}
+
+#[derive(Debug, clap::Args)]
+pub struct Assets2bArgs {
+    /// Thư mục bài (chứa storyboard.json đã duyệt)
+    pub lesson_dir: PathBuf,
+
+    /// Chỉ liệt kê yêu cầu, không gọi IMEJI, không xin lease
+    #[arg(long)]
+    pub dry_run: bool,
+
+    /// Không gọi /system/unload sau batch (giữ VRAM)
+    #[arg(long)]
+    pub keep_vram: bool,
+
+    /// Địa chỉ IMEJI v2 (mặc định: biến IMEJI_V2_URL, rồi http://127.0.0.1:8002)
+    #[arg(long)]
+    pub imeji_url: Option<String>,
+
+    /// Thư mục gốc IMEJI (mặc định: biến IMEJI_ROOT, rồi `ROOT/services/imeji`)
+    #[arg(long)]
+    pub imeji_root: Option<PathBuf>,
 }
 
 #[derive(Debug, clap::Args)]
@@ -116,6 +140,7 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                 ExitCode::from(1)
             }
         },
+        PipelineCommands::Assets2b(args) => run_assets2b(*args).await,
         PipelineCommands::Build(args) => {
             let BuildArgs {
                 lesson_dir,
@@ -337,6 +362,66 @@ fn infer_opencut_repo_dir(lesson_dir: &Path) -> PathBuf {
         .unwrap_or_else(|_| PathBuf::from("."))
         .join("apps")
         .join("opencut")
+}
+
+/// Bước 2b native: đọc cấu hình, chạy `izumi_pipeline::assets2b::run`, in đúng dòng kết quả như `2b_gen_assets.py`.
+async fn run_assets2b(args: Assets2bArgs) -> ExitCode {
+    let root = crate::resolve_root(None);
+    let imeji_url = args
+        .imeji_url
+        .or_else(|| {
+            std::env::var("IMEJI_V2_URL")
+                .ok()
+                .filter(|v| !v.trim().is_empty())
+        })
+        .unwrap_or_else(|| "http://127.0.0.1:8002".to_string());
+    let imeji_root = args
+        .imeji_root
+        .or_else(|| {
+            std::env::var("IMEJI_ROOT")
+                .ok()
+                .filter(|v| !v.trim().is_empty())
+                .map(PathBuf::from)
+        })
+        .unwrap_or_else(|| root.join("services").join("imeji"));
+    let assets_dir = imeji_root.join("assets");
+    let hub_url = PipelineConfig::default().hub_url;
+
+    let mut cfg = izumi_pipeline::assets2b::Assets2bConfig::new(imeji_url, hub_url, assets_dir);
+    cfg.dry_run = args.dry_run;
+    cfg.unload_after = !args.keep_vram;
+
+    let db_path = root.join("workspace").join("opencut.db");
+    let db = match IzumiDb::open(&db_path) {
+        Ok(db) => db,
+        Err(err) => {
+            eprintln!(
+                "[2b_gen_assets] FAIL: không mở được {}: {err}",
+                db_path.display()
+            );
+            return ExitCode::from(1);
+        }
+    };
+
+    let name = args
+        .lesson_dir
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    match izumi_pipeline::assets2b::run(&args.lesson_dir, &cfg, &db).await {
+        Ok(outcome) => {
+            println!(
+                "[2b_gen_assets] OK: {name} (has_requests={}, manifest={})",
+                outcome.has_requests,
+                outcome.manifest_path.display()
+            );
+            ExitCode::from(0)
+        }
+        Err(err) => {
+            eprintln!("[2b_gen_assets] FAIL: {err}");
+            ExitCode::from(1)
+        }
+    }
 }
 
 #[cfg(test)]

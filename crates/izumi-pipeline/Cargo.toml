@@ -8,7 +8,9 @@ publish = false
 [dependencies]
 izumi-db = { path = "../izumi-db" }
 izumi-gate = { path = "../izumi-gate" }
+hex.workspace = true
 reqwest.workspace = true
+sha2.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true

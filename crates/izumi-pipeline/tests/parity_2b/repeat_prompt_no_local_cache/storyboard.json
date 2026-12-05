@@ -1,0 +1,12 @@
+{
+  "lesson_id": "parity-2b-repeat",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "image_prompts": [
+        "same prompt",
+        "same prompt"
+      ]
+    }
+  ]
+}

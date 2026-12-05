@@ -1288,11 +1288,13 @@ name = "izumi-pipeline"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "hex",
  "izumi-db",
  "izumi-gate",
  "reqwest",
  "serde",
  "serde_json",
+ "sha2",
  "thiserror",
  "tokio",
  "tracing",

@@ -1,0 +1,6 @@
+{
+  "dry_run": false,
+  "keep_vram": false,
+  "approved_sha": "0000000000000000000000000000000000000000000000000000000000000000",
+  "expect_error_contains": "modified since approval"
+}
