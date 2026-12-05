@@ -56,6 +56,10 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: python tools/gen_vislib_ops_golden.py --check
+      - name: Golden module nền vislib (Chặng 4 · 4.3a) phải khớp presets/profiles/guardrails Python
+        env:
+          PYTHONUTF8: "1"
+        run: python tools/gen_vislib_core_golden.py --check
       - name: Test bộ ghi và phát lại ops vislib (Chặng 4 · 4.2)
         env:
           PYTHONUTF8: "1"
