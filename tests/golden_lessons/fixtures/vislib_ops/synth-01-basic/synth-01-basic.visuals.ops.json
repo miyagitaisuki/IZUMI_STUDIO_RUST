@@ -1,0 +1,288 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "synth-01-basic",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "make_visuals.py",
+   "sha256": "41c8aff7b0e47bac1801b3cd96510ba569df20c42c756618390fb20ff50371c4"
+  },
+  {
+   "path": "synth-01-basic.script.vi.txt",
+   "sha256": "54c35c14e17e41a760c5a1395da91f99dd43733d5243749e1a482bfee99e14a8"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "synth-01-basic",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {
+    "outfit": "izumi_teacher"
+   },
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    0,
+    2,
+    "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "danmaku": {
+     "$dict": [
+      [
+       1,
+       {
+        "$tuple": [
+         "寒{さむ}い",
+         "lạnh"
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 0,
+    "until_cue": 2,
+    "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "こんにちは。",
+      "vi": "Xin chào.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "今日は寒いですね。",
+      "vi": "Hôm nay lạnh nhỉ.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png",
+      "danmaku": [
+       {
+        "word": "寒{さむ}い",
+        "meaning": "lạnh",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "いずみ先生",
+      "text": "はい、寒いです。",
+      "vi": "Vâng, lạnh.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "今日の言葉",
+    [
+     {
+      "$tuple": [
+       "寒{さむ}い",
+       "lạnh",
+       "🥶",
+       3
+      ]
+     },
+     {
+      "$tuple": [
+       "食{た}べる",
+       "ăn",
+       null,
+       4
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "今日の言葉",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "寒{さむ}い",
+      "vi": "lạnh",
+      "at": 3,
+      "icon": "🥶"
+     },
+     {
+      "jp": "食{た}べる",
+      "vi": "ăn",
+      "at": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    3,
+    5,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 3
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 3,
+    "until_cue": 5,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "ふみ",
+      "text": "何を食べますか。",
+      "vi": "Ăn gì?",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "ラーメンにします。",
+      "vi": "Chọn mì ramen.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "いいですね。",
+      "vi": "Hay đấy.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "title": "今日の言葉",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "寒{さむ}い",
+       "vi": "lạnh",
+       "icon": "🥶",
+       "atLine": 0
+      },
+      {
+       "jp": "食{た}べる",
+       "vi": "ăn",
+       "atLine": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 5,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    0,
+    1,
+    "「寒い」は？",
+    [
+     "lạnh",
+     "nóng"
+    ],
+    0,
+    "Đúng."
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 0,
+    "until_cue": 1,
+    "title": "Trắc nghiệm",
+    "question": "「寒い」は？",
+    "options": [
+     "lạnh",
+     "nóng"
+    ],
+    "answer": 0,
+    "think": 5,
+    "delay": 1,
+    "explain": "Đúng."
+   }
+  },
+  {
+   "id": 6,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.save",
+   "args": [
+    {
+     "$ref": 1
+    },
+    [
+     {
+      "$ref": 2
+     },
+     {
+      "$ref": 4
+     },
+     {
+      "$ref": 5
+     }
+    ]
+   ],
+   "kwargs": {
+    "check": true
+   },
+   "result": {
+    "$lesson_path": "synth-01-basic.visuals.json"
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "path": "synth-01-basic.visuals.json",
+   "sha256": "8189d43fd86b3fae3bdb0f73014cbb16d74f3ee7876ed9497288af2998872e28",
+   "op": 6
+  }
+ ],
+ "raised": null,
+ "complete": true,
+ "issues": []
+}

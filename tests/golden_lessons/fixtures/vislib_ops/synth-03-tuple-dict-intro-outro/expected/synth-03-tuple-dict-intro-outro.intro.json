@@ -1,0 +1,11 @@
+{
+  "scene_type": "intro",
+  "avatar": "izumi-vn",
+  "sprite": "izumi-vn/izumi_teacher/O01_bow.png",
+  "video_bg": "scenes/intro/camera_moving_across_study_desk_b0533230.mp4",
+  "subtitle": "Phụ đề",
+  "title": "Mở đầu",
+  "text": "こんにちは",
+  "translation": "Xin chào",
+  "speaker": 1431611904
+}

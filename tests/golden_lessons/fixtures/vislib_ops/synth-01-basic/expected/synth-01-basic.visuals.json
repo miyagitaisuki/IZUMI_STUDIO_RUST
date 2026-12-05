@@ -1,0 +1,182 @@
+{
+  "schema_version": 2,
+  "aspect": "16:9",
+  "scenes": [
+    {
+      "template": "vn",
+      "cue": 0,
+      "until_cue": 2,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "こんにちは。",
+          "vi": "Xin chào.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "今日は寒いですね。",
+          "vi": "Hôm nay lạnh nhỉ.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png",
+          "danmaku": [
+            {
+              "word": "寒{さむ}い",
+              "meaning": "lạnh",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "はい、寒いです。",
+          "vi": "Vâng, lạnh.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 3,
+      "until_cue": 5,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "ふみ",
+          "text": "何を食べますか。",
+          "vi": "Ăn gì?",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "ラーメンにします。",
+          "vi": "Chọn mì ramen.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "いいですね。",
+          "vi": "Hay đấy.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "board": {
+        "title": "今日の言葉",
+        "style": "cards",
+        "rows": [
+          {
+            "jp": "寒{さむ}い",
+            "vi": "lạnh",
+            "icon": "🥶",
+            "atLine": 0
+          },
+          {
+            "jp": "食{た}べる",
+            "vi": "ăn",
+            "atLine": 1
+          }
+        ]
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 2
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u04"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.05,
+          "source": "auto_enrich",
+          "utterance_id": "u04"
+        },
+        {
+          "kind": "pop",
+          "at_s": 1.781,
+          "source": "auto_enrich",
+          "utterance_id": "u05"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "cards",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 341.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "practice",
+      "cue": 0,
+      "until_cue": 1,
+      "title": "Trắc nghiệm",
+      "question": "「寒い」は？",
+      "options": [
+        "lạnh",
+        "nóng"
+      ],
+      "answer": 0,
+      "think": 5,
+      "delay": 1,
+      "explain": "Đúng.",
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 2
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u01"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u01"
+        },
+        {
+          "kind": "ting",
+          "at_s": 7.0,
+          "source": "auto_enrich",
+          "at_reveal": true
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    }
+  ]
+}

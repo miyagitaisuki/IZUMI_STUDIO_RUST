@@ -3,8 +3,10 @@
 //! - [`schema`]: kiểu dữ liệu, khớp `apps/opencut/apps/intro/src/lesson/types.ts`, xuất TypeScript qua ts-rs.
 //! - [`validate`]: luật kiểm, mirror `validate.ts` cho các luật không cần ngữ cảnh ngoài file.
 //! - [`scan`]: quét một file hoặc cả thư mục `*.visuals.json`.
+//! - [`ops`]: kiểu và luật kiểm cấu trúc của `visuals.ops.json` (mục 4.2).
 
 pub mod error;
+pub mod ops;
 pub mod scan;
 pub mod schema;
 pub mod validate;
@@ -15,6 +17,7 @@ use serde_json::Value;
 use ts_rs::TS;
 
 pub use error::VislibError;
+pub use ops::{parse_ops, validate_ops, Op, OpsFile};
 pub use schema::VisualsFile;
 pub use validate::{Report, SKIPPED_RULES};
 

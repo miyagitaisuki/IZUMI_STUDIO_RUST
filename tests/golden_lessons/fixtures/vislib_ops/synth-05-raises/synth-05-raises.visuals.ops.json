@@ -1,0 +1,102 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "synth-05-raises",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "make_visuals.py",
+   "sha256": "c8147d5dc2bc30e9e39310c81d0eb6667d56fbb8371db3c943eee323950ff82c"
+  },
+  {
+   "path": "synth-05-raises.script.vi.txt",
+   "sha256": "54c35c14e17e41a760c5a1395da91f99dd43733d5243749e1a482bfee99e14a8"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "synth-05-raises",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {
+    "outfit": "izumi_teacher"
+   },
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    0,
+    1,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "explaining.png"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "vn",
+    "cue": 0,
+    "until_cue": 1,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "こんにちは。",
+      "vi": "Xin chào.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "今日は寒いですね。",
+      "vi": "Hôm nay lạnh nhỉ.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    0,
+    99,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "explaining.png"
+   ],
+   "kwargs": {},
+   "raises": "KeyError"
+  }
+ ],
+ "outputs": [],
+ "raised": "KeyError",
+ "complete": true,
+ "issues": []
+}

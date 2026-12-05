@@ -1,0 +1,136 @@
+{
+  "schema_version": 2,
+  "aspect": "16:9",
+  "scenes": [
+    {
+      "template": "title",
+      "title": "第1課",
+      "subtitle": "テスト",
+      "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_dizzy.png",
+      "badge": "N2",
+      "cue": 0,
+      "until_cue": 0,
+      "sfx": [
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u01"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "compare",
+      "title": "比べる",
+      "left": {
+        "title": "A",
+        "items": [
+          "x"
+        ],
+        "tone": "sky"
+      },
+      "right": {
+        "title": "B",
+        "items": [
+          "y"
+        ],
+        "tone": "sun"
+      },
+      "cue": 1,
+      "until_cue": 2,
+      "lineSprites": [
+        "cast/fumi/fumi_casual/O01_neutral.png",
+        "izumi-vn/izumi_teacher/O01_explaining.png"
+      ],
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u02"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u02"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "side_by_side",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 352.6,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 0,
+      "until_cue": 2,
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "変えた",
+          "vi": "Xin chào.",
+          "sprite": "izumi-vn/izumi_teacher/O01_smile.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "今日は寒いですね。",
+          "vi": "Hôm nay lạnh nhỉ.",
+          "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+          "bubble": {
+            "word": "寒い",
+            "meaning": "lạnh"
+          }
+        },
+        {
+          "who": "いずみ先生",
+          "text": "はい、寒いです。",
+          "vi": "Vâng, lạnh.",
+          "sprite": "izumi-vn/izumi_teacher/O01_smile.png"
+        }
+      ],
+      "sprite": "izumi-vn/izumi_teacher/O01_smile.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u01"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    }
+  ]
+}

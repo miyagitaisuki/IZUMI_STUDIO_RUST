@@ -1,0 +1,64 @@
+{
+  "scenes": [
+    {
+      "template": "grammar",
+      "cue": 4,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "title": "Mẫu câu",
+      "parts": [
+        {
+          "text": "A",
+          "label": "a",
+          "tone": "sky"
+        }
+      ],
+      "join": "+",
+      "result": {
+        "text": "AB",
+        "label": "kết quả"
+      }
+    },
+    {
+      "template": "examples",
+      "cue": 4,
+      "until_cue": 5,
+      "title": "Ví dụ",
+      "items": [
+        {
+          "text": "これは本です",
+          "translation": "đây là sách",
+          "cue": 4
+        },
+        {
+          "text": "それは何ですか",
+          "translation": "cái đó là gì",
+          "cue": 5
+        }
+      ]
+    }
+  ],
+  "vn": [
+    {
+      "position": "start",
+      "cue": 0,
+      "until_cue": 1,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "lines": [
+        {
+          "cue": 0,
+          "who": "いずみ先生{せんせい}",
+          "text": "こんにちは。",
+          "vi": "Xin chào."
+        },
+        {
+          "cue": 1,
+          "who": "ふみ",
+          "text": "今日は寒いですね。",
+          "vi": "Hôm nay lạnh nhỉ.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        }
+      ]
+    }
+  ]
+}

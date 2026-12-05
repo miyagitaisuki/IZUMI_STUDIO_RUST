@@ -52,6 +52,14 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: python tools/gen_coder_parity_golden.py --check
+      - name: Golden ops vislib (Chặng 4 · 4.2) phải khớp bộ ghi hiện tại
+        env:
+          PYTHONUTF8: "1"
+        run: python tools/gen_vislib_ops_golden.py --check
+      - name: Test bộ ghi và phát lại ops vislib (Chặng 4 · 4.2)
+        env:
+          PYTHONUTF8: "1"
+        run: python -m unittest discover -s tools/tests -p "test_vislib_ops.py" -v
       - name: Golden parity bước 2b (2b_gen_assets.py với IMEJI giả) phải khớp golden đã commit
         env:
           PYTHONUTF8: "1"

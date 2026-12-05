@@ -1,0 +1,316 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "synth-03-tuple-dict-intro-outro",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "make_visuals.py",
+   "sha256": "bc7b5259582e204575d51720c6e4d1d93d46d31c6b3a69f78e871bccc3c93150"
+  },
+  {
+   "path": "synth-03-tuple-dict-intro-outro.script.vi.txt",
+   "sha256": "54c35c14e17e41a760c5a1395da91f99dd43733d5243749e1a482bfee99e14a8"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "synth-03-tuple-dict-intro-outro",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {
+    "outfit": "izumi_teacher"
+   },
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    0,
+    1,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "danmaku": {
+     "$dict": [
+      [
+       0,
+       [
+        {
+         "$tuple": [
+          "寒い",
+          "lạnh"
+         ]
+        },
+        {
+         "$tuple": [
+          "暑い",
+          "nóng"
+         ]
+        }
+       ]
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.5
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 0,
+    "until_cue": 1,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "こんにちは。",
+      "vi": "Xin chào.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "danmaku": [
+       {
+        "word": "寒い",
+        "meaning": "lạnh",
+        "lane": 0
+       },
+       {
+        "word": "暑い",
+        "meaning": "nóng",
+        "lane": 1
+       }
+      ]
+     },
+     {
+      "who": "ふみ",
+      "text": "今日は寒いですね。",
+      "vi": "Hôm nay lạnh nhỉ.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.5
+    }
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.dialogue",
+   "args": [
+    {
+     "$ref": 1
+    },
+    2,
+    3
+   ],
+   "kwargs": {
+    "title": "Hội thoại",
+    "layout": "bubbles"
+   },
+   "result": {
+    "template": "dialogue",
+    "cue": 2,
+    "until_cue": 3,
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "はい、寒いです。",
+      "vi": "Vâng, lạnh.",
+      "cue": 2
+     },
+     {
+      "who": "ふみ",
+      "text": "何を食べますか。",
+      "vi": "Ăn gì?",
+      "cue": 3
+     }
+    ],
+    "layout": "bubbles",
+    "title": "Hội thoại"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    4,
+    5,
+    "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "happy.png"
+   ],
+   "kwargs": {
+    "bubbles": {
+     "$dict": [
+      [
+       4,
+       {
+        "word": "食べる",
+        "meaning": "ăn"
+       }
+      ]
+     ]
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 4,
+    "until_cue": 5,
+    "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ラーメンにします。",
+      "vi": "Chọn mì ramen.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+      "bubble": {
+       "word": "食べる",
+       "meaning": "ăn"
+      }
+     },
+     {
+      "who": "ふみ",
+      "text": "いいですね。",
+      "vi": "Hay đấy.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.intro",
+   "args": [
+    {
+     "$ref": 1
+    },
+    "Mở đầu",
+    "Phụ đề",
+    "こんにちは",
+    "Xin chào"
+   ],
+   "kwargs": {
+    "save": true
+   },
+   "result": {
+    "scene_type": "intro",
+    "avatar": "izumi-vn",
+    "sprite": "izumi-vn/izumi_teacher/O01_bow.png",
+    "video_bg": "scenes/intro/camera_moving_across_study_desk_b0533230.mp4",
+    "subtitle": "Phụ đề",
+    "title": "Mở đầu",
+    "text": "こんにちは",
+    "translation": "Xin chào",
+    "speaker": 1431611904
+   }
+  },
+  {
+   "id": 6,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.outro",
+   "args": [
+    {
+     "$ref": 1
+    },
+    "Kết thúc",
+    "Hẹn gặp",
+    "またね",
+    "Hẹn gặp lại"
+   ],
+   "kwargs": {
+    "save": true
+   },
+   "result": {
+    "scene_type": "outro",
+    "avatar": "izumi-vn",
+    "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+    "video_bg": "scenes/background/bg_residential_street_sunset.webp",
+    "subtitle": "Hẹn gặp",
+    "title": "Kết thúc",
+    "text": "またね",
+    "translation": "Hẹn gặp lại",
+    "speaker": 1431611904
+   }
+  },
+  {
+   "id": 7,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.save",
+   "args": [
+    {
+     "$ref": 1
+    },
+    [
+     {
+      "$ref": 2
+     },
+     {
+      "$ref": 3
+     },
+     {
+      "$ref": 4
+     }
+    ]
+   ],
+   "kwargs": {
+    "check": true
+   },
+   "result": {
+    "$lesson_path": "synth-03-tuple-dict-intro-outro.visuals.json"
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "path": "synth-03-tuple-dict-intro-outro.intro.json",
+   "sha256": "2b1c660399af9f8335e1ca70ec5afd7030a6353438afe5ab0cdfa52ccb137aa9",
+   "op": 5
+  },
+  {
+   "path": "synth-03-tuple-dict-intro-outro.outro.json",
+   "sha256": "c3e785b25a8ad36c67bf0c3f1350570c31118a018cc86f1353b45c427a58e8b6",
+   "op": 6
+  },
+  {
+   "path": "synth-03-tuple-dict-intro-outro.visuals.json",
+   "sha256": "090c474b2e364122a4125a76af7192454956a44f19d15eff36b4285f9f98658a",
+   "op": 7
+  }
+ ],
+ "raised": null,
+ "complete": true,
+ "issues": []
+}

@@ -121,3 +121,11 @@ L.save(scenes, check=True, strict=True)  # Tự chạy Content Guardrail trướ
 - Truyền `accent_at` (theo `L.audio.at(...)`) và optional `accent_duration` (mặc định tự ẩn sau ~2.5–3.5s, không đóng băng cuối cảnh).
 - Sticker trỏ bảng (`arrow_*`, `underline_*`, `circle_*`) **bắt buộc có `accent_pos`** (ví dụ `{"left": ..., "top": ...}` hoặc preset vị trí) để trỏ đúng vào thẻ/mục trên bảng.
 - Số bài luôn viết có `第` (`第4課`, `第8課`), không viết trần `四課`/`八課` vì AivisTTS đọc nhầm thành `よっか`/`ようか`.
+
+## 5. Ghi ops (`visuals.ops.json`, Chặng 4 · 4.2)
+
+- Bật ghi: `IZUMI_RECORD_OPS=1` (ghi cạnh bài) hoặc `IZUMI_RECORD_OPS=<đường dẫn .json>` (ghi đúng file đó). Thêm `IZUMI_RECORD_OPS_STRICT=1` để dừng ngay khi không ghi được op.
+- Tắt thì `scripts/vislib/__init__.py` không import `recorder`: đường chạy cũ không đổi.
+- Ghi những gì: các hàm và phương thức công khai của `vislib` (`RECORDED_FUNCS`, `RECORDED_METHODS` trong `recorder.py`), thuộc tính `Lesson.audio`, và các thay đổi dict toàn cục (`CAST`, `WHO`, `OUTFIT_DEFAULT_BG`).
+- Phát lại để kiểm: `run_replay` trong `tools/vislib_ops.py` (công cụ kiểm chứng, không nối vào `4_build.py`; không có lệnh CLI riêng).
+- Golden và khảo sát: `tools/gen_vislib_ops_golden.py`, `tools/record_vislib_ops.py`.

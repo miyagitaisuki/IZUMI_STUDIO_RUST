@@ -1,0 +1,311 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "synth-02-patch-global-conv",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "make_visuals.py",
+   "sha256": "261ac3939a50d8681c7e289663767cb2f6de53e2dc83fbc40e93e9cfc95ded8e"
+  },
+  {
+   "path": "synth-02-patch-global-conv.script.vi.txt",
+   "sha256": "54c35c14e17e41a760c5a1395da91f99dd43733d5243749e1a482bfee99e14a8"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "global_patch",
+   "module": "scripts.vislib.presets",
+   "name": "CAST",
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/ふみ",
+     "value": "cast/fumi/fumi_casual/O01_"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "synth-02-patch-global-conv",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {
+    "outfit": "izumi_teacher"
+   },
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:title_card",
+   "args": [
+    "第1課"
+   ],
+   "kwargs": {
+    "subtitle": "テスト"
+   },
+   "result": {
+    "template": "title",
+    "title": "第1課",
+    "subtitle": "テスト"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "patch",
+   "target": {
+    "$ref": 3
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "title",
+      "title": "第1課",
+      "subtitle": "テスト",
+      "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_teacher",
+    "surprised.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_teacher/O01_dizzy.png"
+  },
+  {
+   "id": 6,
+   "kind": "patch",
+   "target": {
+    "$ref": 3
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "title",
+      "title": "第1課",
+      "subtitle": "テスト",
+      "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_dizzy.png",
+      "badge": "N2"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 2
+    },
+    {
+     "$ref": 3
+    },
+    0,
+    0
+   ],
+   "kwargs": {},
+   "result": {
+    "$ref": 3
+   }
+  },
+  {
+   "id": 8,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 2
+    },
+    {
+     "template": "compare",
+     "title": "比べる",
+     "left": {
+      "title": "A",
+      "items": [
+       "x"
+      ],
+      "tone": "sky"
+     },
+     "right": {
+      "title": "B",
+      "items": [
+       "y"
+      ],
+      "tone": "sun"
+     }
+    },
+    1,
+    2
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "compare",
+    "title": "比べる",
+    "left": {
+     "title": "A",
+     "items": [
+      "x"
+     ],
+     "tone": "sky"
+    },
+    "right": {
+     "title": "B",
+     "items": [
+      "y"
+     ],
+     "tone": "sun"
+    },
+    "cue": 1,
+    "until_cue": 2,
+    "lineSprites": [
+     "cast/fumi/fumi_casual/O01_neutral.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png"
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    0,
+    2,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "smile.png"
+   ],
+   "kwargs": {
+    "bubbles": {
+     "$dict": [
+      [
+       1,
+       {
+        "$tuple": [
+         "寒い",
+         "lạnh"
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 0,
+    "until_cue": 2,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "こんにちは。",
+      "vi": "Xin chào.",
+      "sprite": "izumi-vn/izumi_teacher/O01_smile.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "今日は寒いですね。",
+      "vi": "Hôm nay lạnh nhỉ.",
+      "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+      "bubble": {
+       "word": "寒い",
+       "meaning": "lạnh"
+      }
+     },
+     {
+      "who": "いずみ先生",
+      "text": "はい、寒いです。",
+      "vi": "Vâng, lạnh.",
+      "sprite": "izumi-vn/izumi_teacher/O01_smile.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_smile.png"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "patch",
+   "target": {
+    "$ref": 9
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/0/text",
+     "value": "変えた"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.save",
+   "args": [
+    {
+     "$ref": 2
+    },
+    [
+     {
+      "$ref": 3
+     },
+     {
+      "$ref": 8
+     },
+     {
+      "$ref": 9
+     }
+    ]
+   ],
+   "kwargs": {
+    "check": true
+   },
+   "result": {
+    "$lesson_path": "synth-02-patch-global-conv.visuals.json"
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "path": "synth-02-patch-global-conv.visuals.json",
+   "sha256": "2a7e98a765c7a1d7b769f8b635d376ec0a85be98a79d2d95220fa0c613a2b061",
+   "op": 11
+  }
+ ],
+ "raised": null,
+ "complete": true,
+ "issues": []
+}
