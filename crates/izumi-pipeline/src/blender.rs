@@ -267,6 +267,7 @@ async fn run_batch(
             .map(|s| s.to_string_lossy().into_owned())
             .unwrap_or_else(|| "shot".to_string());
         let key = shot_key(spec, &cfg.root).map_err(|source| BlenderShotsError::Io {
+            // CLONE_REASON: BlenderShotsError sở hữu đường dẫn để báo lỗi, spec vẫn được dùng sau đó
             path: spec.clone(),
             source,
         })?;
