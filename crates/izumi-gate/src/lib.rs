@@ -1,3 +1,4 @@
+pub mod approval;
 pub mod coder;
 pub mod director;
 pub mod hash;

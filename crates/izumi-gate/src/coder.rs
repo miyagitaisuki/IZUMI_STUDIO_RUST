@@ -8,6 +8,7 @@ use regex::Regex;
 use serde::Deserialize;
 use walkdir::WalkDir;
 
+use crate::approval::{approval_violation, APPROVAL_FILE};
 use crate::hash::{sha256_normalized, strip_bom};
 use crate::presets::load_overlay_presets;
 use crate::report::{GateMetrics, GateReport, GateViolation};
@@ -265,6 +266,18 @@ pub fn run_coder_gate(lesson_dir: &Path, strict: bool, presets_file: Option<&Pat
     };
 
     inspect_manifest_or_py(lesson_dir, &allowed_overlays, &mut metrics, &mut violations);
+
+    // Luật hash duyệt (port 3_gate_coder.py): chỉ kiểm khi có storyboard.json, như Python.
+    if let Some(msg) = approval_violation(lesson_dir) {
+        violations.push(GateViolation::error(
+            "CODER_APPROVAL_HASH",
+            Some(APPROVAL_FILE.to_string()),
+            None,
+            None,
+            msg,
+            Some("Chạy lại gate Director và duyệt lại storyboard.json"),
+        ));
+    }
 
     let custom_dir = lesson_dir.join("custom_scenes");
     let mut tsx_files = Vec::new();
