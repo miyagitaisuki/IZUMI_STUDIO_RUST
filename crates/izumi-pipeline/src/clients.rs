@@ -40,6 +40,9 @@ pub enum ClientError {
 
     #[error("missing expected field '{0}' in response")]
     MissingField(&'static str),
+
+    #[error("invalid response from {endpoint}: {reason}")]
+    InvalidResponse { endpoint: String, reason: String },
 }
 
 pub struct HubLeaseClient {
@@ -165,7 +168,12 @@ impl AivisClient {
             });
         }
 
-        let mut query_json: Value = serde_json::from_str(&q_body).unwrap_or_else(|_| json!({}));
+        // JSON hỏng phải báo lỗi: nếu thay bằng `{}` thì /synthesis vẫn chạy với query rỗng, lỗi sẽ âm thầm.
+        let mut query_json: Value =
+            serde_json::from_str(&q_body).map_err(|err| ClientError::InvalidResponse {
+                endpoint: query_url.clone(), // CLONE_REASON: closure map_err chỉ chạy ở đường lỗi; query_url còn dùng ở các nhánh sau
+                reason: err.to_string(),
+            })?;
         if let Some(obj) = query_json.as_object_mut() {
             obj.insert("speedScale".to_string(), json!(speed_scale));
         }

@@ -1155,6 +1155,7 @@ dependencies = [
 name = "izumi-pipeline"
 version = "0.1.0"
 dependencies = [
+ "axum",
  "izumi-db",
  "izumi-gate",
  "reqwest",
