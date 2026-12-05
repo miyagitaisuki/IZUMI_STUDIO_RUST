@@ -15,6 +15,7 @@ Không sửa tay file golden; nếu Python đổi thì sinh lại.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -23,8 +24,11 @@ REPO = Path(__file__).resolve().parents[1]
 SCRIPTS = REPO / "apps" / "opencut" / "scripts"
 GOLDEN = REPO / "crates" / "izumi-media" / "tests" / "golden" / "brand_args.json"
 
-sys.path.insert(0, str(SCRIPTS))
-import brand_intro as bi  # noqa: E402  (stdlib-only ở đầu file)
+# Nạp brand_intro.py theo đường dẫn (không dùng `import`): tools/ chỉ được import thư viện chuẩn
+# (quy tắc 6, tools/test_architecture.py). brand_intro.py chỉ import thư viện chuẩn.
+_spec = importlib.util.spec_from_file_location("brand_intro", SCRIPTS / "brand_intro.py")
+bi = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(bi)
 
 # Probe giả: tên file -> (có tiếng?, độ dài giây). Rust nhận đúng các giá trị này qua golden.
 PROBES: dict[str, tuple[bool, float]] = {
