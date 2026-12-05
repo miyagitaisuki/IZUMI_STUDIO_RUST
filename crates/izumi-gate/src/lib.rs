@@ -8,6 +8,7 @@ pub mod lane;
 pub mod presets;
 pub mod report;
 pub mod storyboard;
+pub mod tsc;
 pub mod tsx_ast;
 
 use std::path::Path;

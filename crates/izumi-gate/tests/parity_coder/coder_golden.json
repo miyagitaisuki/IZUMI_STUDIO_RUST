@@ -1,27 +1,35 @@
 {
   "01_valid_balanced_50_50": {
-    "ok": true,
-    "strict_ok": true,
-    "expected_codes": [],
-    "description": "Balanced 50/50 scenes.json + matching SHA256 + clean TSX with RubyText"
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_TSX_TSC"
+    ],
+    "description": "Balanced 50/50 scenes.json + matching SHA256 + clean TSX with RubyText | Cập nhật: luật tsc (CODER_TSX_TSC) của gate Python bắt TS2307 (import không resolve trong tsconfig gate); đã đối chiếu: Python cho cùng lỗi."
   },
   "02_valid_bare_kit_imports": {
-    "ok": true,
-    "strict_ok": true,
-    "expected_codes": [],
-    "description": "Bare allowlisted imports: custom-kit, sketch-kit, CustomSceneShell"
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_TSX_TSC"
+    ],
+    "description": "Bare allowlisted imports: custom-kit, sketch-kit, CustomSceneShell | Cập nhật: luật tsc (CODER_TSX_TSC) của gate Python bắt TS2307 (import không resolve trong tsconfig gate); đã đối chiếu: Python cho cùng lỗi."
   },
   "03_valid_relative_helper_import": {
-    "ok": true,
-    "strict_ok": true,
-    "expected_codes": [],
-    "description": "Local relative ./helper import without parent traversal"
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_TSX_TSC"
+    ],
+    "description": "Local relative ./helper import without parent traversal | Cập nhật: luật tsc (CODER_TSX_TSC) của gate Python bắt TS2307 (import không resolve trong tsconfig gate); đã đối chiếu: Python cho cùng lỗi."
   },
   "04_valid_parse_ruby_helper": {
-    "ok": true,
-    "strict_ok": true,
-    "expected_codes": [],
-    "description": "Raw furigana string inside parseRuby() call is allowed"
+    "ok": false,
+    "strict_ok": false,
+    "expected_codes": [
+      "CODER_TSX_TSC"
+    ],
+    "description": "Raw furigana string inside parseRuby() call is allowed | Cập nhật: luật tsc (CODER_TSX_TSC) của gate Python bắt TS2307 (import không resolve trong tsconfig gate); đã đối chiếu: Python cho cùng lỗi."
   },
   "05_valid_py_mode_balanced": {
     "ok": true,
