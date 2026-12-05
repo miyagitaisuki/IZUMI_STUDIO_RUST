@@ -76,17 +76,48 @@ pub fn sanitize_log_name(label: &str) -> String {
     }
 }
 
-/// Terminate a spawned process and its entire child tree safely without `unsafe` FFI.
-async fn kill_process_tree(child: &mut tokio::process::Child) {
+/// Diệt cả nhóm tiến trình của một bước (Unix: `kill -KILL -- -<pgid>`; Windows: `taskkill /T`).
+/// Đồng bộ để dùng được cả trong `Drop`. Lỗi bị bỏ qua: tiến trình có thể đã thoát.
+fn kill_step_group(pid: u32) {
     #[cfg(windows)]
-    if let Some(pid) = child.id() {
-        let _ = Command::new("taskkill")
+    {
+        let _ = std::process::Command::new("taskkill")
             .args(["/F", "/T", "/PID", &pid.to_string()])
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
-            .status()
-            .await;
+            .status();
+    }
+    #[cfg(unix)]
+    {
+        // Mỗi bước được đặt làm trưởng nhóm (process_group(0)), nên pgid = pid.
+        let _ = std::process::Command::new("kill")
+            .args(["-KILL", "--", &format!("-{pid}")])
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status();
+    }
+}
+
+/// Giữ PID của bước đang chạy để diệt cả nhóm khi future bị huỷ giữa chừng (Chặng 1 · 1.2).
+/// `kill_on_drop` của tokio chỉ diệt tiến trình trực tiếp, không diệt cháu.
+struct StepGroupGuard {
+    pid: Option<u32>,
+}
+
+impl Drop for StepGroupGuard {
+    fn drop(&mut self) {
+        if let Some(pid) = self.pid.take() {
+            kill_step_group(pid);
+        }
+    }
+}
+
+/// Diệt cây tiến trình của bước rồi thu hồi tiến trình trực tiếp.
+async fn kill_process_tree(child: &mut tokio::process::Child) {
+    if let Some(pid) = child.id() {
+        kill_step_group(pid);
     }
     let _ = child.kill().await;
     let _ = child.wait().await;
@@ -112,6 +143,8 @@ pub async fn run_step(step: &Step, lesson_dir: &Path) -> Result<StepRunResult, R
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .kill_on_drop(true);
+    #[cfg(unix)]
+    cmd.process_group(0);
 
     let mut child = cmd.spawn().map_err(|source| RunnerError::Spawn {
         // CLONE_REASON: RunnerError::Spawn sở hữu label & program
@@ -120,6 +153,7 @@ pub async fn run_step(step: &Step, lesson_dir: &Path) -> Result<StepRunResult, R
         program: step.program.clone(),
         source,
     })?;
+    let mut group = StepGroupGuard { pid: child.id() };
 
     let stdout = child.stdout.take();
     let stderr = child.stderr.take();
@@ -158,6 +192,11 @@ pub async fn run_step(step: &Step, lesson_dir: &Path) -> Result<StepRunResult, R
             (124, true)
         }
     };
+
+    // Bước đã kết thúc (hoặc đã bị diệt): diệt nốt tiến trình cháu còn sót trong nhóm.
+    if let Some(pid) = group.pid.take() {
+        kill_step_group(pid);
+    }
 
     let out_bytes = stdout_task.await.unwrap_or_default();
     let err_bytes = stderr_task.await.unwrap_or_default();
@@ -283,6 +322,98 @@ mod tests {
 
         let err = run_step(&step, &tmp).await.expect_err("must time out");
         assert!(matches!(err, RunnerError::TimedOut { .. }));
+
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    /// Trạng thái tiến trình trên Linux: `None` nếu không còn, `Some('Z')` nếu đã thoát nhưng chưa được thu hồi.
+    /// Tiến trình zombie coi như đã chết (không còn chạy).
+    #[cfg(target_os = "linux")]
+    fn process_is_alive(pid: u32) -> bool {
+        match fs::read_to_string(format!("/proc/{pid}/stat")) {
+            Ok(stat) => stat
+                .rsplit_once(')')
+                .and_then(|(_, rest)| rest.trim_start().chars().next())
+                .is_some_and(|state| state != 'Z'),
+            Err(_) => false,
+        }
+    }
+
+    /// Bước có một tiến trình con (`sleep 30`) do `sh` mở. Ghi PID của cháu vào `pid_file`.
+    #[cfg(target_os = "linux")]
+    fn grandchild_step(tmp: &Path, timeout_s: u64) -> (Step, PathBuf) {
+        let pid_file = tmp.join("grandchild.pid");
+        let script = format!("sleep 30 & echo $! > '{}'; wait", pid_file.display());
+        let step = Step {
+            label: "tree_step".to_string(),
+            program: "sh".to_string(),
+            args: vec!["-c".to_string(), script],
+            cwd: tmp.to_path_buf(),
+            needs_gpu: false,
+            timeout_s,
+            inputs: Vec::new(),
+            outputs: Vec::new(),
+        };
+        (step, pid_file)
+    }
+
+    #[cfg(target_os = "linux")]
+    async fn wait_for_pid(pid_file: &Path) -> u32 {
+        for _ in 0..100 {
+            if let Ok(text) = fs::read_to_string(pid_file) {
+                if let Ok(pid) = text.trim().parse::<u32>() {
+                    return pid;
+                }
+            }
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+        panic!(
+            "không đọc được PID của tiến trình con từ {}",
+            pid_file.display()
+        );
+    }
+
+    /// Hết giờ phải diệt cả cây tiến trình, không chỉ tiến trình trực tiếp (Chặng 1 · 1.2).
+    #[cfg(target_os = "linux")]
+    #[tokio::test]
+    async fn timeout_kills_grandchild_processes_too() {
+        let tmp = std::env::temp_dir().join(format!("izumi_runner_tree_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).expect("create temp dir");
+
+        let (step, pid_file) = grandchild_step(&tmp, 1);
+        let err = run_step(&step, &tmp).await.expect_err("must time out");
+        assert!(matches!(err, RunnerError::TimedOut { .. }));
+
+        let pid = wait_for_pid(&pid_file).await;
+        tokio::time::sleep(Duration::from_millis(100)).await;
+        assert!(
+            !process_is_alive(pid),
+            "tiến trình cháu {pid} còn sống sau khi hết giờ"
+        );
+
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    /// Khi future bị huỷ giữa chừng (vd Ctrl+C làm dừng `select!`), cây tiến trình cũng phải chết.
+    #[cfg(target_os = "linux")]
+    #[tokio::test]
+    async fn cancelled_step_kills_grandchild_processes_too() {
+        let tmp = std::env::temp_dir().join(format!("izumi_runner_cancel_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).expect("create temp dir");
+
+        let (step, pid_file) = grandchild_step(&tmp, 60);
+        let cancelled =
+            tokio::time::timeout(Duration::from_millis(500), run_step(&step, &tmp)).await;
+        assert!(cancelled.is_err(), "bước phải còn chạy khi bị huỷ");
+
+        let pid = wait_for_pid(&pid_file).await;
+        tokio::time::sleep(Duration::from_millis(100)).await;
+        assert!(
+            !process_is_alive(pid),
+            "tiến trình cháu {pid} còn sống sau khi bị huỷ"
+        );
 
         let _ = fs::remove_dir_all(&tmp);
     }

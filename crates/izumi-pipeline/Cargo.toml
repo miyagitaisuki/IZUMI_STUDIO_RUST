@@ -16,3 +16,7 @@ tokio = { workspace = true, features = ["fs"] }
 tracing.workspace = true
 ts-rs.workspace = true
 uuid.workspace = true
+
+[dev-dependencies]
+# Server HTTP giả cho test client dịch vụ (Chặng 3 · 3.5): không dùng trong code production.
+axum.workspace = true

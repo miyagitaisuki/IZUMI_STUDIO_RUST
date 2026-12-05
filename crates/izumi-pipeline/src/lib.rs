@@ -4,6 +4,7 @@ pub mod orchestrator;
 pub mod plan;
 pub mod runner;
 pub mod schema;
+pub mod textts;
 
 #[cfg(test)]
 mod tests {

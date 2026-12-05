@@ -353,10 +353,9 @@ mod tests {
 
     #[test]
     fn infer_opencut_repo_dir_extracts_parent_of_lessons() {
-        let p = PathBuf::from(r"D:\AI\izumi-studio\apps\opencut\lessons\try-n2-96-99");
-        assert_eq!(
-            infer_opencut_repo_dir(&p),
-            PathBuf::from(r"D:\AI\izumi-studio\apps\opencut")
-        );
+        // Dựng đường dẫn bằng join để chạy đúng trên Windows và Linux (trước đây dùng chuỗi kiểu Windows).
+        let repo = PathBuf::from("izumi-studio").join("apps").join("opencut");
+        let p = repo.join("lessons").join("try-n2-96-99");
+        assert_eq!(infer_opencut_repo_dir(&p), repo);
     }
 }
