@@ -97,7 +97,10 @@ fn python_source() -> String {
         env!("CARGO_MANIFEST_DIR"),
         "/../../apps/opencut/scripts/brand_intro.py"
     );
-    std::fs::read_to_string(path).unwrap_or_else(|e| panic!("không đọc được {path}: {e}"))
+    // Chuẩn hoá CRLF -> LF: checkout Windows (autocrlf) ghi CRLF, còn các mẫu so khớp dùng "\n".
+    std::fs::read_to_string(path)
+        .unwrap_or_else(|e| panic!("không đọc được {path}: {e}"))
+        .replace("\r\n", "\n")
 }
 
 #[test]
