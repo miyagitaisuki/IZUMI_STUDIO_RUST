@@ -80,6 +80,7 @@ Thử nghiệm làm trong `workspace/style_clones/`, không làm trong `apps/int
 - Không viết `.visuals.json` tay; dùng `L.audio.span/word` hoặc cue, không hex màu, không giây cứng. Thiếu thành phần
   thì thêm vào `scripts/vislib/` và `CATALOG.md` trước.
 - Chỗ mơ hồ ghi vào `build/cau-hoi-coder.md`.
+- Khi viết cảnh Remotion (`custom_scenes/*.tsx`) hoặc đọc API Remotion: đọc thêm `.agent/rules/remotion-coder.md`. Luật trong file đó ghi đè các hướng dẫn render và studio của skill Remotion.
 - Mỗi lúc chỉ một bên giữ vai coder cho một bài.
 
 ## Phân công mới & Backup video bắt buộc trước khi đăng
