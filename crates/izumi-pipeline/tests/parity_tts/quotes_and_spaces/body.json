@@ -1,0 +1,15 @@
+{
+  "title": "hoi_thoai",
+  "filename": "1-03",
+  "script": "[1] \"いい\"　と\tいう \\ 意味です。\n",
+  "options": {
+    "srt": true,
+    "slow": false,
+    "worksheet": false,
+    "format": "mp3"
+  },
+  "timing": {
+    "same_speaker_gap_ms": 1300,
+    "turn_gap_ms": 1800
+  }
+}

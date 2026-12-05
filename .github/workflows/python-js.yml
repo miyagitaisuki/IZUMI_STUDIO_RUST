@@ -60,6 +60,10 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: python tools/gen_blender_key_golden.py --check
+      - name: Golden khóa cache tts (3.2) phải khớp tts_cache_key.py
+        env:
+          PYTHONUTF8: "1"
+        run: python tools/gen_tts_key_golden.py --check
       - name: schemas/storyboard.schema.json phải khớp mô hình Pydantic hiện tại
         env:
           PYTHONUTF8: "1"
@@ -109,6 +113,7 @@ jobs:
           python -m unittest apps/opencut/scripts/test_publish_facebook.py -v
           python -m unittest apps/opencut/scripts/test_publish_youtube.py -v
           python -m unittest apps/opencut/scripts/test_izumi_client.py -v
+          python -m unittest apps/opencut/scripts/test_tts_engine.py -v
           python -m unittest tools/test_architecture.py -v
           python -m unittest apps/opencut/scripts/test_youtube_quota.py -v
           python -m unittest apps/opencut/scripts/test_pron_review.py -v

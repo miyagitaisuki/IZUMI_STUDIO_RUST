@@ -244,7 +244,9 @@ pub enum Speed {
 }
 
 /// Cấu hình một vai (`RoleInput` trong server.py). Mặc định của pydantic: `gain_db = 0`.
+/// `serde(default)`: Python chỉ gửi `name` cho vai thường, phần còn lại lấy mặc định như server.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct RoleInput {
     pub voice: Option<String>,
     pub character: Option<String>,
@@ -294,7 +296,9 @@ pub enum BgmSpec {
 }
 
 /// Nhịp đọc (`Timing` trong `core/models.py`, `extra="forbid"`). Mặc định của server.
+/// `serde(default)`: thân yêu cầu có thể chỉ gửi vài khóa, phần còn lại lấy mặc định như server.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Timing {
     pub lead_in_ms: u32,
     pub turn_gap_ms: u32,
@@ -328,7 +332,9 @@ pub enum AudioContainer {
 }
 
 /// Tuỳ chọn xuất (`DialogueOptions` trong server.py). `Default` đúng mặc định của server.
+/// `serde(default)`: thân yêu cầu của Python chỉ gửi các khóa đã đổi, phần còn lại lấy mặc định như server.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DialogueOptions {
     pub format: AudioContainer,
     pub lufs: Option<f64>,
@@ -368,13 +374,26 @@ impl Default for DialogueOptions {
 /// Body của `POST /api/v1/dialogue` (`DialogueRequest` trong server.py).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct DialogueRequest {
+    #[serde(default = "default_title")]
     pub title: String,
     pub filename: Option<String>,
     pub script: String,
+    #[serde(default = "default_engine")]
     pub engine: String,
     pub roles: Option<BTreeMap<String, RoleInput>>,
+    #[serde(default)]
     pub options: DialogueOptions,
     pub timing: Option<Timing>,
+}
+
+/// Mặc định của server khi thân yêu cầu không gửi `title`.
+fn default_title() -> String {
+    "hoi_thoai".to_string()
+}
+
+/// Mặc định của server khi thân yêu cầu không gửi `engine`.
+fn default_engine() -> String {
+    "aivis".to_string()
 }
 
 impl DialogueRequest {
@@ -489,6 +508,16 @@ pub struct BgmUsed {
     pub db: f64,
 }
 
+/// Phản hồi của `GET /api/v1/readings`. `aivis_dict` giữ dạng `Value` vì là từ điển riêng của engine,
+/// cần băm nguyên văn vào khóa cache.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct TexttsReadings {
+    pub ok: bool,
+    pub readings: BTreeMap<String, String>,
+    #[serde(default)]
+    pub aivis_dict: serde_json::Value,
+}
+
 /// Phản hồi của `POST /api/v1/dialogue` (`_result` trong server.py).
 /// `qc` chỉ có khi bật `options.auto_qc`; giữ dạng `Value` vì báo cáo QC chưa có mô hình riêng.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -563,6 +592,12 @@ impl TexttsClient {
 
     pub async fn speakers(&self) -> Result<TexttsSpeakers, ClientError> {
         self.get_json("/api/v1/speakers", Duration::from_secs(15))
+            .await
+    }
+
+    /// Từ điển cách đọc chữ Hán (`GET /api/v1/readings`). Dùng cho khóa cache tts: đổi từ điển thì khóa đổi.
+    pub async fn readings(&self) -> Result<TexttsReadings, ClientError> {
+        self.get_json("/api/v1/readings", Duration::from_secs(15))
             .await
     }
 

@@ -8,6 +8,7 @@ pub mod plan;
 pub mod runner;
 pub mod schema;
 pub mod textts;
+pub mod tts;
 
 #[cfg(test)]
 mod tests {

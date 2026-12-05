@@ -8,3 +8,4 @@ crates/izumi-gate/tests/parity_coder_py/** text eol=lf
 # Ca parity bước 2b: hash duyệt băm byte thô storyboard.json; checkout Windows (autocrlf) không được đổi byte.
 crates/izumi-pipeline/tests/parity_2b/** text eol=lf
 crates/izumi-pipeline/tests/parity_blender/** text eol=lf
+crates/izumi-pipeline/tests/parity_tts/** text eol=lf

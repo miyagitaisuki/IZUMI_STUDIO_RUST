@@ -53,6 +53,12 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
+### 2026-12-05: `opencut_ptc.py lesson --engine {python,rust}`: bước tts qua `izumi pipeline tts` (Chặng 3 · 3.2, hash ghi sau khi merge)
+
+* Cờ mới `--engine`, mặc định `python` (không đổi hành vi). `rust` gọi `izumi pipeline tts` (binary đặt qua `IZUMI_RUST_BIN`, mặc định `izumi`) cho mỗi lần `textts_dialogue`. Vòng QC nghe lại vẫn chạy ở Python.
+* Cache khóa nội dung trong `scene_cache` (`tts:<sha256>`): cùng kịch bản, giọng và từ điển cách đọc thì không gọi textts lại.
+* `scripts/tts_cache_key.py` (mới, stdlib) là đặc tả khóa; golden `tools/gen_tts_key_golden.py --check` chạy trong CI. Test: `scripts/test_tts_engine.py`.
+
 ### 2026-12-05: `4_build.py` có cờ `--engine {python,rust}`; khóa shot Blender v2 băm nội dung (PR #35, squash `9350e46`)
 
 * `_shot_key` v2 băm nội dung tài sản thay vì `mtime`; `touch` không còn làm dựng lại shot. Thứ tự file theo chuỗi POSIX để khớp Rust. Tham số `root` (mặc định gốc repo) để golden dùng fixture.
