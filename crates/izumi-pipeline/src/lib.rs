@@ -6,6 +6,7 @@ pub mod lease_guard;
 pub mod orchestrator;
 pub mod plan;
 pub mod runner;
+pub mod scene_cache;
 pub mod schema;
 pub mod textts;
 pub mod tts;

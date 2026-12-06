@@ -38,6 +38,46 @@ pub struct SceneCacheEntry {
     pub updated_at: String,
 }
 
+/// Khóa `scene_cache` của một clip cảnh: tiền tố `scene:` tách nó khỏi `imeji:`, `blender:`, `tts:`.
+pub const SCENE_CLIP_PREFIX: &str = "scene:";
+
+pub fn scene_clip_key(scene_hash: &str) -> String {
+    format!("{SCENE_CLIP_PREFIX}{scene_hash}")
+}
+
+/// Một clip cảnh đã render (Mục 5.3). Ghi vào bảng `scene_cache` dùng chung.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SceneClipRecord {
+    pub scene_hash: String,
+    pub lesson_code: String,
+    pub output_path: String,
+    pub size_bytes: i64,
+    pub aspect: String,
+}
+
+/// Thêm cột cho cache cảnh vào bảng `scene_cache` cũ. Hàng cũ nhận giá trị mặc định (`last_used_at = 0`,
+/// nên LRU bỏ chúng trước); không đổi khóa, nên `imeji:`/`blender:`/`tts:` đọc như trước.
+fn ensure_scene_cache_columns(conn: &Connection) -> Result<(), DbError> {
+    let mut stmt = conn.prepare("PRAGMA table_info(scene_cache)")?;
+    let existing: Vec<String> = stmt
+        .query_map([], |row| row.get::<_, String>(1))?
+        .collect::<Result<_, _>>()?;
+    let wanted = [
+        ("size_bytes", "INTEGER NOT NULL DEFAULT 0"),
+        ("aspect", "TEXT NOT NULL DEFAULT '16:9'"),
+        ("last_used_at", "REAL NOT NULL DEFAULT 0"),
+    ];
+    for (name, decl) in wanted {
+        if !existing.iter().any(|c| c == name) {
+            conn.execute(
+                &format!("ALTER TABLE scene_cache ADD COLUMN {name} {decl}"),
+                [],
+            )?;
+        }
+    }
+    Ok(())
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct JobStepRecord {
     pub job_id: String,
@@ -116,6 +156,7 @@ impl IzumiDb {
              );
              CREATE INDEX IF NOT EXISTS idx_job_steps_job ON job_steps(job_id);",
         )?;
+        ensure_scene_cache_columns(&conn)?;
         Ok(Self {
             conn: Mutex::new(conn),
         })
@@ -322,6 +363,80 @@ impl IzumiDb {
         Ok(entry)
     }
 
+    /// Ghi (hoặc cập nhật) một clip cảnh đã render vào cache. Khóa là `scene:<scene_hash>`.
+    pub fn put_scene_clip(&self, clip: &SceneClipRecord) -> Result<(), DbError> {
+        if clip.scene_hash.trim().is_empty() {
+            return Err(DbError::InvalidInput(
+                "scene_hash must not be empty".to_string(),
+            ));
+        }
+        let key = scene_clip_key(&clip.scene_hash);
+        let now_ts = Utc::now().timestamp_millis() as f64 / 1000.0;
+        let now = Utc::now().to_rfc3339();
+        self.write_tx(|tx| {
+            tx.execute(
+                "INSERT INTO scene_cache (
+                     cache_key, lesson_code, scene_hash, output_path, updated_at,
+                     size_bytes, aspect, last_used_at
+                 )
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
+                 ON CONFLICT(cache_key) DO UPDATE SET
+                   lesson_code = excluded.lesson_code,
+                   output_path = excluded.output_path,
+                   updated_at = excluded.updated_at,
+                   size_bytes = excluded.size_bytes,
+                   aspect = excluded.aspect,
+                   last_used_at = excluded.last_used_at",
+                params![
+                    key,
+                    clip.lesson_code,
+                    clip.scene_hash,
+                    clip.output_path,
+                    now,
+                    clip.size_bytes,
+                    clip.aspect,
+                    now_ts
+                ],
+            )?;
+            Ok(())
+        })
+    }
+
+    /// Đánh dấu clip cảnh vừa được dùng (cho LRU). Không có hàng thì không làm gì.
+    pub fn touch_scene_clip(&self, scene_hash: &str) -> Result<(), DbError> {
+        let now_ts = Utc::now().timestamp_millis() as f64 / 1000.0;
+        self.write_tx(|tx| {
+            tx.execute(
+                "UPDATE scene_cache SET last_used_at = ?2 WHERE cache_key = ?1",
+                params![scene_clip_key(scene_hash), now_ts],
+            )?;
+            Ok(())
+        })
+    }
+
+    /// Xóa hàng clip cảnh; không đụng tới hàng imeji/blender.
+    pub fn delete_scene_clip(&self, scene_hash: &str) -> Result<usize, DbError> {
+        self.write_tx(|tx| {
+            let deleted = tx.execute(
+                "DELETE FROM scene_cache WHERE cache_key = ?1",
+                params![scene_clip_key(scene_hash)],
+            )?;
+            Ok(deleted)
+        })
+    }
+
+    /// Số clip cảnh và tổng byte trong cache (không tính hàng imeji/blender).
+    pub fn scene_clip_totals(&self) -> Result<(i64, i64), DbError> {
+        let conn = self.lock_conn();
+        let totals = conn.query_row(
+            "SELECT COUNT(*), COALESCE(SUM(size_bytes), 0) FROM scene_cache
+             WHERE substr(cache_key, 1, 6) = 'scene:'",
+            [],
+            |row| Ok((row.get::<_, i64>(0)?, row.get::<_, i64>(1)?)),
+        )?;
+        Ok(totals)
+    }
+
     pub fn purge_lesson_cache(&self, lesson_code: &str) -> Result<usize, DbError> {
         self.write_tx(|tx| {
             let deleted = tx.execute(
@@ -514,5 +629,76 @@ mod tests {
         let after = db.list_job_steps("job-99").expect("list after rerun");
         assert_eq!(after[0].status, "running");
         assert!(after[0].finished_at.is_none());
+    }
+}
+
+#[cfg(test)]
+mod scene_clip_tests {
+    use super::*;
+
+    fn clip(hash: &str, size: i64) -> SceneClipRecord {
+        SceneClipRecord {
+            scene_hash: hash.to_string(),
+            lesson_code: "lesson-a".to_string(),
+            output_path: format!("cache/scenes/{hash}.mp4"),
+            size_bytes: size,
+            aspect: "16:9".to_string(),
+        }
+    }
+
+    #[test]
+    fn put_touch_delete_and_totals_only_count_scene_rows() {
+        let db = IzumiDb::open_in_memory().expect("open");
+        db.put_scene_clip(&clip("h1", 100)).expect("put h1");
+        db.put_scene_clip(&clip("h2", 250)).expect("put h2");
+        db.put_scene_clip(&clip("h1", 120)).expect("upsert h1");
+        db.touch_scene_clip("h2").expect("touch");
+        assert_eq!(db.scene_clip_totals().expect("totals"), (2, 370));
+        assert_eq!(db.delete_scene_clip("h1").expect("delete"), 1);
+        assert_eq!(db.scene_clip_totals().expect("totals"), (1, 250));
+        assert!(
+            db.put_scene_clip(&clip("  ", 1)).is_err(),
+            "khóa rỗng bị từ chối"
+        );
+    }
+
+    #[test]
+    fn migrating_old_table_keeps_imeji_and_blender_rows() {
+        let dir = std::env::temp_dir().join(format!("izumi-db-migrate-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).expect("dir");
+        let path = dir.join("izumi.db");
+        {
+            let conn = Connection::open(&path).expect("raw open");
+            conn.execute_batch(
+                "CREATE TABLE scene_cache (
+                     cache_key TEXT PRIMARY KEY,
+                     lesson_code TEXT NOT NULL,
+                     scene_hash TEXT NOT NULL,
+                     output_path TEXT NOT NULL,
+                     updated_at TEXT NOT NULL
+                 );
+                 INSERT INTO scene_cache VALUES ('imeji:a1', 'L1', 'asset-1', 'x.png', '2026-01-01T00:00:00Z');
+                 INSERT INTO scene_cache VALUES ('blender:b1', 'L1', 'asset-2', 'y.blend', '2026-01-01T00:00:00Z');",
+            )
+            .expect("seed old schema");
+        }
+        let db = IzumiDb::open(&path).expect("open migrates");
+        assert_eq!(db.scene_clip_totals().expect("totals"), (0, 0));
+        db.put_scene_clip(&clip("h9", 42))
+            .expect("put after migration");
+        assert_eq!(db.scene_clip_totals().expect("totals"), (1, 42));
+        let conn = db.lock_conn();
+        let legacy: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM scene_cache WHERE cache_key IN ('imeji:a1', 'blender:b1') AND last_used_at = 0",
+                [],
+                |row| row.get(0),
+            )
+            .expect("legacy rows");
+        assert_eq!(legacy, 2, "hàng cũ giữ nguyên, last_used_at mặc định 0");
+        drop(conn);
+        drop(db);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }
