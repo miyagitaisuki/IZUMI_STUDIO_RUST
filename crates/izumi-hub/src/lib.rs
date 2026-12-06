@@ -12,21 +12,17 @@ use axum::Router;
 use tokio::net::TcpListener;
 
 use crate::error::HubError;
-use crate::gpu::{NvidiaSmiProbe, OllamaEvictor};
+use crate::gpu::NvidiaSmiProbe;
 use crate::state::{HubState, SystemClock};
 
 #[derive(Debug, Clone)]
 pub struct HubConfig {
     pub port: u16,
-    pub ollama_url: String,
 }
 
 impl Default for HubConfig {
     fn default() -> Self {
-        Self {
-            port: 8700,
-            ollama_url: "http://127.0.0.1:11434".to_string(),
-        }
+        Self { port: 8700 }
     }
 }
 
@@ -53,7 +49,6 @@ pub async fn run_server(config: HubConfig) -> Result<(), HubError> {
     let state = Arc::new(HubState::new(
         Arc::new(SystemClock),
         Arc::new(NvidiaSmiProbe::default()),
-        Arc::new(OllamaEvictor::new(config.ollama_url)),
     ));
     let app = build_router(state);
 

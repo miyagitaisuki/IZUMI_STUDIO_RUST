@@ -1,0 +1,114 @@
+{
+  "note": "Sinh bởi gen_parity.py từ hub/tests (origin/main). state: chua-port = chưa có bản Rust; bo = bỏ theo Q5.",
+  "count": 18,
+  "cases": [
+    {
+      "id": "test_commands::test_names_params_body",
+      "source": "hub/tests/test_commands.py",
+      "target": "6.3",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_commands::test_call_autostarts_and_maps_arguments",
+      "source": "hub/tests/test_commands.py",
+      "target": "6.3",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_commands::test_cache_when_service_is_off",
+      "source": "hub/tests/test_commands.py",
+      "target": "6.3",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_commands::test_mcp_source",
+      "source": "hub/tests/test_commands.py",
+      "target": "6.3",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_commands::test_gateway_exposes_catalog",
+      "source": "hub/tests/test_commands.py",
+      "target": "6.3",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_commands::test_contracts_flags_unknown_command",
+      "source": "hub/tests/test_commands.py",
+      "target": "6.3",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_commands::test_run_maps_arguments_and_paths",
+      "source": "hub/tests/test_commands.py",
+      "target": "6.3",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_commands::test_contracts_checks_manifest_against_script",
+      "source": "hub/tests/test_commands.py",
+      "target": "6.3",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_contracts::test_matching_code_is_ok",
+      "source": "hub/tests/test_contracts.py",
+      "target": "6.3",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_contracts::test_registry_drift_is_fail",
+      "source": "hub/tests/test_contracts.py",
+      "target": "6.3",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_contracts::test_missing_mcp_file_is_fail",
+      "source": "hub/tests/test_contracts.py",
+      "target": "6.3",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_contracts::test_hardcoded_address_and_unknown_env",
+      "source": "hub/tests/test_contracts.py",
+      "target": "6.3",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_contracts::test_quick_mode_skips_code_scan",
+      "source": "hub/tests/test_contracts.py",
+      "target": "6.3",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_contracts::test_project_mcp_json",
+      "source": "hub/tests/test_contracts.py",
+      "target": "6.3",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_contracts::test_no_contract_drift",
+      "source": "hub/tests/test_contracts.py",
+      "target": "6.3",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_phase4a::test_contracts_allows_izumi_hub_url_and_ignores_docstrings",
+      "source": "hub/tests/test_phase4a.py",
+      "target": "6.3",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_phase4a::test_contracts_still_flags_real_hardcoded_port_in_code",
+      "source": "hub/tests/test_phase4a.py",
+      "target": "6.3",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_phase4a::test_doctor_realesrgan_and_nvidia_gpu_checks",
+      "source": "hub/tests/test_phase4a.py",
+      "target": "6.3",
+      "state": "chua-port"
+    }
+  ]
+}

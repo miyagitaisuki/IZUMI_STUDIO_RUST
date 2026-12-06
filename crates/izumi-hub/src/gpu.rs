@@ -1,5 +1,5 @@
 use std::process::Stdio;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use async_trait::async_trait;
 use serde::{Deserialize, Serialize};
@@ -26,22 +26,9 @@ impl VramInfo {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum EvictOutcome {
-    Evicted { models_unloaded: usize },
-    AlreadyEmpty,
-    SkippedUnavailable,
-    TimedOut,
-}
-
 #[async_trait]
 pub trait VramProbe: Send + Sync {
     async fn probe(&self) -> VramInfo;
-}
-
-#[async_trait]
-pub trait AoiEvictor: Send + Sync {
-    async fn evict_all(&self) -> EvictOutcome;
 }
 
 pub fn parse_nvidia_smi_vram(stdout: &str) -> Option<VramInfo> {
@@ -104,105 +91,6 @@ impl VramProbe for NvidiaSmiProbe {
                 parse_nvidia_smi_vram(&stdout).unwrap_or_else(VramInfo::unavailable)
             }
             _ => VramInfo::unavailable(),
-        }
-    }
-}
-
-#[derive(Debug, Deserialize)]
-struct OllamaPsResponse {
-    #[serde(default)]
-    models: Vec<OllamaModelEntry>,
-}
-
-#[derive(Debug, Deserialize)]
-struct OllamaModelEntry {
-    name: String,
-}
-
-pub struct OllamaEvictor {
-    base_url: String,
-    client: reqwest::Client,
-    poll_interval: Duration,
-    max_wait: Duration,
-}
-
-impl OllamaEvictor {
-    pub fn new(base_url: impl Into<String>) -> Self {
-        Self {
-            base_url: base_url.into().trim_end_matches('/').to_string(),
-            client: reqwest::Client::new(),
-            poll_interval: Duration::from_millis(500),
-            max_wait: Duration::from_secs(5),
-        }
-    }
-
-    async fn list_loaded_models(&self) -> Result<Vec<String>, reqwest::Error> {
-        let url = format!("{}/api/ps", self.base_url);
-        let resp = self
-            .client
-            .get(&url)
-            .timeout(Duration::from_millis(1500))
-            .send()
-            .await?
-            .error_for_status()?;
-        let parsed: OllamaPsResponse = resp.json().await?;
-        Ok(parsed.models.into_iter().map(|m| m.name).collect())
-    }
-}
-
-#[async_trait]
-impl AoiEvictor for OllamaEvictor {
-    async fn evict_all(&self) -> EvictOutcome {
-        let loaded = match self.list_loaded_models().await {
-            Ok(models) => models,
-            Err(err) => {
-                tracing::warn!(error = %err, "Ollama unavailable during Aoi eviction; continuing");
-                return EvictOutcome::SkippedUnavailable;
-            }
-        };
-
-        if loaded.is_empty() {
-            return EvictOutcome::AlreadyEmpty;
-        }
-
-        let generate_url = format!("{}/api/generate", self.base_url);
-        for model in &loaded {
-            let payload = serde_json::json!({
-                "model": model,
-                "keep_alive": 0
-            });
-            if let Err(err) = self
-                .client
-                .post(&generate_url)
-                .timeout(Duration::from_secs(3))
-                .json(&payload)
-                .send()
-                .await
-            {
-                tracing::warn!(model = %model, error = %err, "Failed to send keep_alive=0");
-            }
-        }
-
-        let deadline = Instant::now() + self.max_wait;
-        loop {
-            match self.list_loaded_models().await {
-                Ok(remaining) if remaining.is_empty() => {
-                    return EvictOutcome::Evicted {
-                        models_unloaded: loaded.len(),
-                    };
-                }
-                Ok(_) => {}
-                Err(err) => {
-                    tracing::warn!(error = %err, "Ollama ps poll failed after unload");
-                    return EvictOutcome::SkippedUnavailable;
-                }
-            }
-
-            if Instant::now() >= deadline {
-                tracing::warn!("Timed out waiting for Ollama models to unload");
-                return EvictOutcome::TimedOut;
-            }
-            tokio::time::sleep(self.poll_interval).await;
         }
     }
 }

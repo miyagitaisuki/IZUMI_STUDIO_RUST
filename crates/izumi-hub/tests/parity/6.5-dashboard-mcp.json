@@ -1,0 +1,132 @@
+{
+  "note": "Sinh bởi gen_parity.py từ hub/tests (origin/main). state: chua-port = chưa có bản Rust; bo = bỏ theo Q5.",
+  "count": 21,
+  "cases": [
+    {
+      "id": "test_mcp_gateway::test_aggregates_namespaces_and_filters",
+      "source": "hub/tests/test_mcp_gateway.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_mcp_gateway::test_call_autostarts_daemon",
+      "source": "hub/tests/test_mcp_gateway.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_mcp_gateway::test_denied_and_unknown",
+      "source": "hub/tests/test_mcp_gateway.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_mcp_gateway::test_hub_tool",
+      "source": "hub/tests/test_mcp_gateway.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_mcp_gateway::test_stdio_protocol",
+      "source": "hub/tests/test_mcp_gateway.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_phase0::test_single_flight_and_adaptive_ttl",
+      "source": "hub/tests/test_phase0.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_phase0::test_prefers_summary_api",
+      "source": "hub/tests/test_phase0.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_phase0::test_falls_back_and_remembers",
+      "source": "hub/tests/test_phase0.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_phase0::test_capacity_report",
+      "source": "hub/tests/test_phase0.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_phase0::test_does_not_follow_links",
+      "source": "hub/tests/test_phase0.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_phase0::test_profiles_filter_tools",
+      "source": "hub/tests/test_phase0.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_phase0::test_unknown_profile",
+      "source": "hub/tests/test_phase0.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_phase0::test_default_profiles_exist",
+      "source": "hub/tests/test_phase0.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_server::test_dashboard_and_health",
+      "source": "hub/tests/test_server.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_server::test_lifecycle_overview_and_proxy",
+      "source": "hub/tests/test_server.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_server::test_csrf_and_host_guards",
+      "source": "hub/tests/test_server.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_server::test_errors",
+      "source": "hub/tests/test_server.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_server::test_management_endpoints",
+      "source": "hub/tests/test_server.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_server::test_token_required",
+      "source": "hub/tests/test_server.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_server::test_refuses_public_bind_without_token",
+      "source": "hub/tests/test_server.py",
+      "target": "6.5",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_server::test_mcp_config_shape",
+      "source": "hub/tests/test_server.py",
+      "target": "6.5",
+      "state": "chua-port"
+    }
+  ]
+}
