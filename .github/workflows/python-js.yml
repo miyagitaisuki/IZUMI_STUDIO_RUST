@@ -93,6 +93,10 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: python -m unittest discover -s tools/tests -p "test_vislib_ops.py" -v
+      - name: Test schema preset Blender (khớp shot.py, không cần bpy)
+        env:
+          PYTHONUTF8: "1"
+        run: python -m unittest discover -s tools/tests -p "test_blender_presets.py" -v
       - name: Golden parity bước 2b (2b_gen_assets.py với IMEJI giả) phải khớp golden đã commit
         env:
           PYTHONUTF8: "1"
