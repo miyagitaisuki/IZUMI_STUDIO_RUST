@@ -9,7 +9,30 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    name: Phân loại thay đổi (PR)
+    runs-on: ubuntu-latest
+    outputs:
+      docs_only: ${{ steps.classify.outputs.docs_only }}
+      spine: ${{ steps.classify.outputs.spine }}
+      rust: ${{ steps.classify.outputs.rust }}
+      tauri: ${{ steps.classify.outputs.tauri }}
+      opencut_rust: ${{ steps.classify.outputs.opencut_rust }}
+      assets: ${{ steps.classify.outputs.assets }}
+      sync_rules: ${{ steps.classify.outputs.sync_rules }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: classify
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+        run: bash .github/scripts/ci_changes.sh "$EVENT" "$BASE"
+
   test:
+    needs: changes
+    if: needs.changes.outputs.assets == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
