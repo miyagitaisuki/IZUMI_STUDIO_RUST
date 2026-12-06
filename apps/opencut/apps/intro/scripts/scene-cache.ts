@@ -23,7 +23,37 @@ const IGNORED_SCENE_KEYS = new Set(["cue", "until_cue", "anchor", "anchor_end", 
  * Deterministic UTF-8 JSON matching Python's
  * `json.dumps(val, sort_keys=True, separators=(",", ":"), ensure_ascii=False)`.
  */
+/**
+ * Số như `json.dumps` của Python sau `_normalize_for_json` (Mục 5.3, quyết định 4):
+ * số nguyên đầy đủ chữ số (`int(x)`), số thực theo `repr(float)` (dạng mũ khi exp < -4 hoặc >= 16).
+ */
+export function pythonNumber(x: number): string {
+  if (Number.isNaN(x)) return "NaN";
+  if (!Number.isFinite(x)) return x > 0 ? "Infinity" : "-Infinity";
+  if (x === 0) return "0";
+  if (Number.isInteger(x)) return BigInt(x).toString();
+  // toExponential() không đối số: chữ số ngắn nhất khứ hồi, như repr của Python.
+  const [mantissa, expText] = x.toExponential().split("e");
+  const exp = Number(expText);
+  const sign = mantissa.startsWith("-") ? "-" : "";
+  const digits = mantissa.replace(/[-.]/g, "");
+  const decpt = exp + 1;
+  if (exp >= -4 && exp < 16) {
+    let body: string;
+    if (decpt <= 0) body = "0." + "0".repeat(-decpt) + digits;
+    else if (decpt >= digits.length) body = digits + "0".repeat(decpt - digits.length);
+    else body = digits.slice(0, decpt) + "." + digits.slice(decpt);
+    return sign + body;
+  }
+  const frac = digits.length > 1 ? "." + digits.slice(1) : "";
+  const expSign = exp < 0 ? "-" : "+";
+  return `${sign}${digits[0]}${frac}e${expSign}${String(Math.abs(exp)).padStart(2, "0")}`;
+}
+
 export function canonicalJson(value: unknown): string {
+  if (typeof value === "number") {
+    return pythonNumber(value);
+  }
   if (value === null || typeof value !== "object") {
     return JSON.stringify(value);
   }
@@ -37,8 +67,14 @@ export function canonicalJson(value: unknown): string {
   return "{" + keys.map((k) => `${JSON.stringify(k)}:${canonicalJson(obj[k])}`).join(",") + "}";
 }
 
+/** `int(round(sec * 1000))` của Python: làm tròn half-even (JS `Math.round` làm tròn lên ở .5). */
 function ms(sec: number): number {
-  return Math.round(Number(sec) * 1000);
+  const x = Number(sec) * 1000;
+  const floor = Math.floor(x);
+  const diff = x - floor;
+  if (diff < 0.5) return floor;
+  if (diff > 0.5) return floor + 1;
+  return floor % 2 === 0 ? floor : floor + 1;
 }
 
 export function extractOutfitId(scene: Record<string, unknown>): string {
