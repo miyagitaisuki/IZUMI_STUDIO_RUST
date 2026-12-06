@@ -7,6 +7,7 @@ use thiserror::Error;
 use uuid::Uuid;
 
 use crate::clients::{ClientError, PipelineConfig};
+use crate::layout_report::LayoutReport;
 use crate::lease_guard::{acquire_gpu_or_fallback, LeaseError};
 use crate::plan::{filter_existing_mix_args, BuildPlan, PlanError};
 use crate::runner::{run_step, RunnerError, StepRunResult};
@@ -53,20 +54,9 @@ pub struct PreviewGateReport {
 /// `lesson.ts check --audit-mode`). Fail-closed: JSON hỏng, `version != 1`, thiếu `summary`
 /// hoặc thiếu `summary.error_count` đều trả lỗi, không coi là 0 lỗi.
 pub fn dom_audit_error_count(raw: &str) -> Result<u64, String> {
-    let val: serde_json::Value =
-        serde_json::from_str(raw).map_err(|error| format!("không đọc được JSON: {error}"))?;
-    match val.get("version").and_then(serde_json::Value::as_u64) {
-        Some(1) => {}
-        Some(other) => return Err(format!("version {other} không được hỗ trợ (cần 1)")),
-        None => return Err("thiếu trường version".to_string()),
-    }
-    let summary = val
-        .get("summary")
-        .ok_or_else(|| "thiếu trường summary".to_string())?;
-    summary
-        .get("error_count")
-        .and_then(serde_json::Value::as_u64)
-        .ok_or_else(|| "thiếu summary.error_count (số nguyên không âm)".to_string())
+    LayoutReport::parse(raw)
+        .map(|report| report.summary.error_count)
+        .map_err(|error| error.to_string())
 }
 
 /// Verify `<lesson_dir>/_preview/*.png` has at least one non-empty PNG and `layout_report.json`
