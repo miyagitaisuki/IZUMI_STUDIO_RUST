@@ -11,3 +11,4 @@ recordings/
 gui/release/
 gui/python-runtime/
 .vite/
+outputs/
