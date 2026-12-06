@@ -14,37 +14,67 @@ use crate::plan::{NativeStep, Step};
 /// Biến môi trường báo cho `opencut_ptc.py` biết mp4 vừa được Rust dựng (Mục 5.2).
 pub const NATIVE_RENDERED_ENV: &str = "IZUMI_NATIVE_RENDERED_MP4";
 
+/// TTL của GPU lease giữ cho bước dựng bản cuối (giây), đủ cho một bài dài.
+#[cfg(feature = "native-render")]
+const RENDER_LEASE_TTL_SEC: u64 = 1800;
+
 /// Dựng mp4 của bước render bằng `opencut-render` trong tiến trình, trước subprocess của bước.
 /// Trả về đường dẫn mp4 để đặt vào `NATIVE_RENDERED_ENV`; `None` khi không bật feature `native-render`.
+///
+/// Bản cuối chọn NVENC cq25 chỉ khi giữ được GPU lease từ hub; mọi trường hợp khác rơi về x264 (có log).
 #[cfg(feature = "native-render")]
 async fn render_before_step(
     step: &Step,
     project: &Path,
     output: &Path,
     logs_dir: &Path,
+    hub_url: &str,
 ) -> Result<Option<PathBuf>, RunnerError> {
-    use opencut_render::RenderOptions;
+    use izumi_media::video_encoder::{nvidia_gpu_present, VideoEncoder};
+    use opencut_render::{h264_enabled, has_encoder, RenderOptions, VideoCodec};
+
+    use crate::video_encode::{pick_final_encoder, FinalPolicy};
 
     let label = step.label.clone();
+    let nvenc_ok = has_encoder("h264_nvenc") && nvidia_gpu_present(10_000).await;
+    let pick = pick_final_encoder(
+        hub_url,
+        RENDER_LEASE_TTL_SEC,
+        nvenc_ok,
+        FinalPolicy::NvencDefault,
+    )
+    .await;
+    let codec = match pick.encoder {
+        VideoEncoder::NvencHq { cq } => VideoCodec::NvencHq { cq },
+        VideoEncoder::X264 if has_encoder("libx264") && h264_enabled() => VideoCodec::X264,
+        VideoEncoder::X264 => VideoCodec::Auto,
+    };
+    tracing::info!(step = %label, ?codec, "bản cuối native-render: encoder đã chọn");
+    // Lease giữ GPU suốt lần render; giải phóng ngay sau khi có kết quả (kể cả lỗi).
+    let lease = pick.lease;
+
     let project_owned = project.to_owned();
     let output_owned = output.to_owned();
-    let report = tokio::task::spawn_blocking(move || {
-        opencut_render::render_project_file(
-            &project_owned,
-            Some(&output_owned),
-            &RenderOptions::default(),
-            |_| {},
-        )
+    let options = RenderOptions {
+        codec,
+        ..RenderOptions::default()
+    };
+    let rendered = tokio::task::spawn_blocking(move || {
+        opencut_render::render_project_file(&project_owned, Some(&output_owned), &options, |_| {})
     })
-    .await
-    .map_err(|error| RunnerError::Native {
-        label: label.clone(),
-        message: error.to_string(),
-    })?
-    .map_err(|error| RunnerError::Native {
-        label: label.clone(),
-        message: error.to_string(),
-    })?;
+    .await;
+    if let Some(lease) = lease {
+        let _ = lease.release().await;
+    }
+    let report = rendered
+        .map_err(|error| RunnerError::Native {
+            label: label.clone(),
+            message: error.to_string(),
+        })?
+        .map_err(|error| RunnerError::Native {
+            label: label.clone(),
+            message: error.to_string(),
+        })?;
 
     let log_path = logs_dir.join(format!("{}.native.json", sanitize_log_name(&step.label)));
     let body = serde_json::to_string_pretty(&report).map_err(|error| RunnerError::Native {
@@ -64,8 +94,9 @@ async fn render_before_step(
     project: &Path,
     output: &Path,
     logs_dir: &Path,
+    hub_url: &str,
 ) -> Result<Option<PathBuf>, RunnerError> {
-    let _ = (step, project, output, logs_dir);
+    let _ = (step, project, output, logs_dir, hub_url);
     Ok(None)
 }
 
@@ -311,7 +342,11 @@ async fn run_vislib_toml_step(
 
 /// Execute a single `Step` with per-step timeout, tree kill on timeout, and log streaming
 /// into `<lesson_dir>/_logs/<step>.log` (Chặng 1 · Mục 1.2).
-pub async fn run_step(step: &Step, lesson_dir: &Path) -> Result<StepRunResult, RunnerError> {
+pub async fn run_step(
+    step: &Step,
+    lesson_dir: &Path,
+    hub_url: &str,
+) -> Result<StepRunResult, RunnerError> {
     let logs_dir = lesson_dir.join("_logs");
     fs::create_dir_all(&logs_dir).map_err(|source| RunnerError::LogDir {
         // CLONE_REASON: RunnerError::LogDir sở hữu đường dẫn cho thông báo lỗi
@@ -327,7 +362,7 @@ pub async fn run_step(step: &Step, lesson_dir: &Path) -> Result<StepRunResult, R
     match &step.native {
         None => {}
         Some(NativeStep::OpencutRender { project, output }) => {
-            rendered_mp4 = render_before_step(step, project, output, &logs_dir).await?;
+            rendered_mp4 = render_before_step(step, project, output, &logs_dir, hub_url).await?;
         }
         Some(native) => return run_native_step(step, native, &log_path, started).await,
     }
@@ -483,7 +518,9 @@ mod tests {
             native: None,
         };
 
-        let res = run_step(&step, &tmp).await.expect("step succeeds");
+        let res = run_step(&step, &tmp, "http://127.0.0.1:1")
+            .await
+            .expect("step succeeds");
         assert_eq!(res.exit_code, 0);
         assert!(!res.timed_out);
         let content = fs::read_to_string(&res.log_path).expect("read log");
@@ -522,7 +559,9 @@ mod tests {
             native: None,
         };
 
-        let err = run_step(&step, &tmp).await.expect_err("must time out");
+        let err = run_step(&step, &tmp, "http://127.0.0.1:1")
+            .await
+            .expect_err("must time out");
         assert!(matches!(err, RunnerError::TimedOut { .. }));
 
         let _ = fs::remove_dir_all(&tmp);
@@ -585,7 +624,9 @@ mod tests {
         fs::create_dir_all(&tmp).expect("create temp dir");
 
         let (step, pid_file) = grandchild_step(&tmp, 1);
-        let err = run_step(&step, &tmp).await.expect_err("must time out");
+        let err = run_step(&step, &tmp, "http://127.0.0.1:1")
+            .await
+            .expect_err("must time out");
         assert!(matches!(err, RunnerError::TimedOut { .. }));
 
         let pid = wait_for_pid(&pid_file).await;
@@ -607,8 +648,11 @@ mod tests {
         fs::create_dir_all(&tmp).expect("create temp dir");
 
         let (step, pid_file) = grandchild_step(&tmp, 60);
-        let cancelled =
-            tokio::time::timeout(Duration::from_millis(500), run_step(&step, &tmp)).await;
+        let cancelled = tokio::time::timeout(
+            Duration::from_millis(500),
+            run_step(&step, &tmp, "http://127.0.0.1:1"),
+        )
+        .await;
         assert!(cancelled.is_err(), "bước phải còn chạy khi bị huỷ");
 
         let pid = wait_for_pid(&pid_file).await;
@@ -653,9 +697,12 @@ mod tests {
             native: None,
         };
 
-        let res = tokio::time::timeout(Duration::from_secs(20), run_step(&step, &tmp))
-            .await
-            .expect("run_step must return after timeout; grandchild must not keep pipes open");
+        let res = tokio::time::timeout(
+            Duration::from_secs(20),
+            run_step(&step, &tmp, "http://127.0.0.1:1"),
+        )
+        .await
+        .expect("run_step must return after timeout; grandchild must not keep pipes open");
         let err = res.expect_err("must time out");
         assert!(matches!(err, RunnerError::TimedOut { .. }));
 

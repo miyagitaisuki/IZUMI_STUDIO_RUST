@@ -240,7 +240,7 @@ async fn run_plan_inner(
             None
         };
 
-        let step_res = run_step(&step, lesson_dir).await;
+        let step_res = run_step(&step, lesson_dir, hub_url).await;
 
         if let Some(g) = guard {
             let _ = g.release().await;

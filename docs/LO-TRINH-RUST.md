@@ -282,7 +282,7 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 | 5 | 5.2 (render trong tiến trình qua `opencut-render`, feature `native-render`; `scenes` vẫn Python) | Đang làm (Draft PR) | `78a01bf` | Golden `plan.*.json` không đổi. Python không bỏ qua render theo tên file: chỉ nhận `IZUMI_NATIVE_RENDERED_MP4` do Rust đặt. Checklist: tắt llama-server/Ollama trước khi render (máy 16 GB). Nghiệm thu byte `project.json`/sidecar và ±1 frame: chưa chạy trên bài thật. |
 | 5 | 5.3 (scene_cache sang Rust: băm, plan, kho clip; PR 1 + PR 2) | Xong (merged PR 1 `8689a3b`, PR 2 `bcf8f77`) | `8689a3b`, `bcf8f77` | Golden khớp `scene_cache.py`; tỷ lệ render lại 1 cảnh: 1.41%–12.99% (≤ 30%). PR 2 (nối vào luồng thật) đang làm: xem mục dưới. |
 | 5 | 5.4 (song song có kiểm soát: Remotion tối đa 2 cảnh, RAM đang dùng từ 12 GB hạ về 1 cảnh, cờ `--scene-concurrency`; GPU = lease hub 1) | Xong (merged PR #61 `4c04f56`; benchmark: 1,29×, xem báo cáo 5.4) | `0fcdce3`, `4c04f56` | Pool 2 cảnh: 280,1 s → 216,6 s (−22,7%); warm cache 1,7 s (19/19 hit); peak RAM đang dùng 10,76 GB (tuần tự) / 11,37 GB (song song); 0 lần backpressure; `--verify` pass |
-| 5 | 5.5 (bộ mã hoá: NVENC HQ cq19 cho preview, NVENC HQ cq25 cho bản cuối, x264 khi không có GPU/lease) | Đang làm (PR 1 Draft #64: benchmark + module chọn encoder; PR 2: nối opencut-media) | | Số đo: `docs/LO-TRINH-RUST.md` báo cáo 5.5 |
+| 5 | 5.5 (bộ mã hoá: NVENC HQ cq19 cho preview, NVENC HQ cq25 cho bản cuối, x264 khi không có GPU/lease) | Đang làm (PR 1 #64 đã merge; PR 2 Draft: nối opencut-media và izumi-pipeline) | PR 2: hash ghi ở commit kế tiếp | Số đo: báo cáo 5.5 PR 1. Nghiệm thu native-render trên bài thật: chưa chạy |
 | 5 | 5.6 | Chưa bắt đầu | | |
 | 6–8 | | Chưa bắt đầu | | |
 
@@ -446,3 +446,31 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
   1. Thầy duyệt merge PR #64 sau khi CI xanh (head SHA báo trong PR).
   2. Mở PR 2: `VideoCodec::NvencHq` trong `opencut-media` (native-render), gọi từ `izumi-pipeline` sau khi có lease.
   3. Chạy `bun install` ở gốc repo để test `izumi-gate` đầy đủ trong worktree.
+
+## Báo cáo tiến độ — 2026-12-06 — Claude Code (5.5 PR 2)
+
+- **Chặng/mục:** 5.5 Bộ mã hoá, PR 2 (nối NVENC vào `opencut-media` và `izumi-pipeline`).
+- **Đã xong:**
+  - `apps/opencut/crates/media`: `VideoCodec::NvencHq { cq }`, `VideoCodec::X264`, `nvenc_options(cq)`, chuỗi candidate có fallback, `has_encoder`, `Error::MissingStream`.
+  - `apps/opencut/crates/render`: cảnh báo khi yêu cầu NVENC nhưng chạy bằng encoder khác.
+  - `crates/izumi-media`: `nvidia_gpu_present`.
+  - `crates/izumi-pipeline`: `video_encode.rs` (`decide` thuần, `pick_preview_encoder`, `pick_final_encoder`, `FinalPolicy`, 7 test); `runner.rs` giữ lease qua `spawn_blocking` (feature `native-render`).
+  - Test không cần GPU: `apps/opencut/crates/media/tests/encoder_choice.rs` (3 test: NVENC cq19, NVENC cq25, x264).
+- **Kiểm chứng** (lệnh thật):
+  - `cargo fmt --all -- --check`: sạch.
+  - `cargo clippy --workspace --all-targets -- -D warnings`: sạch, sau khi sửa 2 lỗi (`needless_borrows` trong test, `collapsible_if` trong render).
+  - `cargo test -p izumi-pipeline --lib video_encode`: 7/7; có `--features native-render`: 7/7; `native-render --lib`: 53/53.
+  - `cargo test --workspace --no-fail-fast`: mọi suite pass trừ 3 suite `izumi-gate` (`approve_tsx`, `parity_full`, `parity_tsc`) khi target nằm ngoài worktree (tsc không thấy `node_modules`). Sau `bun install` ở gốc worktree (393 package), `cargo test -p izumi-gate` với target trong worktree pass toàn bộ.
+  - `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps`: sạch.
+  - `cargo deny check`: advisories, bans, licenses, sources đều ok.
+  - `.github/scripts/check_rust_arch.py`: PASSED, 13 crate. (`tools/check_rust_arch.py` không tồn tại trong repo.)
+  - `python -m unittest tools/test_architecture.py`: 11/11 OK.
+- **Chưa xong / lệch:**
+  - Nghiệm thu native-render trên bài thật (RTX 5060 Ti, `biz-mail-ch4-2`: project.json/sidecar, ±1 khung, thời gian): chưa chạy.
+  - `expect`/`unwrap` có sẵn trong code production, không thuộc PR này, chưa sửa: `apps/opencut/crates/render/src/lib.rs` (dòng 209, 481, 502, 529, 767), `apps/opencut/crates/media/src/audio.rs:83`, `apps/opencut/crates/media/src/decode.rs:232`.
+  - `label.clone()` trong `crates/izumi-pipeline/src/runner.rs` là code cũ được fmt di chuyển, chưa có `// CLONE_REASON:`.
+  - libopenh264 chưa đo (từ PR 1).
+- **Bước tiếp theo:**
+  1. ⚠️ Thầy duyệt bài và cho chạy nghiệm thu native-render trên RTX 5060 Ti (tắt llama-server/Ollama trước khi render).
+  2. Dọn 5 `expect`/`unwrap` production trong `render/src/lib.rs`, 2 chỗ trong `media` và thêm `CLONE_REASON` cho `runner.rs`.
+  3. Mở Draft PR từ `claude/chang5-5-pr2` và báo head SHA.
