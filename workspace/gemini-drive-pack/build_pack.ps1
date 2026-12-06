@@ -1,4 +1,6 @@
 ﻿# Gom file nhẹ từ repo vào gói Drive cho Nagi (Gemini App). Chạy lại bất cứ lúc nào để làm mới.
+# -Upload: sau khi sinh xong và mọi kiểm tra PASS mới gọi upload_pack.ps1 -Update (lỗi thì dừng, không đẩy Drive).
+param([switch]$Upload)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $oc   = "$root\apps\opencut"
@@ -47,6 +49,9 @@ CopyTo "$oc\scripts\vislib\CATALOG.md" $q
 CopyTo "$oc\scripts\vislib\presets.py" $q
 CopyTo "$root\docs\VISUALS-TOML-MAU.md" $q
 Write-AssetsMd "$q\assets.md"
+# blender-presets.md sinh từ packages/izumi_blender/presets/presets.json (lệch thì --check dừng)
+python "$root\tools\gen_blender_presets_md.py" --out "$q\blender-presets.md"
+if ($LASTEXITCODE -ne 0) { throw "sinh blender-presets.md lỗi (mã $LASTEXITCODE)" }
 CopyTo "$oc\pipeline\templates\y-tuong.md" "$q\mau"
 CopyTo "$oc\pipeline\templates\doi-chieu.md" "$q\mau"
 $sk = "$oc\.claude\skills\soan-bai-video"
@@ -86,5 +91,10 @@ if (-not (Test-Path $n)) { Set-Content $n "Mỗi bài mới: thư mục <ten-bai
 
 Get-ChildItem $pack -Recurse -File | Measure-Object Length -Sum | ForEach-Object { "{0} file, {1:N0} KB" -f $_.Count, ($_.Sum/1KB) }
 
-
-
+if ($Upload) {
+    python "$root\tools\gen_blender_presets_md.py" --check --out "$q\blender-presets.md"
+    if ($LASTEXITCODE -ne 0) { throw "gói có file lệch nguồn: KHÔNG đẩy Drive" }
+    $up = & "$pack\upload_pack.ps1" -Update 2>&1 | Out-String
+    $up
+    if ($up -notmatch 'fail=0') { throw "upload_pack.ps1 có lỗi: xem log ở trên" }
+}
