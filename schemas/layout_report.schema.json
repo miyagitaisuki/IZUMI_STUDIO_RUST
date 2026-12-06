@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Báo cáo DOM audit (version 1) do lesson.ts check --audit-mode ghi ra.",
+  "properties": {
+    "aspect": {
+      "enum": [
+        "16:9",
+        "9:16"
+      ]
+    },
+    "safe_zone": {
+      "type": "object"
+    },
+    "scenes": {
+      "items": {
+        "properties": {
+          "cue": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "frame": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "scene_index": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "template": {
+            "type": "string"
+          },
+          "violations": {
+            "items": {
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "element_id": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "rect": {
+                  "properties": {
+                    "h": {
+                      "type": "number"
+                    },
+                    "w": {
+                      "type": "number"
+                    },
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "w",
+                    "h"
+                  ],
+                  "type": "object"
+                },
+                "severity": {
+                  "enum": [
+                    "error",
+                    "warning"
+                  ]
+                }
+              },
+              "required": [
+                "code",
+                "severity",
+                "element_id",
+                "message"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "scene_index",
+          "template",
+          "cue",
+          "frame",
+          "ok"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "summary": {
+      "properties": {
+        "duration_ms": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "error_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "passed_scenes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "total_scenes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "warning_count": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ok",
+        "total_scenes",
+        "passed_scenes",
+        "error_count",
+        "warning_count",
+        "duration_ms"
+      ],
+      "type": "object"
+    },
+    "version": {
+      "const": 1
+    },
+    "viewport": {
+      "properties": {
+        "height": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "width": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "type": "object"
+    },
+    "visuals": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "visuals",
+    "aspect",
+    "viewport",
+    "summary"
+  ],
+  "title": "LayoutReport",
+  "type": "object"
+}

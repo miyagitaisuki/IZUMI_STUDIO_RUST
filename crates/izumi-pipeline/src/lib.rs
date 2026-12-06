@@ -6,6 +6,7 @@ pub mod layout_report;
 pub mod lease_guard;
 pub mod orchestrator;
 pub mod plan;
+pub mod preview_manifest;
 pub mod runner;
 pub mod scene_cache;
 pub mod schema;

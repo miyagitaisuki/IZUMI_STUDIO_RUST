@@ -84,6 +84,10 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: python tools/gen_storyboard_schema.py --check
+      - name: schemas/layout_report.schema.json phải khớp tools/gen_layout_report_schema.py
+        env:
+          PYTHONUTF8: "1"
+        run: python tools/gen_layout_report_schema.py --check
       - name: Golden đối số brand (izumi-media::brand) phải khớp brand_intro.py
         env:
           PYTHONUTF8: "1"

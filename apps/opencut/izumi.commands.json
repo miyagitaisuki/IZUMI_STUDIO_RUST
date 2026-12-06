@@ -15,7 +15,7 @@
       "name": "lesson_check",
       "description": "Kiểm file cảnh .visuals.json với kịch bản: thẻ, độ dài hộp thoại (vi <= 82, text <= 48 ký tự), ảnh thiếu, ink. audit=true dựng thử từng cảnh và báo chữ tràn, che nhân vật (layout_report.json). Lỗi thì exit 1.",
       "cwd": "apps/intro",
-      "argv": ["node", "scripts/lesson.ts", "check", {"pos": "visuals"}, {"pos": "script"}, {"flag": "--audit", "param": "audit"}, {"flag": "--short", "param": "short"}, {"opt": "--out", "param": "out"}],
+      "argv": ["node", "scripts/lesson.ts", "check", {"pos": "visuals"}, {"pos": "script"}, {"flag": "--audit-mode", "param": "audit"}, {"flag": "--short", "param": "short"}, {"opt": "--out", "param": "out"}],
       "params": {
         "visuals": {"type": "string", "format": "path", "description": "lessons/<ten>/<ten>.visuals.json"},
         "script": {"type": "string", "format": "path", "description": "lessons/<ten>/<ten>.script.vi.txt hoặc .project.json"},

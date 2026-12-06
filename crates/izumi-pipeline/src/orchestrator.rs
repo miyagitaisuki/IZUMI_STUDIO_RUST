@@ -10,6 +10,7 @@ use crate::clients::{ClientError, PipelineConfig};
 use crate::layout_report::LayoutReport;
 use crate::lease_guard::{acquire_gpu_or_fallback, LeaseError};
 use crate::plan::{filter_existing_mix_args, BuildPlan, PlanError};
+use crate::preview_manifest::PreviewManifest;
 use crate::runner::{run_step, RunnerError, StepRunResult};
 use crate::schema::{SceneBundle, SchemaError};
 
@@ -119,6 +120,21 @@ pub fn verify_preview_gate(
                 });
             }
         }
+    }
+
+    // Mục 5.6 PR 2: `preview --manifest` là opt-in; nếu có `_preview/manifest.json` thì mọi khung phải có thật.
+    let manifest_path = preview_dir.join("manifest.json");
+    if manifest_path.is_file() {
+        let raw = fs::read_to_string(&manifest_path)?;
+        let manifest =
+            PreviewManifest::parse(&raw).map_err(|e| PipelineError::PreviewGateFailed {
+                reason: format!("manifest.json: {e}"),
+            })?;
+        manifest
+            .verify_frames(&preview_dir)
+            .map_err(|e| PipelineError::PreviewGateFailed {
+                reason: format!("manifest.json: {e}"),
+            })?;
     }
 
     Ok(PreviewGateReport {
@@ -513,6 +529,55 @@ mod preview_gate_tests {
         let report = verify_preview_gate(&dir, Some("manual review ok")).expect("override pass");
         assert_eq!(report.status, "overridden");
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// Gate manifest (Mục 5.6 PR 2): mỗi khung trong `manifest.json` phải là file có thật và không rỗng.
+    /// `frame` là (tên file ghi ra, nội dung), hoặc None để không ghi file nào.
+    fn gate_with_manifest(
+        tag: &str,
+        manifest_frame: &str,
+        frame: Option<(&str, &[u8])>,
+    ) -> Result<PreviewGateReport, PipelineError> {
+        let dir = temp_dir(tag);
+        let preview = dir.join("_preview");
+        fs::create_dir_all(&preview).expect("mkdir _preview");
+        fs::write(preview.join("01.png"), b"PNGDATA").expect("write png");
+        if let Some((name, bytes)) = frame {
+            fs::write(preview.join(name), bytes).expect("write frame");
+        }
+        let manifest = format!(
+            r#"{{"version": 1, "frames": [
+              {{"path": "{manifest_frame}", "start": 0, "end": 6, "cues": [0, 0], "template": "title"}}
+            ]}}"#
+        );
+        fs::write(preview.join("manifest.json"), manifest).expect("write manifest");
+        let result = verify_preview_gate(&dir, None);
+        let _ = fs::remove_dir_all(&dir);
+        result
+    }
+
+    #[test]
+    fn manifest_frame_missing_or_empty_blocks_gate() {
+        // Khung không tồn tại.
+        let missing = gate_with_manifest("manifest_missing", "gone.png", None);
+        assert!(matches!(
+            missing,
+            Err(PipelineError::PreviewGateFailed { ref reason }) if reason.contains("manifest.json")
+        ));
+        // Khung rỗng, tên không phải .png để không bị chặn bởi kiểm PNG chung.
+        let empty = gate_with_manifest("manifest_empty", "frame.bin", Some(("frame.bin", b"")));
+        assert!(matches!(
+            empty,
+            Err(PipelineError::PreviewGateFailed { ref reason }) if reason.contains("manifest.json")
+        ));
+    }
+
+    #[test]
+    fn manifest_with_existing_frames_passes_gate() {
+        let report = gate_with_manifest("manifest_ok", "02.png", Some(("02.png", b"PNGDATA")))
+            .expect("gate passes");
+        assert_eq!(report.status, "pass");
+        assert_eq!(report.checked_images, 2);
     }
 }
 
