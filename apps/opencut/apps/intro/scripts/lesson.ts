@@ -64,7 +64,7 @@ import { renderMedia, renderStill, selectComposition } from "@remotion/renderer"
 import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { cpus, freemem } from "node:os";
+import { cpus, freemem, totalmem } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 
 import { align, karaoke, type Heard } from "../src/lesson/karaoke.ts";
@@ -106,7 +106,7 @@ function parseSceneOverride(): number | undefined {
   const raw = option("--scene-concurrency");
   if (raw === undefined) return undefined;
   const value = Number(raw);
-  sceneLimit({ override: value, freeBytes: 0 }); // ném lỗi sớm nếu không hợp lệ
+  sceneLimit({ override: value, totalBytes: 0, freeBytes: 0 }); // ném lỗi sớm nếu không hợp lệ
   return value;
 }
 
@@ -618,7 +618,7 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
       let activeLimit = 1;
       let lastReason = "";
       const currentLimit = (): number => {
-        const next = sceneLimit({ override: sceneOverride, freeBytes: freemem() });
+        const next = sceneLimit({ override: sceneOverride, totalBytes: totalmem(), freeBytes: freemem() });
         if (next.reason !== lastReason) {
           lastReason = next.reason;
           process.stderr.write(`[scene-pool] song song ${next.limit} cảnh (${next.reason})\n`);

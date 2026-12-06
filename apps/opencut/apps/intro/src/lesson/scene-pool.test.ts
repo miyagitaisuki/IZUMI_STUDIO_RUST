@@ -1,7 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
 import {
-  RAM_BACKPRESSURE_BYTES,
   SCENE_CONCURRENCY_MAX,
   runScenePool,
   sceneLimit,
@@ -11,24 +10,44 @@ const GB = 1024 ** 3;
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 describe("sceneLimit", () => {
-  test("RAM trống đủ 12 GB: song song tối đa 2 cảnh", () => {
-    expect(sceneLimit({ freeBytes: 13 * GB })).toEqual({ limit: SCENE_CONCURRENCY_MAX, reason: "default" });
-    expect(sceneLimit({ freeBytes: RAM_BACKPRESSURE_BYTES })).toEqual({ limit: 2, reason: "default" });
+  const TOTAL_16GB = 16 * GB;
+
+  test("máy 16 GB, còn 9 GB trống (dùng 7 GB): chạy 2 cảnh", () => {
+    expect(sceneLimit({ totalBytes: TOTAL_16GB, freeBytes: 9 * GB })).toEqual({ limit: 2, reason: "default" });
   });
 
-  test("RAM trống dưới 12 GB: backpressure về 1 cảnh", () => {
-    expect(sceneLimit({ freeBytes: 12 * GB - 1 })).toEqual({ limit: 1, reason: "ram-backpressure" });
+  test("máy 16 GB, còn 3.5 GB trống (dùng 12.5 GB): hạ về 1 cảnh", () => {
+    expect(sceneLimit({ totalBytes: TOTAL_16GB, freeBytes: 3.5 * GB })).toEqual({
+      limit: 1,
+      reason: "ram-backpressure",
+    });
+  });
+
+  test("đúng mốc 12 GB đang dùng (còn 4 GB trống): hạ về 1 cảnh; dưới mốc (còn 4.01 GB): vẫn 2", () => {
+    expect(sceneLimit({ totalBytes: TOTAL_16GB, freeBytes: 4 * GB })).toEqual({ limit: 1, reason: "ram-backpressure" });
+    expect(sceneLimit({ totalBytes: TOTAL_16GB, freeBytes: 4.01 * GB })).toEqual({ limit: 2, reason: "default" });
+  });
+
+  test("RAM trống ít nhưng dùng dưới 12 GB (máy 32 GB, còn 5 GB trống, dùng 27 GB): hạ về 1", () => {
+    expect(sceneLimit({ totalBytes: 32 * GB, freeBytes: 5 * GB })).toEqual({ limit: 1, reason: "ram-backpressure" });
   });
 
   test("override ghi đè cả giới hạn và kiểm RAM", () => {
-    expect(sceneLimit({ override: 1, freeBytes: 30 * GB })).toEqual({ limit: 1, reason: "override" });
-    expect(sceneLimit({ override: 4, freeBytes: 2 * GB })).toEqual({ limit: 4, reason: "override" });
+    expect(sceneLimit({ override: 1, totalBytes: TOTAL_16GB, freeBytes: 15 * GB })).toEqual({
+      limit: 1,
+      reason: "override",
+    });
+    expect(sceneLimit({ override: 4, totalBytes: TOTAL_16GB, freeBytes: 1 * GB })).toEqual({
+      limit: 4,
+      reason: "override",
+    });
   });
 
   test("override không hợp lệ thì ném lỗi", () => {
-    expect(() => sceneLimit({ override: 0, freeBytes: GB })).toThrow();
-    expect(() => sceneLimit({ override: 5, freeBytes: GB })).toThrow();
-    expect(() => sceneLimit({ override: 1.5, freeBytes: GB })).toThrow();
+    const base = { totalBytes: TOTAL_16GB, freeBytes: 8 * GB };
+    expect(() => sceneLimit({ ...base, override: 0 })).toThrow();
+    expect(() => sceneLimit({ ...base, override: 5 })).toThrow();
+    expect(() => sceneLimit({ ...base, override: 1.5 })).toThrow();
   });
 });
 
