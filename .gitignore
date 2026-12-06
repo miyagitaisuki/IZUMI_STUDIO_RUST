@@ -43,6 +43,10 @@ packages/izumi_blender/assets/**/*.blend
 
 # Dữ liệu chạy máy, không vào git
 /data/
+
+# Runtime local và output TTS, không vào git (repo công khai)
+/.local/
+/services/textts/outputs/
 __pycache__/
 *.pyc
 .venv/
