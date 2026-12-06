@@ -7,9 +7,8 @@ nên chạy được bằng Python thuần trong CI.
 from __future__ import annotations
 
 import ast
+import importlib.util
 import json
-import re
-import sys
 import unittest
 from pathlib import Path
 
@@ -21,8 +20,9 @@ REGISTRY_KEYS = {"name", "title", "safe_zone", "mood_packs", "duration", "camera
 NEW_PRESETS = ("business_desk_mail", "daily_japan_props")
 PROCEDURAL_KINDS = {"mug", "book", "clock", "sign", "box"}
 
-sys.path.insert(0, str(REPO / "tools"))
-import gen_blender_presets_md  # noqa: E402
+_GEN_SPEC = importlib.util.spec_from_file_location("gen_blender_presets_md", REPO / "tools" / "gen_blender_presets_md.py")
+gen_blender_presets_md = importlib.util.module_from_spec(_GEN_SPEC)
+_GEN_SPEC.loader.exec_module(gen_blender_presets_md)
 
 
 def _shot_table(name: str) -> dict:
