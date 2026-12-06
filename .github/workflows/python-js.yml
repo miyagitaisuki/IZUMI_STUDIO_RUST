@@ -158,6 +158,7 @@ jobs:
           python -m unittest apps/opencut/scripts/test_opencut_db_tx.py -v
           python -m unittest apps/opencut/scripts/test_4_build_hardening.py -v
           python -m unittest apps/opencut/scripts/test_phase5a.py -v
+          python -m unittest apps/opencut/scripts/test_opencut_ptc_native_skip.py -v
           python -m unittest apps/opencut/scripts/test_phase5b.py -v
       - name: Run OpenCut lesson_jobs, publish & stdlib-only script tests (hermetic, no Remotion/textts)
         env:

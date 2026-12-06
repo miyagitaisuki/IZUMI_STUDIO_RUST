@@ -230,9 +230,10 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                         return ExitCode::from(2);
                     }
                 };
-                let abs_lesson = tokio::fs::canonicalize(&lesson_dir)
+                let raw_lesson = tokio::fs::canonicalize(&lesson_dir)
                     .await
                     .unwrap_or(lesson_dir);
+                let abs_lesson = strip_win_verbatim(raw_lesson);
                 let opencut_root = repo_dir.unwrap_or_else(|| infer_opencut_repo_dir(&abs_lesson));
                 let env = PlanEnv {
                     repo_dir: opencut_root,
@@ -609,9 +610,40 @@ async fn run_assets2b(args: Assets2bArgs) -> ExitCode {
     }
 }
 
+/// Bỏ tiền tố verbatim `\\?\` trên Windows để Python/Node chuẩn hóa được `..` (tránh WinError 123).
+fn strip_win_verbatim(path: PathBuf) -> PathBuf {
+    let Some(s) = path.to_str() else {
+        return path;
+    };
+    if let Some(unc) = s.strip_prefix(r"\\?\UNC\") {
+        return PathBuf::from(format!(r"\\{unc}"));
+    }
+    if let Some(rest) = s.strip_prefix(r"\\?\") {
+        return PathBuf::from(rest);
+    }
+    path
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn strip_win_verbatim_removes_extended_prefix() {
+        assert_eq!(
+            strip_win_verbatim(PathBuf::from(r"\\?\D:\AI\izumi-studio-rust")),
+            PathBuf::from(r"D:\AI\izumi-studio-rust")
+        );
+        assert_eq!(
+            strip_win_verbatim(PathBuf::from(r"\\?\UNC\server\share\file")),
+            PathBuf::from(r"\\server\share\file")
+        );
+        assert_eq!(
+            strip_win_verbatim(PathBuf::from("relative/path")),
+            PathBuf::from("relative/path")
+        );
+        assert_eq!(strip_win_verbatim(PathBuf::new()), PathBuf::new());
+    }
 
     #[test]
     fn parse_build_stage_accepts_all_full_preview() {

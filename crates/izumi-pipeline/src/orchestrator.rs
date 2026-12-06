@@ -245,7 +245,8 @@ async fn run_plan_inner(
             database.record_step_start(jid, &step.label)?;
         }
 
-        let guard = if step.needs_gpu {
+        let guard = if step.needs_gpu && !owns_render_lease(&step, cfg!(feature = "native-render"))
+        {
             match acquire_gpu_or_fallback(hub_url, ollama_url, &step.label, step.timeout_s, 0).await
             {
                 Ok(g) => g,
@@ -406,6 +407,62 @@ pub async fn run_build(
         scene_count: bundle.scenes.len(),
         status: final_status.to_string(),
     })
+}
+
+/// Bước `OpencutRender` khi bật `native-render` tự xin GPU lease trong tiến trình (Mục 5.2),
+/// nên vòng lặp không xin thêm lease cho bước subprocess cùng việc đó (tránh lease kép).
+fn owns_render_lease(step: &crate::plan::Step, native_render_enabled: bool) -> bool {
+    native_render_enabled
+        && matches!(
+            step.native,
+            Some(crate::plan::NativeStep::OpencutRender { .. })
+        )
+}
+
+#[cfg(test)]
+mod render_lease_tests {
+    use super::*;
+    use crate::plan::{NativeStep, Step};
+
+    fn step(native: Option<NativeStep>) -> Step {
+        Step {
+            label: "render".into(),
+            program: "python".into(),
+            args: Vec::new(),
+            cwd: PathBuf::from("."),
+            needs_gpu: true,
+            timeout_s: 900,
+            inputs: Vec::new(),
+            outputs: Vec::new(),
+            native,
+        }
+    }
+
+    fn render_native() -> NativeStep {
+        NativeStep::OpencutRender {
+            project: PathBuf::from("a.project.json"),
+            output: PathBuf::from("a.mp4"),
+        }
+    }
+
+    #[test]
+    fn native_render_on_opencut_step_owns_lease() {
+        assert!(owns_render_lease(&step(Some(render_native())), true));
+    }
+
+    #[test]
+    fn native_render_off_keeps_subprocess_lease() {
+        assert!(!owns_render_lease(&step(Some(render_native())), false));
+    }
+
+    #[test]
+    fn other_native_steps_keep_subprocess_lease() {
+        let gate = NativeStep::GateCoder {
+            lesson_dir: PathBuf::from("."),
+        };
+        assert!(!owns_render_lease(&step(Some(gate)), true));
+        assert!(!owns_render_lease(&step(None), true));
+    }
 }
 
 #[cfg(test)]
