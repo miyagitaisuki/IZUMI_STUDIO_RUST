@@ -52,6 +52,8 @@ TAURI_RE='(^apps/izumi-ui/|^crates/)'
 OPENCUT_RUST_RE='(^apps/opencut/crates/|^apps/opencut/apps/cli/|^crates/izumi-pipeline/|^crates/izumi-media/)'
 ASSETS_RE='(^apps/opencut/assets/|^apps/opencut/scripts/|^apps/opencut/apps/intro/)'
 SYNC_RE='(^|/)(CLAUDE|AGENTS)\.md$'
+# Preset Blender và bản .md sinh từ chúng: không coi là tài liệu, luôn chạy job Python (kiểm đồng bộ).
+BLENDER_RE='^packages/izumi_blender/|^workspace/gemini-drive-pack/01_QUY-TAC/blender-presets\.md$'
 
 if [ -n "${CI_CHANGED_FILES:-}" ]; then
   FILES="$CI_CHANGED_FILES"
@@ -86,6 +88,7 @@ sync_rules=false
 while IFS= read -r f; do
   [ -z "$f" ] && continue
   if ! [[ "$f" =~ $DOCS_RE ]]; then docs_only=false; fi
+  if [[ "$f" =~ $BLENDER_RE ]]; then docs_only=false; fi
   if [[ "$f" =~ $SPINE_RE ]]; then spine=true; fi
   if [[ "$f" =~ $RUST_RE ]]; then rust=true; fi
   if [[ "$f" =~ $TAURI_RE ]]; then tauri=true; fi

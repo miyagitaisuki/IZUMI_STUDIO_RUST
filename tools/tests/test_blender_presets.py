@@ -7,6 +7,7 @@ nên chạy được bằng Python thuần trong CI.
 from __future__ import annotations
 
 import ast
+import importlib.util
 import json
 import unittest
 from pathlib import Path
@@ -18,6 +19,10 @@ SHOT_PY = REPO / "packages" / "izumi_blender" / "blender" / "shot.py"
 REGISTRY_KEYS = {"name", "title", "safe_zone", "mood_packs", "duration", "camera_preset", "template"}
 NEW_PRESETS = ("business_desk_mail", "daily_japan_props")
 PROCEDURAL_KINDS = {"mug", "book", "clock", "sign", "box"}
+
+_GEN_SPEC = importlib.util.spec_from_file_location("gen_blender_presets_md", REPO / "tools" / "gen_blender_presets_md.py")
+gen_blender_presets_md = importlib.util.module_from_spec(_GEN_SPEC)
+_GEN_SPEC.loader.exec_module(gen_blender_presets_md)
 
 
 def _shot_table(name: str) -> dict:
@@ -74,6 +79,37 @@ class BlenderPresetSchemaTests(unittest.TestCase):
                         f"prop {prop['name']!r}: kind {kind!r} không có trong PROP_GLBS và không phải procedural",
                     )
                     self.assertEqual(len(prop["rotation"]), 3)
+
+    def test_every_template_is_registered(self) -> None:
+        registered = {entry["name"] for entry in self.registry}
+        on_disk = {p.stem for p in PRESETS_DIR.glob("*.json") if p.name != "presets.json"}
+        self.assertEqual(on_disk - registered, set(), "file mẫu chưa đăng ký trong presets.json")
+
+    def test_every_spec_uses_valid_camera_atmosphere_and_props(self) -> None:
+        shot_src = SHOT_PY.read_text(encoding="utf-8")
+        for entry in self.registry:
+            with self.subTest(preset=entry["name"]):
+                spec = json.loads((REPO / entry["template"]).read_text(encoding="utf-8"))
+                # camera và atmosphere là tùy chọn trong shot.py; chỉ kiểm khi có khai báo.
+                cam = (spec.get("camera") or {}).get("preset")
+                if cam:
+                    self.assertIn(cam, self.cameras)
+                atmos = (spec.get("atmosphere") or {}).get("preset")
+                if atmos:
+                    self.assertIn(atmos, self.atmospheres)
+                for prop in spec.get("props", []):
+                    kind = prop["kind"]
+                    if kind in PROCEDURAL_KINDS:
+                        self.assertIn(f'kind == "{kind}"', shot_src, f"{kind}: không có nhánh vẽ trong shot.py")
+                    else:
+                        self.assertIn(kind, self.prop_glbs, f"{kind}: không có trong PROP_GLBS")
+
+    def test_generated_blender_presets_md_is_in_sync(self) -> None:
+        self.assertEqual(
+            gen_blender_presets_md.DEFAULT_OUT.read_text(encoding="utf-8"),
+            gen_blender_presets_md.render(REPO),
+            "blender-presets.md lệch presets.json: chạy tools/gen_blender_presets_md.py",
+        )
 
     def test_business_preset_uses_requested_props_and_lighting(self) -> None:
         spec = json.loads((PRESETS_DIR / "business_desk_mail.json").read_text(encoding="utf-8"))

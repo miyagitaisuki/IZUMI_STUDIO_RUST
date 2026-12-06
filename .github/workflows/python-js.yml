@@ -97,6 +97,10 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: python -m unittest discover -s tools/tests -p "test_blender_presets.py" -v
+      - name: blender-presets.md phải khớp presets.json (gen --check)
+        env:
+          PYTHONUTF8: "1"
+        run: python tools/gen_blender_presets_md.py --check
       - name: Golden parity bước 2b (2b_gen_assets.py với IMEJI giả) phải khớp golden đã commit
         env:
           PYTHONUTF8: "1"
