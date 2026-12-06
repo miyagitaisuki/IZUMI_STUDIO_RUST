@@ -69,5 +69,28 @@
     "duration": 3.5,
     "camera_preset": "dolly_zoom",
     "template": "packages/izumi_blender/presets/emotional_story_zoom.json"
+  },
+  {
+    "name": "business_desk_mail",
+    "title": "Bàn làm việc + điện thoại + cốc 3D (business, dolly_in) cho bài email/kinh doanh",
+    "safe_zone": "right_panel_640px",
+    "mood_packs": [
+      "classroom_warm"
+    ],
+    "duration": 3.0,
+    "camera_preset": "dolly_in",
+    "template": "packages/izumi_blender/presets/business_desk_mail.json"
+  },
+  {
+    "name": "daily_japan_props",
+    "title": "Đạo cụ đời sống Nhật: bento + thẻ IC + torii (morning, low_angle) cho Minna / N2 / Shorts",
+    "safe_zone": "bottom_subtitle_180px",
+    "mood_packs": [
+      "classroom_warm",
+      "storybook_watercolor"
+    ],
+    "duration": 2.5,
+    "camera_preset": "low_angle",
+    "template": "packages/izumi_blender/presets/daily_japan_props.json"
   }
 ]

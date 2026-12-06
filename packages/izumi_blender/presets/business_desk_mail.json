@@ -1,0 +1,87 @@
+{
+  "_doc": "Preset 3: Bàn làm việc văn phòng + điện thoại + cốc cà phê (3D) cho bài email/kinh doanh. Ánh sáng business, máy quay dolly_in. Tái dùng prop_study_desk.glb, prop_smartphone.glb và mug procedural.",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "duration": 3.0,
+  "character_fps": 12,
+  "format": "mp4",
+  "background": {
+    "image": "../../../apps/opencut/apps/intro/public/scenes/background/modern_japanese_office_interior_b299132a.png",
+    "depth": 14,
+    "cover": 1.35
+  },
+  "layers": [],
+  "props": [
+    {
+      "name": "study_desk",
+      "kind": "desk",
+      "color": [
+        0.55,
+        0.4,
+        0.3
+      ],
+      "depth": 3.4,
+      "x": 0.0,
+      "y": -0.2,
+      "scale": 0.9,
+      "rotation": [
+        8,
+        0,
+        0
+      ],
+      "spin": 0,
+      "bob": 0
+    },
+    {
+      "name": "smartphone",
+      "kind": "phone",
+      "color": [
+        0.2,
+        0.22,
+        0.28
+      ],
+      "depth": 3.0,
+      "x": 0.3,
+      "y": 0.05,
+      "scale": 0.5,
+      "rotation": [
+        10,
+        -15,
+        0
+      ],
+      "spin": 20,
+      "bob": 0.02
+    },
+    {
+      "name": "coffee_mug",
+      "kind": "mug",
+      "color": [
+        0.95,
+        0.95,
+        0.92
+      ],
+      "depth": 3.1,
+      "x": -0.3,
+      "y": -0.02,
+      "scale": 0.55,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "spin": 0,
+      "bob": 0.02
+    }
+  ],
+  "atmosphere": {
+    "preset": "business",
+    "particles": null,
+    "count": 0
+  },
+  "camera": {
+    "preset": "dolly_in"
+  }
+}

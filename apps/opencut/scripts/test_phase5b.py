@@ -15,7 +15,19 @@ if str(OPENCUT) not in sys.path:
     sys.path.insert(0, str(OPENCUT))
 
 VALID_CAMERAS = {"dolly_in", "low_angle", "top_down", "dutch_tilt", "whip_pan", "dolly_zoom"}
-VALID_PROPS = {"mug", "book", "clock", "sign"}
+def _shot_prop_kinds() -> set[str]:
+    """Kind hợp lệ = các kind vẽ procedural + khóa của PROP_GLBS trong shot.py (đọc bằng ast, không cần bpy)."""
+    import ast
+
+    tree = ast.parse((REPO / "packages" / "izumi_blender" / "blender" / "shot.py").read_text(encoding="utf-8"))
+    kinds = {"mug", "book", "clock", "sign", "box"}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "PROP_GLBS" for t in node.targets):
+            kinds |= set(ast.literal_eval(node.value))
+    return kinds
+
+
+VALID_PROPS = _shot_prop_kinds()
 VALID_PARTICLES = {"sakura", "rain", "snow", "sparkle", "confetti"}
 
 
