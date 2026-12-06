@@ -1,3 +1,4 @@
+pub mod capacity;
 pub mod commands;
 pub mod contracts;
 pub mod doctor;
@@ -6,6 +7,7 @@ pub mod gpu;
 pub mod health;
 pub mod lessons;
 pub mod logpump;
+pub mod pipeline;
 pub mod registry;
 pub mod repos;
 pub mod routes;
