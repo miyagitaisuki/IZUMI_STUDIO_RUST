@@ -1,7 +1,9 @@
+pub mod doctor;
 pub mod error;
 pub mod gpu;
 pub mod logpump;
 pub mod registry;
+pub mod repos;
 pub mod routes;
 pub mod state;
 
