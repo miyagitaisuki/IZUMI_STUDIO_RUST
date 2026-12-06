@@ -1,0 +1,1164 @@
+{
+  "schema_version": 2,
+  "aspect": "16:9",
+  "scenes": [
+    {
+      "template": "vn",
+      "cue": 0,
+      "until_cue": 4,
+      "sprite": "izumi-vn/izumi_teacher/O01_worried.png",
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "lines": [
+        {
+          "who": "はな",
+          "text": "先輩{せんぱい}、会議{かいぎ}の日程{にってい}をメールで聞{き}いたのに、返事{へんじ}が全然{ぜんぜん}来{こ}ないんです。",
+          "vi": "Anh ơi, em hỏi lịch họp qua email mà chẳng ai trả lời.",
+          "sprite": "cast/hana/hana_office/O01_neutral.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "どれどれ。「来週{らいしゅう}会議{かいぎ}をします。都合{つごう}を教{おし}えてください」だけ？",
+          "vi": "Để anh xem. Chỉ có \"Tuần sau họp. Cho biết lịch rảnh\" thôi à?",
+          "sprite": "cast/fumi/fumi_office/O01_thinking.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "何時{なんじ}から何時{なんじ}までか、いつまでに返事{へんじ}すればいいか、書{か}いてないね。",
+          "vi": "Không ghi họp từ mấy giờ, cũng không ghi hạn trả lời.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png",
+          "danmaku": [
+            {
+              "word": "締{し}め切{き}り",
+              "meaning": "hạn chót",
+              "lane": 0
+            }
+          ]
+        },
+        {
+          "who": "いずみ先生",
+          "text": "今日{きょう}は第{だい}四章{よんしょう}の二{に}、ビジネスメールの文例{ぶんれい}です。",
+          "vi": "Hôm nay: Chương 4 phần 2, các mẫu email thương mại.",
+          "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "連絡{れんらく}、お礼{れい}、お知{し}らせ。三{みっ}つのメールを、自分{じぶん}で書{か}けるようになりましょう。",
+          "vi": "Liên lạc, cảm ơn, thông báo: tập tự viết ba loại email này.",
+          "sprite": "izumi-vn/izumi_teacher/O01_worried.png",
+          "danmaku": [
+            {
+              "word": "文例{ぶんれい}",
+              "meaning": "mẫu văn",
+              "lane": 0
+            }
+          ]
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 5,
+      "until_cue": 9,
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "まず、三{みっ}つのメールに共通{きょうつう}するルールです。",
+          "vi": "Trước hết là quy tắc chung của ba loại email.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "件名{けんめい}を見{み}ただけで、何{なん}のメールか分{わ}かるようにします。",
+          "vi": "Nhìn tiêu đề là biết email về việc gì.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "本文{ほんぶん}は短{みじか}く、日時{にちじ}や数字{すうじ}ははっきり書{か}きます。",
+          "vi": "Nội dung ngắn gọn, ngày giờ và con số ghi rõ ràng.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "返事{へんじ}がほしいときは、締{し}め切{き}りを必{かなら}ず入{い}れます。",
+          "vi": "Khi cần trả lời thì nhất định ghi hạn chót.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "はな",
+          "text": "件名{けんめい}、短{みじか}く、はっきり、締{し}め切{き}り。覚{おぼ}えました！",
+          "vi": "Tiêu đề, ngắn, rõ ràng, hạn chót. Em nhớ rồi!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        }
+      ],
+      "board": {
+        "title": "メールの共通{きょうつう}ルール",
+        "style": "cards",
+        "rows": [
+          {
+            "jp": "件名{けんめい}で内容{ないよう}が分{わ}かる",
+            "vi": "tiêu đề nói rõ nội dung",
+            "icon": "📨",
+            "atLine": 1
+          },
+          {
+            "jp": "本文{ほんぶん}は短{みじか}く",
+            "vi": "nội dung ngắn gọn",
+            "icon": "✂️",
+            "atLine": 2
+          },
+          {
+            "jp": "日時{にちじ}・数字{すうじ}ははっきり",
+            "vi": "ngày giờ, số liệu rõ ràng",
+            "icon": "🔢",
+            "atLine": 2
+          },
+          {
+            "jp": "返事{へんじ}がほしい時{とき}は締{し}め切{き}り",
+            "vi": "cần trả lời: ghi hạn chót",
+            "icon": "⏰",
+            "atLine": 3
+          }
+        ]
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 4
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u06"
+        },
+        {
+          "kind": "pop",
+          "at_s": 3.603,
+          "source": "auto_enrich",
+          "utterance_id": "u07"
+        },
+        {
+          "kind": "pop",
+          "at_s": 7.683,
+          "source": "auto_enrich",
+          "utterance_id": "u08"
+        },
+        {
+          "kind": "pop",
+          "at_s": 12.067,
+          "source": "auto_enrich",
+          "utterance_id": "u09"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "cards",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 566.1,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "title",
+      "title": "文例{ぶんれい}1　連絡{れんらく}・確認{かくにん}",
+      "subtitle": "打{う}ち合{あ}わせの日程{にってい}を決{き}めるメール",
+      "cue": 10,
+      "until_cue": 10,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u11"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u11"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "email",
+      "title": "文例{ぶんれい}1　連絡{れんらく}・確認{かくにん}",
+      "windowTitle": "新規{しんき}メール — あおば食品{しょくひん} 森田{もりた}",
+      "to": "kankeisha@aoba-foods.example.jp",
+      "subject": "秋{あき}の新商品{しんしょうひん}説明会{せつめいかい}　準備会議{じゅんびかいぎ}の日程{にってい}について",
+      "body": [
+        {
+          "tag": "A",
+          "text": "関係者{かんけいしゃ}各位{かくい}",
+          "tone": "sky",
+          "atLine": 13
+        },
+        {
+          "tag": "B",
+          "text": "いつもお世話{せわ}になっております。",
+          "tone": "mint",
+          "atLine": 13
+        },
+        {
+          "tag": "C",
+          "text": "準備会議{じゅんびかいぎ}を来週中{らいしゅうちゅう}に一時間{いちじかん}ほど開{ひら}きたいと考{かんが}えております。",
+          "tone": "sun",
+          "atLine": 14
+        }
+      ],
+      "badges": {
+        "subject": "① 件名",
+        "body": "② 本文",
+        "signature": "③ 署名"
+      },
+      "cue": 11,
+      "until_cue": 14,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u12"
+        }
+      ],
+      "focus": "A",
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "focus_zoom",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 427.0,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 2,
+        "focus_section": "A"
+      }
+    },
+    {
+      "template": "email",
+      "title": "文例{ぶんれい}1　連絡{れんらく}・確認{かくにん}",
+      "windowTitle": "新規{しんき}メール — あおば食品{しょくひん} 森田{もりた}",
+      "to": "kankeisha@aoba-foods.example.jp",
+      "subject": "秋{あき}の新商品{しんしょうひん}説明会{せつめいかい}　準備会議{じゅんびかいぎ}の日程{にってい}について",
+      "body": [
+        {
+          "tag": "D",
+          "text": "ご都合{つごう}の悪{わる}い時間帯{じかんたい}をお知{し}らせいただけますでしょうか。",
+          "tone": "sun",
+          "atLine": 15
+        },
+        {
+          "tag": "E",
+          "text": "お忙{いそが}しいところ恐{おそ}れ入{い}りますが、水曜日{すいようび}17時{じ}までにご返信{へんしん}ください。",
+          "tone": "pink",
+          "atLine": 17
+        },
+        {
+          "tag": "F",
+          "text": "取{と}り急{いそ}ぎ用件{ようけん}のみにて失礼{しつれい}いたします。",
+          "tone": "mint",
+          "atLine": 19
+        }
+      ],
+      "signature": [
+        "あおば食品株式会社{しょくひんかぶしきがいしゃ}　営業企画部{えいぎょうきかくぶ}　森田{もりた}"
+      ],
+      "badges": {
+        "subject": "① 件名",
+        "body": "② 本文",
+        "signature": "③ 署名"
+      },
+      "cue": 15,
+      "until_cue": 20,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u12"
+        }
+      ],
+      "focus": "D",
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "focus_zoom",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 500.3,
+        "safe_height_px": 740,
+        "split_index": 1,
+        "split_total": 2,
+        "focus_section": "D"
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 21,
+      "until_cue": 23,
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "バリエーションです。決{き}まった日程{にってい}を変{か}えてもらうときは？",
+          "vi": "Biến thể: khi muốn đổi lịch đã chốt thì sao?",
+          "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「こちらの都合{つごう}で大変{たいへん}申{もう}し訳{わけ}ございません」と、まず理由{りゆう}とお詫{わ}び。",
+          "vi": "Trước hết là lý do và lời xin lỗi: \"Rất xin lỗi vì lý do phía chúng tôi\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「ご迷惑{めいわく}をおかけして恐縮{きょうしゅく}ですが」と、相手{あいて}の手間{てま}にも気{き}を配{くば}ります。",
+          "vi": "Quan tâm cả công sức của đối phương: \"Thật ngại vì làm phiền\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+        }
+      ],
+      "ink": [
+        {
+          "type": "write",
+          "text": "日程変更のお願い",
+          "x": 0.24,
+          "y": 0.2,
+          "size": 0.062,
+          "duration": 1.8,
+          "sound": true,
+          "cue": 0.4
+        },
+        {
+          "type": "write",
+          "text": "理由とお詫び",
+          "x": 0.24,
+          "y": 0.37,
+          "size": 0.062,
+          "duration": 1.8,
+          "sound": true,
+          "cue": 2.2
+        },
+        {
+          "type": "write",
+          "text": "恐縮ですが",
+          "x": 0.24,
+          "y": 0.54,
+          "size": 0.062,
+          "duration": 1.8,
+          "sound": true,
+          "cue": 4.0
+        }
+      ],
+      "overlay": {
+        "kind": "dust_particles",
+        "opacity": 0.35
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u22"
+        },
+        {
+          "kind": "chalk",
+          "at_s": 0.4,
+          "source": "auto_enrich",
+          "duration_s": 1.8
+        },
+        {
+          "kind": "chalk",
+          "at_s": 2.2,
+          "source": "auto_enrich",
+          "duration_s": 1.8
+        },
+        {
+          "kind": "chalk",
+          "at_s": 4.0,
+          "source": "auto_enrich",
+          "duration_s": 1.8
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "title",
+      "title": "文例{ぶんれい}2　お礼{れい}のメール",
+      "subtitle": "試作品{しさくひん}を送{おく}ってもらったとき",
+      "cue": 24,
+      "until_cue": 24,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u25"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u25"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "image",
+      "title": "試作品{しさくひん}ノートが届{とど}いた",
+      "images": [
+        {
+          "src": "imeji-images/img_1a215882833ce46594d.png",
+          "caption": "試作品{しさくひん}二冊{にさつ}が到着{とうちゃく}"
+        }
+      ],
+      "cue": 25,
+      "until_cue": 25,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u26"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "email",
+      "title": "文例{ぶんれい}2　お礼{れい}",
+      "windowTitle": "新規{しんき}メール — さくら商会{しょうかい} 中村{なかむら}",
+      "to": "kawaguchi@midori-bungu.example.jp",
+      "subject": "ノート試作品{しさくひん}ご送付{そうふ}の御礼{おんれい}",
+      "body": [
+        {
+          "tag": "A",
+          "text": "みどり文具株式会社{ぶんぐかぶしきがいしゃ}　営業部{えいぎょうぶ}　川口様{かわぐちさま}",
+          "tone": "sky",
+          "atLine": 26
+        },
+        {
+          "tag": "B",
+          "text": "いつもお世話{せわ}になっております。さくら商会{しょうかい}の中村{なかむら}です。",
+          "tone": "mint",
+          "atLine": 26
+        },
+        {
+          "tag": "C",
+          "text": "ご依頼{いらい}いたしました試作品{しさくひん}二冊{にさつ}、本日{ほんじつ}確{たし}かに受{う}け取{と}りました。",
+          "tone": "sun",
+          "atLine": 27
+        }
+      ],
+      "badges": {
+        "subject": "① 件名",
+        "body": "② 本文"
+      },
+      "cue": 26,
+      "until_cue": 28,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u27"
+        }
+      ],
+      "focus": "A",
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "focus_zoom",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 427.0,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 2,
+        "focus_section": "A"
+      }
+    },
+    {
+      "template": "email",
+      "title": "文例{ぶんれい}2　お礼{れい}",
+      "windowTitle": "新規{しんき}メール — さくら商会{しょうかい} 中村{なかむら}",
+      "to": "kawaguchi@midori-bungu.example.jp",
+      "subject": "ノート試作品{しさくひん}ご送付{そうふ}の御礼{おんれい}",
+      "body": [
+        {
+          "tag": "D",
+          "text": "お忙{いそが}しいところ早々{そうそう}にお送{おく}りいただき、ありがとうございました。",
+          "tone": "pink",
+          "atLine": 29
+        },
+        {
+          "tag": "E",
+          "text": "今後{こんご}、試作品{しさくひん}をもとに社内{しゃない}で検討{けんとう}してまいります。",
+          "tone": "sky",
+          "atLine": 31
+        },
+        {
+          "tag": "F",
+          "text": "以上{いじょう}、取{と}り急{いそ}ぎお礼{れい}まで。",
+          "tone": "mint",
+          "atLine": 32
+        }
+      ],
+      "signature": [
+        "さくら商会株式会社{しょうかいかぶしきがいしゃ}　購買部{こうばいぶ}　中村{なかむら}"
+      ],
+      "badges": {
+        "subject": "① 件名",
+        "body": "② 本文"
+      },
+      "cue": 29,
+      "until_cue": 32,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u27"
+        }
+      ],
+      "focus": "D",
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "focus_zoom",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 500.3,
+        "safe_height_px": 740,
+        "split_index": 1,
+        "split_total": 2,
+        "focus_section": "D"
+      }
+    },
+    {
+      "template": "title",
+      "title": "文例{ぶんれい}3　お知{し}らせのメール",
+      "subtitle": "新{あたら}しい商品{しょうひん}・講座{こうざ}の案内{あんない}",
+      "cue": 33,
+      "until_cue": 33,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u34"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u34"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 34,
+      "until_cue": 34,
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "background": "video/broll/16x9/broll_cafe_study.mp4",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "ひかり出版{しゅっぱん}が、オンライン講座{こうざ}「はじめてのビジネスメール」を始{はじ}めました。",
+          "vi": "Hikari Shuppan mở khóa học online \"Email thương mại cho người mới\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+          "danmaku": [
+            {
+              "word": "開講{かいこう}",
+              "meaning": "khai giảng",
+              "lane": 0
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u35"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "email",
+      "title": "文例{ぶんれい}3　お知{し}らせ",
+      "windowTitle": "新規{しんき}メール — ひかり出版{しゅっぱん} 広報部{こうほうぶ}",
+      "to": "kyomu@nihongo-school.example.jp",
+      "subject": "オンライン講座{こうざ}「はじめてのビジネスメール」開講{かいこう}のお知{し}らせ",
+      "body": [
+        {
+          "tag": "A",
+          "text": "日本語学校{にほんごがっこう}　ご担当者様{たんとうしゃさま}",
+          "tone": "sky",
+          "atLine": 35
+        },
+        {
+          "tag": "B",
+          "text": "平素{へいそ}よりご愛顧{あいこ}いただきありがとうございます。",
+          "tone": "mint",
+          "atLine": 36
+        },
+        {
+          "tag": "C",
+          "text": "このたび弊社{へいしゃ}では、オンライン講座{こうざ}を開講{かいこう}いたしました。",
+          "tone": "sun",
+          "atLine": 37
+        },
+        {
+          "tag": "D",
+          "text": "詳{くわ}しくは弊社{へいしゃ}ウェブサイトをぜひご覧{らん}ください。",
+          "tone": "sky",
+          "atLine": 37
+        },
+        {
+          "tag": "E",
+          "text": "ご質問{しつもん}は、弊社{へいしゃ}広報部{こうほうぶ}までお気軽{きがる}にお尋{たず}ねください。",
+          "tone": "pink",
+          "atLine": 37
+        }
+      ],
+      "signature": [
+        "ひかり出版{しゅっぱん}　広報部{こうほうぶ}　TEL: 03-XXXX-XXXX"
+      ],
+      "badges": {
+        "subject": "① 件名",
+        "body": "② 本文",
+        "signature": "③ 連絡先"
+      },
+      "cue": 35,
+      "until_cue": 37,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u36"
+        }
+      ],
+      "focus": "A",
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "focus_zoom",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 641.0,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1,
+        "focus_section": "A"
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 38,
+      "until_cue": 41,
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+      "lines": [
+        {
+          "who": "はな",
+          "text": "たくさん宣伝{せんでん}したほうが、売{う}れますよね？",
+          "vi": "Quảng cáo thật nhiều thì bán được hơn nhỉ?",
+          "sprite": "cast/hana/hana_office/O01_thinking.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "押{お}しが強{つよ}すぎると、印象{いんしょう}が悪{わる}くなるよ。",
+          "vi": "Ép quá thì gây ấn tượng xấu đấy.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "詳{くわ}しくはウェブサイトへ。そして、問{と}い合{あ}わせ先{さき}を必{かなら}ず書{か}きます。",
+          "vi": "Chi tiết thì dẫn sang trang web, và nhất định ghi nơi liên hệ.",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "「ご質問{しつもん}は、弊社{へいしゃ}広報部{こうほうぶ}までお気軽{きがる}にお尋{たず}ねください」。",
+          "vi": "\"Mọi câu hỏi xin cứ thoải mái liên hệ phòng PR của chúng tôi\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        }
+      ],
+      "board": {
+        "title": "お知{し}らせのコツ",
+        "style": "cards",
+        "rows": [
+          {
+            "jp": "押{お}しが強{つよ}すぎない",
+            "vi": "đừng ép quá",
+            "icon": "🙅",
+            "atLine": 1
+          },
+          {
+            "jp": "詳{くわ}しくはウェブサイトへ",
+            "vi": "chi tiết: dẫn sang web",
+            "icon": "🌐",
+            "atLine": 2
+          },
+          {
+            "jp": "問{と}い合{あ}わせ先{さき}を必{かなら}ず書{か}く",
+            "vi": "luôn ghi nơi liên hệ",
+            "icon": "☎️",
+            "atLine": 3
+          }
+        ]
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 3
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u39"
+        },
+        {
+          "kind": "pop",
+          "at_s": 3.898,
+          "source": "auto_enrich",
+          "utterance_id": "u40"
+        },
+        {
+          "kind": "pop",
+          "at_s": 7.237,
+          "source": "auto_enrich",
+          "utterance_id": "u41"
+        },
+        {
+          "kind": "pop",
+          "at_s": 12.985,
+          "source": "auto_enrich",
+          "utterance_id": "u42"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "cards",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 453.6,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "compare",
+      "title": "普通{ふつう}の言{い}い方{かた}とメール",
+      "left": {
+        "title": "普通{ふつう}",
+        "items": [
+          "都合{つごう}を教{おし}えて",
+          "もらいました",
+          "見{み}てね"
+        ],
+        "tone": "pink"
+      },
+      "right": {
+        "title": "メール",
+        "items": [
+          "ご都合{つごう}をお知{し}らせいただけますでしょうか",
+          "確{たし}かに受{う}け取{と}りました",
+          "ぜひご覧{らん}ください"
+        ],
+        "tone": "mint"
+      },
+      "cue": 42,
+      "until_cue": 44,
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u43"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u43"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "side_by_side",
+        "font_scale": 0.78,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 570.2,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "practice",
+      "cue": 45,
+      "until_cue": 46,
+      "title": "クイズ",
+      "question": "返事がほしいメールに、必ず書くのは？",
+      "options": [
+        "自分の趣味",
+        "締め切り（曜日と時間）",
+        "長いあいさつ"
+      ],
+      "answer": 1,
+      "think": 5,
+      "delay": 1,
+      "explain": "返事がほしいときは、締め切りを曜日と時間まで書きます。",
+      "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 3
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u46"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.35,
+          "source": "auto_enrich",
+          "utterance_id": "u46"
+        },
+        {
+          "kind": "ting",
+          "at_s": 7.0,
+          "source": "auto_enrich",
+          "at_reveal": true
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "standard",
+        "font_scale": 1.0,
+        "has_furigana": false,
+        "line_height_factor": 1.35,
+        "estimated_height_px": 532.8,
+        "safe_height_px": 740,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 47,
+      "until_cue": 48,
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "次{つぎ}の問題{もんだい}。サンプルが届{とど}いたときのお礼{れい}、いちばん丁寧{ていねい}なのは？",
+          "vi": "Câu tiếp: cảm ơn khi nhận hàng mẫu, câu nào lịch sự nhất?",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "答{こた}えは「本日{ほんじつ}確{たし}かに受{う}け取{と}りました」です。",
+          "vi": "Đáp án: \"Hôm nay đã nhận đủ\".",
+          "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+        }
+      ],
+      "board": {
+        "title": "クイズ：メールのお礼{れい}",
+        "drills": [
+          {
+            "prompt": "サンプル、もらいました",
+            "answer": "本日{ほんじつ}確{たし}かに受{う}け取{と}りました",
+            "word": "サンプル、もらいました",
+            "tail": "本日{ほんじつ}確{たし}かに受{う}け取{と}りました",
+            "mode": "quiz",
+            "atLine": 1
+          }
+        ],
+        "mode": "quiz"
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 1
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u48"
+        },
+        {
+          "kind": "pop",
+          "at_s": 6.032,
+          "source": "auto_enrich",
+          "utterance_id": "u49"
+        },
+        {
+          "kind": "ting",
+          "at_s": 12.394,
+          "source": "auto_enrich",
+          "utterance_id": "u50"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "grid_2col",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 288.2,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1,
+        "columns": 2
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 49,
+      "until_cue": 50,
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "background": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+      "lines": [
+        {
+          "who": "いずみ先生",
+          "text": "今日{きょう}のまとめです。件名{けんめい}で内容{ないよう}が分{わ}かるようにします。",
+          "vi": "Tổng kết: tiêu đề phải cho biết nội dung.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        },
+        {
+          "who": "いずみ先生",
+          "text": "連絡{れんらく}は締{し}め切{き}り、お礼{れい}は素早{すばや}く、お知{し}らせは問{と}い合{あ}わせ先{さき}。",
+          "vi": "Liên lạc có hạn chót, cảm ơn thật nhanh, thông báo có nơi liên hệ.",
+          "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+        }
+      ],
+      "board": {
+        "title": "今日{きょう}のまとめ",
+        "style": "cards",
+        "rows": [
+          {
+            "jp": "件名{けんめい}で内容{ないよう}が分{わ}かる",
+            "vi": "tiêu đề rõ nội dung",
+            "icon": "📨",
+            "atLine": 0
+          },
+          {
+            "jp": "連絡{れんらく}は締{し}め切{き}り",
+            "vi": "liên lạc: có hạn chót",
+            "icon": "⏰",
+            "atLine": 1
+          },
+          {
+            "jp": "お礼{れい}は素早{すばや}く",
+            "vi": "cảm ơn: thật nhanh",
+            "icon": "🙏",
+            "atLine": 1
+          },
+          {
+            "jp": "お知{し}らせは問{と}い合{あ}わせ先{さき}",
+            "vi": "thông báo: nơi liên hệ",
+            "icon": "☎️",
+            "atLine": 1
+          }
+        ]
+      },
+      "overlay": {
+        "kind": "progress_pill",
+        "total": 4
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u50"
+        },
+        {
+          "kind": "pop",
+          "at_s": 0.05,
+          "source": "auto_enrich",
+          "utterance_id": "u50"
+        },
+        {
+          "kind": "pop",
+          "at_s": 4.506,
+          "source": "auto_enrich",
+          "utterance_id": "u51"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "cards",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 566.1,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    },
+    {
+      "template": "vn",
+      "cue": 51,
+      "until_cue": 52,
+      "sprite": "izumi-vn/izumi_teacher/O01_clap.png",
+      "background": "video/broll/16x9/broll_train_station_platform.mp4",
+      "lines": [
+        {
+          "who": "はな",
+          "text": "これで、明日{あした}から自信{じしん}を持{も}ってメールが書{か}けます！",
+          "vi": "Từ mai em tự tin viết email rồi!",
+          "sprite": "cast/hana/hana_office/O01_happy.png"
+        },
+        {
+          "who": "ふみ",
+          "text": "次{つぎ}は、もっと難{むずか}しいお詫{わ}びのメールだよ。",
+          "vi": "Lần sau là email xin lỗi, khó hơn nhé.",
+          "sprite": "cast/fumi/fumi_office/O01_neutral.png",
+          "danmaku": [
+            {
+              "word": "お詫{わ}び",
+              "meaning": "lời xin lỗi",
+              "lane": 0
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at_s": 0.0,
+          "source": "auto_enrich",
+          "utterance_id": "u52"
+        }
+      ],
+      "layout": {
+        "aspect": "16:9",
+        "strategy": "vn_standard",
+        "font_scale": 1.0,
+        "has_furigana": true,
+        "line_height_factor": 1.62,
+        "estimated_height_px": 320.0,
+        "safe_height_px": 750,
+        "split_index": 0,
+        "split_total": 1
+      }
+    }
+  ],
+  "audio_manifest": "biz-mail-ch4-2.audio_manifest.json"
+}

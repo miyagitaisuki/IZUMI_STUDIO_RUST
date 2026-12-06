@@ -2,6 +2,7 @@ mod doctor;
 mod gate_cmd;
 mod hub_cmd;
 mod parity_cmd;
+mod scene_cmd;
 mod step3_cmd;
 mod step4_cmd;
 mod vislib_cmd;
@@ -13,6 +14,7 @@ use clap::{Parser, Subcommand};
 use gate_cmd::GateCommands;
 use hub_cmd::HubCommands;
 use parity_cmd::ParityCommands;
+use scene_cmd::ScenePlanArgs;
 use step3_cmd::{DbCommands, McpCommands, MediaCommands};
 use step4_cmd::{PipelineCommands, SyncCommands};
 use vislib_cmd::VislibCommands;
@@ -84,6 +86,11 @@ enum Commands {
         #[command(subcommand)]
         command: SyncCommands,
     },
+    /// Ghi hoặc kiểm file kế hoạch cảnh (scene_cache, Mục 5.3 PR 2): nguồn sự thật cho lesson.ts và opencut_ptc.py
+    ScenePlan {
+        #[command(flatten)]
+        args: ScenePlanArgs,
+    },
     /// Validate visuals.json (schema + rules mirrored from validate.ts) and export its TS types
     Vislib {
         #[command(subcommand)]
@@ -139,5 +146,6 @@ async fn main() -> ExitCode {
         Commands::Pipeline { command } => step4_cmd::run_pipeline_command(command).await,
         Commands::Sync { command } => step4_cmd::run_sync_command(command),
         Commands::Vislib { command } => vislib_cmd::run_vislib_command(command),
+        Commands::ScenePlan { args } => scene_cmd::run_scene_plan(args),
     }
 }

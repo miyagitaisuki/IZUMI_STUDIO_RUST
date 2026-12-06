@@ -11,9 +11,20 @@ pub mod canonical;
 pub mod fingerprint;
 pub mod hash;
 pub mod plan;
+pub mod plan_file;
 pub mod store;
+pub mod timeline;
 
 pub use canonical::canonical_json;
+pub use fingerprint::renderer_fingerprint;
 pub use hash::{scene_hash, CustomSources, SceneHashInput, LEGACY_RENDERER_VERSION};
 pub use plan::{partition_frames, plan_render, PlanOptions, PlannedScene, RenderPlan};
+pub use plan_file::{
+    build_plan_file, custom_sources_for, read_plan_file, verify_plan_file, write_plan_atomic,
+    PlanFileError, ScenePlanEntry, ScenePlanFile, PLAN_SCHEMA_VERSION,
+};
 pub use store::{PruneReport, SceneClipStore, StoreError};
+pub use timeline::{
+    body_range, keyword_of, partition_frames_ts, plan_scenes, plan_timeline, round_ms,
+    total_frames_of, Segment, TimelineError, TimelineInput,
+};

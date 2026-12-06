@@ -1,0 +1,1093 @@
+{
+  "version": 1,
+  "title": "TRY! N2 第{だい}6課{か}（48〜52）苦労{くろう}した5年間{ごねんかん} (1)",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "background": "#000000"
+  },
+  "visuals": [
+    {
+      "kind": "video",
+      "path": "try-n2-48-52.brand-intro.mp4",
+      "start": 0,
+      "end": 13.509,
+      "fit": "contain"
+    },
+    {
+      "kind": "video",
+      "path": "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-48-52\\try-n2-48-52.visuals.mp4",
+      "start": 13.509,
+      "end": 862.003,
+      "source_start": 0,
+      "fit": "cover"
+    },
+    {
+      "kind": "video",
+      "path": "try-n2-48-52.outro.mp4",
+      "start": 862.003,
+      "end": 870.4720000000001,
+      "fit": "contain"
+    }
+  ],
+  "audio": [
+    {
+      "path": "try-n2-48-52.brand-intro.mp4",
+      "start": 0,
+      "duration": 13.509
+    },
+    {
+      "path": "D:\\AI\\ttts\\outputs\\try-n2-48-52\\try-n2-48-52.mp3",
+      "start": 13.509,
+      "duration": 848.494
+    },
+    {
+      "path": "try-n2-48-52.outro.mp4",
+      "start": 862.003,
+      "duration": 8.469
+    }
+  ],
+  "subtitles": [
+    {
+      "start": 15.509,
+      "end": 19.32,
+      "text": "ふみ先輩{せんぱい}、どうしよう！課長{かちょう}に送{おく}っちゃった！",
+      "role": "3",
+      "translation": "Anh Fumi ơi, chết em rồi! Em gửi nhầm cho trưởng phòng mất rồi!"
+    },
+    {
+      "start": 21.12,
+      "end": 23.951999999999998,
+      "text": "えっ、また「今日{きょう}の会議{かいぎ}だるい」とか送{おく}ったの？",
+      "role": "2",
+      "translation": "Hả, lại lỡ gửi kiểu \"Họp hôm nay chán ngắt\" hả?"
+    },
+    {
+      "start": 25.951999999999998,
+      "end": 29.79,
+      "text": "急{いそ}いで送{おく}ったばかりに…もう二度{にど}と急{いそ}ぐもんか！",
+      "role": "3",
+      "translation": "Chỉ tại vội vàng gửi đi… từ nay quyết không vội nữa đâu!"
+    },
+    {
+      "start": 31.59,
+      "end": 35.816,
+      "text": "まあまあ、今{いま}さら悩{なや}むことはないよ。取{と}り消{け}しできたんでしょ？",
+      "role": "2",
+      "translation": "Thôi nào, giờ không cần lo nữa đâu. Cậu thu hồi tin nhắn kịp rồi mà?"
+    },
+    {
+      "start": 37.816,
+      "end": 42.382999999999996,
+      "text": "ふふ、今{いま}の会話{かいわ}、もう第{だい}6課{か}の文法{ぶんぽう}だらけですね！",
+      "role": "1",
+      "translation": "Hihi, mới mấy câu mà toàn ngữ pháp Bài 6 rồi đấy nhé!"
+    },
+    {
+      "start": 43.683,
+      "end": 48.676,
+      "text": "48番{ばん}から52番{ばん}まで、各{かく}3つの場面{ばめん}で学{まな}びましょう。",
+      "role": "1",
+      "translation": "Từ mẫu 48 đến 52, mỗi mẫu ta cùng học qua 3 tình huống nhé!"
+    },
+    {
+      "start": 50.176,
+      "end": 54.118,
+      "text": "48番{ばん}は残念{ざんねん}な原因{げんいん}を言{い}う「～ばかりに」です。",
+      "role": "1",
+      "translation": "Mẫu 48 là 「～ばかりに」, nêu nguyên nhân dẫn đến điều đáng tiếc."
+    },
+    {
+      "start": 55.418,
+      "end": 59.666,
+      "text": "「～せいで」より「それがなければ…」という後悔{こうかい}が強{つよ}いです。",
+      "role": "1",
+      "translation": "So với 「～せいで」, mẫu này nặng sắc thái hối tiếc \"giá mà không...\"."
+    },
+    {
+      "start": 60.966,
+      "end": 64.81,
+      "text": "場面{ばめん}1、バイト先{さき}でミスをしたはなさんの会話{かいわ}です。",
+      "role": "1",
+      "translation": "Tình huống 1: Hội thoại khi Hana mắc lỗi ở chỗ làm thêm."
+    },
+    {
+      "start": 66.61,
+      "end": 70.65100000000001,
+      "text": "はな、店{みせ}の倉庫{そうこ}が牛乳{ぎゅうにゅう}だらけだけど、何事{なにごと}？",
+      "role": "2",
+      "translation": "Hana, kho quán toàn sữa bò thế này, có chuyện gì vậy?"
+    },
+    {
+      "start": 72.65100000000001,
+      "end": 76.864,
+      "text": "ゼロを1つ多{おお}く打{う}ったばかりに、100本{ぽん}届{とど}いちゃって…。",
+      "role": "3",
+      "translation": "Chỉ tại gõ dư một số 0 mà tận 100 hộp giao tới luôn..."
+    },
+    {
+      "start": 78.664,
+      "end": 81.857,
+      "text": "うっかりしてたね。今日{きょう}は全員{ぜんいん}ミルク三昧{ざんまい}だ。",
+      "role": "2",
+      "translation": "Cậu lơ đãng quá đấy. Hôm nay cả quán uống sữa thay cơm rồi."
+    },
+    {
+      "start": 83.657,
+      "end": 87.436,
+      "text": "笑{わら}うことはないでしょ！店長{てんちょう}に謝{あやま}ってくるよ。",
+      "role": "3",
+      "translation": "Đừng có cười nữa chứ! Để em đi xin lỗi quản lý đây."
+    },
+    {
+      "start": 89.236,
+      "end": 92.464,
+      "text": "はいはい、一緒{いっしょ}に謝{あやま}ってあげるから元気{げんき}出{だ}して。",
+      "role": "2",
+      "translation": "Rồi rồi, anh đi xin lỗi cùng cho, tươi tỉnh lên nào."
+    },
+    {
+      "start": 94.264,
+      "end": 98.75,
+      "text": "普通形{ふつうけい}につきますが、な形容詞{けいようし}と名詞{めいし}は「な」を付{つ}けます。",
+      "role": "1",
+      "translation": "Đi với thể thường, riêng tính từ 「な」 và danh từ thì thêm 「な」."
+    },
+    {
+      "start": 100.05,
+      "end": 103.516,
+      "text": "場面{ばめん}2、資格{しかく}試験{しけん}の苦{にが}い思{おも}い出{で}を聞{き}きましょう。",
+      "role": "1",
+      "translation": "Tình huống 2: Nghe kỷ niệm đáng tiếc trong kỳ thi chứng chỉ nhé."
+    },
+    {
+      "start": 104.816,
+      "end": 109.052,
+      "text": "一年間{いちねんかん}、毎日{まいにち}遅{おそ}くまで試験{しけん}勉強{べんきょう}を続{つづ}けてきた。",
+      "role": "1",
+      "translation": "Suốt một năm, ngày nào tôi cũng học thi đến tận khuya."
+    },
+    {
+      "start": 110.352,
+      "end": 115.145,
+      "text": "しかし当日{とうじつ}、寝坊{ねぼう}したばかりに聴解{ちょうかい}が途中{とちゅう}からになった。",
+      "role": "1",
+      "translation": "Thế nhưng hôm thi, chỉ vì ngủ quên mà phần nghe hiểu bị lỡ dở."
+    },
+    {
+      "start": 116.44500000000001,
+      "end": 120.641,
+      "text": "あと1点{てん}足{た}りないばかりに、不合格{ふごうかく}になってしまったのだ。",
+      "role": "1",
+      "translation": "Chỉ vì thiếu đúng 1 điểm nữa thôi mà tôi đã bị trượt mất."
+    },
+    {
+      "start": 122.441,
+      "end": 126.324,
+      "text": "先生{せんせい}、「合格{ごうかく}したばかりに」とは言{い}えないんですか？",
+      "role": "3",
+      "translation": "Cô ơi, mình có nói 「合格したばかりに」 cho việc đỗ không ạ?"
+    },
+    {
+      "start": 128.324,
+      "end": 132.724,
+      "text": "いい質問{しつもん}！良{よ}い結果{けっか}には使{つか}えないのが大切{たいせつ}な点{てん}です。",
+      "role": "1",
+      "translation": "Câu hỏi hay! Điểm quan trọng là không dùng cho kết quả tốt nhé."
+    },
+    {
+      "start": 134.024,
+      "end": 137.838,
+      "text": "場面{ばめん}3、カメラ好{ず}きな二人{ふたり}の週末{しゅうまつ}の会話{かいわ}です。",
+      "role": "1",
+      "translation": "Tình huống 3: Hội thoại cuối tuần của hai bạn mê chụp ảnh."
+    },
+    {
+      "start": 139.638,
+      "end": 144.14800000000002,
+      "text": "せっかく新{あたら}しいカメラを買{か}ったのに、外{そと}は土砂降{どしゃぶ}りだよ。",
+      "role": "3",
+      "translation": "Mất công mua máy ảnh mới mà ngoài trời lại mưa như trút nước."
+    },
+    {
+      "start": 145.94799999999998,
+      "end": 149.55700000000002,
+      "text": "台風{たいふう}が近{ちか}づいているばかりに、撮影{さつえい}会{かい}も中止{ちゅうし}だって。",
+      "role": "2",
+      "translation": "Chỉ tại bão đang đến gần mà buổi chụp ảnh cũng bị hủy luôn rồi."
+    },
+    {
+      "start": 151.35700000000003,
+      "end": 155.757,
+      "text": "今日{きょう}だけ休{やす}みなのに！運{うん}が悪{わる}いばかりに最悪{さいあく}だよ。",
+      "role": "3",
+      "translation": "Chỉ có hôm nay được nghỉ thôi mà! Đúng là đen đủi hết chỗ nói."
+    },
+    {
+      "start": 157.55700000000002,
+      "end": 161.00600000000003,
+      "text": "じゃあ、カフェでケーキの撮影{さつえい}大会{たいかい}に切{き}り替{か}えようよ。",
+      "role": "2",
+      "translation": "Thế thì đổi sang đại hội chụp ảnh bánh ngọt ở quán cà phê đi!"
+    },
+    {
+      "start": 162.80599999999998,
+      "end": 165.56599999999997,
+      "text": "おっ、それならおいしいし最高{さいこう}だね！",
+      "role": "3",
+      "translation": "Ồ, thế thì vừa ngon vừa hết ý luôn đấy!"
+    },
+    {
+      "start": 167.36599999999999,
+      "end": 171.627,
+      "text": "書{か}き言葉{ことば}では「～であるばかりに」の形{かたち}もよく出{で}ますよ。",
+      "role": "1",
+      "translation": "Trong văn viết cũng rất hay gặp dạng 「～であるばかりに」 nhé."
+    },
+    {
+      "start": 173.127,
+      "end": 177.89999999999998,
+      "text": "さて、友達{ともだち}が落ち込{おちこ}んでいるとき、どう励{はげ}ましますか？",
+      "role": "1",
+      "translation": "Nào, khi bạn mình đang buồn bã thì ta động viên thế nào nhỉ?"
+    },
+    {
+      "start": 179.39999999999998,
+      "end": 184.2,
+      "text": "49番{ばん}は「必要{ひつよう}ないよ」と優{やさ}しく言{い}う「～ことはない」です。",
+      "role": "1",
+      "translation": "Mẫu 49 là 「～ことはない」, khuyên nhủ nhẹ nhàng \"không cần phải...\"."
+    },
+    {
+      "start": 185.5,
+      "end": 190.67399999999998,
+      "text": "動詞{どうし}の辞書形{じしょけい}につき、相手{あいて}を安心{あんしん}させたり励{はげ}ますときに使{つか}います。",
+      "role": "1",
+      "translation": "Đi với động từ thể từ điển, dùng khi muốn trấn an hoặc động viên đối phương."
+    },
+    {
+      "start": 191.974,
+      "end": 196.344,
+      "text": "場面{ばめん}1、発表{はっぴょう}前{まえ}に緊張{きんちょう}しているはなさんの会話{かいわ}です。",
+      "role": "1",
+      "translation": "Tình huống 1: Hana đang hồi hộp trước giờ thuyết trình."
+    },
+    {
+      "start": 198.144,
+      "end": 201.993,
+      "text": "ふみ先輩{せんぱい}、緊張{きんちょう}でお腹{なか}が痛{いた}くなってきたよ…。",
+      "role": "3",
+      "translation": "Anh Fumi ơi, em hồi hộp tới mức đau bụng luôn rồi nè..."
+    },
+    {
+      "start": 203.793,
+      "end": 207.661,
+      "text": "そんなにおびえることはないよ。準備{じゅんび}は完璧{かんぺき}なんだから。",
+      "role": "2",
+      "translation": "Không việc gì phải sợ thế đâu. Em chuẩn bị hoàn hảo rồi mà."
+    },
+    {
+      "start": 209.461,
+      "end": 213.31400000000002,
+      "text": "でも、もし質問{しつもん}に答{こた}えられなかったらどうしよう。",
+      "role": "3",
+      "translation": "Nhưng nhỡ em không trả lời được câu hỏi thì sao ạ?"
+    },
+    {
+      "start": 215.11399999999998,
+      "end": 218.945,
+      "text": "完璧{かんぺき}を目{め}指{ざ}すことはないさ。笑顔{えがお}で話{はな}せば大丈夫{だいじょうぶ}！",
+      "role": "2",
+      "translation": "Không cần phải nhắm tới sự hoàn hảo đâu. Cứ cười nói tự tin là ổn!"
+    },
+    {
+      "start": 220.745,
+      "end": 224.63799999999998,
+      "text": "うん！深呼吸{しんこきゅう}して、落{お}ち着{つ}いて話{はな}してみるね。",
+      "role": "3",
+      "translation": "Vâng! Em sẽ hít thở sâu rồi bình tĩnh nói thử xem ạ."
+    },
+    {
+      "start": 226.438,
+      "end": 230.618,
+      "text": "「心配{しんぱい}することはない」は相手{あいて}を安心{あんしん}させる定番{ていばん}です。",
+      "role": "1",
+      "translation": "「心配することはない」 là câu quen thuộc để giúp người khác yên tâm."
+    },
+    {
+      "start": 231.918,
+      "end": 235.918,
+      "text": "場面{ばめん}2、書店{しょてん}で参考書{さんこうしょ}を選{えら}ぶ二人{ふたり}を見{み}てみましょう。",
+      "role": "1",
+      "translation": "Tình huống 2: Cùng xem hai bạn chọn sách tham khảo ở hiệu sách nhé."
+    },
+    {
+      "start": 237.71800000000002,
+      "end": 241.22500000000002,
+      "text": "はな、かごの中{なか}が参考書{さんこうしょ}で山盛{やまも}りになってるけど！",
+      "role": "2",
+      "translation": "Hana, giỏ hàng của em chất thành núi sách tham khảo rồi kìa!"
+    },
+    {
+      "start": 243.02499999999998,
+      "end": 246.85700000000003,
+      "text": "合格{ごうかく}したいから、棚{たな}の本{ほん}を全部{ぜんぶ}買{か}おうと思{おも}って！",
+      "role": "3",
+      "translation": "Vì muốn đỗ nên em định mua hết cả kệ sách luôn đấy!"
+    },
+    {
+      "start": 248.65699999999998,
+      "end": 252.58100000000002,
+      "text": "そんなに買{か}うこともないよ。まず1冊{いっさつ}をしっかりやりなよ。",
+      "role": "2",
+      "translation": "Cũng không cần mua nhiều thế đâu. Làm kỹ 1 cuốn trước đã nào."
+    },
+    {
+      "start": 254.38100000000003,
+      "end": 258.302,
+      "text": "たしかに…お財布{さいふ}の中{なか}も軽{かる}くなっちゃうもんね。",
+      "role": "3",
+      "translation": "Công nhận... ví tiền cũng nhẹ hẫng đi mất thật."
+    },
+    {
+      "start": 260.102,
+      "end": 264.943,
+      "text": "「～こともない」にすると、「絶対{ぜったい}ダメ」より柔{やわ}らかい響{ひび}きになります。",
+      "role": "1",
+      "translation": "Đổi sang 「～こともない」 thì nghe nhẹ nhàng, bớt gắt hơn nữa."
+    },
+    {
+      "start": 266.243,
+      "end": 269.911,
+      "text": "場面{ばめん}3、ラジオのお悩{なや}み相談{そうだん}と使{つか}い分{わ}けです。",
+      "role": "1",
+      "translation": "Tình huống 3: Mục tư vấn radio và cách phân biệt sắc thái."
+    },
+    {
+      "start": 271.211,
+      "end": 275.254,
+      "text": "過去{かこ}の失敗{しっぱい}を、いつまでも後悔{こうかい}することはありません。",
+      "role": "1",
+      "translation": "Không việc gì phải hối tiếc mãi về thất bại trong quá khứ đâu."
+    },
+    {
+      "start": 276.55400000000003,
+      "end": 279.572,
+      "text": "今日{きょう}から少{すこ}しずつ前{まえ}へ進{すす}めばいいのです。",
+      "role": "1",
+      "translation": "Chỉ cần từ hôm nay tiến về phía trước từng chút một là được rồi."
+    },
+    {
+      "start": 281.372,
+      "end": 285.02000000000004,
+      "text": "先生{せんせい}、これって「～なくてもいい」と同{おな}じですか？",
+      "role": "3",
+      "translation": "Cô ơi, mẫu này có giống với 「～なくてもいい」 không ạ?"
+    },
+    {
+      "start": 287.02000000000004,
+      "end": 291.55400000000003,
+      "text": "「なくてもいい」は許可{きょか}、「ことはない」は相手{あいて}への励{はげ}ましです。",
+      "role": "1",
+      "translation": "「なくてもいい」 là cho phép, còn 「ことはない」 là lời khuyên động viên."
+    },
+    {
+      "start": 292.85400000000004,
+      "end": 297.184,
+      "text": "目上{めうえ}の人{ひと}に「やることはない」と言{い}うと失礼{しつれい}なので注意{ちゅうい}です。",
+      "role": "1",
+      "translation": "Lưu ý: nói 「やることはない」 với người trên sẽ thành thất lễ đấy nhé."
+    },
+    {
+      "start": 298.684,
+      "end": 302.79900000000004,
+      "text": "50番{ばん}は2つのものを比{くら}べる「～に比{くら}べて」です。",
+      "role": "1",
+      "translation": "Mẫu 50 là 「～に比べて」, dùng để so sánh hai sự vật, sự việc."
+    },
+    {
+      "start": 304.099,
+      "end": 308.571,
+      "text": "「～より」と同{おな}じですが、差{さ}をきっちり対比{たいひ}したいときに使{つか}います。",
+      "role": "1",
+      "translation": "Nghĩa giống 「～より」, dùng khi muốn đối chiếu sự chênh lệch rõ ràng."
+    },
+    {
+      "start": 309.87100000000004,
+      "end": 314.183,
+      "text": "場面{ばめん}1、日本語{にほんご}の成長{せいちょう}を振{ふ}り返{かえ}る二人{ふたり}の会話{かいわ}です。",
+      "role": "1",
+      "translation": "Tình huống 1: Hai bạn nhìn lại sự tiến bộ tiếng Nhật của mình."
+    },
+    {
+      "start": 315.983,
+      "end": 319.211,
+      "text": "はな、最近{さいきん}ニュースを聞{き}き取{と}れるようになったよね。",
+      "role": "2",
+      "translation": "Hana, dạo này em nghe hiểu được tin tức rồi nhỉ."
+    },
+    {
+      "start": 321.011,
+      "end": 325.439,
+      "text": "本当{ほんとう}ですか？去年{きょねん}に比{くら}べて語彙{ごい}が増{ふ}えたおかげかも！",
+      "role": "3",
+      "translation": "Thật ạ? Chắc nhờ vốn từ tăng lên so với năm ngoái đấy ạ!"
+    },
+    {
+      "start": 327.23900000000003,
+      "end": 331.47700000000003,
+      "text": "去年{きょねん}は3単語{たんご}に1回{いっかい}「えっ？」って聞{き}き返{かえ}してたもんね。",
+      "role": "2",
+      "translation": "Năm ngoái cứ 3 từ là em lại hỏi \"hả?\" một lần mà."
+    },
+    {
+      "start": 333.277,
+      "end": 336.918,
+      "text": "もう、昔{むかし}と比{くら}べていじわる言{い}わないでくださいよ！",
+      "role": "3",
+      "translation": "Thôi mà, đừng có đem chuyện ngày xưa ra trêu em nữa!"
+    },
+    {
+      "start": 338.718,
+      "end": 341.689,
+      "text": "ごめんごめん、すごく上達{じょうたつ}したって褒{ほ}めたんだよ。",
+      "role": "2",
+      "translation": "Xin lỗi xin lỗi, anh đang khen em tiến bộ vượt bậc đấy chứ."
+    },
+    {
+      "start": 343.48900000000003,
+      "end": 347.837,
+      "text": "「名詞{めいし}＋に比{くら}べて」で、比{くら}べる基準{きじゅん}を明確{めいかく}にできます。",
+      "role": "1",
+      "translation": "Dùng 「Danh từ + に比べて」 giúp nêu rõ mốc đối tượng đem so sánh."
+    },
+    {
+      "start": 349.137,
+      "end": 353.089,
+      "text": "場面{ばめん}2、東京{とうきょう}と地方{ちほう}の暮{く}らしを比{くら}べる解説{かいせつ}です。",
+      "role": "1",
+      "translation": "Tình huống 2: Đoạn thuyết minh so sánh cuộc sống ở Tokyo và địa phương."
+    },
+    {
+      "start": 354.389,
+      "end": 359.117,
+      "text": "東京{とうきょう}は地方{ちほう}に比{くら}べて、家賃{やちん}や物価{ぶっか}が高{たか}い傾向{けいこう}にあります。",
+      "role": "1",
+      "translation": "So với ở tỉnh, Tokyo có xu hướng tiền nhà và vật giá cao hơn."
+    },
+    {
+      "start": 360.41700000000003,
+      "end": 364.84200000000004,
+      "text": "しかし交通{こうつう}の便{べん}は、田舎{いなか}に比{くら}べ非常{ひじょう}に充実{じゅうじつ}しています。",
+      "role": "1",
+      "translation": "Tuy nhiên tiện ích giao thông so với vùng quê lại rất đầy đủ."
+    },
+    {
+      "start": 366.142,
+      "end": 370.88,
+      "text": "自分{じぶん}の生活{せいかつ}スタイルに合{あ}わせて住{す}む場所{ばしょ}を選{えら}ぶことが大切{たいせつ}です。",
+      "role": "1",
+      "translation": "Quan trọng là chọn nơi ở phù hợp với lối sống của bản thân."
+    },
+    {
+      "start": 372.18,
+      "end": 376.233,
+      "text": "「～に比{くら}べ」と「て」を省{はぶ}くと、硬{かた}い書{か}き言葉{ことば}になります。",
+      "role": "1",
+      "translation": "Lược chữ 「て」 thành 「～に比べ」 sẽ mang sắc thái văn viết trang trọng."
+    },
+    {
+      "start": 377.533,
+      "end": 381.624,
+      "text": "場面{ばめん}3、冬{ふゆ}の天気{てんき}についての会話{かいわ}と注意{ちゅうい}点{てん}です。",
+      "role": "1",
+      "translation": "Tình huống 3: Hội thoại về thời tiết mùa đông và điểm cần tránh nhầm."
+    },
+    {
+      "start": 383.42400000000004,
+      "end": 388.03200000000004,
+      "text": "今年{ことし}の冬{ふゆ}は例年{れいねん}に比{くら}べて、なんだか暖{あたた}かい気{き}がするね。",
+      "role": "3",
+      "translation": "Mùa đông năm nay so với mọi năm thấy có vẻ ấm hơn nhỉ."
+    },
+    {
+      "start": 389.832,
+      "end": 393.813,
+      "text": "うん、でも去年{きょねん}に比{くら}べて駅前{えきまえ}のラーメン屋{や}は混{こ}んでるよ。",
+      "role": "2",
+      "translation": "Ừ, nhưng so với năm ngoái thì quán ramen trước ga lại đông hơn đấy."
+    },
+    {
+      "start": 395.613,
+      "end": 400.22,
+      "text": "寒{さむ}くても暖{あたた}かくてもラーメンは人気{にんき}だね。食{た}べに行{い}こう！",
+      "role": "3",
+      "translation": "Trời lạnh hay ấm thì ramen vẫn hút khách nhỉ. Đi ăn thôi!"
+    },
+    {
+      "start": 401.52000000000004,
+      "end": 406.36,
+      "text": "先生{せんせい}、「日本{にほん}に対{たい}して」と「日本{にほん}に比{くら}べて」はどう違{ちが}いますか？",
+      "role": "3",
+      "translation": "Cô ơi, 「日本に対して」 và 「日本に比べて」 khác nhau sao ạ?"
+    },
+    {
+      "start": 408.36,
+      "end": 412.783,
+      "text": "「に比{くら}べて」は程度{ていど}の比較{ひかく}、「に対{たい}して」は態度{たいど}や対比{たいひ}です。",
+      "role": "1",
+      "translation": "「に比べて」 là so sánh mức độ, còn 「に対して」 là đối lập hoặc hướng tới."
+    },
+    {
+      "start": 414.083,
+      "end": 418.332,
+      "text": "「季節{きせつ}によって花{はな}が変{か}わる」の「によって」とも混同{こんどう}しないでね。",
+      "role": "1",
+      "translation": "Đừng nhầm với 「によって」 (tùy theo) trong \"hoa nở tùy mùa\" nhé!"
+    },
+    {
+      "start": 419.832,
+      "end": 424.184,
+      "text": "誰{だれ}かにからかわれたり負{ま}けそうなとき、どう言{い}い返{かえ}しますか？",
+      "role": "1",
+      "translation": "Khi bị ai trêu chọc hay sắp thua cuộc, bạn đáp trả thế nào?"
+    },
+    {
+      "start": 425.684,
+      "end": 430.66700000000003,
+      "text": "51番{ばん}は強{つよ}い決意{けつい}や否定{ひてい}を表{あらわ}す「～ものか・～もんか」です。",
+      "role": "1",
+      "translation": "Mẫu 51 là 「～ものか・～もんか」, thể hiện quyết tâm hoặc phủ định mạnh."
+    },
+    {
+      "start": 431.96700000000004,
+      "end": 437.341,
+      "text": "「絶対{ぜったい}に～しない！」という強{つよ}い決意{けつい}や、相手{あいて}への反論{はんろん}を表{あらわ}します。",
+      "role": "1",
+      "translation": "Thể hiện quyết tâm \"tuyệt đối không ~!\" hoặc phản bác mạnh mẽ lời đối phương."
+    },
+    {
+      "start": 438.641,
+      "end": 443.164,
+      "text": "場面{ばめん}1、模擬{もぎ}試験{しけん}の前{まえ}の熱{あつ}い独{どく}白{はく}を聞{き}いてみましょう。",
+      "role": "1",
+      "translation": "Tình huống 1: Nghe đoạn độc thoại đầy khí thế trước kỳ thi thử nhé."
+    },
+    {
+      "start": 444.464,
+      "end": 449.219,
+      "text": "正直{しょうじき}、最近{さいきん}は毎日{まいにち}問題集{もんだいしゅう}ばかりで嫌{いや}になることもある。",
+      "role": "1",
+      "translation": "Thú thật dạo này ngày nào cũng ôm đề luyện nên có lúc thấy nản lắm."
+    },
+    {
+      "start": 450.519,
+      "end": 454.416,
+      "text": "でも、ここまで努力{どりょく}してきて途中{とちゅう}で諦{あきら}めるものか！",
+      "role": "1",
+      "translation": "Nhưng đã cố gắng đến mức này rồi, quyết không bỏ cuộc giữa chừng!"
+    },
+    {
+      "start": 455.716,
+      "end": 459.77500000000003,
+      "text": "次{つぎ}の本番{ほんばん}では、絶対{ぜったい}に合格{ごうかく}して笑顔{えがお}で帰{かえ}るんだ。",
+      "role": "1",
+      "translation": "Kỳ thi thật sắp tới nhất định mình sẽ đỗ và mỉm cười trở về."
+    },
+    {
+      "start": 461.075,
+      "end": 465.132,
+      "text": "「絶対{ぜったい}～しない！」と自分{じぶん}に誓{ちか}う気持{きも}ちが表{あらわ}れます。",
+      "role": "1",
+      "translation": "Thể hiện tâm trạng tự thề với bản thân \"tuyệt đối không làm ~!\"."
+    },
+    {
+      "start": 466.432,
+      "end": 470.357,
+      "text": "な形容詞{けいようし}と名詞{めいし}には「な」を挟{はさ}むのを忘{わす}れないでね。",
+      "role": "1",
+      "translation": "Nhớ chèn 「な」 vào giữa tính từ 「な」 và danh từ nhé."
+    },
+    {
+      "start": 471.65700000000004,
+      "end": 475.399,
+      "text": "場面{ばめん}2、アルバイトでからかわれたときの反論{はんろん}です。",
+      "role": "1",
+      "translation": "Tình huống 2: Màn phản pháo khi bị trêu chuyện làm thêm."
+    },
+    {
+      "start": 477.199,
+      "end": 481.274,
+      "text": "はな、ケーキ屋{や}のバイトって箱{はこ}に詰{つ}めるだけで楽{らく}そうだよね。",
+      "role": "2",
+      "translation": "Hana, làm thêm ở tiệm bánh chỉ việc xếp vào hộp chắc nhàn lắm nhỉ."
+    },
+    {
+      "start": 483.074,
+      "end": 488.31,
+      "text": "楽{らく}なもんか！クリスマス前{まえ}は1日{いちにち}500箱{はこ}も詰{つ}めるんだよ！",
+      "role": "3",
+      "translation": "Nhàn cái nỗi gì! Trước Giáng sinh một ngày xếp tận 500 hộp đấy!"
+    },
+    {
+      "start": 490.11,
+      "end": 493.93,
+      "text": "えっ、500箱{はこ}！？それじゃあ休憩{きゅうけい}する暇{ひま}もないね。",
+      "role": "2",
+      "translation": "Hả, 500 hộp cơ á?! Thế thì chẳng có lúc nào nghỉ luôn nhỉ."
+    },
+    {
+      "start": 495.73,
+      "end": 500.47,
+      "text": "そうだよ！楽{らく}な仕事{しごと}なもんか、腰{こし}がパンパンなんだから。",
+      "role": "3",
+      "translation": "Đúng rồi! Làm gì có việc nào nhàn, lưng em nhức mỏi luôn đây này."
+    },
+    {
+      "start": 502.27000000000004,
+      "end": 505.52000000000004,
+      "text": "失礼{しつれい}しました！今度{こんど}ショートケーキ買{か}いに行{い}くよ。",
+      "role": "2",
+      "translation": "Anh xin lỗi! Lần tới anh qua ủng hộ bánh kem nhé."
+    },
+    {
+      "start": 507.32,
+      "end": 512.305,
+      "text": "相手{あいて}の言{い}ったことを「絶対{ぜったい}違{ちが}う！」と否定{ひてい}するときにも使{つか}います。",
+      "role": "1",
+      "translation": "Cũng dùng khi bác bỏ thẳng thừng lời đối phương: \"làm gì có chuyện đó!\"."
+    },
+    {
+      "start": 513.605,
+      "end": 517.327,
+      "text": "場面{ばめん}3、サービスが悪{わる}い店{みせ}を出{で}たあとの会話{かいわ}です。",
+      "role": "1",
+      "translation": "Tình huống 3: Hội thoại sau khi bước ra khỏi một quán phục vụ tệ."
+    },
+    {
+      "start": 519.127,
+      "end": 523.553,
+      "text": "注文{ちゅうもん}を3回{さんかい}も間違{まちが}えるなんて、ひどい店{みせ}だったね。",
+      "role": "3",
+      "translation": "Nhầm đơn tận 3 lần, đúng là quán tệ thật sự nhỉ."
+    },
+    {
+      "start": 525.353,
+      "end": 528.707,
+      "text": "ああ、あんな対応{たいおう}の悪{わる}い店{みせ}には二度{にど}と来{く}るもんか！",
+      "role": "2",
+      "translation": "Ừ, cái quán thái độ tệ thế này thề không bao giờ quay lại!"
+    },
+    {
+      "start": 530.5070000000001,
+      "end": 534.22,
+      "text": "丁寧{ていねい}に言{い}いたいときは「～ものですか」になりますか？",
+      "role": "3",
+      "translation": "Khi muốn nói lịch sự thì đổi thành 「～ものですか」 đúng không cô?"
+    },
+    {
+      "start": 536.22,
+      "end": 540.952,
+      "text": "そうです！話{はな}し言葉{ことば}は「もんか」、丁寧{ていねい}形{けい}は「もんですか」です。",
+      "role": "1",
+      "translation": "Đúng rồi! Văn nói là 「もんか」, còn lịch sự là 「もんですか」."
+    },
+    {
+      "start": 542.2520000000001,
+      "end": 546.841,
+      "text": "ただし、かなり強{つよ}い否定{ひてい}なので目上{めうえ}の人{ひと}には注意{ちゅうい}しましょう。",
+      "role": "1",
+      "translation": "Tuy nhiên vì phủ định rất mạnh nên cẩn trọng khi nói với người trên nhé."
+    },
+    {
+      "start": 548.341,
+      "end": 553.225,
+      "text": "最後{さいご}の52番{ばん}は「一般{いっぱん}的{てき}にそうだ」と言{い}う「～というものだ」です。",
+      "role": "1",
+      "translation": "Mẫu 52 cuối cùng là 「～というものだ」: \"đó mới là... / thường là vậy\"."
+    },
+    {
+      "start": 554.525,
+      "end": 558.902,
+      "text": "個人{こじん}の感想{かんそう}ではなく、世間{せけん}の常識{じょうしき}や本質{ほんしつ}を述{の}べます。",
+      "role": "1",
+      "translation": "Không phải cảm nghĩ cá nhân, mà nêu lẽ thường hay bản chất sự việc."
+    },
+    {
+      "start": 560.202,
+      "end": 564.107,
+      "text": "場面{ばめん}1、試験{しけん}前{まえ}に友達{ともだち}と助{たす}け合{あ}う場面{ばめん}です。",
+      "role": "1",
+      "translation": "Tình huống 1: Lúc bạn bè giúp đỡ nhau trước kỳ thi."
+    },
+    {
+      "start": 565.907,
+      "end": 569.8290000000001,
+      "text": "ふみ先輩{せんぱい}、わざわざノートを貸{か}してくれてありがとう！",
+      "role": "3",
+      "translation": "Anh Fumi, cảm ơn anh đã cất công cho em mượn vở ghi nhé!"
+    },
+    {
+      "start": 571.629,
+      "end": 574.739,
+      "text": "困{こま}ったときに助{たす}け合{あ}うのが仲間{なかま}というものだよ。",
+      "role": "2",
+      "translation": "Lúc khó khăn giúp đỡ lẫn nhau mới gọi là đồng đội chứ."
+    },
+    {
+      "start": 576.539,
+      "end": 580.8530000000001,
+      "text": "かっこいい！じゃあお礼{れい}に今日{きょう}の昼{ひる}は私{わたし}がおごります！",
+      "role": "3",
+      "translation": "Ngầu quá đi! Vậy để cảm ơn, trưa nay em mời anh ăn nhé!"
+    },
+    {
+      "start": 582.653,
+      "end": 586.831,
+      "text": "いや、後輩{こうはい}におごらせるのは先輩{せんぱい}として恥{は}ずかしいものだよ。",
+      "role": "2",
+      "translation": "Ấy, để đàn em trả tiền thì làm tiền bối ngại chết mất."
+    },
+    {
+      "start": 588.631,
+      "end": 592.352,
+      "text": "えへへ、それじゃあ遠慮{えんりょ}なく割り勘{わりかん}にしましょう！",
+      "role": "3",
+      "translation": "Hehe, thế thì tụi mình cứ chia đôi cho thoải mái nha!"
+    },
+    {
+      "start": 594.152,
+      "end": 599.075,
+      "text": "「名詞{めいし}＋というものだ」は、「それが本来{ほんらい}の姿{すがた}だ」と響{ひび}きます。",
+      "role": "1",
+      "translation": "「Danh từ + というものだ」 mang sắc thái \"đó mới đúng là bản chất\"."
+    },
+    {
+      "start": 600.375,
+      "end": 604.466,
+      "text": "場面{ばめん}2、ちょっと甘{あま}い計画{けいかく}にツッコミを入{い}れる会話{かいわ}です。",
+      "role": "1",
+      "translation": "Tình huống 2: Màn \"chỉnh nhẹ\" kế hoạch hơi mơ mộng của Hana."
+    },
+    {
+      "start": 606.266,
+      "end": 610.3050000000001,
+      "text": "あと1週間{しゅうかん}だけど、エヌツー満点{まんてん}を目指{めざ}そうかな！",
+      "role": "3",
+      "translation": "Chỉ còn 1 tuần nữa thôi, hay em đặt mục tiêu N2 điểm tuyệt đối nha!"
+    },
+    {
+      "start": 612.105,
+      "end": 615.947,
+      "text": "まったく勉強{べんきょう}せずに満点{まんてん}なんて、期待{きたい}しすぎというものだよ。",
+      "role": "2",
+      "translation": "Không chịu học mà đòi điểm tuyệt đối, thế là kỳ vọng quá đà rồi đấy."
+    },
+    {
+      "start": 617.7470000000001,
+      "end": 620.802,
+      "text": "うっ…正論{せいろん}すぎて言{い}い返{かえ}せないです。",
+      "role": "3",
+      "translation": "Ực... nói chí lý quá làm em chẳng cãi lại được câu nào."
+    },
+    {
+      "start": 622.602,
+      "end": 626.597,
+      "text": "まずは過去問{かこもん}から地道{じみち}にいこう。それが近道{ちかみち}というものさ。",
+      "role": "2",
+      "translation": "Trước hết cứ cày đề cũ từ từ đi. Đó mới là đường tắt đấy."
+    },
+    {
+      "start": 628.397,
+      "end": 633.215,
+      "text": "動詞{どうし}・い形容詞{けいようし}は普通形{ふつうけい}、な形容詞{けいようし}は「だ」でつなぎます。",
+      "role": "1",
+      "translation": "Động từ và tính từ 「い」 dùng thể thường, tính từ 「な」 gắn 「だ」."
+    },
+    {
+      "start": 634.515,
+      "end": 638.261,
+      "text": "場面{ばめん}3、苦労{くろう}の五年間{ごねんかん}を振{ふ}り返{かえ}る独{どく}白{はく}です。",
+      "role": "1",
+      "translation": "Tình huống 3: Đoạn chiêm nghiệm nhìn lại 5 năm vất vả."
+    },
+    {
+      "start": 639.561,
+      "end": 643.618,
+      "text": "仕事{しごと}を始{はじ}めたばかりの頃{ころ}は、失敗{しっぱい}の連続{れんぞく}だった。",
+      "role": "1",
+      "translation": "Hồi mới đi làm, tôi liên tục gặp hết thất bại này tới thất bại khác."
+    },
+    {
+      "start": 644.918,
+      "end": 649.922,
+      "text": "しかし、何度{なんど}も悩{なや}み抜{ぬ}いてこそ、人{ひと}は成長{せいちょう}するというものだ。",
+      "role": "1",
+      "translation": "Thế nhưng chính nhờ trăn trở vượt qua nhiều lần, con người mới trưởng thành."
+    },
+    {
+      "start": 651.222,
+      "end": 656.17,
+      "text": "順調{じゅんちょう}なときも苦{くる}しいときもある。それが人生{じんせい}というものだろう。",
+      "role": "1",
+      "translation": "Lúc thuận lợi cũng có lúc gian nan. Cuộc đời vốn dĩ là như thế mà."
+    },
+    {
+      "start": 657.47,
+      "end": 662.227,
+      "text": "「～と思{おも}う」が私見{しけん}なのに対{たい}し、「というものだ」は普遍的{ふへんてき}な真理{しんり}です。",
+      "role": "1",
+      "translation": "「～と思う」 là ý kiến riêng, còn 「というものだ」 là chân lý chung."
+    },
+    {
+      "start": 663.527,
+      "end": 668.424,
+      "text": "人生{じんせい}や仕事{しごと}の格言{かくげん}のような響{ひび}きを出{だ}したいときに最適{さいてき}ですね。",
+      "role": "1",
+      "translation": "Rất hợp khi muốn tạo sắc thái như một câu châm ngôn về đời sống, công việc."
+    },
+    {
+      "start": 670.424,
+      "end": 674.968,
+      "text": "では、5つの文法{ぶんぽう}が全部{ぜんぶ}入{はい}ったまとめの会話{かいわ}を聞{き}きましょう！",
+      "role": "1",
+      "translation": "Bây giờ hãy cùng nghe đoạn hội thoại tổng hợp đủ cả 5 mẫu nhé!"
+    },
+    {
+      "start": 676.768,
+      "end": 681.338,
+      "text": "ふみ先輩{せんぱい}、昨日{きのう}の模試{もし}、自己採点{じこさいてん}してみたんだけど…。",
+      "role": "3",
+      "translation": "Anh Fumi, bài thi thử hôm qua em tự chấm điểm rồi mà..."
+    },
+    {
+      "start": 683.138,
+      "end": 686.073,
+      "text": "どうだった？前{まえ}より手応{てごた}えあったんじゃない？",
+      "role": "2",
+      "translation": "Sao rồi? Hẳn là làm chắc tay hơn lần trước chứ?"
+    },
+    {
+      "start": 688.073,
+      "end": 692.284,
+      "text": "見直{みなお}しを忘{わす}れたばかりに、ケアレスミスが3つもあったの！",
+      "role": "3",
+      "translation": "Chỉ tại quên kiểm tra lại bài mà sai vặt tận 3 câu luôn!"
+    },
+    {
+      "start": 694.0840000000001,
+      "end": 699.298,
+      "text": "そんなことで落ち込{おちこ}むことはないよ。先月{せんげつ}に比{くら}べて点{てん}は上{あ}がってるだろ？",
+      "role": "2",
+      "translation": "Không việc gì phải buồn vì chuyện đó đâu. So với tháng trước điểm tăng rồi nhỉ?"
+    },
+    {
+      "start": 701.298,
+      "end": 706.24,
+      "text": "うん、読解{どっかい}は10点{てん}アップ！このまま本番{ほんばん}でも負{ま}けるもんか！",
+      "role": "3",
+      "translation": "Dạ, phần đọc hiểu tăng 10 điểm! Cứ thế thi thật em quyết không thua đâu!"
+    },
+    {
+      "start": 708.04,
+      "end": 712.835,
+      "text": "その調子{ちょうし}！ミスに気{き}づくのも、実力{じつりょく}がついた証拠{しょうこ}というものだよ。",
+      "role": "2",
+      "translation": "Đúng tinh thần đó! Nhận ra lỗi sai cũng chính là bằng chứng lên tay rồi đấy."
+    },
+    {
+      "start": 714.635,
+      "end": 718.952,
+      "text": "はい！あと2週間{にしゅうかん}、気合{きあ}いを入れ直{いれなお}してがんばります！",
+      "role": "3",
+      "translation": "Vâng ạ! Còn 2 tuần nữa, em sẽ xốc lại tinh thần cố gắng hết mình!"
+    },
+    {
+      "start": 720.7520000000001,
+      "end": 724.211,
+      "text": "よし、今日{きょう}はコーヒーおごるからもう一踏{ひとふ}ん張{ば}りしよう！",
+      "role": "2",
+      "translation": "Được rồi, hôm nay anh mời cà phê nên mình ráng thêm chút nữa nhé!"
+    },
+    {
+      "start": 726.211,
+      "end": 730.6990000000001,
+      "text": "ここからはエヌツーレベルの確認{かくにん}テストを3問{さんもん}やりましょう！",
+      "role": "1",
+      "translation": "Giờ mình cùng làm 3 câu trắc nghiệm kiểm tra trình độ N2 nhé!"
+    },
+    {
+      "start": 731.999,
+      "end": 737.23,
+      "text": "第1問{だいいちもん}。急{いそ}いで家{いえ}を出{で}た（　）、スマホを忘{わす}れてしまった。",
+      "role": "1",
+      "translation": "Câu 1: Chỉ vì vội ra khỏi nhà mà tôi đã quên mất điện thoại."
+    },
+    {
+      "start": 742.23,
+      "end": 747.274,
+      "text": "正解{せいかい}は2番{にばん}、「ばかりに」です。残念{ざんねん}な結果{けっか}につなげます。",
+      "role": "1",
+      "translation": "Đáp án đúng là 2 「ばかりに」. Nối nguyên nhân dẫn tới kết quả đáng tiếc."
+    },
+    {
+      "start": 748.5740000000001,
+      "end": 754.409,
+      "text": "第2問{だいにもん}。この町{まち}は5年前{ごねんまえ}（　）、緑{みどり}がとても増{ふ}えましたね。",
+      "role": "1",
+      "translation": "Câu 2: Thị trấn này so với 5 năm trước, cây xanh đã tăng lên rất nhiều nhỉ."
+    },
+    {
+      "start": 759.409,
+      "end": 764.928,
+      "text": "正解{せいかい}は1番{いちばん}、「に比{くら}べて」です。2つの時点{じてん}を比較{ひかく}しています。",
+      "role": "1",
+      "translation": "Đáp án đúng là 1 「に比べて」. Đang so sánh giữa hai mốc thời điểm."
+    },
+    {
+      "start": 766.2280000000001,
+      "end": 772.418,
+      "text": "第3問{だいさんもん}。そんな小{ちい}さなミス、気{き}に（　）よ。次{つぎ}がんばろう！",
+      "role": "1",
+      "translation": "Câu 3: Lỗi nhỏ xíu vậy thì không cần bận tâm đâu. Lần sau cố lên!"
+    },
+    {
+      "start": 777.418,
+      "end": 783.076,
+      "text": "正解{せいかい}は3番{さんばん}、「することはない」です。優{やさ}しく励{はげ}ます表現{ひょうげん}です。",
+      "role": "1",
+      "translation": "Đáp án đúng là 3 「することはない」. Là cách nói động viên nhẹ nhàng."
+    },
+    {
+      "start": 785.076,
+      "end": 790.299,
+      "text": "先生{せんせい}、宿題{しゅくだい}を忘{わす}れるもんか！って先生{せんせい}に言{い}ってもいいですか？",
+      "role": "3",
+      "translation": "Cô ơi, em nói với thầy cô câu \"Quên bài tập cái nỗi gì!\" được không ạ?"
+    },
+    {
+      "start": 792.299,
+      "end": 795.9350000000001,
+      "text": "こらこら、はな！それ言{い}ったら絶対{ぜったい}怒{おこ}られるって！",
+      "role": "2",
+      "translation": "Này này Hana! Nói câu đó là chắc chắn bị mắng đấy nhé!"
+    },
+    {
+      "start": 797.735,
+      "end": 802.168,
+      "text": "「もんか」は友達{ともだち}専用{せんよう}、「ことはない」も目上{めうえ}には避{さ}けましょう。",
+      "role": "1",
+      "translation": "「もんか」 chỉ dùng với bạn bè, 「ことはない」 cũng tránh dùng với người trên nhé."
+    },
+    {
+      "start": 803.468,
+      "end": 809.494,
+      "text": "また、「ばかりに」は悪{わる}い結果{けっか}専用{せんよう}。良{よ}い結果{けっか}には「おかげで」を使{つか}います。",
+      "role": "1",
+      "translation": "Ngoài ra 「ばかりに」 chỉ dùng cho kết quả xấu; kết quả tốt dùng 「おかげで」."
+    },
+    {
+      "start": 810.794,
+      "end": 814.585,
+      "text": "最後{さいご}に、自分{じぶん}の言葉{ことば}で答{こた}える会話{かいわ}チャレンジです！",
+      "role": "1",
+      "translation": "Cuối cùng là thử thách tự đặt câu trả lời bằng lời của chính bạn!"
+    },
+    {
+      "start": 815.885,
+      "end": 820.91,
+      "text": "問{とい}1。「～ばかりに」を使{つか}って、最近{さいきん}の失敗{しっぱい}を1つ言{い}ってみて！",
+      "role": "1",
+      "translation": "Câu 1: Hãy thử dùng 「～ばかりに」 kể một lỗi nhỏ gần đây của bạn xem!"
+    },
+    {
+      "start": 825.91,
+      "end": 829.554,
+      "text": "僕{ぼく}なら「目覚{めざ}ましを止{と}めたばかりに遅刻{ちこく}した」かな！",
+      "role": "2",
+      "translation": "Nếu là mình thì \"Chỉ tại tắt báo thức mà bị đi muộn\" chẳng hạn!"
+    },
+    {
+      "start": 831.354,
+      "end": 836.346,
+      "text": "問{とい}2。「～に比{くら}べて」で、去年{きょねん}と今年{ことし}の自分{じぶん}を比{くら}べてみましょう！",
+      "role": "1",
+      "translation": "Câu 2: Dùng 「～に比べて」 so sánh bản thân năm ngoái và năm nay thử nhé!"
+    },
+    {
+      "start": 841.346,
+      "end": 845.897,
+      "text": "「去年{きょねん}に比{くら}べて漢字{かんじ}が読{よ}めるようになった」…バッチリですね！",
+      "role": "3",
+      "translation": "\"So với năm ngoái mình đọc được nhiều chữ Hán hơn\"... chuẩn luôn!"
+    },
+    {
+      "start": 847.697,
+      "end": 853.84,
+      "text": "今日{きょう}の48番{ばん}から52番{ばん}、ぜひ次{つぎ}の53番{ばん}とあわせて復習{ふくしゅう}してね。",
+      "role": "1",
+      "translation": "5 mẫu từ 48 đến 52 hôm nay, nhớ ôn nối tiếp cùng phần 53–59 nhé!"
+    },
+    {
+      "start": 855.14,
+      "end": 860.003,
+      "text": "みんなで支{ささ}え合{あ}えば合格{ごうかく}できます。お疲れ様{おつかれさま}でした！",
+      "role": "1",
+      "translation": "Cùng nâng đỡ nhau thì chắc chắn sẽ đỗ. Vất vả cho mọi người rồi!"
+    }
+  ],
+  "markers": [
+    {
+      "time": 0.0,
+      "kind": "chapter",
+      "label": "Mở bài & Tình huống"
+    },
+    {
+      "time": 50.176,
+      "kind": "chapter",
+      "label": "Ngữ pháp 48: ～ばかりに"
+    },
+    {
+      "time": 173.127,
+      "kind": "chapter",
+      "label": "Ngữ pháp 49: ～ことはない"
+    },
+    {
+      "time": 298.684,
+      "kind": "chapter",
+      "label": "Ngữ pháp 50: ～に比べて"
+    },
+    {
+      "time": 419.832,
+      "kind": "chapter",
+      "label": "Ngữ pháp 51: ～ものか / ～もんか"
+    },
+    {
+      "time": 548.341,
+      "kind": "chapter",
+      "label": "Ngữ pháp 52: ～というものだ"
+    },
+    {
+      "time": 670.424,
+      "kind": "chapter",
+      "label": "Hội thoại tổng hợp (48-52)"
+    },
+    {
+      "time": 726.211,
+      "kind": "chapter",
+      "label": "Luyện tập trắc nghiệm N2"
+    },
+    {
+      "time": 785.076,
+      "kind": "chapter",
+      "label": "Phân biệt văn phong N2 & Tổng kết"
+    },
+    {
+      "time": 862.003,
+      "kind": "chapter",
+      "label": "outro"
+    }
+  ],
+  "loudness_lufs": -16
+}

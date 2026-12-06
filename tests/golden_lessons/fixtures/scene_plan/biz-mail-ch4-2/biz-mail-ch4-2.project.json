@@ -1,0 +1,477 @@
+{
+  "version": 1,
+  "title": "【ビジネス日本語】第4章 ② メールの文例（連絡・お礼・お知らせ）",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "background": "#000000"
+  },
+  "visuals": [
+    {
+      "kind": "video",
+      "path": "biz-mail-ch4-2.intro.mp4",
+      "start": 0,
+      "end": 9.579,
+      "fit": "contain"
+    },
+    {
+      "kind": "video",
+      "path": "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\biz-mail-ch4-2\\biz-mail-ch4-2.visuals.mp4",
+      "start": 9.579,
+      "end": 299.396,
+      "source_start": 0,
+      "fit": "cover"
+    },
+    {
+      "kind": "video",
+      "path": "biz-mail-ch4-2.outro.mp4",
+      "start": 299.396,
+      "end": 310.148,
+      "fit": "contain"
+    }
+  ],
+  "audio": [
+    {
+      "path": "biz-mail-ch4-2.intro.mp4",
+      "start": 0,
+      "duration": 9.579
+    },
+    {
+      "path": "D:\\AI\\izumi-studio\\services\\textts\\output\\biz-mail-ch4-2\\biz-mail-ch4-2.mp3",
+      "start": 9.579,
+      "duration": 289.817
+    },
+    {
+      "path": "biz-mail-ch4-2.outro.mp4",
+      "start": 299.396,
+      "duration": 10.752
+    }
+  ],
+  "subtitles": [
+    {
+      "start": 11.579,
+      "end": 17.064,
+      "text": "先輩{せんぱい}、会議{かいぎ}の日程{にってい}をメールで聞{き}いたのに、返事{へんじ}が全然{ぜんぜん}来{こ}ないんです。",
+      "role": "3",
+      "translation": "Anh ơi, em hỏi lịch họp qua email mà chẳng ai trả lời."
+    },
+    {
+      "start": 17.664,
+      "end": 22.112000000000002,
+      "text": "どれどれ。「来週{らいしゅう}会議{かいぎ}をします。都合{つごう}を教{おし}えてください」だけ？",
+      "role": "2",
+      "translation": "Để anh xem. Chỉ có \"Tuần sau họp. Cho biết lịch rảnh\" thôi à?"
+    },
+    {
+      "start": 22.712,
+      "end": 27.192,
+      "text": "何時{なんじ}から何時{なんじ}までか、いつまでに返事{へんじ}すればいいか、書{か}いてないね。",
+      "role": "2",
+      "translation": "Không ghi họp từ mấy giờ, cũng không ghi hạn trả lời."
+    },
+    {
+      "start": 27.792,
+      "end": 31.358,
+      "text": "今日{きょう}は第{だい}四章{よんしょう}の二{に}、ビジネスメールの文例{ぶんれい}です。",
+      "role": "1",
+      "translation": "Hôm nay: Chương 4 phần 2, các mẫu email thương mại."
+    },
+    {
+      "start": 31.758,
+      "end": 37.731,
+      "text": "連絡{れんらく}、お礼{れい}、お知{し}らせ。三{みっ}つのメールを、自分{じぶん}で書{か}けるようになりましょう。",
+      "role": "1",
+      "translation": "Liên lạc, cảm ơn, thông báo: tập tự viết ba loại email này."
+    },
+    {
+      "start": 40.731,
+      "end": 43.884,
+      "text": "まず、三{みっ}つのメールに共通{きょうつう}するルールです。",
+      "role": "1",
+      "translation": "Trước hết là quy tắc chung của ba loại email."
+    },
+    {
+      "start": 44.284,
+      "end": 47.964,
+      "text": "件名{けんめい}を見{み}ただけで、何{なん}のメールか分{わ}かるようにします。",
+      "role": "1",
+      "translation": "Nhìn tiêu đề là biết email về việc gì."
+    },
+    {
+      "start": 48.364,
+      "end": 52.348,
+      "text": "本文{ほんぶん}は短{みじか}く、日時{にちじ}や数字{すうじ}ははっきり書{か}きます。",
+      "role": "1",
+      "translation": "Nội dung ngắn gọn, ngày giờ và con số ghi rõ ràng."
+    },
+    {
+      "start": 52.748,
+      "end": 56.299,
+      "text": "返事{へんじ}がほしいときは、締{し}め切{き}りを必{かなら}ず入{い}れます。",
+      "role": "1",
+      "translation": "Khi cần trả lời thì nhất định ghi hạn chót."
+    },
+    {
+      "start": 56.899,
+      "end": 61.842,
+      "text": "件名{けんめい}、短{みじか}く、はっきり、締{し}め切{き}り。覚{おぼ}えました！",
+      "role": "3",
+      "translation": "Tiêu đề, ngắn, rõ ràng, hạn chót. Em nhớ rồi!"
+    },
+    {
+      "start": 64.842,
+      "end": 70.27199999999999,
+      "text": "文例{ぶんれい}一{いち}は、連絡{れんらく}と確認{かくにん}。打{う}ち合{あ}わせの日程{にってい}を決{き}めるメールです。",
+      "role": "1",
+      "translation": "Mẫu 1: liên lạc và xác nhận, email chốt lịch họp."
+    },
+    {
+      "start": 70.672,
+      "end": 76.39099999999999,
+      "text": "差出人{さしだしにん}はあおば食品{しょくひん}の森田{もりた}さん。宛先{あてさき}は社内{しゃない}の関係者{かんけいしゃ}です。",
+      "role": "1",
+      "translation": "Người gửi: chị Morita (Aoba Shokuhin), gửi những người liên quan trong công ty."
+    },
+    {
+      "start": 76.791,
+      "end": 81.97800000000001,
+      "text": "件名{けんめい}は「秋{あき}の新商品{しんしょうひん}説明会{せつめいかい}　準備会議{じゅんびかいぎ}の日程{にってい}について」。",
+      "role": "1",
+      "translation": "Tiêu đề: \"Về lịch họp chuẩn bị buổi giới thiệu sản phẩm mùa thu\"."
+    },
+    {
+      "start": 82.37800000000001,
+      "end": 87.143,
+      "text": "宛名{あてな}は「関係者{かんけいしゃ}各位{かくい}」。大勢{おおぜい}に送{おく}るときの書{か}き方{かた}です。",
+      "role": "1",
+      "translation": "Phần gọi tên: \"Kankeisha kakui\", cách viết khi gửi cho nhiều người."
+    },
+    {
+      "start": 87.543,
+      "end": 92.537,
+      "text": "「準備会議{じゅんびかいぎ}を、来週{らいしゅう}中{ちゅう}に一時間{いちじかん}ほど開{ひら}きたいと考{かんが}えております」。",
+      "role": "1",
+      "translation": "\"Chúng tôi muốn tổ chức họp chuẩn bị khoảng 1 tiếng trong tuần sau\"."
+    },
+    {
+      "start": 92.93700000000001,
+      "end": 97.83000000000001,
+      "text": "「つきましては、ご都合{つごう}の悪{わる}い時間帯{じかんたい}をお知{し}らせいただけますでしょうか」。",
+      "role": "1",
+      "translation": "\"Vì vậy, xin cho biết khung giờ quý vị không tiện được không ạ\"."
+    },
+    {
+      "start": 98.43,
+      "end": 102.12200000000001,
+      "text": "都合{つごう}の悪{わる}い時間{じかん}を聞{き}くと、みんなの返事{へんじ}を合{あ}わせやすいんだ。",
+      "role": "2",
+      "translation": "Hỏi giờ không tiện thì dễ ghép lịch của mọi người."
+    },
+    {
+      "start": 102.72200000000001,
+      "end": 108.29599999999999,
+      "text": "「お忙{いそが}しいところ恐{おそ}れ入{い}りますが、水曜日{すいようび}の十七時{じゅうしちじ}までにご返信{へんしん}ください」。",
+      "role": "1",
+      "translation": "\"Xin lỗi làm phiền lúc bận, vui lòng trả lời trước 17 giờ thứ Tư\"."
+    },
+    {
+      "start": 108.89599999999999,
+      "end": 112.232,
+      "text": "締{し}め切{き}りは、曜日{ようび}と時間{じかん}まで書{か}くんですね。",
+      "role": "3",
+      "translation": "Hạn chót ghi cả thứ và giờ nhỉ."
+    },
+    {
+      "start": 112.832,
+      "end": 116.69,
+      "text": "結{むす}びは「取{と}り急{いそ}ぎ用件{ようけん}のみにて失礼{しつれい}いたします」。",
+      "role": "1",
+      "translation": "Kết: \"Xin phép chỉ nói việc chính trước\"."
+    },
+    {
+      "start": 117.28999999999999,
+      "end": 120.518,
+      "text": "社内{しゃない}のメールだから、短{みじか}い結{むす}びで大丈夫{だいじょうぶ}だよ。",
+      "role": "2",
+      "translation": "Email nội bộ nên kết ngắn là được."
+    },
+    {
+      "start": 123.518,
+      "end": 127.506,
+      "text": "バリエーションです。決{き}まった日程{にってい}を変{か}えてもらうときは？",
+      "role": "1",
+      "translation": "Biến thể: khi muốn đổi lịch đã chốt thì sao?"
+    },
+    {
+      "start": 128.106,
+      "end": 133.03,
+      "text": "「こちらの都合{つごう}で大変{たいへん}申{もう}し訳{わけ}ございません」と、まず理由{りゆう}とお詫{わ}び。",
+      "role": "1",
+      "translation": "Trước hết là lý do và lời xin lỗi: \"Rất xin lỗi vì lý do phía chúng tôi\"."
+    },
+    {
+      "start": 133.43,
+      "end": 138.829,
+      "text": "「ご迷惑{めいわく}をおかけして恐縮{きょうしゅく}ですが」と、相手{あいて}の手間{てま}にも気{き}を配{くば}ります。",
+      "role": "1",
+      "translation": "Quan tâm cả công sức của đối phương: \"Thật ngại vì làm phiền\"."
+    },
+    {
+      "start": 141.829,
+      "end": 146.592,
+      "text": "文例{ぶんれい}二{に}は、お礼{れい}のメール。試作品{しさくひん}を送{おく}ってもらったときです。",
+      "role": "1",
+      "translation": "Mẫu 2: email cảm ơn khi được gửi sản phẩm thử."
+    },
+    {
+      "start": 146.99200000000002,
+      "end": 153.401,
+      "text": "宛先{あてさき}はみどり文具{ぶんぐ}の川口様{かわぐちさま}。差出人{さしだしにん}はさくら商会{しょうかい}の中村{なかむら}です。",
+      "role": "1",
+      "translation": "Người nhận: anh Kawaguchi (Midori Bungu); người gửi: Nakamura (Sakura Shōkai)."
+    },
+    {
+      "start": 153.80100000000002,
+      "end": 159.24800000000002,
+      "text": "件名{けんめい}は「ノート試作品{しさくひん}ご送付{そうふ}の御礼{おんれい}」。お礼{れい}のメールだとすぐ分{わ}かります。",
+      "role": "1",
+      "translation": "Tiêu đề: \"Cảm ơn đã gửi vở mẫu\": nhìn là biết email cảm ơn."
+    },
+    {
+      "start": 159.648,
+      "end": 164.44,
+      "text": "「ご依頼{いらい}いたしました試作品{しさくひん}二冊{にさつ}、本日{ほんじつ}確{たし}かに受{う}け取{と}りました」。",
+      "role": "1",
+      "translation": "\"Hai cuốn mẫu chúng tôi nhờ, hôm nay đã nhận đủ\"."
+    },
+    {
+      "start": 165.04000000000002,
+      "end": 169.75900000000001,
+      "text": "「確{たし}かに受{う}け取{と}りました」は、届{とど}いたことをはっきり伝{つた}えるんですね。",
+      "role": "3",
+      "translation": "\"Tashika ni uketorimashita\" là báo rõ đã nhận được nhỉ."
+    },
+    {
+      "start": 170.359,
+      "end": 174.958,
+      "text": "「お忙{いそが}しいところ早々{そうそう}にお送{おく}りいただき、ありがとうございました」。",
+      "role": "1",
+      "translation": "\"Cảm ơn đã gửi sớm dù đang bận\"."
+    },
+    {
+      "start": 175.55800000000002,
+      "end": 180.061,
+      "text": "相手{あいて}が手間{てま}をかけたこと、早{はや}く対応{たいおう}してくれたことに感謝{かんしゃ}するんだ。",
+      "role": "2",
+      "translation": "Cảm ơn việc họ bỏ công và xử lý nhanh."
+    },
+    {
+      "start": 180.661,
+      "end": 184.844,
+      "text": "「今後{こんご}、試作品{しさくひん}をもとに社内{しゃない}で検討{けんとう}してまいります」。",
+      "role": "1",
+      "translation": "\"Từ nay chúng tôi sẽ xem xét trong công ty dựa trên hàng mẫu\"."
+    },
+    {
+      "start": 185.244,
+      "end": 188.16400000000002,
+      "text": "結{むす}びは「以上{いじょう}、取{と}り急{いそ}ぎお礼{れい}まで」。",
+      "role": "1",
+      "translation": "Kết: \"Trước mắt xin gửi lời cảm ơn\"."
+    },
+    {
+      "start": 191.16400000000002,
+      "end": 195.699,
+      "text": "文例{ぶんれい}三{さん}は、お知{し}らせ。新{あたら}しい商品{しょうひん}の案内{あんない}です。",
+      "role": "1",
+      "translation": "Mẫu 3: thông báo, giới thiệu sản phẩm mới."
+    },
+    {
+      "start": 196.09900000000002,
+      "end": 201.167,
+      "text": "ひかり出版{しゅっぱん}が、オンライン講座{こうざ}「はじめてのビジネスメール」を始{はじ}めました。",
+      "role": "1",
+      "translation": "Hikari Shuppan mở khóa học online \"Email thương mại cho người mới\"."
+    },
+    {
+      "start": 201.567,
+      "end": 207.833,
+      "text": "宛先{あてさき}は日本語学校{にほんごがっこう}のご担当者様{たんとうしゃさま}。件名{けんめい}は「〇〇開講{かいこう}のお知{し}らせ」です。",
+      "role": "1",
+      "translation": "Gửi người phụ trách trường tiếng Nhật; tiêu đề \"Thông báo khai giảng...\"."
+    },
+    {
+      "start": 208.233,
+      "end": 213.941,
+      "text": "「平素{へいそ}よりご愛顧{あいこ}いただきありがとうございます」。お客様{きゃくさま}へのあいさつです。",
+      "role": "1",
+      "translation": "\"Cảm ơn sự ủng hộ thường ngày\": lời chào với khách hàng."
+    },
+    {
+      "start": 214.341,
+      "end": 219.66500000000002,
+      "text": "「このたび弊社{へいしゃ}では」と続{つづ}けて、商品{しょうひん}の特長{とくちょう}を短{みじか}く紹介{しょうかい}します。",
+      "role": "1",
+      "translation": "Tiếp \"Lần này công ty chúng tôi...\" rồi giới thiệu ngắn đặc điểm."
+    },
+    {
+      "start": 220.26500000000001,
+      "end": 223.31300000000002,
+      "text": "たくさん宣伝{せんでん}したほうが、売{う}れますよね？",
+      "role": "3",
+      "translation": "Quảng cáo thật nhiều thì bán được hơn nhỉ?"
+    },
+    {
+      "start": 224.113,
+      "end": 226.852,
+      "text": "押{お}しが強{つよ}すぎると、印象{いんしょう}が悪{わる}くなるよ。",
+      "role": "2",
+      "translation": "Ép quá thì gây ấn tượng xấu đấy."
+    },
+    {
+      "start": 227.452,
+      "end": 232.8,
+      "text": "詳{くわ}しくはウェブサイトへ。そして、問{と}い合{あ}わせ先{さき}を必{かなら}ず書{か}きます。",
+      "role": "1",
+      "translation": "Chi tiết thì dẫn sang trang web, và nhất định ghi nơi liên hệ."
+    },
+    {
+      "start": 233.20000000000002,
+      "end": 237.612,
+      "text": "「ご質問{しつもん}は、弊社{へいしゃ}広報部{こうほうぶ}までお気軽{きがる}にお尋{たず}ねください」。",
+      "role": "1",
+      "translation": "\"Mọi câu hỏi xin cứ thoải mái liên hệ phòng PR của chúng tôi\"."
+    },
+    {
+      "start": 240.612,
+      "end": 244.09300000000002,
+      "text": "普通{ふつう}の言{い}い方{かた}と、メールの言{い}い方{かた}を比{くら}べましょう。",
+      "role": "1",
+      "translation": "So sánh cách nói thường và cách viết trong email."
+    },
+    {
+      "start": 244.493,
+      "end": 248.636,
+      "text": "「都合{つごう}を教{おし}えて」は、「ご都合{つごう}をお知{し}らせいただけますでしょうか」。",
+      "role": "1",
+      "translation": "\"Cho biết lịch\" thành \"Xin cho biết lịch được không ạ\"."
+    },
+    {
+      "start": 249.036,
+      "end": 254.83100000000002,
+      "text": "「もらいました」は「確{たし}かに受{う}け取{と}りました」、「見{み}てね」は「ぜひご覧{らん}ください」。",
+      "role": "1",
+      "translation": "\"Nhận rồi\" thành \"Đã nhận đủ\", \"Xem nhé\" thành \"Kính mời xem\"."
+    },
+    {
+      "start": 257.831,
+      "end": 262.855,
+      "text": "では、練習{れんしゅう}です。返事{へんじ}がほしいとき、必{かなら}ず書{か}くのは？",
+      "role": "1",
+      "translation": "Luyện tập nhé. Khi cần trả lời, nhất định phải ghi gì?"
+    },
+    {
+      "start": 263.455,
+      "end": 267.801,
+      "text": "答{こた}えは、締{し}め切{き}りです。曜日{ようび}と時間{じかん}まで書{か}きましょう。",
+      "role": "1",
+      "translation": "Đáp án: hạn chót. Ghi cả thứ và giờ."
+    },
+    {
+      "start": 268.201,
+      "end": 273.583,
+      "text": "次{つぎ}の問題{もんだい}。サンプルが届{とど}いたときのお礼{れい}、いちばん丁寧{ていねい}なのは？",
+      "role": "1",
+      "translation": "Câu tiếp: cảm ơn khi nhận hàng mẫu, câu nào lịch sự nhất?"
+    },
+    {
+      "start": 274.183,
+      "end": 277.545,
+      "text": "答{こた}えは「本日{ほんじつ}確{たし}かに受{う}け取{と}りました」です。",
+      "role": "1",
+      "translation": "Đáp án: \"Hôm nay đã nhận đủ\"."
+    },
+    {
+      "start": 280.545,
+      "end": 284.601,
+      "text": "今日{きょう}のまとめです。件名{けんめい}で内容{ないよう}が分{わ}かるようにします。",
+      "role": "1",
+      "translation": "Tổng kết: tiêu đề phải cho biết nội dung."
+    },
+    {
+      "start": 285.00100000000003,
+      "end": 290.043,
+      "text": "連絡{れんらく}は締{し}め切{き}り、お礼{れい}は素早{すばや}く、お知{し}らせは問{と}い合{あ}わせ先{さき}。",
+      "role": "1",
+      "translation": "Liên lạc có hạn chót, cảm ơn thật nhanh, thông báo có nơi liên hệ."
+    },
+    {
+      "start": 290.64300000000003,
+      "end": 294.032,
+      "text": "これで、明日{あした}から自信{じしん}を持{も}ってメールが書{か}けます！",
+      "role": "3",
+      "translation": "Từ mai em tự tin viết email rồi!"
+    },
+    {
+      "start": 294.632,
+      "end": 297.396,
+      "text": "次{つぎ}は、もっと難{むずか}しいお詫{わ}びのメールだよ。",
+      "role": "2",
+      "translation": "Lần sau là email xin lỗi, khó hơn nhé."
+    }
+  ],
+  "markers": [
+    {
+      "time": 0.0,
+      "kind": "chapter",
+      "label": "Chặng 1: Mở bài — email hẹn họp không có hạn trả lời"
+    },
+    {
+      "time": 40.731,
+      "kind": "chapter",
+      "label": "Chặng 2: Ba điều chung của email mẫu"
+    },
+    {
+      "time": 64.842,
+      "kind": "chapter",
+      "label": "Chặng 3: Mẫu 1 — liên lạc, xác nhận lịch họp"
+    },
+    {
+      "time": 123.518,
+      "kind": "chapter",
+      "label": "Chặng 4: Bảng phấn — biến thể: xin đổi lịch"
+    },
+    {
+      "time": 141.829,
+      "kind": "chapter",
+      "label": "Chặng 5: Mẫu 2 — cảm ơn đã gửi hàng mẫu"
+    },
+    {
+      "time": 191.164,
+      "kind": "chapter",
+      "label": "Chặng 6: Mẫu 3 — thông báo sản phẩm mới"
+    },
+    {
+      "time": 240.612,
+      "kind": "chapter",
+      "label": "Chặng 7: So sánh câu thường và câu trong email"
+    },
+    {
+      "time": 257.831,
+      "kind": "chapter",
+      "label": "Chặng 8: Luyện tập"
+    },
+    {
+      "time": 280.545,
+      "kind": "chapter",
+      "label": "Chặng 9: Tổng kết"
+    },
+    {
+      "time": 299.396,
+      "kind": "chapter",
+      "label": "outro"
+    }
+  ],
+  "loudness_lufs": -16
+}
