@@ -31,9 +31,10 @@ enum Switch {
 }
 
 #[derive(Subcommand)]
-#[expect(
+// Không dùng #[expect]: lint này chỉ bật trên một số nền tảng (Windows), nên trên Linux expect sẽ thành "unfulfilled".
+#[allow(
     clippy::large_enum_variant,
-    reason = "clap subcommand enum, built once per process from argv"
+    reason = "clap subcommand enum, built once per process from argv; the lint fires only on some platforms"
 )]
 enum Command {
     /// Print a file's container, duration and streams as JSON.
