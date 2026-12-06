@@ -1,5 +1,6 @@
 pub mod error;
 pub mod gpu;
+pub mod registry;
 pub mod routes;
 pub mod state;
 
