@@ -49,6 +49,26 @@ pub struct PreviewGateReport {
     pub detail: String,
 }
 
+/// Đọc `summary.error_count` của `layout_report.json` (định dạng `LayoutReport` version 1 của
+/// `lesson.ts check --audit-mode`). Fail-closed: JSON hỏng, `version != 1`, thiếu `summary`
+/// hoặc thiếu `summary.error_count` đều trả lỗi, không coi là 0 lỗi.
+pub fn dom_audit_error_count(raw: &str) -> Result<u64, String> {
+    let val: serde_json::Value =
+        serde_json::from_str(raw).map_err(|error| format!("không đọc được JSON: {error}"))?;
+    match val.get("version").and_then(serde_json::Value::as_u64) {
+        Some(1) => {}
+        Some(other) => return Err(format!("version {other} không được hỗ trợ (cần 1)")),
+        None => return Err("thiếu trường version".to_string()),
+    }
+    let summary = val
+        .get("summary")
+        .ok_or_else(|| "thiếu trường summary".to_string())?;
+    summary
+        .get("error_count")
+        .and_then(serde_json::Value::as_u64)
+        .ok_or_else(|| "thiếu summary.error_count (số nguyên không âm)".to_string())
+}
+
 /// Verify `<lesson_dir>/_preview/*.png` has at least one non-empty PNG and `layout_report.json`
 /// (if present) reports zero errors (Chặng 1 · Mục 1.5, không dùng Ollama theo Q5).
 pub fn verify_preview_gate(
@@ -96,14 +116,16 @@ pub fn verify_preview_gate(
     let layout_path = lesson_dir.join("layout_report.json");
     if layout_path.is_file() {
         let raw = fs::read_to_string(&layout_path)?;
-        if let Ok(val) = serde_json::from_str::<serde_json::Value>(&raw) {
-            let errors = val
-                .get("errors")
-                .and_then(serde_json::Value::as_u64)
-                .unwrap_or(0);
-            if errors > 0 {
+        match dom_audit_error_count(&raw) {
+            Ok(0) => {}
+            Ok(errors) => {
                 return Err(PipelineError::PreviewGateFailed {
                     reason: format!("layout_report.json has {errors} DOM audit error(s)"),
+                });
+            }
+            Err(reason) => {
+                return Err(PipelineError::PreviewGateFailed {
+                    reason: format!("layout_report.json: {reason}"),
                 });
             }
         }
@@ -417,11 +439,81 @@ mod preview_gate_tests {
         let preview = dir.join("_preview");
         fs::create_dir_all(&preview).expect("mkdir _preview");
         fs::write(preview.join("01.png"), b"PNGDATA").expect("write png");
-        fs::write(dir.join("layout_report.json"), r#"{"errors": 0}"#).expect("write layout");
+        fs::write(dir.join("layout_report.json"), layout_report_json(0)).expect("write layout");
 
         let report = verify_preview_gate(&dir, None).expect("must pass");
         assert_eq!(report.status, "pass");
         assert_eq!(report.checked_images, 1);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// Hình dạng `LayoutReport` version 1 như `dom-audit.ts` ghi ra (các trường không dùng tới giữ đủ).
+    fn layout_report_json(error_count: u64) -> String {
+        format!(
+            r#"{{
+  "version": 1,
+  "visuals": "lesson.visuals.json",
+  "aspect": "16:9",
+  "viewport": {{"width": 1920, "height": 1080}},
+  "safe_zone": {{}},
+  "summary": {{"ok": {ok}, "total_scenes": 2, "passed_scenes": {passed}, "error_count": {error_count}, "warning_count": 0, "duration_ms": 1200}},
+  "scenes": [
+    {{"scene_index": 0, "template": "vn", "cue": 1, "frame": 30, "ok": true, "elements": [], "violations": []}}
+  ]
+}}"#,
+            ok = error_count == 0,
+            passed = if error_count == 0 { 2 } else { 1 },
+        )
+    }
+
+    fn gate_with_layout(raw: &str) -> Result<PreviewGateReport, PipelineError> {
+        // Mỗi lần gọi một thư mục riêng: test chạy song song nên không được dùng chung.
+        static CASE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+        let case = CASE.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        let dir = temp_dir(&format!("layout_case_{case}"));
+        let preview = dir.join("_preview");
+        fs::create_dir_all(&preview).expect("mkdir _preview");
+        fs::write(preview.join("01.png"), b"PNGDATA").expect("write png");
+        fs::write(dir.join("layout_report.json"), raw).expect("write layout");
+        let result = verify_preview_gate(&dir, None);
+        let _ = fs::remove_dir_all(&dir);
+        result
+    }
+
+    #[test]
+    fn dom_audit_errors_block_the_gate() {
+        let err = gate_with_layout(&layout_report_json(3)).expect_err("3 errors must block");
+        assert!(
+            matches!(err, PipelineError::PreviewGateFailed { ref reason } if reason.contains("3 DOM audit error"))
+        );
+    }
+
+    #[test]
+    fn missing_summary_or_error_count_fails_closed() {
+        let no_summary = r#"{"version": 1, "scenes": []}"#;
+        assert!(gate_with_layout(no_summary).is_err());
+        let no_count = r#"{"version": 1, "summary": {"ok": true}, "scenes": []}"#;
+        let err = gate_with_layout(no_count).expect_err("missing error_count must block");
+        assert!(
+            matches!(err, PipelineError::PreviewGateFailed { ref reason } if reason.contains("summary.error_count"))
+        );
+    }
+
+    #[test]
+    fn unsupported_version_or_bad_json_fails_closed() {
+        let v2 = layout_report_json(0).replace("\"version\": 1", "\"version\": 2");
+        assert!(gate_with_layout(&v2).is_err());
+        assert!(gate_with_layout("{not json").is_err());
+        assert!(gate_with_layout(r#"{"summary": {"error_count": 0}}"#).is_err());
+    }
+
+    #[test]
+    fn absent_layout_report_is_not_audited_and_passes() {
+        let dir = temp_dir("no_layout");
+        let preview = dir.join("_preview");
+        fs::create_dir_all(&preview).expect("mkdir _preview");
+        fs::write(preview.join("01.png"), b"PNGDATA").expect("write png");
+        assert!(verify_preview_gate(&dir, None).is_ok());
         let _ = fs::remove_dir_all(&dir);
     }
 
