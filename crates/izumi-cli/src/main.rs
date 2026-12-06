@@ -143,7 +143,15 @@ async fn main() -> ExitCode {
         Commands::Db { command } => step3_cmd::run_db_command(command),
         Commands::Media { command } => step3_cmd::run_media_command(command).await,
         Commands::Mcp { command } => step3_cmd::run_mcp_command(command).await,
-        Commands::Pipeline { command } => step4_cmd::run_pipeline_command(command).await,
+        Commands::Pipeline { command } => {
+            let _ = tracing_subscriber::fmt()
+                .with_env_filter(
+                    tracing_subscriber::EnvFilter::try_from_default_env()
+                        .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("warn")),
+                )
+                .try_init();
+            step4_cmd::run_pipeline_command(command).await
+        }
         Commands::Sync { command } => step4_cmd::run_sync_command(command),
         Commands::Vislib { command } => vislib_cmd::run_vislib_command(command),
         Commands::ScenePlan { args } => scene_cmd::run_scene_plan(args),

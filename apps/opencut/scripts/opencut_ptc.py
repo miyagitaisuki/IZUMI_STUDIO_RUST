@@ -1206,7 +1206,11 @@ def _build_once(args: argparse.Namespace, last: bool = True) -> dict:
             raise PtcError(f"{state_path.name} is missing: run the tts stage first")
         state = json.loads(state_path.read_text(encoding="utf-8"))
 
-    if stage in ("all", "scenes"):
+    native_rendered = bool(os.environ.get("IZUMI_NATIVE_RENDERED_MP4"))
+    native_project = out / f"{name}.project.json"
+    if native_rendered and native_project.is_file():
+        state.setdefault("project", str(native_project))
+    if stage in ("all", "scenes") and not (native_rendered and native_project.is_file()):
         state = stage_scenes(args, out, name, state)
         state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         engine_ok = state.get("qc", {}).get("engine", {}).get("ok") is not False
