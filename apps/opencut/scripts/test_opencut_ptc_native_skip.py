@@ -3,6 +3,7 @@ opencut_ptc không chạy lại stage_scenes; project được gắn vào state.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import tempfile
@@ -10,7 +11,11 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-import opencut_ptc
+SCRIPTS = Path(__file__).resolve().parent
+# Nạp theo đường dẫn: CI chạy từ gốc repo nên `import opencut_ptc` không thấy thư mục này.
+_spec = importlib.util.spec_from_file_location("opencut_ptc", SCRIPTS / "opencut_ptc.py")
+opencut_ptc = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(opencut_ptc)
 
 
 def _args(out: Path, stage: str) -> argparse.Namespace:
