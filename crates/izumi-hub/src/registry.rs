@@ -567,6 +567,12 @@ impl Registry {
         &self.state_dir
     }
 
+    /// Returns the merged raw configuration object (`izumi.json` overrides).
+    #[must_use]
+    pub fn config(&self) -> &Map<String, Value> {
+        &self.config
+    }
+
     /// Returns the configured Hub bind host.
     #[must_use]
     pub fn hub_host(&self) -> &str {
