@@ -35,6 +35,7 @@ async fn render_before_step(
 
     use crate::video_encode::{pick_final_encoder, FinalPolicy};
 
+    // CLONE_REASON: nhãn bước được chuyển vào closure/lỗi (sở hữu String)
     let label = step.label.clone();
     let nvenc_ok = has_encoder("h264_nvenc") && nvidia_gpu_present(10_000).await;
     let pick = pick_final_encoder(
@@ -64,20 +65,24 @@ async fn render_before_step(
     }
     let report = rendered
         .map_err(|error| RunnerError::Native {
+            // CLONE_REASON: nhãn bước được chuyển vào closure/lỗi (sở hữu String)
             label: label.clone(),
             message: error.to_string(),
         })?
         .map_err(|error| RunnerError::Native {
+            // CLONE_REASON: nhãn bước được chuyển vào closure/lỗi (sở hữu String)
             label: label.clone(),
             message: error.to_string(),
         })?;
 
     let log_path = logs_dir.join(format!("{}.native.json", sanitize_log_name(&step.label)));
     let body = serde_json::to_string_pretty(&report).map_err(|error| RunnerError::Native {
+        // CLONE_REASON: nhãn bước được chuyển vào closure/lỗi (sở hữu String)
         label: label.clone(),
         message: error.to_string(),
     })?;
     fs::write(&log_path, body).map_err(|source| RunnerError::Io {
+        // CLONE_REASON: nhãn bước được chuyển vào closure/lỗi (sở hữu String)
         label: label.clone(),
         source,
     })?;
