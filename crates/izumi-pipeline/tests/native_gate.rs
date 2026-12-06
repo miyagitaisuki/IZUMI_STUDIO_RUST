@@ -34,7 +34,9 @@ async fn native_gate_passes_on_valid_fixture() {
     let run_dir = scratch("pass");
     let step = native_step_for(&fixture("06_valid_bom_crlf_hash"));
 
-    let res = run_step(&step, &run_dir).await.expect("bước phải PASS");
+    let res = run_step(&step, &run_dir, "http://127.0.0.1:1")
+        .await
+        .expect("bước phải PASS");
     assert_eq!(res.exit_code, 0);
     assert!(!res.timed_out);
 
@@ -51,7 +53,9 @@ async fn native_gate_fails_like_python_exit_1() {
     let run_dir = scratch("fail");
     let step = native_step_for(&fixture("07_import_node_fs"));
 
-    let err = run_step(&step, &run_dir).await.expect_err("bước phải FAIL");
+    let err = run_step(&step, &run_dir, "http://127.0.0.1:1")
+        .await
+        .expect_err("bước phải FAIL");
     match err {
         RunnerError::NonZeroExit {
             exit_code,

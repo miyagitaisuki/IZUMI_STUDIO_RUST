@@ -102,9 +102,11 @@ pub async fn probe_nvenc(ffmpeg_bin: &str, timeout_ms: u64) -> bool {
     let Ok(encoders) = encoders else {
         return false;
     };
-    if !parse_has_encoder(&encoders, "h264_nvenc") {
-        return false;
-    }
+    parse_has_encoder(&encoders, "h264_nvenc") && nvidia_gpu_present(timeout_ms).await
+}
+
+/// `true` nếu `nvidia-smi -L` liệt kê ít nhất một GPU. Lỗi (thiếu lệnh, quá thời gian) cho `false`.
+pub async fn nvidia_gpu_present(timeout_ms: u64) -> bool {
     let gpus = run_cmd("nvidia-smi", &["-L".to_string()], timeout_ms.min(10_000)).await;
     matches!(gpus, Ok(list) if list.lines().any(|l| l.starts_with("GPU ")))
 }

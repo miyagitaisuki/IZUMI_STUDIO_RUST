@@ -1,19 +1,20 @@
 //! Chọn bộ mã hoá video cho bước dựng (Mục 5.5), có GPU lease của hub.
 //!
-//! - Bản xem trước: NVENC HQ cq19 + cuda decode khi (1) ffmpeg có `h264_nvenc` và `nvidia-smi` thấy GPU,
-//!   và (2) xin được `GpuLeaseGuard` từ hub. Lease được giữ đến khi `GpuLeaseGuard` bị drop hoặc release.
-//! - Bản cuối: NVENC HQ cq25 + cuda decode, cùng điều kiện như trên (mặc định đã chốt).
-//!   Chọn tường minh x264 bằng [`FinalPolicy::X264`].
-//! - Mọi trường hợp còn lại (không có NVIDIA GPU, hub offline, GPU đang bận, lỗi client) rơi về x264 trên CPU,
-//!   không lỗi: CI không đỏ khi máy không có GPU.
+//! - Bản xem trước: NVENC HQ cq19 + cuda decode, chỉ khi (1) NVENC khả dụng (FFmpeg có `h264_nvenc` và
+//!   `nvidia-smi` thấy GPU) và (2) hub cấp `GpuLeaseGuard`. Lease được giữ đến khi `EncoderPick` bị drop.
+//! - Bản cuối: NVENC HQ cq25 + cuda decode, cùng điều kiện (mặc định đã chốt). [`FinalPolicy::X264`] ép x264.
+//! - Mọi trường hợp còn lại (không có GPU, hub offline, GPU đang bận, lỗi client) rơi về x264 trên CPU,
+//!   có log lý do. Không bao giờ trả lỗi: CI không đỏ khi máy không có GPU.
+//!
+//! Logic quyết định là hàm thuần [`decide`]: test không cần GPU hay hub.
 
-use izumi_media::video_encoder::{probe_nvenc, VideoEncoder, FINAL_CQ, PREVIEW_CQ};
+use izumi_media::video_encoder::{VideoEncoder, FINAL_CQ, PREVIEW_CQ};
 
 use crate::lease_guard::{acquire_gpu_or_fallback, GpuLeaseGuard, LeaseError};
 
-/// Tên người giữ lease của bước mã hoá xem trước (hiện trên hub).
+/// Tên người giữ lease của bước xem trước (hiện trên hub).
 pub const PREVIEW_HOLDER: &str = "izumi_video_preview";
-/// Tên người giữ lease của bước mã hoá bản cuối (hiện trên hub).
+/// Tên người giữ lease của bước bản cuối (hiện trên hub).
 pub const FINAL_HOLDER: &str = "izumi_video_final";
 
 /// Chính sách bản cuối: mặc định NVENC cq25; `X264` ép x264 CPU (không xin lease).
@@ -23,7 +24,15 @@ pub enum FinalPolicy {
     X264,
 }
 
-/// Kết quả chọn encoder. `lease` giữ GPU khi `encoder` là NVENC; phải được giữ sống đến hết lần mã hoá.
+/// Kết quả xin lease GPU, tách khỏi hub để [`decide`] là hàm thuần.
+pub enum LeaseOutcome {
+    Granted(GpuLeaseGuard),
+    HubOffline,
+    Busy,
+    ClientError(String),
+}
+
+/// Encoder đã chọn. `lease` giữ GPU khi `encoder` là NVENC; phải được giữ sống đến hết lần mã hoá.
 pub struct EncoderPick {
     pub encoder: VideoEncoder,
     /// `-hwaccel cuda` khi giải mã; chỉ có nghĩa với NVENC.
@@ -42,50 +51,49 @@ impl EncoderPick {
     }
 }
 
-/// Chọn NVENC với `cq` và người giữ lease `holder`, hoặc rơi về x264 khi không có GPU/lease.
-/// Không bao giờ trả lỗi.
-async fn pick_nvenc_or_x264(
-    hub_url: &str,
-    ttl_sec: u64,
-    nvenc_available: bool,
-    holder: &str,
-    cq: u8,
-) -> EncoderPick {
+/// Quyết định thuần: NVENC với `cq` khi có NVENC và lease; ngược lại x264 (có lý do).
+pub fn decide(nvenc_available: bool, outcome: LeaseOutcome, cq: u8) -> EncoderPick {
     if !nvenc_available {
         return EncoderPick::cpu("không có NVENC");
     }
-    match acquire_gpu_or_fallback(hub_url, None, holder, ttl_sec, 0).await {
-        Ok(Some(lease)) => EncoderPick {
+    match outcome {
+        LeaseOutcome::Granted(lease) => EncoderPick {
             encoder: VideoEncoder::NvencHq { cq },
             cuda_decode: true,
             lease: Some(lease),
         },
-        Ok(None) => EncoderPick::cpu("hub offline"),
-        Err(LeaseError::Busy { .. }) => EncoderPick::cpu("GPU đang bận"),
-        Err(LeaseError::Client(err)) => {
-            tracing::warn!(%err, "xin GPU lease thất bại");
+        LeaseOutcome::HubOffline => EncoderPick::cpu("hub offline"),
+        LeaseOutcome::Busy => EncoderPick::cpu("GPU đang bận"),
+        LeaseOutcome::ClientError(error) => {
+            tracing::warn!(%error, "xin GPU lease thất bại");
             EncoderPick::cpu("lỗi client hub")
         }
     }
 }
 
-/// Chọn encoder xem trước (NVENC cq19) khi đã biết NVENC có sẵn hay không.
+async fn acquire(hub_url: &str, ttl_sec: u64, holder: &str) -> LeaseOutcome {
+    match acquire_gpu_or_fallback(hub_url, None, holder, ttl_sec, 0).await {
+        Ok(Some(lease)) => LeaseOutcome::Granted(lease),
+        Ok(None) => LeaseOutcome::HubOffline,
+        Err(LeaseError::Busy { .. }) => LeaseOutcome::Busy,
+        Err(LeaseError::Client(error)) => LeaseOutcome::ClientError(error.to_string()),
+    }
+}
+
+/// Chọn encoder xem trước (NVENC cq19). Không gọi hub khi NVENC không khả dụng.
 pub async fn pick_preview_encoder(
     hub_url: &str,
     ttl_sec: u64,
     nvenc_available: bool,
 ) -> EncoderPick {
-    pick_nvenc_or_x264(
-        hub_url,
-        ttl_sec,
-        nvenc_available,
-        PREVIEW_HOLDER,
-        PREVIEW_CQ,
-    )
-    .await
+    if !nvenc_available {
+        return EncoderPick::cpu("không có NVENC");
+    }
+    let outcome = acquire(hub_url, ttl_sec, PREVIEW_HOLDER).await;
+    decide(true, outcome, PREVIEW_CQ)
 }
 
-/// Chọn encoder bản cuối (NVENC cq25 theo mặc định; `FinalPolicy::X264` ép x264).
+/// Chọn encoder bản cuối (NVENC cq25 theo mặc định; [`FinalPolicy::X264`] ép x264).
 pub async fn pick_final_encoder(
     hub_url: &str,
     ttl_sec: u64,
@@ -94,80 +102,77 @@ pub async fn pick_final_encoder(
 ) -> EncoderPick {
     match policy {
         FinalPolicy::X264 => EncoderPick::cpu("ép x264 cho bản cuối"),
+        FinalPolicy::NvencDefault if !nvenc_available => EncoderPick::cpu("không có NVENC"),
         FinalPolicy::NvencDefault => {
-            pick_nvenc_or_x264(hub_url, ttl_sec, nvenc_available, FINAL_HOLDER, FINAL_CQ).await
+            let outcome = acquire(hub_url, ttl_sec, FINAL_HOLDER).await;
+            decide(true, outcome, FINAL_CQ)
         }
     }
-}
-
-/// Dò NVENC bằng `ffmpeg_bin` rồi chọn encoder xem trước.
-pub async fn pick_preview_encoder_probed(
-    hub_url: &str,
-    ttl_sec: u64,
-    ffmpeg_bin: &str,
-    probe_timeout_ms: u64,
-) -> EncoderPick {
-    let available = probe_nvenc(ffmpeg_bin, probe_timeout_ms).await;
-    pick_preview_encoder(hub_url, ttl_sec, available).await
-}
-
-/// Dò NVENC bằng `ffmpeg_bin` rồi chọn encoder bản cuối.
-pub async fn pick_final_encoder_probed(
-    hub_url: &str,
-    ttl_sec: u64,
-    ffmpeg_bin: &str,
-    probe_timeout_ms: u64,
-    policy: FinalPolicy,
-) -> EncoderPick {
-    let available = probe_nvenc(ffmpeg_bin, probe_timeout_ms).await;
-    pick_final_encoder(hub_url, ttl_sec, available, policy).await
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    #[tokio::test]
-    async fn no_nvenc_picks_x264_without_touching_hub() {
-        // Hub không được gọi khi không có NVENC: địa chỉ không tồn tại vẫn phải cho x264.
-        let pick = pick_preview_encoder("http://127.0.0.1:1", 30, false).await;
+    fn lease() -> LeaseOutcome {
+        LeaseOutcome::Granted(GpuLeaseGuard::new("http://127.0.0.1:1", "lease-test"))
+    }
+
+    #[test]
+    fn preview_with_lease_picks_nvenc_cq19_and_cuda_decode() {
+        let pick = decide(true, lease(), PREVIEW_CQ);
+        assert_eq!(pick.encoder, VideoEncoder::NvencHq { cq: 19 });
+        assert!(pick.cuda_decode);
+        assert!(pick.lease.is_some());
+    }
+
+    #[test]
+    fn final_with_lease_picks_nvenc_cq25_and_cuda_decode() {
+        let pick = decide(true, lease(), FINAL_CQ);
+        assert_eq!(pick.encoder, VideoEncoder::NvencHq { cq: 25 });
+        assert!(pick.cuda_decode);
+        assert!(pick.lease.is_some());
+    }
+
+    #[test]
+    fn without_nvenc_falls_back_to_x264_and_drops_the_lease() {
+        let pick = decide(false, lease(), FINAL_CQ);
         assert_eq!(pick.encoder, VideoEncoder::X264);
         assert!(!pick.cuda_decode);
         assert!(pick.lease.is_none());
     }
 
-    #[tokio::test]
-    async fn offline_hub_falls_back_to_x264_even_when_nvenc_exists() {
-        let pick = pick_preview_encoder("http://127.0.0.1:1", 30, true).await;
-        assert_eq!(pick.encoder, VideoEncoder::X264);
-        assert!(pick.lease.is_none());
+    #[test]
+    fn hub_offline_busy_or_error_fall_back_to_x264() {
+        for outcome in [
+            LeaseOutcome::HubOffline,
+            LeaseOutcome::Busy,
+            LeaseOutcome::ClientError("connection reset".to_owned()),
+        ] {
+            let pick = decide(true, outcome, PREVIEW_CQ);
+            assert_eq!(pick.encoder, VideoEncoder::X264);
+            assert!(pick.lease.is_none());
+        }
     }
 
     #[tokio::test]
-    async fn missing_ffmpeg_probe_falls_back_to_x264() {
-        let pick = pick_preview_encoder_probed(
-            "http://127.0.0.1:1",
-            30,
-            "izumi-no-such-ffmpeg-binary",
-            2_000,
-        )
-        .await;
-        assert_eq!(pick.encoder, VideoEncoder::X264);
-        assert!(pick.lease.is_none());
-    }
-
-    #[tokio::test]
-    async fn final_default_is_nvenc_cq25_only_when_a_lease_is_granted() {
-        // Không có GPU: bản cuối rơi về x264 mà không chạm hub.
-        let no_gpu =
+    async fn no_nvenc_gives_x264_without_asking_the_hub() {
+        let preview = pick_preview_encoder("http://127.0.0.1:1", 30, false).await;
+        assert_eq!(preview.encoder, VideoEncoder::X264);
+        let final_pick =
             pick_final_encoder("http://127.0.0.1:1", 30, false, FinalPolicy::NvencDefault).await;
-        assert_eq!(no_gpu.encoder, VideoEncoder::X264);
-        assert!(no_gpu.lease.is_none());
-        // Có GPU nhưng hub offline (không có lease): vẫn x264.
-        let offline =
+        assert_eq!(final_pick.encoder, VideoEncoder::X264);
+        assert!(final_pick.lease.is_none());
+    }
+
+    #[tokio::test]
+    async fn offline_hub_gives_x264_for_both_stages() {
+        let preview = pick_preview_encoder("http://127.0.0.1:1", 30, true).await;
+        assert_eq!(preview.encoder, VideoEncoder::X264);
+        let final_pick =
             pick_final_encoder("http://127.0.0.1:1", 30, true, FinalPolicy::NvencDefault).await;
-        assert_eq!(offline.encoder, VideoEncoder::X264);
-        assert!(offline.lease.is_none());
+        assert_eq!(final_pick.encoder, VideoEncoder::X264);
+        assert!(final_pick.lease.is_none());
     }
 
     #[tokio::test]

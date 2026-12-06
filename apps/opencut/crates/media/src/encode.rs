@@ -1,7 +1,7 @@
 use std::path::Path;
 
 use ffmpeg_next::{
-    ChannelLayout, Packet, Rational, codec, encoder, format, frame,
+    ChannelLayout, Dictionary, Packet, Rational, codec, encoder, format, frame,
     software::scaling,
     threading,
     util::format::sample::{Sample, Type as SampleType},
@@ -21,6 +21,11 @@ pub enum VideoCodec {
     H264,
     /// MPEG-4 Part 2: always available in the LGPL build, but browsers do not play it.
     Mpeg4,
+    /// NVIDIA NVENC H.264, preset p6, constant quality `cq` (preview 19, final 25 — Mục 5.5).
+    /// Falls back to the `Auto` list when NVENC cannot open (no GPU, driver refusal, no encoder).
+    NvencHq { cq: u8 },
+    /// libx264 CRF 18, preset medium: the software H.264 of GPL builds. Errors when absent, like `H264`.
+    X264,
 }
 
 #[derive(Clone, Debug)]
@@ -101,7 +106,10 @@ impl VideoWriter {
         };
 
         output.write_header()?;
-        let video_time_base = output.stream(video_stream).expect("just added").time_base();
+        let video_time_base = output
+            .stream(video_stream)
+            .ok_or(Error::MissingStream("video"))?
+            .time_base();
 
         let scaler = scaling::Context::get(
             format::Pixel::RGBA,
@@ -130,7 +138,7 @@ impl VideoWriter {
             track.time_base = writer
                 .output
                 .stream(track.stream)
-                .expect("just added")
+                .ok_or(Error::MissingStream("audio"))?
                 .time_base();
         }
         Ok(writer)
@@ -211,9 +219,28 @@ impl VideoWriter {
     }
 }
 
-/// Opens the first candidate encoder that starts. A hardware H.264 encoder
-/// (Media Foundation) comes before OpenH264, so a machine whose GPU refuses
-/// the session still gets software H.264.
+/// One encoder to try, with the options it needs beyond the shared settings.
+struct Candidate {
+    codec: ffmpeg_next::Codec,
+    /// Encoder-private options (`-preset`, `-cq`, `-crf`, …).
+    options: Vec<(&'static str, String)>,
+    /// `Some(0)` puts the encoder in constant-quality mode (`-b:v 0`); `None` keeps the requested rate.
+    bit_rate: Option<usize>,
+}
+
+/// NVENC HQ options for constant quality `cq`: the approved preset (p6, vbr, spatial and temporal AQ).
+pub fn nvenc_options(cq: u8) -> Vec<(&'static str, String)> {
+    vec![
+        ("preset", "p6".to_owned()),
+        ("rc", "vbr".to_owned()),
+        ("cq", cq.to_string()),
+        ("spatial-aq", "1".to_owned()),
+        ("temporal-aq", "1".to_owned()),
+    ]
+}
+
+/// Opens the first candidate encoder that starts. Hardware encoders come first, so a machine
+/// whose GPU refuses the session still gets software H.264 or MPEG-4.
 fn open_video_encoder(
     video: &VideoSettings,
     time_base: Rational,
@@ -222,14 +249,16 @@ fn open_video_encoder(
     let candidates = find_video_codecs(video.codec)?;
     let threads = std::thread::available_parallelism().map_or(1, |n| n.get());
     let mut last_error = None;
-    for codec in candidates {
-        let mut context = codec::Context::new_with_codec(codec).encoder().video()?;
+    for candidate in candidates {
+        let mut context = codec::Context::new_with_codec(candidate.codec)
+            .encoder()
+            .video()?;
         context.set_width(video.width);
         context.set_height(video.height);
         context.set_format(format::Pixel::YUV420P);
         context.set_time_base(time_base);
         context.set_frame_rate(Some(Rational::new(video.fps as i32, 1)));
-        context.set_bit_rate(video.bit_rate);
+        context.set_bit_rate(candidate.bit_rate.unwrap_or(video.bit_rate));
         context.set_gop(video.fps * 2);
         // Software encoders split each frame into slices, one per thread;
         // encoders without slice threading ignore the count.
@@ -240,14 +269,20 @@ fn open_video_encoder(
         if global_header {
             context.set_flags(codec::Flags::GLOBAL_HEADER);
         }
-        match context.open_as(codec) {
+        let mut options = Dictionary::new();
+        for (key, value) in &candidate.options {
+            options.set(key, value);
+        }
+        let codec = candidate.codec;
+        match context.open_as_with(codec, options) {
             Ok(opened) => return Ok((codec, opened)),
             Err(error) => last_error = Some(error),
         }
     }
-    Err(last_error
-        .expect("find_video_codecs returns at least one codec")
-        .into())
+    match last_error {
+        Some(error) => Err(error.into()),
+        None => Err(Error::NoEncoder("h264 or mpeg4")),
+    }
 }
 
 /// Whether the pinned FFmpeg build has the hardware H.264 encoder `h264_mf` (Windows MediaFoundation).
@@ -256,37 +291,70 @@ pub fn hardware_h264_available() -> bool {
     crate::init().is_ok() && encoder::find_by_name("h264_mf").is_some()
 }
 
+/// Whether this FFmpeg build has the encoder `name` (for example `h264_nvenc` or `libx264`).
+pub fn has_encoder(name: &str) -> bool {
+    crate::init().is_ok() && encoder::find_by_name(name).is_some()
+}
+
 /// Encoders to try for `choice`, in order.
-fn find_video_codecs(choice: VideoCodec) -> Result<Vec<ffmpeg_next::Codec>> {
+fn find_video_codecs(choice: VideoCodec) -> Result<Vec<Candidate>> {
     // Cisco's OpenH264 is the software H.264 encoder: with the user's switch
     // off, Auto falls back to MPEG-4 and asking for H.264 outright is an error.
     let h264_allowed = crate::h264_enabled();
-    if choice == VideoCodec::H264 && !h264_allowed {
+    if matches!(choice, VideoCodec::H264 | VideoCodec::X264) && !h264_allowed {
         return Err(Error::H264Disabled);
     }
-    let hardware = || encoder::find_by_name("h264_mf");
+    let plain = |codec: Option<ffmpeg_next::Codec>| {
+        codec.map(|codec| Candidate {
+            codec,
+            options: Vec::new(),
+            bit_rate: None,
+        })
+    };
+    let hardware = || plain(encoder::find_by_name("h264_mf"));
     let openh264 =
-        || encoder::find_by_name("libopenh264").or_else(|| encoder::find(codec::Id::H264));
-    let mpeg4 = || encoder::find(codec::Id::MPEG4);
+        || plain(encoder::find_by_name("libopenh264").or_else(|| encoder::find(codec::Id::H264)));
+    let mpeg4 = || plain(encoder::find(codec::Id::MPEG4));
     let h264 = || {
         [hardware(), openh264()]
             .into_iter()
             .flatten()
             .collect::<Vec<_>>()
     };
-    let found: Vec<_> = match choice {
-        VideoCodec::Auto if h264_allowed => {
-            let mut list = h264();
-            list.extend(mpeg4());
-            list
-        }
-        VideoCodec::Auto => mpeg4().into_iter().collect(),
+    let auto = || {
+        let mut list = if h264_allowed { h264() } else { Vec::new() };
+        list.extend(mpeg4());
+        list
+    };
+    let found: Vec<Candidate> = match choice {
+        VideoCodec::Auto => auto(),
         VideoCodec::H264 => h264(),
         VideoCodec::Mpeg4 => mpeg4().into_iter().collect(),
+        VideoCodec::NvencHq { cq } => {
+            // With the H.264 switch off, NVENC is not tried either: the list is the Auto list.
+            let nvenc = h264_allowed
+                .then(|| encoder::find_by_name("h264_nvenc"))
+                .flatten()
+                .map(|codec| Candidate {
+                    codec,
+                    options: nvenc_options(cq),
+                    bit_rate: Some(0),
+                });
+            nvenc.into_iter().chain(auto()).collect()
+        }
+        VideoCodec::X264 => encoder::find_by_name("libx264")
+            .map(|codec| Candidate {
+                codec,
+                options: vec![("crf", "18".to_owned()), ("preset", "medium".to_owned())],
+                bit_rate: Some(0),
+            })
+            .into_iter()
+            .collect(),
     };
     if found.is_empty() {
         return Err(Error::NoEncoder(match choice {
             VideoCodec::H264 => "h264 (this FFmpeg build has no H.264 encoder: it needs OpenH264)",
+            VideoCodec::X264 => "libx264 (this FFmpeg build is LGPL: x264 needs a GPL build)",
             _ => "mpeg4",
         }));
     }

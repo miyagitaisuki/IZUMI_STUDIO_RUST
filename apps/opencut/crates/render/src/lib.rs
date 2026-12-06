@@ -12,9 +12,9 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
 use opencut_media::{
-    AudioSettings, Frame, PixelFormat, VideoCodec, VideoDecoder, VideoSettings, VideoWriter,
-    decode_audio,
+    AudioSettings, Frame, PixelFormat, VideoDecoder, VideoSettings, VideoWriter, decode_audio,
 };
+pub use opencut_media::{VideoCodec, h264_enabled, has_encoder};
 use opencut_project::{
     Fit, Project, Visual, VisualKind, parse_color, resolve, write_srt, write_vtt,
 };
@@ -194,6 +194,11 @@ pub fn render(
         source,
     })?;
     let video_codec = writer.codec_name().to_owned();
+    if matches!(options.codec, VideoCodec::NvencHq { .. }) && video_codec != "h264_nvenc" {
+        warnings.push(format!(
+            "NVENC was requested but this run encoded with {video_codec}: no NVIDIA encoder opened (no GPU, or the build lacks h264_nvenc)"
+        ));
+    }
     if video_codec == "mpeg4" {
         warnings.push(
             "encoded as MPEG-4 Part 2 because this FFmpeg has no H.264 encoder: it plays in VLC, not in browsers or Moodle"
