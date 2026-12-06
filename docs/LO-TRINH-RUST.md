@@ -281,7 +281,7 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 | 5 | 5.1 (gộp workspace Rust: `apps/opencut/apps/cli` và `crates/{media,project,render}` vào `Cargo.toml` gốc, một `Cargo.lock`, một config FFmpeg ở gốc, `target/` ở gốc, `opencut-*` trong `check_rust_arch.py`) | Đang làm (Draft PR) | `f247f06` | Edition 2024 khai báo riêng 4 crate OpenCut; izumi giữ 2021; resolver 3; toolchain 1.98.1 (`.prototools` đồng bộ). Job Windows loại `opencut-media/render/cli` vì cần FFmpeg; job Linux `opencut-rust` build FFmpeg đúng bản ghim từ mã nguồn (prebuilt trên release trả 404). Chưa chạy được job Linux trên máy này. |
 | 5 | 5.2 (render trong tiến trình qua `opencut-render`, feature `native-render`; `scenes` vẫn Python) | Đang làm (Draft PR) | `78a01bf` | Golden `plan.*.json` không đổi. Python không bỏ qua render theo tên file: chỉ nhận `IZUMI_NATIVE_RENDERED_MP4` do Rust đặt. Checklist: tắt llama-server/Ollama trước khi render (máy 16 GB). Nghiệm thu byte `project.json`/sidecar và ±1 frame: chưa chạy trên bài thật. |
 | 5 | 5.3 (scene_cache sang Rust: băm, plan, kho clip; PR 1 + PR 2) | Xong (merged PR 1 `8689a3b`, PR 2 `bcf8f77`) | `8689a3b`, `bcf8f77` | Golden khớp `scene_cache.py`; tỷ lệ render lại 1 cảnh: 1.41%–12.99% (≤ 30%). PR 2 (nối vào luồng thật) đang làm: xem mục dưới. |
-| 5 | 5.4 (song song có kiểm soát: Remotion tối đa 2 cảnh, RAM đang dùng từ 12 GB hạ về 1 cảnh, cờ `--scene-concurrency`; GPU = lease hub 1) | Đang làm (Draft PR) | | Pool + test đơn vị; đo wall time gộp sau 5.4 (tắt llama-server/Ollama, imeji_v2) |
+| 5 | 5.4 (song song có kiểm soát: Remotion tối đa 2 cảnh, RAM đang dùng từ 12 GB hạ về 1 cảnh, cờ `--scene-concurrency`; GPU = lease hub 1) | Xong (merged PR #61 `4c04f56`; benchmark: 1,29×, xem báo cáo 5.4) | `0fcdce3`, `4c04f56` | Pool 2 cảnh: 280,1 s → 216,6 s (−22,7%); warm cache 1,7 s (19/19 hit); peak RAM đang dùng 10,76 GB (tuần tự) / 11,37 GB (song song); 0 lần backpressure; `--verify` pass |
 | 5 | 5.5–5.6 | Chưa bắt đầu | | |
 | 6–8 | | Chưa bắt đầu | | |
 
@@ -386,3 +386,32 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 **Kiểm chứng (lệnh thật):** `python -m unittest discover -p "test_*.py"` trong `workspace/gemini-drive-pack`: 11 test OK; `python -m unittest tools/test_architecture.py`: OK; `python tools/sync_agent_rules.py --check`: khớp. Không chạy lại `build_pack.ps1` trong worktree vì nó sinh lại `assets.md` từ kho media trên máy; các file được chép thủ công theo đúng dòng `CopyTo`.
 **Chưa xong / lệch:** (1) `upload_pack.ps1 -Update` chưa chạy (chờ PR xanh và merge). (2) `izumi build` vẫn chạy song song; lối vào chính thức là `4_build.py` tới khi thầy duyệt Q4 (ghi trong `video-pipeline.md`).
 **Bước tiếp theo:** 1. ⚠️ Thầy duyệt PR 4.6 PR 2 và merge. 2. Sau merge: chạy `build_pack.ps1` trên máy để sinh lại `assets.md`, rồi `upload_pack.ps1 -Update`. 3. ⚠️ Nagi soạn 5 bài thật bằng `visuals.toml`.
+
+## Báo cáo tiến độ — 2026-12-06 — Claude Code (5.4 benchmark wall time)
+**Chặng / mục:** Chặng 5 · 5.4 (đã merge PR #61 `4c04f56`), đo trên `main` `49b8943`; bài `biz-mail-ch4-2` (19 cảnh, 8695 frame).
+**Đã xong:** 3 lượt đo, bảng dưới lấy từ `summary.json` của từng lượt.
+
+| Lượt | Cấu hình | Wall time | Cache hit/miss | Peak RAM đang dùng | `--verify` |
+|---|---|---|---|---|---|
+| 1. Cold, tuần tự | xóa cache, `--scene-concurrency 1` | 280,1 s | 0 / 19 | 10,76 GB | pass |
+| 2. Cold, pool mặc định | xóa cache, không cờ | 216,6 s | 0 / 19 | 11,37 GB | pass |
+| 3. Warm | giữ cache Lượt 2, không sửa file | 1,7 s | 19 / 0 | 8,69 GB | pass |
+
+- Speedup Lượt 2 so với Lượt 1: **1,29×** (nhanh hơn 22,7%).
+- Lượt 2 log `song song 2 cảnh (default)` cho cả 19 cảnh; **0 lần backpressure** (peak 11,37 GB, chưa đạt ngưỡng 12 GB).
+- Lượt 3: 19/19 cache hit, 0 cảnh render lại.
+
+**Ghi chú minh bạch:**
+1. **Ảnh thay thế:** `imeji-images/img_1a215882833ce46594d.png` không có trên đĩa (thiếu trong nguồn). Bản thử nghiệm dùng ảnh `img_1a2127fb834523e0a7a.png` thay vào. Cảnh đó không đúng nội dung bài gốc; ba lượt dùng cùng ảnh nên so sánh nội bộ hợp lệ, nhưng số tuyệt đối không phải bản production.
+2. **Cách đo RAM:** lấy mẫu mỗi giây `Win32_OperatingSystem` (tổng − `FreePhysicalMemory`), lấy đỉnh. Đây là RAM hệ thống đang dùng, không phải riêng tiến trình; Windows không tính bộ nhớ đệm standby, nên số có thể cao hơn thực tế một chút.
+3. **Khoảng đo wall time:** từ lúc gọi `izumi scene-plan` đến khi `--verify` xong (gồm plan + render + verify). Máy đo: Windows 11, 16 GB RAM, đã tắt llama-server/Ollama và imeji_v2; `izumi` build release từ `49b8943`.
+
+**Chưa xong / lệch:** (1) Backpressure chỉ được kiểm bằng unit test, chưa có lần nào kích hoạt khi render thật. (2) Chưa đo thử trường hợp RAM đạt 12 GB để xem hành vi hạ về 1 khi render thật.
+**Bước tiếp theo:** 1. ⚠️ Thầy duyệt phương án 5.5 (dưới). 2. ⚠️ Thầy quyết định có cần ép thử backpressure (ví dụ chạy thêm app ngốn RAM) để kiểm chứng nhánh hạ về 1 cảnh.
+
+## Đề xuất 5.5 — Bộ mã hoá (chờ thầy duyệt, chưa code)
+- **Tiền đề:** `tools/bench_encoders.py` không có trong repo (đã kiểm tra). Phải tạo hoặc xác nhận nguồn số đo trước khi chọn bộ mã hoá.
+- **Phạm vi đề xuất:** đo NVENC, x264, OpenH264 trên bài `biz-mail-ch4-2`: thời gian, kích thước, PSNR/VMAF so với bản x264.
+- **Mặc định đề xuất:** preview/bản nháp dùng NVENC nếu máy có GPU NVIDIA và chất lượng đạt; bản cuối dùng x264.
+- **Ràng buộc:** NVENC xin lease GPU của hub như các bước GPU khác (1 holder), không chạy song song với Blender/imeji; không thêm pipeline mới (quy tắc 11), chỉ đổi lựa chọn encoder trong `izumi-media`.
+- **Câu hỏi thầy:** (a) máy có GPU NVIDIA để đo NVENC không; (b) ngưỡng chất lượng bản cuối (PSNR/VMAF tối thiểu) để chọn encoder.
