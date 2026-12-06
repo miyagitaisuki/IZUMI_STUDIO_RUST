@@ -64,7 +64,7 @@ import { renderMedia, renderStill, selectComposition } from "@remotion/renderer"
 import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { cpus } from "node:os";
+import { cpus, freemem, totalmem } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 
 import { align, karaoke, type Heard } from "../src/lesson/karaoke.ts";
@@ -73,6 +73,7 @@ import { practiceTiming } from "../src/lesson/practice.ts";
 import { buildPrompt } from "../src/lesson/prompt.ts";
 import { parseScript } from "../src/lesson/script.ts";
 import { validate } from "../src/lesson/validate.ts";
+import { runScenePool, sceneLimit } from "../src/lesson/scene-pool.ts";
 import { bodyRange, roundMs, totalFramesOf } from "../src/lesson/timeline.ts";
 export { bodyRange };
 import type { Cue, LessonProps, VisualsFile } from "../src/lesson/types.ts";
@@ -98,6 +99,15 @@ function option(name: string): string | undefined {
 
 function hasFlag(name: string): boolean {
   return process.argv.includes(name);
+}
+
+/** `--scene-concurrency N` (mục 5.4): số cảnh song song cố định, bỏ qua kiểm RAM. Không có thì undefined. */
+function parseSceneOverride(): number | undefined {
+  const raw = option("--scene-concurrency");
+  if (raw === undefined) return undefined;
+  const value = Number(raw);
+  sceneLimit({ override: value, totalBytes: 0, freeBytes: 0 }); // ném lỗi sớm nếu không hợp lệ
+  return value;
 }
 
 function readJson<T>(path: string): T {
@@ -603,11 +613,24 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
 
     if (pending.length > 0) {
       const { serveUrl, composition, browserExecutable } = await openComposition(props);
-      for (const seg of pending) {
+      // Mục 5.4: tối đa 2 cảnh song song; RAM trống dưới 12 GB thì về 1; `--scene-concurrency N` ghi đè.
+      const sceneOverride = parseSceneOverride();
+      let activeLimit = 1;
+      let lastReason = "";
+      const currentLimit = (): number => {
+        const next = sceneLimit({ override: sceneOverride, totalBytes: totalmem(), freeBytes: freemem() });
+        if (next.reason !== lastReason) {
+          lastReason = next.reason;
+          process.stderr.write(`[scene-pool] song song ${next.limit} cảnh (${next.reason})\n`);
+        }
+        activeLimit = next.limit;
+        return next.limit;
+      };
+      await runScenePool(pending, currentLimit, async (seg) => {
         const tmpOut = `${seg.clip_path}.${process.pid}.tmp.mp4`;
         const t0 = Date.now();
         process.stderr.write(
-          `[scene-cache] rendering scene ${seg.scene_index + 1}/${plan.scenes.length} (${seg.template}, frames ${seg.start_frame}-${seg.end_frame}, hash ${seg.scene_hash.slice(0, 10)})\n`,
+          `[scene-cache] rendering scene ${seg.scene_index + 1}/${plan.scenes.length} (${seg.template}, frames ${seg.start_frame}-${seg.end_frame}, hash ${seg.scene_hash.slice(0, 10)}, song song ${activeLimit})\n`,
         );
         await renderMedia({
           composition,
@@ -619,7 +642,7 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
           inputProps: props,
           browserExecutable,
           chromiumOptions,
-          concurrency,
+          concurrency: Math.max(1, Math.floor(concurrency / activeLimit)),
           timeoutInMilliseconds,
           muted: true,
           logLevel: "error",
@@ -638,7 +661,7 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
           bg_id: seg.bg_id,
           render_ms: Date.now() - t0,
         });
-      }
+      });
     }
 
     concatClipsLossless(
