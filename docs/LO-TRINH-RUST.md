@@ -282,7 +282,7 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 | 5 | 5.2 (render trong tiến trình qua `opencut-render`, feature `native-render`; `scenes` vẫn Python) | Đang làm (Draft PR) | `78a01bf` | Golden `plan.*.json` không đổi. Python không bỏ qua render theo tên file: chỉ nhận `IZUMI_NATIVE_RENDERED_MP4` do Rust đặt. Checklist: tắt llama-server/Ollama trước khi render (máy 16 GB). Nghiệm thu byte `project.json`/sidecar và ±1 frame: chưa chạy trên bài thật. |
 | 5 | 5.3 (scene_cache sang Rust: băm, plan, kho clip; PR 1 + PR 2) | Xong (merged PR 1 `8689a3b`, PR 2 `bcf8f77`) | `8689a3b`, `bcf8f77` | Golden khớp `scene_cache.py`; tỷ lệ render lại 1 cảnh: 1.41%–12.99% (≤ 30%). PR 2 (nối vào luồng thật) đang làm: xem mục dưới. |
 | 5 | 5.4 (song song có kiểm soát: Remotion tối đa 2 cảnh, RAM đang dùng từ 12 GB hạ về 1 cảnh, cờ `--scene-concurrency`; GPU = lease hub 1) | Xong (merged PR #61 `4c04f56`; benchmark: 1,29×, xem báo cáo 5.4) | `0fcdce3`, `4c04f56` | Pool 2 cảnh: 280,1 s → 216,6 s (−22,7%); warm cache 1,7 s (19/19 hit); peak RAM đang dùng 10,76 GB (tuần tự) / 11,37 GB (song song); 0 lần backpressure; `--verify` pass |
-| 5 | 5.5 (bộ mã hoá: NVENC HQ cho preview, x264 cho bản cuối) | Đang làm (PR 1: benchmark + module chọn encoder; PR 2: nối opencut-media) | | Số đo: `docs/LO-TRINH-RUST.md` báo cáo 5.5 |
+| 5 | 5.5 (bộ mã hoá: NVENC HQ cq19 cho preview, NVENC HQ cq25 cho bản cuối, x264 khi không có GPU/lease) | Đang làm (PR 1 Draft #64: benchmark + module chọn encoder; PR 2: nối opencut-media) | | Số đo: `docs/LO-TRINH-RUST.md` báo cáo 5.5 |
 | 5 | 5.6 | Chưa bắt đầu | | |
 | 6–8 | | Chưa bắt đầu | | |
 
@@ -441,7 +441,8 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
   - libopenh264 chưa đo: build LGPL 8.1.3 (`OPENCUT_FFMPEG` cũ) có libopenh264 nhưng không có libx264, nên không thể so với tham chiếu x264 trong cùng lần chạy.
   - Môi trường: `OPENCUT_FFMPEG` trên máy trỏ tới build LGPL 8.1.3 không có libx264. Benchmark dùng Gyan 9.0.2. `media:setup` không tải được (404 từ release repo cá nhân); build FFmpeg 8.1.3 cục bộ được dùng qua `FFMPEG_DIR` chỉ cho lệnh cargo.
 - **Chưa xong / lệch:** nối NVENC vào `opencut-media` (PR 2); libopenh264 chưa đo; `bun install` để chạy `izumi-gate` trong worktree.
+- **Quyết định đã chốt (thầy duyệt, 2026-12-06):** bản cuối mặc định NVENC HQ p6 cq25 + cuda decode; preview NVENC HQ cq19 + cuda decode. Không có NVIDIA GPU, ffmpeg thiếu `h264_nvenc`, hoặc không lấy được GPU lease: rơi về x264 crf18 medium. `FinalPolicy::X264` ép x264.
 - **Bước tiếp theo:**
-  1. ⚠️ Thầy duyệt mặc định bản cuối: giữ x264 (hiện tại) hay chuyển sang NVENC cq25 (đạt ngưỡng, nhỏ hơn x264 gần 6%).
-  2. Mở PR 2: `VideoCodec::NvencHq` trong `opencut-media`, gọi từ `izumi-pipeline` sau khi có lease.
-  3. Chạy `bun install` ở gốc repo để test `izumi-gate` đầy đủ.
+  1. Thầy duyệt merge PR #64 sau khi CI xanh (head SHA báo trong PR).
+  2. Mở PR 2: `VideoCodec::NvencHq` trong `opencut-media` (native-render), gọi từ `izumi-pipeline` sau khi có lease.
+  3. Chạy `bun install` ở gốc repo để test `izumi-gate` đầy đủ trong worktree.

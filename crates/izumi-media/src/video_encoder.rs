@@ -1,60 +1,70 @@
 //! Chọn bộ mã hoá H.264 cho video (Mục 5.5).
 //!
 //! Quy tắc đã chốt (thầy duyệt, RTX 5060 Ti 16 GB):
-//! - Bản xem trước (preview): NVENC HQ `h264_nvenc -preset p6 -rc vbr -cq 19 -b:v 0 -spatial-aq 1 -temporal-aq 1`,
-//!   khi có NVIDIA GPU và giữ được GPU lease của hub.
-//! - Bản cuối (final): x264 (`libx264 -preset medium -crf 18`, khớp `ENC` của [`crate::brand`]),
-//!   trừ khi NVENC HQ đạt VMAF ≥ 93 và PSNR ≥ 40 dB so với x264 (ngưỡng đo bằng
-//!   `apps/opencut/scripts/bench_encoders.py`). Hiện mặc định x264 cho bản cuối.
-//! - Không có NVIDIA GPU, ffmpeg thiếu `h264_nvenc`, hoặc không xin được lease: rơi về x264 (CPU).
+//! - Bản xem trước (preview): NVENC HQ p6 cq19 (`PREVIEW_CQ`) + cuda decode, khi có NVIDIA GPU và giữ được GPU lease.
+//! - Bản cuối (final): NVENC HQ p6 cq25 (`FINAL_CQ`) + cuda decode, cùng điều kiện. Đo biz-mail-ch4-2:
+//!   VMAF 97.11, PSNR 46.77 dB so với x264 crf18 (đạt VMAF ≥ 93 và PSNR ≥ 40), dung lượng 96.5 MB so với 102.1 MB.
+//!   Chọn tường minh x264 (`crate::video_encoder::VideoEncoder::X264`) vẫn được.
+//! - Không có NVIDIA GPU, ffmpeg thiếu `h264_nvenc`, hoặc không xin được lease: rơi về x264 crf18 medium (CPU).
 //!
 //! Module này chỉ tạo đối số và dò khả năng; việc giữ lease nằm ở `izumi-pipeline`.
 //! Dò chỉ dùng `ffmpeg -encoders` và `nvidia-smi -L`; không chạy thử mã hoá.
 
 use crate::run_cmd;
 
-/// Đối số mã hoá NVENC HQ cho bản xem trước (sau `-i`).
-pub const NVENC_HQ_ARGS: &[&str] = &[
-    "-c:v",
-    "h264_nvenc",
-    "-preset",
-    "p6",
-    "-rc",
-    "vbr",
-    "-cq",
-    "19",
-    "-b:v",
-    "0",
-    "-spatial-aq",
-    "1",
-    "-temporal-aq",
-    "1",
-];
+/// CQ của bản xem trước (NVENC HQ).
+pub const PREVIEW_CQ: u8 = 19;
+/// CQ của bản cuối (NVENC HQ), đã chốt sau benchmark 5.5 PR 1.
+pub const FINAL_CQ: u8 = 25;
 
 /// Đối số mã hoá x264 cho bản cuối (sau `-i`), khớp phần hình của `ENC` trong [`crate::brand`].
 pub const X264_FINAL_ARGS: &[&str] = &["-c:v", "libx264", "-preset", "medium", "-crf", "18"];
 
+/// Đối số mã hoá NVENC HQ với `cq` cho trước (sau `-i`).
+pub fn nvenc_hq_args(cq: u8) -> Vec<String> {
+    let cq = cq.to_string();
+    [
+        "-c:v",
+        "h264_nvenc",
+        "-preset",
+        "p6",
+        "-rc",
+        "vbr",
+        "-cq",
+        cq.as_str(),
+        "-b:v",
+        "0",
+        "-spatial-aq",
+        "1",
+        "-temporal-aq",
+        "1",
+    ]
+    .iter()
+    .map(|s| (*s).to_string())
+    .collect()
+}
+
 /// Bộ mã hoá H.264 được chọn.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum VideoEncoder {
-    /// x264 trên CPU: bản cuối và đường dự phòng.
+    /// x264 trên CPU: đường dự phòng và lựa chọn tường minh.
     X264,
-    /// NVENC HQ trên GPU NVIDIA: bản xem trước khi có lease.
-    NvencHq,
+    /// NVENC HQ trên GPU NVIDIA với CQ `cq`.
+    NvencHq { cq: u8 },
 }
 
 impl VideoEncoder {
     pub fn name(self) -> &'static str {
         match self {
             VideoEncoder::X264 => "libx264",
-            VideoEncoder::NvencHq => "h264_nvenc",
+            VideoEncoder::NvencHq { .. } => "h264_nvenc",
         }
     }
 
     /// Đối số đặt trước `-i` (giải mã). `-hwaccel cuda` chỉ áp dụng cho NVENC và khi `cuda_decode` bật.
     pub fn input_args(self, cuda_decode: bool) -> Vec<String> {
         match self {
-            VideoEncoder::NvencHq if cuda_decode => {
+            VideoEncoder::NvencHq { .. } if cuda_decode => {
                 vec!["-hwaccel".to_string(), "cuda".to_string()]
             }
             _ => Vec::new(),
@@ -63,14 +73,12 @@ impl VideoEncoder {
 
     /// Đối số mã hoá hình (sau `-i`), kèm `-pix_fmt yuv420p` như bản Python.
     pub fn output_args(self) -> Vec<String> {
-        let base = match self {
-            VideoEncoder::X264 => X264_FINAL_ARGS,
-            VideoEncoder::NvencHq => NVENC_HQ_ARGS,
+        let mut args = match self {
+            VideoEncoder::X264 => X264_FINAL_ARGS.iter().map(|s| (*s).to_string()).collect(),
+            VideoEncoder::NvencHq { cq } => nvenc_hq_args(cq),
         };
-        base.iter()
-            .map(|s| (*s).to_string())
-            .chain(["-pix_fmt".to_string(), "yuv420p".to_string()])
-            .collect()
+        args.extend(["-pix_fmt".to_string(), "yuv420p".to_string()]);
+        args
     }
 }
 
@@ -106,9 +114,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn nvenc_args_match_the_approved_preset() {
-        let args = VideoEncoder::NvencHq.output_args();
-        let joined = args.join(" ");
+    fn preview_args_match_the_approved_preset() {
+        let joined = VideoEncoder::NvencHq { cq: PREVIEW_CQ }
+            .output_args()
+            .join(" ");
         assert!(joined.starts_with(
             "-c:v h264_nvenc -preset p6 -rc vbr -cq 19 -b:v 0 -spatial-aq 1 -temporal-aq 1"
         ));
@@ -116,7 +125,16 @@ mod tests {
     }
 
     #[test]
-    fn x264_final_matches_brand_video_params() {
+    fn final_nvenc_uses_cq25() {
+        let joined = VideoEncoder::NvencHq { cq: FINAL_CQ }
+            .output_args()
+            .join(" ");
+        assert!(joined.contains("-cq 25"));
+        assert!(!joined.contains("-cq 19"));
+    }
+
+    #[test]
+    fn x264_matches_brand_video_params() {
         let args = VideoEncoder::X264.output_args();
         assert_eq!(
             args,
@@ -126,11 +144,12 @@ mod tests {
 
     #[test]
     fn cuda_decode_only_for_nvenc() {
+        let nvenc = VideoEncoder::NvencHq { cq: FINAL_CQ };
         assert_eq!(
-            VideoEncoder::NvencHq.input_args(true),
+            nvenc.input_args(true),
             vec!["-hwaccel".to_string(), "cuda".to_string()]
         );
-        assert!(VideoEncoder::NvencHq.input_args(false).is_empty());
+        assert!(nvenc.input_args(false).is_empty());
         assert!(VideoEncoder::X264.input_args(true).is_empty());
     }
 
