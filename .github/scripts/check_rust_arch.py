@@ -31,7 +31,8 @@ ALLOWED_INTERNAL_DEPS: dict[str, set[str]] = {
     "izumi-vislib": set(),
     "izumi-hub": {"izumi-db"},
     "izumi-mcp": {"izumi-db", "izumi-gate", "izumi-hub", "izumi-media"},
-    "izumi-pipeline": {"izumi-db", "izumi-gate", "izumi-hub", "izumi-media", "izumi-sync", "izumi-vislib"},
+    # opencut-render chỉ là phụ thuộc tùy chọn (feature native-render, Mục 5.2).
+    "izumi-pipeline": {"izumi-db", "izumi-gate", "izumi-hub", "izumi-media", "izumi-sync", "izumi-vislib", "opencut-render"},
     "izumi-cli": {
         "izumi-db",
         "izumi-gate",

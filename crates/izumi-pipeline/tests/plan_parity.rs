@@ -117,6 +117,26 @@ fn assert_matches_golden(golden_file: &str, stage: BuildStage, expected_steps: u
         diffs.is_empty(),
         "Rust plan diverged from Python golden {golden_file}:\n{diffs:#?}"
     );
+    // Mục 5.2: bước render (chỉ có ở plan Full) mang NativeStep::OpencutRender; golden bỏ qua trường native.
+    if stage == BuildStage::Preview {
+        let _ = fs::remove_dir_all(&tmp);
+        return;
+    }
+    let render = actual_raw
+        .steps
+        .iter()
+        .find(|step| step.label == "render")
+        .expect("render step");
+    match &render.native {
+        Some(izumi_pipeline::plan::NativeStep::OpencutRender { project, output }) => {
+            assert!(
+                project.ends_with("try-n2-96-99.project.json"),
+                "{project:?}"
+            );
+            assert!(output.ends_with("try-n2-96-99.mp4"), "{output:?}");
+        }
+        other => panic!("render step must carry OpencutRender, got {other:?}"),
+    }
     let _ = fs::remove_dir_all(&tmp);
 }
 

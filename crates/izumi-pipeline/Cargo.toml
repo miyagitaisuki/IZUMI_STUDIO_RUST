@@ -5,7 +5,12 @@ edition.workspace = true
 license.workspace = true
 publish = false
 
+# Mục 5.2: dựng mp4 bằng opencut-render trong tiến trình. Tắt mặc định để Windows CI không cần FFMPEG_DIR.
+[features]
+native-render = ["dep:opencut-render"]
+
 [dependencies]
+opencut-render = { workspace = true, optional = true }
 izumi-db = { path = "../izumi-db" }
 izumi-gate = { path = "../izumi-gate" }
 izumi-vislib = { path = "../izumi-vislib" }

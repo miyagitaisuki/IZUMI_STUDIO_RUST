@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use anyhow::{Context, Result, bail};
 use opencut_media::VideoCodec;
 use opencut_project::{Canvas, Project, TexttsImport, import_textts};
-use opencut_render::{RenderOptions, RenderReport, render};
+use opencut_render::{RenderOptions, RenderReport, render_project_file};
 use rmcp::schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
@@ -161,7 +161,6 @@ pub(crate) fn render_project(
     choices: RenderChoices,
     progress: impl FnMut(f64),
 ) -> Result<RenderReport> {
-    let loaded = Project::load(project)?;
     let output = output
         .map(Path::to_owned)
         .unwrap_or_else(|| default_output(project));
@@ -174,24 +173,15 @@ pub(crate) fn render_project(
         fonts: choices.fonts,
         ..RenderOptions::default()
     };
-    Ok(render(
-        &loaded,
-        &parent(project),
-        &output,
+    Ok(render_project_file(
+        project,
+        Some(&output),
         &options,
         progress,
     )?)
 }
 
-/// `bai10.project.json` → `bai10.mp4`; `lesson.json` → `lesson.mp4`.
-pub(crate) fn default_output(project: &Path) -> PathBuf {
-    let stem = project
-        .file_stem()
-        .map(|s| s.to_string_lossy().into_owned())
-        .unwrap_or_default();
-    let name = stem.strip_suffix(".project").unwrap_or(&stem);
-    project.with_file_name(format!("{name}.mp4"))
-}
+pub(crate) use opencut_render::default_output;
 
 /// A clip's path as the project should hold it, its length, and whether it has sound.
 fn clip(path: &Path, project_dir: &Path) -> Result<(PathBuf, f64, bool)> {

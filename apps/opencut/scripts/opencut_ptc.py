@@ -1103,11 +1103,17 @@ def stage_render(args: argparse.Namespace, out: Path, name: str, state: dict, st
     video = None
     if args.render or stage == "render":
         video = out / f"{name}.mp4"
-        cmd = [opencut, "render", str(project), "-o", str(video)]
-        # --karaoke draws the subtitles itself; burning them in again would double them.
-        if args.burn_subtitles and not (args.visuals and args.karaoke):
-            cmd.append("--burn-subtitles")
-        run(cmd)
+        native = os.environ.get("IZUMI_NATIVE_RENDERED_MP4")
+        if native:
+            # Rust (opencut-render) vừa dựng đúng file này ngay trước bước này (Mục 5.2): chỉ chạy tiếp qc/Short/manifest.
+            if Path(native).resolve() != video.resolve() or not video.is_file():
+                raise PtcError(f"IZUMI_NATIVE_RENDERED_MP4={native} không khớp video {video}")
+        else:
+            cmd = [opencut, "render", str(project), "-o", str(video)]
+            # --karaoke draws the subtitles itself; burning them in again would double them.
+            if args.burn_subtitles and not (args.visuals and args.karaoke):
+                cmd.append("--burn-subtitles")
+            run(cmd)
 
     if args.short:
         # The Short beside the main video: a grammar point with its practice question, vertical, under 60 s.
