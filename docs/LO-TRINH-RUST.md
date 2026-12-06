@@ -280,7 +280,8 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 | — | Skill Remotion cho vai Coder (ngoài lộ trình Rust) | Đang làm (Draft PR) | `a4e4a0c` | Đồng bộ skill Remotion 4.0.548, thêm `remotion-coder.md`, con trỏ trong `video-pipeline.md`, `build_pack.ps1` và gói Drive. Chờ CI xanh và merge rồi mới `upload_pack.ps1 -Update`. |
 | 5 | 5.1 (gộp workspace Rust: `apps/opencut/apps/cli` và `crates/{media,project,render}` vào `Cargo.toml` gốc, một `Cargo.lock`, một config FFmpeg ở gốc, `target/` ở gốc, `opencut-*` trong `check_rust_arch.py`) | Đang làm (Draft PR) | `f247f06` | Edition 2024 khai báo riêng 4 crate OpenCut; izumi giữ 2021; resolver 3; toolchain 1.98.1 (`.prototools` đồng bộ). Job Windows loại `opencut-media/render/cli` vì cần FFmpeg; job Linux `opencut-rust` build FFmpeg đúng bản ghim từ mã nguồn (prebuilt trên release trả 404). Chưa chạy được job Linux trên máy này. |
 | 5 | 5.2 (render trong tiến trình qua `opencut-render`, feature `native-render`; `scenes` vẫn Python) | Đang làm (Draft PR) | `78a01bf` | Golden `plan.*.json` không đổi. Python không bỏ qua render theo tên file: chỉ nhận `IZUMI_NATIVE_RENDERED_MP4` do Rust đặt. Checklist: tắt llama-server/Ollama trước khi render (máy 16 GB). Nghiệm thu byte `project.json`/sidecar và ±1 frame: chưa chạy trên bài thật. |
-| 5 | 5.3–5.6 | Chưa bắt đầu | | |
+| 5 | 5.3 (scene_cache sang Rust: băm, plan, kho clip; PR 1) | Đang làm (Draft PR) | `ab70afe` | Golden khớp `scene_cache.py`; tỷ lệ render lại 1 cảnh: 1.41%–12.99% (≤ 30%). Còn: wall time máy thật (tắt llama-server/Ollama), nối vào `ptc`/`lesson.ts`, TS vẫn dùng `v1` cho đến khi nối. |
+| 5 | 5.4–5.6 | Chưa bắt đầu | | |
 | 6–8 | | Chưa bắt đầu | | |
 
 ## Báo cáo tiến độ — 2026-12-05 — Claude Code
