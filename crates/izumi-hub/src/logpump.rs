@@ -251,6 +251,9 @@ pub async fn run_logpump(config: &LogpumpConfig, command: &[String]) -> Result<i
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
 
+    // Không để child mồ côi nếu future bị drop. Xử lý signal (SIGTERM/SIGINT) do supervisor đảm nhiệm ở Chặng 6.3.
+    cmd.kill_on_drop(true);
+
     if let Some(cwd) = config.cwd.as_deref() {
         cmd.current_dir(cwd);
     }
