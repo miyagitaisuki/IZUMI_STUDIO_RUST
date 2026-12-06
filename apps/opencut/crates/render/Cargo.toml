@@ -2,7 +2,7 @@
 name = "opencut-render"
 description = "Renders an OpenCut project.json to a video file, with subtitle and marker sidecars"
 version.workspace = true
-edition.workspace = true
+edition = "2024"
 license.workspace = true
 
 [dependencies]

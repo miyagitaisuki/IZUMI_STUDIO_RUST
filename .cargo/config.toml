@@ -1,0 +1,5 @@
+# ffmpeg-sys-next links against the pinned FFmpeg that
+# `moon run media:setup` puts in apps/opencut/.cache/media/ (`current` is the host's build).
+# Đặt ở gốc repo (Chặng 5 · 5.1) để cargo ở gốc workspace cũng thấy; đường dẫn tương đối theo gốc repo.
+[env]
+FFMPEG_DIR = { value = "apps/opencut/.cache/media/current", relative = true }

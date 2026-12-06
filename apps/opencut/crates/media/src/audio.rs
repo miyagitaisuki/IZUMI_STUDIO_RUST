@@ -126,9 +126,6 @@ fn push_packed(frame: &frame::Audio, channels: u16, out: &mut Vec<f32>) {
         return;
     }
     let bytes = &frame.data(0)[..count * 4];
-    out.extend(
-        bytes
-            .chunks_exact(4)
-            .map(|b| f32::from_ne_bytes([b[0], b[1], b[2], b[3]])),
-    );
+    let (chunks, _) = bytes.as_chunks::<4>();
+    out.extend(chunks.iter().map(|b| f32::from_ne_bytes(*b)));
 }

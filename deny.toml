@@ -33,6 +33,12 @@ allow = [
     "OpenSSL",
     "CDLA-Permissive-2.0",
 ]
+# Chặng 5 · 5.1: hai crate binding FFmpeg của OpenCut khai báo WTFPL trong Cargo.toml.
+# Chỉ cho đúng hai crate này, không mở WTFPL cho cả workspace.
+exceptions = [
+    { allow = ["WTFPL"], crate = "ffmpeg-next" },
+    { allow = ["WTFPL"], crate = "ffmpeg-sys-next" },
+]
 
 [bans]
 multiple-versions = "warn"

@@ -310,7 +310,9 @@ fn mix_audio(project: &Project, base: &Path, seconds: f64) -> Result<Option<Vec<
         let at = (clip.start * f64::from(SAMPLE_RATE)) as usize;
         for (i, frame) in buffer
             .samples
-            .chunks_exact(2)
+            .as_chunks::<2>()
+            .0
+            .iter()
             .skip(skip)
             .take(take)
             .enumerate()
@@ -543,7 +545,7 @@ fn place(source: (u32, u32), canvas: (u32, u32), fit: Fit) -> (u32, u32, i64, i6
 }
 
 fn fill(data: &mut [u8], [r, g, b]: [u8; 3]) {
-    for pixel in data.chunks_exact_mut(4) {
+    for pixel in data.as_chunks_mut::<4>().0 {
         pixel.copy_from_slice(&[r, g, b, 255]);
     }
 }
@@ -569,8 +571,10 @@ fn blit_with(target: &mut Frame, source: &Frame, x: i64, y: i64, opacity: u32) {
         let source_row =
             &source.data[((sy * sw + (x0 - x)) * 4) as usize..((sy * sw + (x1 - x)) * 4) as usize];
         for (t, s) in target_row
-            .chunks_exact_mut(4)
-            .zip(source_row.chunks_exact(4))
+            .as_chunks_mut::<4>()
+            .0
+            .iter_mut()
+            .zip(source_row.as_chunks::<4>().0)
         {
             let alpha = (u32::from(s[3]) * opacity + 127) / 255;
             if alpha == 255 {

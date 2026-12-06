@@ -46,12 +46,14 @@ jobs:
       - name: "[1/8] Check rustfmt"
         run: cargo fmt --all -- --check
 
+      # Ba crate OpenCut cần FFmpeg đã build (ffmpeg-sys-next) nên không chạy ở job Windows này;
+      # chúng chạy ở job opencut-rust (Linux) bên dưới. opencut-project thuần serde, vẫn chạy ở đây.
       - name: "[2/8] Clippy workspace (all targets, -D warnings)"
-        run: cargo clippy --workspace --all-targets -- -D warnings
+        run: cargo clippy --workspace --exclude opencut-media --exclude opencut-render --exclude opencut-cli --all-targets -- -D warnings
 
       - name: "[3/8] Strict unwrap/panic/todo/unimplemented guardrail on production code (lib & bins)"
         run: >
-          cargo clippy --workspace --lib --bins --
+          cargo clippy --workspace --exclude opencut-media --exclude opencut-render --exclude opencut-cli --lib --bins --
           -D warnings
           -D clippy::unwrap_used
           -D clippy::panic
@@ -71,12 +73,12 @@ jobs:
           python .github/scripts/check_rust_arch.py
 
       - name: "[6/8] Run workspace tests"
-        run: cargo test --workspace
+        run: cargo test --workspace --exclude opencut-media --exclude opencut-render --exclude opencut-cli
 
       - name: "[7/8] Build documentation (RUSTDOCFLAGS=-D warnings)"
         env:
           RUSTDOCFLAGS: -D warnings
-        run: cargo doc --workspace --no-deps
+        run: cargo doc --workspace --exclude opencut-media --exclude opencut-render --exclude opencut-cli --no-deps
 
       - name: "[8/8] Verify ts-rs TypeScript bindings contract"
         shell: pwsh
@@ -134,6 +136,60 @@ jobs:
 
       - name: Test Tauri app
         run: cargo test --manifest-path apps/izumi-ui/src-tauri/Cargo.toml
+
+  opencut-rust:
+    name: OpenCut Rust (media, project, render, cli) on Linux with pinned FFmpeg
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Rust toolchain (pinned 1.98.1)
+        uses: dtolnay/rust-toolchain@1.98.1
+        with:
+          components: clippy
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      # FFmpeg được build đúng bản ghim (ffmpeg.json) từ mã nguồn: bản prebuilt trên release
+      # chưa dùng được, và Windows chỉ cross-compile từ Linux nên job Linux là chỗ build.
+      - name: Install FFmpeg build tools
+        run: sudo apt-get update -q && sudo apt-get install -y -q nasm pkg-config
+
+      - name: Cache pinned FFmpeg build
+        uses: actions/cache@v4
+        with:
+          path: apps/opencut/.cache/media
+          key: ffmpeg-${{ hashFiles('apps/opencut/crates/media/setup/ffmpeg.json', 'apps/opencut/crates/media/setup/setup.ts') }}
+
+      - name: Build pinned FFmpeg from source
+        run: bun run apps/opencut/crates/media/setup/setup.ts --from-source
+
+      - name: "[opencut 1/4] Clippy (all targets, -D warnings)"
+        run: cargo clippy -p opencut-media -p opencut-project -p opencut-render -p opencut-cli --all-targets -- -D warnings
+
+      - name: "[opencut 2/4] Strict unwrap/panic guardrail (lib & bins)"
+        run: >
+          cargo clippy -p opencut-media -p opencut-project -p opencut-render -p opencut-cli --lib --bins --
+          -D warnings
+          -D clippy::unwrap_used
+          -D clippy::panic
+          -D clippy::todo
+          -D clippy::unimplemented
+
+      - name: "[opencut 3/4] Tests"
+        run: cargo test -p opencut-media -p opencut-project -p opencut-render -p opencut-cli
+
+      - name: "[opencut 4/4] Docs (RUSTDOCFLAGS=-D warnings)"
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc -p opencut-media -p opencut-project -p opencut-render -p opencut-cli --no-deps
 
   cargo-deny:
     name: Cargo Deny (licenses, bans, sources, advisories)

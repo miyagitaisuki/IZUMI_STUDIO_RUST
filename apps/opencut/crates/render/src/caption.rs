@@ -386,7 +386,7 @@ mod tests {
             frame.height
         );
         // Some white text and some yellow translation got drawn.
-        let px: Vec<&[u8]> = frame.data.chunks_exact(4).collect();
+        let px: Vec<&[u8; 4]> = frame.data.as_chunks::<4>().0.iter().collect();
         assert!(px.iter().any(|p| p[0] > 240 && p[1] > 240 && p[2] > 240));
         assert!(px.iter().any(|p| p[0] > 240 && p[1] > 200 && p[2] < 160));
     }

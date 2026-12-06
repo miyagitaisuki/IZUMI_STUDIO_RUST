@@ -73,6 +73,39 @@ class TestCheckRustArch(unittest.TestCase):
         violations = cra.check_architecture(meta)
         self.assertTrue(any("CYCLE_DETECTED" in v for v in violations))
 
+    def test_opencut_crates_are_registered_and_may_depend_on_each_other(self) -> None:
+        meta = _make_metadata(
+            {
+                "opencut-media": [],
+                "opencut-project": [],
+                "opencut-render": [("opencut-media", None), ("opencut-project", None)],
+                "opencut-cli": [
+                    ("opencut-media", None),
+                    ("opencut-project", None),
+                    ("opencut-render", None),
+                ],
+            }
+        )
+        self.assertEqual(cra.check_architecture(meta), [])
+
+    def test_opencut_crate_depending_on_izumi_is_blocked(self) -> None:
+        meta = _make_metadata(
+            {
+                "opencut-media": [("izumi-db", None)],
+                "izumi-db": [],
+            }
+        )
+        violations = cra.check_architecture(meta)
+        self.assertEqual(len(violations), 1)
+        self.assertIn("LAYER_VIOLATION", violations[0])
+        self.assertIn("opencut-media", violations[0])
+
+    def test_unregistered_crate_is_flagged(self) -> None:
+        meta = _make_metadata({"opencut-new": []})
+        violations = cra.check_architecture(meta)
+        self.assertEqual(len(violations), 1)
+        self.assertIn("UNREGISTERED_CRATE", violations[0])
+
     def test_cli_entry_with_json_file(self) -> None:
         meta = _make_metadata({"izumi-gate": [], "izumi-db": []})
         with tempfile.TemporaryDirectory() as tmp:

@@ -9,13 +9,9 @@ tasks:
     inputs:
       - 'src/**/*'
       - 'Cargo.toml'
-      - '/Cargo.toml'
-      - '/Cargo.lock'
 
   test:
     command: 'cargo test -p opencut-project'
     inputs:
       - 'src/**/*'
       - 'Cargo.toml'
-      - '/Cargo.toml'
-      - '/Cargo.lock'

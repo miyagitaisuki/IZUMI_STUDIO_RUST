@@ -51,10 +51,16 @@ pub fn report() -> Report {
 
     let libs = ffmpeg_libs();
     if !libs.present {
-        issues.push(format!("pinned FFmpeg libraries not found in {}: run `moon run media:setup`", libs.dir));
+        issues.push(format!(
+            "pinned FFmpeg libraries not found in {}: run `moon run media:setup`",
+            libs.dir
+        ));
     }
 
-    let pinned_avcodec = libs.libraries.iter().find_map(|name| avcodec_major_from_file(name));
+    let pinned_avcodec = libs
+        .libraries
+        .iter()
+        .find_map(|name| avcodec_major_from_file(name));
     let ffmpeg = resolve("ffmpeg", "OPENCUT_FFMPEG").map(|p| tool(&p, &["-version"]));
     let ffprobe = resolve("ffprobe", "OPENCUT_FFPROBE").map(|p| tool(&p, &["-version"]));
     let node = resolve("node", "OPENCUT_NODE").map(|p| tool(&p, &["--version"]));
@@ -71,25 +77,32 @@ pub fn report() -> Report {
         Some(found) => {
             // `ffmpeg -version` lists "libavcodec 62.x.x": the binary must match the pinned libraries' major.
             let binary = found.version_full.as_deref().and_then(libavcodec_major);
-            if let (Some(pinned), Some(binary)) = (pinned_avcodec.as_deref(), binary.as_deref()) {
-                if pinned != binary {
-                    warnings.push(format!(
-                        "ffmpeg binary has libavcodec {binary}, but the pinned libraries are libavcodec {pinned}: textts and lesson.ts use the binary, the render uses the pinned libraries; use a matching FFmpeg"
-                    ));
-                }
+            if let (Some(pinned), Some(binary)) = (pinned_avcodec.as_deref(), binary.as_deref())
+                && pinned != binary
+            {
+                warnings.push(format!(
+                    "ffmpeg binary has libavcodec {binary}, but the pinned libraries are libavcodec {pinned}: textts and lesson.ts use the binary, the render uses the pinned libraries; use a matching FFmpeg"
+                ));
             }
         }
     }
     if ffprobe.is_none() {
-        warnings.push("no ffprobe binary: `lesson words` may fail; set OPENCUT_FFPROBE or put it on PATH".into());
+        warnings.push(
+            "no ffprobe binary: `lesson words` may fail; set OPENCUT_FFPROBE or put it on PATH"
+                .into(),
+        );
     }
     if node.is_none() {
         issues.push("no node: `lesson.ts` (intro, lesson build, words) needs Node 22+ on PATH or OPENCUT_NODE".into());
     }
 
     // Unified NLP/QC Python resolution: OPENCUT_NLP_PYTHON -> OPENCUT_TAGGER_PYTHON -> <repo>/.venv -> PATH python.
-    let nlp_override_set = std::env::var_os("OPENCUT_NLP_PYTHON").filter(|v| !v.is_empty()).is_some()
-        || std::env::var_os("OPENCUT_TAGGER_PYTHON").filter(|v| !v.is_empty()).is_some();
+    let nlp_override_set = std::env::var_os("OPENCUT_NLP_PYTHON")
+        .filter(|v| !v.is_empty())
+        .is_some()
+        || std::env::var_os("OPENCUT_TAGGER_PYTHON")
+            .filter(|v| !v.is_empty())
+            .is_some();
     match resolve_nlp_python() {
         None if nlp_override_set => issues.push("OPENCUT_NLP_PYTHON / OPENCUT_TAGGER_PYTHON is set but is not a file".into()),
         None => issues.push("no python found for NLP/QC: run `uv sync --python 3.12 --extra nlp` or put python on PATH".into()),
@@ -125,7 +138,9 @@ pub fn report() -> Report {
         Err(url) => issues.push(format!("TEXTTS_URL must be http://host:port, got {url}")),
         Ok(addr) => {
             if TcpStream::connect_timeout(&addr, Duration::from_secs(1)).is_err() {
-                issues.push(format!("textts is not reachable at {addr}: start textts or set TEXTTS_URL"));
+                issues.push(format!(
+                    "textts is not reachable at {addr}: start textts or set TEXTTS_URL"
+                ));
             }
         }
     }
@@ -136,11 +151,14 @@ pub fn report() -> Report {
     }
     if h264 {
         // Ask the FFmpeg binary which H.264 encoder it has: a library file name does not show that.
-        let has_encoder = ffmpeg.as_ref().map_or(false, |f| {
+        let has_encoder = ffmpeg.as_ref().is_some_and(|f| {
             Command::new(&f.path)
                 .args(["-hide_banner", "-encoders"])
                 .output()
-                .map(|out| String::from_utf8_lossy(&out.stdout).contains("libopenh264") || String::from_utf8_lossy(&out.stdout).contains("libx264"))
+                .map(|out| {
+                    String::from_utf8_lossy(&out.stdout).contains("libopenh264")
+                        || String::from_utf8_lossy(&out.stdout).contains("libx264")
+                })
                 .unwrap_or(false)
         });
         if !has_encoder {
@@ -152,7 +170,9 @@ pub fn report() -> Report {
 
     Report {
         opencut: Tool {
-            path: std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_default(),
+            path: std::env::current_exe()
+                .map(|p| p.display().to_string())
+                .unwrap_or_default(),
             version: Some(env!("CARGO_PKG_VERSION").into()),
             version_full: None,
         },
@@ -174,13 +194,21 @@ fn ffmpeg_libs() -> FfmpegLibs {
             entries
                 .flatten()
                 .map(|e| e.file_name().to_string_lossy().into_owned())
-                .filter(|name| name.ends_with(".dll") || name.contains(".so") || name.ends_with(".dylib"))
+                .filter(|name| {
+                    name.ends_with(".dll") || name.contains(".so") || name.ends_with(".dylib")
+                })
                 .collect()
         })
         .unwrap_or_default();
     libraries.sort();
-    let present = libraries.iter().any(|name| avcodec_major_from_file(name).is_some());
-    FfmpegLibs { dir: bin.display().to_string(), present, libraries }
+    let present = libraries
+        .iter()
+        .any(|name| avcodec_major_from_file(name).is_some());
+    FfmpegLibs {
+        dir: bin.display().to_string(),
+        present,
+        libraries,
+    }
 }
 
 /// `TEXTTS_URL` (default http://127.0.0.1:8000) as a socket address.
@@ -194,7 +222,10 @@ fn textts_addr() -> Result<SocketAddr, String> {
 
 /// `http://host:port[/...]` as a socket address. Err carries the input when it is not that form.
 fn parse_http_addr(url: &str) -> Result<SocketAddr, String> {
-    let rest = url.trim_end_matches('/').strip_prefix("http://").ok_or_else(|| url.to_string())?;
+    let rest = url
+        .trim_end_matches('/')
+        .strip_prefix("http://")
+        .ok_or_else(|| url.to_string())?;
     let host_port = rest.split('/').next().unwrap_or_default();
     host_port
         .to_socket_addrs()
@@ -208,7 +239,11 @@ fn parse_http_addr(url: &str) -> Result<SocketAddr, String> {
 fn check_public_junctions(issues: &mut Vec<String>) {
     let repo = std::env::var_os("OPENCUT_REPO")
         .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..").join(".."));
+        .unwrap_or_else(|| {
+            PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+                .join("..")
+                .join("..")
+        });
     let public_dir = repo.join("apps/intro/public");
     if !public_dir.is_dir() {
         return;
@@ -256,8 +291,16 @@ fn resolve_nlp_python() -> Option<PathBuf> {
     }
     let repo = std::env::var_os("OPENCUT_REPO")
         .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..").join(".."));
-    let venv_rel = if cfg!(windows) { ".venv/Scripts/python.exe" } else { ".venv/bin/python" };
+        .unwrap_or_else(|| {
+            PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+                .join("..")
+                .join("..")
+        });
+    let venv_rel = if cfg!(windows) {
+        ".venv/Scripts/python.exe"
+    } else {
+        ".venv/bin/python"
+    };
     let venv_py = repo.join(venv_rel);
     if venv_py.is_file() {
         return Some(venv_py);
@@ -271,7 +314,11 @@ fn resolve(name: &str, override_var: &str) -> Option<PathBuf> {
         let path = PathBuf::from(path);
         return path.is_file().then_some(path);
     }
-    let exe = if cfg!(windows) { format!("{name}.exe") } else { name.to_string() };
+    let exe = if cfg!(windows) {
+        format!("{name}.exe")
+    } else {
+        name.to_string()
+    };
     if let Some(path) = std::env::var_os("PATH") {
         for dir in std::env::split_paths(&path) {
             let candidate = dir.join(&exe);
@@ -281,8 +328,11 @@ fn resolve(name: &str, override_var: &str) -> Option<PathBuf> {
         }
     }
     if name == "ffmpeg" && cfg!(windows) {
-        let bundled = std::env::var_os("LOCALAPPDATA")
-            .map(|dir| PathBuf::from(dir).join("Programs/textts-gui/resources/ffmpeg").join(&exe));
+        let bundled = std::env::var_os("LOCALAPPDATA").map(|dir| {
+            PathBuf::from(dir)
+                .join("Programs/textts-gui/resources/ffmpeg")
+                .join(&exe)
+        });
         return bundled.filter(|p| p.is_file());
     }
     None
@@ -298,12 +348,19 @@ fn tool(path: &Path, args: &[&str]) -> Tool {
         .as_deref()
         .and_then(|t| t.lines().next().map(|l| l.trim().to_string()))
         .filter(|l| !l.is_empty());
-    Tool { path: path.display().to_string(), version, version_full: text }
+    Tool {
+        path: path.display().to_string(),
+        version,
+        version_full: text,
+    }
 }
 
 /// The libavcodec major from a library file name: `avcodec-62.dll` (Windows), `libavcodec.so.62` (Linux).
 fn avcodec_major_from_file(name: &str) -> Option<String> {
-    if let Some(rest) = name.strip_prefix("avcodec-").and_then(|r| r.strip_suffix(".dll")) {
+    if let Some(rest) = name
+        .strip_prefix("avcodec-")
+        .and_then(|r| r.strip_suffix(".dll"))
+    {
         return Some(rest.to_string());
     }
     name.strip_prefix("libavcodec.so.")

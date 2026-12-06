@@ -6,7 +6,7 @@ server so AI agents can inspect and look at video.
 
 ```sh
 moon run media:setup                 # once: the pinned FFmpeg build
-cargo build -p opencut-cli --release # target/release/opencut
+cargo build -p opencut-cli --release # target/release/opencut (ở gốc repo)
 ```
 
 ## Commands
@@ -74,7 +74,7 @@ time past the end) come back as tool errors the agent can read.
 Claude Code:
 
 ```sh
-claude mcp add opencut -- /absolute/path/to/target/release/opencut mcp
+claude mcp add opencut -- /absolute/path/to/repo-root/target/release/opencut mcp
 ```
 
 Other clients (`mcpServers` JSON):
@@ -82,11 +82,11 @@ Other clients (`mcpServers` JSON):
 ```json
 {
   "mcpServers": {
-    "opencut": { "command": "/absolute/path/to/target/release/opencut", "args": ["mcp"] }
+    "opencut": { "command": "/absolute/path/to/repo-root/target/release/opencut", "args": ["mcp"] }
   }
 }
 ```
 
 The binary finds FFmpeg through an rpath baked in at build time (Linux,
-macOS), so it runs straight from `target/`. On Windows, put the DLLs from
+macOS), so it runs straight from `target/` at the repo root. On Windows, put the DLLs from
 `.cache/media/current/bin` next to it or on `PATH`.

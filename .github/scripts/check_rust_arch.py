@@ -42,6 +42,12 @@ ALLOWED_INTERNAL_DEPS: dict[str, set[str]] = {
         "izumi-sync",
         "izumi-vislib",
     },
+    # OpenCut (Chặng 5 · 5.1): media/project là lá; render dùng media + project; CLI được dùng cả ba.
+    # Không crate opencut-* nào được phụ thuộc izumi-* (tập cho phép không chứa izumi-*).
+    "opencut-media": set(),
+    "opencut-project": set(),
+    "opencut-render": {"opencut-media", "opencut-project"},
+    "opencut-cli": {"opencut-media", "opencut-project", "opencut-render"},
 }
 
 
