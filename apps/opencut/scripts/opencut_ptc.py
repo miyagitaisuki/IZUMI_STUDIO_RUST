@@ -685,46 +685,90 @@ def apply_visuals(
     if karaoke:
         extra.append("--captions")
     use_cache = scene_cache or os.environ.get("OPENCUT_SCENE_CACHE") == "1"
-    cache_store = None
+    if use_cache and karaoke:
+        # Hash phía Rust (izumi scene-plan) chưa gồm captions/karaoke: không dựng plan sai nhãn.
+        raise PtcError("karaoke và scene cache không dùng chung được (PR 2): tắt một trong hai")
+    plan_path: Path | None = None
     if use_cache:
-        import opencut_db  # noqa: PLC0415
         import scene_cache as sc_mod  # noqa: PLC0415
 
-        max_gb = float(os.environ.get("OPENCUT_SCENE_CACHE_MAX_GB", "10.0"))
+        # Mục 5.3 PR 2: `izumi scene-plan` (Rust) ghi plan trước khi dựng; lesson.ts chỉ đọc plan này.
+        name = project.name[: -len(".project.json")] if project.name.endswith(".project.json") else project.stem
+        plan_path = project.resolve().parent / f"{name}.scene-plan.json"
         resolved_cache = Path(cache_dir).resolve() if cache_dir else sc_mod.DEFAULT_CACHE_DIR
-        cache_store = sc_mod.SceneCacheStore(
-            resolved_cache,
-            max_bytes=int(max_gb * 1024 * 1024 * 1024),
-            db_path=opencut_db.DEFAULT_DB,
+        izumi_scene_plan(
+            "--visuals", str(Path(visuals).resolve()),
+            "--project", str(project.resolve()),
+            "--cache-dir", str(resolved_cache),
+            "--out", str(plan_path),
+            "--opencut-dir", str(REPO),
         )
-        cache_store.cleanup_orphan_temps()
-        extra.append("--scene-cache")
-        if cache_dir:
-            extra += ["--cache-dir", str(resolved_cache)]
+        extra += ["--scene-cache", "--scene-plan", str(plan_path), "--cache-dir", str(resolved_cache)]
 
     t0 = time.monotonic()
     done = lesson_node("build", str(Path(visuals).resolve()), str(project.resolve()), *extra)
     duration_ms = int((time.monotonic() - t0) * 1000)
     if done.returncode != 0:
         raise PtcError("lesson visuals failed:\n" + (done.stderr.strip() or done.stdout.strip()))
-    if cache_store is not None:
-        if cache_store.max_bytes:
-            cache_store.prune_lru(max_bytes=cache_store.max_bytes)
-        try:
+    if plan_path is not None:
+        # Plan không được cũ: mã nguồn đổi giữa lúc dựng thì dừng, không gắn nhãn sai.
+        izumi_scene_plan("--verify", str(plan_path))
+        plan = json.loads(plan_path.read_text(encoding="utf-8"))
+        record_scene_metrics(project.stem.replace(".project", ""), duration_ms, plan)
+        max_gb = float(os.environ.get("OPENCUT_SCENE_CACHE_MAX_GB", "10.0"))
+        if max_gb > 0:
             import opencut_db  # noqa: PLC0415
             import scene_cache as sc_mod  # noqa: PLC0415
 
-            proj_data = json.loads(project.resolve().read_text(encoding="utf-8"))
-            vis_data = json.loads(Path(visuals).resolve().read_text(encoding="utf-8"))
-            plan = cache_store.plan_render(vis_data, cues=proj_data.get("subtitles") or [])
-            sc_mod.record_render_metrics(
-                project.stem.replace(".project", ""),
-                duration_ms=duration_ms,
-                plan=plan,
+            store = sc_mod.SceneCacheStore(
+                Path(cache_dir).resolve() if cache_dir else sc_mod.DEFAULT_CACHE_DIR,
+                max_bytes=int(max_gb * 1024 * 1024 * 1024),
                 db_path=opencut_db.DEFAULT_DB,
             )
-        except Exception:  # noqa: BLE001
-            pass
+            store.prune_lru(max_bytes=store.max_bytes)
+
+
+def izumi_scene_plan(*args: str) -> dict:
+    """Chạy `izumi scene-plan ...`; lỗi thì dừng ngay (không có đường băm dự phòng)."""
+    izumi = os.environ.get("IZUMI_BIN") or shutil.which("izumi")
+    if not izumi:
+        raise PtcError("scene cache cần binary `izumi` (cargo build -p izumi-cli, hoặc đặt IZUMI_BIN)")
+    done = subprocess.run(
+        [izumi, "scene-plan", *args],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", env=tool_env(),
+    )
+    if done.returncode != 0:
+        raise PtcError("izumi scene-plan failed:\n" + (done.stderr.strip() or done.stdout.strip()))
+    lines = done.stdout.strip().splitlines()
+    return json.loads(lines[-1]) if lines else {}
+
+
+def record_scene_metrics(job_id: str, duration_ms: int, plan: dict) -> None:
+    """Ghi số đo render (`duration_ms`, `cache_hit_rate`) vào `job_steps`; lỗi không làm hỏng bài."""
+    try:
+        import opencut_db  # noqa: PLC0415
+
+        scenes = plan.get("scenes") or []
+        hits = int(plan.get("hits", 0))
+        total = len(scenes)
+        saved = sum(int(s.get("duration_frames", 0)) for s in scenes if s.get("cached"))
+        opencut_db.record_job_step(
+            job_id,
+            "render",
+            status="done",
+            duration_ms=int(duration_ms),
+            cache_hit_rate=(hits / total) if total else 0.0,
+            details={
+                "hits": hits,
+                "misses": int(plan.get("misses", total - hits)),
+                "saved_frames": saved,
+                "total_frames": int(plan.get("total_frames", 0)),
+                "aspect_ratio": plan.get("aspect_ratio", "16:9"),
+            },
+            db_path=opencut_db.DEFAULT_DB,
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"[scene_cache] metrics skipped: {exc}", file=sys.stderr)
 
 
 def _factory_track(args: argparse.Namespace, name: str, out: Path, status: str, **kwargs) -> None:

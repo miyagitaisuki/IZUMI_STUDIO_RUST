@@ -23,7 +23,8 @@
 
 import { bundleApp } from "./bundle.ts";
 import { runDomAudit } from "./dom-audit.ts";
-import { buildSceneCachePlan, concatClipsLossless, writeCacheMeta } from "./scene-cache.ts";
+import { concatClipsLossless, writeCacheMeta } from "./scene-cache.ts";
+import { loadScenePlan } from "./scene-plan.ts";
 import { layoutText } from "line_cut/core";
 import type { Ink, KanjiInk, MarkInk, WriteInk } from "line_cut/core";
 import { loadFonts, prepareKanji } from "line_cut/node";
@@ -72,6 +73,8 @@ import { practiceTiming } from "../src/lesson/practice.ts";
 import { buildPrompt } from "../src/lesson/prompt.ts";
 import { parseScript } from "../src/lesson/script.ts";
 import { validate } from "../src/lesson/validate.ts";
+import { bodyRange, roundMs, totalFramesOf } from "../src/lesson/timeline.ts";
+export { bodyRange };
 import type { Cue, LessonProps, VisualsFile } from "../src/lesson/types.ts";
 
 const root = resolve(import.meta.dirname, "..");
@@ -100,21 +103,6 @@ function hasFlag(name: string): boolean {
 function readJson<T>(path: string): T {
   // A BOM (PowerShell's Set-Content) would break JSON.parse.
   return JSON.parse(readFileSync(path, "utf8").replace(/^﻿/, "")) as T;
-}
-
-/** Where the lesson body sits on the project's clock: the voice, from its start to its end. */
-export function bodyRange(project: Project): { start: number; end: number } {
-  const cues = project.subtitles ?? [];
-  const clips = (project.audio ?? []).filter((a) => a.duration);
-  if (clips.length) {
-    // The body voice is the longest clip; intro/outro clips sit before/after it.
-    const body = clips.reduce((best, c) => ((c.duration ?? 0) > (best.duration ?? 0) ? c : best));
-    const start = body.start ?? 0;
-    const end = start + (body.duration ?? 0);
-    return { start, end };
-  }
-  if (!cues.length) throw new Error("the project has no subtitles and no audio: nothing to time the scenes by");
-  return { start: Math.min(...cues.map((c) => c.start)), end: Math.max(...cues.map((c) => c.end)) };
 }
 
 const wordsFile = (projectPath: string) => resolve(projectPath).replace(/\.project\.json$|\.json$/, "") + ".words.json";
@@ -598,27 +586,35 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
 
   const useSceneCache = hasFlag("--scene-cache") || hasFlag("--cache") || process.env.OPENCUT_SCENE_CACHE === "1";
   if (useSceneCache && props.segments.length > 0) {
-    const cacheDir = resolve(option("--cache-dir") ?? join(root, "..", "..", "cache", "scenes"));
-    const { cues } = cuesOf(projectPath);
+    // Mục 5.3 PR 2: plan do `izumi scene-plan` (Rust) là nguồn sự thật; không băm cảnh ở đây nữa.
+    const planPath = option("--scene-plan");
+    if (!planPath) {
+      throw new Error("--scene-cache cần --scene-plan <file> (sinh bởi `izumi scene-plan`)");
+    }
     const totalFrames = Math.max(1, Math.round(props.duration * FPS));
-    const plan = buildSceneCachePlan(props, cues, totalFrames, cacheDir, FPS);
+    const plan = loadScenePlan(resolve(planPath), {
+      segments: props.segments,
+      totalFrames,
+      fps: FPS,
+      aspect: props.aspect ?? "16:9",
+    });
     const reportPath = output.replace(/\.visuals\.mp4$|\.mp4$/i, "") + ".render-cache.json";
+    const pending = plan.scenes.filter((s) => !s.cached);
 
-    if (plan.misses > 0) {
+    if (pending.length > 0) {
       const { serveUrl, composition, browserExecutable } = await openComposition(props);
-      for (const seg of plan.scenes) {
-        if (seg.cached) continue;
-        const tmpOut = `${seg.clipPath}.${process.pid}.tmp.mp4`;
+      for (const seg of pending) {
+        const tmpOut = `${seg.clip_path}.${process.pid}.tmp.mp4`;
         const t0 = Date.now();
         process.stderr.write(
-          `[scene-cache] rendering scene ${seg.sceneIndex + 1}/${plan.scenes.length} (${seg.template}, frames ${seg.startFrame}-${seg.endFrame}, hash ${seg.sceneHash.slice(0, 10)})\n`,
+          `[scene-cache] rendering scene ${seg.scene_index + 1}/${plan.scenes.length} (${seg.template}, frames ${seg.start_frame}-${seg.end_frame}, hash ${seg.scene_hash.slice(0, 10)})\n`,
         );
         await renderMedia({
           composition,
           serveUrl,
           codec: "h264",
           pixelFormat: "yuv420p",
-          frameRange: [seg.startFrame, seg.endFrame],
+          frameRange: [seg.start_frame, seg.end_frame],
           outputLocation: tmpOut,
           inputProps: props,
           browserExecutable,
@@ -628,30 +624,30 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
           muted: true,
           logLevel: "error",
         });
-        renameSync(tmpOut, seg.clipPath);
-        writeCacheMeta(seg.clipPath, {
-          scene_hash: seg.sceneHash,
-          scene_index: seg.sceneIndex,
+        renameSync(tmpOut, seg.clip_path);
+        writeCacheMeta(seg.clip_path, {
+          scene_hash: seg.scene_hash,
+          scene_index: seg.scene_index,
           template: seg.template,
-          aspect_ratio: plan.aspectRatio,
+          aspect_ratio: plan.aspect_ratio,
           fps: FPS,
-          start_frame: seg.startFrame,
-          end_frame: seg.endFrame,
-          duration_frames: seg.durationFrames,
-          outfit_id: seg.outfitId,
-          bg_id: seg.bgId,
+          start_frame: seg.start_frame,
+          end_frame: seg.end_frame,
+          duration_frames: seg.duration_frames,
+          outfit_id: seg.outfit_id,
+          bg_id: seg.bg_id,
           render_ms: Date.now() - t0,
         });
       }
     }
 
     concatClipsLossless(
-      plan.scenes.map((s) => s.clipPath),
+      plan.scenes.map((s) => s.clip_path),
       output,
     );
     writeFileSync(reportPath, JSON.stringify(plan, null, 2) + "\n", "utf8");
     process.stderr.write(
-      `[scene-cache] ${plan.hits}/${plan.scenes.length} hits (${Math.round(plan.hitRate * 100)}% cached, ${plan.misses} rendered) -> ${output}\n`,
+      `[scene-cache] ${plan.hits}/${plan.scenes.length} hits (${plan.scenes.length ? Math.round((plan.hits / plan.scenes.length) * 100) : 0}% cached, ${plan.misses} rendered) -> ${output}\n`,
     );
     writeInkEventsIfAny(visualsPath, projectPath, output);
     writeSfxEventsIfAny(visualsPath, projectPath, output);
