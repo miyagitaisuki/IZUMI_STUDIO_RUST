@@ -1,3 +1,4 @@
+pub mod commands;
 pub mod contracts;
 pub mod doctor;
 pub mod error;
