@@ -15,7 +15,7 @@ const EPS: f64 = 1e-9;
 
 fn fixture(rel: &str) -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../tests/golden_lessons/fixtures/scene_plan")
+        .join("../../tests/scene_plan_fixtures")
         .join(rel)
 }
 

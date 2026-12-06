@@ -17,7 +17,7 @@ import { buildSceneCachePlan } from "./scene-cache.ts";
 
 const FPS = 30;
 const repo = resolve(import.meta.dirname, "../../../../..");
-const fixtures = join(repo, "tests/golden_lessons/fixtures/scene_plan");
+const fixtures = join(repo, "tests/scene_plan_fixtures");
 const out = join(repo, "crates/izumi-pipeline/tests/scene_plan_parity/golden.json");
 
 /** Ca: (tên, thư mục chứa visuals, tên file project). */
