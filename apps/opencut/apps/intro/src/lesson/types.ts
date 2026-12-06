@@ -57,7 +57,6 @@ export type OverlaySpec = {
   kind:
     | "dust_particles"
     | "progress_pill"
-    | "cinema_letterbox"
     | "white_flash"
     | "god_ray"
     | "luminous_ribbon"

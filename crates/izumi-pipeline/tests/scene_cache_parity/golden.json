@@ -2764,14 +2764,14 @@
           {
             "duration_frames": 75,
             "end_frame": 8624,
-            "scene_hash": "43d697280d6af4a80a85555d445480fa453fd3594536aa3c4416da2c126ea2d4",
+            "scene_hash": "30a9e93b96af73126f29025794a16456ceb7682e46d39cf9aacff6f22b1f77d1",
             "scene_index": 22,
             "start_frame": 8550
           },
           {
             "duration_frames": 600,
             "end_frame": 9224,
-            "scene_hash": "b61fe38712bea3b6607cf1b1d22d6dc748f7436c40312ac942b1a8c1f0cc66fc",
+            "scene_hash": "29e2e0d2db68993cf06add142005a9187eb5e08694c06d67ee0ee4c1705a2857",
             "scene_index": 23,
             "start_frame": 8625
           },
@@ -5013,9 +5013,6 @@
                 "who": "ふみ"
               }
             ],
-            "overlay": {
-              "kind": "cinema_letterbox"
-            },
             "sfx": [
               {
                 "kind": "pop"

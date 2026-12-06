@@ -7,7 +7,7 @@ import { mouthAt } from "../visemes";
 import { Accent } from "./Accent";
 import { CustomSceneShell } from "./CustomSceneShell";
 import { CUSTOM_SCENE_REGISTRY } from "./_custom_registry.generated";
-import { ChromaticPulse, CinemaLetterbox, EyeBlinkReveal, GodRaySpotlight, LuminousRibbon, WhiteFlashDissolve } from "../styles/genshin_vodyanitsa/effects";
+import { ChromaticPulse, EyeBlinkReveal, GodRaySpotlight, LuminousRibbon, WhiteFlashDissolve } from "../styles/genshin_vodyanitsa/effects";
 import { ImpactFlash, SpeedlinesOverlay, StripedIrisWipe } from "../styles/genshin_citlali/effects";
 import { CameraViewfinderOverlay, ShutterFlash } from "../styles/genshin_teyvat_style/effects";
 import { LineBadgeOverlay, NextStopHudOverlay } from "../styles/subway_map_3d/effects";
@@ -96,7 +96,6 @@ const SceneOverlay: React.FC<{ overlay?: OverlaySpec; isShort?: boolean }> = ({ 
       </div>
     );
   }
-  if (overlay.kind === "cinema_letterbox") return <CinemaLetterbox animated />;
   if (overlay.kind === "white_flash") return <WhiteFlashDissolve />;
   if (overlay.kind === "god_ray") return <GodRaySpotlight intensity={overlay.opacity ?? 0.28} />;
   if (overlay.kind === "luminous_ribbon") return <LuminousRibbon />;

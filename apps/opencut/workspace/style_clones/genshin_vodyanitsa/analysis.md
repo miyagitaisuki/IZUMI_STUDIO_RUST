@@ -10,8 +10,6 @@
    - *Ứng dụng cho OpenCut:* Dùng làm **Hook 0–3s** cho video tình huống/truyện chêm (Minna hoặc TRY! N2) hoặc cảnh chuyển từ quá khứ/giấc mơ sang thực tế.
 2. **Cắt khớp trục & nhảy cỡ cảnh (`Axis Match-Cut` — `25s–30s`):**
    - Từ toàn cảnh góc thấp (low-angle) cắt thẳng sang góc cao từ trên xuống (high-angle) rồi cắt tiếp sang cận cảnh bước chân (`kf_0008`), giữ nguyên hướng di chuyển của nhân vật.
-3. **Khung điện ảnh (`Cinema Letterbox 2.39:1`):**
-   - Dải đen trên/dưới (~12% mỗi cạnh) giúp tập trung ánh nhìn vào trung tâm và tạo cảm giác trailer cao cấp.
 
 ## 2. Hệ thống Màu sắc & Ánh sáng 3 Chặng
 - **Chặng 1 — Ice Memory (`#E6F0F8`):** Tông trắng-xanh băng dịu, bloom sáng nhẹ ở vùng highlights.
@@ -20,9 +18,9 @@
 
 ## 3. Công cụ tái sử dụng đã tích hợp
 - **Remotion (`apps/opencut/apps/intro/src/styles/genshin_vodyanitsa/`):**
-  - `EyeBlinkReveal`, `WhiteFlashDissolve`, `CinemaLetterbox`, `GodRaySpotlight`, `LuminousRibbon`, `ChromaticPulse`.
+  - `EyeBlinkReveal`, `WhiteFlashDissolve`, `GodRaySpotlight`, `LuminousRibbon`, `ChromaticPulse`.
   - 4 template cảnh: `CinematicIntroScene`, `NoirRimScene`, `TealClimaxScene`, `CinematicOutroScene`.
 - **Python + FFmpeg (`apps/opencut/scripts/cloned_styles/`):**
-  - `genshin_vodyanitsa_ffmpeg.py`: Pure stdlib gọi FFmpeg xử lý `apply_cinema_letterbox`, `apply_color_grade` (`ice_bloom` / `noir_rim` / `deep_teal`), `apply_white_flash_transition`, `apply_chromatic_aberration`, `apply_eye_blink_intro`.
+  - `genshin_vodyanitsa_ffmpeg.py`: Pure stdlib gọi FFmpeg xử lý `apply_color_grade` (`ice_bloom` / `noir_rim` / `deep_teal`), `apply_white_flash_transition`, `apply_chromatic_aberration`, `apply_eye_blink_intro`.
   - `genshin_vodyanitsa_props.py`: Sinh `inputProps.json` cho Remotion.
 - **Style Recipe:** `apps/opencut/style_recipes/genshin_vodyanitsa.yaml`.

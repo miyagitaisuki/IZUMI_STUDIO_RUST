@@ -2,43 +2,6 @@ import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { VODYANITSA_PALETTE, VODYANITSA_SPRINGS } from "./style";
 
-export const CinemaLetterbox: React.FC<{ barPct?: number; animated?: boolean }> = ({
-  barPct = 0.12,
-  animated = false,
-}) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const progress = animated
-    ? spring({ frame, fps, config: VODYANITSA_SPRINGS.ribbonSweep })
-    : 1;
-  const heightPct = `${barPct * 100 * progress}%`;
-
-  return (
-    <AbsoluteFill style={{ pointerEvents: "none", zIndex: 50 }}>
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          height: heightPct,
-          backgroundColor: "#000000",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          right: 0,
-          height: heightPct,
-          backgroundColor: "#000000",
-        }}
-      />
-    </AbsoluteFill>
-  );
-};
-
 export const EyeBlinkReveal: React.FC<{
   startFrame?: number;
   durationInFrames?: number;

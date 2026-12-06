@@ -15,7 +15,7 @@
 
 ## 3. Ý đồ từng chặng
 > Hiệu ứng dùng được là `overlay` và `accent` (danh mục ở mục 8 của `build/brief.md`). Gợi ý theo phong cách:
-> - **Điện ảnh:** `cinema_letterbox`, `white_flash`, `god_ray`, `luminous_ribbon` (`style_recipes/genshin_vodyanitsa.yaml`).
+> - **Điện ảnh:** `white_flash`, `god_ray`, `luminous_ribbon` (`style_recipes/genshin_vodyanitsa.yaml`).
 > - **Pop:** `speedlines`, `impact_flash` (`style_recipes/genshin_citlali.yaml`).
 > - **Tạp chí:** `camera_viewfinder`, `washi_paper` (`style_recipes/genshin_teyvat_style.yaml`).
 

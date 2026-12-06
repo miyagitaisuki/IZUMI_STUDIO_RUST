@@ -85,8 +85,8 @@
   },
   "minna-19.visuals.json": {
     "errors": [
-      "scenes[19] (dialogue): overlay.kind must be one of dust_particles, progress_pill, cinema_letterbox, white_flash, god_ray, luminous_ribbon, speedlines, impact_flash, camera_viewfinder, magical_transition, grid_notebook, washi_paper, next_stop_hud, line_badge, shutter_flash, eye_blink_reveal, chromatic_pulse, striped_iris_wipe",
-      "scenes[28] (vn): overlay.kind must be one of dust_particles, progress_pill, cinema_letterbox, white_flash, god_ray, luminous_ribbon, speedlines, impact_flash, camera_viewfinder, magical_transition, grid_notebook, washi_paper, next_stop_hud, line_badge, shutter_flash, eye_blink_reveal, chromatic_pulse, striped_iris_wipe"
+      "scenes[19] (dialogue): overlay.kind must be one of dust_particles, progress_pill, white_flash, god_ray, luminous_ribbon, speedlines, impact_flash, camera_viewfinder, magical_transition, grid_notebook, washi_paper, next_stop_hud, line_badge, shutter_flash, eye_blink_reveal, chromatic_pulse, striped_iris_wipe",
+      "scenes[28] (vn): overlay.kind must be one of dust_particles, progress_pill, white_flash, god_ray, luminous_ribbon, speedlines, impact_flash, camera_viewfinder, magical_transition, grid_notebook, washi_paper, next_stop_hud, line_badge, shutter_flash, eye_blink_reveal, chromatic_pulse, striped_iris_wipe"
     ],
     "warnings": [
       "scenes[0] (title): title should be Vietnamese (put Japanese terms in 「」): '第19課 登った！'",
@@ -132,9 +132,9 @@
   },
   "try-n2-48-52.visuals.json": {
     "errors": [
-      "scenes[1] (vn): overlay.kind must be one of dust_particles, progress_pill, cinema_letterbox, white_flash, god_ray, luminous_ribbon, speedlines, impact_flash, camera_viewfinder, magical_transition, grid_notebook, washi_paper, next_stop_hud, line_badge, shutter_flash, eye_blink_reveal, chromatic_pulse, striped_iris_wipe",
-      "scenes[11] (vn): overlay.kind must be one of dust_particles, progress_pill, cinema_letterbox, white_flash, god_ray, luminous_ribbon, speedlines, impact_flash, camera_viewfinder, magical_transition, grid_notebook, washi_paper, next_stop_hud, line_badge, shutter_flash, eye_blink_reveal, chromatic_pulse, striped_iris_wipe",
-      "scenes[29] (vn): overlay.kind must be one of dust_particles, progress_pill, cinema_letterbox, white_flash, god_ray, luminous_ribbon, speedlines, impact_flash, camera_viewfinder, magical_transition, grid_notebook, washi_paper, next_stop_hud, line_badge, shutter_flash, eye_blink_reveal, chromatic_pulse, striped_iris_wipe"
+      "scenes[1] (vn): overlay.kind must be one of dust_particles, progress_pill, white_flash, god_ray, luminous_ribbon, speedlines, impact_flash, camera_viewfinder, magical_transition, grid_notebook, washi_paper, next_stop_hud, line_badge, shutter_flash, eye_blink_reveal, chromatic_pulse, striped_iris_wipe",
+      "scenes[11] (vn): overlay.kind must be one of dust_particles, progress_pill, white_flash, god_ray, luminous_ribbon, speedlines, impact_flash, camera_viewfinder, magical_transition, grid_notebook, washi_paper, next_stop_hud, line_badge, shutter_flash, eye_blink_reveal, chromatic_pulse, striped_iris_wipe",
+      "scenes[29] (vn): overlay.kind must be one of dust_particles, progress_pill, white_flash, god_ray, luminous_ribbon, speedlines, impact_flash, camera_viewfinder, magical_transition, grid_notebook, washi_paper, next_stop_hud, line_badge, shutter_flash, eye_blink_reveal, chromatic_pulse, striped_iris_wipe"
     ],
     "warnings": [
       "scenes[23] (dialogue): more than 5 lines is crowded"

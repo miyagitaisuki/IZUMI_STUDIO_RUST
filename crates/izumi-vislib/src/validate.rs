@@ -31,10 +31,9 @@ pub const SFX_KINDS: [&str; 11] = [
     "ethereal_swell",
     "impact_flash_hit",
 ];
-pub const OVERLAY_KINDS: [&str; 18] = [
+pub const OVERLAY_KINDS: [&str; 17] = [
     "dust_particles",
     "progress_pill",
-    "cinema_letterbox",
     "white_flash",
     "god_ray",
     "luminous_ribbon",

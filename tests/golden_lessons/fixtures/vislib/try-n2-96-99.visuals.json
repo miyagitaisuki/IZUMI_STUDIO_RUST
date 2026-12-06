@@ -107,9 +107,6 @@
         "reveal": true
       },
       "accent": "badge_aha",
-      "overlay": {
-        "kind": "cinema_letterbox"
-      },
       "sfx": [
         {
           "kind": "whoosh"
@@ -675,9 +672,6 @@
         "reveal": true
       },
       "accent": "badge_heart",
-      "overlay": {
-        "kind": "cinema_letterbox"
-      },
       "sfx": [
         {
           "kind": "pop"
@@ -1546,9 +1540,6 @@
         "reveal": true
       },
       "accent": "badge_aha",
-      "overlay": {
-        "kind": "cinema_letterbox"
-      },
       "sfx": [
         {
           "kind": "pop"
