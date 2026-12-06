@@ -551,6 +551,7 @@ async function preview(visualsPath: string, projectPath: string): Promise<string
       })
     : props.segments;
   let n = 0;
+  const frames: { path: string; start: number; end: number; cues: [number, number]; template: string }[] = [];
   for (const s of segments) {
     // Late enough for everything to have popped in; before the fade-out.
     const at = option("--at"); // e.g. 0.1: shortly after each scene starts, as the video first shows it
@@ -559,7 +560,13 @@ async function preview(visualsPath: string, projectPath: string): Promise<string
     const file = join(dir, `${String(n + 1).padStart(2, "0")}-${s.scene.template}-cue${s.cues[0]}.png`);
     await renderStill({ composition, serveUrl, output: file, frame, inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds });
     console.log(`${file}  (${s.start.toFixed(2)}–${s.end.toFixed(2)} s, cues ${s.cues[0]}–${s.cues[1]})`);
+    frames.push({ path: file, start: s.start, end: s.end, cues: [s.cues[0], s.cues[1]], template: s.scene.template });
     n++;
+  }
+  // Mục 5.6: --manifest <file> (opt-in) ghi danh sách khung để Rust đọc; không có cờ thì không đổi gì.
+  const manifestPath = option("--manifest");
+  if (manifestPath) {
+    writeFileSync(resolve(manifestPath), JSON.stringify({ version: 1, frames }, null, 2) + "\n", "utf8");
   }
   return dir;
 }
