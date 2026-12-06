@@ -59,33 +59,6 @@ def fit_to_16_9(
     return output_path
 
 
-def apply_cinema_letterbox(
-    input_path: Path,
-    output_path: Path,
-    bar_pct: float = 0.12,
-) -> Path:
-    """Thêm dải đen điện ảnh 2.39:1 trên/dưới (mặc định 12% mỗi cạnh)."""
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    pct = max(0.0, min(0.25, bar_pct))
-    vf = (
-        f"drawbox=x=0:y=0:w=iw:h=ih*{pct:.4f}:color=black:t=fill,"
-        f"drawbox=x=0:y=ih*(1-{pct:.4f}):w=iw:h=ih*{pct:.4f}:color=black:t=fill,"
-        "format=yuv420p"
-    )
-    _run_ffmpeg(
-        [
-            "-i", str(input_path),
-            "-vf", vf,
-            "-c:v", "libx264",
-            "-pix_fmt", "yuv420p",
-            "-c:a", "copy",
-            str(output_path),
-        ],
-        "apply_cinema_letterbox",
-    )
-    return output_path
-
-
 def apply_color_grade(
     input_path: Path,
     output_path: Path,

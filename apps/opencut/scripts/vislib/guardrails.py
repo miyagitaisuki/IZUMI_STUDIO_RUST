@@ -17,7 +17,7 @@ SFX_KINDS = (  # mirrors apps/intro/src/lesson/validate.ts
     "anime_speed_whoosh", "ethereal_swell", "impact_flash_hit",
 )
 OVERLAY_KINDS = (  # mirrors apps/intro/src/lesson/validate.ts (mở rộng được khi thêm preset mới)
-    "dust_particles", "progress_pill", "cinema_letterbox", "white_flash", "god_ray",
+    "dust_particles", "progress_pill", "white_flash", "god_ray",
     "luminous_ribbon", "speedlines", "impact_flash", "camera_viewfinder",
     "magical_transition", "grid_notebook", "washi_paper",
     "next_stop_hud", "line_badge",

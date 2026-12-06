@@ -5,9 +5,8 @@ use std::path::Path;
 use crate::hash::strip_bom;
 
 pub const DEFAULT_OVERLAY_PRESETS: &[&str] = &[
-    // 13 baseline presets
+    // 12 baseline presets
     "camera_viewfinder",
-    "cinema_letterbox",
     "dust_particles",
     "god_ray",
     "grid_notebook",
@@ -67,10 +66,12 @@ pub fn load_overlay_presets(custom_path: Option<&Path>) -> Result<HashSet<String
 mod tests {
     use super::*;
 
+    // 16 = 12 baseline + 4 Phase 5C. Đối chiếu Python: OVERLAY_KINDS (scripts/vislib/guardrails.py)
+    // đã bỏ cinema_letterbox còn 17 mục, trừ progress_pill (không nằm trong tập mặc định gate) = 16.
     #[test]
-    fn default_presets_contains_all_17_entries() {
+    fn default_presets_contains_all_16_entries() {
         let set = default_overlay_set();
-        assert_eq!(set.len(), 17);
+        assert_eq!(set.len(), 16);
         assert!(set.contains("camera_viewfinder"));
         assert!(set.contains("striped_iris_wipe"));
         assert!(!set.contains("non_existent_overlay"));

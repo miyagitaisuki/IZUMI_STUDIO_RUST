@@ -237,10 +237,6 @@ pub const OVERLAY: &[(&str, &[(&str, PresetScalar)])] = &[
             ("opacity", PresetScalar::Num(0.35)),
         ],
     ),
-    (
-        "CINEMA_LETTERBOX",
-        &[("kind", PresetScalar::Str("cinema_letterbox"))],
-    ),
     ("WHITE_FLASH", &[("kind", PresetScalar::Str("white_flash"))]),
     (
         "GOD_RAY",

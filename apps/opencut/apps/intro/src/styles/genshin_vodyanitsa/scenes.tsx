@@ -2,7 +2,6 @@ import React from "react";
 import { AbsoluteFill, Img, Sequence, staticFile } from "remotion";
 import {
   ChromaticPulse,
-  CinemaLetterbox,
   EyeBlinkReveal,
   GodRaySpotlight,
   LuminousRibbon,
@@ -22,7 +21,6 @@ export interface VodyanitsaSceneItem {
   subtitle?: string | null;
   jpText?: string | null;
   mood?: VodyanitsaMood;
-  letterbox?: boolean;
   flashIn?: boolean;
   chromaticPulse?: boolean;
 }
@@ -131,7 +129,6 @@ export const CinematicIntroScene: React.FC<{ item: VodyanitsaSceneItem }> = ({ i
     </EyeBlinkReveal>
     <SceneTypography title={item.title} jpText={item.jpText} subtitle={item.subtitle} />
     {item.flashIn ? <WhiteFlashDissolve /> : null}
-    {item.letterbox !== false ? <CinemaLetterbox animated /> : null}
   </AbsoluteFill>
 );
 
@@ -142,7 +139,6 @@ export const NoirRimScene: React.FC<{ item: VodyanitsaSceneItem }> = ({ item }) 
     </MatchZoomCutWrapper>
     <GodRaySpotlight />
     <SceneTypography title={item.title} jpText={item.jpText} subtitle={item.subtitle} />
-    {item.letterbox !== false ? <CinemaLetterbox /> : null}
   </AbsoluteFill>
 );
 
@@ -153,7 +149,6 @@ export const TealClimaxScene: React.FC<{ item: VodyanitsaSceneItem }> = ({ item 
       <LuminousRibbon durationInFrames={item.durationInFrames} />
       <SceneTypography title={item.title} jpText={item.jpText} subtitle={item.subtitle} />
       {item.flashIn ? <WhiteFlashDissolve /> : null}
-      {item.letterbox !== false ? <CinemaLetterbox /> : null}
     </AbsoluteFill>
   );
 

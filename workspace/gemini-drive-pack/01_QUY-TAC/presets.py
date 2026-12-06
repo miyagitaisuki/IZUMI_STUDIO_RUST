@@ -99,7 +99,6 @@ class OVERLAY:
     """Preset overlay cho `L.vn(..., overlay=...)` / `L.conv(..., overlay=...)`."""
 
     DUST_PARTICLES = {"kind": "dust_particles", "opacity": 0.35}
-    CINEMA_LETTERBOX = {"kind": "cinema_letterbox"}
     WHITE_FLASH = {"kind": "white_flash"}
     GOD_RAY = {"kind": "god_ray", "opacity": 0.28}
     LUMINOUS_RIBBON = {"kind": "luminous_ribbon"}

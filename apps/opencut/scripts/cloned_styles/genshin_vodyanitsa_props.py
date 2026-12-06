@@ -32,7 +32,6 @@ def build_props(raw_items: list[dict[str, Any]], fps: int = DEFAULT_FPS) -> dict
                 "subtitle": item.get("subtitle"),
                 "jpText": item.get("jp_text"),
                 "mood": item.get("mood", "deep_teal"),
-                "letterbox": bool(item.get("letterbox", True)),
                 "flashIn": bool(item.get("flash_in", False)),
                 "chromaticPulse": bool(item.get("chromatic_pulse", False)),
             }

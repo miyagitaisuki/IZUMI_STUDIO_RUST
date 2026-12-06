@@ -63,7 +63,6 @@ L.save(scenes, check=True, strict=True)  # Tự chạy Content Guardrail trướ
 - `OVERLAY` (đấu nối sẵn tới `Lesson.tsx` / `SceneOverlay` & các hiệu ứng `styles/genshin_*`):
   - `progress_pill` (nhãn tiến độ; ghi tay `{"kind": "progress_pill", "total": n}`, cards/drills/practice tự thêm)
   - `OVERLAY.DUST_PARTICLES` (bụi phấn nhẹ)
-  - `OVERLAY.CINEMA_LETTERBOX` (dải đen điện ảnh 2.39:1 — *Vodyanitsa*)
   - `OVERLAY.WHITE_FLASH` (chớp sáng trắng chuyển cảnh — *Vodyanitsa*)
   - `OVERLAY.GOD_RAY` (tia sáng chéo nhấn lỗi/căng thẳng — *Vodyanitsa*)
   - `OVERLAY.LUMINOUS_RIBBON` (dải sóng sáng cyan-vàng — *Vodyanitsa*)
@@ -79,7 +78,7 @@ L.save(scenes, check=True, strict=True)  # Tự chạy Content Guardrail trướ
   - `OVERLAY.EYE_BLINK_REVEAL` (chớp mắt mở cảnh điện ảnh — `storybook_watercolor`)
   - `OVERLAY.CHROMATIC_PULSE` (xung sắc sai nhấn cao trào/bất ngờ — `anime_dynamic`)
   - `OVERLAY.STRIPED_IRIS_WIPE` (mở khung tròn anime chuyển tình huống — `comic_pop`, `anime_dynamic`)
-  - Cách dùng trong `make_visuals.py`: `L.vn(..., overlay=OVERLAY.CINEMA_LETTERBOX, sfx=[{"kind": "sub_bass_drop", "at_s": 0.2}])` hoặc `L.conv(scene_dict, ..., overlay=OVERLAY.CAMERA_VIEWFINDER)`.
+  - Cách dùng trong `make_visuals.py`: `L.vn(..., overlay=OVERLAY.WHITE_FLASH, sfx=[{"kind": "sub_bass_drop", "at_s": 0.2}])` hoặc `L.conv(scene_dict, ..., overlay=OVERLAY.CAMERA_VIEWFINDER)`.
 - Xem mọi asset đang có (kể cả chưa có hằng số): `python -m scripts.vislib assets`; ảnh nền / video dùng thẳng đường dẫn, trang phục mới chỉ cần thư mục `izumi-vn/izumi_<tên>/`.
 - `ACCENT` (`apps/intro/public/lottie/*.json`, dùng với `accent=ACCENT.<TÊN>` hoặc `accent="<tên file>"`; thả file mới vào thư mục là dùng được, đuôi `_loop` thì tự lặp):
   - Cơ bản: `CHECK`, `CROSS`, `STAR`.

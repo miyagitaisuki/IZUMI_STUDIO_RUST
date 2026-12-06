@@ -12,7 +12,6 @@ from .guardrails import ACCENTS, OVERLAY_KINDS
 OVERLAY_MENU: dict[str, str] = {
     "dust_particles": "bụi sáng nhẹ; giảng bảng phấn, hồi tưởng",
     "progress_pill": "nhãn tiến độ; danh sách thẻ / bài luyện nhiều mục",
-    "cinema_letterbox": "viền điện ảnh; mở bài bằng tình huống, đoạn kịch tính",
     "white_flash": "chớp trắng; chuyển chặng, đổi thời điểm",
     "god_ray": "tia sáng; khoảnh khắc vỡ lẽ, lộ câu đinh",
     "luminous_ribbon": "dải sáng; tổng kết, chuyển sang phần mới",

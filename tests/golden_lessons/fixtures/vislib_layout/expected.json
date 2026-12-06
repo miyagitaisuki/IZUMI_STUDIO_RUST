@@ -50740,9 +50740,6 @@
       "background": "scenes/background/school_library_background_illust__32b81220.webp",
       "title": "Hội thoại: Ôn tập trước kỳ thi",
       "hide_sprite": true,
-      "overlay": {
-       "kind": "cinema_letterbox"
-      },
       "sfx": [
        {
         "kind": "pop"
@@ -53374,9 +53371,6 @@
      "background": "scenes/background/school_library_background_illust__32b81220.webp",
      "title": "Hội thoại: Ôn tập trước kỳ thi",
      "hide_sprite": true,
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "pop"
@@ -58384,9 +58378,6 @@
      "background": "scenes/background/school_library_background_illust__32b81220.webp",
      "title": "Hội thoại: Ôn tập trước kỳ thi",
      "hide_sprite": true,
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "pop"
@@ -58473,9 +58464,6 @@
      "background": "scenes/background/school_library_background_illust__32b81220.webp",
      "title": "Hội thoại: Ôn tập trước kỳ thi",
      "hide_sprite": true,
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "pop"
@@ -61595,9 +61583,6 @@
       "background": "scenes/background/school_library_background_illust__32b81220.webp",
       "title": "Hội thoại: Ôn tập trước kỳ thi",
       "hide_sprite": true,
-      "overlay": {
-       "kind": "cinema_letterbox"
-      },
       "sfx": [
        {
         "kind": "pop"
@@ -64413,9 +64398,6 @@
      "background": "scenes/background/school_library_background_illust__32b81220.webp",
      "title": "Hội thoại: Ôn tập trước kỳ thi",
      "hide_sprite": true,
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "pop"
@@ -69607,9 +69589,6 @@
      "background": "scenes/background/school_library_background_illust__32b81220.webp",
      "title": "Hội thoại: Ôn tập trước kỳ thi",
      "hide_sprite": true,
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "pop"
@@ -69696,9 +69675,6 @@
      "background": "scenes/background/school_library_background_illust__32b81220.webp",
      "title": "Hội thoại: Ôn tập trước kỳ thi",
      "hide_sprite": true,
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "pop"
@@ -70742,9 +70718,6 @@
        "reveal": true
       },
       "accent": "badge_aha",
-      "overlay": {
-       "kind": "cinema_letterbox"
-      },
       "sfx": [
        {
         "kind": "whoosh"
@@ -71310,9 +71283,6 @@
        "reveal": true
       },
       "accent": "badge_heart",
-      "overlay": {
-       "kind": "cinema_letterbox"
-      },
       "sfx": [
        {
         "kind": "pop"
@@ -72181,9 +72151,6 @@
        "reveal": true
       },
       "accent": "badge_aha",
-      "overlay": {
-       "kind": "cinema_letterbox"
-      },
       "sfx": [
        {
         "kind": "pop"
@@ -73080,9 +73047,6 @@
       "reveal": true
      },
      "accent": "badge_aha",
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "whoosh"
@@ -73648,9 +73612,6 @@
       "reveal": true
      },
      "accent": "badge_heart",
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "pop"
@@ -74519,9 +74480,6 @@
       "reveal": true
      },
      "accent": "badge_aha",
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "pop"
@@ -75471,9 +75429,6 @@
       "reveal": true
      },
      "accent": "badge_aha",
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "whoosh"
@@ -75573,9 +75528,6 @@
       "reveal": true
      },
      "accent": "badge_aha",
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "whoosh"
@@ -76667,9 +76619,6 @@
       "reveal": true
      },
      "accent": "badge_heart",
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "pop"
@@ -76775,9 +76724,6 @@
       "reveal": true
      },
      "accent": "badge_heart",
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "pop"
@@ -78508,9 +78454,6 @@
       "reveal": true
      },
      "accent": "badge_aha",
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "pop"
@@ -78616,9 +78559,6 @@
       "reveal": true
      },
      "accent": "badge_aha",
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "pop"
@@ -80380,9 +80320,6 @@
        "reveal": true
       },
       "accent": "badge_aha",
-      "overlay": {
-       "kind": "cinema_letterbox"
-      },
       "sfx": [
        {
         "kind": "whoosh"
@@ -80948,9 +80885,6 @@
        "reveal": true
       },
       "accent": "badge_heart",
-      "overlay": {
-       "kind": "cinema_letterbox"
-      },
       "sfx": [
        {
         "kind": "pop"
@@ -81819,9 +81753,6 @@
        "reveal": true
       },
       "accent": "badge_aha",
-      "overlay": {
-       "kind": "cinema_letterbox"
-      },
       "sfx": [
        {
         "kind": "pop"
@@ -82718,9 +82649,6 @@
       "reveal": true
      },
      "accent": "badge_aha",
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "whoosh"
@@ -83286,9 +83214,6 @@
       "reveal": true
      },
      "accent": "badge_heart",
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "pop"
@@ -84157,9 +84082,6 @@
       "reveal": true
      },
      "accent": "badge_aha",
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "pop"
@@ -85109,9 +85031,6 @@
       "reveal": true
      },
      "accent": "badge_aha",
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "whoosh"
@@ -85211,9 +85130,6 @@
       "reveal": true
      },
      "accent": "badge_aha",
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "whoosh"
@@ -86305,9 +86221,6 @@
       "reveal": true
      },
      "accent": "badge_heart",
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "pop"
@@ -86413,9 +86326,6 @@
       "reveal": true
      },
      "accent": "badge_heart",
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "pop"
@@ -88146,9 +88056,6 @@
       "reveal": true
      },
      "accent": "badge_aha",
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "pop"
@@ -88254,9 +88161,6 @@
       "reveal": true
      },
      "accent": "badge_aha",
-     "overlay": {
-      "kind": "cinema_letterbox"
-     },
      "sfx": [
       {
        "kind": "pop"

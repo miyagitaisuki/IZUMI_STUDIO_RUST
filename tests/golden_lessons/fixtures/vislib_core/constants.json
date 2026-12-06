@@ -1,12 +1,12 @@
 {
  "generator": "tools/gen_vislib_core_golden.py",
  "source_sha256": {
-  "presets.py": "65ad0530ba5fea5e3bab96596fbb0579243efd8623bc43c6f00a00f6a6c10eee",
+  "presets.py": "dc9c75becaefddd27c995bce03b7e2ce1e468c1a9c3b05210810398f1b47b947",
   "profiles.py": "7acac2467fc2813d375eacecfe8e02d82c058fd34e20c6028d35f90ff7dd31ab",
-  "guardrails.py": "f65ebfc309d3fd3b2afea6ab37b169ed756948a55f073f10f42908fd5416c9f0",
+  "guardrails.py": "bd242ef3ab50f444db798557fc520333b8262e30799caaecd2d0401773cf9b58",
   "timelock.py": "ff4332e6032d26e9523864a106278fb2dc2919cfed42703381703e3be6b88765",
   "boards.py": "709ddb8fc6f2eb3f94f85bf9b82f5afe5acaa495aa4f23e709fcc69fdab1b381",
-  "effects_menu.py": "f59e316beb17744c0239ebdfd26905a457c9b47af623de503246992d7c735836",
+  "effects_menu.py": "7d162478faec4c834aff57cf00df37473108f0d118a8537d8225c47a05c829e0",
   "asset_index.py": "8d42346f16733ff331b3fa490c32270d04956dce19bfae58bfb60c126f3419ed"
  },
  "seed": 4303,
@@ -106,9 +106,6 @@
     "DUST_PARTICLES": {
      "kind": "dust_particles",
      "opacity": 0.35
-    },
-    "CINEMA_LETTERBOX": {
-     "kind": "cinema_letterbox"
     },
     "WHITE_FLASH": {
      "kind": "white_flash"
@@ -451,7 +448,6 @@
    "OVERLAY_KINDS": [
     "dust_particles",
     "progress_pill",
-    "cinema_letterbox",
     "white_flash",
     "god_ray",
     "luminous_ribbon",
@@ -487,7 +483,6 @@
    "OVERLAY_MENU": {
     "dust_particles": "bụi sáng nhẹ; giảng bảng phấn, hồi tưởng",
     "progress_pill": "nhãn tiến độ; danh sách thẻ / bài luyện nhiều mục",
-    "cinema_letterbox": "viền điện ảnh; mở bài bằng tình huống, đoạn kịch tính",
     "white_flash": "chớp trắng; chuyển chặng, đổi thời điểm",
     "god_ray": "tia sáng; khoảnh khắc vỡ lẽ, lộ câu đinh",
     "luminous_ribbon": "dải sáng; tổng kết, chuyển sang phần mới",

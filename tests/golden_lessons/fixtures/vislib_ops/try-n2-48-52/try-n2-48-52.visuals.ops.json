@@ -1,7 +1,7 @@
 {
  "schema": "izumi.vislib.ops/1",
  "recorder": {
-  "vislib_sha256": "82ff90673120dde9e4dbbcd1b76ec626027cc0003e6a9c67e34a1393b18925b9",
+  "vislib_sha256": "2d37892b2655e11f0babd95a47a9d260044bfecd41cb23a5636da2ab400519fb",
   "python": "3.15.2"
  },
  "lesson": {
@@ -15,7 +15,7 @@
  "inputs": [
   {
    "path": "make_visuals.py",
-   "sha256": "58dcdbf5715afd0e5188268c7da5b4627c50c73e7d65ec47703fc3514c9f4d1a"
+   "sha256": "3bafdee74ba41bac88744df2ed12a542efb1b70b0f0cc20d65a66b10b73bb648"
   },
   {
    "path": "project.yaml",
