@@ -1,3 +1,4 @@
+pub mod contracts;
 pub mod doctor;
 pub mod error;
 pub mod gpu;
