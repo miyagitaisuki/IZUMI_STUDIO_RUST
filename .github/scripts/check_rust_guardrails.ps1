@@ -61,14 +61,7 @@ foreach ($file in $srcFiles) {
     }
 }
 
-# Mandatory Repo Rule: PRs touching main must update README.md changelog
-if ($IsPullRequest) {
-    $changed = git diff --name-only "origin/$BaseRef...HEAD" 2>$null
-    if ($LASTEXITCODE -eq 0 -and ($changed -notcontains "README.md")) {
-        Write-Host "::error::Mandatory repo rule violation: README.md ('Lịch sử thay đổi') must be updated before merging PR."
-        $errors++
-    }
-}
+# Kiểm README lịch sử nằm ở job readme-guard (ci.yml), chạy cho mọi PR kể cả PR chỉ đổi docs.
 
 Write-Host "Guardrails summary: $errors error(s), $warnings warning(s)."
 if ($errors -gt 0) {

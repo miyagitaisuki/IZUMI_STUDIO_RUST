@@ -13,8 +13,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: Phân loại thay đổi (PR)
+    runs-on: ubuntu-latest
+    outputs:
+      docs_only: ${{ steps.classify.outputs.docs_only }}
+      spine: ${{ steps.classify.outputs.spine }}
+      rust: ${{ steps.classify.outputs.rust }}
+      tauri: ${{ steps.classify.outputs.tauri }}
+      opencut_rust: ${{ steps.classify.outputs.opencut_rust }}
+      assets: ${{ steps.classify.outputs.assets }}
+      sync_rules: ${{ steps.classify.outputs.sync_rules }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: classify
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+        run: bash .github/scripts/ci_changes.sh "$EVENT" "$BASE"
+
   lint:
     name: Python lint (ruff, error-class rules)
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,6 +57,8 @@ jobs:
 
   gate-parity-golden:
     name: Gate parity golden (Rust ↔ Python)
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -95,6 +120,8 @@ jobs:
 
   hub-tests:
     name: Hub stdlib tests & contracts
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -150,6 +177,8 @@ jobs:
 
   opencut-media:
     name: OpenCut tests needing libraries, ffmpeg & Remotion
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -194,6 +223,8 @@ jobs:
 
   services:
     name: textts & IMEJI service tests (uv.lock)
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -220,6 +251,8 @@ jobs:
 
   js-workspace:
     name: Remotion & line_cut (Bun)
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -240,6 +273,8 @@ jobs:
 
   vislib-layout-golden:
     name: Golden layout_solver (Chặng 4 · 4.3c) trên Python ${{ matrix.python-version }}
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
