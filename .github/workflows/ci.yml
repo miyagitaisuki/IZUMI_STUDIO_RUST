@@ -191,6 +191,12 @@ jobs:
           RUSTDOCFLAGS: -D warnings
         run: cargo doc -p opencut-media -p opencut-project -p opencut-render -p opencut-cli --no-deps
 
+      # Mục 5.2: izumi-pipeline dựng mp4 trong tiến trình khi bật native-render (job này có FFmpeg).
+      - name: "[native-render] Clippy and tests for izumi-pipeline --features native-render"
+        run: |
+          cargo clippy -p izumi-pipeline --features native-render --all-targets -- -D warnings
+          cargo test -p izumi-pipeline --features native-render
+
   cargo-deny:
     name: Cargo Deny (licenses, bans, sources, advisories)
     runs-on: ubuntu-latest

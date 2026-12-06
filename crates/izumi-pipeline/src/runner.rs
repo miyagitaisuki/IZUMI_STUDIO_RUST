@@ -11,6 +11,64 @@ use tokio::process::Command;
 
 use crate::plan::{NativeStep, Step};
 
+/// Biến môi trường báo cho `opencut_ptc.py` biết mp4 vừa được Rust dựng (Mục 5.2).
+pub const NATIVE_RENDERED_ENV: &str = "IZUMI_NATIVE_RENDERED_MP4";
+
+/// Dựng mp4 của bước render bằng `opencut-render` trong tiến trình, trước subprocess của bước.
+/// Trả về đường dẫn mp4 để đặt vào `NATIVE_RENDERED_ENV`; `None` khi không bật feature `native-render`.
+#[cfg(feature = "native-render")]
+async fn render_before_step(
+    step: &Step,
+    project: &Path,
+    output: &Path,
+    logs_dir: &Path,
+) -> Result<Option<PathBuf>, RunnerError> {
+    use opencut_render::RenderOptions;
+
+    let label = step.label.clone();
+    let project_owned = project.to_owned();
+    let output_owned = output.to_owned();
+    let report = tokio::task::spawn_blocking(move || {
+        opencut_render::render_project_file(
+            &project_owned,
+            Some(&output_owned),
+            &RenderOptions::default(),
+            |_| {},
+        )
+    })
+    .await
+    .map_err(|error| RunnerError::Native {
+        label: label.clone(),
+        message: error.to_string(),
+    })?
+    .map_err(|error| RunnerError::Native {
+        label: label.clone(),
+        message: error.to_string(),
+    })?;
+
+    let log_path = logs_dir.join(format!("{}.native.json", sanitize_log_name(&step.label)));
+    let body = serde_json::to_string_pretty(&report).map_err(|error| RunnerError::Native {
+        label: label.clone(),
+        message: error.to_string(),
+    })?;
+    fs::write(&log_path, body).map_err(|source| RunnerError::Io {
+        label: label.clone(),
+        source,
+    })?;
+    Ok(Some(report.output))
+}
+
+#[cfg(not(feature = "native-render"))]
+async fn render_before_step(
+    step: &Step,
+    project: &Path,
+    output: &Path,
+    logs_dir: &Path,
+) -> Result<Option<PathBuf>, RunnerError> {
+    let _ = (step, project, output, logs_dir);
+    Ok(None)
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct StepRunResult {
     pub label: String,
@@ -136,6 +194,13 @@ async fn run_native_step(
 ) -> Result<StepRunResult, RunnerError> {
     let lesson_dir = match native {
         NativeStep::GateCoder { lesson_dir } => lesson_dir,
+        // `run_step` dựng mp4 trước subprocess; không đi qua đường này.
+        NativeStep::OpencutRender { .. } => {
+            return Err(RunnerError::Native {
+                label: step.label.clone(),
+                message: "opencut_render không chạy như bước native độc lập".to_string(),
+            });
+        }
         NativeStep::VislibToml {
             lesson_dir,
             name,
@@ -257,8 +322,14 @@ pub async fn run_step(step: &Step, lesson_dir: &Path) -> Result<StepRunResult, R
     let log_path = logs_dir.join(format!("{}.log", sanitize_log_name(&step.label)));
     let started = Instant::now();
 
-    if let Some(native) = &step.native {
-        return run_native_step(step, native, &log_path, started).await;
+    // Mục 5.2: mp4 dựng trước bước subprocess; không có feature thì None và Python tự render.
+    let mut rendered_mp4: Option<PathBuf> = None;
+    match &step.native {
+        None => {}
+        Some(NativeStep::OpencutRender { project, output }) => {
+            rendered_mp4 = render_before_step(step, project, output, &logs_dir).await?;
+        }
+        Some(native) => return run_native_step(step, native, &log_path, started).await,
     }
 
     let mut cmd = Command::new(&step.program);
@@ -270,6 +341,10 @@ pub async fn run_step(step: &Step, lesson_dir: &Path) -> Result<StepRunResult, R
         .kill_on_drop(true);
     #[cfg(unix)]
     cmd.process_group(0);
+
+    if let Some(path) = &rendered_mp4 {
+        cmd.env(NATIVE_RENDERED_ENV, path);
+    }
 
     let mut child = cmd.spawn().map_err(|source| RunnerError::Spawn {
         // CLONE_REASON: RunnerError::Spawn sở hữu label & program

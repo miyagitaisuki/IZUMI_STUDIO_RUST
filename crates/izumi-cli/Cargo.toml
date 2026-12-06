@@ -9,6 +9,10 @@ publish = false
 name = "izumi"
 path = "src/main.rs"
 
+[features]
+# Mục 5.2: bật render trong tiến trình cho `izumi`; xem izumi-pipeline.
+native-render = ["izumi-pipeline/native-render"]
+
 [dependencies]
 clap.workspace = true
 izumi-db = { path = "../izumi-db" }

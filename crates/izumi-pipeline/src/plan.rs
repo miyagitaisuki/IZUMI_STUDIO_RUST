@@ -103,6 +103,11 @@ pub enum NativeStep {
     /// Thoát 1 khi FAIL như Python. Python vẫn là đường dự phòng bằng `native_gate_coder_step`
     /// không dùng; xem README, mục Chặng 2.
     GateCoder { lesson_dir: PathBuf },
+    /// Dựng mp4 bằng `opencut-render` trong tiến trình, NGAY TRƯỚC bước subprocess mang nó (Mục 5.2).
+    /// Bước subprocess giữ nguyên `program`/`args` (golden không đổi) và nhận biến
+    /// `IZUMI_NATIVE_RENDERED_MP4=<output>` để Python chỉ chạy tiếp qc/Short/manifest.
+    /// Không bật feature `native-render` thì bỏ qua: Python tự render như trước.
+    OpencutRender { project: PathBuf, output: PathBuf },
     /// Dịch `visuals.toml` (Mục 4.6): gate `izumi_vislib::visuals_toml::check`, rồi ghi `<bai>.visuals.json`.
     /// Log vào `<bai>/_logs/vislib_toml.log`: JSON lines và một dòng tóm tắt.
     VislibToml {
@@ -728,6 +733,13 @@ pub fn build_lesson_plan(
     render_args.push("--render".to_string());
     render_args.push("--scene-cache".to_string());
     push_step(&mut steps, "render", py, render_args, repo, true);
+    // Mục 5.2: mp4 do opencut-render dựng trước bước này (chỉ khi bật feature `native-render`).
+    if let Some(render_step) = steps.last_mut() {
+        render_step.native = Some(NativeStep::OpencutRender {
+            project: lesson_dir.join(format!("{name}.project.json")),
+            output: lesson_dir.join(format!("{name}.mp4")),
+        });
+    }
 
     // 13. mix
     let mood = read_bgm_mood(lesson_dir);

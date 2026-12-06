@@ -25,6 +25,8 @@ const CHANNELS: u16 = 2;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
+    #[error("{0}")]
+    Load(#[from] opencut_project::Error),
     #[error("the project cannot be rendered:\n- {}", .0.join("\n- "))]
     Invalid(Vec<String>),
     #[error("{path}: {source}")]
@@ -105,6 +107,38 @@ pub struct LoudnessReport {
 
 /// Highest true peak allowed after normalization (EBU R128 / podcast specs).
 const TRUE_PEAK_CEILING_DBTP: f64 = -1.0;
+
+/// Renders the project saved at `project_path` (its relative paths resolved against its folder).
+/// The video goes to `output`, by default [`default_output`]. The output folder must exist.
+pub fn render_project_file(
+    project_path: &Path,
+    output: Option<&Path>,
+    options: &RenderOptions,
+    progress: impl FnMut(f64),
+) -> Result<RenderReport> {
+    let project = Project::load(project_path)?;
+    let output = output
+        .map(Path::to_owned)
+        .unwrap_or_else(|| default_output(project_path));
+    render(&project, &parent(project_path), &output, options, progress)
+}
+
+/// `bai10.project.json` → `bai10.mp4`; `lesson.json` → `lesson.mp4`; beside the project.
+pub fn default_output(project: &Path) -> PathBuf {
+    let stem = project
+        .file_stem()
+        .map(|s| s.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    let name = stem.strip_suffix(".project").unwrap_or(&stem);
+    project.with_file_name(format!("{name}.mp4"))
+}
+
+fn parent(path: &Path) -> PathBuf {
+    match path.parent() {
+        Some(dir) if !dir.as_os_str().is_empty() => dir.to_owned(),
+        _ => PathBuf::from("."),
+    }
+}
 
 /// Renders `project` (its relative paths resolved against `base`) to `output`.
 /// `progress` is called with the fraction done, about once a second of video.
