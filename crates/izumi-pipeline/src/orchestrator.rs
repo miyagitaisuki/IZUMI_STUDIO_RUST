@@ -530,6 +530,55 @@ mod preview_gate_tests {
         assert_eq!(report.status, "overridden");
         let _ = fs::remove_dir_all(&dir);
     }
+
+    /// Gate manifest (Mục 5.6 PR 2): mỗi khung trong `manifest.json` phải là file có thật và không rỗng.
+    /// `frame` là (tên file ghi ra, nội dung), hoặc None để không ghi file nào.
+    fn gate_with_manifest(
+        tag: &str,
+        manifest_frame: &str,
+        frame: Option<(&str, &[u8])>,
+    ) -> Result<PreviewGateReport, PipelineError> {
+        let dir = temp_dir(tag);
+        let preview = dir.join("_preview");
+        fs::create_dir_all(&preview).expect("mkdir _preview");
+        fs::write(preview.join("01.png"), b"PNGDATA").expect("write png");
+        if let Some((name, bytes)) = frame {
+            fs::write(preview.join(name), bytes).expect("write frame");
+        }
+        let manifest = format!(
+            r#"{{"version": 1, "frames": [
+              {{"path": "{manifest_frame}", "start": 0, "end": 6, "cues": [0, 0], "template": "title"}}
+            ]}}"#
+        );
+        fs::write(preview.join("manifest.json"), manifest).expect("write manifest");
+        let result = verify_preview_gate(&dir, None);
+        let _ = fs::remove_dir_all(&dir);
+        result
+    }
+
+    #[test]
+    fn manifest_frame_missing_or_empty_blocks_gate() {
+        // Khung không tồn tại.
+        let missing = gate_with_manifest("manifest_missing", "gone.png", None);
+        assert!(matches!(
+            missing,
+            Err(PipelineError::PreviewGateFailed { ref reason }) if reason.contains("manifest.json")
+        ));
+        // Khung rỗng, tên không phải .png để không bị chặn bởi kiểm PNG chung.
+        let empty = gate_with_manifest("manifest_empty", "frame.bin", Some(("frame.bin", b"")));
+        assert!(matches!(
+            empty,
+            Err(PipelineError::PreviewGateFailed { ref reason }) if reason.contains("manifest.json")
+        ));
+    }
+
+    #[test]
+    fn manifest_with_existing_frames_passes_gate() {
+        let report = gate_with_manifest("manifest_ok", "02.png", Some(("02.png", b"PNGDATA")))
+            .expect("gate passes");
+        assert_eq!(report.status, "pass");
+        assert_eq!(report.checked_images, 2);
+    }
 }
 
 /// F3: khôi phục test đường lỗi của `run_build` (đã bị xóa ở d2f260a khi refactor) và kiểm
