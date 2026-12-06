@@ -9,6 +9,7 @@ pub mod brand;
 pub mod mix;
 pub mod qc;
 pub mod units;
+pub mod video_encoder;
 
 pub const CONTACT_SHEET_RATIOS: [f64; 6] = [0.10, 0.25, 0.45, 0.65, 0.85, 0.95];
 pub const DEFAULT_TARGET_LUFS: f64 = -16.0;

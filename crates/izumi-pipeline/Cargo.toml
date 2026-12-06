@@ -13,6 +13,7 @@ native-render = ["dep:opencut-render"]
 opencut-render = { workspace = true, optional = true }
 izumi-db = { path = "../izumi-db" }
 izumi-gate = { path = "../izumi-gate" }
+izumi-media = { path = "../izumi-media" }
 izumi-vislib = { path = "../izumi-vislib" }
 hex.workspace = true
 reqwest.workspace = true

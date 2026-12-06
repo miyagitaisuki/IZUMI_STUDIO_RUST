@@ -10,6 +10,7 @@ pub mod scene_cache;
 pub mod schema;
 pub mod textts;
 pub mod tts;
+pub mod video_encode;
 pub mod vislib_toml;
 
 #[cfg(test)]

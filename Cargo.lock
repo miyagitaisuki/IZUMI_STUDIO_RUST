@@ -1641,6 +1641,7 @@ dependencies = [
  "hex",
  "izumi-db",
  "izumi-gate",
+ "izumi-media",
  "izumi-vislib",
  "opencut-render",
  "reqwest",
