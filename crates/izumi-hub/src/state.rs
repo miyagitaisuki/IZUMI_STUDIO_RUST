@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
 use crate::error::HubError;
-use crate::gpu::{AoiEvictor, VramProbe};
+use crate::gpu::VramProbe;
 
 pub trait Clock: Send + Sync {
     fn now(&self) -> DateTime<Utc>;
@@ -72,21 +72,15 @@ pub struct HubState {
     lease: Mutex<GpuLeaseState>,
     pub clock: Arc<dyn Clock>,
     pub vram_probe: Arc<dyn VramProbe>,
-    pub evictor: Arc<dyn AoiEvictor>,
 }
 
 impl HubState {
-    pub fn new(
-        clock: Arc<dyn Clock>,
-        vram_probe: Arc<dyn VramProbe>,
-        evictor: Arc<dyn AoiEvictor>,
-    ) -> Self {
+    pub fn new(clock: Arc<dyn Clock>, vram_probe: Arc<dyn VramProbe>) -> Self {
         Self {
             started_at: Instant::now(),
             lease: Mutex::new(GpuLeaseState::Idle),
             clock,
             vram_probe,
-            evictor,
         }
     }
 

@@ -12,10 +12,6 @@ pub enum HubCommands {
         /// Listening port on 127.0.0.1
         #[arg(long, default_value_t = 8700)]
         port: u16,
-
-        /// Ollama base URL for Aoi eviction
-        #[arg(long, default_value = "http://127.0.0.1:11434")]
-        ollama_url: String,
     },
     /// Query live Hub and GPU lease status
     Status {
@@ -48,10 +44,6 @@ pub enum HubCommands {
         /// Minimum required free VRAM in MB
         #[arg(long, default_value_t = 0)]
         min_vram_mb: u64,
-
-        /// Skip evicting Ollama/Aoi models before acquiring
-        #[arg(long)]
-        no_evict_aoi: bool,
 
         /// Print raw JSON response to stdout
         #[arg(long)]
@@ -107,7 +99,7 @@ async fn handle_hub_response(resp: reqwest::Response, as_json: bool) -> ExitCode
 
 pub async fn run_hub_command(cmd: HubCommands) -> ExitCode {
     match cmd {
-        HubCommands::Up { port, ollama_url } => {
+        HubCommands::Up { port } => {
             let _ = tracing_subscriber::fmt()
                 .with_env_filter(
                     tracing_subscriber::EnvFilter::try_from_default_env()
@@ -115,7 +107,7 @@ pub async fn run_hub_command(cmd: HubCommands) -> ExitCode {
                 )
                 .try_init();
 
-            let cfg = HubConfig { port, ollama_url };
+            let cfg = HubConfig { port };
             match izumi_hub::run_server(cfg).await {
                 Ok(()) => ExitCode::from(0),
                 Err(err) => {
@@ -145,7 +137,6 @@ pub async fn run_hub_command(cmd: HubCommands) -> ExitCode {
             holder,
             ttl_sec,
             min_vram_mb,
-            no_evict_aoi,
             json: as_json,
         } => {
             let client = reqwest::Client::new();
@@ -154,7 +145,6 @@ pub async fn run_hub_command(cmd: HubCommands) -> ExitCode {
                 "holder": holder,
                 "ttl_sec": ttl_sec,
                 "min_vram_mb": min_vram_mb,
-                "evict_aoi": !no_evict_aoi,
             });
             match client
                 .post(&endpoint)

@@ -1,4 +1,3 @@
-use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
@@ -11,7 +10,7 @@ use tokio::sync::Notify;
 use tower::ServiceExt;
 
 use izumi_hub::build_router;
-use izumi_hub::gpu::{AoiEvictor, EvictOutcome, VramInfo, VramProbe};
+use izumi_hub::gpu::{VramInfo, VramProbe};
 use izumi_hub::state::{Clock, HubState};
 
 struct MockClock {
@@ -48,35 +47,22 @@ impl VramProbe for MockVramProbe {
     }
 }
 
-struct MockEvictor {
-    calls: AtomicUsize,
-    outcome: EvictOutcome,
-    gate: Option<(Arc<Notify>, Arc<Notify>)>,
-}
-
-impl MockEvictor {
-    fn simple(outcome: EvictOutcome) -> Self {
-        Self {
-            calls: AtomicUsize::new(0),
-            outcome,
-            gate: None,
-        }
-    }
-
-    fn call_count(&self) -> usize {
-        self.calls.load(Ordering::SeqCst)
-    }
+/// Probe that blocks only on its first call, so a test can hold an
+/// acquire inside the Acquiring window while later requests keep running.
+struct GatedVramProbe {
+    info: VramInfo,
+    gate: Mutex<Option<(Arc<Notify>, Arc<Notify>)>>,
 }
 
 #[async_trait]
-impl AoiEvictor for MockEvictor {
-    async fn evict_all(&self) -> EvictOutcome {
-        self.calls.fetch_add(1, Ordering::SeqCst);
-        if let Some((entered, release)) = &self.gate {
+impl VramProbe for GatedVramProbe {
+    async fn probe(&self) -> VramInfo {
+        let gate = self.gate.lock().expect("gate lock").take();
+        if let Some((entered, release)) = gate {
             entered.notify_one();
             release.notified().await;
         }
-        self.outcome.clone()
+        self.info.clone()
     }
 }
 
@@ -121,13 +107,11 @@ async fn send_json(
 #[tokio::test]
 async fn acquire_conflict_heartbeat_and_release_flow() {
     let clock = Arc::new(MockClock::new(Utc::now()));
-    let evictor = Arc::new(MockEvictor::simple(EvictOutcome::AlreadyEmpty));
     let state = Arc::new(HubState::new(
         clock,
         Arc::new(MockVramProbe {
             info: mock_vram(12000),
         }),
-        evictor,
     ));
     let app = build_router(state);
 
@@ -192,7 +176,6 @@ async fn lease_expires_via_clock_and_validates_inputs() {
         Arc::new(MockVramProbe {
             info: mock_vram(10000),
         }),
-        Arc::new(MockEvictor::simple(EvictOutcome::SkippedUnavailable)),
     ));
     let app = build_router(state);
 
@@ -242,21 +225,15 @@ async fn lease_expires_via_clock_and_validates_inputs() {
 }
 
 #[tokio::test]
-async fn evict_aoi_runs_even_with_zero_min_vram_and_handles_acquiring_conflict() {
+async fn acquiring_conflict_returns_409_while_probe_runs() {
     let entered = Arc::new(Notify::new());
     let release = Arc::new(Notify::new());
-    let evictor = Arc::new(MockEvictor {
-        calls: AtomicUsize::new(0),
-        outcome: EvictOutcome::Evicted { models_unloaded: 1 },
-        gate: Some((Arc::clone(&entered), Arc::clone(&release))),
-    });
-
     let state = Arc::new(HubState::new(
         Arc::new(MockClock::new(Utc::now())),
-        Arc::new(MockVramProbe {
+        Arc::new(GatedVramProbe {
             info: mock_vram(14000),
+            gate: Mutex::new(Some((Arc::clone(&entered), Arc::clone(&release)))),
         }),
-        Arc::clone(&evictor) as Arc<dyn AoiEvictor>,
     ));
     let app = build_router(state);
 
@@ -266,12 +243,12 @@ async fn evict_aoi_runs_even_with_zero_min_vram_and_handles_acquiring_conflict()
             &app_a,
             "POST",
             "/gpu/acquire",
-            Some(json!({ "holder": "imeji_v2", "ttl_sec": 60, "min_vram_mb": 0 })),
+            Some(json!({ "holder": "imeji_v2", "ttl_sec": 60, "min_vram_mb": 1000 })),
         )
         .await
     });
 
-    // Wait until Request A is actively inside evict_all() (Acquiring state)
+    // Request A is inside the VRAM check (Acquiring state)
     entered.notified().await;
 
     // Request B gets 409 gpu_acquiring immediately without blocking
@@ -292,7 +269,6 @@ async fn evict_aoi_runs_even_with_zero_min_vram_and_handles_acquiring_conflict()
     release.notify_one();
     let (st_a, _) = task_a.await.expect("join task A");
     assert_eq!(st_a, StatusCode::OK);
-    assert_eq!(evictor.call_count(), 1);
 }
 
 #[tokio::test]
@@ -302,7 +278,6 @@ async fn insufficient_vram_returns_503_and_restores_idle() {
         Arc::new(MockVramProbe {
             info: mock_vram(2000),
         }),
-        Arc::new(MockEvictor::simple(EvictOutcome::AlreadyEmpty)),
     ));
     let app = build_router(state);
 
@@ -334,7 +309,6 @@ async fn health_and_force_release_work() {
         Arc::new(MockVramProbe {
             info: mock_vram(12000),
         }),
-        Arc::new(MockEvictor::simple(EvictOutcome::AlreadyEmpty)),
     ));
     let app = build_router(state);
 
@@ -364,17 +338,12 @@ async fn health_and_force_release_work() {
 async fn force_release_during_acquiring_preempts_stale_commit() {
     let entered = Arc::new(Notify::new());
     let release = Arc::new(Notify::new());
-    let evictor = Arc::new(MockEvictor {
-        calls: AtomicUsize::new(0),
-        outcome: EvictOutcome::Evicted { models_unloaded: 1 },
-        gate: Some((Arc::clone(&entered), Arc::clone(&release))),
-    });
     let state = Arc::new(HubState::new(
         Arc::new(MockClock::new(Utc::now())),
-        Arc::new(MockVramProbe {
+        Arc::new(GatedVramProbe {
             info: mock_vram(14000),
+            gate: Mutex::new(Some((Arc::clone(&entered), Arc::clone(&release)))),
         }),
-        evictor,
     ));
     let app = build_router(state);
 
@@ -384,19 +353,19 @@ async fn force_release_during_acquiring_preempts_stale_commit() {
             &app_a,
             "POST",
             "/gpu/acquire",
-            Some(json!({ "holder": "imeji_v2", "ttl_sec": 60 })),
+            Some(json!({ "holder": "imeji_v2", "ttl_sec": 60, "min_vram_mb": 1000 })),
         )
         .await
     });
 
     entered.notified().await;
 
-    // Force-release while Request A is still evicting
+    // Force-release while Request A is still inside its VRAM check
     let (st_force, _) =
         send_json(&app, "POST", "/gpu/release", Some(json!({ "force": true }))).await;
     assert_eq!(st_force, StatusCode::OK);
 
-    // Request B acquires GPU without evicting (holder = Aoi)
+    // Request B takes the lease
     let (st_b, body_b) = send_json(
         &app,
         "POST",
@@ -407,13 +376,13 @@ async fn force_release_during_acquiring_preempts_stale_commit() {
     assert_eq!(st_b, StatusCode::OK);
     assert_eq!(body_b["holder"], "Aoi");
 
-    // Now Request A finishes evict_all() and attempts to commit -> must be preempted (409)
+    // Request A finishes its VRAM check and attempts to commit -> must be preempted (409)
     release.notify_one();
     let (st_a, err_a) = task_a.await.expect("join task A");
     assert_eq!(st_a, StatusCode::CONFLICT);
     assert_eq!(err_a["error"], "lease_preempted");
 
-    // Verify Aoi still holds the GPU lease untouched
+    // Request B still holds the GPU lease untouched
     let (st_status, status) = send_json(&app, "GET", "/status", None).await;
     assert_eq!(st_status, StatusCode::OK);
     assert_eq!(status["gpu_lease"]["holder"], "Aoi");

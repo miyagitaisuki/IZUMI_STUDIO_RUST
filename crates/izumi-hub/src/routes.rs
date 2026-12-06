@@ -31,7 +31,6 @@ pub struct AcquireRequest {
     pub ttl_sec: u64,
     #[serde(default)]
     pub min_vram_mb: u64,
-    pub evict_aoi: Option<bool>,
 }
 
 fn default_ttl_sec() -> u64 {
@@ -90,13 +89,6 @@ pub async fn gpu_acquire(
     }
 
     let acquire_guard = state.begin_acquire(holder)?;
-    let is_aoi = holder.eq_ignore_ascii_case("aoi");
-    let should_evict = req.evict_aoi.unwrap_or(!is_aoi);
-
-    if should_evict && !is_aoi {
-        let outcome = state.evictor.evict_all().await;
-        tracing::info!(holder = %holder, ?outcome, "Aoi eviction step completed");
-    }
 
     if req.min_vram_mb > 0 {
         let vram = state.vram_probe.probe().await;

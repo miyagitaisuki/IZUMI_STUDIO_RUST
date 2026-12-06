@@ -1,0 +1,60 @@
+{
+  "note": "Sinh bởi gen_parity.py từ hub/tests (origin/main). state: chua-port = chưa có bản Rust; bo = bỏ theo Q5.",
+  "count": 9,
+  "cases": [
+    {
+      "id": "test_p3::test_imeji_group",
+      "source": "hub/tests/test_p3.py",
+      "target": "6.4",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_p3::test_group_member_disabled_is_skipped",
+      "source": "hub/tests/test_p3.py",
+      "target": "6.4",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_p3::test_lesson_jobs_needs_imeji_v2",
+      "source": "hub/tests/test_p3.py",
+      "target": "6.4",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_p3::test_plan",
+      "source": "hub/tests/test_p3.py",
+      "target": "6.4",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_p3::test_dry_run_moves_nothing",
+      "source": "hub/tests/test_p3.py",
+      "target": "6.4",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_p3::test_archive_and_restore",
+      "source": "hub/tests/test_p3.py",
+      "target": "6.4",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_p3::test_relocate",
+      "source": "hub/tests/test_p3.py",
+      "target": "6.4",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_p3::test_relocate_sqlite",
+      "source": "hub/tests/test_p3.py",
+      "target": "6.4",
+      "state": "chua-port"
+    },
+    {
+      "id": "test_p3::test_archive_inside_lessons_is_refused",
+      "source": "hub/tests/test_p3.py",
+      "target": "6.4",
+      "state": "chua-port"
+    }
+  ]
+}
