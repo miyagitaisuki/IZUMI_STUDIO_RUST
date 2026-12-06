@@ -1,0 +1,5531 @@
+{
+  "canonical_floats": {
+    "canonical_json": "{\"b\":true,\"n\":null,\"nested\":{\"a\":[2.5,{\"k\":null}],\"z\":1},\"s\":\"Izumi 泉 ã\",\"values\":[0.1,2,0,1e-07,10000000000000000,10000000000000000000000,123456789.125,1.5e-05,0.30000000000000004,5e-324,179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368,100,0.0001,2.5,-3.75]}",
+    "input": {
+      "b": true,
+      "n": null,
+      "nested": {
+        "a": [
+          2.5,
+          {
+            "k": null
+          }
+        ],
+        "z": 1
+      },
+      "s": "Izumi 泉 ã",
+      "values": [
+        0.1,
+        2.0,
+        -0.0,
+        1e-07,
+        1e+16,
+        1e+22,
+        123456789.125,
+        1.5e-05,
+        0.30000000000000004,
+        5e-324,
+        1.7976931348623157e+308,
+        100.0,
+        0.0001,
+        2.5,
+        -3.75
+      ]
+    }
+  },
+  "edit_one_scene": [
+    {
+      "edit_index": 15,
+      "name": "try-n2-48-52-middle",
+      "rerender_frame_ratio": 0.0634,
+      "rerender_frames": 675,
+      "rerender_scene_indexes": [
+        14,
+        15
+      ],
+      "total_frames": 10641
+    },
+    {
+      "edit_index": 0,
+      "name": "try-n2-48-52-first",
+      "rerender_frame_ratio": 0.0141,
+      "rerender_frames": 150,
+      "rerender_scene_indexes": [
+        0
+      ],
+      "total_frames": 10641
+    },
+    {
+      "edit_index": 9,
+      "name": "biz-mail-ch4-2-middle",
+      "rerender_frame_ratio": 0.1299,
+      "rerender_frames": 525,
+      "rerender_scene_indexes": [
+        8,
+        9
+      ],
+      "total_frames": 4041
+    },
+    {
+      "edit_index": 0,
+      "name": "biz-mail-ch4-2-first",
+      "rerender_frame_ratio": 0.0928,
+      "rerender_frames": 375,
+      "rerender_scene_indexes": [
+        0
+      ],
+      "total_frames": 4041
+    }
+  ],
+  "fps": 30,
+  "plan": {
+    "biz-mail-ch4-2": {
+      "cues": [
+        {
+          "end": 2.2,
+          "start": 0.0,
+          "text": "c0",
+          "translation": ""
+        },
+        {
+          "end": 4.7,
+          "start": 2.5,
+          "text": "c1",
+          "translation": ""
+        },
+        {
+          "end": 7.2,
+          "start": 5.0,
+          "text": "c2",
+          "translation": ""
+        },
+        {
+          "end": 9.7,
+          "start": 7.5,
+          "text": "c3",
+          "translation": ""
+        },
+        {
+          "end": 12.2,
+          "start": 10.0,
+          "text": "c4",
+          "translation": ""
+        },
+        {
+          "end": 14.7,
+          "start": 12.5,
+          "text": "c5",
+          "translation": ""
+        },
+        {
+          "end": 17.2,
+          "start": 15.0,
+          "text": "c6",
+          "translation": ""
+        },
+        {
+          "end": 19.7,
+          "start": 17.5,
+          "text": "c7",
+          "translation": ""
+        },
+        {
+          "end": 22.2,
+          "start": 20.0,
+          "text": "c8",
+          "translation": ""
+        },
+        {
+          "end": 24.7,
+          "start": 22.5,
+          "text": "c9",
+          "translation": ""
+        },
+        {
+          "end": 27.2,
+          "start": 25.0,
+          "text": "c10",
+          "translation": ""
+        },
+        {
+          "end": 29.7,
+          "start": 27.5,
+          "text": "c11",
+          "translation": ""
+        },
+        {
+          "end": 32.2,
+          "start": 30.0,
+          "text": "c12",
+          "translation": ""
+        },
+        {
+          "end": 34.7,
+          "start": 32.5,
+          "text": "c13",
+          "translation": ""
+        },
+        {
+          "end": 37.2,
+          "start": 35.0,
+          "text": "c14",
+          "translation": ""
+        },
+        {
+          "end": 39.7,
+          "start": 37.5,
+          "text": "c15",
+          "translation": ""
+        },
+        {
+          "end": 42.2,
+          "start": 40.0,
+          "text": "c16",
+          "translation": ""
+        },
+        {
+          "end": 44.7,
+          "start": 42.5,
+          "text": "c17",
+          "translation": ""
+        },
+        {
+          "end": 47.2,
+          "start": 45.0,
+          "text": "c18",
+          "translation": ""
+        },
+        {
+          "end": 49.7,
+          "start": 47.5,
+          "text": "c19",
+          "translation": ""
+        },
+        {
+          "end": 52.2,
+          "start": 50.0,
+          "text": "c20",
+          "translation": ""
+        },
+        {
+          "end": 54.7,
+          "start": 52.5,
+          "text": "c21",
+          "translation": ""
+        },
+        {
+          "end": 57.2,
+          "start": 55.0,
+          "text": "c22",
+          "translation": ""
+        },
+        {
+          "end": 59.7,
+          "start": 57.5,
+          "text": "c23",
+          "translation": ""
+        },
+        {
+          "end": 62.2,
+          "start": 60.0,
+          "text": "c24",
+          "translation": ""
+        },
+        {
+          "end": 64.7,
+          "start": 62.5,
+          "text": "c25",
+          "translation": ""
+        },
+        {
+          "end": 67.2,
+          "start": 65.0,
+          "text": "c26",
+          "translation": ""
+        },
+        {
+          "end": 69.7,
+          "start": 67.5,
+          "text": "c27",
+          "translation": ""
+        },
+        {
+          "end": 72.2,
+          "start": 70.0,
+          "text": "c28",
+          "translation": ""
+        },
+        {
+          "end": 74.7,
+          "start": 72.5,
+          "text": "c29",
+          "translation": ""
+        },
+        {
+          "end": 77.2,
+          "start": 75.0,
+          "text": "c30",
+          "translation": ""
+        },
+        {
+          "end": 79.7,
+          "start": 77.5,
+          "text": "c31",
+          "translation": ""
+        },
+        {
+          "end": 82.2,
+          "start": 80.0,
+          "text": "c32",
+          "translation": ""
+        },
+        {
+          "end": 84.7,
+          "start": 82.5,
+          "text": "c33",
+          "translation": ""
+        },
+        {
+          "end": 87.2,
+          "start": 85.0,
+          "text": "c34",
+          "translation": ""
+        },
+        {
+          "end": 89.7,
+          "start": 87.5,
+          "text": "c35",
+          "translation": ""
+        },
+        {
+          "end": 92.2,
+          "start": 90.0,
+          "text": "c36",
+          "translation": ""
+        },
+        {
+          "end": 94.7,
+          "start": 92.5,
+          "text": "c37",
+          "translation": ""
+        },
+        {
+          "end": 97.2,
+          "start": 95.0,
+          "text": "c38",
+          "translation": ""
+        },
+        {
+          "end": 99.7,
+          "start": 97.5,
+          "text": "c39",
+          "translation": ""
+        },
+        {
+          "end": 102.2,
+          "start": 100.0,
+          "text": "c40",
+          "translation": ""
+        },
+        {
+          "end": 104.7,
+          "start": 102.5,
+          "text": "c41",
+          "translation": ""
+        },
+        {
+          "end": 107.2,
+          "start": 105.0,
+          "text": "c42",
+          "translation": ""
+        },
+        {
+          "end": 109.7,
+          "start": 107.5,
+          "text": "c43",
+          "translation": ""
+        },
+        {
+          "end": 112.2,
+          "start": 110.0,
+          "text": "c44",
+          "translation": ""
+        },
+        {
+          "end": 114.7,
+          "start": 112.5,
+          "text": "c45",
+          "translation": ""
+        },
+        {
+          "end": 117.2,
+          "start": 115.0,
+          "text": "c46",
+          "translation": ""
+        },
+        {
+          "end": 119.7,
+          "start": 117.5,
+          "text": "c47",
+          "translation": ""
+        },
+        {
+          "end": 122.2,
+          "start": 120.0,
+          "text": "c48",
+          "translation": ""
+        },
+        {
+          "end": 124.7,
+          "start": 122.5,
+          "text": "c49",
+          "translation": ""
+        },
+        {
+          "end": 127.2,
+          "start": 125.0,
+          "text": "c50",
+          "translation": ""
+        },
+        {
+          "end": 129.7,
+          "start": 127.5,
+          "text": "c51",
+          "translation": ""
+        },
+        {
+          "end": 132.2,
+          "start": 130.0,
+          "text": "c52",
+          "translation": ""
+        },
+        {
+          "end": 134.7,
+          "start": 132.5,
+          "text": "c53",
+          "translation": ""
+        }
+      ],
+      "plan": {
+        "scenes": [
+          {
+            "duration_frames": 375,
+            "end_frame": 374,
+            "scene_hash": "24cc3b22f90d77fb8c5f8a8e5160c7c3bf803dba036761f9c82e8ed22a49c39a",
+            "scene_index": 0,
+            "start_frame": 0
+          },
+          {
+            "duration_frames": 375,
+            "end_frame": 749,
+            "scene_hash": "8a2b8f35643e64502476cf288c2ba0c58e827004ef4f8b25d89035c3b071454d",
+            "scene_index": 1,
+            "start_frame": 375
+          },
+          {
+            "duration_frames": 75,
+            "end_frame": 824,
+            "scene_hash": "37b01d4cbe82975fdd66ff235db41381d8bd231dfd4cd79199dafdd48b9d7402",
+            "scene_index": 2,
+            "start_frame": 750
+          },
+          {
+            "duration_frames": 300,
+            "end_frame": 1124,
+            "scene_hash": "17a9639707018234a5ebd213524534cc00e54040574d866aa299d5c56c51448f",
+            "scene_index": 3,
+            "start_frame": 825
+          },
+          {
+            "duration_frames": 450,
+            "end_frame": 1574,
+            "scene_hash": "3c0c086bafc04b2a593ffd39c53dfd223195443f34240174aa2ee1e261a7e5f2",
+            "scene_index": 4,
+            "start_frame": 1125
+          },
+          {
+            "duration_frames": 225,
+            "end_frame": 1799,
+            "scene_hash": "cc89ee2c3471ff42d7980c07bcfe36a988890f29c82507f46f1301ff4e7ac311",
+            "scene_index": 5,
+            "start_frame": 1575
+          },
+          {
+            "duration_frames": 75,
+            "end_frame": 1874,
+            "scene_hash": "935619600877c2b6093f7102bd45d70159967afab56ed86e6603bb61a957dbbe",
+            "scene_index": 6,
+            "start_frame": 1800
+          },
+          {
+            "duration_frames": 75,
+            "end_frame": 1949,
+            "scene_hash": "36d76da3a5d85baa31a843ef0ddfdca73c1777d810f5cb29eecf9a4c94e9a0b6",
+            "scene_index": 7,
+            "start_frame": 1875
+          },
+          {
+            "duration_frames": 225,
+            "end_frame": 2174,
+            "scene_hash": "4114dd71092d781389f521c16118270cfaa73d107546d6a2e4fbba2bc42bc475",
+            "scene_index": 8,
+            "start_frame": 1950
+          },
+          {
+            "duration_frames": 300,
+            "end_frame": 2474,
+            "scene_hash": "a408988e1f5cded123dff57b8dcdaa19e3e7347c96e78b6efec2635eb718f2ba",
+            "scene_index": 9,
+            "start_frame": 2175
+          },
+          {
+            "duration_frames": 75,
+            "end_frame": 2549,
+            "scene_hash": "4ec8a6ac6ad8229b51e902446cc7404f1556c426876318a0ade77c430bdeff28",
+            "scene_index": 10,
+            "start_frame": 2475
+          },
+          {
+            "duration_frames": 75,
+            "end_frame": 2624,
+            "scene_hash": "193de6a232a625192c9850c9a2cdfae723bd8d452307b839e425c7482514a7aa",
+            "scene_index": 11,
+            "start_frame": 2550
+          },
+          {
+            "duration_frames": 225,
+            "end_frame": 2849,
+            "scene_hash": "52a5e488ecb809adabc0f01dedb6ca3c060270c19a8139faa5bf986b5d4b95d4",
+            "scene_index": 12,
+            "start_frame": 2625
+          },
+          {
+            "duration_frames": 300,
+            "end_frame": 3149,
+            "scene_hash": "b515e46bab547c285af3f521bcc00d447a022a0b5b7d2abfbb14930c43845966",
+            "scene_index": 13,
+            "start_frame": 2850
+          },
+          {
+            "duration_frames": 225,
+            "end_frame": 3374,
+            "scene_hash": "54a1eccac4b3a5237e461acb85493c10a0d975c93cef2f0f18e96d1fdb4e29cf",
+            "scene_index": 14,
+            "start_frame": 3150
+          },
+          {
+            "duration_frames": 150,
+            "end_frame": 3524,
+            "scene_hash": "339d68a24801b545c3668fe269687d6a13677e56779d0575be7e918ce19c05fb",
+            "scene_index": 15,
+            "start_frame": 3375
+          },
+          {
+            "duration_frames": 150,
+            "end_frame": 3674,
+            "scene_hash": "258abf9afd6965c594a0d2dc9ff52c5401d64f899da774d69606cad88b73fe28",
+            "scene_index": 16,
+            "start_frame": 3525
+          },
+          {
+            "duration_frames": 150,
+            "end_frame": 3824,
+            "scene_hash": "c4a7c24fffbddd4610dad3f795ebfa2cd6bbd57783219cfa5f6b1120f7911d9a",
+            "scene_index": 17,
+            "start_frame": 3675
+          },
+          {
+            "duration_frames": 216,
+            "end_frame": 4040,
+            "scene_hash": "1dc6d8746e4b3c8eb98003cec91346a816958640796b6708141861e3be91f017",
+            "scene_index": 18,
+            "start_frame": 3825
+          }
+        ],
+        "total_frames": 4041
+      },
+      "visuals": {
+        "aspect": "16:9",
+        "scenes": [
+          {
+            "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+            "cue": 0,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 320.0,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "vn_standard"
+            },
+            "lines": [
+              {
+                "sprite": "cast/hana/hana_office/O01_neutral.png",
+                "text": "先輩{せんぱい}、会議{かいぎ}の日程{にってい}をメールで聞{き}いたのに、返事{へんじ}が全然{ぜんぜん}来{こ}ないんです。",
+                "vi": "Anh ơi, em hỏi lịch họp qua email mà chẳng ai trả lời.",
+                "who": "はな"
+              },
+              {
+                "sprite": "cast/fumi/fumi_office/O01_thinking.png",
+                "text": "どれどれ。「来週{らいしゅう}会議{かいぎ}をします。都合{つごう}を教{おし}えてください」だけ？",
+                "vi": "Để anh xem. Chỉ có \"Tuần sau họp. Cho biết lịch rảnh\" thôi à?",
+                "who": "ふみ"
+              },
+              {
+                "danmaku": [
+                  {
+                    "lane": 0,
+                    "meaning": "hạn chót",
+                    "word": "締{し}め切{き}り"
+                  }
+                ],
+                "sprite": "cast/fumi/fumi_office/O01_neutral.png",
+                "text": "何時{なんじ}から何時{なんじ}までか、いつまでに返事{へんじ}すればいいか、書{か}いてないね。",
+                "vi": "Không ghi họp từ mấy giờ, cũng không ghi hạn trả lời.",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "izumi-vn/izumi_teacher/O01_worried.png",
+                "text": "今日{きょう}は第{だい}四章{よんしょう}の二{に}、ビジネスメールの文例{ぶんれい}です。",
+                "vi": "Hôm nay: Chương 4 phần 2, các mẫu email thương mại.",
+                "who": "いずみ先生"
+              },
+              {
+                "danmaku": [
+                  {
+                    "lane": 0,
+                    "meaning": "mẫu văn",
+                    "word": "文例{ぶんれい}"
+                  }
+                ],
+                "sprite": "izumi-vn/izumi_teacher/O01_worried.png",
+                "text": "連絡{れんらく}、お礼{れい}、お知{し}らせ。三{みっ}つのメールを、自分{じぶん}で書{か}けるようになりましょう。",
+                "vi": "Liên lạc, cảm ơn, thông báo: tập tự viết ba loại email này.",
+                "who": "いずみ先生"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_teacher/O01_worried.png",
+            "template": "vn",
+            "until_cue": 4
+          },
+          {
+            "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+            "board": {
+              "rows": [
+                {
+                  "atLine": 1,
+                  "icon": "📨",
+                  "jp": "件名{けんめい}で内容{ないよう}が分{わ}かる",
+                  "vi": "tiêu đề nói rõ nội dung"
+                },
+                {
+                  "atLine": 2,
+                  "icon": "✂️",
+                  "jp": "本文{ほんぶん}は短{みじか}く",
+                  "vi": "nội dung ngắn gọn"
+                },
+                {
+                  "atLine": 2,
+                  "icon": "🔢",
+                  "jp": "日時{にちじ}・数字{すうじ}ははっきり",
+                  "vi": "ngày giờ, số liệu rõ ràng"
+                },
+                {
+                  "atLine": 3,
+                  "icon": "⏰",
+                  "jp": "返事{へんじ}がほしい時{とき}は締{し}め切{き}り",
+                  "vi": "cần trả lời: ghi hạn chót"
+                }
+              ],
+              "style": "cards",
+              "title": "メールの共通{きょうつう}ルール"
+            },
+            "cue": 5,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 566.1,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "cards"
+            },
+            "lines": [
+              {
+                "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+                "text": "まず、三{みっ}つのメールに共通{きょうつう}するルールです。",
+                "vi": "Trước hết là quy tắc chung của ba loại email.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+                "text": "件名{けんめい}を見{み}ただけで、何{なん}のメールか分{わ}かるようにします。",
+                "vi": "Nhìn tiêu đề là biết email về việc gì.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+                "text": "本文{ほんぶん}は短{みじか}く、日時{にちじ}や数字{すうじ}ははっきり書{か}きます。",
+                "vi": "Nội dung ngắn gọn, ngày giờ và con số ghi rõ ràng.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+                "text": "返事{へんじ}がほしいときは、締{し}め切{き}りを必{かなら}ず入{い}れます。",
+                "vi": "Khi cần trả lời thì nhất định ghi hạn chót.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "cast/hana/hana_office/O01_happy.png",
+                "text": "件名{けんめい}、短{みじか}く、はっきり、締{し}め切{き}り。覚{おぼ}えました！",
+                "vi": "Tiêu đề, ngắn, rõ ràng, hạn chót. Em nhớ rồi!",
+                "who": "はな"
+              }
+            ],
+            "overlay": {
+              "kind": "progress_pill",
+              "total": 4
+            },
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u06"
+              },
+              {
+                "at_s": 3.627,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u07"
+              },
+              {
+                "at_s": 7.973,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u08"
+              },
+              {
+                "at_s": 11.704,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u09"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+            "template": "vn",
+            "until_cue": 9
+          },
+          {
+            "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+            "cue": 10,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 532.8,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "standard"
+            },
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u11"
+              },
+              {
+                "at_s": 0.35,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u11"
+              }
+            ],
+            "subtitle": "打{う}ち合{あ}わせの日程{にってい}を決{き}めるメール",
+            "template": "title",
+            "title": "文例{ぶんれい}1　連絡{れんらく}・確認{かくにん}",
+            "until_cue": 10
+          },
+          {
+            "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+            "badges": {
+              "body": "② 本文",
+              "signature": "③ 署名",
+              "subject": "① 件名"
+            },
+            "body": [
+              {
+                "atLine": 13,
+                "tag": "A",
+                "text": "関係者{かんけいしゃ}各位{かくい}",
+                "tone": "sky"
+              },
+              {
+                "atLine": 13,
+                "tag": "B",
+                "text": "いつもお世話{せわ}になっております。",
+                "tone": "mint"
+              },
+              {
+                "atLine": 14,
+                "tag": "C",
+                "text": "準備会議{じゅんびかいぎ}を来週中{らいしゅうちゅう}に一時間{いちじかん}ほど開{ひら}きたいと考{かんが}えております。",
+                "tone": "sun"
+              }
+            ],
+            "cue": 11,
+            "focus": "A",
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 427.0,
+              "focus_section": "A",
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 2,
+              "strategy": "focus_zoom"
+            },
+            "lineSprites": [
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "cast/fumi/fumi_office/O01_neutral.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "cast/hana/hana_office/O01_neutral.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "cast/fumi/fumi_office/O01_neutral.png"
+            ],
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u12"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+            "subject": "秋{あき}の新商品{しんしょうひん}説明会{せつめいかい}　準備会議{じゅんびかいぎ}の日程{にってい}について",
+            "template": "email",
+            "title": "文例{ぶんれい}1　連絡{れんらく}・確認{かくにん}",
+            "to": "kankeisha@aoba-foods.example.jp",
+            "until_cue": 14,
+            "windowTitle": "新規{しんき}メール — あおば食品{しょくひん} 森田{もりた}"
+          },
+          {
+            "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+            "badges": {
+              "body": "② 本文",
+              "signature": "③ 署名",
+              "subject": "① 件名"
+            },
+            "body": [
+              {
+                "atLine": 15,
+                "tag": "D",
+                "text": "ご都合{つごう}の悪{わる}い時間帯{じかんたい}をお知{し}らせいただけますでしょうか。",
+                "tone": "sun"
+              },
+              {
+                "atLine": 17,
+                "tag": "E",
+                "text": "お忙{いそが}しいところ恐{おそ}れ入{い}りますが、水曜日{すいようび}17時{じ}までにご返信{へんしん}ください。",
+                "tone": "pink"
+              },
+              {
+                "atLine": 19,
+                "tag": "F",
+                "text": "取{と}り急{いそ}ぎ用件{ようけん}のみにて失礼{しつれい}いたします。",
+                "tone": "mint"
+              }
+            ],
+            "cue": 15,
+            "focus": "D",
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 500.3,
+              "focus_section": "D",
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 1,
+              "split_total": 2,
+              "strategy": "focus_zoom"
+            },
+            "lineSprites": [
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "cast/fumi/fumi_office/O01_neutral.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "cast/hana/hana_office/O01_neutral.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "cast/fumi/fumi_office/O01_neutral.png"
+            ],
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u12"
+              }
+            ],
+            "signature": [
+              "あおば食品株式会社{しょくひんかぶしきがいしゃ}　営業企画部{えいぎょうきかくぶ}　森田{もりた}"
+            ],
+            "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+            "subject": "秋{あき}の新商品{しんしょうひん}説明会{せつめいかい}　準備会議{じゅんびかいぎ}の日程{にってい}について",
+            "template": "email",
+            "title": "文例{ぶんれい}1　連絡{れんらく}・確認{かくにん}",
+            "to": "kankeisha@aoba-foods.example.jp",
+            "until_cue": 20,
+            "windowTitle": "新規{しんき}メール — あおば食品{しょくひん} 森田{もりた}"
+          },
+          {
+            "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+            "cue": 21,
+            "ink": [
+              {
+                "cue": 0.4,
+                "duration": 1.8,
+                "size": 0.062,
+                "sound": true,
+                "text": "日程変更のお願い",
+                "type": "write",
+                "x": 0.24,
+                "y": 0.2
+              },
+              {
+                "cue": 2.2,
+                "duration": 1.8,
+                "size": 0.062,
+                "sound": true,
+                "text": "理由とお詫び",
+                "type": "write",
+                "x": 0.24,
+                "y": 0.37
+              },
+              {
+                "cue": 4.0,
+                "duration": 1.8,
+                "size": 0.062,
+                "sound": true,
+                "text": "恐縮ですが",
+                "type": "write",
+                "x": 0.24,
+                "y": 0.54
+              }
+            ],
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 320.0,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "vn_standard"
+            },
+            "lines": [
+              {
+                "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+                "text": "バリエーションです。決{き}まった日程{にってい}を変{か}えてもらうときは？",
+                "vi": "Biến thể: khi muốn đổi lịch đã chốt thì sao?",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+                "text": "「こちらの都合{つごう}で大変{たいへん}申{もう}し訳{わけ}ございません」と、まず理由{りゆう}とお詫{わ}び。",
+                "vi": "Trước hết là lý do và lời xin lỗi: \"Rất xin lỗi vì lý do phía chúng tôi\".",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+                "text": "「ご迷惑{めいわく}をおかけして恐縮{きょうしゅく}ですが」と、相手{あいて}の手間{てま}にも気{き}を配{くば}ります。",
+                "vi": "Quan tâm cả công sức của đối phương: \"Thật ngại vì làm phiền\".",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "kind": "dust_particles",
+              "opacity": 0.35
+            },
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u22"
+              },
+              {
+                "at_s": 0.4,
+                "duration_s": 1.8,
+                "kind": "chalk",
+                "source": "auto_enrich"
+              },
+              {
+                "at_s": 2.2,
+                "duration_s": 1.8,
+                "kind": "chalk",
+                "source": "auto_enrich"
+              },
+              {
+                "at_s": 4.0,
+                "duration_s": 1.8,
+                "kind": "chalk",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+            "template": "vn",
+            "until_cue": 23
+          },
+          {
+            "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+            "cue": 24,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 532.8,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "standard"
+            },
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u25"
+              },
+              {
+                "at_s": 0.35,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u25"
+              }
+            ],
+            "subtitle": "試作品{しさくひん}を送{おく}ってもらったとき",
+            "template": "title",
+            "title": "文例{ぶんれい}2　お礼{れい}のメール",
+            "until_cue": 24
+          },
+          {
+            "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+            "cue": 25,
+            "images": [
+              {
+                "caption": "試作品{しさくひん}二冊{にさつ}が到着{とうちゃく}",
+                "src": "imeji-images/img_1a215882833ce46594d.png"
+              }
+            ],
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 532.8,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "standard"
+            },
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u26"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+            "template": "image",
+            "title": "試作品{しさくひん}ノートが届{とど}いた",
+            "until_cue": 25
+          },
+          {
+            "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+            "badges": {
+              "body": "② 本文",
+              "subject": "① 件名"
+            },
+            "body": [
+              {
+                "atLine": 26,
+                "tag": "A",
+                "text": "みどり文具株式会社{ぶんぐかぶしきがいしゃ}　営業部{えいぎょうぶ}　川口様{かわぐちさま}",
+                "tone": "sky"
+              },
+              {
+                "atLine": 26,
+                "tag": "B",
+                "text": "いつもお世話{せわ}になっております。さくら商会{しょうかい}の中村{なかむら}です。",
+                "tone": "mint"
+              },
+              {
+                "atLine": 27,
+                "tag": "C",
+                "text": "ご依頼{いらい}いたしました試作品{しさくひん}二冊{にさつ}、本日{ほんじつ}確{たし}かに受{う}け取{と}りました。",
+                "tone": "sun"
+              }
+            ],
+            "cue": 26,
+            "focus": "A",
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 427.0,
+              "focus_section": "A",
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 2,
+              "strategy": "focus_zoom"
+            },
+            "lineSprites": [
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "cast/hana/hana_office/O01_neutral.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "cast/fumi/fumi_office/O01_neutral.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png"
+            ],
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u27"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+            "subject": "ノート試作品{しさくひん}ご送付{そうふ}の御礼{おんれい}",
+            "template": "email",
+            "title": "文例{ぶんれい}2　お礼{れい}",
+            "to": "kawaguchi@midori-bungu.example.jp",
+            "until_cue": 28,
+            "windowTitle": "新規{しんき}メール — さくら商会{しょうかい} 中村{なかむら}"
+          },
+          {
+            "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+            "badges": {
+              "body": "② 本文",
+              "subject": "① 件名"
+            },
+            "body": [
+              {
+                "atLine": 29,
+                "tag": "D",
+                "text": "お忙{いそが}しいところ早々{そうそう}にお送{おく}りいただき、ありがとうございました。",
+                "tone": "pink"
+              },
+              {
+                "atLine": 31,
+                "tag": "E",
+                "text": "今後{こんご}、試作品{しさくひん}をもとに社内{しゃない}で検討{けんとう}してまいります。",
+                "tone": "sky"
+              },
+              {
+                "atLine": 32,
+                "tag": "F",
+                "text": "以上{いじょう}、取{と}り急{いそ}ぎお礼{れい}まで。",
+                "tone": "mint"
+              }
+            ],
+            "cue": 29,
+            "focus": "D",
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 500.3,
+              "focus_section": "D",
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 1,
+              "split_total": 2,
+              "strategy": "focus_zoom"
+            },
+            "lineSprites": [
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "cast/hana/hana_office/O01_neutral.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "cast/fumi/fumi_office/O01_neutral.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png",
+              "izumi-vn/izumi_teacher/O01_explaining.png"
+            ],
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u27"
+              }
+            ],
+            "signature": [
+              "さくら商会株式会社{しょうかいかぶしきがいしゃ}　購買部{こうばいぶ}　中村{なかむら}"
+            ],
+            "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+            "subject": "ノート試作品{しさくひん}ご送付{そうふ}の御礼{おんれい}",
+            "template": "email",
+            "title": "文例{ぶんれい}2　お礼{れい}",
+            "to": "kawaguchi@midori-bungu.example.jp",
+            "until_cue": 32,
+            "windowTitle": "新規{しんき}メール — さくら商会{しょうかい} 中村{なかむら}"
+          },
+          {
+            "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+            "cue": 33,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 532.8,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "standard"
+            },
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u34"
+              },
+              {
+                "at_s": 0.35,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u34"
+              }
+            ],
+            "subtitle": "新{あたら}しい商品{しょうひん}・講座{こうざ}の案内{あんない}",
+            "template": "title",
+            "title": "文例{ぶんれい}3　お知{し}らせのメール",
+            "until_cue": 33
+          },
+          {
+            "background": "video/broll/16x9/broll_cafe_study.mp4",
+            "cue": 34,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 320.0,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "vn_standard"
+            },
+            "lines": [
+              {
+                "danmaku": [
+                  {
+                    "lane": 0,
+                    "meaning": "khai giảng",
+                    "word": "開講{かいこう}"
+                  }
+                ],
+                "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+                "text": "ひかり出版{しゅっぱん}が、オンライン講座{こうざ}「はじめてのビジネスメール」を始{はじ}めました。",
+                "vi": "Hikari Shuppan mở khóa học online \"Email thương mại cho người mới\".",
+                "who": "いずみ先生"
+              }
+            ],
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u35"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+            "template": "vn",
+            "until_cue": 34
+          },
+          {
+            "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+            "badges": {
+              "body": "② 本文",
+              "signature": "③ 連絡先",
+              "subject": "① 件名"
+            },
+            "body": [
+              {
+                "atLine": 35,
+                "tag": "A",
+                "text": "日本語学校{にほんごがっこう}　ご担当者様{たんとうしゃさま}",
+                "tone": "sky"
+              },
+              {
+                "atLine": 36,
+                "tag": "B",
+                "text": "平素{へいそ}よりご愛顧{あいこ}いただきありがとうございます。",
+                "tone": "mint"
+              },
+              {
+                "atLine": 37,
+                "tag": "C",
+                "text": "このたび弊社{へいしゃ}では、オンライン講座{こうざ}を開講{かいこう}いたしました。",
+                "tone": "sun"
+              },
+              {
+                "atLine": 37,
+                "tag": "D",
+                "text": "詳{くわ}しくは弊社{へいしゃ}ウェブサイトをぜひご覧{らん}ください。",
+                "tone": "sky"
+              },
+              {
+                "atLine": 37,
+                "tag": "E",
+                "text": "ご質問{しつもん}は、弊社{へいしゃ}広報部{こうほうぶ}までお気軽{きがる}にお尋{たず}ねください。",
+                "tone": "pink"
+              }
+            ],
+            "cue": 35,
+            "focus": "A",
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 641.0,
+              "focus_section": "A",
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "focus_zoom"
+            },
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u36"
+              }
+            ],
+            "signature": [
+              "ひかり出版{しゅっぱん}　広報部{こうほうぶ}　TEL: 03-XXXX-XXXX"
+            ],
+            "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+            "subject": "オンライン講座{こうざ}「はじめてのビジネスメール」開講{かいこう}のお知{し}らせ",
+            "template": "email",
+            "title": "文例{ぶんれい}3　お知{し}らせ",
+            "to": "kyomu@nihongo-school.example.jp",
+            "until_cue": 37,
+            "windowTitle": "新規{しんき}メール — ひかり出版{しゅっぱん} 広報部{こうほうぶ}"
+          },
+          {
+            "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+            "board": {
+              "rows": [
+                {
+                  "atLine": 1,
+                  "icon": "🙅",
+                  "jp": "押{お}しが強{つよ}すぎない",
+                  "vi": "đừng ép quá"
+                },
+                {
+                  "atLine": 2,
+                  "icon": "🌐",
+                  "jp": "詳{くわ}しくはウェブサイトへ",
+                  "vi": "chi tiết: dẫn sang web"
+                },
+                {
+                  "atLine": 3,
+                  "icon": "☎️",
+                  "jp": "問{と}い合{あ}わせ先{さき}を必{かなら}ず書{か}く",
+                  "vi": "luôn ghi nơi liên hệ"
+                }
+              ],
+              "style": "cards",
+              "title": "お知{し}らせのコツ"
+            },
+            "cue": 38,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 453.6,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "cards"
+            },
+            "lines": [
+              {
+                "sprite": "cast/hana/hana_office/O01_thinking.png",
+                "text": "たくさん宣伝{せんでん}したほうが、売{う}れますよね？",
+                "vi": "Quảng cáo thật nhiều thì bán được hơn nhỉ?",
+                "who": "はな"
+              },
+              {
+                "sprite": "cast/fumi/fumi_office/O01_neutral.png",
+                "text": "押{お}しが強{つよ}すぎると、印象{いんしょう}が悪{わる}くなるよ。",
+                "vi": "Ép quá thì gây ấn tượng xấu đấy.",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+                "text": "詳{くわ}しくはウェブサイトへ。そして、問{と}い合{あ}わせ先{さき}を必{かなら}ず書{か}きます。",
+                "vi": "Chi tiết thì dẫn sang trang web, và nhất định ghi nơi liên hệ.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+                "text": "「ご質問{しつもん}は、弊社{へいしゃ}広報部{こうほうぶ}までお気軽{きがる}にお尋{たず}ねください」。",
+                "vi": "\"Mọi câu hỏi xin cứ thoải mái liên hệ phòng PR của chúng tôi\".",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "kind": "progress_pill",
+              "total": 3
+            },
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u39"
+              },
+              {
+                "at_s": 3.473,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u40"
+              },
+              {
+                "at_s": 6.742,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u41"
+              },
+              {
+                "at_s": 11.857,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u42"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+            "template": "vn",
+            "until_cue": 41
+          },
+          {
+            "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+            "cue": 42,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 570.2,
+              "font_scale": 0.78,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "side_by_side"
+            },
+            "left": {
+              "items": [
+                "都合{つごう}を教{おし}えて",
+                "もらいました",
+                "見{み}てね"
+              ],
+              "title": "普通{ふつう}",
+              "tone": "pink"
+            },
+            "right": {
+              "items": [
+                "ご都合{つごう}をお知{し}らせいただけますでしょうか",
+                "確{たし}かに受{う}け取{と}りました",
+                "ぜひご覧{らん}ください"
+              ],
+              "title": "メール",
+              "tone": "mint"
+            },
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u43"
+              },
+              {
+                "at_s": 0.35,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u43"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+            "template": "compare",
+            "title": "普通{ふつう}の言{い}い方{かた}とメール",
+            "until_cue": 44
+          },
+          {
+            "answer": 1,
+            "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+            "cue": 45,
+            "delay": 1,
+            "explain": "返事がほしいときは、締め切りを曜日と時間まで書きます。",
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 532.8,
+              "font_scale": 1.0,
+              "has_furigana": false,
+              "line_height_factor": 1.35,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "standard"
+            },
+            "options": [
+              "自分の趣味",
+              "締め切り（曜日と時間）",
+              "長いあいさつ"
+            ],
+            "overlay": {
+              "kind": "progress_pill",
+              "total": 3
+            },
+            "question": "返事がほしいメールに、必ず書くのは？",
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u46"
+              },
+              {
+                "at_s": 0.35,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u46"
+              },
+              {
+                "at_reveal": true,
+                "at_s": 7.0,
+                "kind": "ting",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+            "template": "practice",
+            "think": 5,
+            "title": "Trắc nghiệm",
+            "until_cue": 46
+          },
+          {
+            "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+            "board": {
+              "drills": [
+                {
+                  "answer": "本日{ほんじつ}確{たし}かに受{う}け取{と}りました",
+                  "atLine": 1,
+                  "mode": "quiz",
+                  "prompt": "サンプル、もらいました",
+                  "tail": "本日{ほんじつ}確{たし}かに受{う}け取{と}りました",
+                  "word": "サンプル、もらいました"
+                }
+              ],
+              "mode": "quiz",
+              "title": "クイズ：メールのお礼{れい}"
+            },
+            "cue": 47,
+            "layout": {
+              "aspect": "16:9",
+              "columns": 2,
+              "estimated_height_px": 288.2,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "grid_2col"
+            },
+            "lines": [
+              {
+                "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+                "text": "次{つぎ}の問題{もんだい}。サンプルが届{とど}いたときのお礼{れい}、いちばん丁寧{ていねい}なのは？",
+                "vi": "Câu tiếp: cảm ơn khi nhận hàng mẫu, câu nào lịch sự nhất?",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+                "text": "答{こた}えは「本日{ほんじつ}確{たし}かに受{う}け取{と}りました」です。",
+                "vi": "Đáp án: \"Hôm nay đã nhận đủ\".",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "kind": "progress_pill",
+              "total": 1
+            },
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u48"
+              },
+              {
+                "at_s": 5.012,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u49"
+              },
+              {
+                "at_s": 8.589,
+                "kind": "ting",
+                "source": "auto_enrich",
+                "utterance_id": "u50"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+            "template": "vn",
+            "until_cue": 48
+          },
+          {
+            "background": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+            "board": {
+              "rows": [
+                {
+                  "atLine": 0,
+                  "icon": "📨",
+                  "jp": "件名{けんめい}で内容{ないよう}が分{わ}かる",
+                  "vi": "tiêu đề rõ nội dung"
+                },
+                {
+                  "atLine": 1,
+                  "icon": "⏰",
+                  "jp": "連絡{れんらく}は締{し}め切{き}り",
+                  "vi": "liên lạc: có hạn chót"
+                },
+                {
+                  "atLine": 1,
+                  "icon": "🙏",
+                  "jp": "お礼{れい}は素早{すばや}く",
+                  "vi": "cảm ơn: thật nhanh"
+                },
+                {
+                  "atLine": 1,
+                  "icon": "☎️",
+                  "jp": "お知{し}らせは問{と}い合{あ}わせ先{さき}",
+                  "vi": "thông báo: nơi liên hệ"
+                }
+              ],
+              "style": "cards",
+              "title": "今日{きょう}のまとめ"
+            },
+            "cue": 49,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 566.1,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "cards"
+            },
+            "lines": [
+              {
+                "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+                "text": "今日{きょう}のまとめです。件名{けんめい}で内容{ないよう}が分{わ}かるようにします。",
+                "vi": "Tổng kết: tiêu đề phải cho biết nội dung.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+                "text": "連絡{れんらく}は締{し}め切{き}り、お礼{れい}は素早{すばや}く、お知{し}らせは問{と}い合{あ}わせ先{さき}。",
+                "vi": "Liên lạc có hạn chót, cảm ơn thật nhanh, thông báo có nơi liên hệ.",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "kind": "progress_pill",
+              "total": 4
+            },
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u50"
+              },
+              {
+                "at_s": 0.05,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u50"
+              },
+              {
+                "at_s": 4.396,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u51"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+            "template": "vn",
+            "until_cue": 50
+          },
+          {
+            "background": "video/broll/16x9/broll_train_station_platform.mp4",
+            "cue": 51,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 320.0,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "vn_standard"
+            },
+            "lines": [
+              {
+                "sprite": "cast/hana/hana_office/O01_happy.png",
+                "text": "これで、明日{あした}から自信{じしん}を持{も}ってメールが書{か}けます！",
+                "vi": "Từ mai em tự tin viết email rồi!",
+                "who": "はな"
+              },
+              {
+                "danmaku": [
+                  {
+                    "lane": 0,
+                    "meaning": "lời xin lỗi",
+                    "word": "お詫{わ}び"
+                  }
+                ],
+                "sprite": "cast/fumi/fumi_office/O01_neutral.png",
+                "text": "次{つぎ}は、もっと難{むずか}しいお詫{わ}びのメールだよ。",
+                "vi": "Lần sau là email xin lỗi, khó hơn nhé.",
+                "who": "ふみ"
+              }
+            ],
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u52"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_teacher/O01_clap.png",
+            "template": "vn",
+            "until_cue": 52
+          }
+        ],
+        "schema_version": 2
+      }
+    },
+    "try-n2-48-52": {
+      "cues": [
+        {
+          "end": 2.2,
+          "start": 0.0,
+          "text": "c0",
+          "translation": ""
+        },
+        {
+          "end": 4.7,
+          "start": 2.5,
+          "text": "c1",
+          "translation": ""
+        },
+        {
+          "end": 7.2,
+          "start": 5.0,
+          "text": "c2",
+          "translation": ""
+        },
+        {
+          "end": 9.7,
+          "start": 7.5,
+          "text": "c3",
+          "translation": ""
+        },
+        {
+          "end": 12.2,
+          "start": 10.0,
+          "text": "c4",
+          "translation": ""
+        },
+        {
+          "end": 14.7,
+          "start": 12.5,
+          "text": "c5",
+          "translation": ""
+        },
+        {
+          "end": 17.2,
+          "start": 15.0,
+          "text": "c6",
+          "translation": ""
+        },
+        {
+          "end": 19.7,
+          "start": 17.5,
+          "text": "c7",
+          "translation": ""
+        },
+        {
+          "end": 22.2,
+          "start": 20.0,
+          "text": "c8",
+          "translation": ""
+        },
+        {
+          "end": 24.7,
+          "start": 22.5,
+          "text": "c9",
+          "translation": ""
+        },
+        {
+          "end": 27.2,
+          "start": 25.0,
+          "text": "c10",
+          "translation": ""
+        },
+        {
+          "end": 29.7,
+          "start": 27.5,
+          "text": "c11",
+          "translation": ""
+        },
+        {
+          "end": 32.2,
+          "start": 30.0,
+          "text": "c12",
+          "translation": ""
+        },
+        {
+          "end": 34.7,
+          "start": 32.5,
+          "text": "c13",
+          "translation": ""
+        },
+        {
+          "end": 37.2,
+          "start": 35.0,
+          "text": "c14",
+          "translation": ""
+        },
+        {
+          "end": 39.7,
+          "start": 37.5,
+          "text": "c15",
+          "translation": ""
+        },
+        {
+          "end": 42.2,
+          "start": 40.0,
+          "text": "c16",
+          "translation": ""
+        },
+        {
+          "end": 44.7,
+          "start": 42.5,
+          "text": "c17",
+          "translation": ""
+        },
+        {
+          "end": 47.2,
+          "start": 45.0,
+          "text": "c18",
+          "translation": ""
+        },
+        {
+          "end": 49.7,
+          "start": 47.5,
+          "text": "c19",
+          "translation": ""
+        },
+        {
+          "end": 52.2,
+          "start": 50.0,
+          "text": "c20",
+          "translation": ""
+        },
+        {
+          "end": 54.7,
+          "start": 52.5,
+          "text": "c21",
+          "translation": ""
+        },
+        {
+          "end": 57.2,
+          "start": 55.0,
+          "text": "c22",
+          "translation": ""
+        },
+        {
+          "end": 59.7,
+          "start": 57.5,
+          "text": "c23",
+          "translation": ""
+        },
+        {
+          "end": 62.2,
+          "start": 60.0,
+          "text": "c24",
+          "translation": ""
+        },
+        {
+          "end": 64.7,
+          "start": 62.5,
+          "text": "c25",
+          "translation": ""
+        },
+        {
+          "end": 67.2,
+          "start": 65.0,
+          "text": "c26",
+          "translation": ""
+        },
+        {
+          "end": 69.7,
+          "start": 67.5,
+          "text": "c27",
+          "translation": ""
+        },
+        {
+          "end": 72.2,
+          "start": 70.0,
+          "text": "c28",
+          "translation": ""
+        },
+        {
+          "end": 74.7,
+          "start": 72.5,
+          "text": "c29",
+          "translation": ""
+        },
+        {
+          "end": 77.2,
+          "start": 75.0,
+          "text": "c30",
+          "translation": ""
+        },
+        {
+          "end": 79.7,
+          "start": 77.5,
+          "text": "c31",
+          "translation": ""
+        },
+        {
+          "end": 82.2,
+          "start": 80.0,
+          "text": "c32",
+          "translation": ""
+        },
+        {
+          "end": 84.7,
+          "start": 82.5,
+          "text": "c33",
+          "translation": ""
+        },
+        {
+          "end": 87.2,
+          "start": 85.0,
+          "text": "c34",
+          "translation": ""
+        },
+        {
+          "end": 89.7,
+          "start": 87.5,
+          "text": "c35",
+          "translation": ""
+        },
+        {
+          "end": 92.2,
+          "start": 90.0,
+          "text": "c36",
+          "translation": ""
+        },
+        {
+          "end": 94.7,
+          "start": 92.5,
+          "text": "c37",
+          "translation": ""
+        },
+        {
+          "end": 97.2,
+          "start": 95.0,
+          "text": "c38",
+          "translation": ""
+        },
+        {
+          "end": 99.7,
+          "start": 97.5,
+          "text": "c39",
+          "translation": ""
+        },
+        {
+          "end": 102.2,
+          "start": 100.0,
+          "text": "c40",
+          "translation": ""
+        },
+        {
+          "end": 104.7,
+          "start": 102.5,
+          "text": "c41",
+          "translation": ""
+        },
+        {
+          "end": 107.2,
+          "start": 105.0,
+          "text": "c42",
+          "translation": ""
+        },
+        {
+          "end": 109.7,
+          "start": 107.5,
+          "text": "c43",
+          "translation": ""
+        },
+        {
+          "end": 112.2,
+          "start": 110.0,
+          "text": "c44",
+          "translation": ""
+        },
+        {
+          "end": 114.7,
+          "start": 112.5,
+          "text": "c45",
+          "translation": ""
+        },
+        {
+          "end": 117.2,
+          "start": 115.0,
+          "text": "c46",
+          "translation": ""
+        },
+        {
+          "end": 119.7,
+          "start": 117.5,
+          "text": "c47",
+          "translation": ""
+        },
+        {
+          "end": 122.2,
+          "start": 120.0,
+          "text": "c48",
+          "translation": ""
+        },
+        {
+          "end": 124.7,
+          "start": 122.5,
+          "text": "c49",
+          "translation": ""
+        },
+        {
+          "end": 127.2,
+          "start": 125.0,
+          "text": "c50",
+          "translation": ""
+        },
+        {
+          "end": 129.7,
+          "start": 127.5,
+          "text": "c51",
+          "translation": ""
+        },
+        {
+          "end": 132.2,
+          "start": 130.0,
+          "text": "c52",
+          "translation": ""
+        },
+        {
+          "end": 134.7,
+          "start": 132.5,
+          "text": "c53",
+          "translation": ""
+        },
+        {
+          "end": 137.2,
+          "start": 135.0,
+          "text": "c54",
+          "translation": ""
+        },
+        {
+          "end": 139.7,
+          "start": 137.5,
+          "text": "c55",
+          "translation": ""
+        },
+        {
+          "end": 142.2,
+          "start": 140.0,
+          "text": "c56",
+          "translation": ""
+        },
+        {
+          "end": 144.7,
+          "start": 142.5,
+          "text": "c57",
+          "translation": ""
+        },
+        {
+          "end": 147.2,
+          "start": 145.0,
+          "text": "c58",
+          "translation": ""
+        },
+        {
+          "end": 149.7,
+          "start": 147.5,
+          "text": "c59",
+          "translation": ""
+        },
+        {
+          "end": 152.2,
+          "start": 150.0,
+          "text": "c60",
+          "translation": ""
+        },
+        {
+          "end": 154.7,
+          "start": 152.5,
+          "text": "c61",
+          "translation": ""
+        },
+        {
+          "end": 157.2,
+          "start": 155.0,
+          "text": "c62",
+          "translation": ""
+        },
+        {
+          "end": 159.7,
+          "start": 157.5,
+          "text": "c63",
+          "translation": ""
+        },
+        {
+          "end": 162.2,
+          "start": 160.0,
+          "text": "c64",
+          "translation": ""
+        },
+        {
+          "end": 164.7,
+          "start": 162.5,
+          "text": "c65",
+          "translation": ""
+        },
+        {
+          "end": 167.2,
+          "start": 165.0,
+          "text": "c66",
+          "translation": ""
+        },
+        {
+          "end": 169.7,
+          "start": 167.5,
+          "text": "c67",
+          "translation": ""
+        },
+        {
+          "end": 172.2,
+          "start": 170.0,
+          "text": "c68",
+          "translation": ""
+        },
+        {
+          "end": 174.7,
+          "start": 172.5,
+          "text": "c69",
+          "translation": ""
+        },
+        {
+          "end": 177.2,
+          "start": 175.0,
+          "text": "c70",
+          "translation": ""
+        },
+        {
+          "end": 179.7,
+          "start": 177.5,
+          "text": "c71",
+          "translation": ""
+        },
+        {
+          "end": 182.2,
+          "start": 180.0,
+          "text": "c72",
+          "translation": ""
+        },
+        {
+          "end": 184.7,
+          "start": 182.5,
+          "text": "c73",
+          "translation": ""
+        },
+        {
+          "end": 187.2,
+          "start": 185.0,
+          "text": "c74",
+          "translation": ""
+        },
+        {
+          "end": 189.7,
+          "start": 187.5,
+          "text": "c75",
+          "translation": ""
+        },
+        {
+          "end": 192.2,
+          "start": 190.0,
+          "text": "c76",
+          "translation": ""
+        },
+        {
+          "end": 194.7,
+          "start": 192.5,
+          "text": "c77",
+          "translation": ""
+        },
+        {
+          "end": 197.2,
+          "start": 195.0,
+          "text": "c78",
+          "translation": ""
+        },
+        {
+          "end": 199.7,
+          "start": 197.5,
+          "text": "c79",
+          "translation": ""
+        },
+        {
+          "end": 202.2,
+          "start": 200.0,
+          "text": "c80",
+          "translation": ""
+        },
+        {
+          "end": 204.7,
+          "start": 202.5,
+          "text": "c81",
+          "translation": ""
+        },
+        {
+          "end": 207.2,
+          "start": 205.0,
+          "text": "c82",
+          "translation": ""
+        },
+        {
+          "end": 209.7,
+          "start": 207.5,
+          "text": "c83",
+          "translation": ""
+        },
+        {
+          "end": 212.2,
+          "start": 210.0,
+          "text": "c84",
+          "translation": ""
+        },
+        {
+          "end": 214.7,
+          "start": 212.5,
+          "text": "c85",
+          "translation": ""
+        },
+        {
+          "end": 217.2,
+          "start": 215.0,
+          "text": "c86",
+          "translation": ""
+        },
+        {
+          "end": 219.7,
+          "start": 217.5,
+          "text": "c87",
+          "translation": ""
+        },
+        {
+          "end": 222.2,
+          "start": 220.0,
+          "text": "c88",
+          "translation": ""
+        },
+        {
+          "end": 224.7,
+          "start": 222.5,
+          "text": "c89",
+          "translation": ""
+        },
+        {
+          "end": 227.2,
+          "start": 225.0,
+          "text": "c90",
+          "translation": ""
+        },
+        {
+          "end": 229.7,
+          "start": 227.5,
+          "text": "c91",
+          "translation": ""
+        },
+        {
+          "end": 232.2,
+          "start": 230.0,
+          "text": "c92",
+          "translation": ""
+        },
+        {
+          "end": 234.7,
+          "start": 232.5,
+          "text": "c93",
+          "translation": ""
+        },
+        {
+          "end": 237.2,
+          "start": 235.0,
+          "text": "c94",
+          "translation": ""
+        },
+        {
+          "end": 239.7,
+          "start": 237.5,
+          "text": "c95",
+          "translation": ""
+        },
+        {
+          "end": 242.2,
+          "start": 240.0,
+          "text": "c96",
+          "translation": ""
+        },
+        {
+          "end": 244.7,
+          "start": 242.5,
+          "text": "c97",
+          "translation": ""
+        },
+        {
+          "end": 247.2,
+          "start": 245.0,
+          "text": "c98",
+          "translation": ""
+        },
+        {
+          "end": 249.7,
+          "start": 247.5,
+          "text": "c99",
+          "translation": ""
+        },
+        {
+          "end": 252.2,
+          "start": 250.0,
+          "text": "c100",
+          "translation": ""
+        },
+        {
+          "end": 254.7,
+          "start": 252.5,
+          "text": "c101",
+          "translation": ""
+        },
+        {
+          "end": 257.2,
+          "start": 255.0,
+          "text": "c102",
+          "translation": ""
+        },
+        {
+          "end": 259.7,
+          "start": 257.5,
+          "text": "c103",
+          "translation": ""
+        },
+        {
+          "end": 262.2,
+          "start": 260.0,
+          "text": "c104",
+          "translation": ""
+        },
+        {
+          "end": 264.7,
+          "start": 262.5,
+          "text": "c105",
+          "translation": ""
+        },
+        {
+          "end": 267.2,
+          "start": 265.0,
+          "text": "c106",
+          "translation": ""
+        },
+        {
+          "end": 269.7,
+          "start": 267.5,
+          "text": "c107",
+          "translation": ""
+        },
+        {
+          "end": 272.2,
+          "start": 270.0,
+          "text": "c108",
+          "translation": ""
+        },
+        {
+          "end": 274.7,
+          "start": 272.5,
+          "text": "c109",
+          "translation": ""
+        },
+        {
+          "end": 277.2,
+          "start": 275.0,
+          "text": "c110",
+          "translation": ""
+        },
+        {
+          "end": 279.7,
+          "start": 277.5,
+          "text": "c111",
+          "translation": ""
+        },
+        {
+          "end": 282.2,
+          "start": 280.0,
+          "text": "c112",
+          "translation": ""
+        },
+        {
+          "end": 284.7,
+          "start": 282.5,
+          "text": "c113",
+          "translation": ""
+        },
+        {
+          "end": 287.2,
+          "start": 285.0,
+          "text": "c114",
+          "translation": ""
+        },
+        {
+          "end": 289.7,
+          "start": 287.5,
+          "text": "c115",
+          "translation": ""
+        },
+        {
+          "end": 292.2,
+          "start": 290.0,
+          "text": "c116",
+          "translation": ""
+        },
+        {
+          "end": 294.7,
+          "start": 292.5,
+          "text": "c117",
+          "translation": ""
+        },
+        {
+          "end": 297.2,
+          "start": 295.0,
+          "text": "c118",
+          "translation": ""
+        },
+        {
+          "end": 299.7,
+          "start": 297.5,
+          "text": "c119",
+          "translation": ""
+        },
+        {
+          "end": 302.2,
+          "start": 300.0,
+          "text": "c120",
+          "translation": ""
+        },
+        {
+          "end": 304.7,
+          "start": 302.5,
+          "text": "c121",
+          "translation": ""
+        },
+        {
+          "end": 307.2,
+          "start": 305.0,
+          "text": "c122",
+          "translation": ""
+        },
+        {
+          "end": 309.7,
+          "start": 307.5,
+          "text": "c123",
+          "translation": ""
+        },
+        {
+          "end": 312.2,
+          "start": 310.0,
+          "text": "c124",
+          "translation": ""
+        },
+        {
+          "end": 314.7,
+          "start": 312.5,
+          "text": "c125",
+          "translation": ""
+        },
+        {
+          "end": 317.2,
+          "start": 315.0,
+          "text": "c126",
+          "translation": ""
+        },
+        {
+          "end": 319.7,
+          "start": 317.5,
+          "text": "c127",
+          "translation": ""
+        },
+        {
+          "end": 322.2,
+          "start": 320.0,
+          "text": "c128",
+          "translation": ""
+        },
+        {
+          "end": 324.7,
+          "start": 322.5,
+          "text": "c129",
+          "translation": ""
+        },
+        {
+          "end": 327.2,
+          "start": 325.0,
+          "text": "c130",
+          "translation": ""
+        },
+        {
+          "end": 329.7,
+          "start": 327.5,
+          "text": "c131",
+          "translation": ""
+        },
+        {
+          "end": 332.2,
+          "start": 330.0,
+          "text": "c132",
+          "translation": ""
+        },
+        {
+          "end": 334.7,
+          "start": 332.5,
+          "text": "c133",
+          "translation": ""
+        },
+        {
+          "end": 337.2,
+          "start": 335.0,
+          "text": "c134",
+          "translation": ""
+        },
+        {
+          "end": 339.7,
+          "start": 337.5,
+          "text": "c135",
+          "translation": ""
+        },
+        {
+          "end": 342.2,
+          "start": 340.0,
+          "text": "c136",
+          "translation": ""
+        },
+        {
+          "end": 344.7,
+          "start": 342.5,
+          "text": "c137",
+          "translation": ""
+        },
+        {
+          "end": 347.2,
+          "start": 345.0,
+          "text": "c138",
+          "translation": ""
+        },
+        {
+          "end": 349.7,
+          "start": 347.5,
+          "text": "c139",
+          "translation": ""
+        },
+        {
+          "end": 352.2,
+          "start": 350.0,
+          "text": "c140",
+          "translation": ""
+        },
+        {
+          "end": 354.7,
+          "start": 352.5,
+          "text": "c141",
+          "translation": ""
+        }
+      ],
+      "plan": {
+        "scenes": [
+          {
+            "duration_frames": 150,
+            "end_frame": 149,
+            "scene_hash": "baede89f2260719d79ba372864aa7c56991facf24118bf6a40e16751cb543c1b",
+            "scene_index": 0,
+            "start_frame": 0
+          },
+          {
+            "duration_frames": 300,
+            "end_frame": 449,
+            "scene_hash": "d9c26efc5dc770e7e9b25c281fa50190ca42a23e9e5889bb1cbd2f19539a3e32",
+            "scene_index": 1,
+            "start_frame": 150
+          },
+          {
+            "duration_frames": 150,
+            "end_frame": 599,
+            "scene_hash": "13803894de70b4eacad0f8da6424d2a5ba463365da6369b566ccf4e40515c634",
+            "scene_index": 2,
+            "start_frame": 450
+          },
+          {
+            "duration_frames": 525,
+            "end_frame": 1124,
+            "scene_hash": "c27deb970db146182ee7caca5a508884f97550a84df9d4a838d2288441082d0e",
+            "scene_index": 3,
+            "start_frame": 600
+          },
+          {
+            "duration_frames": 450,
+            "end_frame": 1574,
+            "scene_hash": "75acbaf3c70f69501a233d368d99ebd40eb7fcd346601de7c604613644ba7a40",
+            "scene_index": 4,
+            "start_frame": 1125
+          },
+          {
+            "duration_frames": 525,
+            "end_frame": 2099,
+            "scene_hash": "a3e31f56ce3476e71f52e14585792e2865281fff4191695650ad7f8e737ccaad",
+            "scene_index": 5,
+            "start_frame": 1575
+          },
+          {
+            "duration_frames": 225,
+            "end_frame": 2324,
+            "scene_hash": "141c9d3d19fb5bee88623fdb6ca6d38116d9c86f514011da81008122fa4ddc2f",
+            "scene_index": 6,
+            "start_frame": 2100
+          },
+          {
+            "duration_frames": 525,
+            "end_frame": 2849,
+            "scene_hash": "65c8316444e4c1161b8d4b0a80628ff075b77ac61d32ababb5cf5e430b9afcce",
+            "scene_index": 7,
+            "start_frame": 2325
+          },
+          {
+            "duration_frames": 450,
+            "end_frame": 3299,
+            "scene_hash": "08cff91f4c4d69e58716bef44a474bdb4bdad051c750c6d1fad59d9947f2c8df",
+            "scene_index": 8,
+            "start_frame": 2850
+          },
+          {
+            "duration_frames": 450,
+            "end_frame": 3749,
+            "scene_hash": "12fc6c6a7cd07bb2d26f074bfe0329769bd332344ae036bb8ebd785ef4779037",
+            "scene_index": 9,
+            "start_frame": 3300
+          },
+          {
+            "duration_frames": 150,
+            "end_frame": 3899,
+            "scene_hash": "47b4b043a3c683dfe61ad5acb93234ce17889bd0588e3ebefe1fb5415d281f1b",
+            "scene_index": 10,
+            "start_frame": 3750
+          },
+          {
+            "duration_frames": 525,
+            "end_frame": 4424,
+            "scene_hash": "1ec2ca5af5afd744c7b782962702031ee3524972702853614441449a6a8a6b8a",
+            "scene_index": 11,
+            "start_frame": 3900
+          },
+          {
+            "duration_frames": 375,
+            "end_frame": 4799,
+            "scene_hash": "ba04d66df421df8d5a5ecf2f67da1e153108e8a9996743c7bf059cb39d3e2173",
+            "scene_index": 12,
+            "start_frame": 4425
+          },
+          {
+            "duration_frames": 525,
+            "end_frame": 5324,
+            "scene_hash": "51bbfb48cea5fb83e26860f737c24741a7be011454b27d520f763683ac042bb6",
+            "scene_index": 13,
+            "start_frame": 4800
+          },
+          {
+            "duration_frames": 225,
+            "end_frame": 5549,
+            "scene_hash": "68fc844d978dd9ac9ca9bf7b6cfbeea1169f22be3a188646c97c3e9002b5f02a",
+            "scene_index": 14,
+            "start_frame": 5325
+          },
+          {
+            "duration_frames": 450,
+            "end_frame": 5999,
+            "scene_hash": "f5f8348cab98114cb5a49e1d8599dca41a430038accb4529852400cebf3e7007",
+            "scene_index": 15,
+            "start_frame": 5550
+          },
+          {
+            "duration_frames": 525,
+            "end_frame": 6524,
+            "scene_hash": "f926d50ca4ca1d8d67ebcf50646d287e996b393ba72db18c8a8b6104d7ab1af8",
+            "scene_index": 16,
+            "start_frame": 6000
+          },
+          {
+            "duration_frames": 450,
+            "end_frame": 6974,
+            "scene_hash": "843f5ca1a2852000a06b029e8a33b8c886538df90fb591970d9800e16e5fb09d",
+            "scene_index": 17,
+            "start_frame": 6525
+          },
+          {
+            "duration_frames": 150,
+            "end_frame": 7124,
+            "scene_hash": "75044816a0fd734755942b53367350a3fd7a6a62fb786eec14900c6e2b321ecd",
+            "scene_index": 18,
+            "start_frame": 6975
+          },
+          {
+            "duration_frames": 525,
+            "end_frame": 7649,
+            "scene_hash": "5081b8897b6868bf356685b0c8c32e0a20d14ed55d264f867a5c65f54cb34339",
+            "scene_index": 19,
+            "start_frame": 7125
+          },
+          {
+            "duration_frames": 450,
+            "end_frame": 8099,
+            "scene_hash": "0a7404a1edac129c210f918eef308e19af6155a361dc56540c6e39e04f9b2bd1",
+            "scene_index": 20,
+            "start_frame": 7650
+          },
+          {
+            "duration_frames": 450,
+            "end_frame": 8549,
+            "scene_hash": "6fbae590e1caa724dd7a92a1773ff9d15c0f1a95df8062f01a8b02d5e356b31c",
+            "scene_index": 21,
+            "start_frame": 8100
+          },
+          {
+            "duration_frames": 75,
+            "end_frame": 8624,
+            "scene_hash": "43d697280d6af4a80a85555d445480fa453fd3594536aa3c4416da2c126ea2d4",
+            "scene_index": 22,
+            "start_frame": 8550
+          },
+          {
+            "duration_frames": 600,
+            "end_frame": 9224,
+            "scene_hash": "b61fe38712bea3b6607cf1b1d22d6dc748f7436c40312ac942b1a8c1f0cc66fc",
+            "scene_index": 23,
+            "start_frame": 8625
+          },
+          {
+            "duration_frames": 75,
+            "end_frame": 9299,
+            "scene_hash": "b0baaad7e1f23c2fcb1417a03430777d8b86a0370abf0cf2ad4659d56ad30fce",
+            "scene_index": 24,
+            "start_frame": 9225
+          },
+          {
+            "duration_frames": 150,
+            "end_frame": 9449,
+            "scene_hash": "123b804bc414b3491b6e360e40b7d2cd298cc9409a70998e7b23635521d21f6c",
+            "scene_index": 25,
+            "start_frame": 9300
+          },
+          {
+            "duration_frames": 150,
+            "end_frame": 9599,
+            "scene_hash": "eb425c62ca930bd30ce1bde9ec89f73ff8c7fd73869de01d3a9929b786a8c055",
+            "scene_index": 26,
+            "start_frame": 9450
+          },
+          {
+            "duration_frames": 150,
+            "end_frame": 9749,
+            "scene_hash": "07ee483acd02150321855f1420a39097fa44b994c4523565054e54269efeeb23",
+            "scene_index": 27,
+            "start_frame": 9600
+          },
+          {
+            "duration_frames": 300,
+            "end_frame": 10049,
+            "scene_hash": "5d696d1c75878a09478ec812edb8d55c1a1756fbfcd6642fb45a220ddb76fe0f",
+            "scene_index": 28,
+            "start_frame": 9750
+          },
+          {
+            "duration_frames": 591,
+            "end_frame": 10640,
+            "scene_hash": "6e9a4678b94cbeb48885772da2b7da55885db061a9f2dcf64a3ea44034f213ce",
+            "scene_index": 29,
+            "start_frame": 10050
+          }
+        ],
+        "total_frames": 10641
+      },
+      "visuals": {
+        "aspect": "16:9",
+        "audio_manifest": "try-n2-48-52.audio_manifest.json",
+        "scenes": [
+          {
+            "accent": "badge_sweat",
+            "accent_at": 0.0,
+            "accent_duration": 2.2,
+            "background": "scenes/background/modern_japanese_office_interior___072c8801.webp",
+            "badge": "TRY! N2",
+            "cue": 0,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 532.8,
+              "font_scale": 1.0,
+              "has_furigana": false,
+              "line_height_factor": 1.35,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "standard"
+            },
+            "lineSprites": [
+              "cast/hana/hana_casual/O01_happy.png",
+              "cast/fumi/fumi_casual/O01_surprised.png"
+            ],
+            "overlay": {
+              "color": "#FDE047",
+              "kind": "impact_flash"
+            },
+            "sfx": [
+              {
+                "kind": "impact_flash_hit"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_surprised.png",
+            "subtitle": "Kể chuyện khó khăn & động viên bạn bè",
+            "template": "title",
+            "title": "Bài 6 (1): 48〜52",
+            "until_cue": 1
+          },
+          {
+            "accent": "badge_aha",
+            "accent_at": 11.864,
+            "accent_duration": 2.4,
+            "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+            "board": {
+              "kaiwa": [
+                {
+                  "atLine": 0,
+                  "text": "急{いそ}いで送{おく}った[[ばかりに]]…もう二度{にど}と急{いそ}ぐ[[もんか]]！",
+                  "vi": "Chỉ tại vội vàng gửi đi… quyết không vội nữa!",
+                  "who": "はな"
+                },
+                {
+                  "atLine": 1,
+                  "text": "今{いま}さら悩{なや}む[[ことはない]]よ。取{と}り消{け}しできたんでしょ？",
+                  "vi": "Giờ không cần lo đâu. Thu hồi kịp rồi mà?",
+                  "who": "ふみ"
+                },
+                {
+                  "atLine": 2,
+                  "text": "今{いま}の会話{かいわ}、もう第{だい}6課{か}の文法{ぶんぽう}だらけですね！",
+                  "vi": "Mới mấy câu đã toàn ngữ pháp Bài 6 rồi!",
+                  "who": "いずみ先生"
+                },
+                {
+                  "atLine": 3,
+                  "text": "48番{ばん}〜52番{ばん}、各{かく}3つの場面{ばめん}で学{まな}びましょう。",
+                  "vi": "Học mẫu 48〜52 qua 3 tình huống nhé!",
+                  "who": "いずみ先生"
+                }
+              ],
+              "reveal": true,
+              "title": "Tình huống mở bài"
+            },
+            "cue": 2,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 390,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "max_visible": 2,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "kaiwa_window"
+            },
+            "lines": [
+              {
+                "sprite": "cast/hana/hana_casual/O01_thinking.png",
+                "text": "急{いそ}いで送{おく}ったばかりに…もう二度{にど}と急{いそ}ぐもんか！",
+                "vi": "Chỉ tại vội vàng gửi đi… từ nay quyết không vội nữa đâu!",
+                "who": "はな"
+              },
+              {
+                "sprite": "cast/fumi/fumi_casual/O01_thinking.png",
+                "text": "まあまあ、今{いま}さら悩{なや}むことはないよ。取{と}り消{け}しできたんでしょ？",
+                "vi": "Thôi nào, giờ không cần lo nữa đâu. Cậu thu hồi tin nhắn kịp rồi mà?",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+                "text": "ふふ、今{いま}の会話{かいわ}、もう第{だい}6課{か}の文法{ぶんぽう}だらけですね！",
+                "vi": "Hihi, mới mấy câu mà toàn ngữ pháp Bài 6 rồi đấy nhé!",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+                "text": "48番{ばん}から52番{ばん}まで、各{かく}3つの場面{ばめん}で学{まな}びましょう。",
+                "vi": "Từ mẫu 48 đến 52, mỗi mẫu ta cùng học qua 3 tình huống nhé!",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "kind": "sunbeam_diagonal",
+              "opacity": 0.42
+            },
+            "sfx": [
+              {
+                "kind": "whoosh"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u03"
+              },
+              {
+                "at_s": 11.864,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+            "template": "vn",
+            "until_cue": 5
+          },
+          {
+            "accent": "badge_sparkle",
+            "accent_at": 5.242,
+            "accent_duration": 2.4,
+            "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+            "cue": 6,
+            "join": "+",
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 593.6,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "horizontal_formula"
+            },
+            "note": "Nặng sắc thái hối tiếc hơn 「～せいで」.",
+            "overlay": {
+              "kind": "grid_notebook",
+              "opacity": 0.32
+            },
+            "parts": [
+              {
+                "label": "Thể thường",
+                "text": "普通形{ふつうけい}",
+                "tone": "pink"
+              },
+              {
+                "label": "Danh/Tính na",
+                "text": "なAな／Nな",
+                "tone": "sky"
+              },
+              {
+                "label": "Chỉ vì...",
+                "text": "ばかりに",
+                "tone": "sun"
+              }
+            ],
+            "result": {
+              "label": "Hối tiếc đáng tiếc",
+              "text": "悪{わる}い結果{けっか}"
+            },
+            "sfx": [
+              {
+                "kind": "pop"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u07"
+              },
+              {
+                "at_s": 5.242,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+            "template": "grammar",
+            "title": "Mẫu 48: Chỉ vì ~ 「～ばかりに」",
+            "until_cue": 7
+          },
+          {
+            "accent": "badge_exclaim",
+            "accent_at": 11.685,
+            "accent_duration": 2.4,
+            "background": "scenes/background/cozy_japanese_cafe_interior_illu__66a2b50f.webp",
+            "board": {
+              "kaiwa": [
+                {
+                  "atLine": 1,
+                  "text": "店{みせ}の倉庫{そうこ}が牛乳{ぎゅうにゅう}だらけだけど、何事{なにごと}？",
+                  "vi": "Kho quán toàn sữa bò, chuyện gì vậy?",
+                  "who": "ふみ"
+                },
+                {
+                  "atLine": 2,
+                  "text": "ゼロを1つ多{おお}く打{う}った[[ばかりに]]、100本{ぽん}届{とど}いちゃって…。",
+                  "vi": "Tại gõ dư một số 0 mà 100 hộp giao tới...",
+                  "who": "はな"
+                },
+                {
+                  "atLine": 3,
+                  "text": "今日{きょう}は全員{ぜんいん}ミルク三昧{ざんまい}だ。",
+                  "vi": "Hôm nay cả quán uống sữa ngập tràn rồi.",
+                  "who": "ふみ"
+                },
+                {
+                  "atLine": 4,
+                  "text": "笑{わら}う[[ことはない]]でしょ！店長{てんちょう}に謝{あやま}ってくるよ。",
+                  "vi": "Đừng cười nữa! Để em đi xin lỗi đây.",
+                  "who": "はな"
+                },
+                {
+                  "atLine": 5,
+                  "text": "一緒{いっしょ}に謝{あやま}ってあげるから元気{げんき}出{だ}して。",
+                  "vi": "Anh đi xin lỗi cùng cho, tươi tỉnh lên.",
+                  "who": "ふみ"
+                }
+              ],
+              "reveal": true,
+              "title": "Tình huống 1: Đặt nhầm 100 hộp sữa"
+            },
+            "cue": 8,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 390,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "max_visible": 2,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "kaiwa_window"
+            },
+            "lines": [
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+                "text": "場面{ばめん}1、バイト先{さき}でミスをしたはなさんの会話{かいわ}です。",
+                "vi": "Tình huống 1: Hội thoại khi Hana mắc lỗi ở chỗ làm thêm.",
+                "who": "いずみ先生"
+              },
+              {
+                "danmaku": [
+                  {
+                    "lane": 0,
+                    "meaning": "Nhà kho",
+                    "word": "倉庫{そうこ}"
+                  }
+                ],
+                "sprite": "cast/fumi/fumi_casual/O01_thinking.png",
+                "text": "はな、店{みせ}の倉庫{そうこ}が牛乳{ぎゅうにゅう}だらけだけど、何事{なにごと}？",
+                "vi": "Hana, kho quán toàn sữa bò thế này, có chuyện gì vậy?",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_thinking.png",
+                "text": "ゼロを1つ多{おお}く打{う}ったばかりに、100本{ぽん}届{とど}いちゃって…。",
+                "vi": "Chỉ tại gõ dư một số 0 mà tận 100 hộp giao tới luôn...",
+                "who": "はな"
+              },
+              {
+                "danmaku": [
+                  {
+                    "lane": 0,
+                    "meaning": "Thỏa thích / ngập tràn",
+                    "word": "三昧{ざんまい}"
+                  }
+                ],
+                "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+                "text": "うっかりしてたね。今日{きょう}は全員{ぜんいん}ミルク三昧{ざんまい}だ。",
+                "vi": "Cậu lơ đãng quá đấy. Hôm nay cả quán uống sữa thay cơm rồi.",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_happy.png",
+                "text": "笑{わら}うことはないでしょ！店長{てんちょう}に謝{あやま}ってくるよ。",
+                "vi": "Đừng có cười nữa chứ! Để em đi xin lỗi quản lý đây.",
+                "who": "はな"
+              },
+              {
+                "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+                "text": "はいはい、一緒{いっしょ}に謝{あやま}ってあげるから元気{げんき}出{だ}して。",
+                "vi": "Rồi rồi, anh đi xin lỗi cùng cho, tươi tỉnh lên nào.",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+                "text": "普通形{ふつうけい}につきますが、な形容詞{けいようし}と名詞{めいし}は「な」を付{つ}けます。",
+                "vi": "Đi với thể thường, riêng tính từ 「な」 và danh từ thì thêm 「な」.",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "kind": "camera_viewfinder",
+              "label": "REC ●"
+            },
+            "sfx": [
+              {
+                "kind": "pop"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u09"
+              },
+              {
+                "at_s": 11.685,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+            "template": "vn",
+            "until_cue": 14
+          },
+          {
+            "accent": "stamp_ng",
+            "accent_at": 28.274,
+            "accent_duration": 2.4,
+            "background": "scenes/background/school_library_background_illust__32b81220.webp",
+            "board": {
+              "formula": "寝坊{ねぼう}した[[ばかりに]]、聴解{ちょうかい}を逃{のが}した。",
+              "meaning": "Chỉ vì ngủ quên mà lỡ mất phần nghe hiểu.",
+              "note": "Cấm dùng cho kết quả tốt: 「合格{ごうかく}したばかりに」 ❌",
+              "style": "chalkboard",
+              "title": "Mẫu 48: Tình huống 2 & Lưu ý"
+            },
+            "cue": 15,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 419.9,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "chalkboard"
+            },
+            "lines": [
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "場面{ばめん}2、資格{しかく}試験{しけん}の苦{にが}い思{おも}い出{で}を聞{き}きましょう。",
+                "vi": "Tình huống 2: Nghe kỷ niệm đáng tiếc trong kỳ thi chứng chỉ nhé.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "一年間{いちねんかん}、毎日{まいにち}遅{おそ}くまで試験{しけん}勉強{べんきょう}を続{つづ}けてきた。",
+                "vi": "Suốt một năm, ngày nào tôi cũng học thi đến tận khuya.",
+                "who": "いずみ先生"
+              },
+              {
+                "danmaku": [
+                  {
+                    "lane": 0,
+                    "meaning": "Nghe hiểu",
+                    "word": "聴解{ちょうかい}"
+                  }
+                ],
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "しかし当日{とうじつ}、寝坊{ねぼう}したばかりに聴解{ちょうかい}が途中{とちゅう}からになった。",
+                "vi": "Thế nhưng hôm thi, chỉ vì ngủ quên mà phần nghe hiểu bị lỡ dở.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "あと1点{てん}足{た}りないばかりに、不合格{ふごうかく}になってしまったのだ。",
+                "vi": "Chỉ vì thiếu đúng 1 điểm nữa thôi mà tôi đã bị trượt mất.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_thinking.png",
+                "text": "先生{せんせい}、「合格{ごうかく}したばかりに」とは言{い}えないんですか？",
+                "vi": "Cô ơi, mình có nói 「合格したばかりに」 cho việc đỗ không ạ?",
+                "who": "はな"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "いい質問{しつもん}！良{よ}い結果{けっか}には使{つか}えないのが大切{たいせつ}な点{てん}です。",
+                "vi": "Câu hỏi hay! Điểm quan trọng là không dùng cho kết quả tốt nhé.",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "kind": "dust_particles",
+              "opacity": 0.35
+            },
+            "sfx": [
+              {
+                "kind": "pop"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u16"
+              },
+              {
+                "at_s": 0.25,
+                "duration_s": 1.4,
+                "kind": "chalk",
+                "source": "auto_enrich",
+                "utterance_id": "u16"
+              },
+              {
+                "at_s": 28.274,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+            "template": "vn",
+            "until_cue": 20
+          },
+          {
+            "accent": "badge_sigh",
+            "accent_at": 17.333,
+            "accent_duration": 2.2,
+            "background": "scenes/background/rainy_japanese_street_illustration_45b6d544.webp",
+            "board": {
+              "kaiwa": [
+                {
+                  "atLine": 1,
+                  "text": "新{あたら}しいカメラを買{か}ったのに、外{そと}は土砂降{どしゃぶ}りだよ。",
+                  "vi": "Mua máy mới mà ngoài trời mưa như trút.",
+                  "who": "はな"
+                },
+                {
+                  "atLine": 2,
+                  "text": "台風{たいふう}が近{ちか}づいている[[ばかりに]]、撮影{さつえい}会{かい}も中止{ちゅうし}だって。",
+                  "vi": "Tại bão đến gần mà buổi chụp cũng hủy.",
+                  "who": "ふみ"
+                },
+                {
+                  "atLine": 3,
+                  "text": "運{うん}が悪{わる}い[[ばかりに]]最悪{さいあく}だよ。",
+                  "vi": "Đúng là đen đủi hết chỗ nói.",
+                  "who": "はな"
+                },
+                {
+                  "atLine": 4,
+                  "text": "カフェでケーキの撮影{さつえい}大会{たいかい}に切{き}り替{か}えようよ。",
+                  "vi": "Đổi sang chụp bánh ngọt ở quán cà phê đi!",
+                  "who": "ふみ"
+                },
+                {
+                  "atLine": 5,
+                  "text": "それならおいしいし最高{さいこう}だね！",
+                  "vi": "Thế thì vừa ngon vừa hết ý luôn!",
+                  "who": "はな"
+                }
+              ],
+              "reveal": true,
+              "title": "Tình huống 3: Trời mưa hủy lịch chụp"
+            },
+            "cue": 21,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 390,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "max_visible": 2,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "kaiwa_window"
+            },
+            "lines": [
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "場面{ばめん}3、カメラ好{ず}きな二人{ふたり}の週末{しゅうまつ}の会話{かいわ}です。",
+                "vi": "Tình huống 3: Hội thoại cuối tuần của hai bạn mê chụp ảnh.",
+                "who": "いずみ先生"
+              },
+              {
+                "danmaku": [
+                  {
+                    "lane": 0,
+                    "meaning": "Mưa như trút nước",
+                    "word": "土砂降{どしゃぶ}り"
+                  }
+                ],
+                "sprite": "cast/hana/hana_casual/O01_neutral.png",
+                "text": "せっかく新{あたら}しいカメラを買{か}ったのに、外{そと}は土砂降{どしゃぶ}りだよ。",
+                "vi": "Mất công mua máy ảnh mới mà ngoài trời lại mưa như trút nước.",
+                "who": "はな"
+              },
+              {
+                "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+                "text": "台風{たいふう}が近{ちか}づいているばかりに、撮影{さつえい}会{かい}も中止{ちゅうし}だって。",
+                "vi": "Chỉ tại bão đang đến gần mà buổi chụp ảnh cũng bị hủy luôn rồi.",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_happy.png",
+                "text": "今日{きょう}だけ休{やす}みなのに！運{うん}が悪{わる}いばかりに最悪{さいあく}だよ。",
+                "vi": "Chỉ có hôm nay được nghỉ thôi mà! Đúng là đen đủi hết chỗ nói.",
+                "who": "はな"
+              },
+              {
+                "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+                "text": "じゃあ、カフェでケーキの撮影{さつえい}大会{たいかい}に切{き}り替{か}えようよ。",
+                "vi": "Thế thì đổi sang đại hội chụp ảnh bánh ngọt ở quán cà phê đi!",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_happy.png",
+                "text": "おっ、それならおいしいし最高{さいこう}だね！",
+                "vi": "Ồ, thế thì vừa ngon vừa hết ý luôn đấy!",
+                "who": "はな"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "書{か}き言葉{ことば}では「～であるばかりに」の形{かたち}もよく出{で}ますよ。",
+                "vi": "Trong văn viết cũng rất hay gặp dạng 「～であるばかりに」 nhé.",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "color": "#D63329",
+              "kind": "line_badge",
+              "label": "文法"
+            },
+            "sfx": [
+              {
+                "kind": "whoosh"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u22"
+              },
+              {
+                "at_s": 17.333,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+            "template": "vn",
+            "until_cue": 27
+          },
+          {
+            "accent": "badge_question",
+            "accent_at": 0.0,
+            "accent_duration": 2.2,
+            "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+            "board": {
+              "formula": "V辞書形{じしょけい} ＋ [[ことはない／こともない]]",
+              "meaning": "Không cần thiết phải ~ / Không làm ~ cũng được",
+              "note": "Trấn an, động viên nhẹ nhàng; đi với động từ thể từ điển.",
+              "style": "chalkboard",
+              "title": "Mẫu 49: Không cần 「～ことはない」"
+            },
+            "cue": 28,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 411.3,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "chalkboard"
+            },
+            "lines": [
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "さて、友達{ともだち}が落ち込{おちこ}んでいるとき、どう励{はげ}ましますか？",
+                "vi": "Nào, khi bạn mình đang buồn bã thì ta động viên thế nào nhỉ?",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "49番{ばん}は「必要{ひつよう}ないよ」と優{やさ}しく言{い}う「～ことはない」です。",
+                "vi": "Mẫu 49 là 「～ことはない」, khuyên nhủ nhẹ nhàng \"không cần phải...\".",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "動詞{どうし}の辞書形{じしょけい}につき、相手{あいて}を安心{あんしん}させたり励{はげ}ますときに使{つか}います。",
+                "vi": "Đi với động từ thể từ điển, dùng khi muốn trấn an hoặc động viên đối phương.",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "kind": "grid_notebook",
+              "opacity": 0.32
+            },
+            "sfx": [
+              {
+                "at_s": 0.0,
+                "kind": "pop",
+                "source": "auto_enrich"
+              },
+              {
+                "kind": "whoosh"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u29"
+              },
+              {
+                "at_s": 0.25,
+                "duration_s": 1.4,
+                "kind": "chalk",
+                "source": "auto_enrich",
+                "utterance_id": "u29"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+            "template": "vn",
+            "until_cue": 30
+          },
+          {
+            "accent": "badge_heart",
+            "accent_at": 23.14,
+            "accent_duration": 2.4,
+            "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+            "board": {
+              "kaiwa": [
+                {
+                  "atLine": 1,
+                  "text": "緊張{きんちょう}でお腹{なか}が痛{いた}くなってきたよ…。",
+                  "vi": "Em hồi hộp tới mức đau bụng luôn rồi...",
+                  "who": "はな"
+                },
+                {
+                  "atLine": 2,
+                  "text": "そんなにおびえる[[ことはない]]よ。準備{じゅんび}は完璧{かんぺき}なんだから。",
+                  "vi": "Không việc gì phải sợ. Chuẩn bị hoàn hảo rồi.",
+                  "who": "ふみ"
+                },
+                {
+                  "atLine": 3,
+                  "text": "質問{しつもん}に答{こた}えられなかったらどうしよう。",
+                  "vi": "Nhỡ không trả lời được câu hỏi thì sao ạ?",
+                  "who": "はな"
+                },
+                {
+                  "atLine": 4,
+                  "text": "完璧{かんぺき}を目{め}指{ざ}す[[ことはない]]さ。笑顔{えがお}で話{はな}せば大丈夫{だいじょうぶ}！",
+                  "vi": "Không cần hoàn hảo đâu. Cứ cười tự tin là ổn!",
+                  "who": "ふみ"
+                },
+                {
+                  "atLine": 5,
+                  "text": "深呼吸{しんこきゅう}して、落{お}ち着{つ}いて話{はな}してみるね。",
+                  "vi": "Em hít thở sâu rồi bình tĩnh nói thử xem ạ.",
+                  "who": "はな"
+                }
+              ],
+              "reveal": true,
+              "title": "Tình huống 1: Động viên trước giờ thi"
+            },
+            "cue": 31,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 390,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "max_visible": 2,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "kaiwa_window"
+            },
+            "lines": [
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_smile.png",
+                "text": "場面{ばめん}1、発表{はっぴょう}前{まえ}に緊張{きんちょう}しているはなさんの会話{かいわ}です。",
+                "vi": "Tình huống 1: Hana đang hồi hộp trước giờ thuyết trình.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_thinking.png",
+                "text": "ふみ先輩{せんぱい}、緊張{きんちょう}でお腹{なか}が痛{いた}くなってきたよ…。",
+                "vi": "Anh Fumi ơi, em hồi hộp tới mức đau bụng luôn rồi nè...",
+                "who": "はな"
+              },
+              {
+                "danmaku": [
+                  {
+                    "lane": 0,
+                    "meaning": "Sợ hãi, run sợ",
+                    "word": "おびえる"
+                  }
+                ],
+                "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+                "text": "そんなにおびえることはないよ。準備{じゅんび}は完璧{かんぺき}なんだから。",
+                "vi": "Không việc gì phải sợ thế đâu. Em chuẩn bị hoàn hảo rồi mà.",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_neutral.png",
+                "text": "でも、もし質問{しつもん}に答{こた}えられなかったらどうしよう。",
+                "vi": "Nhưng nhỡ em không trả lời được câu hỏi thì sao ạ?",
+                "who": "はな"
+              },
+              {
+                "sprite": "cast/fumi/fumi_casual/O01_happy.png",
+                "text": "完璧{かんぺき}を目{め}指{ざ}すことはないさ。笑顔{えがお}で話{はな}せば大丈夫{だいじょうぶ}！",
+                "vi": "Không cần phải nhắm tới sự hoàn hảo đâu. Cứ cười nói tự tin là ổn!",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_happy.png",
+                "text": "うん！深呼吸{しんこきゅう}して、落{お}ち着{つ}いて話{はな}してみるね。",
+                "vi": "Vâng! Em sẽ hít thở sâu rồi bình tĩnh nói thử xem ạ.",
+                "who": "はな"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_smile.png",
+                "text": "「心配{しんぱい}することはない」は相手{あいて}を安心{あんしん}させる定番{ていばん}です。",
+                "vi": "「心配することはない」 là câu quen thuộc để giúp người khác yên tâm.",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "kind": "camera_viewfinder",
+              "label": "REC ●"
+            },
+            "sfx": [
+              {
+                "kind": "pop"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u32"
+              },
+              {
+                "at_s": 23.14,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_smile.png",
+            "template": "vn",
+            "until_cue": 37
+          },
+          {
+            "accent": "badge_exclaim",
+            "accent_at": 5.8,
+            "accent_duration": 2.2,
+            "background": "scenes/background/bg_japanese_bookstore.webp",
+            "board": {
+              "kaiwa": [
+                {
+                  "atLine": 1,
+                  "text": "かごの中{なか}が参考書{さんこうしょ}で山盛{やまも}りになってるけど！",
+                  "vi": "Giỏ hàng chất thành núi sách tham khảo rồi!",
+                  "who": "ふみ"
+                },
+                {
+                  "atLine": 2,
+                  "text": "棚{たな}の本{ほん}を全部{ぜんぶ}買{か}おうと思{おも}って！",
+                  "vi": "Em định mua hết cả kệ sách luôn đấy!",
+                  "who": "はな"
+                },
+                {
+                  "atLine": 3,
+                  "text": "そんなに買{か}う[[こともない]]よ。まず1冊{いっさつ}をしっかりやりなよ。",
+                  "vi": "Không cần mua nhiều thế đâu. Làm kỹ 1 cuốn đã.",
+                  "who": "ふみ"
+                },
+                {
+                  "atLine": 4,
+                  "text": "お財布{さいふ}の中{なか}も軽{かる}くなっちゃうもんね。",
+                  "vi": "Ví tiền cũng nhẹ hẫng đi mất thật.",
+                  "who": "はな"
+                }
+              ],
+              "reveal": true,
+              "title": "Tình huống 2: Núi sách ở hiệu sách"
+            },
+            "cue": 38,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 390,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "max_visible": 2,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "kaiwa_window"
+            },
+            "lines": [
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+                "text": "場面{ばめん}2、書店{しょてん}で参考書{さんこうしょ}を選{えら}ぶ二人{ふたり}を見{み}てみましょう。",
+                "vi": "Tình huống 2: Cùng xem hai bạn chọn sách tham khảo ở hiệu sách nhé.",
+                "who": "いずみ先生"
+              },
+              {
+                "danmaku": [
+                  {
+                    "lane": 0,
+                    "meaning": "Chất cao như núi",
+                    "word": "山盛{やまも}り"
+                  }
+                ],
+                "sprite": "cast/fumi/fumi_casual/O01_happy.png",
+                "text": "はな、かごの中{なか}が参考書{さんこうしょ}で山盛{やまも}りになってるけど！",
+                "vi": "Hana, giỏ hàng của em chất thành núi sách tham khảo rồi kìa!",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_happy.png",
+                "text": "合格{ごうかく}したいから、棚{たな}の本{ほん}を全部{ぜんぶ}買{か}おうと思{おも}って！",
+                "vi": "Vì muốn đỗ nên em định mua hết cả kệ sách luôn đấy!",
+                "who": "はな"
+              },
+              {
+                "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+                "text": "そんなに買{か}うこともないよ。まず1冊{いっさつ}をしっかりやりなよ。",
+                "vi": "Cũng không cần mua nhiều thế đâu. Làm kỹ 1 cuốn trước đã nào.",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_thinking.png",
+                "text": "たしかに…お財布{さいふ}の中{なか}も軽{かる}くなっちゃうもんね。",
+                "vi": "Công nhận... ví tiền cũng nhẹ hẫng đi mất thật.",
+                "who": "はな"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+                "text": "「～こともない」にすると、「絶対{ぜったい}ダメ」より柔{やわ}らかい響{ひび}きになります。",
+                "vi": "Đổi sang 「～こともない」 thì nghe nhẹ nhàng, bớt gắt hơn nữa.",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "color": "#D63329",
+              "kind": "line_badge",
+              "label": "文法"
+            },
+            "sfx": [
+              {
+                "kind": "pop"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u39"
+              },
+              {
+                "at_s": 5.8,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+            "template": "vn",
+            "until_cue": 43
+          },
+          {
+            "accent": "swap_arrows",
+            "accent_at": 20.777,
+            "accent_duration": 2.4,
+            "background": "scenes/background/modern_workspace_illustration_4e302e95.webp",
+            "cue": 44,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 690.6,
+              "font_scale": 0.88,
+              "has_furigana": false,
+              "line_height_factor": 1.35,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "side_by_side"
+            },
+            "left": {
+              "items": [
+                "Khuyên nhủ, động viên bạn bè",
+                "Sắc thái nhẹ nhàng, an ủi",
+                "Tránh nói với cấp trên"
+              ],
+              "title": "「～ことはない」",
+              "tone": "sky"
+            },
+            "lineSprites": [
+              "izumi-vn/izumi_casual/O01_pointing.png",
+              "izumi-vn/izumi_casual/O01_pointing.png",
+              "izumi-vn/izumi_casual/O01_pointing.png",
+              "cast/hana/hana_casual/O01_thinking.png",
+              "izumi-vn/izumi_casual/O01_pointing.png",
+              "izumi-vn/izumi_casual/O01_pointing.png"
+            ],
+            "overlay": {
+              "kind": "white_flash"
+            },
+            "right": {
+              "items": [
+                "Cho phép, miễn nghĩa vụ",
+                "Khách quan, trung tính",
+                "Dùng được rộng hơn"
+              ],
+              "title": "「～なくてもいい」",
+              "tone": "sun"
+            },
+            "sfx": [
+              {
+                "kind": "pop"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u45"
+              },
+              {
+                "at_s": 20.777,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+            "template": "compare",
+            "title": "Phân biệt 「ことはない」 vs 「なくてもいい」",
+            "until_cue": 49
+          },
+          {
+            "accent": "badge_sparkle",
+            "accent_at": 5.415,
+            "accent_duration": 2.2,
+            "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+            "cue": 50,
+            "join": "+",
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 658.9,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "horizontal_formula"
+            },
+            "note": "Giống 「～より」 nhưng đối chiếu rõ 2 đối tượng hơn.",
+            "overlay": {
+              "kind": "grid_notebook",
+              "opacity": 0.32
+            },
+            "parts": [
+              {
+                "label": "Danh từ mốc",
+                "text": "名詞{めいし}",
+                "tone": "pink"
+              },
+              {
+                "label": "So với...",
+                "text": "に比{くら}べて",
+                "tone": "sky"
+              }
+            ],
+            "result": {
+              "label": "So sánh chênh lệch",
+              "text": "違{ちが}いを対比{たいひ}"
+            },
+            "sfx": [
+              {
+                "kind": "whoosh"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u51"
+              },
+              {
+                "at_s": 5.415,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+            "template": "grammar",
+            "title": "Mẫu 50: So với ~ 「～に比{くら}べて」",
+            "until_cue": 51
+          },
+          {
+            "accent": "badge_shy",
+            "accent_at": 23.406,
+            "accent_duration": 2.2,
+            "background": "scenes/background/bg_school_hallway.webp",
+            "board": {
+              "kaiwa": [
+                {
+                  "atLine": 1,
+                  "text": "最近{さいきん}ニュースを聞{き}き取{と}れるようになったよね。",
+                  "vi": "Dạo này em nghe hiểu tin tức rồi nhỉ.",
+                  "who": "ふみ"
+                },
+                {
+                  "atLine": 2,
+                  "text": "去年{きょねん}[[に比{くら}べて]]語彙{ごい}が増{ふ}えたおかげかも！",
+                  "vi": "Nhờ vốn từ tăng so với năm ngoái đấy ạ!",
+                  "who": "はな"
+                },
+                {
+                  "atLine": 3,
+                  "text": "去年{きょねん}は3単語{たんご}に1回{いっかい}「えっ？」って聞{き}き返{かえ}してたもんね。",
+                  "vi": "Năm ngoái cứ 3 từ lại hỏi 'hả?' một lần.",
+                  "who": "ふみ"
+                },
+                {
+                  "atLine": 4,
+                  "text": "昔{むかし}[[と比{くら}べて]]いじわる言{い}わないでくださいよ！",
+                  "vi": "Đừng đem chuyện xưa ra trêu em nữa!",
+                  "who": "はな"
+                },
+                {
+                  "atLine": 5,
+                  "text": "すごく上達{じょうたつ}したって褒{ほ}めたんだよ。",
+                  "vi": "Anh đang khen em tiến bộ vượt bậc đấy.",
+                  "who": "ふみ"
+                }
+              ],
+              "reveal": true,
+              "title": "Tình huống 1: Tiến bộ so với năm ngoái"
+            },
+            "cue": 52,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 390,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "max_visible": 2,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "kaiwa_window"
+            },
+            "lines": [
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_smile.png",
+                "text": "場面{ばめん}1、日本語{にほんご}の成長{せいちょう}を振{ふ}り返{かえ}る二人{ふたり}の会話{かいわ}です。",
+                "vi": "Tình huống 1: Hai bạn nhìn lại sự tiến bộ tiếng Nhật của mình.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+                "text": "はな、最近{さいきん}ニュースを聞{き}き取{と}れるようになったよね。",
+                "vi": "Hana, dạo này em nghe hiểu được tin tức rồi nhỉ.",
+                "who": "ふみ"
+              },
+              {
+                "danmaku": [
+                  {
+                    "lane": 0,
+                    "meaning": "Vốn từ vựng",
+                    "word": "語彙{ごい}"
+                  }
+                ],
+                "sprite": "cast/hana/hana_casual/O01_thinking.png",
+                "text": "本当{ほんとう}ですか？去年{きょねん}に比{くら}べて語彙{ごい}が増{ふ}えたおかげかも！",
+                "vi": "Thật ạ? Chắc nhờ vốn từ tăng lên so với năm ngoái đấy ạ!",
+                "who": "はな"
+              },
+              {
+                "sprite": "cast/fumi/fumi_casual/O01_surprised.png",
+                "text": "去年{きょねん}は3単語{たんご}に1回{いっかい}「えっ？」って聞{き}き返{かえ}してたもんね。",
+                "vi": "Năm ngoái cứ 3 từ là em lại hỏi \"hả?\" một lần mà.",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_happy.png",
+                "text": "もう、昔{むかし}と比{くら}べていじわる言{い}わないでくださいよ！",
+                "vi": "Thôi mà, đừng có đem chuyện ngày xưa ra trêu em nữa!",
+                "who": "はな"
+              },
+              {
+                "danmaku": [
+                  {
+                    "lane": 0,
+                    "meaning": "Tiến bộ, giỏi lên",
+                    "word": "上達{じょうたつ}"
+                  }
+                ],
+                "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+                "text": "ごめんごめん、すごく上達{じょうたつ}したって褒{ほ}めたんだよ。",
+                "vi": "Xin lỗi xin lỗi, anh đang khen em tiến bộ vượt bậc đấy chứ.",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_smile.png",
+                "text": "「名詞{めいし}＋に比{くら}べて」で、比{くら}べる基準{きじゅん}を明確{めいかく}にできます。",
+                "vi": "Dùng 「Danh từ + に比べて」 giúp nêu rõ mốc đối tượng đem so sánh.",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "kind": "sunbeam_diagonal",
+              "opacity": 0.42
+            },
+            "sfx": [
+              {
+                "kind": "pop"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u53"
+              },
+              {
+                "at_s": 23.406,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_smile.png",
+            "template": "vn",
+            "until_cue": 58
+          },
+          {
+            "accent": "star",
+            "accent_at": 23.043,
+            "accent_duration": 2.2,
+            "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+            "cue": 59,
+            "highlight": 2,
+            "items": [
+              {
+                "label": "Tiền nhà Tokyo",
+                "tone": "pink",
+                "value": 85
+              },
+              {
+                "label": "Tiền nhà Quê",
+                "tone": "sky",
+                "value": 40
+              },
+              {
+                "label": "Giao thông Tokyo",
+                "tone": "mint",
+                "value": 95
+              },
+              {
+                "label": "Giao thông Quê",
+                "tone": "sun",
+                "value": 45
+              }
+            ],
+            "kind": "bar",
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 532.8,
+              "font_scale": 1.0,
+              "has_furigana": false,
+              "line_height_factor": 1.35,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "standard"
+            },
+            "overlay": {
+              "kind": "next_stop_hud",
+              "label": "Next lesson",
+              "opacity": 0.96
+            },
+            "sfx": [
+              {
+                "kind": "pop"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u60"
+              },
+              {
+                "at_s": 23.043,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_confident.png",
+            "template": "chart",
+            "title": "Tình huống 2: Tokyo vs Địa phương",
+            "until_cue": 63
+          },
+          {
+            "accent": "badge_aha",
+            "accent_at": 30.827,
+            "accent_duration": 2.4,
+            "background": "scenes/background/bg_japanese_ramen_shop.webp",
+            "cue": 64,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 651.5,
+              "font_scale": 0.78,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "side_by_side"
+            },
+            "left": {
+              "items": [
+                "So sánh mức độ hơn/kém",
+                "Đi với danh từ mốc so sánh",
+                "去年{きょねん}に比{くら}べて暖{あたた}かい"
+              ],
+              "title": "「～に比{くら}べて」",
+              "tone": "sky"
+            },
+            "lineSprites": [
+              "izumi-vn/izumi_casual/O01_pointing.png",
+              "cast/hana/hana_casual/O01_neutral.png",
+              "cast/fumi/fumi_casual/O01_neutral.png",
+              "cast/hana/hana_casual/O01_happy.png",
+              "cast/hana/hana_casual/O01_thinking.png",
+              "izumi-vn/izumi_casual/O01_pointing.png",
+              "izumi-vn/izumi_casual/O01_pointing.png"
+            ],
+            "overlay": {
+              "color": "#D63329",
+              "kind": "line_badge",
+              "label": "文法"
+            },
+            "right": {
+              "items": [
+                "Đối lập hai mặt / hướng tới",
+                "Không nhất thiết so hơn kém",
+                "Tránh nhầm 「によって」 (tùy theo)"
+              ],
+              "title": "「～に対{たい}して」",
+              "tone": "sun"
+            },
+            "sfx": [
+              {
+                "kind": "pop"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u65"
+              },
+              {
+                "at_s": 30.827,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+            "template": "compare",
+            "title": "Phân biệt 「に比{くら}べて」 vs 「に対{たい}して」",
+            "until_cue": 70
+          },
+          {
+            "accent": "badge_question",
+            "accent_at": 0.0,
+            "accent_duration": 2.2,
+            "background": "scenes/background/bg_school_rooftop.webp",
+            "board": {
+              "formula": "Vる・いA・なAな・Nな ＋ [[ものか／もんか]]",
+              "meaning": "Quyết không ~! / Làm gì có chuyện ~!",
+              "note": "Nhấn mạnh quyết tâm bản thân hoặc phản bác mạnh lời đối phương.",
+              "style": "chalkboard",
+              "title": "Mẫu 51: Quyết không 「～ものか・もんか」"
+            },
+            "cue": 71,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 439.9,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "chalkboard"
+            },
+            "lines": [
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_confident.png",
+                "text": "誰{だれ}かにからかわれたり負{ま}けそうなとき、どう言{い}い返{かえ}しますか？",
+                "vi": "Khi bị ai trêu chọc hay sắp thua cuộc, bạn đáp trả thế nào?",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_confident.png",
+                "text": "51番{ばん}は強{つよ}い決意{けつい}や否定{ひてい}を表{あらわ}す「～ものか・～もんか」です。",
+                "vi": "Mẫu 51 là 「～ものか・～もんか」, thể hiện quyết tâm hoặc phủ định mạnh.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_confident.png",
+                "text": "「絶対{ぜったい}に～しない！」という強{つよ}い決意{けつい}や、相手{あいて}への反論{はんろん}を表{あらわ}します。",
+                "vi": "Thể hiện quyết tâm \"tuyệt đối không ~!\" hoặc phản bác mạnh mẽ lời đối phương.",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "kind": "speedlines"
+            },
+            "sfx": [
+              {
+                "kind": "anime_speed_whoosh"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "pop",
+                "source": "auto_enrich"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u72"
+              },
+              {
+                "at_s": 0.25,
+                "duration_s": 1.4,
+                "kind": "chalk",
+                "source": "auto_enrich",
+                "utterance_id": "u72"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_confident.png",
+            "template": "vn",
+            "until_cue": 73
+          },
+          {
+            "accent": "badge_sparkle",
+            "accent_at": 11.878,
+            "accent_duration": 2.4,
+            "background": "scenes/background/school_library_illustration_3735c31f.webp",
+            "board": {
+              "formula": "Vる・いA / なAな・Nな ＋ [[ものか／もんか]]",
+              "meaning": "Quyết không ~ / Làm gì có chuyện ~!",
+              "note": "Ghi nhớ chèn 「な」 sau tính từ 「な」 và danh từ.",
+              "style": "chalkboard",
+              "title": "Tình huống 1: Quyết tâm thi thử N2"
+            },
+            "cue": 74,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 396.7,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "chalkboard"
+            },
+            "lines": [
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "場面{ばめん}1、模擬{もぎ}試験{しけん}の前{まえ}の熱{あつ}い独{どく}白{はく}を聞{き}いてみましょう。",
+                "vi": "Tình huống 1: Nghe đoạn độc thoại đầy khí thế trước kỳ thi thử nhé.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "正直{しょうじき}、最近{さいきん}は毎日{まいにち}問題集{もんだいしゅう}ばかりで嫌{いや}になることもある。",
+                "vi": "Thú thật dạo này ngày nào cũng ôm đề luyện nên có lúc thấy nản lắm.",
+                "who": "いずみ先生"
+              },
+              {
+                "danmaku": [
+                  {
+                    "lane": 0,
+                    "meaning": "Từ bỏ, bỏ cuộc",
+                    "word": "諦{あきら}める"
+                  }
+                ],
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "でも、ここまで努力{どりょく}してきて途中{とちゅう}で諦{あきら}めるものか！",
+                "vi": "Nhưng đã cố gắng đến mức này rồi, quyết không bỏ cuộc giữa chừng!",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "次{つぎ}の本番{ほんばん}では、絶対{ぜったい}に合格{ごうかく}して笑顔{えがお}で帰{かえ}るんだ。",
+                "vi": "Kỳ thi thật sắp tới nhất định mình sẽ đỗ và mỉm cười trở về.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "「絶対{ぜったい}～しない！」と自分{じぶん}に誓{ちか}う気持{きも}ちが表{あらわ}れます。",
+                "vi": "Thể hiện tâm trạng tự thề với bản thân \"tuyệt đối không làm ~!\".",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "な形容詞{けいようし}と名詞{めいし}には「な」を挟{はさ}むのを忘{わす}れないでね。",
+                "vi": "Nhớ chèn 「な」 vào giữa tính từ 「な」 và danh từ nhé.",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "kind": "dust_particles",
+              "opacity": 0.35
+            },
+            "sfx": [
+              {
+                "kind": "pop"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u75"
+              },
+              {
+                "at_s": 0.25,
+                "duration_s": 1.4,
+                "kind": "chalk",
+                "source": "auto_enrich",
+                "utterance_id": "u75"
+              },
+              {
+                "at_s": 11.878,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+            "template": "vn",
+            "until_cue": 79
+          },
+          {
+            "accent": "badge_angry",
+            "accent_at": 11.417,
+            "accent_duration": 2.4,
+            "background": "scenes/background/bg_konbini_interior.webp",
+            "board": {
+              "kaiwa": [
+                {
+                  "atLine": 1,
+                  "text": "ケーキ屋{や}のバイトって箱{はこ}に詰{つ}めるだけで楽{らく}そうだよね。",
+                  "vi": "Làm thêm tiệm bánh xếp hộp chắc nhàn lắm nhỉ.",
+                  "who": "ふみ"
+                },
+                {
+                  "atLine": 2,
+                  "text": "楽{らく}[[なもんか]]！1日{いちにち}500箱{はこ}も詰{つ}めるんだよ！",
+                  "vi": "Nhàn cái nỗi gì! Một ngày xếp tận 500 hộp đấy!",
+                  "who": "はな"
+                },
+                {
+                  "atLine": 3,
+                  "text": "500箱{はこ}！？休憩{きゅうけい}する暇{ひま}もないね。",
+                  "vi": "500 hộp cơ á?! Chẳng có lúc nào nghỉ luôn nhỉ.",
+                  "who": "ふみ"
+                },
+                {
+                  "atLine": 4,
+                  "text": "楽{らく}な仕事{しごと}[[なもんか]]、腰{こし}がパンパンなんだから。",
+                  "vi": "Làm gì có việc nào nhàn, lưng nhức mỏi đây.",
+                  "who": "はな"
+                },
+                {
+                  "atLine": 5,
+                  "text": "失礼{しつれい}しました！今度{こんど}買{か}いに行{い}くよ。",
+                  "vi": "Anh xin lỗi! Lần tới anh qua ủng hộ nhé.",
+                  "who": "ふみ"
+                }
+              ],
+              "reveal": true,
+              "title": "Tình huống 2: Phản pháo 「楽{らく}なもんか！」"
+            },
+            "cue": 80,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 390,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "max_visible": 2,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "kaiwa_window"
+            },
+            "lines": [
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_surprised.png",
+                "text": "場面{ばめん}2、アルバイトでからかわれたときの反論{はんろん}です。",
+                "vi": "Tình huống 2: Màn phản pháo khi bị trêu chuyện làm thêm.",
+                "who": "いずみ先生"
+              },
+              {
+                "danmaku": [
+                  {
+                    "lane": 0,
+                    "meaning": "Đóng gói, xếp vào",
+                    "word": "詰{つ}める"
+                  }
+                ],
+                "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+                "text": "はな、ケーキ屋{や}のバイトって箱{はこ}に詰{つ}めるだけで楽{らく}そうだよね。",
+                "vi": "Hana, làm thêm ở tiệm bánh chỉ việc xếp vào hộp chắc nhàn lắm nhỉ.",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_happy.png",
+                "text": "楽{らく}なもんか！クリスマス前{まえ}は1日{いちにち}500箱{はこ}も詰{つ}めるんだよ！",
+                "vi": "Nhàn cái nỗi gì! Trước Giáng sinh một ngày xếp tận 500 hộp đấy!",
+                "who": "はな"
+              },
+              {
+                "sprite": "cast/fumi/fumi_casual/O01_surprised.png",
+                "text": "えっ、500箱{はこ}！？それじゃあ休憩{きゅうけい}する暇{ひま}もないね。",
+                "vi": "Hả, 500 hộp cơ á?! Thế thì chẳng có lúc nào nghỉ luôn nhỉ.",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_happy.png",
+                "text": "そうだよ！楽{らく}な仕事{しごと}なもんか、腰{こし}がパンパンなんだから。",
+                "vi": "Đúng rồi! Làm gì có việc nào nhàn, lưng em nhức mỏi luôn đây này.",
+                "who": "はな"
+              },
+              {
+                "sprite": "cast/fumi/fumi_casual/O01_happy.png",
+                "text": "失礼{しつれい}しました！今度{こんど}ショートケーキ買{か}いに行{い}くよ。",
+                "vi": "Anh xin lỗi! Lần tới anh qua ủng hộ bánh kem nhé.",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_surprised.png",
+                "text": "相手{あいて}の言{い}ったことを「絶対{ぜったい}違{ちが}う！」と否定{ひてい}するときにも使{つか}います。",
+                "vi": "Cũng dùng khi bác bỏ thẳng thừng lời đối phương: \"làm gì có chuyện đó!\".",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "color": "#FDE047",
+              "kind": "impact_flash"
+            },
+            "sfx": [
+              {
+                "kind": "impact_flash_hit"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u81"
+              },
+              {
+                "at_s": 11.417,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_surprised.png",
+            "template": "vn",
+            "until_cue": 86
+          },
+          {
+            "accent": "badge_exclaim",
+            "accent_at": 22.615,
+            "accent_duration": 2.4,
+            "background": "scenes/background/daytime_japanese_shopping_street__d8b2ad45.webp",
+            "board": {
+              "kaiwa": [
+                {
+                  "atLine": 1,
+                  "text": "注文{ちゅうもん}を3回{さんかい}も間違{まちが}えるなんて、ひどい店{みせ}だったね。",
+                  "vi": "Nhầm đơn tận 3 lần, đúng là quán tệ thật.",
+                  "who": "はな"
+                },
+                {
+                  "atLine": 2,
+                  "text": "あんな店{みせ}には二度{にど}と来{く}る[[もんか]]！",
+                  "vi": "Cái quán tệ thế này thề không bao giờ quay lại!",
+                  "who": "ふみ"
+                },
+                {
+                  "atLine": 3,
+                  "text": "丁寧{ていねい}に言{い}いたいときは「～[[ものですか]]」になりますか？",
+                  "vi": "Muốn nói lịch sự thì đổi thành 「～ものですか」 ạ?",
+                  "who": "はな"
+                },
+                {
+                  "atLine": 4,
+                  "text": "話{はな}し言葉{ことば}は「[[もんか]]」、丁寧{ていねい}形{けい}は「[[もんですか]]」です。",
+                  "vi": "Văn nói là 「もんか」, lịch sự là 「もんですか」.",
+                  "who": "いずみ先生"
+                }
+              ],
+              "reveal": true,
+              "title": "Tình huống 3: 「もんか」 vs 「もんですか」"
+            },
+            "cue": 87,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 390,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "max_visible": 2,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "kaiwa_window"
+            },
+            "lines": [
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "場面{ばめん}3、サービスが悪{わる}い店{みせ}を出{で}たあとの会話{かいわ}です。",
+                "vi": "Tình huống 3: Hội thoại sau khi bước ra khỏi một quán phục vụ tệ.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_neutral.png",
+                "text": "注文{ちゅうもん}を3回{さんかい}も間違{まちが}えるなんて、ひどい店{みせ}だったね。",
+                "vi": "Nhầm đơn tận 3 lần, đúng là quán tệ thật sự nhỉ.",
+                "who": "はな"
+              },
+              {
+                "danmaku": [
+                  {
+                    "lane": 0,
+                    "meaning": "Không bao giờ nữa",
+                    "word": "二度{にど}と"
+                  }
+                ],
+                "sprite": "cast/fumi/fumi_casual/O01_happy.png",
+                "text": "ああ、あんな対応{たいおう}の悪{わる}い店{みせ}には二度{にど}と来{く}るもんか！",
+                "vi": "Ừ, cái quán thái độ tệ thế này thề không bao giờ quay lại!",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_thinking.png",
+                "text": "丁寧{ていねい}に言{い}いたいときは「～ものですか」になりますか？",
+                "vi": "Khi muốn nói lịch sự thì đổi thành 「～ものですか」 đúng không cô?",
+                "who": "はな"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "そうです！話{はな}し言葉{ことば}は「もんか」、丁寧{ていねい}形{けい}は「もんですか」です。",
+                "vi": "Đúng rồi! Văn nói là 「もんか」, còn lịch sự là 「もんですか」.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "ただし、かなり強{つよ}い否定{ひてい}なので目上{めうえ}の人{ひと}には注意{ちゅうい}しましょう。",
+                "vi": "Tuy nhiên vì phủ định rất mạnh nên cẩn trọng khi nói với người trên nhé.",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "color": "#D63329",
+              "kind": "line_badge",
+              "label": "文法"
+            },
+            "sfx": [
+              {
+                "kind": "pop"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u88"
+              },
+              {
+                "at_s": 22.615,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+            "template": "vn",
+            "until_cue": 92
+          },
+          {
+            "accent": "star",
+            "accent_at": 6.184,
+            "accent_duration": 2.2,
+            "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+            "cue": 93,
+            "join": "+",
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 593.6,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "horizontal_formula"
+            },
+            "note": "Không phải ý kiến cá nhân mà là nhận định chung.",
+            "overlay": {
+              "kind": "luminous_ribbon"
+            },
+            "parts": [
+              {
+                "label": "Danh từ / Thể thường",
+                "text": "N / 普通形{ふつうけい}",
+                "tone": "pink"
+              },
+              {
+                "label": "Đó mới là...",
+                "text": "というものだ",
+                "tone": "mint"
+              }
+            ],
+            "result": {
+              "label": "Chân lý, lẽ thường",
+              "text": "一般{いっぱん}的{てき}な本質{ほんしつ}"
+            },
+            "sfx": [
+              {
+                "kind": "whoosh"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u94"
+              },
+              {
+                "at_s": 6.184,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+            "template": "grammar",
+            "title": "Mẫu 52: Lẽ thường 「～というものだ」",
+            "until_cue": 94
+          },
+          {
+            "accent": "badge_heart",
+            "accent_at": 11.427,
+            "accent_duration": 2.4,
+            "background": "scenes/background/bg_family_restaurant.webp",
+            "board": {
+              "kaiwa": [
+                {
+                  "atLine": 1,
+                  "text": "わざわざノートを貸{か}してくれてありがとう！",
+                  "vi": "Cảm ơn anh đã cất công cho em mượn vở ghi!",
+                  "who": "はな"
+                },
+                {
+                  "atLine": 2,
+                  "text": "困{こま}ったときに助{たす}け合{あ}うのが仲間{なかま}[[というものだ]]よ。",
+                  "vi": "Khó khăn giúp nhau mới gọi là đồng đội chứ.",
+                  "who": "ふみ"
+                },
+                {
+                  "atLine": 3,
+                  "text": "お礼{れい}に今日{きょう}の昼{ひる}は私{わたし}がおごります！",
+                  "vi": "Để cảm ơn, trưa nay em mời anh ăn nhé!",
+                  "who": "はな"
+                },
+                {
+                  "atLine": 4,
+                  "text": "後輩{こうはい}におごらせるのは恥{は}ずかしい[[ものだ]]よ。",
+                  "vi": "Để đàn em trả tiền thì tiền bối ngại chết.",
+                  "who": "ふみ"
+                },
+                {
+                  "atLine": 5,
+                  "text": "それじゃあ遠慮{えんりょ}なく割り勘{わりかん}にしましょう！",
+                  "vi": "Thế thì tụi mình cứ chia đôi cho thoải mái nha!",
+                  "who": "はな"
+                }
+              ],
+              "reveal": true,
+              "title": "Tình huống 1: Giúp nhau mới là đồng đội"
+            },
+            "cue": 95,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 390,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "max_visible": 2,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "kaiwa_window"
+            },
+            "lines": [
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+                "text": "場面{ばめん}1、試験{しけん}前{まえ}に友達{ともだち}と助{たす}け合{あ}う場面{ばめん}です。",
+                "vi": "Tình huống 1: Lúc bạn bè giúp đỡ nhau trước kỳ thi.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_happy.png",
+                "text": "ふみ先輩{せんぱい}、わざわざノートを貸{か}してくれてありがとう！",
+                "vi": "Anh Fumi, cảm ơn anh đã cất công cho em mượn vở ghi nhé!",
+                "who": "はな"
+              },
+              {
+                "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+                "text": "困{こま}ったときに助{たす}け合{あ}うのが仲間{なかま}というものだよ。",
+                "vi": "Lúc khó khăn giúp đỡ lẫn nhau mới gọi là đồng đội chứ.",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_happy.png",
+                "text": "かっこいい！じゃあお礼{れい}に今日{きょう}の昼{ひる}は私{わたし}がおごります！",
+                "vi": "Ngầu quá đi! Vậy để cảm ơn, trưa nay em mời anh ăn nhé!",
+                "who": "はな"
+              },
+              {
+                "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+                "text": "いや、後輩{こうはい}におごらせるのは先輩{せんぱい}として恥{は}ずかしいものだよ。",
+                "vi": "Ấy, để đàn em trả tiền thì làm tiền bối ngại chết mất.",
+                "who": "ふみ"
+              },
+              {
+                "danmaku": [
+                  {
+                    "lane": 0,
+                    "meaning": "Chia đều tiền ăn",
+                    "word": "割り勘{わりかん}"
+                  }
+                ],
+                "sprite": "cast/hana/hana_casual/O01_happy.png",
+                "text": "えへへ、それじゃあ遠慮{えんりょ}なく割り勘{わりかん}にしましょう！",
+                "vi": "Hehe, thế thì tụi mình cứ chia đôi cho thoải mái nha!",
+                "who": "はな"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+                "text": "「名詞{めいし}＋というものだ」は、「それが本来{ほんらい}の姿{すがた}だ」と響{ひび}きます。",
+                "vi": "「Danh từ + というものだ」 mang sắc thái \"đó mới đúng là bản chất\".",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "kind": "camera_viewfinder",
+              "label": "REC ●"
+            },
+            "sfx": [
+              {
+                "kind": "pop"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u96"
+              },
+              {
+                "at_s": 11.427,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+            "template": "vn",
+            "until_cue": 101
+          },
+          {
+            "accent": "badge_sweat",
+            "accent_at": 17.372,
+            "accent_duration": 2.2,
+            "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+            "board": {
+              "kaiwa": [
+                {
+                  "atLine": 1,
+                  "text": "あと1週間{しゅうかん}だけど、エヌツー満点{まんてん}を目指{めざ}そうかな！",
+                  "vi": "Còn 1 tuần nữa, em đặt mục tiêu N2 điểm tối đa nha!",
+                  "who": "はな"
+                },
+                {
+                  "atLine": 2,
+                  "text": "勉強{べんきょう}せずに満点{まんてん}なんて、期待{きたい}しすぎ[[というものだ]]よ。",
+                  "vi": "Chưa học mà đòi điểm tuyệt đối, kỳ vọng quá đà rồi.",
+                  "who": "ふみ"
+                },
+                {
+                  "atLine": 3,
+                  "text": "うっ…正論{せいろん}すぎて言{い}い返{かえ}せないです。",
+                  "vi": "Ực... nói chí lý quá làm em chẳng cãi lại được.",
+                  "who": "はな"
+                },
+                {
+                  "atLine": 4,
+                  "text": "過去問{かこもん}から地道{じみち}にいこう。それが近道{ちかみち}[[というもの]]さ。",
+                  "vi": "Cứ cày đề cũ từ từ đi. Đó mới là đường tắt đấy.",
+                  "who": "ふみ"
+                }
+              ],
+              "reveal": true,
+              "title": "Tình huống 2: Kỳ vọng quá đà rồi!"
+            },
+            "cue": 102,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 390,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "max_visible": 2,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "kaiwa_window"
+            },
+            "lines": [
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_smile.png",
+                "text": "場面{ばめん}2、ちょっと甘{あま}い計画{けいかく}にツッコミを入{い}れる会話{かいわ}です。",
+                "vi": "Tình huống 2: Màn \"chỉnh nhẹ\" kế hoạch hơi mơ mộng của Hana.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_happy.png",
+                "text": "あと1週間{しゅうかん}だけど、エヌツー満点{まんてん}を目指{めざ}そうかな！",
+                "vi": "Chỉ còn 1 tuần nữa thôi, hay em đặt mục tiêu N2 điểm tuyệt đối nha!",
+                "who": "はな"
+              },
+              {
+                "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+                "text": "まったく勉強{べんきょう}せずに満点{まんてん}なんて、期待{きたい}しすぎというものだよ。",
+                "vi": "Không chịu học mà đòi điểm tuyệt đối, thế là kỳ vọng quá đà rồi đấy.",
+                "who": "ふみ"
+              },
+              {
+                "danmaku": [
+                  {
+                    "lane": 0,
+                    "meaning": "Lẽ phải, lời chí lý",
+                    "word": "正論{せいろん}"
+                  }
+                ],
+                "sprite": "cast/hana/hana_casual/O01_thinking.png",
+                "text": "うっ…正論{せいろん}すぎて言{い}い返{かえ}せないです。",
+                "vi": "Ực... nói chí lý quá làm em chẳng cãi lại được câu nào.",
+                "who": "はな"
+              },
+              {
+                "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+                "text": "まずは過去問{かこもん}から地道{じみち}にいこう。それが近道{ちかみち}というものさ。",
+                "vi": "Trước hết cứ cày đề cũ từ từ đi. Đó mới là đường tắt đấy.",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_smile.png",
+                "text": "動詞{どうし}・い形容詞{けいようし}は普通形{ふつうけい}、な形容詞{けいようし}は「だ」でつなぎます。",
+                "vi": "Động từ và tính từ 「い」 dùng thể thường, tính từ 「な」 gắn 「だ」.",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "kind": "white_flash"
+            },
+            "sfx": [
+              {
+                "kind": "pop"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u103"
+              },
+              {
+                "at_s": 17.372,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_smile.png",
+            "template": "vn",
+            "until_cue": 107
+          },
+          {
+            "accent": "badge_aha",
+            "accent_at": 22.955,
+            "accent_duration": 2.4,
+            "background": "scenes/background/bg_riverside_sunset.webp",
+            "cue": 108,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 651.5,
+              "font_scale": 0.78,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "side_by_side"
+            },
+            "left": {
+              "items": [
+                "Nhận định chung, lẽ thường",
+                "Không mang tính ý kiến riêng",
+                "Hợp câu chiêm nghiệm, châm ngôn"
+              ],
+              "title": "「～というものだ」",
+              "tone": "sky"
+            },
+            "overlay": {
+              "kind": "luminous_ribbon"
+            },
+            "right": {
+              "items": [
+                "Cảm nghĩ, ý kiến cá nhân",
+                "Có thể khác với số đông",
+                "Dùng tự do trong hội thoại"
+              ],
+              "title": "「～と思{おも}う」",
+              "tone": "sun"
+            },
+            "sfx": [
+              {
+                "kind": "ethereal_swell"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u109"
+              },
+              {
+                "at_s": 22.955,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_confident.png",
+            "template": "compare",
+            "title": "Phân biệt 「というものだ」 vs 「と思{おも}う」",
+            "until_cue": 113
+          },
+          {
+            "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+            "cue": 114,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 320.0,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "vn_standard"
+            },
+            "lines": [
+              {
+                "bubble": {
+                  "meaning": "Hội thoại tổng hợp: Trước kỳ thi N2",
+                  "word": "総{そう}まとめ会話{かいわ}"
+                },
+                "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+                "text": "では、5つの文法{ぶんぽう}が全部{ぜんぶ}入{はい}ったまとめの会話{かいわ}を聞{き}きましょう！",
+                "vi": "Bây giờ hãy cùng nghe đoạn hội thoại tổng hợp đủ cả 5 mẫu nhé!",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "color": "#D63329",
+              "kind": "line_badge",
+              "label": "文法"
+            },
+            "sfx": [
+              {
+                "kind": "whoosh"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u115"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_happy.png",
+            "template": "vn",
+            "until_cue": 114
+          },
+          {
+            "background": "scenes/background/school_library_background_illust__32b81220.webp",
+            "cue": 115,
+            "hide_sprite": true,
+            "layout": "bubbles",
+            "layout_meta": {
+              "aspect": "16:9",
+              "estimated_height_px": 532.8,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "standard"
+            },
+            "lines": [
+              {
+                "cue": 115,
+                "text": "ふみ先輩{せんぱい}、昨日{きのう}の模試{もし}、自己採点{じこさいてん}してみたんだけど…。",
+                "vi": "Anh Fumi, bài thi thử hôm qua em tự chấm điểm rồi mà...",
+                "who": "はな"
+              },
+              {
+                "cue": 116,
+                "text": "どうだった？前{まえ}より手応{てごた}えあったんじゃない？",
+                "vi": "Sao rồi? Hẳn là làm chắc tay hơn lần trước chứ?",
+                "who": "ふみ"
+              },
+              {
+                "cue": 117,
+                "text": "見直{みなお}しを忘{わす}れた[[ばかりに]]、ケアレスミスが3つもあったの！",
+                "vi": "Chỉ tại quên kiểm tra lại bài mà sai vặt tận 3 câu luôn!",
+                "who": "はな"
+              },
+              {
+                "cue": 118,
+                "text": "そんなことで落ち込{おちこ}む[[ことはない]]よ。先月{せんげつ}[[に比{くら}べて]]点{てん}は上{あ}がってるだろ？",
+                "vi": "Không việc gì phải buồn vì chuyện đó đâu. So với tháng trước điểm tăng rồi nhỉ?",
+                "who": "ふみ"
+              },
+              {
+                "cue": 119,
+                "text": "うん、読解{どっかい}は10点{てん}アップ！このまま本番{ほんばん}でも負{ま}ける[[もんか]]！",
+                "vi": "Dạ, phần đọc hiểu tăng 10 điểm! Cứ thế thi thật em quyết không thua đâu!",
+                "who": "はな"
+              },
+              {
+                "cue": 120,
+                "text": "その調子{ちょうし}！ミスに気{き}づくのも、実力{じつりょく}がついた証拠{しょうこ}[[というものだ]]よ。",
+                "vi": "Đúng tinh thần đó! Nhận ra lỗi sai cũng chính là bằng chứng lên tay rồi đấy.",
+                "who": "ふみ"
+              },
+              {
+                "cue": 121,
+                "text": "はい！あと2週間{にしゅうかん}、気合{きあ}いを入れ直{いれなお}してがんばります！",
+                "vi": "Vâng ạ! Còn 2 tuần nữa, em sẽ xốc lại tinh thần cố gắng hết mình!",
+                "who": "はな"
+              },
+              {
+                "cue": 122,
+                "text": "よし、今日{きょう}はコーヒーおごるからもう一踏{ひとふ}ん張{ば}りしよう！",
+                "vi": "Được rồi, hôm nay anh mời cà phê nên mình ráng thêm chút nữa nhé!",
+                "who": "ふみ"
+              }
+            ],
+            "overlay": {
+              "kind": "cinema_letterbox"
+            },
+            "sfx": [
+              {
+                "kind": "pop"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u116"
+              }
+            ],
+            "template": "dialogue",
+            "title": "Hội thoại: Ôn tập trước kỳ thi",
+            "until_cue": 122
+          },
+          {
+            "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+            "cue": 123,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 320.0,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "vn_standard"
+            },
+            "lines": [
+              {
+                "bubble": {
+                  "meaning": "Kiểm tra nhanh trình độ N2",
+                  "word": "実力{じつりょく}チェック！"
+                },
+                "sprite": "izumi-vn/izumi_casual/O01_confident.png",
+                "text": "ここからはエヌツーレベルの確認{かくにん}テストを3問{さんもん}やりましょう！",
+                "vi": "Giờ mình cùng làm 3 câu trắc nghiệm kiểm tra trình độ N2 nhé!",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "kind": "next_stop_hud",
+              "label": "Next lesson",
+              "opacity": 0.96
+            },
+            "sfx": [
+              {
+                "kind": "whoosh"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u124"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_confident.png",
+            "template": "vn",
+            "until_cue": 123
+          },
+          {
+            "answer": 1,
+            "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+            "cue": 124,
+            "delay": 5.2,
+            "explain": "Dẫn ra kết quả đáng tiếc (quên điện thoại): dùng 「ばかりに」.",
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 532.8,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "standard"
+            },
+            "options": [
+              "おかげで",
+              "ばかりに",
+              "ことに",
+              "ものの"
+            ],
+            "overlay": {
+              "kind": "progress_pill",
+              "total": 4
+            },
+            "question": "急{いそ}いで家{いえ}を出{で}た（　）、スマホを忘{わす}れてしまった。",
+            "sfx": [
+              {
+                "kind": "ting"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u125"
+              },
+              {
+                "at_s": 0.35,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u125"
+              },
+              {
+                "at_reveal": true,
+                "at_s": 11.2,
+                "kind": "ting",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+            "template": "practice",
+            "think": 5,
+            "title": "Trắc nghiệm 1/3: JLPT N2",
+            "until_cue": 125
+          },
+          {
+            "answer": 0,
+            "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+            "cue": 126,
+            "delay": 5.8,
+            "explain": "So sánh sự thay đổi của thị trấn với mốc 5 năm trước: dùng 「に比{くら}べて」.",
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 532.8,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "standard"
+            },
+            "options": [
+              "に比{くら}べて",
+              "に対{たい}して",
+              "について",
+              "にとって"
+            ],
+            "overlay": {
+              "kind": "progress_pill",
+              "total": 4
+            },
+            "question": "この町{まち}は5年前{ごねんまえ}（　）、緑{みどり}がとても増{ふ}えましたね。",
+            "sfx": [
+              {
+                "kind": "ting"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u127"
+              },
+              {
+                "at_s": 0.35,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u127"
+              },
+              {
+                "at_reveal": true,
+                "at_s": 11.8,
+                "kind": "ting",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+            "template": "practice",
+            "think": 5,
+            "title": "Trắc nghiệm 2/3: JLPT N2",
+            "until_cue": 127
+          },
+          {
+            "answer": 2,
+            "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+            "cue": 128,
+            "delay": 6.2,
+            "explain": "Khuyên nhủ động viên \"không cần phải bận tâm\": dùng 「することはない」.",
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 532.8,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 740,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "standard"
+            },
+            "options": [
+              "するばかりだ",
+              "するものか",
+              "することはない",
+              "というものだ"
+            ],
+            "overlay": {
+              "kind": "progress_pill",
+              "total": 4
+            },
+            "question": "そんな小{ちい}さなミス、気{き}に（　）よ。次{つぎ}がんばろう！",
+            "sfx": [
+              {
+                "kind": "ting"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u129"
+              },
+              {
+                "at_s": 0.35,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u129"
+              },
+              {
+                "at_reveal": true,
+                "at_s": 12.2,
+                "kind": "ting",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+            "template": "practice",
+            "think": 5,
+            "title": "Trắc nghiệm 3/3: JLPT N2",
+            "until_cue": 129
+          },
+          {
+            "accent": "stamp_ng",
+            "accent_at": 7.223,
+            "accent_duration": 2.4,
+            "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+            "board": {
+              "rows": [
+                {
+                  "atLine": 2,
+                  "icon": "🚫",
+                  "jp": "「～もんか」",
+                  "vi": "Chỉ dùng với bạn thân"
+                },
+                {
+                  "atLine": 2,
+                  "icon": "⚠️",
+                  "jp": "「～ことはない」",
+                  "vi": "Tránh dùng với người trên"
+                },
+                {
+                  "atLine": 3,
+                  "icon": "📌",
+                  "jp": "「～ばかりに」",
+                  "vi": "Chỉ dùng cho kết quả xấu"
+                }
+              ],
+              "style": "cards",
+              "title": "Lưu ý văn phong N2 (48〜52)"
+            },
+            "cue": 130,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 416.3,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "cards"
+            },
+            "lines": [
+              {
+                "sprite": "cast/hana/hana_casual/O01_thinking.png",
+                "text": "先生{せんせい}、宿題{しゅくだい}を忘{わす}れるもんか！って先生{せんせい}に言{い}ってもいいですか？",
+                "vi": "Cô ơi, em nói với thầy cô câu \"Quên bài tập cái nỗi gì!\" được không ạ?",
+                "who": "はな"
+              },
+              {
+                "sprite": "cast/fumi/fumi_casual/O01_happy.png",
+                "text": "こらこら、はな！それ言{い}ったら絶対{ぜったい}怒{おこ}られるって！",
+                "vi": "Này này Hana! Nói câu đó là chắc chắn bị mắng đấy nhé!",
+                "who": "ふみ"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "「もんか」は友達{ともだち}専用{せんよう}、「ことはない」も目上{めうえ}には避{さ}けましょう。",
+                "vi": "「もんか」 chỉ dùng với bạn bè, 「ことはない」 cũng tránh dùng với người trên nhé.",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+                "text": "また、「ばかりに」は悪{わる}い結果{けっか}専用{せんよう}。良{よ}い結果{けっか}には「おかげで」を使{つか}います。",
+                "vi": "Ngoài ra 「ばかりに」 chỉ dùng cho kết quả xấu; kết quả tốt dùng 「おかげで」.",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "kind": "washi_paper",
+              "opacity": 0.32
+            },
+            "sfx": [
+              {
+                "kind": "pop"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u131"
+              },
+              {
+                "at_s": 7.223,
+                "kind": "pop",
+                "source": "auto_enrich"
+              },
+              {
+                "at_s": 12.709,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u133"
+              },
+              {
+                "at_s": 18.442,
+                "kind": "pop",
+                "source": "auto_enrich",
+                "utterance_id": "u134"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_pointing.png",
+            "template": "vn",
+            "until_cue": 133
+          },
+          {
+            "accent": "confetti_burst",
+            "accent_at": 36.903,
+            "accent_duration": 2.6,
+            "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+            "cue": 134,
+            "layout": {
+              "aspect": "16:9",
+              "estimated_height_px": 320.0,
+              "font_scale": 1.0,
+              "has_furigana": true,
+              "line_height_factor": 1.62,
+              "safe_height_px": 750,
+              "split_index": 0,
+              "split_total": 1,
+              "strategy": "vn_standard"
+            },
+            "lines": [
+              {
+                "bubble": {
+                  "meaning": "Thử thách đặt câu của riêng bạn!",
+                  "word": "会話{かいわ}チャレンジ！"
+                },
+                "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+                "text": "最後{さいご}に、自分{じぶん}の言葉{ことば}で答{こた}える会話{かいわ}チャレンジです！",
+                "vi": "Cuối cùng là thử thách tự đặt câu trả lời bằng lời của chính bạn!",
+                "who": "いずみ先生"
+              },
+              {
+                "bubble": {
+                  "meaning": "Kể 1 lỗi nhỏ gần đây trong 5 giây!",
+                  "word": "問{とい}1：「～ばかりに」"
+                },
+                "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+                "text": "問{とい}1。「～ばかりに」を使{つか}って、最近{さいきん}の失敗{しっぱい}を1つ言{い}ってみて！",
+                "vi": "Câu 1: Hãy thử dùng 「～ばかりに」 kể một lỗi nhỏ gần đây của bạn xem!",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "cast/fumi/fumi_casual/O01_happy.png",
+                "text": "僕{ぼく}なら「目覚{めざ}ましを止{と}めたばかりに遅刻{ちこく}した」かな！",
+                "vi": "Nếu là mình thì \"Chỉ tại tắt báo thức mà bị đi muộn\" chẳng hạn!",
+                "who": "ふみ"
+              },
+              {
+                "bubble": {
+                  "meaning": "So sánh năm ngoái và năm nay trong 5 giây!",
+                  "word": "問{とい}2：「～に比{くら}べて」"
+                },
+                "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+                "text": "問{とい}2。「～に比{くら}べて」で、去年{きょねん}と今年{ことし}の自分{じぶん}を比{くら}べてみましょう！",
+                "vi": "Câu 2: Dùng 「～に比べて」 so sánh bản thân năm ngoái và năm nay thử nhé!",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "cast/hana/hana_casual/O01_thinking.png",
+                "text": "「去年{きょねん}に比{くら}べて漢字{かんじ}が読{よ}めるようになった」…バッチリですね！",
+                "vi": "\"So với năm ngoái mình đọc được nhiều chữ Hán hơn\"... chuẩn luôn!",
+                "who": "はな"
+              },
+              {
+                "bubble": {
+                  "meaning": "Nhớ ôn nối tiếp phần 53〜59 nhé!",
+                  "word": "48〜52 クリア！"
+                },
+                "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+                "text": "今日{きょう}の48番{ばん}から52番{ばん}、ぜひ次{つぎ}の53番{ばん}とあわせて復習{ふくしゅう}してね。",
+                "vi": "5 mẫu từ 48 đến 52 hôm nay, nhớ ôn nối tiếp cùng phần 53–59 nhé!",
+                "who": "いずみ先生"
+              },
+              {
+                "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+                "text": "みんなで支{ささ}え合{あ}えば合格{ごうかく}できます。お疲れ様{おつかれさま}でした！",
+                "vi": "Cùng nâng đỡ nhau thì chắc chắn sẽ đỗ. Vất vả cho mọi người rồi!",
+                "who": "いずみ先生"
+              }
+            ],
+            "overlay": {
+              "kind": "sparkle_dust",
+              "opacity": 0.55
+            },
+            "sfx": [
+              {
+                "kind": "ting"
+              },
+              {
+                "at_s": 0.0,
+                "kind": "whoosh",
+                "source": "auto_enrich",
+                "utterance_id": "u135"
+              },
+              {
+                "at_s": 36.903,
+                "kind": "pop",
+                "source": "auto_enrich"
+              }
+            ],
+            "sprite": "izumi-vn/izumi_casual/O01_clap.png",
+            "template": "vn",
+            "until_cue": 140
+          }
+        ],
+        "schema_version": 2
+      }
+    }
+  },
+  "renderer_version": "v1",
+  "scene_hash": [
+    {
+      "kwargs": {
+        "aspect_ratio": "16:9",
+        "audio_segment_hash": "abc123",
+        "duration_frames": 90,
+        "fps": 30,
+        "next_scene_fingerprint": "ffee0011",
+        "pan_parity": 1,
+        "renderer_version": "v1",
+        "transition_index": 2
+      },
+      "name": "title_plain",
+      "scene": {
+        "background": "scenes/bg/office.webp",
+        "cue": 0,
+        "sprite": "izumi-layers:office:smile",
+        "template": "title",
+        "title": "Bài 1",
+        "until_cue": 1
+      },
+      "scene_hash": "95fb2993f729f8cd6557cd43146507d7b591746cb720d249d2d0ace875be24f1"
+    },
+    {
+      "kwargs": {
+        "aspect_ratio": "9:16",
+        "audio_segment_hash": "",
+        "beats": [
+          0.0,
+          0.5,
+          1.25,
+          2.0
+        ],
+        "captions_slice": [
+          {
+            "start": 0.0,
+            "text": "こんにちは"
+          }
+        ],
+        "duration_frames": 45,
+        "fps": 30,
+        "renderer_version": "v1"
+      },
+      "name": "float_props_and_beats",
+      "scene": {
+        "cue": 3,
+        "items": [
+          0.5,
+          2.0,
+          1e-07
+        ],
+        "scale": 1.25,
+        "template": "bullets"
+      },
+      "scene_hash": "903e9418c50344729a3989d1c93038261b0e06513e7eabe54cb99484f4b86bc8"
+    },
+    {
+      "kwargs": {
+        "duration_frames": 12,
+        "renderer_version": "v1"
+      },
+      "name": "no_overlap_defaults",
+      "scene": {
+        "cue": 9,
+        "template": "outro",
+        "text": "Hẹn gặp lại"
+      },
+      "scene_hash": "bbe28701d0784b167fe113f7bfe45b4aaa6122e8cc0d19481d3dc4bda901113c"
+    }
+  ]
+}
