@@ -474,3 +474,26 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
   1. ⚠️ Thầy duyệt bài và cho chạy nghiệm thu native-render trên RTX 5060 Ti (tắt llama-server/Ollama trước khi render).
   2. Dọn 5 `expect`/`unwrap` production trong `render/src/lib.rs`, 2 chỗ trong `media` và thêm `CLONE_REASON` cho `runner.rs`.
   3. Mở Draft PR từ `claude/chang5-5-pr2` và báo head SHA.
+
+## Báo cáo tiến độ — 2026-12-06 — Claude Code (5.5 PR 2, gọn)
+
+- **Chặng/mục:** 5.5 Bộ mã hoá, PR 2. Lần này chỉ đối chiếu và hoàn thiện phần còn thiếu trên `claude/chang5-5-pr2` (PR #65), không tạo nhánh mới.
+- **Đã xong:** tách ánh xạ `VideoEncoder` → `VideoCodec` thành hàm `codec_for` (feature `native-render`) có 2 unit test: NVENC giữ cq 19/25, x264 chỉ khi có `libx264` và H.264, ngược lại `Auto`. `render_before_step` dùng hàm này; lease vẫn giữ tới khi render xong.
+- **Kiểm chứng:**
+  - `cargo fmt --all -- --check`: sạch.
+  - `cargo clippy --workspace --all-targets -- -D warnings` và `cargo clippy -p izumi-pipeline --features native-render --all-targets -- -D warnings`: sạch.
+  - `cargo test -p izumi-pipeline --features native-render --lib`: 55/55 (gồm 2 test mới).
+  - `cargo test -p izumi-pipeline`: pass.
+  - `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps`: sạch.
+  - `cargo deny check`: ok.
+  - `.github/scripts/check_rust_arch.py`: PASSED (13 crate).
+- **Chưa xong / lệch:**
+  - Không dùng `pick_*_probed`: `render_before_step` dò NVENC trong tiến trình bằng `has_encoder` và `nvidia_gpu_present`, cùng kết quả mà không cần đường dẫn ffmpeg riêng. Các hàm `_probed` vẫn còn trong `video_encode.rs`, chưa được gọi.
+  - Chưa có test khẳng định lease không bị drop sớm: cần hub giả, chưa làm.
+  - Các `expect`/`unwrap` production có sẵn và `label.clone()` chưa có `CLONE_REASON` vẫn còn (báo cáo PR 2 trước).
+  - Không chạy nghiệm thu native-render trên bài thật (theo phạm vi).
+- **Bước tiếp theo:**
+  1. Thầy duyệt PR #65.
+  2. Dọn các `expect`/`unwrap` production và thêm `CLONE_REASON`.
+  3. ⚠️ Quyết định: giữ dò trong tiến trình hay chuyển sang `pick_*_probed`.
+

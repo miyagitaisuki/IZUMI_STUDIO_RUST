@@ -30,8 +30,8 @@ async fn render_before_step(
     logs_dir: &Path,
     hub_url: &str,
 ) -> Result<Option<PathBuf>, RunnerError> {
-    use izumi_media::video_encoder::{nvidia_gpu_present, VideoEncoder};
-    use opencut_render::{h264_enabled, has_encoder, RenderOptions, VideoCodec};
+    use izumi_media::video_encoder::nvidia_gpu_present;
+    use opencut_render::{h264_enabled, has_encoder, RenderOptions};
 
     use crate::video_encode::{pick_final_encoder, FinalPolicy};
 
@@ -44,11 +44,7 @@ async fn render_before_step(
         FinalPolicy::NvencDefault,
     )
     .await;
-    let codec = match pick.encoder {
-        VideoEncoder::NvencHq { cq } => VideoCodec::NvencHq { cq },
-        VideoEncoder::X264 if has_encoder("libx264") && h264_enabled() => VideoCodec::X264,
-        VideoEncoder::X264 => VideoCodec::Auto,
-    };
+    let codec = codec_for(pick.encoder, has_encoder("libx264") && h264_enabled());
     tracing::info!(step = %label, ?codec, "bản cuối native-render: encoder đã chọn");
     // Lease giữ GPU suốt lần render; giải phóng ngay sau khi có kết quả (kể cả lỗi).
     let lease = pick.lease;
@@ -86,6 +82,48 @@ async fn render_before_step(
         source,
     })?;
     Ok(Some(report.output))
+}
+
+/// Đổi encoder đã chọn sang `VideoCodec` của `opencut-render`.
+/// NVENC giữ nguyên cq; x264 chỉ dùng khi FFmpeg có `libx264` và build cho phép H.264, ngược lại `Auto`.
+#[cfg(feature = "native-render")]
+fn codec_for(
+    encoder: izumi_media::video_encoder::VideoEncoder,
+    x264_ok: bool,
+) -> opencut_render::VideoCodec {
+    use izumi_media::video_encoder::VideoEncoder;
+    use opencut_render::VideoCodec;
+
+    match encoder {
+        VideoEncoder::NvencHq { cq } => VideoCodec::NvencHq { cq },
+        VideoEncoder::X264 if x264_ok => VideoCodec::X264,
+        VideoEncoder::X264 => VideoCodec::Auto,
+    }
+}
+
+#[cfg(all(test, feature = "native-render"))]
+mod codec_map_tests {
+    use super::codec_for;
+    use izumi_media::video_encoder::{VideoEncoder, FINAL_CQ, PREVIEW_CQ};
+    use opencut_render::VideoCodec;
+
+    #[test]
+    fn nvenc_keeps_preview_and_final_cq() {
+        assert_eq!(
+            codec_for(VideoEncoder::NvencHq { cq: PREVIEW_CQ }, false),
+            VideoCodec::NvencHq { cq: 19 }
+        );
+        assert_eq!(
+            codec_for(VideoEncoder::NvencHq { cq: FINAL_CQ }, true),
+            VideoCodec::NvencHq { cq: 25 }
+        );
+    }
+
+    #[test]
+    fn x264_maps_to_x264_only_when_available() {
+        assert_eq!(codec_for(VideoEncoder::X264, true), VideoCodec::X264);
+        assert_eq!(codec_for(VideoEncoder::X264, false), VideoCodec::Auto);
+    }
 }
 
 #[cfg(not(feature = "native-render"))]
