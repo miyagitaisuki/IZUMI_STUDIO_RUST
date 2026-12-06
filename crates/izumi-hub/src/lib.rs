@@ -1,11 +1,13 @@
 pub mod doctor;
 pub mod error;
 pub mod gpu;
+pub mod health;
 pub mod logpump;
 pub mod registry;
 pub mod repos;
 pub mod routes;
 pub mod state;
+pub mod supervisor;
 
 use std::io::ErrorKind;
 use std::net::SocketAddr;
