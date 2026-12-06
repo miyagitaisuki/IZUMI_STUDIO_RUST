@@ -36,6 +36,8 @@ STDLIB_EXCEPTIONS: dict[str, set[str]] = {
     "tools/gen_vislib_enrichment_golden.py": {"scripts"},
     # Bộ sinh golden builder (4.4 PR 1): cùng lý do, nhập `scripts.vislib.builder` để ghi kết quả Python thật.
     "tools/gen_vislib_builder_golden.py": {"scripts"},
+    # Bộ sinh golden scene_cache (5.3): cùng lý do, nhập `scene_cache` (apps/opencut/scripts, thư viện chuẩn) để ghi băm Python thật.
+    "tools/gen_scene_cache_golden.py": {"scene_cache"},
 }
 # Tên gói Python của các dịch vụ: `apps` không import thẳng (gọi qua izumi_client / HTTP).
 SERVICE_PACKAGES = {"imeji", "textts", "ai_tools"}
