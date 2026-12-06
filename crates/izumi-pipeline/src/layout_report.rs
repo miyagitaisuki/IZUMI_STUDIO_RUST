@@ -179,6 +179,7 @@ mod tests {
     /// Báo cáo thật do `lesson.ts check --audit-mode` (Windows, Chrome headless) sinh ra cho
     /// `scenes/lesson-sample.visuals.json`. Không sửa tay; `visuals` là đường dẫn máy nên không khóa.
     const GOLDEN: &str = include_str!("../tests/fixtures/layout/lesson-sample.layout_report.json");
+    pub(super) const GOLDEN_FOR_SCHEMA: &str = GOLDEN;
 
     #[test]
     fn golden_from_lesson_ts_parses_and_is_clean() {
@@ -208,5 +209,63 @@ mod tests {
             LayoutReport::parse("{not json"),
             Err(LayoutReportError::Json(_))
         ));
+    }
+}
+
+#[cfg(test)]
+mod schema_drift_tests {
+
+    /// `schemas/layout_report.schema.json` sinh bởi `tools/gen_layout_report_schema.py`. Test này
+    /// giữ schema không lệch kiểu Rust: các trường bắt buộc và enum phải khớp.
+    const SCHEMA: &str = include_str!("../../../schemas/layout_report.schema.json");
+
+    fn required(value: &serde_json::Value) -> Vec<String> {
+        let mut keys: Vec<String> = value["required"]
+            .as_array()
+            .expect("required array")
+            .iter()
+            .map(|k| k.as_str().expect("string key").to_string())
+            .collect();
+        keys.sort();
+        keys
+    }
+
+    #[test]
+    fn schema_required_fields_match_struct() {
+        let schema: serde_json::Value = serde_json::from_str(SCHEMA).expect("schema json");
+        assert_eq!(
+            required(&schema),
+            ["aspect", "summary", "version", "viewport", "visuals"]
+        );
+        assert_eq!(
+            required(&schema["properties"]["summary"]),
+            [
+                "duration_ms",
+                "error_count",
+                "ok",
+                "passed_scenes",
+                "total_scenes",
+                "warning_count"
+            ]
+        );
+        assert_eq!(schema["properties"]["version"]["const"], 1);
+        assert_eq!(
+            schema["properties"]["aspect"]["enum"],
+            serde_json::json!(["16:9", "9:16"])
+        );
+    }
+
+    #[test]
+    fn golden_keys_are_declared_in_schema() {
+        let schema: serde_json::Value = serde_json::from_str(SCHEMA).expect("schema json");
+        let golden: serde_json::Value =
+            serde_json::from_str(super::tests::GOLDEN_FOR_SCHEMA).expect("golden json");
+        let declared = schema["properties"].as_object().expect("properties");
+        for key in golden.as_object().expect("object").keys() {
+            assert!(
+                declared.contains_key(key),
+                "golden key {key} missing from schema"
+            );
+        }
     }
 }

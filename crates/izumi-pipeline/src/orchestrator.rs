@@ -10,6 +10,7 @@ use crate::clients::{ClientError, PipelineConfig};
 use crate::layout_report::LayoutReport;
 use crate::lease_guard::{acquire_gpu_or_fallback, LeaseError};
 use crate::plan::{filter_existing_mix_args, BuildPlan, PlanError};
+use crate::preview_manifest::PreviewManifest;
 use crate::runner::{run_step, RunnerError, StepRunResult};
 use crate::schema::{SceneBundle, SchemaError};
 
@@ -119,6 +120,21 @@ pub fn verify_preview_gate(
                 });
             }
         }
+    }
+
+    // Mục 5.6 PR 2: `preview --manifest` là opt-in; nếu có `_preview/manifest.json` thì mọi khung phải có thật.
+    let manifest_path = preview_dir.join("manifest.json");
+    if manifest_path.is_file() {
+        let raw = fs::read_to_string(&manifest_path)?;
+        let manifest =
+            PreviewManifest::parse(&raw).map_err(|e| PipelineError::PreviewGateFailed {
+                reason: format!("manifest.json: {e}"),
+            })?;
+        manifest
+            .verify_frames(&preview_dir)
+            .map_err(|e| PipelineError::PreviewGateFailed {
+                reason: format!("manifest.json: {e}"),
+            })?;
     }
 
     Ok(PreviewGateReport {

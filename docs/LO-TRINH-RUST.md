@@ -283,7 +283,7 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 | 5 | 5.3 (scene_cache sang Rust: băm, plan, kho clip; PR 1 + PR 2) | Xong (merged PR 1 `8689a3b`, PR 2 `bcf8f77`) | `8689a3b`, `bcf8f77` | Golden khớp `scene_cache.py`; tỷ lệ render lại 1 cảnh: 1.41%–12.99% (≤ 30%). PR 2 (nối vào luồng thật) đang làm: xem mục dưới. |
 | 5 | 5.4 (song song có kiểm soát: Remotion tối đa 2 cảnh, RAM đang dùng từ 12 GB hạ về 1 cảnh, cờ `--scene-concurrency`; GPU = lease hub 1) | Xong (merged PR #61 `4c04f56`; benchmark: 1,29×, xem báo cáo 5.4) | `0fcdce3`, `4c04f56` | Pool 2 cảnh: 280,1 s → 216,6 s (−22,7%); warm cache 1,7 s (19/19 hit); peak RAM đang dùng 10,76 GB (tuần tự) / 11,37 GB (song song); 0 lần backpressure; `--verify` pass |
 | 5 | 5.5 (bộ mã hoá: NVENC HQ cq19 cho preview, NVENC HQ cq25 cho bản cuối, x264 khi không có GPU/lease) | Đang làm (PR 1 #64 đã merge; PR 2 Draft: nối opencut-media và izumi-pipeline) | PR 2: hash ghi ở commit kế tiếp | Số đo: báo cáo 5.5 PR 1. Nghiệm thu native-render trên bài thật: chưa chạy |
-| 5 | 5.6 (DOM audit + preview: Rust đọc có kiểu `layout_report.json`) | Đang làm (PR 0 #66 Draft: sửa gate đọc `summary.error_count`; PR 1 nhánh `claude/chang5-6-pr1`: kiểu `layout_report`, golden thật, `--manifest`) | PR 1: hash ghi ở commit kế tiếp | Còn: schema + CI `--check`, thống nhất cờ audit, nghiệm thu preview thật |
+| 5 | 5.6 (DOM audit + preview: Rust đọc có kiểu `layout_report.json`) | Xong PR 0 (#66) và PR 1 (#67). PR 2 nhánh `claude/chang5-6-pr2`: kiểu `preview_manifest`, schema + CI `--check`, thống nhất cờ audit, chạy thật `preview --manifest` | PR 2: hash ghi ở commit kế tiếp | Còn: ca gate manifest ở mức orchestrator |
 | 6–8 | | Chưa bắt đầu | | |
 
 ## Báo cáo tiến độ — 2026-12-05 — Claude Code
