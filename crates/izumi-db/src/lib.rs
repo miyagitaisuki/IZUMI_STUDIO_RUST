@@ -6,6 +6,9 @@ use rusqlite::{params, Connection, OptionalExtension, Transaction, TransactionBe
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
+pub mod quality;
+pub use quality::{QualityBaseline, QualityScoreInput, QualityScoreRecord};
+
 #[derive(Debug, Error)]
 pub enum DbError {
     #[error("SQLite error: {0}")]
@@ -157,6 +160,7 @@ impl IzumiDb {
              CREATE INDEX IF NOT EXISTS idx_job_steps_job ON job_steps(job_id);",
         )?;
         ensure_scene_cache_columns(&conn)?;
+        quality::init_quality_schema(&conn)?;
         Ok(Self {
             conn: Mutex::new(conn),
         })
