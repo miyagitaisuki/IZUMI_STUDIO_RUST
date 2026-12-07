@@ -92,7 +92,7 @@ const SceneOverlay: React.FC<{ overlay?: OverlaySpec; isShort?: boolean }> = ({ 
           pointerEvents: "none",
         }}
       >
-        {overlay.current ? `${overlay.current} / ${overlay.total}` : `${overlay.total} items`}
+        {overlay.current ? `${overlay.current} / ${overlay.total}` : `${overlay.total} mục`}
       </div>
     );
   }

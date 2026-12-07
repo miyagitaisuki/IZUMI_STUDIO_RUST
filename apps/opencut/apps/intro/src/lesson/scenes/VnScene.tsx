@@ -237,7 +237,8 @@ export const VnAvatar: React.FC<{
   bob?: number;
   isShort?: boolean;
   hasBoard?: boolean;
-}> = ({ sprite, frame, fps, mouth, opacity, breath, side = "right", bob = 0, isShort = false, hasBoard = false }) => {
+  wideBoard?: boolean;
+}> = ({ sprite, frame, fps, mouth, opacity, breath, side = "right", bob = 0, isShort = false, hasBoard = false, wideBoard = false }) => {
   if (isShort) {
     const h = hasBoard ? 170 : 440;
     const lift = bob > 0 ? -Math.abs(Math.sin(frame / 5)) * 6 * bob : 0;
@@ -285,17 +286,17 @@ export const VnAvatar: React.FC<{
   const layered = parseIzumiSpec(sprite);
   const listener = side === "left";
   const lift = bob > 0 ? -Math.abs(Math.sin(frame / 5)) * 10 * bob : 0;
-  // When a board occupies the left ~1370 px, place the slightly dimmed listener on the far right (behind/beside the speaker, clear of the board).
+  // When a board occupies the left ~1370 px, place the slightly dimmed listener on the far right (beside the speaker, clear of the board).
   const posStyle: React.CSSProperties = listener
     ? hasBoard
-      ? { right: 170 }
+      ? { right: wideBoard ? 170 : 280 }
       : { left: 40 }
     : hasBoard
       ? { right: -30 }
       : { right: -10 };
   const scaleTransform = listener
     ? hasBoard
-      ? " scale(0.76)"
+      ? " scale(0.68)"
       : " scaleX(-1) scale(0.88)"
     : "";
   const commonStyle: React.CSSProperties = {
@@ -882,6 +883,7 @@ export const Vn: React.FC<P<VnScene> & { beats?: number[]; hideBoard?: boolean }
           breath={breath}
           side="left"
           hasBoard={Boolean((scene.board && !hideBoard) || choiceOn)}
+          wideBoard={Boolean(scene.board && !hideBoard && (scene.board.style === "cards" || scene.board.document))}
         />
       ) : null}
       {/* Izumi VN sprite shifted right so the left/center stays clear, with smooth crossfade & lip-sync */}
