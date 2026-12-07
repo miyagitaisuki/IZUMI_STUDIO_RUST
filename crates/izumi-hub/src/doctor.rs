@@ -381,6 +381,38 @@ where
         }
     }
 
+    // --- links (junctions / symlinks) ---
+    for row in crate::machine::link_status(reg) {
+        let level = if row.state == "ok" {
+            CheckLevel::Ok
+        } else if row.optional || matches!(row.state.as_str(), "no_target" | "unresolved") {
+            CheckLevel::Warn
+        } else {
+            CheckLevel::Fail
+        };
+        let hint = if row.state == "ok" {
+            ""
+        } else {
+            "chạy: izumi link"
+        };
+        checks.push(Check::new("links", row.name, level, row.detail, hint));
+    }
+
+    // --- secrets (.env presence only; never expose values) ---
+    for row in crate::machine::secret_status(reg) {
+        let level = if row.state == "ok" {
+            CheckLevel::Ok
+        } else {
+            CheckLevel::Warn
+        };
+        let hint = if row.state == "ok" {
+            ""
+        } else {
+            row.why.as_str()
+        };
+        checks.push(Check::new("secrets", row.key, level, row.state, hint));
+    }
+
     checks
 }
 
