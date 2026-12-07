@@ -1659,6 +1659,7 @@ dependencies = [
 name = "izumi-sync"
 version = "0.1.0"
 dependencies = [
+ "axum",
  "chrono",
  "hex",
  "reqwest",
@@ -1666,6 +1667,7 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "thiserror",
+ "tokio",
  "walkdir",
 ]
 
