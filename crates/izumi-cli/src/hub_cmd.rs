@@ -1,7 +1,11 @@
+use std::path::PathBuf;
 use std::process::ExitCode;
 use std::time::Duration;
 
 use clap::Subcommand;
+use izumi_hub::mcp_gateway::serve_stdio;
+use izumi_hub::registry::Registry;
+use izumi_hub::server::serve as serve_dashboard;
 use izumi_hub::shadow::{run_shadow_check, ShadowConfig};
 use izumi_hub::HubConfig;
 use serde_json::{json, Value};
@@ -85,6 +89,34 @@ pub enum HubCommands {
         /// Print raw JSON shadow report to stdout
         #[arg(long)]
         json: bool,
+    },
+    /// Serve the full Rust Hub dashboard, control API, and /svc/* proxy
+    Dashboard {
+        /// Bind host (non-loopback requires IZUMI_TOKEN)
+        #[arg(long, default_value = "127.0.0.1")]
+        host: String,
+
+        /// Listening port (use 8701 for Chặng 6.6 shadow mode)
+        #[arg(long, default_value_t = 8700)]
+        port: u16,
+
+        /// Hub root directory containing izumi.json (defaults to <cwd>/hub)
+        #[arg(long)]
+        hub_root: Option<PathBuf>,
+
+        /// Optional Bearer token (defaults to IZUMI_TOKEN env var)
+        #[arg(long)]
+        token: Option<String>,
+    },
+    /// Run the unified Rust MCP stdio gateway
+    Mcp {
+        /// Optional MCP profile name (full, video, voice, assets, ops)
+        #[arg(long)]
+        profile: Option<String>,
+
+        /// Hub root directory containing izumi.json (defaults to <cwd>/hub)
+        #[arg(long)]
+        hub_root: Option<PathBuf>,
     },
 }
 
@@ -242,5 +274,56 @@ pub async fn run_hub_command(cmd: HubCommands) -> ExitCode {
             }
             ExitCode::from(if rep.ok { 0 } else { 1 })
         }
+        HubCommands::Dashboard {
+            host,
+            port,
+            hub_root,
+            token,
+        } => {
+            let root = resolve_hub_root(hub_root);
+            let reg = match Registry::load(None, root) {
+                Ok(r) => r,
+                Err(err) => {
+                    eprintln!("Failed to load Hub registry: {err}");
+                    return ExitCode::from(1);
+                }
+            };
+            let tok = token.or_else(|| std::env::var("IZUMI_TOKEN").ok().filter(|v| !v.is_empty()));
+            let code = serve_dashboard(reg, &host, port, tok).await;
+            let exit_u8 = u8::try_from(code).unwrap_or(1);
+            ExitCode::from(exit_u8)
+        }
+        HubCommands::Mcp { profile, hub_root } => {
+            let root = resolve_hub_root(hub_root);
+            let reg = match Registry::load(None, root) {
+                Ok(r) => r,
+                Err(err) => {
+                    eprintln!("Failed to load Hub registry: {err}");
+                    return ExitCode::from(1);
+                }
+            };
+            let reader = tokio::io::BufReader::new(tokio::io::stdin());
+            let writer = tokio::io::stdout();
+            match serve_stdio(reg, reader, writer, profile.as_deref()).await {
+                Ok(()) => ExitCode::from(0),
+                Err(err) => {
+                    eprintln!("MCP gateway error: {err}");
+                    ExitCode::from(1)
+                }
+            }
+        }
+    }
+}
+
+fn resolve_hub_root(explicit: Option<PathBuf>) -> PathBuf {
+    if let Some(dir) = explicit {
+        return dir;
+    }
+    let cwd = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
+    let hub_sub = cwd.join("hub");
+    if hub_sub.is_dir() {
+        hub_sub
+    } else {
+        cwd
     }
 }

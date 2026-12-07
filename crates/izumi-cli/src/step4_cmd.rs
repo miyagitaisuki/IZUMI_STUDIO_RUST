@@ -147,6 +147,45 @@ pub enum SyncCommands {
     },
     /// Verify all files in a lesson directory against handoff.json SHA256 checksums
     Verify { lesson_dir: PathBuf },
+    /// Back up *.final.mp4 videos to Google Drive using resumable upload + SHA-256 check
+    Backup {
+        /// Optional single lesson directory (defaults to all lessons in --lessons-dir)
+        lesson_dir: Option<PathBuf>,
+
+        /// Root lessons directory when lesson_dir is omitted
+        #[arg(long, default_value = "apps/opencut/lessons")]
+        lessons_dir: PathBuf,
+
+        /// Target Google Drive root folder ID
+        #[arg(long, default_value = izumi_sync::backup::DEFAULT_YOUTUBE_DRIVE_ID)]
+        drive_root: String,
+
+        /// Google Drive OAuth access token (defaults to GDRIVE_ACCESS_TOKEN env var)
+        #[arg(long)]
+        token: Option<String>,
+
+        /// Print planned backup actions without uploading
+        #[arg(long)]
+        dry_run: bool,
+
+        /// Print JSON summary to stdout
+        #[arg(long)]
+        json: bool,
+    },
+    /// Show YouTube Data API daily quota usage and next Pacific midnight reset
+    Quota {
+        /// Path to quota.json ledger
+        #[arg(long, default_value = "apps/opencut/lessons/_jobs/quota.json")]
+        ledger: PathBuf,
+
+        /// Daily quota unit limit
+        #[arg(long, default_value_t = izumi_sync::quota::DEFAULT_DAILY_LIMIT)]
+        limit: u64,
+
+        /// Print JSON output to stdout
+        #[arg(long)]
+        json: bool,
+    },
 }
 
 pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
@@ -362,7 +401,7 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
     }
 }
 
-pub fn run_sync_command(cmd: SyncCommands) -> ExitCode {
+pub async fn run_sync_command(cmd: SyncCommands) -> ExitCode {
     match cmd {
         SyncCommands::Pack {
             lesson_dir,
@@ -398,6 +437,86 @@ pub fn run_sync_command(cmd: SyncCommands) -> ExitCode {
                 ExitCode::from(1)
             }
         },
+        SyncCommands::Backup {
+            lesson_dir,
+            lessons_dir,
+            drive_root,
+            token,
+            dry_run,
+            json: as_json,
+        } => {
+            let tok = token
+                .or_else(|| std::env::var("GDRIVE_ACCESS_TOKEN").ok())
+                .unwrap_or_default();
+            if !dry_run && tok.trim().is_empty() {
+                eprintln!(
+                    "Missing Drive token: pass --token or set GDRIVE_ACCESS_TOKEN (or --dry-run)"
+                );
+                return ExitCode::from(2);
+            }
+            let client = izumi_sync::backup::DriveBackupClient::new(tok);
+            match client
+                .backup_videos(lesson_dir.as_deref(), &lessons_dir, &drive_root, dry_run)
+                .await
+            {
+                Ok(summary) => {
+                    if as_json {
+                        if let Ok(pretty) = serde_json::to_string_pretty(&summary) {
+                            println!("{pretty}");
+                        }
+                    } else {
+                        println!(
+                            "Backup: uploaded={}, skipped={}, failed={} ({} item(s))",
+                            summary.uploaded,
+                            summary.skipped,
+                            summary.failed,
+                            summary.items.len()
+                        );
+                    }
+                    ExitCode::from(if summary.failed == 0 { 0 } else { 1 })
+                }
+                Err(err) => {
+                    eprintln!("Backup failed: {err}");
+                    ExitCode::from(1)
+                }
+            }
+        }
+        SyncCommands::Quota {
+            ledger,
+            limit,
+            json: as_json,
+        } => {
+            let q = izumi_sync::quota::QuotaLedger::new(ledger, limit);
+            let now = chrono::Utc::now();
+            let day = izumi_sync::quota::pacific_day(now);
+            let reset = izumi_sync::quota::next_reset(now);
+            match (q.used(Some(&day)), q.remaining(Some(&day))) {
+                (Ok(used), Ok(remaining)) => {
+                    if as_json {
+                        let out = serde_json::json!({
+                            "pacific_day": day,
+                            "used": used,
+                            "remaining": remaining,
+                            "limit": limit,
+                            "next_reset_utc": reset.to_rfc3339(),
+                        });
+                        if let Ok(pretty) = serde_json::to_string_pretty(&out) {
+                            println!("{pretty}");
+                        }
+                    } else {
+                        let reset_str = reset.to_rfc3339();
+                        println!(
+                            "YouTube Quota ({day}): used={used}/{limit}, remaining={remaining}, reset={reset_str}"
+                        );
+                    }
+                    ExitCode::from(0)
+                }
+                (Err(err), _) | (_, Err(err)) => {
+                    eprintln!("Failed to read quota ledger: {err}");
+                    ExitCode::from(1)
+                }
+            }
+        }
     }
 }
 

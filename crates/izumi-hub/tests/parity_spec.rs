@@ -106,3 +106,16 @@ fn bo_cases_are_only_the_qwen_ones_dropped_by_q5() {
         .iter()
         .all(|id| id.starts_with("test_qwen::") || id.starts_with("test_phase4b::test_qwen_chat")));
 }
+
+#[test]
+fn all_non_dropped_hub_cases_are_ported() {
+    let remaining: Vec<String> = load_all()
+        .into_iter()
+        .filter(|(_, c)| c.state == "chua-port")
+        .map(|(f, c)| format!("{f}: {}", c.id))
+        .collect();
+    assert!(
+        remaining.is_empty(),
+        "expected 103/103 ported (+3 bo-Q5), still unported: {remaining:?}"
+    );
+}
