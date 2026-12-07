@@ -2,6 +2,7 @@ use std::process::ExitCode;
 use std::time::Duration;
 
 use clap::Subcommand;
+use izumi_hub::shadow::{run_shadow_check, ShadowConfig};
 use izumi_hub::HubConfig;
 use serde_json::{json, Value};
 
@@ -64,6 +65,24 @@ pub enum HubCommands {
         force: bool,
 
         /// Print raw JSON response to stdout
+        #[arg(long)]
+        json: bool,
+    },
+    /// Compare Python Hub (:8700) vs Rust Hub (:8701) in read-only shadow mode
+    Shadow {
+        /// Baseline Python Hub URL
+        #[arg(long, default_value = "http://127.0.0.1:8700")]
+        python_url: String,
+
+        /// Shadow Rust Hub URL
+        #[arg(long, default_value = "http://127.0.0.1:8701")]
+        rust_url: String,
+
+        /// Optional Bearer token forwarded to both servers
+        #[arg(long)]
+        token: Option<String>,
+
+        /// Print raw JSON shadow report to stdout
         #[arg(long)]
         json: bool,
     },
@@ -190,6 +209,38 @@ pub async fn run_hub_command(cmd: HubCommands) -> ExitCode {
                     ExitCode::from(1)
                 }
             }
+        }
+        HubCommands::Shadow {
+            python_url,
+            rust_url,
+            token,
+            json: as_json,
+        } => {
+            let mut cfg = ShadowConfig::new(python_url, rust_url);
+            cfg.token = token.or_else(|| std::env::var("IZUMI_TOKEN").ok());
+            let rep = run_shadow_check(&cfg).await;
+            if as_json {
+                if let Ok(pretty) = serde_json::to_string_pretty(&rep) {
+                    println!("{pretty}");
+                }
+            } else {
+                println!(
+                    "Hub Shadow: {}/{} matched ({} drifted) [{} vs {}]",
+                    rep.matched,
+                    rep.endpoints.len(),
+                    rep.drifted,
+                    rep.baseline_url,
+                    rep.shadow_url
+                );
+                for ep in &rep.endpoints {
+                    let tag = if ep.matched { "OK" } else { "DRIFT" };
+                    println!("  [{tag}] {}", ep.endpoint);
+                    for d in &ep.diffs {
+                        println!("      - {d}");
+                    }
+                }
+            }
+            ExitCode::from(if rep.ok { 0 } else { 1 })
         }
     }
 }
