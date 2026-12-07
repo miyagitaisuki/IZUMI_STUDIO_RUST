@@ -53,10 +53,12 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
-### 2026-12-07: Sửa tương phản tiêu đề `Heading` và ngắt dòng tiếng Nhật trong `Practice`/`Jp` (nhánh `fix/remotion-heading-contrast-jp-wrap`)
+### 2026-12-07: Sửa tương phản tiêu đề `Heading`, ngắt dòng tiếng Nhật, giãn `VnAvatar` và Việt hóa `progress_pill` (nhánh `fix/remotion-heading-contrast-jp-wrap`, `8e0d5c5`, `0a77aa9`)
 
 - `apps/intro/src/lesson/theme.tsx`: bọc `Heading` trong frosted pill trắng mờ (`rgba(255,255,255,0.92)`) kèm trừ đúng chrome vào `withinWidth`/`headingH` của `SceneFrame`; thêm `lineBreak: "strict"` và guard chống rớt kana đơn độc cuối dòng trong `Jp`.
 - `apps/intro/src/lesson/scenes/BasicScenes.tsx`: dùng `fitText` căn giữa cho `Practice` `scene.question` thay `textWrap: "balance"`.
+- `apps/intro/src/lesson/scenes/VnScene.tsx`: thêm `wideBoard` cho `VnAvatar` (`right: 280, scale(0.68)` trên board hẹp, `right: 170` trên `CardsBoard`/`DocumentBoard`).
+- `apps/intro/src/lesson/scenes.tsx`: đổi nhãn `${overlay.total} items` → `${overlay.total} mục`.
 - Kiểm chứng: `bun test` (76/77 pass, 1 lỗi PV asset có sẵn), `dom audit` `try-n2-1-8` (20/20 PASS, 0 lỗi).
 
 ### 2026-12-05: Luật Remotion cho Coder và đồng bộ skill Remotion 4.0.548 (`remotion-coder.md`)
