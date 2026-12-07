@@ -22,7 +22,7 @@ Bản phát hành gồm 1 file `izumi.exe` đi kèm Remotion bundle (`apps/openc
 
 | # | Mã bài | Định dạng (`visuals.toml` / `.py`) | `izumi parity` / Audio QC (`LUFS`, `dBTP`) | Khung đen / Lệch frame | Kết luận |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | `...` | `visuals.toml` | `...` | `0 / 0` | Chờ chạy |
+| 1 | `try-n2-1-8` | `visuals.toml` | Hydrogen `82/100 PASS`; `-16.0 LUFS` / `-2.2 dBFS` (Short: `-15.7 LUFS` / `-4.0 dBFS`) | `0 / 0` | Đạt (2026-12-08) |
 | 2 | `...` | `visuals.toml` | `...` | `0 / 0` | Chờ chạy |
 | 3 | `...` | `visuals.toml` | `...` | `0 / 0` | Chờ chạy |
 | 4 | `...` | `visuals.toml` | `...` | `0 / 0` | Chờ chạy |
