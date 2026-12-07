@@ -156,7 +156,11 @@ pub fn plan_at(root: &Path, days: f64, now: SystemTime) -> Result<Vec<LessonPlan
             dirs.push(path);
         }
     }
-    dirs.sort();
+    dirs.sort_by_key(|p| {
+        p.file_name()
+            .map(|n| n.to_string_lossy().to_ascii_lowercase())
+            .unwrap_or_default()
+    });
 
     let mut rows = Vec::with_capacity(dirs.len());
     for dir in dirs {

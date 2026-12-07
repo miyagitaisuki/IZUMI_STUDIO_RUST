@@ -127,6 +127,7 @@ impl HubLeaseClient {
         let resp = self
             .client
             .post(&endpoint)
+            .header("X-Izumi", "1")
             .timeout(Duration::from_secs(12))
             .json(&payload)
             .send()
@@ -159,6 +160,7 @@ impl HubLeaseClient {
         let resp = self
             .client
             .post(&endpoint)
+            .header("X-Izumi", "1")
             .timeout(Duration::from_secs(3))
             .json(&payload)
             .send()

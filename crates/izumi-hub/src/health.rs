@@ -225,7 +225,7 @@ async fn http_get_local(
         parse_http_response(&raw)
     })
     .await
-    .map_err(|_| "timeout".to_string())?
+    .map_err(|_| "timed out".to_string())?
 }
 
 fn parse_http_response(raw: &[u8]) -> Result<(u16, Vec<u8>), String> {
