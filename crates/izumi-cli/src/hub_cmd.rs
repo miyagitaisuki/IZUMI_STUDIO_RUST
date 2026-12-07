@@ -100,7 +100,7 @@ pub enum HubCommands {
         #[arg(long, default_value_t = 8700)]
         port: u16,
 
-        /// Hub root directory containing izumi.json (defaults to <cwd>/hub)
+        /// Hub root directory containing izumi.json (defaults to `<cwd>/hub`)
         #[arg(long)]
         hub_root: Option<PathBuf>,
 
@@ -114,7 +114,7 @@ pub enum HubCommands {
         #[arg(long)]
         profile: Option<String>,
 
-        /// Hub root directory containing izumi.json (defaults to <cwd>/hub)
+        /// Hub root directory containing izumi.json (defaults to `<cwd>/hub`)
         #[arg(long)]
         hub_root: Option<PathBuf>,
     },
