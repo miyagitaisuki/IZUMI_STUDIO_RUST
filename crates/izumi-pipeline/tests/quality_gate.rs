@@ -64,6 +64,7 @@ fn make_request(endpoint: Option<String>) -> QualityGateRequest {
             endpoint,
             api_key: Some("secret-test".to_string()),
             timeout_secs: 10,
+            ..BlindCriticConfig::default()
         },
     }
 }
@@ -254,4 +255,124 @@ async fn empty_pillars_fails_closed_and_advisory_technical_fail_short_circuits()
         .expect("advisory tech fail");
     assert_eq!(adv_out.status, QualityGateStatus::Blocked);
     assert_eq!(hits.load(Ordering::SeqCst), 1);
+}
+
+#[tokio::test]
+async fn built_in_gemini_hydrogen_critic_sends_key_and_parses_scorecard() {
+    use axum::http::HeaderMap;
+
+    let saw_key = Arc::new(AtomicBool::new(false));
+    let saw_inline_image = Arc::new(AtomicBool::new(false));
+    let key_flag = Arc::clone(&saw_key);
+    let img_flag = Arc::clone(&saw_inline_image);
+
+    let app = Router::new().route(
+        "/v1beta/models/gemini-4-hydrogen:generateContent",
+        post(
+            move |headers: HeaderMap, Json(body): Json<serde_json::Value>| {
+                let key_flag = Arc::clone(&key_flag);
+                let img_flag = Arc::clone(&img_flag);
+                async move {
+                    let key_ok = headers.get("x-goog-api-key").and_then(|v| v.to_str().ok())
+                        == Some("gem-test-key");
+                    key_flag.store(key_ok, Ordering::SeqCst);
+
+                    let has_inline = body["contents"][0]["parts"]
+                        .as_array()
+                        .map(|parts| parts.iter().any(|p| p.get("inlineData").is_some()))
+                        .unwrap_or(false);
+                    let cfg_ok = body["generationConfig"]["responseMimeType"] == "application/json"
+                        && body["generationConfig"]["thinkingConfig"]["thinkingLevel"] == "MEDIUM";
+                    img_flag.store(has_inline && cfg_ok, Ordering::SeqCst);
+
+                    let payload_text = serde_json::json!({
+                        "pillars": {
+                            "pedagogy_structure": { "score": 19, "notes": ["Mạch rõ"] },
+                            "media_richness_assets": { "score": 27, "notes": [] },
+                            "art_and_audio_fit": { "score": 26, "notes": [] },
+                            "technical_polish": { "score": 18, "notes": [] }
+                        }
+                    })
+                    .to_string();
+
+                    Json(serde_json::json!({
+                        "candidates": [{
+                            "content": {
+                                "parts": [
+                                    { "thought": true, "text": "thinking..." },
+                                    { "text": format!("```json\n{payload_text}\n```") }
+                                ]
+                            }
+                        }]
+                    }))
+                }
+            },
+        ),
+    );
+
+    let base_url = spawn_mock_server(app).await;
+    let db = IzumiDb::open_in_memory().expect("open db");
+
+    let frame_path =
+        std::env::temp_dir().join(format!("izumi_gemini_frame_{}.png", std::process::id()));
+    std::fs::write(&frame_path, [137u8, 80, 78, 71, 13, 10, 26, 10]).expect("write png");
+
+    let mut req = make_request(None);
+    req.preview_frames = vec![frame_path.to_string_lossy().into_owned()];
+    req.critic = BlindCriticConfig {
+        endpoint: None,
+        api_key: None,
+        gemini_api_key: Some("gem-test-key".to_string()),
+        gemini_model: None,
+        gemini_base_url: Some(base_url),
+        timeout_secs: 10,
+    };
+
+    let out = run_hidden_quality_gate(&req, None, &db)
+        .await
+        .expect("gemini critic");
+    let _ = std::fs::remove_file(&frame_path);
+
+    assert!(saw_key.load(Ordering::SeqCst));
+    assert!(saw_inline_image.load(Ordering::SeqCst));
+    assert_eq!(out.status, QualityGateStatus::Passed);
+    assert_eq!(out.scorecard.as_ref().expect("card").total_score, 90);
+    let rows = db
+        .list_quality_scores("japanese_lesson_v1", "1.0", 5)
+        .expect("list");
+    assert_eq!(rows.len(), 1);
+    assert_eq!(rows[0].verdict, "PASS");
+}
+
+#[tokio::test]
+async fn built_in_gemini_critic_http_error_fails_closed_to_pending_review() {
+    let app = Router::new().route(
+        "/v1beta/models/gemini-4-hydrogen:generateContent",
+        post(|| async { (StatusCode::TOO_MANY_REQUESTS, "quota exceeded") }),
+    );
+    let base_url = spawn_mock_server(app).await;
+    let db = IzumiDb::open_in_memory().expect("open db");
+
+    let mut req = make_request(None);
+    req.critic = BlindCriticConfig {
+        endpoint: None,
+        api_key: None,
+        gemini_api_key: Some("gem-test-key".to_string()),
+        gemini_model: None,
+        gemini_base_url: Some(base_url),
+        timeout_secs: 10,
+    };
+
+    let out = run_hidden_quality_gate(&req, None, &db)
+        .await
+        .expect("fail-closed");
+    assert!(matches!(
+        out.status,
+        QualityGateStatus::PendingHumanReview { .. }
+    ));
+    let rows = db
+        .list_quality_scores("japanese_lesson_v1", "1.0", 5)
+        .expect("list");
+    assert_eq!(rows.len(), 1);
+    assert_eq!(rows[0].verdict, "PENDING_HUMAN_REVIEW");
 }

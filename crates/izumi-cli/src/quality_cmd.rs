@@ -63,6 +63,10 @@ pub struct QualityScoreArgs {
     #[arg(long)]
     pub critic_key: Option<String>,
 
+    /// Gemini model for built-in Blind Critic (env: IZUMI_CRITIC_MODEL, default: gemini-4-hydrogen)
+    #[arg(long)]
+    pub critic_model: Option<String>,
+
     /// Timeout in seconds for Blind Critic HTTP request
     #[arg(long, default_value_t = DEFAULT_CRITIC_TIMEOUT_SECS)]
     pub critic_timeout_secs: u64,
@@ -131,12 +135,29 @@ where
 }
 
 fn load_preview_frames(lesson_dir: &Path) -> Vec<String> {
-    let manifest_path = lesson_dir.join("_preview").join("manifest.json");
+    let preview_dir = lesson_dir.join("_preview");
+    let manifest_path = preview_dir.join("manifest.json");
     let Ok(raw) = fs::read_to_string(&manifest_path) else {
         return Vec::new();
     };
     match PreviewManifest::parse(&raw) {
-        Ok(m) => m.frames.into_iter().map(|f| f.path).collect(),
+        Ok(m) => m
+            .frames
+            .into_iter()
+            .map(|f| {
+                let p = Path::new(&f.path);
+                if p.is_absolute() {
+                    f.path
+                } else {
+                    let under_preview = preview_dir.join(p);
+                    if under_preview.is_file() {
+                        under_preview.to_string_lossy().into_owned()
+                    } else {
+                        lesson_dir.join(p).to_string_lossy().into_owned()
+                    }
+                }
+            })
+            .collect(),
         Err(_) => Vec::new(),
     }
 }
@@ -248,6 +269,11 @@ pub async fn run_score_command(args: QualityScoreArgs) -> ExitCode {
     let critic_key = args
         .critic_key
         .or_else(|| std::env::var("IZUMI_CRITIC_API_KEY").ok());
+    let gemini_api_key = std::env::var("GEMINI_API_KEY").ok();
+    let gemini_model = args
+        .critic_model
+        .or_else(|| std::env::var("IZUMI_CRITIC_MODEL").ok());
+    let gemini_base_url = std::env::var("GEMINI_API_BASE").ok();
     let target_id = args
         .lesson_dir
         .file_name()
@@ -268,6 +294,9 @@ pub async fn run_score_command(args: QualityScoreArgs) -> ExitCode {
         critic: BlindCriticConfig {
             endpoint: critic_url,
             api_key: critic_key,
+            gemini_api_key,
+            gemini_model,
+            gemini_base_url,
             timeout_secs: args.critic_timeout_secs,
         },
     };

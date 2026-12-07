@@ -10,7 +10,8 @@
 //! 6. Fails closed to [`QualityGateStatus::PendingHumanReview`] on network/API errors.
 
 use std::collections::BTreeMap;
-use std::path::PathBuf;
+use std::fmt;
+use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use izumi_db::{DbError, IzumiDb, QualityBaseline, QualityScoreInput};
@@ -31,6 +32,16 @@ pub const DEFAULT_BASELINE_WINDOW: usize = 5;
 /// Default timeout for Blind Critic HTTP calls (seconds).
 pub const DEFAULT_CRITIC_TIMEOUT_SECS: u64 = 60;
 
+/// Default Gemini model used by the built-in Blind Critic.
+pub const DEFAULT_GEMINI_CRITIC_MODEL: &str = "gemini-4-hydrogen";
+
+/// Default Gemini REST API base URL.
+pub const DEFAULT_GEMINI_API_BASE: &str = "https://generativelanguage.googleapis.com";
+
+const MAX_GEMINI_ANCHORS: usize = 3;
+const MAX_GEMINI_PREVIEW_FRAMES: usize = 6;
+const MAX_INLINE_IMAGE_BYTES: u64 = 10 * 1024 * 1024;
+
 /// Errors raised before or during telemetry persistence in the hidden quality gate.
 #[derive(Debug, Error)]
 pub enum QualityGateError {
@@ -44,13 +55,22 @@ pub enum QualityGateError {
     Json(#[from] serde_json::Error),
 }
 
-/// Configuration for the Tier-2 Blind Critic HTTP endpoint.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+/// Configuration for the Tier-2 Blind Critic HTTP endpoint or built-in Gemini Critic.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct BlindCriticConfig {
     /// HTTP(S) endpoint accepting [`BlindCriticRequest`] and returning [`BlindCriticResponse`].
     pub endpoint: Option<String>,
     /// Optional Bearer API token (e.g. local Aoi token or cloud gateway secret).
     pub api_key: Option<String>,
+    /// Gemini API key for built-in Gemini Blind Critic when `endpoint` is unset.
+    #[serde(default)]
+    pub gemini_api_key: Option<String>,
+    /// Gemini model ID for built-in Blind Critic (defaults to [`DEFAULT_GEMINI_CRITIC_MODEL`]).
+    #[serde(default)]
+    pub gemini_model: Option<String>,
+    /// Optional Gemini API base URL override (defaults to [`DEFAULT_GEMINI_API_BASE`]).
+    #[serde(default)]
+    pub gemini_base_url: Option<String>,
     /// Request timeout in seconds (defaults to [`DEFAULT_CRITIC_TIMEOUT_SECS`]).
     pub timeout_secs: u64,
 }
@@ -60,8 +80,27 @@ impl Default for BlindCriticConfig {
         Self {
             endpoint: None,
             api_key: None,
+            gemini_api_key: None,
+            gemini_model: None,
+            gemini_base_url: None,
             timeout_secs: DEFAULT_CRITIC_TIMEOUT_SECS,
         }
+    }
+}
+
+impl fmt::Debug for BlindCriticConfig {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("BlindCriticConfig")
+            .field("endpoint", &self.endpoint)
+            .field("api_key", &self.api_key.as_ref().map(|_| "[REDACTED]"))
+            .field(
+                "gemini_api_key",
+                &self.gemini_api_key.as_ref().map(|_| "[REDACTED]"),
+            )
+            .field("gemini_model", &self.gemini_model)
+            .field("gemini_base_url", &self.gemini_base_url)
+            .field("timeout_secs", &self.timeout_secs)
+            .finish()
     }
 }
 
@@ -141,16 +180,206 @@ pub struct QualityGateOutcome {
     pub markdown_report: String,
 }
 
-async fn call_blind_critic(
+fn non_empty_trimmed(val: Option<&str>) -> Option<&str> {
+    val.map(str::trim).filter(|s| !s.is_empty())
+}
+
+fn encode_base64(input: &[u8]) -> String {
+    const TABLE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::with_capacity(input.len().div_ceil(3) * 4);
+    for chunk in input.chunks(3) {
+        let b0 = u32::from(chunk[0]);
+        let b1 = chunk.get(1).copied().map_or(0, u32::from);
+        let b2 = chunk.get(2).copied().map_or(0, u32::from);
+        let triple = (b0 << 16) | (b1 << 8) | b2;
+        out.push(char::from(TABLE[((triple >> 18) & 0x3f) as usize]));
+        out.push(char::from(TABLE[((triple >> 12) & 0x3f) as usize]));
+        if chunk.len() > 1 {
+            out.push(char::from(TABLE[((triple >> 6) & 0x3f) as usize]));
+        } else {
+            out.push('=');
+        }
+        if chunk.len() > 2 {
+            out.push(char::from(TABLE[(triple & 0x3f) as usize]));
+        } else {
+            out.push('=');
+        }
+    }
+    out
+}
+
+fn image_mime_type(path: &Path) -> Option<&'static str> {
+    let ext = path.extension()?.to_str()?.to_ascii_lowercase();
+    match ext.as_str() {
+        "png" => Some("image/png"),
+        "jpg" | "jpeg" => Some("image/jpeg"),
+        "webp" => Some("image/webp"),
+        _ => None,
+    }
+}
+
+async fn append_image_part(parts: &mut Vec<serde_json::Value>, label: &str, path: &Path) -> bool {
+    let Some(mime) = image_mime_type(path) else {
+        return false;
+    };
+    let Ok(meta) = tokio::fs::metadata(path).await else {
+        return false;
+    };
+    if !meta.is_file() || meta.len() == 0 || meta.len() > MAX_INLINE_IMAGE_BYTES {
+        return false;
+    }
+    let Ok(bytes) = tokio::fs::read(path).await else {
+        return false;
+    };
+    let file_name = path.file_name().and_then(|n| n.to_str()).unwrap_or("image");
+    parts.push(serde_json::json!({
+        "text": format!("{label}: {file_name}"),
+    }));
+    parts.push(serde_json::json!({
+        "inlineData": {
+            "mimeType": mime,
+            "data": encode_base64(&bytes),
+        }
+    }));
+    true
+}
+
+async fn collect_anchor_paths(anchors_dir: &str) -> Vec<PathBuf> {
+    let trimmed = anchors_dir.trim();
+    if trimmed.is_empty() {
+        return Vec::new();
+    }
+    let Ok(mut entries) = tokio::fs::read_dir(Path::new(trimmed)).await else {
+        return Vec::new();
+    };
+    let mut paths = Vec::new();
+    while let Ok(Some(entry)) = entries.next_entry().await {
+        let p = entry.path();
+        if image_mime_type(&p).is_none() {
+            continue;
+        }
+        if let Ok(ft) = entry.file_type().await {
+            if ft.is_file() {
+                paths.push(p);
+            }
+        }
+    }
+    paths.sort();
+    paths.truncate(MAX_GEMINI_ANCHORS);
+    paths
+}
+
+fn strip_json_fences(raw: &str) -> &str {
+    let trimmed = raw.trim();
+    let without_open = if let Some(rest) = trimmed.strip_prefix("```") {
+        rest.split_once('\n')
+            .map(|(_, body)| body)
+            .unwrap_or(rest)
+            .trim_start()
+    } else {
+        trimmed
+    };
+    without_open
+        .strip_suffix("```")
+        .map(str::trim_end)
+        .unwrap_or(without_open)
+}
+
+fn extract_gemini_text(resp_json: &serde_json::Value) -> Option<&str> {
+    let parts = resp_json
+        .get("candidates")?
+        .as_array()?
+        .first()?
+        .get("content")?
+        .get("parts")?
+        .as_array()?;
+    parts.iter().find_map(|part| {
+        if part.get("thought").and_then(serde_json::Value::as_bool) == Some(true) {
+            return None;
+        }
+        part.get("text")
+            .and_then(serde_json::Value::as_str)
+            .filter(|s| !s.trim().is_empty())
+    })
+}
+
+fn build_gemini_prompt(payload: &BlindCriticRequest) -> Result<String, String> {
+    let pillars_json = serde_json::to_string_pretty(&payload.pillars)
+        .map_err(|e| format!("failed to serialize pillars: {e}"))?;
+    let settings_json = serde_json::to_string_pretty(&payload.critic_settings)
+        .map_err(|e| format!("failed to serialize critic settings: {e}"))?;
+    let inventory_json = serde_json::to_string_pretty(&payload.inventory)
+        .map_err(|e| format!("failed to serialize inventory: {e}"))?;
+
+    Ok(format!(
+        concat!(
+            "You are an independent Blind Quality Critic for IZUMI Studio.\n",
+            "You have ZERO producer chat history; grade strictly from the rubric, ",
+            "asset inventory, anchor references, and preview frames.\n\n",
+            "Target: {} '{}'\n",
+            "Profile: {} v{}\n\n",
+            "Rubric Pillars (integer score must be 0..=weight):\n{}\n\n",
+            "Critic Settings:\n{}\n\n",
+            "Observed Asset Inventory:\n{}\n\n",
+            "Return ONLY valid JSON matching:\n",
+            "{{\"pillars\": {{\"<pillar_name>\": {{\"score\": <int>, \"notes\": [\"...\"]}}}}}}\n",
+            "Include every pillar listed above and keep notes concise in Vietnamese.",
+        ),
+        payload.target_type,
+        payload.target_id,
+        payload.profile,
+        payload.rubric_version,
+        pillars_json,
+        settings_json,
+        inventory_json,
+    ))
+}
+
+async fn call_gemini_blind_critic(
     cfg: &BlindCriticConfig,
+    api_key: &str,
     payload: &BlindCriticRequest,
 ) -> Result<BlindCriticResponse, String> {
-    let endpoint = cfg
-        .endpoint
-        .as_deref()
-        .map(str::trim)
-        .filter(|s| !s.is_empty())
-        .ok_or_else(|| "blind critic endpoint not configured".to_string())?;
+    let base = non_empty_trimmed(cfg.gemini_base_url.as_deref())
+        .unwrap_or(DEFAULT_GEMINI_API_BASE)
+        .trim_end_matches('/');
+    let model =
+        non_empty_trimmed(cfg.gemini_model.as_deref()).unwrap_or(DEFAULT_GEMINI_CRITIC_MODEL);
+    if !model
+        .bytes()
+        .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.'))
+    {
+        return Err(format!("invalid gemini critic model id: '{model}'"));
+    }
+
+    let prompt = build_gemini_prompt(payload)?;
+    let mut parts = vec![serde_json::json!({ "text": prompt })];
+
+    for anchor in collect_anchor_paths(&payload.critic_settings.anchors_dir).await {
+        let _ = append_image_part(&mut parts, "Anchor reference", &anchor).await;
+    }
+    let mut attached_frames = 0usize;
+    for frame in &payload.preview_frames {
+        if attached_frames >= MAX_GEMINI_PREVIEW_FRAMES {
+            break;
+        }
+        if append_image_part(&mut parts, "Preview frame", Path::new(frame)).await {
+            attached_frames += 1;
+        }
+    }
+
+    let body = serde_json::json!({
+        "contents": [{
+            "role": "user",
+            "parts": parts,
+        }],
+        "generationConfig": {
+            "responseMimeType": "application/json",
+            "thinkingConfig": {
+                "thinkingLevel": "MEDIUM"
+            }
+        }
+    });
 
     let timeout = Duration::from_secs(cfg.timeout_secs.max(1));
     let client = reqwest::Client::builder()
@@ -158,34 +387,79 @@ async fn call_blind_critic(
         .build()
         .map_err(|e| format!("failed to build HTTP client: {e}"))?;
 
-    let mut req = client.post(endpoint).json(payload);
-    if let Some(key) = cfg
-        .api_key
-        .as_deref()
-        .map(str::trim)
-        .filter(|s| !s.is_empty())
-    {
-        req = req.bearer_auth(key);
-    }
-
-    let resp = req
+    let url = format!("{base}/v1beta/models/{model}:generateContent");
+    let resp = client
+        .post(&url)
+        .header("x-goog-api-key", api_key)
+        .json(&body)
         .send()
         .await
-        .map_err(|e| format!("critic request failed: {e}"))?;
+        .map_err(|e| format!("gemini critic request failed: {e}"))?;
+
     let status = resp.status();
     if !status.is_success() {
-        let body = resp.text().await.unwrap_or_default();
-        return Err(format!("critic HTTP {status}: {body}"));
+        let err_body = resp.text().await.unwrap_or_default();
+        let snippet: String = err_body.chars().take(400).collect();
+        return Err(format!("gemini critic HTTP {status}: {snippet}"));
     }
 
-    let parsed = resp
-        .json::<BlindCriticResponse>()
+    let resp_json = resp
+        .json::<serde_json::Value>()
         .await
-        .map_err(|e| format!("invalid critic JSON response: {e}"))?;
+        .map_err(|e| format!("invalid gemini critic HTTP JSON: {e}"))?;
+    let raw_text = extract_gemini_text(&resp_json).ok_or_else(|| {
+        "gemini critic response missing candidates[0].content.parts text".to_string()
+    })?;
+    let cleaned = strip_json_fences(raw_text);
+    let parsed = serde_json::from_str::<BlindCriticResponse>(cleaned)
+        .map_err(|e| format!("invalid gemini critic JSON scorecard: {e}"))?;
     if parsed.pillars.is_empty() {
-        return Err("critic returned empty pillars map".to_string());
+        return Err("gemini critic returned empty pillars map".to_string());
     }
     Ok(parsed)
+}
+
+async fn call_blind_critic(
+    cfg: &BlindCriticConfig,
+    payload: &BlindCriticRequest,
+) -> Result<BlindCriticResponse, String> {
+    if let Some(endpoint) = non_empty_trimmed(cfg.endpoint.as_deref()) {
+        let timeout = Duration::from_secs(cfg.timeout_secs.max(1));
+        let client = reqwest::Client::builder()
+            .timeout(timeout)
+            .build()
+            .map_err(|e| format!("failed to build HTTP client: {e}"))?;
+
+        let mut req = client.post(endpoint).json(payload);
+        if let Some(key) = non_empty_trimmed(cfg.api_key.as_deref()) {
+            req = req.bearer_auth(key);
+        }
+
+        let resp = req
+            .send()
+            .await
+            .map_err(|e| format!("critic request failed: {e}"))?;
+        let status = resp.status();
+        if !status.is_success() {
+            let body = resp.text().await.unwrap_or_default();
+            return Err(format!("critic HTTP {status}: {body}"));
+        }
+
+        let parsed = resp
+            .json::<BlindCriticResponse>()
+            .await
+            .map_err(|e| format!("invalid critic JSON response: {e}"))?;
+        if parsed.pillars.is_empty() {
+            return Err("critic returned empty pillars map".to_string());
+        }
+        return Ok(parsed);
+    }
+
+    if let Some(gemini_key) = non_empty_trimmed(cfg.gemini_api_key.as_deref()) {
+        return call_gemini_blind_critic(cfg, gemini_key, payload).await;
+    }
+
+    Err("blind critic endpoint or GEMINI_API_KEY not configured".to_string())
 }
 
 /// Runs the hidden quality gate after `--stage preview`, releasing `gpu_lease` first.
