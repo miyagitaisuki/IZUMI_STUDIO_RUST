@@ -201,8 +201,7 @@
         "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.brand-intro.mp4",
         "--outro",
         "D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\try-n2-96-99\\try-n2-96-99.outro.mp4",
-        "--render",
-        "--scene-cache"
+        "--render"
       ],
       "cwd": "D:\\AI\\izumi-studio\\apps\\opencut",
       "needs_gpu": true

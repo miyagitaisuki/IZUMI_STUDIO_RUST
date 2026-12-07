@@ -266,7 +266,7 @@ def _step_timeout_s(label: str) -> float:
             pass
     low = label.lower()
     if low.startswith("blender ") or "render" in low or "remotion" in low or "mix" in low:
-        return 2400.0
+        return 3600.0
     return 900.0
 
 
@@ -432,7 +432,7 @@ def _build_steps_meta(lesson: Path, stage: str = "all", title: str | None = None
                          ("--sfx-events", ".sfx-events.json")):
         mix += [flag, at(suffix)]
     steps += [
-        ("render", ptc + clips + ["--render", "--scene-cache"], REPO, True),
+        ("render", ptc + clips + ["--render"], REPO, True),
         ("mix", mix + ["-o", at(".mixed.mp4")], REPO, False),
         ("corner logo", script("scripts/brand_intro.py", "apply", at(".mixed.mp4"), "-o", at(".final.mp4")), REPO, False),
         ("qc video", script("scripts/lesson_qc.py", "video", at(".final.mp4")), REPO, False),

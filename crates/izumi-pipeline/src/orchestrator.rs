@@ -247,7 +247,14 @@ async fn run_plan_inner(
 
         let guard = if step.needs_gpu && !owns_render_lease(&step, cfg!(feature = "native-render"))
         {
-            match acquire_gpu_or_fallback(hub_url, ollama_url, &step.label, step.timeout_s, 0).await
+            match acquire_gpu_or_fallback(
+                hub_url,
+                ollama_url,
+                &step.label,
+                step.timeout_s.clamp(10, 3600),
+                0,
+            )
+            .await
             {
                 Ok(g) => g,
                 Err(err) => {

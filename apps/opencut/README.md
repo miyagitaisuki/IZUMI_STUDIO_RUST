@@ -53,6 +53,11 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
+### 2026-12-08: Bỏ `--scene-cache` ở bước `render` (`4_build.py`) để không xung đột `--karaoke` (nhánh `fix/pipeline-render-no-scene-cache-with-karaoke`, `934739b`)
+
+- `pipeline/4_build.py`: bỏ `--scene-cache` ở bước `render` (giữ `--karaoke` đồng bộ với `izumi-pipeline::plan.rs`).
+- Kiểm chứng: `python -m ruff check apps/opencut/pipeline/4_build.py`, chạy thật `--stage all` trên `try-n2-1-8` (`qc_video`: `-16.0 LUFS`, `-2.2 dBFS`, `0` khung đen; `short_qc`: `-15.7 LUFS`, `-4.0 dBFS`, `56.3 s`).
+
 ### 2026-12-07: Đồng bộ `rubyAlign: "center"`, `DIALOGUE_RT = 0.42` và nhãn JLPT `1..4` (nhánh `fix/remotion-ruby-align-center`, `95f4135`)
 
 - `apps/intro/src/lesson/theme.tsx`: thêm `style={{ rubyAlign: "center" }}` vào `<ruby>` (`renderRuby`) và giảm `DIALOGUE_RT` từ `0.5` → `0.42`.

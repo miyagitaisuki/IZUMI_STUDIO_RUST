@@ -241,7 +241,11 @@ pub fn step_timeout_s(label: &str) -> u64 {
         || low.contains("remotion")
         || low.contains("mix")
     {
-        2400
+        std::env::var("IZUMI_RENDER_TIMEOUT_S")
+            .ok()
+            .and_then(|v| v.parse::<u64>().ok())
+            .filter(|&s| s > 0)
+            .unwrap_or(3600)
     } else {
         900
     }
@@ -730,7 +734,7 @@ pub fn build_lesson_plan(
     let mut render_args = ptc_base;
     render_args.extend(clips);
     render_args.push("--render".to_string());
-    render_args.push("--scene-cache".to_string());
+    // Do not pass `--scene-cache` alongside `--karaoke` (`opencut_ptc.py` rejects both).
     push_step(&mut steps, "render", py, render_args, repo, true);
     // Mục 5.2: mp4 do opencut-render dựng trước bước này (chỉ khi bật feature `native-render`).
     if let Some(render_step) = steps.last_mut() {
