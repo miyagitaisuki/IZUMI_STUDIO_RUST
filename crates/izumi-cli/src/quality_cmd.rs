@@ -25,6 +25,7 @@ pub const DEFAULT_MAX_ANCHOR_KB: u64 = 150;
 pub const MAX_ANCHORS_PER_PROFILE: usize = 3;
 
 const ALLOWED_ANCHOR_EXTS: &[&str] = &["webp", "jpg", "jpeg", "png"];
+const ALLOWED_PREVIEW_EXTS: &[&str] = &["png", "jpg", "jpeg", "webp"];
 
 #[derive(Debug, Args)]
 pub struct QualityScoreArgs {
@@ -134,14 +135,39 @@ where
     serde_json::from_str(&raw).map_err(|e| format!("invalid JSON in {}: {e}", target.display()))
 }
 
+fn scan_preview_images(preview_dir: &Path) -> Vec<String> {
+    let Ok(entries) = fs::read_dir(preview_dir) else {
+        return Vec::new();
+    };
+    let mut paths: Vec<PathBuf> = entries
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| {
+            let ext = p
+                .extension()
+                .and_then(|e| e.to_str())
+                .map(str::to_ascii_lowercase)
+                .unwrap_or_default();
+            ALLOWED_PREVIEW_EXTS.contains(&ext.as_str())
+                && fs::metadata(p).is_ok_and(|m| m.is_file() && m.len() > 0)
+        })
+        .collect();
+    paths.sort();
+    paths
+        .into_iter()
+        .map(|p| p.to_string_lossy().into_owned())
+        .collect()
+}
+
 fn load_preview_frames(lesson_dir: &Path) -> Vec<String> {
     let preview_dir = lesson_dir.join("_preview");
     let manifest_path = preview_dir.join("manifest.json");
-    let Ok(raw) = fs::read_to_string(&manifest_path) else {
-        return Vec::new();
-    };
-    match PreviewManifest::parse(&raw) {
-        Ok(m) => m
+    let manifest = fs::read_to_string(&manifest_path)
+        .ok()
+        .and_then(|raw| PreviewManifest::parse(&raw).ok())
+        .filter(|m| !m.frames.is_empty());
+    if let Some(m) = manifest {
+        return m
             .frames
             .into_iter()
             .map(|f| {
@@ -157,9 +183,9 @@ fn load_preview_frames(lesson_dir: &Path) -> Vec<String> {
                     }
                 }
             })
-            .collect(),
-        Err(_) => Vec::new(),
+            .collect();
     }
+    scan_preview_images(&preview_dir)
 }
 
 fn sha256_file_hex(path: &Path) -> Result<String, String> {
@@ -555,5 +581,44 @@ mod tests {
             yes: true,
         };
         assert!(promote_anchor_impl(&fourth_args).is_err());
+    }
+
+    #[test]
+    fn load_preview_frames_falls_back_to_preview_dir_images_without_manifest() {
+        let tmp = TempDir::new("preview_fallback");
+        let preview_dir = tmp.path.join("_preview");
+        fs::create_dir_all(&preview_dir).expect("mkdir _preview");
+
+        // Write non-image, empty image, and valid images
+        fs::write(preview_dir.join("layout_report.json"), "{}").expect("write json");
+        fs::write(preview_dir.join("00_empty.png"), []).expect("write empty");
+        fs::write(preview_dir.join("02_mid.png"), [137u8, 80, 78, 71]).expect("write png2");
+        fs::write(preview_dir.join("01_open.png"), [137u8, 80, 78, 71]).expect("write png1");
+
+        let frames = load_preview_frames(&tmp.path);
+        assert_eq!(frames.len(), 2);
+        assert!(frames[0].ends_with("01_open.png"));
+        assert!(frames[1].ends_with("02_mid.png"));
+
+        // When manifest.json exists with valid frames, manifest order takes precedence
+        let manifest = concat!(
+            r#"{"version":1,"frames":[{"path":"02_mid.png","#,
+            r#""start":0.0,"end":1.0,"cues":[0,1],"template":"vn"}]}"#,
+        );
+        fs::write(preview_dir.join("manifest.json"), manifest).expect("write manifest");
+        let manifest_frames = load_preview_frames(&tmp.path);
+        assert_eq!(manifest_frames.len(), 1);
+        assert!(manifest_frames[0].ends_with("02_mid.png"));
+
+        // Broken JSON or empty frames manifest falls back to scanning _preview/
+        fs::write(preview_dir.join("manifest.json"), "{broken").expect("write broken");
+        assert_eq!(load_preview_frames(&tmp.path).len(), 2);
+
+        fs::write(
+            preview_dir.join("manifest.json"),
+            r#"{"version":1,"frames":[]}"#,
+        )
+        .expect("write empty frames");
+        assert_eq!(load_preview_frames(&tmp.path).len(), 2);
     }
 }
