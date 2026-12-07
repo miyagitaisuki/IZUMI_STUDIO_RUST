@@ -6,121 +6,121 @@
       "id": "test_machine::test_auto_detects_mono_paths",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_workspace_layout_override",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_bad_layout",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_git_repos_skip_subfolders",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_status_before_and_after",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_layout_specific_links",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_mono_uses_root_bun_install",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_wrong_link_is_repointed_without_touching_data",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_real_dir_is_left_alone",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_seed_copies_without_overwrite",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_seed_move_source_wins_and_keeps_backup",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_data_report_sizes",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_secret_status_never_returns_values",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_doctor_has_links_and_secrets_groups",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_cli_env_and_link_status",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_default_links_unified_skills_junction_and_real_dir_guard",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_default_data_includes_realesrgan",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_lessons_sqlite_connect_uses_timeout",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_run_install_cmd_blocks_shell_injection",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_machine::test_run_install_cmd_handles_quoted_windows_path",
       "source": "hub/tests/test_machine.py",
       "target": "6.0",
-      "state": "chua-port"
+      "state": "ported"
     }
   ]
 }

@@ -6,55 +6,55 @@
       "id": "test_gpu::test_acquire_status_release_happy_path",
       "source": "hub/tests/test_gpu.py",
       "target": "1.3",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_gpu::test_concurrent_acquire_only_one_winner",
       "source": "hub/tests/test_gpu.py",
       "target": "1.3",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_gpu::test_wait_and_acquire_when_previous_owner_releases",
       "source": "hub/tests/test_gpu.py",
       "target": "1.3",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_gpu::test_timeout_when_gpu_stays_busy",
       "source": "hub/tests/test_gpu.py",
       "target": "1.3",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_gpu::test_stale_pid_auto_recovery",
       "source": "hub/tests/test_gpu.py",
       "target": "1.3",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_gpu::test_force_preemption_triggers_unload",
       "source": "hub/tests/test_gpu.py",
       "target": "1.3",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_gpu::test_http_gpu_acquire_conflict_409_and_release",
       "source": "hub/tests/test_gpu.py",
       "target": "1.3",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_phase4b::test_gpu_min_free_gb_checked_after_unload_and_releases_on_insufficient",
       "source": "hub/tests/test_phase4b.py",
       "target": "1.3",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_phase4b::test_gpu_min_free_gb_falls_back_when_no_nvidia_smi",
       "source": "hub/tests/test_phase4b.py",
       "target": "1.3",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_phase4b::test_qwen_chat_respects_gpu_lease_409_and_releases_on_success",
@@ -66,7 +66,7 @@
       "id": "test_phase4b::test_4_build_timeout_kills_hanging_process_tree",
       "source": "hub/tests/test_phase4b.py",
       "target": "1.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_qwen::test_destructive_blocked",

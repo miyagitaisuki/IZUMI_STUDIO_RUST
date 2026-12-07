@@ -6,151 +6,151 @@
       "id": "test_doctor_repos::test_doctor_reports_and_hides_secrets",
       "source": "hub/tests/test_doctor_repos.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_doctor_repos::test_doctor_flags_missing_entry_file",
       "source": "hub/tests/test_doctor_repos.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_doctor_repos::test_repos_status",
       "source": "hub/tests/test_doctor_repos.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_phase0::test_writer_rotates_and_keeps_n",
       "source": "hub/tests/test_phase0.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_phase0::test_logpump_end_to_end_and_exit_code",
       "source": "hub/tests/test_phase0.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_phase0::test_logpump_missing_program",
       "source": "hub/tests/test_phase0.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_phase0::test_tail_reads_from_end_and_previous_file",
       "source": "hub/tests/test_phase0.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_phase0::test_running_service_log_rotates",
       "source": "hub/tests/test_phase0.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_phase4b::test_supervisor_watchdog_respects_stopped_and_enforces_backoff_limit",
       "source": "hub/tests/test_phase4b.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_registry::test_repo_detection_is_case_insensitive",
       "source": "hub/tests/test_registry.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_registry::test_repo_override_relative_to_workspace",
       "source": "hub/tests/test_registry.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_registry::test_start_order_puts_dependencies_first",
       "source": "hub/tests/test_registry.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_registry::test_dependents",
       "source": "hub/tests/test_registry.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_registry::test_service_override_is_deep_merged",
       "source": "hub/tests/test_registry.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_registry::test_publish_denied_by_default",
       "source": "hub/tests/test_registry.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_registry::test_placeholders_and_service_urls_in_env",
       "source": "hub/tests/test_registry.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_registry::test_repo_venv_python_is_preferred",
       "source": "hub/tests/test_registry.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_registry::test_invalid_configs",
       "source": "hub/tests/test_registry.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_registry::test_public_name",
       "source": "hub/tests/test_registry.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_supervisor::test_up_status_down",
       "source": "hub/tests/test_supervisor.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_supervisor::test_stop_only",
       "source": "hub/tests/test_supervisor.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_supervisor::test_crash_reports_log_tail_and_soft_dependency",
       "source": "hub/tests/test_supervisor.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_supervisor::test_stop_service_started_by_another_live_process",
       "source": "hub/tests/test_supervisor.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_supervisor::test_missing_repo",
       "source": "hub/tests/test_supervisor.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     },
     {
       "id": "test_supervisor::test_external_service_is_never_spawned",
       "source": "hub/tests/test_supervisor.py",
       "target": "6.2",
-      "state": "chua-port"
+      "state": "ported"
     }
   ]
 }

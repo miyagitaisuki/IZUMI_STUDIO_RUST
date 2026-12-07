@@ -152,7 +152,7 @@ async fn main() -> ExitCode {
                 .try_init();
             step4_cmd::run_pipeline_command(command).await
         }
-        Commands::Sync { command } => step4_cmd::run_sync_command(command),
+        Commands::Sync { command } => step4_cmd::run_sync_command(command).await,
         Commands::Vislib { command } => vislib_cmd::run_vislib_command(command),
         Commands::ScenePlan { args } => scene_cmd::run_scene_plan(args),
     }
