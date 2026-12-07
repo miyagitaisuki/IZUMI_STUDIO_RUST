@@ -53,6 +53,13 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
+### 2026-12-07: Đồng bộ `rubyAlign: "center"`, `DIALOGUE_RT = 0.42` và nhãn JLPT `1..4` (nhánh `fix/remotion-ruby-align-center`, `95f4135`)
+
+- `apps/intro/src/lesson/theme.tsx`: thêm `style={{ rubyAlign: "center" }}` vào `<ruby>` (`renderRuby`) và giảm `DIALOGUE_RT` từ `0.5` → `0.42`.
+- `apps/intro/src/lesson/custom-kit.ts`: thêm `style: { rubyAlign: "center" }` vào `RubyText`.
+- `apps/intro/src/lesson/scenes/BasicScenes.tsx`: đổi `LETTERS` từ `["A","B","C","D"]` sang `["1","2","3","4"]` kèm guard `LETTERS[i] ?? String(i + 1)`.
+- Kiểm chứng: `bun test` (76/77 pass, 1 lỗi PV asset có sẵn), `dom audit` `try-n2-1-8` (20/20 PASS), `izumi.exe gate score try-n2-1-8` (**82/100 PASS**).
+
 ### 2026-12-07: Sửa tương phản tiêu đề `Heading`, ngắt dòng tiếng Nhật, giãn `VnAvatar` và Việt hóa `progress_pill` (nhánh `fix/remotion-heading-contrast-jp-wrap`, `8e0d5c5`, `0a77aa9`)
 
 - `apps/intro/src/lesson/theme.tsx`: bọc `Heading` trong frosted pill trắng mờ (`rgba(255,255,255,0.92)`) kèm trừ đúng chrome vào `withinWidth`/`headingH` của `SceneFrame`; thêm `lineBreak: "strict"` và guard chống rớt kana đơn độc cuối dòng trong `Jp`.
