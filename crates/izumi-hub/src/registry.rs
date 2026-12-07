@@ -1051,6 +1051,14 @@ impl Registry {
             .collect()
     }
 
+    /// Returns all configured MCP profile names in sorted order.
+    #[must_use]
+    pub fn mcp_profile_names(&self) -> Vec<String> {
+        let mut names: Vec<String> = self.mcp_profiles.keys().cloned().collect();
+        names.sort_unstable();
+        names
+    }
+
     /// Resolves a named MCP profile (defaults to `"full"` when `name` is `None`).
     ///
     /// # Errors
