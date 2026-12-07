@@ -1,0 +1,42 @@
+name = "personal_memory_pet"
+version = "1.0"
+mode = "enforce"
+min_total_score = 75
+
+[technical_gate]
+require_zero_black_frames = true
+require_audio_qc = true
+require_furigana_check = false
+require_asset_contract_match = false
+
+[media_richness_budget]
+min_duration_secs_for_budget = 0
+min_blender_shots = 0
+min_ai_images = 0
+max_image_reuse_ratio = 0.50
+min_illustrated_scene_ratio = 0.80
+min_sfx_cues = 0
+require_bgm_mood = true
+allow_exempt_override = true
+
+[pillars.story_emotion]
+weight = 35
+min_score = 20
+
+[pillars.framing_and_color]
+weight = 35
+min_score = 20
+
+[pillars.audio_and_pacing]
+weight = 15
+min_score = 10
+
+[pillars.technical_polish]
+weight = 15
+min_score = 12
+
+[critic]
+anchors_dir = "crates/izumi-gate/rubrics/anchors/personal_memory_pet"
+penalize_irrelevant_assets = false
+penalize_style_clashing = true
+penalize_text_over_subject = true

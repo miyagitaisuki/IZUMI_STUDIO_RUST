@@ -1,0 +1,42 @@
+name = "japanese_lesson_v1"
+version = "1.0"
+mode = "enforce"
+min_total_score = 80
+
+[technical_gate]
+require_zero_black_frames = true
+require_audio_qc = true
+require_furigana_check = true
+require_asset_contract_match = true
+
+[media_richness_budget]
+min_duration_secs_for_budget = 240
+min_blender_shots = 1
+min_ai_images = 2
+max_image_reuse_ratio = 0.35
+min_illustrated_scene_ratio = 0.50
+min_sfx_cues = 3
+require_bgm_mood = true
+allow_exempt_override = true
+
+[pillars.pedagogy_structure]
+weight = 20
+min_score = 12
+
+[pillars.media_richness_assets]
+weight = 30
+min_score = 18
+
+[pillars.art_and_audio_fit]
+weight = 30
+min_score = 18
+
+[pillars.technical_polish]
+weight = 20
+min_score = 15
+
+[critic]
+anchors_dir = "crates/izumi-gate/rubrics/anchors/japanese_lesson_v1"
+penalize_irrelevant_assets = true
+penalize_style_clashing = true
+penalize_text_over_subject = false

@@ -1,0 +1,42 @@
+name = "code_review_v1"
+version = "1.0"
+mode = "enforce"
+min_total_score = 85
+
+[technical_gate]
+require_zero_black_frames = false
+require_audio_qc = false
+require_furigana_check = false
+require_asset_contract_match = false
+
+[media_richness_budget]
+min_duration_secs_for_budget = 0
+min_blender_shots = 0
+min_ai_images = 0
+max_image_reuse_ratio = 1.0
+min_illustrated_scene_ratio = 0.0
+min_sfx_cues = 0
+require_bgm_mood = false
+allow_exempt_override = false
+
+[pillars.correctness_edge_cases]
+weight = 30
+min_score = 20
+
+[pillars.anti_shortcut_arch]
+weight = 30
+min_score = 20
+
+[pillars.test_evidence]
+weight = 20
+min_score = 14
+
+[pillars.rust_guardrails]
+weight = 20
+min_score = 16
+
+[critic]
+anchors_dir = ""
+penalize_irrelevant_assets = false
+penalize_style_clashing = false
+penalize_text_over_subject = false

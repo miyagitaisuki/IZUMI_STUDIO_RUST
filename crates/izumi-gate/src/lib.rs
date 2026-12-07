@@ -7,6 +7,8 @@ pub mod jp_text;
 pub mod lane;
 pub mod presets;
 pub mod report;
+pub mod rubric;
+pub mod scorecard;
 pub mod storyboard;
 pub mod structure;
 pub mod tsc;
