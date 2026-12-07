@@ -15,7 +15,9 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use izumi_db::{DbError, IzumiDb, QualityBaseline, QualityScoreInput};
-use izumi_gate::rubric::{load_rubric, CriticSettings, PillarRule, RubricMode};
+use izumi_gate::rubric::{
+    load_rubric, CriticSettings, MediaRichnessBudget, PillarRule, RubricMode,
+};
 use izumi_gate::scorecard::{
     check_asset_contract, evaluate_media_budget, evaluate_scorecard, render_scorecard_markdown,
     validate_critic_scores, AssetContract, AssetInventory, ScoreVerdict, Scorecard,
@@ -140,6 +142,7 @@ pub struct BlindCriticRequest {
     pub profile: String,
     pub rubric_version: String,
     pub pillars: BTreeMap<String, PillarRule>,
+    pub media_richness_budget: MediaRichnessBudget,
     pub critic_settings: CriticSettings,
     pub inventory: AssetInventory,
     pub preview_frames: Vec<String>,
@@ -408,6 +411,8 @@ fn extract_gemini_text(resp_json: &serde_json::Value) -> Option<String> {
 fn build_gemini_prompt(payload: &BlindCriticRequest) -> Result<String, String> {
     let pillars_json = serde_json::to_string_pretty(&payload.pillars)
         .map_err(|e| format!("failed to serialize pillars: {e}"))?;
+    let budget_json = serde_json::to_string_pretty(&payload.media_richness_budget)
+        .map_err(|e| format!("failed to serialize media_richness_budget: {e}"))?;
     let settings_json = serde_json::to_string_pretty(&payload.critic_settings)
         .map_err(|e| format!("failed to serialize critic settings: {e}"))?;
     let inventory_json = serde_json::to_string_pretty(&payload.inventory)
@@ -421,6 +426,7 @@ fn build_gemini_prompt(payload: &BlindCriticRequest) -> Result<String, String> {
             "Target: {} '{}'\n",
             "Profile: {} v{}\n\n",
             "Rubric Pillars (integer score MUST be 0..=weight; NEVER use 0..100 scale):\n{}\n\n",
+            "Rubric Media Richness Budget (expected baseline thresholds for this profile):\n{}\n\n",
             "Scoring Calibration Bands (apply per pillar relative to its weight):\n",
             "- 90%..=100% of weight: Broadcast-ready, zero visible defects in this pillar.\n",
             "- 80%..=89% of weight: Solid quality meeting channel standard, only minor nitpicks.\n",
@@ -439,6 +445,7 @@ fn build_gemini_prompt(payload: &BlindCriticRequest) -> Result<String, String> {
         payload.profile,
         payload.rubric_version,
         pillars_json,
+        budget_json,
         settings_json,
         inventory_json,
     ))
@@ -706,6 +713,8 @@ pub async fn run_hidden_quality_gate(
         rubric_version: rubric.version.clone(),
         // CLONE_REASON: serialize rubric pillars in blind critic payload
         pillars: rubric.pillars.clone(),
+        // CLONE_REASON: serialize media_richness_budget in blind critic payload
+        media_richness_budget: rubric.media_richness_budget.clone(),
         // CLONE_REASON: serialize critic settings in blind critic payload
         critic_settings: rubric.critic.clone(),
         // CLONE_REASON: serialize asset inventory in blind critic payload
@@ -843,4 +852,37 @@ pub async fn run_hidden_quality_gate(
         delta_vs_baseline,
         markdown_report,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn gemini_prompt_includes_media_richness_budget_from_rubric() {
+        let rubric = load_rubric("japanese_lesson_v1", None).expect("load japanese_lesson_v1");
+        let payload = BlindCriticRequest {
+            target_type: "lesson".to_string(),
+            target_id: "try-n2-1-8".to_string(),
+            profile: rubric.name.clone(),
+            rubric_version: rubric.version.clone(),
+            pillars: rubric.pillars.clone(),
+            media_richness_budget: rubric.media_richness_budget.clone(),
+            critic_settings: rubric.critic.clone(),
+            inventory: AssetInventory::default(),
+            preview_frames: Vec::new(),
+        };
+
+        let prompt = build_gemini_prompt(&payload).expect("build_gemini_prompt");
+        assert!(
+            prompt.contains("Rubric Media Richness Budget"),
+            "prompt must contain media richness budget header"
+        );
+        assert!(prompt.contains("\"min_blender_shots\""));
+        assert!(prompt.contains("\"min_ai_images\""));
+        assert!(prompt.contains("\"max_image_reuse_ratio\""));
+        assert!(prompt.contains("\"min_illustrated_scene_ratio\""));
+        assert!(prompt.contains("\"min_sfx_cues\""));
+        assert!(prompt.contains("\"require_bgm_mood\""));
+    }
 }

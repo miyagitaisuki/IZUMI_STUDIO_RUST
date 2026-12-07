@@ -1,4 +1,5 @@
 pub mod approval;
+pub mod asset_extract;
 pub mod coder;
 pub mod coverage;
 pub mod director;
