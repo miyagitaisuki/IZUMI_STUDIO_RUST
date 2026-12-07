@@ -12,6 +12,7 @@ pub mod pipeline;
 pub mod registry;
 pub mod repos;
 pub mod routes;
+pub mod server;
 pub mod state;
 pub mod supervisor;
 
