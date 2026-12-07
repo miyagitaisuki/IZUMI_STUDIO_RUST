@@ -205,6 +205,7 @@ async def health_check():
         "aivis_url": aivis_url,
         "cache_dir": str(DEFAULT_CACHE_DIR),
         "version": "1.3.0",
+        "capabilities": ["aivis_dialogue", "check_audio", "readings_yaml", "sound_library"],
     }
 
 

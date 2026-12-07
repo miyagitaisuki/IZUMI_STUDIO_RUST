@@ -110,7 +110,12 @@ def create_v2_app(
 
     @app.get("/health")
     def health():
-        return {"status": "ok", "version": __version__, "profile": cfg.hardware.profile}
+        return {
+            "status": "ok",
+            "version": __version__,
+            "profile": cfg.hardware.profile,
+            "capabilities": ["image_generate", "audio_sfx", "system_unload", "jobs"],
+        }
 
     app.include_router(image_router)
     app.include_router(audio_router)
