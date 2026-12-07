@@ -98,16 +98,17 @@ async fn check_tool(
 }
 
 pub async fn check_all(timeout_ms: u64) -> Vec<CheckItem> {
-    let (ffmpeg, ffprobe, node, npm, git, blender) = tokio::join!(
+    let (ffmpeg, ffprobe, bun, node, npm, git, blender) = tokio::join!(
         check_tool("ffmpeg", "ffmpeg", "-version", true, timeout_ms, None),
         check_tool("ffprobe", "ffprobe", "-version", true, timeout_ms, None),
+        check_tool("bun", "bun", "--version", true, timeout_ms, None),
         check_tool("node", "node", "--version", true, timeout_ms, Some(18)),
         check_tool("npm", NPM_BIN, "--version", true, timeout_ms, None),
         check_tool("git", "git", "--version", true, timeout_ms, None),
         check_tool("blender", "blender", "--version", false, timeout_ms, None),
     );
 
-    vec![ffmpeg, ffprobe, node, npm, git, blender]
+    vec![ffmpeg, ffprobe, bun, node, npm, git, blender]
 }
 
 #[cfg(test)]
@@ -142,5 +143,14 @@ mod tests {
         let res = run_command_with_timeout("sleep", &["2"], 50).await;
 
         assert!(res.is_err(), "expected command to time out");
+    }
+
+    #[tokio::test]
+    async fn check_all_includes_required_release_tools() {
+        let items = check_all(500).await;
+        let names: Vec<&str> = items.iter().map(|i| i.name.as_str()).collect();
+        for expected in ["ffmpeg", "ffprobe", "bun", "node", "npm", "git", "blender"] {
+            assert!(names.contains(&expected), "missing doctor tool: {expected}");
+        }
     }
 }
