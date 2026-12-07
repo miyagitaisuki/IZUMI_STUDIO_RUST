@@ -39,3 +39,20 @@ Bản phát hành gồm 1 file `izumi.exe` đi kèm Remotion bundle (`apps/openc
 - [ ] Giữ lại các dịch vụ AI/render chuyên dụng (`services/textts`, `services/imeji`, `packages/izumi_blender`, Remotion `apps/opencut/apps/intro`).
 - [ ] Cập nhật đồng bộ: `CLAUDE.md` ➔ `AGENTS.md` (chạy `python tools/sync_agent_rules.py --check`), `video-pipeline.md`, và gói Drive (`workspace/gemini-drive-pack/build_pack.ps1 -Upload`).
 - [ ] Chạy toàn bộ CI (`cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, `check_rust_arch.py`, `check_rust_guardrails.ps1`) xác nhận xanh 100%.
+
+<!-- BEGIN:HANDOVER-DB-SNAPSHOT -->
+## Snapshot Quality DB (`izumi gate handover`)
+
+- **Nguồn DB:** `D:\AI\izumi-studio-rust\workspace\opencut.db`
+- **Baseline (`japanese_lesson_v1` v1.0):** median `82.0/100` (min `82`, max `82`, n=1)
+
+### Bảng điểm bài học mới nhất
+
+| Bài học | Profile | Điểm | Verdict | Override | Run ID | Cập nhật |
+|---|---|---:|---|---|---|---|
+| `try-n2-1-8` | `japanese_lesson_v1` | 82/100 | PASS | - | `23ad4b9c` | `2026-12-07T16:09:07.409239800+00:00` |
+
+### Override & Nợ kỹ thuật cần xử lý
+
+- Không có bài nào đang override hoặc FAIL/PENDING.
+<!-- END:HANDOVER-DB-SNAPSHOT -->
