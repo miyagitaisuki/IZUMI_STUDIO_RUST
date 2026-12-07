@@ -1,4 +1,4 @@
-"""0-VND local post-processing: chroma-green + rembg background removal, sheet slicing, 1432x2000 foot anchoring, Auto-QC, and PNG/WebP export."""
+"""0-VND local post-processing: chroma-green + rembg background removal, despeckle & edge decontamination, sheet slicing, 1432x2000 foot anchoring, Auto-QC, and PNG/WebP export."""
 
 from __future__ import annotations
 
@@ -27,14 +27,25 @@ def compute_phash(img: Image.Image) -> str:
     return f"{val:016x}"
 
 
+from .alpha_clean import (  # noqa: F401
+    _label_connected_components,
+    _speck_cutoff,
+    clean_sprite_alpha,
+    decontaminate_edges,
+    despeckle_alpha,
+    measure_sprite_artifacts,
+)
+
+
 def remove_bg_chroma_green(
     img: Image.Image,
     *,
     green_dominance: int = 35,
     min_green: int = 90,
     despill: bool = True,
+    clean_edges: bool = True,
 ) -> Image.Image:
-    """Remove pure chroma-green background and optionally despill green edge fringing."""
+    """Remove pure chroma-green background and optionally despill/clean edge fringing and specks."""
     rgba = img.convert("RGBA")
     arr = np.asarray(rgba, dtype=np.int16)
     r, g, b, a = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2], arr[:, :, 3]
@@ -53,40 +64,41 @@ def remove_bg_chroma_green(
 
     if np.any(soft_mask):
         # Feather alpha on semi-green fringe pixels
-        factor = np.clip(1.0 - (green_excess[soft_mask] - green_dominance // 2) / max(1, green_dominance // 2), 0.0, 1.0)
+        factor = np.clip(
+            1.0 - (green_excess[soft_mask] - green_dominance // 2) / max(1, green_dominance // 2),
+            0.0,
+            1.0,
+        )
         out[soft_mask, 3] = np.clip((a[soft_mask] * factor), 0, 255).astype(np.int16)
-
-    # Trim 1px bright white/pale-green halo adjacent to transparent background
-    transparent = out[:, :, 3] == 0
-    padded_t = np.pad(transparent, 1, mode="constant", constant_values=True)
-    adj_trans = (
-        padded_t[:-2, 1:-1] | padded_t[2:, 1:-1] | padded_t[1:-1, :-2] | padded_t[1:-1, 2:]
-    )
-    pale_halo = (~transparent) & adj_trans & (r >= 225) & (g >= 225) & (b >= 225) & (green_excess >= -5)
-    out[pale_halo, 3] = np.minimum(out[pale_halo, 3], 64)
 
     if despill:
         fringe = (green_excess > 0) & (out[:, :, 3] > 0)
         out[fringe, 1] = max_rb[fringe]
 
-    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), mode="RGBA")
+    cleaned = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), mode="RGBA")
+    if clean_edges:
+        cleaned = clean_sprite_alpha(cleaned, trim_halo_px=1, despill_green=despill)
+    return cleaned
 
 
-def remove_bg_rembg(img: Image.Image) -> Image.Image:
-    """Fallback background removal using rembg (lazy-imported)."""
+def remove_bg_rembg(img: Image.Image, *, clean_edges: bool = True) -> Image.Image:
+    """Fallback background removal using rembg (lazy-imported) with optional despeckle & edge cleanup."""
     try:
         from rembg import remove  # type: ignore
     except ImportError as exc:
         raise RuntimeError("rembg is not installed. Install with `pip install rembg`.") from exc
-    return remove(img.convert("RGBA")).convert("RGBA")
+    cleaned = remove(img.convert("RGBA")).convert("RGBA")
+    if clean_edges:
+        cleaned = clean_sprite_alpha(cleaned, trim_halo_px=1, despill_green=False)
+    return cleaned
 
 
-def remove_background(img: Image.Image, mode: str = "chroma_green") -> Image.Image:
+def remove_background(img: Image.Image, mode: str = "chroma_green", *, clean_edges: bool = True) -> Image.Image:
     """Remove background using the specified mode ('chroma_green', 'rembg', or 'none')."""
     if mode == "chroma_green":
-        return remove_bg_chroma_green(img)
+        return remove_bg_chroma_green(img, clean_edges=clean_edges)
     if mode == "rembg":
-        return remove_bg_rembg(img)
+        return remove_bg_rembg(img, clean_edges=clean_edges)
     if mode == "none":
         return img.convert("RGBA")
     raise ValueError(f"Unsupported background removal mode: {mode}")
@@ -136,6 +148,8 @@ def align_foot_to_canvas(
         "canvas": [target_w, target_h],
         "paste_xy": [paste_x, paste_y],
         "sprite_size": [new_w, new_h],
+        "source_crop_size": [cw, ch],
+        "upscale_factor": round(scale, 3),
         "foot_y": target_h - bottom_margin,
     }
     return canvas, meta
@@ -274,8 +288,13 @@ def auto_qc_image(
     max_opaque_ratio: float = 0.96,
     check_foot_anchor: bool = False,
     expected_foot_margin: int = 20,
+    check_sprite_quality: bool = False,
+    min_dimension_px: int = 512,
+    max_stray_islands: int = 0,
+    max_white_fringe_ratio: float = 0.015,
+    max_low_alpha_ratio: float = 0.03,
 ) -> tuple[bool, dict[str, Any]]:
-    """Run automated quality checks (dimensions, alpha coverage, foot anchor, pHash)."""
+    """Run automated quality checks (dimensions, alpha coverage, foot anchor, sprite artifacts, pHash)."""
     rgba = img.convert("RGBA")
     w, h = rgba.size
     reasons: list[str] = []
@@ -283,11 +302,11 @@ def auto_qc_image(
     if expected_size is not None and (w, h) != expected_size:
         reasons.append(f"size_mismatch: got {w}x{h}, expected {expected_size[0]}x{expected_size[1]}")
 
-    alpha = np.asarray(rgba)[:, :, 3]
-    opaque_ratio = float(np.mean(alpha > 10))
+    metrics = measure_sprite_artifacts(rgba)
+    opaque_ratio = float(metrics["opaque_ratio"])
     if opaque_ratio < min_opaque_ratio:
         reasons.append(f"opaque_too_low: {opaque_ratio:.4f} < {min_opaque_ratio}")
-    if check_foot_anchor and opaque_ratio > max_opaque_ratio:
+    if (check_foot_anchor or check_sprite_quality) and opaque_ratio > max_opaque_ratio:
         reasons.append(f"opaque_too_high_bg_not_removed: {opaque_ratio:.4f} > {max_opaque_ratio}")
 
     bbox = _alpha_bbox(rgba)
@@ -300,6 +319,22 @@ def auto_qc_image(
             if abs(bbox[3] - expected_foot_y) > 25:
                 reasons.append(f"foot_anchor_misaligned: foot_y={bbox[3]}, expected~{expected_foot_y}")
 
+    if check_sprite_quality:
+        if min(w, h) < min_dimension_px:
+            reasons.append(f"resolution_too_low: {w}x{h} (min side < {min_dimension_px}px)")
+        if int(metrics["stray_islands"]) > max_stray_islands:
+            reasons.append(
+                f"stray_alpha_islands: {metrics['stray_islands']} > {max_stray_islands}"
+            )
+        if float(metrics["white_fringe_ratio"]) > max_white_fringe_ratio:
+            reasons.append(
+                f"white_fringe_too_high: {metrics['white_fringe_ratio']:.5f} > {max_white_fringe_ratio}"
+            )
+        if float(metrics["low_alpha_ratio"]) > max_low_alpha_ratio:
+            reasons.append(
+                f"low_alpha_dust_too_high: {metrics['low_alpha_ratio']:.5f} > {max_low_alpha_ratio}"
+            )
+
     phash = compute_phash(rgba)
     report = {
         "passed": len(reasons) == 0,
@@ -307,6 +342,9 @@ def auto_qc_image(
         "height": h,
         "opaque_ratio": round(opaque_ratio, 4),
         "foot_y": foot_y,
+        "stray_islands": metrics["stray_islands"],
+        "white_fringe_ratio": metrics["white_fringe_ratio"],
+        "low_alpha_ratio": metrics["low_alpha_ratio"],
         "phash": phash,
         "reasons": reasons,
     }
