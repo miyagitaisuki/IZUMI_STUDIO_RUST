@@ -82,7 +82,8 @@ if ($CreateAudioVenv) {
         $PyExe = Join-Path $VenvDir "Scripts\python.exe"
         & uv pip install --python $PyExe --index-url https://download.pytorch.org/whl/cu128 torch torchaudio
         if ($LASTEXITCODE -ne 0) { throw "Failed installing PyTorch cu128 in .venv-audio." }
-        & uv pip install --python $PyExe "transformers>=4.44.0" "diffusers>=0.30.0" "accelerate>=0.34.0" "huggingface-hub>=0.25.0" soundfile scipy "numpy<2.3" pyloudnorm
+        # Pin transformers==4.48.3 & diffusers==0.32.2: AudioLDM2Pipeline uses GPT2Model._update_model_kwargs_for_generation (removed in transformers>=4.49)
+        & uv pip install --python $PyExe "transformers==4.48.3" "diffusers==0.32.2" "accelerate>=0.34.0" "huggingface-hub>=0.25.0,<1.0" soundfile scipy "numpy<2.3" pyloudnorm
         if ($LASTEXITCODE -ne 0) { throw "Failed installing audio worker packages in .venv-audio." }
     } else {
         throw "uv is required to create .venv-audio cleanly on Python 3.12."
