@@ -18,7 +18,7 @@ use izumi_db::{DbError, IzumiDb, QualityBaseline, QualityScoreInput};
 use izumi_gate::rubric::{load_rubric, CriticSettings, PillarRule, RubricMode};
 use izumi_gate::scorecard::{
     check_asset_contract, evaluate_media_budget, evaluate_scorecard, render_scorecard_markdown,
-    AssetContract, AssetInventory, ScoreVerdict, Scorecard,
+    validate_critic_scores, AssetContract, AssetInventory, ScoreVerdict, Scorecard,
 };
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
@@ -41,6 +41,8 @@ pub const DEFAULT_GEMINI_API_BASE: &str = "https://generativelanguage.googleapis
 const MAX_GEMINI_ANCHORS: usize = 3;
 const MAX_GEMINI_PREVIEW_FRAMES: usize = 6;
 const MAX_INLINE_IMAGE_BYTES: u64 = 10 * 1024 * 1024;
+const MAX_TOTAL_INLINE_BYTES: u64 = 15 * 1024 * 1024;
+const MAX_CRITIC_RETRIES: usize = 2;
 
 /// Errors raised before or during telemetry persistence in the hidden quality gate.
 #[derive(Debug, Error)]
@@ -61,9 +63,10 @@ pub struct BlindCriticConfig {
     /// HTTP(S) endpoint accepting [`BlindCriticRequest`] and returning [`BlindCriticResponse`].
     pub endpoint: Option<String>,
     /// Optional Bearer API token (e.g. local Aoi token or cloud gateway secret).
+    #[serde(default, skip_serializing)]
     pub api_key: Option<String>,
     /// Gemini API key for built-in Gemini Blind Critic when `endpoint` is unset.
-    #[serde(default)]
+    #[serde(default, skip_serializing)]
     pub gemini_api_key: Option<String>,
     /// Gemini model ID for built-in Blind Critic (defaults to [`DEFAULT_GEMINI_CRITIC_MODEL`]).
     #[serde(default)]
@@ -218,19 +221,64 @@ fn image_mime_type(path: &Path) -> Option<&'static str> {
     }
 }
 
-async fn append_image_part(parts: &mut Vec<serde_json::Value>, label: &str, path: &Path) -> bool {
+/// Selects up to `max_frames` paths spread evenly across start, middle, and end of `frames`.
+#[must_use]
+pub fn select_even_preview_frames(frames: &[String], max_frames: usize) -> Vec<&str> {
+    if frames.is_empty() || max_frames == 0 {
+        return Vec::new();
+    }
+    if frames.len() <= max_frames {
+        return frames.iter().map(String::as_str).collect();
+    }
+    if max_frames == 1 {
+        return vec![frames[0].as_str()];
+    }
+    let last = frames.len() - 1;
+    let denom = max_frames - 1;
+    (0..max_frames)
+        .map(|i| frames[(i * last) / denom].as_str())
+        .collect()
+}
+
+async fn append_image_part(
+    parts: &mut Vec<serde_json::Value>,
+    label: &str,
+    path: &Path,
+    total_inline_bytes: &mut u64,
+) -> bool {
     let Some(mime) = image_mime_type(path) else {
+        tracing::warn!(path = %path.display(), "skipping unsupported image extension for critic");
         return false;
     };
     let Ok(meta) = tokio::fs::metadata(path).await else {
+        tracing::warn!(path = %path.display(), "skipping unreadable or missing image for critic");
         return false;
     };
-    if !meta.is_file() || meta.len() == 0 || meta.len() > MAX_INLINE_IMAGE_BYTES {
+    let size = meta.len();
+    if !meta.is_file() || size == 0 || size > MAX_INLINE_IMAGE_BYTES {
+        tracing::warn!(
+            path = %path.display(),
+            size,
+            max = MAX_INLINE_IMAGE_BYTES,
+            "skipping empty or oversized image for critic"
+        );
+        return false;
+    }
+    if total_inline_bytes.saturating_add(size) > MAX_TOTAL_INLINE_BYTES {
+        tracing::warn!(
+            path = %path.display(),
+            size,
+            total = *total_inline_bytes,
+            cap = MAX_TOTAL_INLINE_BYTES,
+            "skipping image because total inline payload cap would be exceeded"
+        );
         return false;
     }
     let Ok(bytes) = tokio::fs::read(path).await else {
+        tracing::warn!(path = %path.display(), "failed to read image bytes for critic");
         return false;
     };
+    *total_inline_bytes = total_inline_bytes.saturating_add(size);
     let file_name = path.file_name().and_then(|n| n.to_str()).unwrap_or("image");
     parts.push(serde_json::json!({
         "text": format!("{label}: {file_name}"),
@@ -244,12 +292,58 @@ async fn append_image_part(parts: &mut Vec<serde_json::Value>, label: &str, path
     true
 }
 
-async fn collect_anchor_paths(anchors_dir: &str) -> Vec<PathBuf> {
+fn resolve_anchors_dir(anchors_dir: &str) -> Option<PathBuf> {
     let trimmed = anchors_dir.trim();
     if trimmed.is_empty() {
-        return Vec::new();
+        return None;
     }
-    let Ok(mut entries) = tokio::fs::read_dir(Path::new(trimmed)).await else {
+    if let Ok(env_dir) = std::env::var("IZUMI_ANCHORS_DIR") {
+        let env_path = PathBuf::from(env_dir.trim());
+        if let Some(leaf) = Path::new(trimmed).file_name() {
+            let scoped = env_path.join(leaf);
+            if scoped.is_dir() {
+                return Some(scoped);
+            }
+        }
+        if env_path.is_dir() {
+            return Some(env_path);
+        }
+    }
+    let direct = PathBuf::from(trimmed);
+    if direct.is_dir() {
+        return Some(direct);
+    }
+    if !direct.is_absolute() {
+        let mut bases = Vec::new();
+        if let Ok(cwd) = std::env::current_dir() {
+            bases.push(cwd);
+        }
+        if let Ok(exe) = std::env::current_exe() {
+            if let Some(parent) = exe.parent() {
+                bases.push(parent.to_path_buf());
+            }
+        }
+        for base in bases {
+            for ancestor in base.ancestors() {
+                let candidate = ancestor.join(&direct);
+                if candidate.is_dir() {
+                    return Some(candidate);
+                }
+            }
+        }
+    }
+    tracing::warn!(
+        anchors_dir = trimmed,
+        "configured anchors_dir not found; Blind Critic will grade without visual anchors"
+    );
+    None
+}
+
+async fn collect_anchor_paths(anchors_dir: &str) -> Vec<PathBuf> {
+    let Some(resolved) = resolve_anchors_dir(anchors_dir) else {
+        return Vec::new();
+    };
+    let Ok(mut entries) = tokio::fs::read_dir(&resolved).await else {
         return Vec::new();
     };
     let mut paths = Vec::new();
@@ -285,7 +379,7 @@ fn strip_json_fences(raw: &str) -> &str {
         .unwrap_or(without_open)
 }
 
-fn extract_gemini_text(resp_json: &serde_json::Value) -> Option<&str> {
+fn extract_gemini_text(resp_json: &serde_json::Value) -> Option<String> {
     let parts = resp_json
         .get("candidates")?
         .as_array()?
@@ -293,14 +387,22 @@ fn extract_gemini_text(resp_json: &serde_json::Value) -> Option<&str> {
         .get("content")?
         .get("parts")?
         .as_array()?;
-    parts.iter().find_map(|part| {
+    let mut combined = String::new();
+    for part in parts {
         if part.get("thought").and_then(serde_json::Value::as_bool) == Some(true) {
-            return None;
+            continue;
         }
-        part.get("text")
-            .and_then(serde_json::Value::as_str)
-            .filter(|s| !s.trim().is_empty())
-    })
+        if let Some(text) = part.get("text").and_then(serde_json::Value::as_str) {
+            if !text.trim().is_empty() {
+                combined.push_str(text);
+            }
+        }
+    }
+    if combined.trim().is_empty() {
+        None
+    } else {
+        Some(combined)
+    }
 }
 
 fn build_gemini_prompt(payload: &BlindCriticRequest) -> Result<String, String> {
@@ -318,12 +420,19 @@ fn build_gemini_prompt(payload: &BlindCriticRequest) -> Result<String, String> {
             "asset inventory, anchor references, and preview frames.\n\n",
             "Target: {} '{}'\n",
             "Profile: {} v{}\n\n",
-            "Rubric Pillars (integer score must be 0..=weight):\n{}\n\n",
+            "Rubric Pillars (integer score MUST be 0..=weight; NEVER use 0..100 scale):\n{}\n\n",
+            "Scoring Calibration Bands (apply per pillar relative to its weight):\n",
+            "- 90%..=100% of weight: Broadcast-ready, zero visible defects in this pillar.\n",
+            "- 80%..=89% of weight: Solid quality meeting channel standard, only minor nitpicks.\n",
+            "- 60%..=79% of weight: Noticeable defects that need targeted fixes before release.\n",
+            "- <60% of weight: Major/broken issues failing floor.\n",
+            "Grading Rule: If a pillar has zero defects, award >= 90% of its weight (do not cap at 80%).\n",
+            "Every deduction MUST cite a concrete preview frame filename or observed inventory metric.\n\n",
             "Critic Settings:\n{}\n\n",
             "Observed Asset Inventory:\n{}\n\n",
             "Return ONLY valid JSON matching:\n",
             "{{\"pillars\": {{\"<pillar_name>\": {{\"score\": <int>, \"notes\": [\"...\"]}}}}}}\n",
-            "Include every pillar listed above and keep notes concise in Vietnamese.",
+            "Include EVERY pillar listed above (exact keys, no extra keys) and keep notes concise in Vietnamese.",
         ),
         payload.target_type,
         payload.target_id,
@@ -355,17 +464,33 @@ async fn call_gemini_blind_critic(
     let prompt = build_gemini_prompt(payload)?;
     let mut parts = vec![serde_json::json!({ "text": prompt })];
 
+    let mut total_inline_bytes = 0u64;
     for anchor in collect_anchor_paths(&payload.critic_settings.anchors_dir).await {
-        let _ = append_image_part(&mut parts, "Anchor reference", &anchor).await;
+        let _ = append_image_part(
+            &mut parts,
+            "Anchor reference",
+            &anchor,
+            &mut total_inline_bytes,
+        )
+        .await;
     }
+    let selected_frames =
+        select_even_preview_frames(&payload.preview_frames, MAX_GEMINI_PREVIEW_FRAMES);
     let mut attached_frames = 0usize;
-    for frame in &payload.preview_frames {
-        if attached_frames >= MAX_GEMINI_PREVIEW_FRAMES {
-            break;
-        }
-        if append_image_part(&mut parts, "Preview frame", Path::new(frame)).await {
+    for frame in selected_frames {
+        if append_image_part(
+            &mut parts,
+            "Preview frame",
+            Path::new(frame),
+            &mut total_inline_bytes,
+        )
+        .await
+        {
             attached_frames += 1;
         }
+    }
+    if payload.target_type == "lesson" && attached_frames == 0 {
+        return Err("no valid preview frames attached for lesson critic (fail-closed)".to_string());
     }
 
     let body = serde_json::json!({
@@ -374,6 +499,7 @@ async fn call_gemini_blind_critic(
             "parts": parts,
         }],
         "generationConfig": {
+            "temperature": 0.0,
             "responseMimeType": "application/json",
             "thinkingConfig": {
                 "thinkingLevel": "MEDIUM"
@@ -388,20 +514,41 @@ async fn call_gemini_blind_critic(
         .map_err(|e| format!("failed to build HTTP client: {e}"))?;
 
     let url = format!("{base}/v1beta/models/{model}:generateContent");
-    let resp = client
-        .post(&url)
-        .header("x-goog-api-key", api_key)
-        .json(&body)
-        .send()
-        .await
-        .map_err(|e| format!("gemini critic request failed: {e}"))?;
-
-    let status = resp.status();
-    if !status.is_success() {
-        let err_body = resp.text().await.unwrap_or_default();
-        let snippet: String = err_body.chars().take(400).collect();
-        return Err(format!("gemini critic HTTP {status}: {snippet}"));
+    let mut resp_opt = None;
+    let mut last_err = String::new();
+    for attempt in 0..=MAX_CRITIC_RETRIES {
+        match client
+            .post(&url)
+            .header("x-goog-api-key", api_key)
+            .json(&body)
+            .send()
+            .await
+        {
+            Ok(resp) => {
+                let status = resp.status();
+                if status.is_success() {
+                    resp_opt = Some(resp);
+                    break;
+                }
+                let retryable = matches!(status.as_u16(), 429 | 500 | 502 | 503 | 504);
+                let err_body = resp.text().await.unwrap_or_default();
+                let snippet: String = err_body.chars().take(400).collect();
+                last_err = format!("gemini critic HTTP {status}: {snippet}");
+                if !retryable || attempt == MAX_CRITIC_RETRIES {
+                    return Err(last_err);
+                }
+            }
+            Err(err) => {
+                last_err = format!("gemini critic request failed: {err}");
+                if attempt == MAX_CRITIC_RETRIES {
+                    return Err(last_err);
+                }
+            }
+        }
+        let backoff_ms = 200u64.saturating_mul(1u64 << attempt);
+        tokio::time::sleep(Duration::from_millis(backoff_ms)).await;
     }
+    let resp = resp_opt.ok_or(last_err)?;
 
     let resp_json = resp
         .json::<serde_json::Value>()
@@ -410,7 +557,7 @@ async fn call_gemini_blind_critic(
     let raw_text = extract_gemini_text(&resp_json).ok_or_else(|| {
         "gemini critic response missing candidates[0].content.parts text".to_string()
     })?;
-    let cleaned = strip_json_fences(raw_text);
+    let cleaned = strip_json_fences(&raw_text);
     let parsed = serde_json::from_str::<BlindCriticResponse>(cleaned)
         .map_err(|e| format!("invalid gemini critic JSON scorecard: {e}"))?;
     if parsed.pillars.is_empty() {
@@ -442,7 +589,8 @@ async fn call_blind_critic(
         let status = resp.status();
         if !status.is_success() {
             let body = resp.text().await.unwrap_or_default();
-            return Err(format!("critic HTTP {status}: {body}"));
+            let snippet: String = body.chars().take(400).collect();
+            return Err(format!("critic HTTP {status}: {snippet}"));
         }
 
         let parsed = resp
@@ -604,12 +752,46 @@ pub async fn run_hidden_quality_gate(
         }
     };
 
-    // 6. Combine Tier-1 + Tier-2 into Scorecard and persist to izumi-db.
+    // 6. Validate Critic schema strictly (1-to-1 pillars & score <= weight) before scoring.
     let mut raw_scores: BTreeMap<String, (u32, Vec<String>)> = BTreeMap::new();
     let mut all_notes: Vec<String> = Vec::new();
     for (pillar, grade) in critic_resp.pillars {
         all_notes.extend(grade.notes.iter().cloned());
         raw_scores.insert(pillar, (grade.score, grade.notes));
+    }
+    if let Err(reason) = validate_critic_scores(&rubric, &raw_scores) {
+        let notes_json = serde_json::to_string(&vec![&reason])?;
+        let db_input = QualityScoreInput {
+            // CLONE_REASON: record_id returned in outcome and stored in DB
+            id: record_id.clone(),
+            // CLONE_REASON: owned target_type for DB insert
+            target_type: req.target_type.clone(),
+            // CLONE_REASON: owned target_id for DB insert
+            target_id: req.target_id.clone(),
+            // CLONE_REASON: owned profile name for DB insert
+            profile: rubric.name.clone(),
+            // CLONE_REASON: owned rubric version for DB insert
+            rubric_version: rubric.version.clone(),
+            total_score: 0,
+            passed: false,
+            verdict: "PENDING_HUMAN_REVIEW".to_string(),
+            asset_counts_json,
+            pillars_json: "[]".to_string(),
+            critic_notes_json: notes_json,
+        };
+        db.record_quality_score(&db_input)?;
+        let markdown_report = format!(
+            "### Quality Gate — `{}` v{} (PENDING_HUMAN_REVIEW)\n\n- Lý do: {reason}\n",
+            rubric.name, rubric.version
+        );
+        return Ok(QualityGateOutcome {
+            record_id,
+            status: QualityGateStatus::PendingHumanReview { reason },
+            scorecard: None,
+            baseline,
+            delta_vs_baseline: None,
+            markdown_report,
+        });
     }
 
     let card = evaluate_scorecard(

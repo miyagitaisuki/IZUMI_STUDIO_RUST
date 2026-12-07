@@ -8,7 +8,7 @@ use std::process::ExitCode;
 
 use clap::Args;
 use izumi_db::IzumiDb;
-use izumi_gate::rubric::{builtin_profile_names, load_rubric};
+use izumi_gate::rubric::{builtin_profile_names, load_rubric, RubricMode};
 use izumi_gate::scorecard::{AssetContract, AssetInventory};
 use izumi_pipeline::preview_manifest::PreviewManifest;
 use izumi_pipeline::quality_gate::{
@@ -52,7 +52,7 @@ pub struct QualityScoreArgs {
     #[arg(long)]
     pub delivered_contract: Option<PathBuf>,
 
-    /// SQLite DB path for `quality_scores` (defaults to `<lesson>/build/izumi_quality.db`)
+    /// SQLite DB path for `quality_scores` (defaults to `IZUMI_DB_PATH` or `workspace/opencut.db`)
     #[arg(long)]
     pub db: Option<PathBuf>,
 
@@ -119,6 +119,35 @@ fn is_valid_profile_name(name: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
 }
 
+fn is_safe_anchor_filename(name: &str) -> bool {
+    !name.is_empty()
+        && name
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-'))
+}
+
+fn resolve_default_db_path(lesson_dir: &Path, build_dir: &Path) -> PathBuf {
+    if let Ok(env_db) = std::env::var("IZUMI_DB_PATH") {
+        let trimmed = env_db.trim();
+        if !trimmed.is_empty() {
+            return PathBuf::from(trimmed);
+        }
+    }
+    let mut bases = vec![lesson_dir.to_path_buf()];
+    if let Ok(cwd) = std::env::current_dir() {
+        bases.push(cwd);
+    }
+    for base in bases {
+        for ancestor in base.ancestors() {
+            let ws = ancestor.join("workspace");
+            if ws.is_dir() && ancestor.join("Cargo.toml").is_file() {
+                return ws.join("opencut.db");
+            }
+        }
+    }
+    build_dir.join("izumi_quality.db")
+}
+
 fn read_json_or_default<T>(path: Option<&Path>, fallback: Option<PathBuf>) -> Result<T, String>
 where
     T: serde::de::DeserializeOwned + Default,
@@ -167,23 +196,31 @@ fn load_preview_frames(lesson_dir: &Path) -> Vec<String> {
         .and_then(|raw| PreviewManifest::parse(&raw).ok())
         .filter(|m| !m.frames.is_empty());
     if let Some(m) = manifest {
-        return m
+        let valid: Vec<String> = m
             .frames
             .into_iter()
-            .map(|f| {
+            .filter_map(|f| {
                 let p = Path::new(&f.path);
-                if p.is_absolute() {
-                    f.path
+                let resolved = if p.is_absolute() {
+                    p.to_path_buf()
                 } else {
                     let under_preview = preview_dir.join(p);
                     if under_preview.is_file() {
-                        under_preview.to_string_lossy().into_owned()
+                        under_preview
                     } else {
-                        lesson_dir.join(p).to_string_lossy().into_owned()
+                        lesson_dir.join(p)
                     }
+                };
+                if fs::metadata(&resolved).is_ok_and(|meta| meta.is_file() && meta.len() > 0) {
+                    Some(resolved.to_string_lossy().into_owned())
+                } else {
+                    None
                 }
             })
             .collect();
+        if !valid.is_empty() {
+            return valid;
+        }
     }
     scan_preview_images(&preview_dir)
 }
@@ -241,16 +278,27 @@ pub async fn run_score_command(args: QualityScoreArgs) -> ExitCode {
     }
 
     let build_dir = args.lesson_dir.join("build");
-    let inventory: AssetInventory = match read_json_or_default(
-        args.inventory.as_deref(),
-        Some(build_dir.join("asset_inventory.json")),
-    ) {
-        Ok(v) => v,
-        Err(err) => {
-            eprintln!("Invalid asset inventory: {err}");
-            return ExitCode::from(2);
+    let default_inv_path = build_dir.join("asset_inventory.json");
+    if args.inventory.is_none() && !default_inv_path.is_file() {
+        if let Ok(rubric) = load_rubric(&args.profile, args.rubrics_dir.as_deref()) {
+            if rubric.mode == RubricMode::Enforce {
+                eprintln!(
+                    "Missing required asset inventory for Enforce profile '{}': {} (pass --inventory <path>)",
+                    rubric.name,
+                    default_inv_path.display()
+                );
+                return ExitCode::from(2);
+            }
         }
-    };
+    }
+    let inventory: AssetInventory =
+        match read_json_or_default(args.inventory.as_deref(), Some(default_inv_path)) {
+            Ok(v) => v,
+            Err(err) => {
+                eprintln!("Invalid asset inventory: {err}");
+                return ExitCode::from(2);
+            }
+        };
     let expected_contract: AssetContract = match read_json_or_default(
         args.expected_contract.as_deref(),
         Some(build_dir.join("expected_contract.json")),
@@ -280,7 +328,7 @@ pub async fn run_score_command(args: QualityScoreArgs) -> ExitCode {
 
     let db_path = args
         .db
-        .unwrap_or_else(|| build_dir.join("izumi_quality.db"));
+        .unwrap_or_else(|| resolve_default_db_path(&args.lesson_dir, &build_dir));
     let db = match IzumiDb::open(&db_path) {
         Ok(db) => db,
         Err(err) => {
@@ -383,6 +431,9 @@ pub fn promote_anchor_impl(args: &PromoteAnchorArgs) -> Result<String, String> {
         ));
     }
 
+    if args.max_kb == 0 {
+        return Err("max_kb must be >= 1".to_string());
+    }
     let meta = fs::metadata(&args.image_path)
         .map_err(|e| format!("failed to stat {}: {e}", args.image_path.display()))?;
     let max_bytes = args.max_kb.saturating_mul(1024);
@@ -400,6 +451,11 @@ pub fn promote_anchor_impl(args: &PromoteAnchorArgs) -> Result<String, String> {
         .file_name()
         .and_then(|n| n.to_str())
         .ok_or_else(|| "invalid anchor filename".to_string())?;
+    if !is_safe_anchor_filename(file_name) {
+        return Err(format!(
+            "unsafe anchor filename '{file_name}' (allowed: ASCII letters, digits, '.', '_', '-')"
+        ));
+    }
     let target_dir = args.anchors_root.join(profile);
     let target_path = target_dir.join(file_name);
 
@@ -421,7 +477,9 @@ pub fn promote_anchor_impl(args: &PromoteAnchorArgs) -> Result<String, String> {
                 }
             }
         }
-        if existing.len() >= MAX_ANCHORS_PER_PROFILE && !existing.iter().any(|n| n == file_name) {
+        if existing.len() >= MAX_ANCHORS_PER_PROFILE
+            && !existing.iter().any(|n| n.eq_ignore_ascii_case(file_name))
+        {
             return Err(format!(
                 "profile '{profile}' already has {} anchors (limit {MAX_ANCHORS_PER_PROFILE}); \
                  remove an old anchor before promoting a new one",
@@ -443,8 +501,27 @@ pub fn promote_anchor_impl(args: &PromoteAnchorArgs) -> Result<String, String> {
 
     fs::create_dir_all(&target_dir)
         .map_err(|e| format!("failed to create {}: {e}", target_dir.display()))?;
-    fs::copy(&args.image_path, &target_path)
-        .map_err(|e| format!("failed to copy anchor to {}: {e}", target_path.display()))?;
+    let same_target = fs::canonicalize(&args.image_path)
+        .ok()
+        .is_some_and(|src_c| {
+            fs::canonicalize(&target_path)
+                .ok()
+                .is_some_and(|dst_c| src_c == dst_c)
+        });
+    if !same_target {
+        if let Ok(entries) = fs::read_dir(&target_dir) {
+            for entry in entries.flatten() {
+                let p = entry.path();
+                if let Some(name) = p.file_name().and_then(|n| n.to_str()) {
+                    if name.eq_ignore_ascii_case(file_name) && name != file_name {
+                        let _ = fs::remove_file(&p);
+                    }
+                }
+            }
+        }
+        fs::copy(&args.image_path, &target_path)
+            .map_err(|e| format!("failed to copy anchor to {}: {e}", target_path.display()))?;
+    }
 
     // Rewrite deterministic anchors.sha256 manifest sorted by filename.
     let mut manifests: BTreeMap<String, String> = BTreeMap::new();
@@ -620,5 +697,50 @@ mod tests {
         )
         .expect("write empty frames");
         assert_eq!(load_preview_frames(&tmp.path).len(), 2);
+
+        // Stale manifest pointing to non-existent file falls back to scanning _preview/
+        let stale_manifest = concat!(
+            r#"{"version":1,"frames":[{"path":"deleted_old_frame.png","#,
+            r#""start":0.0,"end":1.0,"cues":[0],"template":"vn"}]}"#,
+        );
+        fs::write(preview_dir.join("manifest.json"), stale_manifest).expect("write stale");
+        assert_eq!(load_preview_frames(&tmp.path).len(), 2);
+    }
+
+    #[test]
+    fn promote_anchor_rejects_zero_max_kb_and_handles_same_target_safely() {
+        let tmp = TempDir::new("anchor_edge");
+        let anchors_root = tmp.path.join("anchors");
+        let src = tmp.path.join("a1.webp");
+        fs::write(&src, vec![7u8; 256]).expect("write a1");
+
+        let zero_kb = PromoteAnchorArgs {
+            image_path: src.clone(),
+            profile: "japanese_lesson_v1".to_string(),
+            anchors_root: anchors_root.clone(),
+            max_kb: 0,
+            yes: true,
+        };
+        assert!(promote_anchor_impl(&zero_kb).is_err());
+
+        // Promote once, then promote directly from target path -> must NOT truncate to 0 bytes
+        let first = PromoteAnchorArgs {
+            image_path: src,
+            profile: "japanese_lesson_v1".to_string(),
+            anchors_root: anchors_root.clone(),
+            max_kb: 150,
+            yes: true,
+        };
+        promote_anchor_impl(&first).expect("first promote");
+        let target = anchors_root.join("japanese_lesson_v1").join("a1.webp");
+        let self_promote = PromoteAnchorArgs {
+            image_path: target.clone(),
+            profile: "japanese_lesson_v1".to_string(),
+            anchors_root,
+            max_kb: 150,
+            yes: true,
+        };
+        promote_anchor_impl(&self_promote).expect("self promote");
+        assert_eq!(fs::metadata(&target).expect("stat").len(), 256);
     }
 }
