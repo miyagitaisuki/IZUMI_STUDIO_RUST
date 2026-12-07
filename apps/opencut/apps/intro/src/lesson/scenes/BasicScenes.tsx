@@ -827,7 +827,7 @@ export const Examples: React.FC<P<ExamplesScene> & { beats?: number[] }> = ({ sc
   );
 };
 
-const LETTERS = ["A", "B", "C", "D"];
+const LETTERS = ["1", "2", "3", "4"];
 
 /** Question and choices, a ring counting down, then the right choice lights up. */
 export const Practice: React.FC<P<PracticeScene>> = ({ scene, duration }) => {
@@ -891,7 +891,7 @@ export const Practice: React.FC<P<PracticeScene>> = ({ scene, duration }) => {
                     transform: `scale(${right ? 1 + 0.06 * shown : 1})`,
                   }}
                 >
-                  <span style={{ fontSize: 48, fontWeight: 800, color: C.navySoft }}>{LETTERS[i]}</span>
+                  <span style={{ fontSize: 48, fontWeight: 800, color: C.navySoft }}>{LETTERS[i] ?? String(i + 1)}</span>
                   <Jp text={o} style={{ fontSize: 52, fontWeight: 700, color: C.ink }} />
                 </div>
               </Pop>

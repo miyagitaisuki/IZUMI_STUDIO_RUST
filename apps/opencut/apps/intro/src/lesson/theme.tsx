@@ -74,7 +74,7 @@ function renderRuby(text: string, keyPrefix: string, rtScale: number): ReactNode
     const at = m.index ?? 0;
     if (at > last) parts.push(text.slice(last, at));
     const ruby = (
-      <ruby key={`${keyPrefix}-${at}`} data-audit-role="ruby" data-audit-id={`${keyPrefix}-${at}`}>
+      <ruby key={`${keyPrefix}-${at}`} data-audit-role="ruby" data-audit-id={`${keyPrefix}-${at}`} style={{ rubyAlign: "center" }}>
         {m[1]}
         <rt style={{ fontSize: `${rtScale}em`, fontWeight: 500, letterSpacing: 0 }}>{m[2]}</rt>
       </ruby>
@@ -120,7 +120,7 @@ function renderRuby(text: string, keyPrefix: string, rtScale: number): ReactNode
 }
 
 /** Furigana size in dialogue boxes: bigger than on boards, to stay readable on a phone. */
-export const DIALOGUE_RT = 0.5;
+export const DIALOGUE_RT = 0.42;
 
 /** Japanese text with furigana (`食{た}べる`) and optional red grammar highlights (`[[が欲{ほ}しい]]`). */
 export const Jp: React.FC<{
