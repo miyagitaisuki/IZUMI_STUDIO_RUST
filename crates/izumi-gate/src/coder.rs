@@ -175,6 +175,17 @@ fn inspect_manifest_or_py(
 
     // Transitional parity mode: static scan of make_visuals.py (no Python execution)
     let py_path = lesson_dir.join("make_visuals.py");
+    let toml_path = lesson_dir.join("visuals.toml");
+    if py_path.is_file() && toml_path.is_file() {
+        violations.push(GateViolation::warning(
+            "CODER_CONFLICTING_VISUALS",
+            Some("visuals.toml".to_string()),
+            None,
+            None,
+            "Both make_visuals.py and visuals.toml exist; remove one to avoid build conflict",
+            Some("Xóa make_visuals.py nếu bài đã chuyển sang visuals.toml"),
+        ));
+    }
     if py_path.is_file() {
         if let Ok(raw) = fs::read_to_string(&py_path) {
             let clean = strip_bom(&raw);
@@ -261,7 +272,138 @@ fn inspect_manifest_or_py(
                 }
             }
         }
+        return;
     }
+
+    // Native TOML mode: bài mới dùng visuals.toml thay cho make_visuals.py.
+    if toml_path.is_file() {
+        inspect_visuals_toml(&toml_path, allowed_overlays, metrics, violations);
+    }
+}
+
+fn extract_overlay_names_from_value(val: &toml_edit::Value, out: &mut Vec<String>) {
+    match val {
+        toml_edit::Value::String(s) => out.push(s.value().to_string()),
+        toml_edit::Value::InlineTable(t) => {
+            if let Some(k) = t.get("kind").and_then(toml_edit::Value::as_str) {
+                out.push(k.to_string());
+            }
+        }
+        toml_edit::Value::Array(arr) => {
+            for elem in arr.iter() {
+                extract_overlay_names_from_value(elem, out);
+            }
+        }
+        _ => {}
+    }
+}
+
+fn extract_overlay_names(item: &toml_edit::Item) -> Vec<String> {
+    let mut out = Vec::new();
+    match item {
+        toml_edit::Item::Value(v) => extract_overlay_names_from_value(v, &mut out),
+        toml_edit::Item::Table(t) => {
+            if let Some(k) = t.get("kind").and_then(toml_edit::Item::as_str) {
+                out.push(k.to_string());
+            }
+        }
+        _ => {}
+    }
+    out
+}
+
+fn check_scene_overlays(
+    idx: usize,
+    overlay_names: &[String],
+    allowed_overlays: &HashSet<String>,
+    violations: &mut Vec<GateViolation>,
+) {
+    for overlay in overlay_names {
+        let norm = overlay.trim().to_ascii_lowercase();
+        if !norm.is_empty() && !allowed_overlays.contains(&norm) {
+            violations.push(GateViolation::error(
+                "CODER_INVALID_OVERLAY",
+                Some("visuals.toml".to_string()),
+                None,
+                None,
+                format!("Scene #{idx} uses unknown overlay '{overlay}'"),
+                Some("Use one of the allowlisted overlay presets in presets.rs"),
+            ));
+        }
+    }
+}
+
+fn inspect_visuals_toml(
+    toml_path: &Path,
+    allowed_overlays: &HashSet<String>,
+    metrics: &mut GateMetrics,
+    violations: &mut Vec<GateViolation>,
+) {
+    let raw = match fs::read_to_string(toml_path) {
+        Ok(text) => text,
+        Err(err) => {
+            violations.push(GateViolation::error(
+                "CODER_VISUALS_TOML_READ",
+                Some("visuals.toml".to_string()),
+                None,
+                None,
+                format!("Failed to read visuals.toml: {err}"),
+                None,
+            ));
+            return;
+        }
+    };
+    let clean = strip_bom(&raw);
+    let doc: toml_edit::DocumentMut = match clean.parse() {
+        Ok(d) => d,
+        Err(err) => {
+            violations.push(GateViolation::error(
+                "CODER_VISUALS_TOML_SYNTAX",
+                Some("visuals.toml".to_string()),
+                None,
+                None,
+                format!("Invalid visuals.toml syntax: {err}"),
+                Some("Sửa lỗi cú pháp TOML trong visuals.toml rồi chạy lại gate"),
+            ));
+            return;
+        }
+    };
+
+    let mut total = 0usize;
+    let mut custom = 0usize;
+    match doc.get("scene") {
+        Some(toml_edit::Item::ArrayOfTables(scenes)) => {
+            for (idx, tbl) in scenes.iter().enumerate() {
+                total += 1;
+                if tbl.get("call").and_then(toml_edit::Item::as_str) == Some("custom_scene") {
+                    custom += 1;
+                }
+                if let Some(ov_item) = tbl.get("overlay") {
+                    let names = extract_overlay_names(ov_item);
+                    check_scene_overlays(idx, &names, allowed_overlays, violations);
+                }
+            }
+        }
+        Some(toml_edit::Item::Value(toml_edit::Value::Array(arr))) => {
+            for (idx, elem) in arr.iter().enumerate() {
+                if let toml_edit::Value::InlineTable(tbl) = elem {
+                    total += 1;
+                    if tbl.get("call").and_then(toml_edit::Value::as_str) == Some("custom_scene") {
+                        custom += 1;
+                    }
+                    if let Some(ov_val) = tbl.get("overlay") {
+                        let mut names = Vec::new();
+                        extract_overlay_names_from_value(ov_val, &mut names);
+                        check_scene_overlays(idx, &names, allowed_overlays, violations);
+                    }
+                }
+            }
+        }
+        _ => {}
+    }
+    metrics.total_scenes = total;
+    metrics.custom_scenes = custom;
+    metrics.vislib_scenes = total.saturating_sub(custom);
 }
 
 /// Lỗi cú pháp của `make_visuals.py` khi bài dựng bằng make_visuals (không có scenes.json).
