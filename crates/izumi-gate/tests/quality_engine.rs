@@ -233,3 +233,59 @@ fn ratio_clamping_and_zero_scene_budget_guard() {
         .iter()
         .any(|v| v.code == "MEDIA_TEXT_ONLY_TOO_HIGH"));
 }
+
+#[test]
+fn coder_gate_accepts_visuals_toml_and_rejects_invalid_overlay() {
+    let tmp = TempDir::new("coder_toml");
+    let ok_toml = r#"
+schema = "izumi.visuals.toml/1"
+
+[[scene]]
+call = "vn"
+cue = 0
+until = 1
+bg = "OFFICE"
+overlay = "god_ray"
+
+[[scene]]
+call = "custom_scene"
+id = "s2"
+component = "Demo"
+span = [2, 3]
+overlay = "shutter_flash"
+"#;
+    fs::write(tmp.path.join("visuals.toml"), ok_toml).expect("write ok toml");
+    let rep = izumi_gate::run_coder_gate(&tmp.path, false, None);
+    assert!(
+        !rep.violations
+            .iter()
+            .any(|v| v.code == "CODER_EMPTY_SCENES"),
+        "visuals.toml must not trigger CODER_EMPTY_SCENES: {:?}",
+        rep.violations
+    );
+    assert_eq!(rep.metrics.total_scenes, 2);
+    assert_eq!(rep.metrics.custom_scenes, 1);
+
+    let bad_toml = ok_toml.replace("god_ray", "cinema_letterbox");
+    fs::write(tmp.path.join("visuals.toml"), bad_toml).expect("write bad toml");
+    let bad_rep = izumi_gate::run_coder_gate(&tmp.path, false, None);
+    assert!(bad_rep
+        .violations
+        .iter()
+        .any(|v| v.code == "CODER_INVALID_OVERLAY"));
+
+    // Inline table overlay `{ kind = "cinema_letterbox" }` and inline `scene = [...]`
+    let inline_toml = r#"
+schema = "izumi.visuals.toml/1"
+scene = [
+  { call = "vn", cue = 0, until = 1, overlay = { kind = "cinema_letterbox", opacity = 0.5 } }
+]
+"#;
+    fs::write(tmp.path.join("visuals.toml"), inline_toml).expect("write inline toml");
+    let inline_rep = izumi_gate::run_coder_gate(&tmp.path, false, None);
+    assert_eq!(inline_rep.metrics.total_scenes, 1);
+    assert!(inline_rep
+        .violations
+        .iter()
+        .any(|v| v.code == "CODER_INVALID_OVERLAY"));
+}

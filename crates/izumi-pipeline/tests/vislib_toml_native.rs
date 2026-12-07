@@ -143,3 +143,44 @@ fn synth_01_fixture_is_blocked_by_missing_assets_and_writes_nothing() {
     assert!(!lesson.join("synth-01-basic.visuals.json").exists());
     let _ = fs::remove_dir_all(&root);
 }
+
+#[test]
+fn vislib_toml_runs_after_blender_shots_and_imeji_assets() {
+    let dir = scratch("order_after_assets");
+    let lesson = dir.join("lessons").join("demo");
+    fs::create_dir_all(lesson.join("blender_shots")).expect("mkdir blender_shots");
+    fs::write(
+        lesson.join("visuals.toml"),
+        "schema = \"izumi.visuals.toml/1\"\n",
+    )
+    .expect("write toml");
+    fs::write(lesson.join("blender_shots").join("b0.json"), "{}").expect("write shot");
+    fs::write(
+        lesson.join("storyboard.json"),
+        r#"{"scenes":[{"scene_id":"s1","image_prompt":"cozy cafe"}]}"#,
+    )
+    .expect("write storyboard");
+    let opts = PlanOptions {
+        visuals: VisualsSource::Toml,
+        ..Default::default()
+    };
+    let plan = build_lesson_plan(&lesson, &env_for(&dir), &opts).expect("plan");
+    let labels: Vec<&str> = plan.steps.iter().map(|s| s.label.as_str()).collect();
+    let idx_imeji = labels
+        .iter()
+        .position(|l| *l == "imeji assets")
+        .expect("has imeji assets");
+    let idx_blender = labels
+        .iter()
+        .position(|l| *l == "blender b0")
+        .expect("has blender b0");
+    let idx_toml = labels
+        .iter()
+        .position(|l| *l == "vislib_toml")
+        .expect("has vislib_toml");
+    assert!(
+        idx_imeji < idx_toml && idx_blender < idx_toml,
+        "vislib_toml must run after imeji assets and blender shots: {labels:?}"
+    );
+    let _ = fs::remove_dir_all(&dir);
+}

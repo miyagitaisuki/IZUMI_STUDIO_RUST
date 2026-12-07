@@ -544,14 +544,7 @@ pub fn build_lesson_plan(
     let mut steps = Vec::with_capacity(22);
 
     let use_toml = resolve_visuals_source(lesson_dir, opts.visuals)?;
-    if use_toml {
-        // Thay cho gate coder + make_visuals: gate TOML nằm trong chính bước này.
-        steps.push(native_vislib_toml_step(
-            lesson_dir,
-            &name,
-            &intro_app.join("public"),
-        ));
-    } else {
+    if !use_toml {
         // 1. gate coder (native: izumi_gate::run_coder_gate, parity với 3_gate_coder.py)
         steps.push(native_gate_coder_step(py, repo, lesson_dir));
     }
@@ -607,8 +600,14 @@ pub fn build_lesson_plan(
         );
     }
 
-    // 2. make_visuals (bài dùng visuals.toml đã có bước vislib_toml ở trên)
-    if !use_toml {
+    // 2. make_visuals / vislib_toml (chạy SAU imeji assets & blender shots để asset đã có trên đĩa)
+    if use_toml {
+        steps.push(native_vislib_toml_step(
+            lesson_dir,
+            &name,
+            &intro_app.join("public"),
+        ));
+    } else {
         push_step(
             &mut steps,
             "make_visuals",
