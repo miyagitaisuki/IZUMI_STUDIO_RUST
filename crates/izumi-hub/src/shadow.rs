@@ -187,6 +187,7 @@ fn normalize_value(val: &Value) -> Value {
             Value::Object(out)
         }
         Value::Array(arr) => Value::Array(arr.iter().map(normalize_value).collect()),
+        Value::String(s) if s.contains('\\') => Value::String(s.replace('\\', "/")),
         // CLONE_REASON: preserve scalar JSON value after normalization
         other => other.clone(),
     }
