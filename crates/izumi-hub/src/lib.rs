@@ -7,6 +7,7 @@ pub mod gpu;
 pub mod health;
 pub mod lessons;
 pub mod logpump;
+pub mod machine;
 pub mod mcp_gateway;
 pub mod pipeline;
 pub mod registry;
