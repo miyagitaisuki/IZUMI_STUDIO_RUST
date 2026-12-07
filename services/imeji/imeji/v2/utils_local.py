@@ -8,6 +8,8 @@ import re
 import numpy as np
 from PIL import Image
 
+from ..alpha_clean import clean_sprite_alpha
+
 LOCAL_EMBEDDING_MODEL = "local:char_ngram_256"
 EMBEDDING_DIMS = 256
 
@@ -46,16 +48,27 @@ def compute_char_ngram_embedding(text: str, *, dims: int = EMBEDDING_DIMS) -> tu
     return vec, LOCAL_EMBEDDING_MODEL
 
 
+def _zero_transparent_rgb(img: Image.Image) -> Image.Image:
+    """Zero RGB on fully transparent pixels so palette quantization never wastes slots on chroma green."""
+    arr = np.asarray(img.convert("RGBA"), dtype=np.uint8).copy()
+    arr[arr[:, :, 3] == 0, :3] = 0
+    return Image.fromarray(arr, mode="RGBA")
+
+
 def remove_bg_chroma_green(
     img: Image.Image,
     *,
     green_dominance: int = 35,
     min_green: int = 90,
     despill: bool = True,
+    clean_edges: bool = True,
 ) -> Image.Image:
-    """Remove pure chroma-green background with soft alpha feathering and green despill."""
+    """Remove pure chroma-green background with soft alpha feathering, green despill, and edge/speck cleanup."""
     rgba = img.convert("RGBA")
     arr = np.asarray(rgba, dtype=np.int16)
+    h, w = arr.shape[:2]
+    if h == 0 or w == 0:
+        return rgba
     r, g, b, a = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2], arr[:, :, 3]
 
     max_rb = np.maximum(r, b)
@@ -114,22 +127,24 @@ def remove_bg_chroma_green(
                     visited[ny, nx] = True
                     q.append((ny, nx))
 
-    # Zero RGB on fully transparent pixels so palette quantization never wastes slots on chroma green
-    transparent = out[:, :, 3] == 0
-    out[transparent, :3] = 0
+    cleaned = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), mode="RGBA")
+    if clean_edges:
+        cleaned = clean_sprite_alpha(cleaned, trim_halo_px=1, despill_green=despill)
+    return _zero_transparent_rgb(cleaned)
 
-    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), mode="RGBA")
 
-
-def remove_background_v2(img: Image.Image, mode: str = "chroma_green") -> Image.Image:
+def remove_background_v2(img: Image.Image, mode: str = "chroma_green", *, clean_edges: bool = True) -> Image.Image:
     if mode == "chroma_green":
-        return remove_bg_chroma_green(img)
+        return remove_bg_chroma_green(img, clean_edges=clean_edges)
     if mode == "rembg":
         try:
             from rembg import remove  # type: ignore
         except ImportError as exc:
             raise RuntimeError("rembg is not installed. Install with `pip install rembg` or use bg_mode='chroma_green'.") from exc
-        return remove(img.convert("RGBA")).convert("RGBA")
+        cleaned = remove(img.convert("RGBA")).convert("RGBA")
+        if clean_edges:
+            cleaned = clean_sprite_alpha(cleaned, trim_halo_px=1, despill_green=False)
+        return _zero_transparent_rgb(cleaned)
     if mode == "none":
         return img.convert("RGBA")
     raise ValueError(f"Unsupported background removal mode: '{mode}'")
