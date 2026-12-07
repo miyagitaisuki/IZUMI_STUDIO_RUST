@@ -218,6 +218,8 @@ impl DriveSyncClient {
     }
 }
 
+pub mod publish;
+
 #[cfg(test)]
 mod tests {
     use std::path::PathBuf;
