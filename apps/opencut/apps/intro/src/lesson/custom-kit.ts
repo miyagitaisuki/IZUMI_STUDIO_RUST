@@ -53,7 +53,7 @@ export function RubyText({ text, rtScale = 0.48, className, style }: RubyTextPro
     parts.push(
       React.createElement(
         "ruby",
-        { key: `rb-${idx++}`, "data-audit-role": "ruby" },
+        { key: `rb-${idx++}`, "data-audit-role": "ruby", style: { rubyAlign: "center" } },
         base,
         React.createElement(
           "rt",
