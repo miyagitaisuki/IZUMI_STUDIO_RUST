@@ -207,7 +207,11 @@ pub fn parse_rubric_toml(src: &str) -> Result<RubricProfile, String> {
             profile.name
         ));
     }
-    let weight_sum: u32 = profile.pillars.values().map(|p| p.weight).sum();
+    let weight_sum: u32 = profile
+        .pillars
+        .values()
+        .try_fold(0u32, |acc, p| acc.checked_add(p.weight))
+        .ok_or_else(|| format!("rubric '{}' pillar weights overflow u32", profile.name))?;
     if weight_sum != 100 {
         return Err(format!(
             "rubric '{}' pillar weights must sum to 100, got {weight_sum}",

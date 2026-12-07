@@ -120,6 +120,26 @@ pub struct Scorecard {
 pub fn evaluate_media_budget(rubric: &RubricProfile, inv: &AssetInventory) -> Vec<BudgetViolation> {
     let b = &rubric.media_richness_budget;
     let mut out = Vec::new();
+
+    if inv.unique_image_refs > inv.total_image_refs {
+        out.push(BudgetViolation {
+            code: "MEDIA_INVENTORY_INCONSISTENT".to_string(),
+            detail: format!(
+                "dữ liệu inventory bất nhất: unique_image_refs ({}) > total_image_refs ({})",
+                inv.unique_image_refs, inv.total_image_refs
+            ),
+        });
+    }
+    if inv.illustrated_scenes > inv.total_scenes {
+        out.push(BudgetViolation {
+            code: "MEDIA_INVENTORY_INCONSISTENT".to_string(),
+            detail: format!(
+                "dữ liệu inventory bất nhất: illustrated_scenes ({}) > total_scenes ({})",
+                inv.illustrated_scenes, inv.total_scenes
+            ),
+        });
+    }
+
     let long_enough = inv.duration_secs >= b.min_duration_secs_for_budget;
 
     if long_enough
@@ -237,6 +257,46 @@ pub fn check_asset_contract(
         }
     }
     drops
+}
+
+/// Validates raw Blind Critic pillar scores strictly against a [`RubricProfile`].
+///
+/// Fails closed if any rubric pillar is missing, any unexpected pillar is returned,
+/// or any score exceeds its configured pillar `weight`.
+///
+/// # Errors
+///
+/// Returns an explanatory error string when the critic payload violates the rubric schema.
+pub fn validate_critic_scores(
+    rubric: &RubricProfile,
+    raw_scores: &BTreeMap<String, (u32, Vec<String>)>,
+) -> Result<(), String> {
+    if raw_scores.is_empty() {
+        return Err("critic returned empty pillars map".to_string());
+    }
+    for (name, rule) in &rubric.pillars {
+        match raw_scores.get(name) {
+            None => {
+                return Err(format!("critic response missing required pillar '{name}'"));
+            }
+            Some((score, _)) if *score > rule.weight => {
+                return Err(format!(
+                    "critic pillar '{name}' score ({score}) exceeds max weight ({})",
+                    rule.weight
+                ));
+            }
+            Some(_) => {}
+        }
+    }
+    for name in raw_scores.keys() {
+        if !rubric.pillars.contains_key(name) {
+            return Err(format!(
+                "critic response contains unexpected pillar '{name}' not in rubric '{}'",
+                rubric.name
+            ));
+        }
+    }
+    Ok(())
 }
 
 /// Evaluates pillar scores, fail floors, budget checks, and contract drops into a [`Scorecard`].

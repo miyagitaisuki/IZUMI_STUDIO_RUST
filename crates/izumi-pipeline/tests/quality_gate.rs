@@ -11,8 +11,8 @@ use izumi_db::IzumiDb;
 use izumi_gate::scorecard::{AssetContract, AssetInventory};
 use izumi_pipeline::lease_guard::GpuLeaseGuard;
 use izumi_pipeline::quality_gate::{
-    run_hidden_quality_gate, BlindCriticConfig, BlindCriticRequest, BlindCriticResponse,
-    CriticPillarGrade, QualityGateRequest, QualityGateStatus,
+    run_hidden_quality_gate, select_even_preview_frames, BlindCriticConfig, BlindCriticRequest,
+    BlindCriticResponse, CriticPillarGrade, QualityGateRequest, QualityGateStatus,
 };
 use tokio::net::TcpListener;
 
@@ -282,6 +282,7 @@ async fn built_in_gemini_hydrogen_critic_sends_key_and_parses_scorecard() {
                         .map(|parts| parts.iter().any(|p| p.get("inlineData").is_some()))
                         .unwrap_or(false);
                     let cfg_ok = body["generationConfig"]["responseMimeType"] == "application/json"
+                        && body["generationConfig"]["temperature"] == 0.0
                         && body["generationConfig"]["thinkingConfig"]["thinkingLevel"] == "MEDIUM";
                     img_flag.store(has_inline && cfg_ok, Ordering::SeqCst);
 
@@ -346,14 +347,27 @@ async fn built_in_gemini_hydrogen_critic_sends_key_and_parses_scorecard() {
 
 #[tokio::test]
 async fn built_in_gemini_critic_http_error_fails_closed_to_pending_review() {
+    let hits = Arc::new(AtomicUsize::new(0));
+    let hits_srv = Arc::clone(&hits);
     let app = Router::new().route(
         "/v1beta/models/gemini-4-hydrogen:generateContent",
-        post(|| async { (StatusCode::TOO_MANY_REQUESTS, "quota exceeded") }),
+        post(move || {
+            let hits_srv = Arc::clone(&hits_srv);
+            async move {
+                hits_srv.fetch_add(1, Ordering::SeqCst);
+                (StatusCode::TOO_MANY_REQUESTS, "quota exceeded")
+            }
+        }),
     );
     let base_url = spawn_mock_server(app).await;
     let db = IzumiDb::open_in_memory().expect("open db");
 
+    let frame_path =
+        std::env::temp_dir().join(format!("izumi_gemini_429_{}.png", std::process::id()));
+    std::fs::write(&frame_path, [137u8, 80, 78, 71, 13, 10, 26, 10]).expect("write png");
+
     let mut req = make_request(None);
+    req.preview_frames = vec![frame_path.to_string_lossy().into_owned()];
     req.critic = BlindCriticConfig {
         endpoint: None,
         api_key: None,
@@ -366,13 +380,102 @@ async fn built_in_gemini_critic_http_error_fails_closed_to_pending_review() {
     let out = run_hidden_quality_gate(&req, None, &db)
         .await
         .expect("fail-closed");
+    let _ = std::fs::remove_file(&frame_path);
+
+    assert_eq!(hits.load(Ordering::SeqCst), 3);
     assert!(matches!(
         out.status,
-        QualityGateStatus::PendingHumanReview { .. }
+        QualityGateStatus::PendingHumanReview { ref reason } if reason.contains("429")
     ));
     let rows = db
         .list_quality_scores("japanese_lesson_v1", "1.0", 5)
         .expect("list");
     assert_eq!(rows.len(), 1);
     assert_eq!(rows[0].verdict, "PENDING_HUMAN_REVIEW");
+}
+
+#[tokio::test]
+async fn critic_score_exceeding_weight_or_missing_pillar_fails_closed() {
+    let app = Router::new()
+        .route(
+            "/over_weight",
+            post(|| async {
+                let mut pillars = BTreeMap::new();
+                pillars.insert(
+                    "pedagogy_structure".to_string(),
+                    CriticPillarGrade {
+                        score: 85, // Exceeds weight 20! Must NOT clamp to 20
+                        notes: vec![],
+                    },
+                );
+                pillars.insert(
+                    "media_richness_assets".to_string(),
+                    CriticPillarGrade {
+                        score: 25,
+                        notes: vec![],
+                    },
+                );
+                pillars.insert(
+                    "art_and_audio_fit".to_string(),
+                    CriticPillarGrade {
+                        score: 25,
+                        notes: vec![],
+                    },
+                );
+                pillars.insert(
+                    "technical_polish".to_string(),
+                    CriticPillarGrade {
+                        score: 18,
+                        notes: vec![],
+                    },
+                );
+                Json(BlindCriticResponse { pillars })
+            }),
+        )
+        .route(
+            "/missing_pillar",
+            post(|| async {
+                let mut pillars = BTreeMap::new();
+                pillars.insert(
+                    "pedagogy_structure".to_string(),
+                    CriticPillarGrade {
+                        score: 18,
+                        notes: vec![],
+                    },
+                );
+                Json(BlindCriticResponse { pillars })
+            }),
+        );
+
+    let base_url = spawn_mock_server(app).await;
+    let db = IzumiDb::open_in_memory().expect("open db");
+
+    let req_over = make_request(Some(format!("{base_url}/over_weight")));
+    let out_over = run_hidden_quality_gate(&req_over, None, &db)
+        .await
+        .expect("over weight");
+    assert!(matches!(
+        out_over.status,
+        QualityGateStatus::PendingHumanReview { .. }
+    ));
+    assert!(out_over.scorecard.is_none());
+
+    let req_miss = make_request(Some(format!("{base_url}/missing_pillar")));
+    let out_miss = run_hidden_quality_gate(&req_miss, None, &db)
+        .await
+        .expect("missing pillar");
+    assert!(matches!(
+        out_miss.status,
+        QualityGateStatus::PendingHumanReview { .. }
+    ));
+    assert!(out_miss.scorecard.is_none());
+}
+
+#[test]
+fn select_even_preview_frames_samples_start_middle_and_end() {
+    let frames: Vec<String> = (0..20).map(|i| format!("frame_{i:02}.png")).collect();
+    let picked = select_even_preview_frames(&frames, 6);
+    assert_eq!(picked.len(), 6);
+    assert_eq!(picked[0], "frame_00.png");
+    assert_eq!(picked[5], "frame_19.png");
 }
