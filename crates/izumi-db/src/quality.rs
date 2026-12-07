@@ -45,6 +45,7 @@ pub struct QualityScoreRecord {
     pub asset_counts_json: String,
     pub pillars_json: String,
     pub critic_notes_json: String,
+    pub override_reason: Option<String>,
     pub created_at: String,
 }
 
@@ -73,6 +74,7 @@ pub(crate) fn init_quality_schema(conn: &Connection) -> Result<(), DbError> {
              asset_counts_json TEXT NOT NULL,
              pillars_json TEXT NOT NULL,
              critic_notes_json TEXT NOT NULL,
+             override_reason TEXT,
              created_at TEXT NOT NULL
          );
          CREATE INDEX IF NOT EXISTS idx_quality_scores_profile_ver
@@ -80,7 +82,38 @@ pub(crate) fn init_quality_schema(conn: &Connection) -> Result<(), DbError> {
          CREATE INDEX IF NOT EXISTS idx_quality_scores_target
              ON quality_scores(target_type, target_id, created_at DESC);",
     )?;
+    // Migrate pre-Pha-2 DBs that lack `override_reason`.
+    let mut stmt = conn.prepare("PRAGMA table_info(quality_scores)")?;
+    let cols: Vec<String> = stmt
+        .query_map([], |row| row.get::<_, String>(1))?
+        .collect::<Result<_, _>>()?;
+    if !cols.iter().any(|c| c == "override_reason") {
+        conn.execute(
+            "ALTER TABLE quality_scores ADD COLUMN override_reason TEXT",
+            [],
+        )?;
+    }
     Ok(())
+}
+
+fn map_quality_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<QualityScoreRecord> {
+    let raw_score: i64 = row.get(5)?;
+    let raw_passed: i64 = row.get(6)?;
+    Ok(QualityScoreRecord {
+        id: row.get(0)?,
+        target_type: row.get(1)?,
+        target_id: row.get(2)?,
+        profile: row.get(3)?,
+        rubric_version: row.get(4)?,
+        total_score: u32::try_from(raw_score).unwrap_or(0),
+        passed: raw_passed != 0,
+        verdict: row.get(7)?,
+        asset_counts_json: row.get(8)?,
+        pillars_json: row.get(9)?,
+        critic_notes_json: row.get(10)?,
+        override_reason: row.get(11)?,
+        created_at: row.get(12)?,
+    })
 }
 
 fn validate_input(input: &QualityScoreInput) -> Result<(), DbError> {
@@ -138,8 +171,8 @@ impl IzumiDb {
                 "INSERT INTO quality_scores (
                      id, target_type, target_id, profile, rubric_version,
                      total_score, passed, verdict,
-                     asset_counts_json, pillars_json, critic_notes_json, created_at
-                 ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)",
+                     asset_counts_json, pillars_json, critic_notes_json, override_reason, created_at
+                 ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, NULL, ?12)",
                 params![
                     input.id,
                     input.target_type,
@@ -179,6 +212,7 @@ impl IzumiDb {
             pillars_json: input.pillars_json.clone(),
             // CLONE_REASON: populate owned record returned to caller
             critic_notes_json: input.critic_notes_json.clone(),
+            override_reason: None,
             created_at,
         })
     }
@@ -199,30 +233,13 @@ impl IzumiDb {
         let mut stmt = conn.prepare(
             "SELECT id, target_type, target_id, profile, rubric_version,
                     total_score, passed, verdict,
-                    asset_counts_json, pillars_json, critic_notes_json, created_at
+                    asset_counts_json, pillars_json, critic_notes_json, override_reason, created_at
              FROM quality_scores
              WHERE profile = ?1 AND rubric_version = ?2
              ORDER BY created_at DESC, rowid DESC
              LIMIT ?3",
         )?;
-        let rows = stmt.query_map(params![profile, rubric_version, capped], |row| {
-            let raw_score: i64 = row.get(5)?;
-            let raw_passed: i64 = row.get(6)?;
-            Ok(QualityScoreRecord {
-                id: row.get(0)?,
-                target_type: row.get(1)?,
-                target_id: row.get(2)?,
-                profile: row.get(3)?,
-                rubric_version: row.get(4)?,
-                total_score: u32::try_from(raw_score).unwrap_or(0),
-                passed: raw_passed != 0,
-                verdict: row.get(7)?,
-                asset_counts_json: row.get(8)?,
-                pillars_json: row.get(9)?,
-                critic_notes_json: row.get(10)?,
-                created_at: row.get(11)?,
-            })
-        })?;
+        let rows = stmt.query_map(params![profile, rubric_version, capped], map_quality_row)?;
         let mut out = Vec::new();
         for r in rows {
             out.push(r?);
@@ -280,6 +297,120 @@ impl IzumiDb {
             min_score,
             max_score,
         }))
+    }
+
+    /// Returns the newest `quality_scores` record for `(target_type, target_id)` offline (0ms).
+    ///
+    /// # Errors
+    ///
+    /// Returns [`DbError::Sqlite`] if the query fails.
+    pub fn latest_quality_score_for_target(
+        &self,
+        target_type: &str,
+        target_id: &str,
+    ) -> Result<Option<QualityScoreRecord>, DbError> {
+        let conn = self.lock_conn();
+        let mut stmt = conn.prepare(
+            "SELECT id, target_type, target_id, profile, rubric_version,
+                    total_score, passed, verdict,
+                    asset_counts_json, pillars_json, critic_notes_json, override_reason, created_at
+             FROM quality_scores
+             WHERE target_type = ?1 AND target_id = ?2
+             ORDER BY created_at DESC, rowid DESC
+             LIMIT 1",
+        )?;
+        let mut rows = stmt.query_map(params![target_type, target_id], map_quality_row)?;
+        match rows.next() {
+            Some(row) => Ok(Some(row?)),
+            None => Ok(None),
+        }
+    }
+
+    /// Returns the newest `quality_scores` record for `(target_type, profile)` across all targets.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`DbError::Sqlite`] if the query fails.
+    pub fn latest_quality_score_for_profile(
+        &self,
+        target_type: &str,
+        profile: &str,
+    ) -> Result<Option<QualityScoreRecord>, DbError> {
+        let conn = self.lock_conn();
+        let mut stmt = conn.prepare(
+            "SELECT id, target_type, target_id, profile, rubric_version,
+                    total_score, passed, verdict,
+                    asset_counts_json, pillars_json, critic_notes_json, override_reason, created_at
+             FROM quality_scores
+             WHERE target_type = ?1 AND profile = ?2
+             ORDER BY created_at DESC, rowid DESC
+             LIMIT 1",
+        )?;
+        let mut rows = stmt.query_map(params![target_type, profile], map_quality_row)?;
+        match rows.next() {
+            Some(row) => Ok(Some(row?)),
+            None => Ok(None),
+        }
+    }
+
+    /// Records `override_reason` on a specific `run_id` (`quality_scores.id`), never locking
+    /// permanently by `lesson_id`.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`DbError::InvalidInput`] if `run_id` or `reason` is empty, or [`DbError::Sqlite`].
+    pub fn set_quality_override(&self, run_id: &str, reason: &str) -> Result<bool, DbError> {
+        let trimmed_id = run_id.trim();
+        let trimmed_reason = reason.trim();
+        if trimmed_id.is_empty() || trimmed_reason.is_empty() {
+            return Err(DbError::InvalidInput(
+                "run_id and override_reason must not be empty".to_string(),
+            ));
+        }
+        let changed = self.write_tx(|tx| {
+            let n = tx.execute(
+                "UPDATE quality_scores SET override_reason = ?1 WHERE id = ?2",
+                params![trimmed_reason, trimmed_id],
+            )?;
+            Ok(n)
+        })?;
+        Ok(changed > 0)
+    }
+
+    /// Lists the latest `quality_scores` record per distinct `target_id` for `target_type`.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`DbError::Sqlite`] if the query fails.
+    pub fn list_latest_quality_scores_by_target(
+        &self,
+        target_type: &str,
+        limit: usize,
+    ) -> Result<Vec<QualityScoreRecord>, DbError> {
+        let conn = self.lock_conn();
+        let capped = i64::try_from(limit.clamp(1, 500)).unwrap_or(100);
+        let mut stmt = conn.prepare(
+            "SELECT q.id, q.target_type, q.target_id, q.profile, q.rubric_version,
+                    q.total_score, q.passed, q.verdict,
+                    q.asset_counts_json, q.pillars_json, q.critic_notes_json, q.override_reason,
+                    q.created_at
+             FROM quality_scores q
+             WHERE q.target_type = ?1
+               AND q.rowid = (
+                   SELECT q2.rowid FROM quality_scores q2
+                   WHERE q2.target_type = q.target_type AND q2.target_id = q.target_id
+                   ORDER BY q2.created_at DESC, q2.rowid DESC
+                   LIMIT 1
+               )
+             ORDER BY q.created_at DESC, q.rowid DESC
+             LIMIT ?2",
+        )?;
+        let rows = stmt.query_map(params![target_type, capped], map_quality_row)?;
+        let mut out = Vec::new();
+        for r in rows {
+            out.push(r?);
+        }
+        Ok(out)
     }
 }
 
@@ -358,5 +489,75 @@ mod tests {
         bad_score.target_type = "pr".to_string();
         bad_score.verdict = "UNKNOWN".to_string();
         assert!(db.record_quality_score(&bad_score).is_err());
+    }
+
+    #[test]
+    fn latest_target_lookup_and_run_scoped_override() {
+        let db = IzumiDb::open_in_memory().expect("open db");
+        assert!(db
+            .latest_quality_score_for_target("lesson", "biz-mail-run-1")
+            .expect("empty lookup")
+            .is_none());
+
+        db.record_quality_score(&sample_input("run-1", "1.0", 72, false))
+            .expect("insert run-1");
+        assert!(db
+            .set_quality_override("run-1", "approved for pilot")
+            .expect("set override"));
+
+        let latest1 = db
+            .latest_quality_score_for_target("lesson", "biz-mail-run-1")
+            .expect("lookup 1")
+            .expect("row 1");
+        assert_eq!(latest1.id, "run-1");
+        assert_eq!(
+            latest1.override_reason.as_deref(),
+            Some("approved for pilot")
+        );
+
+        // A new run for the same lesson starts with override_reason == None (not locked permanently).
+        let mut run2 = sample_input("run-2", "1.0", 75, false);
+        run2.target_id = "biz-mail-run-1".to_string();
+        db.record_quality_score(&run2).expect("insert run-2");
+        let latest2 = db
+            .latest_quality_score_for_target("lesson", "biz-mail-run-1")
+            .expect("lookup 2")
+            .expect("row 2");
+        assert_eq!(latest2.id, "run-2");
+        assert!(latest2.override_reason.is_none());
+    }
+
+    #[test]
+    fn migrates_legacy_quality_scores_table_without_override_reason() {
+        let conn = Connection::open_in_memory().expect("open raw sqlite");
+        conn.execute_batch(
+            "CREATE TABLE quality_scores (
+                 id TEXT PRIMARY KEY,
+                 target_type TEXT NOT NULL,
+                 target_id TEXT NOT NULL,
+                 profile TEXT NOT NULL,
+                 rubric_version TEXT NOT NULL,
+                 total_score INTEGER NOT NULL,
+                 passed INTEGER NOT NULL,
+                 verdict TEXT NOT NULL,
+                 asset_counts_json TEXT NOT NULL,
+                 pillars_json TEXT NOT NULL,
+                 critic_notes_json TEXT NOT NULL,
+                 created_at TEXT NOT NULL
+             );",
+        )
+        .expect("create legacy table");
+
+        init_quality_schema(&conn).expect("migrate schema");
+
+        let mut stmt = conn
+            .prepare("PRAGMA table_info(quality_scores)")
+            .expect("pragma");
+        let cols: Vec<String> = stmt
+            .query_map([], |row| row.get::<_, String>(1))
+            .expect("query")
+            .collect::<Result<_, _>>()
+            .expect("collect");
+        assert!(cols.iter().any(|c| c == "override_reason"));
     }
 }

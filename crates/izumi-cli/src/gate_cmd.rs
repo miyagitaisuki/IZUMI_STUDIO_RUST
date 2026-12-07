@@ -6,8 +6,8 @@ use clap::Subcommand;
 use izumi_gate::report::{GateReport, Severity};
 
 use crate::quality_cmd::{
-    run_profiles_command, run_promote_anchor_command, run_score_command, PromoteAnchorArgs,
-    QualityScoreArgs,
+    run_handover_command, run_profiles_command, run_promote_anchor_command, run_score_command,
+    HandoverArgs, PromoteAnchorArgs, QualityScoreArgs,
 };
 
 #[derive(Debug, Subcommand)]
@@ -84,6 +84,8 @@ pub enum GateCommands {
     Score(QualityScoreArgs),
     /// Promote a compressed anchor image (<= 150 KiB) into a rubric profile
     PromoteAnchor(PromoteAnchorArgs),
+    /// Export Quality DB snapshot (scores, overrides, technical debt) to docs/CUTOVER-CH8.md
+    Handover(HandoverArgs),
 }
 
 /// Định dạng vị trí vi phạm: `file:dòng:cột`, chỉ `file`, hoặc `-`.
@@ -204,6 +206,7 @@ pub async fn run_gate_command(cmd: GateCommands) -> ExitCode {
         }
         GateCommands::Score(args) => run_score_command(args).await,
         GateCommands::PromoteAnchor(args) => run_promote_anchor_command(args),
+        GateCommands::Handover(args) => run_handover_command(args),
     }
 }
 

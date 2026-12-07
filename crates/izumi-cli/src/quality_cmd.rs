@@ -8,6 +8,10 @@ use std::process::ExitCode;
 
 use clap::Args;
 use izumi_db::IzumiDb;
+use izumi_gate::asset_extract::{
+    extract_lesson_assets, write_extracted_artifacts, LessonAssetMode, DEFAULT_MIN_IMAGE_HEIGHT,
+    DEFAULT_MIN_IMAGE_WIDTH,
+};
 use izumi_gate::rubric::{builtin_profile_names, load_rubric, RubricMode};
 use izumi_gate::scorecard::{AssetContract, AssetInventory};
 use izumi_pipeline::preview_manifest::PreviewManifest;
@@ -101,6 +105,33 @@ pub struct PromoteAnchorArgs {
     /// Actually copy the anchor file and update anchors.sha256 (dry-run without --yes)
     #[arg(long)]
     pub yes: bool,
+
+    /// Optional SQLite DB path for checking overridden quality runs (defaults to `workspace/opencut.db`)
+    #[arg(long)]
+    pub db: Option<PathBuf>,
+
+    /// Optional lesson_id to check for `override_reason` (defaults to latest run in `--profile`)
+    #[arg(long)]
+    pub lesson_id: Option<String>,
+
+    /// Required when promoting from a run that bypassed the quality gate via `--override-quality-gate`
+    #[arg(long)]
+    pub force_human_approved: Option<String>,
+}
+
+#[derive(Debug, Args)]
+pub struct HandoverArgs {
+    /// SQLite DB path for `quality_scores` (defaults to `IZUMI_DB_PATH` or `workspace/opencut.db`)
+    #[arg(long)]
+    pub db: Option<PathBuf>,
+
+    /// Output Markdown snapshot path (defaults to `docs/CUTOVER-CH8.md`)
+    #[arg(long, default_value = "docs/CUTOVER-CH8.md")]
+    pub output: PathBuf,
+
+    /// Print the generated snapshot to stdout without writing to disk
+    #[arg(long)]
+    pub dry_run: bool,
 }
 
 #[derive(Debug, Serialize)]
@@ -278,45 +309,132 @@ pub async fn run_score_command(args: QualityScoreArgs) -> ExitCode {
     }
 
     let build_dir = args.lesson_dir.join("build");
-    let default_inv_path = build_dir.join("asset_inventory.json");
-    if args.inventory.is_none() && !default_inv_path.is_file() {
-        if let Ok(rubric) = load_rubric(&args.profile, args.rubrics_dir.as_deref()) {
-            if rubric.mode == RubricMode::Enforce {
+    let rubric_mode = match load_rubric(&args.profile, args.rubrics_dir.as_deref()) {
+        Ok(r) => r.mode,
+        Err(err) => {
+            eprintln!("Invalid rubric profile '{}': {err}", args.profile);
+            return ExitCode::from(2);
+        }
+    };
+
+    let extracted = match extract_lesson_assets(
+        &args.lesson_dir,
+        DEFAULT_MIN_IMAGE_WIDTH,
+        DEFAULT_MIN_IMAGE_HEIGHT,
+    ) {
+        Ok(v) => Some(v),
+        Err(err) => {
+            eprintln!("Asset auto-extraction failed: {err}");
+            if rubric_mode == RubricMode::Enforce && args.inventory.is_none() {
+                return ExitCode::from(2);
+            }
+            None
+        }
+    };
+
+    if let Some(ref ext) = extracted {
+        if rubric_mode == RubricMode::Enforce && args.inventory.is_none() {
+            if ext.mode == LessonAssetMode::Incomplete {
                 eprintln!(
-                    "Missing required asset inventory for Enforce profile '{}': {} (pass --inventory <path>)",
-                    rubric.name,
-                    default_inv_path.display()
+                    "Incomplete Enforce lesson '{}': both storyboard.json and visuals.toml are required (or pass --inventory <path>)",
+                    args.lesson_dir.display()
                 );
                 return ExitCode::from(2);
             }
+            if ext.mode != LessonAssetMode::LegacyExempt && !ext.layer2_errors.is_empty() {
+                eprintln!(
+                    "Layer-2 asset verification failed (fail-closed) for '{}':",
+                    args.lesson_dir.display()
+                );
+                for err in &ext.layer2_errors {
+                    eprintln!("  - {err}");
+                }
+                return ExitCode::from(2);
+            }
+        }
+        if args.inventory.is_none()
+            && args.expected_contract.is_none()
+            && args.delivered_contract.is_none()
+        {
+            if let Err(err) = write_extracted_artifacts(&args.lesson_dir, ext) {
+                eprintln!("Warning: could not write extracted build artifacts: {err}");
+            }
         }
     }
-    let inventory: AssetInventory =
-        match read_json_or_default(args.inventory.as_deref(), Some(default_inv_path)) {
+
+    let default_inv_path = build_dir.join("asset_inventory.json");
+    if args.inventory.is_none()
+        && !default_inv_path.is_file()
+        && rubric_mode == RubricMode::Enforce
+        && extracted
+            .as_ref()
+            .is_some_and(|e| e.mode != LessonAssetMode::LegacyExempt)
+    {
+        eprintln!(
+            "Missing required asset inventory for Enforce profile '{}': {} (pass --inventory <path>)",
+            args.profile,
+            default_inv_path.display()
+        );
+        return ExitCode::from(2);
+    }
+    let inventory: AssetInventory = if let Some(path) = args.inventory.as_deref() {
+        match read_json_or_default(Some(path), None) {
             Ok(v) => v,
             Err(err) => {
                 eprintln!("Invalid asset inventory: {err}");
                 return ExitCode::from(2);
             }
-        };
-    let expected_contract: AssetContract = match read_json_or_default(
-        args.expected_contract.as_deref(),
-        Some(build_dir.join("expected_contract.json")),
-    ) {
-        Ok(v) => v,
-        Err(err) => {
-            eprintln!("Invalid expected contract: {err}");
-            return ExitCode::from(2);
+        }
+    } else if let Some(ref ext) = extracted {
+        // CLONE_REASON: pass auto-extracted AssetInventory to QualityGateRequest
+        ext.inventory.clone()
+    } else {
+        match read_json_or_default(None, Some(default_inv_path)) {
+            Ok(v) => v,
+            Err(err) => {
+                eprintln!("Invalid asset inventory: {err}");
+                return ExitCode::from(2);
+            }
         }
     };
-    let delivered_contract: AssetContract = match read_json_or_default(
-        args.delivered_contract.as_deref(),
-        Some(build_dir.join("delivered_contract.json")),
-    ) {
-        Ok(v) => v,
-        Err(err) => {
-            eprintln!("Invalid delivered contract: {err}");
-            return ExitCode::from(2);
+    let expected_contract: AssetContract = if let Some(path) = args.expected_contract.as_deref() {
+        match read_json_or_default(Some(path), None) {
+            Ok(v) => v,
+            Err(err) => {
+                eprintln!("Invalid expected contract: {err}");
+                return ExitCode::from(2);
+            }
+        }
+    } else if let Some(ref ext) = extracted {
+        // CLONE_REASON: pass auto-extracted expected AssetContract to QualityGateRequest
+        ext.expected_contract.clone()
+    } else {
+        match read_json_or_default(None, Some(build_dir.join("expected_contract.json"))) {
+            Ok(v) => v,
+            Err(err) => {
+                eprintln!("Invalid expected contract: {err}");
+                return ExitCode::from(2);
+            }
+        }
+    };
+    let delivered_contract: AssetContract = if let Some(path) = args.delivered_contract.as_deref() {
+        match read_json_or_default(Some(path), None) {
+            Ok(v) => v,
+            Err(err) => {
+                eprintln!("Invalid delivered contract: {err}");
+                return ExitCode::from(2);
+            }
+        }
+    } else if let Some(ref ext) = extracted {
+        // CLONE_REASON: pass auto-extracted delivered AssetContract to QualityGateRequest
+        ext.delivered_contract.clone()
+    } else {
+        match read_json_or_default(None, Some(build_dir.join("delivered_contract.json"))) {
+            Ok(v) => v,
+            Err(err) => {
+                eprintln!("Invalid delivered contract: {err}");
+                return ExitCode::from(2);
+            }
         }
     };
 
@@ -405,12 +523,78 @@ pub async fn run_score_command(args: QualityScoreArgs) -> ExitCode {
     }
 }
 
+fn resolve_explicit_or_default_db(explicit: Option<&Path>) -> PathBuf {
+    if let Some(p) = explicit {
+        return p.to_path_buf();
+    }
+    if let Some(env_db) = std::env::var_os("IZUMI_DB_PATH").filter(|v| !v.is_empty()) {
+        return PathBuf::from(env_db);
+    }
+    if let Ok(cwd) = std::env::current_dir() {
+        for ancestor in cwd.ancestors() {
+            let ws = ancestor.join("workspace");
+            if ws.is_dir() && ancestor.join("Cargo.toml").is_file() {
+                return ws.join("opencut.db");
+            }
+        }
+    }
+    PathBuf::from("workspace/opencut.db")
+}
+
+fn check_promote_anchor_override_guard(
+    args: &PromoteAnchorArgs,
+    profile: &str,
+) -> Result<(), String> {
+    let db_path = resolve_explicit_or_default_db(args.db.as_deref());
+
+    if args.db.is_none() && !db_path.is_file() {
+        return Ok(());
+    }
+
+    let db = IzumiDb::open(&db_path)
+        .map_err(|e| format!("failed to open quality DB {}: {e}", db_path.display()))?;
+    let latest = if let Some(ref lid) = args.lesson_id {
+        let trimmed = lid.trim();
+        if trimmed.is_empty() {
+            return Err("--lesson-id must not be empty".to_string());
+        }
+        db.latest_quality_score_for_target("lesson", trimmed)
+    } else {
+        db.latest_quality_score_for_profile("lesson", profile)
+    }
+    .map_err(|e| format!("failed to query quality DB: {e}"))?;
+
+    if let Some(rec) = latest {
+        if let Some(reason) = rec
+            .override_reason
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+        {
+            let approved = args
+                .force_human_approved
+                .as_deref()
+                .map(str::trim)
+                .filter(|s| !s.is_empty());
+            if approved.is_none() {
+                return Err(format!(
+                    "promote-anchor blocked: latest run '{}' for '{}' ({}) used quality gate override ('{}'). Pass --force-human-approved \"<lý do>\" to confirm.",
+                    rec.id, rec.target_id, rec.profile, reason
+                ));
+            }
+        }
+    }
+
+    Ok(())
+}
+
 /// Validates and promotes a compressed anchor image into `<anchors_root>/<profile>/`.
 pub fn promote_anchor_impl(args: &PromoteAnchorArgs) -> Result<String, String> {
     let profile = args.profile.trim();
     if !is_valid_profile_name(profile) {
         return Err(format!("invalid rubric profile name: '{}'", args.profile));
     }
+    check_promote_anchor_override_guard(args, profile)?;
     if !args.image_path.is_file() {
         return Err(format!(
             "anchor image not found: {}",
@@ -569,6 +753,148 @@ pub fn run_promote_anchor_command(args: PromoteAnchorArgs) -> ExitCode {
     }
 }
 
+const HANDOVER_BEGIN_MARKER: &str = "<!-- BEGIN:HANDOVER-DB-SNAPSHOT -->";
+const HANDOVER_END_MARKER: &str = "<!-- END:HANDOVER-DB-SNAPSHOT -->";
+
+/// Renders a Quality DB handover snapshot (scores, overrides, technical debt) and merges it
+/// into `args.output` (preserving existing header/checklist outside the snapshot markers).
+pub fn handover_impl(args: &HandoverArgs) -> Result<String, String> {
+    let db_path = resolve_explicit_or_default_db(args.db.as_deref());
+    let db = IzumiDb::open(&db_path)
+        .map_err(|e| format!("failed to open quality DB {}: {e}", db_path.display()))?;
+    let latest_lessons = db
+        .list_latest_quality_scores_by_target("lesson", 100)
+        .map_err(|e| format!("failed to query quality_scores: {e}"))?;
+    let baseline = db
+        .quality_baseline("japanese_lesson_v1", "1.0", 5)
+        .map_err(|e| format!("failed to query quality_baseline: {e}"))?;
+
+    let mut snap = String::new();
+    snap.push_str(HANDOVER_BEGIN_MARKER);
+    snap.push('\n');
+    let _ = writeln!(snap, "## Snapshot Quality DB (`izumi gate handover`)\n");
+    let _ = writeln!(snap, "- **Nguồn DB:** `{}`", db_path.display());
+    if let Some(b) = baseline {
+        let _ = writeln!(
+            snap,
+            "- **Baseline (`{}` v{}):** median `{:.1}/100` (min `{}`, max `{}`, n={})",
+            b.profile, b.rubric_version, b.median_score, b.min_score, b.max_score, b.sample_count
+        );
+    } else {
+        let _ = writeln!(
+            snap,
+            "- **Baseline (`japanese_lesson_v1` v1.0):** chưa đủ mẫu đạt (`cold-start`)"
+        );
+    }
+
+    let _ = writeln!(snap, "\n### Bảng điểm bài học mới nhất\n");
+    if latest_lessons.is_empty() {
+        let _ = writeln!(snap, "_Chưa có bản ghi `quality_scores` nào trong DB._");
+    } else {
+        let _ = writeln!(
+            snap,
+            "| Bài học | Profile | Điểm | Verdict | Override | Run ID | Cập nhật |"
+        );
+        let _ = writeln!(snap, "|---|---|---:|---|---|---|---|");
+        for r in &latest_lessons {
+            let ovr = escape_md_cell(r.override_reason.as_deref().unwrap_or("-"));
+            let target_cell = escape_md_cell(&r.target_id);
+            let profile_cell = escape_md_cell(&r.profile);
+            let short_id: String = r.id.chars().take(8).collect();
+            let _ = writeln!(
+                snap,
+                "| `{}` | `{}` | {}/100 | {} | {} | `{}` | `{}` |",
+                target_cell, profile_cell, r.total_score, r.verdict, ovr, short_id, r.created_at
+            );
+        }
+    }
+
+    let debt_items: Vec<&izumi_db::QualityScoreRecord> = latest_lessons
+        .iter()
+        .filter(|r| !r.passed || r.override_reason.is_some())
+        .collect();
+    let _ = writeln!(snap, "\n### Override & Nợ kỹ thuật cần xử lý\n");
+    if debt_items.is_empty() {
+        let _ = writeln!(snap, "- Không có bài nào đang override hoặc FAIL/PENDING.");
+    } else {
+        for r in debt_items {
+            let reason = r
+                .override_reason
+                .as_deref()
+                .unwrap_or("Chưa đạt ngưỡng Quality Gate");
+            let _ = writeln!(
+                snap,
+                "- `{}` (`{}`, {}/100, `run_id={}`): {}",
+                r.target_id, r.verdict, r.total_score, r.id, reason
+            );
+        }
+    }
+    snap.push_str(HANDOVER_END_MARKER);
+    snap.push('\n');
+
+    let final_doc = if args.output.is_file() {
+        let existing = fs::read_to_string(&args.output)
+            .map_err(|e| format!("failed to read {}: {e}", args.output.display()))?;
+        if let Some(start) = existing.find(HANDOVER_BEGIN_MARKER) {
+            if let Some(end) = existing.find(HANDOVER_END_MARKER) {
+                if start < end {
+                    let after_end = end + HANDOVER_END_MARKER.len();
+                    let tail = existing[after_end..].trim_start_matches(['\r', '\n']);
+                    let head = existing[..start].trim_end();
+                    if tail.is_empty() {
+                        format!("{head}\n\n{snap}")
+                    } else {
+                        format!("{head}\n\n{snap}\n{tail}")
+                    }
+                } else {
+                    format!("{}\n\n{snap}", existing[..start].trim_end())
+                }
+            } else {
+                format!("{}\n\n{snap}", existing[..start].trim_end())
+            }
+        } else {
+            format!("{}\n\n{snap}", existing.trim_end())
+        }
+    } else {
+        snap
+    };
+
+    if args.dry_run {
+        return Ok(final_doc);
+    }
+
+    if let Some(parent) = args.output.parent().filter(|p| !p.as_os_str().is_empty()) {
+        fs::create_dir_all(parent)
+            .map_err(|e| format!("failed to create {}: {e}", parent.display()))?;
+    }
+    fs::write(&args.output, &final_doc)
+        .map_err(|e| format!("failed to write {}: {e}", args.output.display()))?;
+
+    Ok(format!(
+        "Exported Quality DB handover snapshot ({} lesson(s)) to {}",
+        latest_lessons.len(),
+        args.output.display()
+    ))
+}
+
+fn escape_md_cell(raw: &str) -> String {
+    raw.replace('|', "\\|").replace(['\r', '\n'], " ")
+}
+
+/// Runs `izumi gate handover`.
+pub fn run_handover_command(args: HandoverArgs) -> ExitCode {
+    match handover_impl(&args) {
+        Ok(msg) => {
+            println!("{msg}");
+            ExitCode::SUCCESS
+        }
+        Err(err) => {
+            eprintln!("handover failed: {err}");
+            ExitCode::from(1)
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -613,6 +939,9 @@ mod tests {
             anchors_root: anchors_root.clone(),
             max_kb: 150,
             yes: true,
+            db: None,
+            lesson_id: None,
+            force_human_approved: None,
         };
         assert!(promote_anchor_impl(&big_args).is_err());
 
@@ -623,6 +952,9 @@ mod tests {
             anchors_root: anchors_root.clone(),
             max_kb: 150,
             yes: false,
+            db: None,
+            lesson_id: None,
+            force_human_approved: None,
         };
         let dry_msg = promote_anchor_impl(&dry).expect("dry-run");
         assert!(dry_msg.contains("Dry-run"));
@@ -638,6 +970,9 @@ mod tests {
                 anchors_root: anchors_root.clone(),
                 max_kb: 150,
                 yes: true,
+                db: None,
+                lesson_id: None,
+                force_human_approved: None,
             };
             promote_anchor_impl(&args).expect("promote");
         }
@@ -656,6 +991,9 @@ mod tests {
             anchors_root,
             max_kb: 150,
             yes: true,
+            db: None,
+            lesson_id: None,
+            force_human_approved: None,
         };
         assert!(promote_anchor_impl(&fourth_args).is_err());
     }
@@ -720,6 +1058,9 @@ mod tests {
             anchors_root: anchors_root.clone(),
             max_kb: 0,
             yes: true,
+            db: None,
+            lesson_id: None,
+            force_human_approved: None,
         };
         assert!(promote_anchor_impl(&zero_kb).is_err());
 
@@ -730,6 +1071,9 @@ mod tests {
             anchors_root: anchors_root.clone(),
             max_kb: 150,
             yes: true,
+            db: None,
+            lesson_id: None,
+            force_human_approved: None,
         };
         promote_anchor_impl(&first).expect("first promote");
         let target = anchors_root.join("japanese_lesson_v1").join("a1.webp");
@@ -739,8 +1083,118 @@ mod tests {
             anchors_root,
             max_kb: 150,
             yes: true,
+            db: None,
+            lesson_id: None,
+            force_human_approved: None,
         };
         promote_anchor_impl(&self_promote).expect("self promote");
         assert_eq!(fs::metadata(&target).expect("stat").len(), 256);
+    }
+
+    #[test]
+    fn promote_anchor_blocks_overridden_run_without_force_human_approved() {
+        let tmp = TempDir::new("anchor_override_guard");
+        let db_path = tmp.path.join("quality.db");
+        let db = IzumiDb::open(&db_path).expect("open db");
+        db.record_quality_score(&izumi_db::QualityScoreInput {
+            id: "run-ovr-1".to_string(),
+            target_type: "lesson".to_string(),
+            target_id: "lesson-ovr".to_string(),
+            profile: "japanese_lesson_v1".to_string(),
+            rubric_version: "1.0".to_string(),
+            total_score: 74,
+            passed: false,
+            verdict: "FAIL".to_string(),
+            asset_counts_json: "{}".to_string(),
+            pillars_json: "[]".to_string(),
+            critic_notes_json: "[]".to_string(),
+        })
+        .expect("insert");
+        db.set_quality_override("run-ovr-1", "urgent demo")
+            .expect("override");
+
+        let anchors_root = tmp.path.join("anchors");
+        let src = tmp.path.join("a1.webp");
+        fs::write(&src, vec![9u8; 512]).expect("write a1");
+
+        let blocked = PromoteAnchorArgs {
+            image_path: src.clone(),
+            profile: "japanese_lesson_v1".to_string(),
+            anchors_root: anchors_root.clone(),
+            max_kb: 150,
+            yes: true,
+            db: Some(db_path.clone()),
+            lesson_id: Some("lesson-ovr".to_string()),
+            force_human_approved: None,
+        };
+        assert!(promote_anchor_impl(&blocked).is_err());
+
+        let allowed = PromoteAnchorArgs {
+            image_path: src,
+            profile: "japanese_lesson_v1".to_string(),
+            anchors_root,
+            max_kb: 150,
+            yes: true,
+            db: Some(db_path),
+            lesson_id: Some("lesson-ovr".to_string()),
+            force_human_approved: Some("Thầy duyệt mẫu".to_string()),
+        };
+        promote_anchor_impl(&allowed).expect("force human approved");
+    }
+
+    #[test]
+    fn handover_exports_scores_and_overrides_idempotently() {
+        let tmp = TempDir::new("handover_snapshot");
+        let db_path = tmp.path.join("quality.db");
+        let out_path = tmp.path.join("CUTOVER-CH8.md");
+        fs::write(&out_path, "# Cutover Header\n\nExisting table.\n").expect("write header");
+
+        let db = IzumiDb::open(&db_path).expect("open db");
+        db.record_quality_score(&izumi_db::QualityScoreInput {
+            id: "run-pass-1".to_string(),
+            target_type: "lesson".to_string(),
+            target_id: "try-n2-1-8".to_string(),
+            profile: "japanese_lesson_v1".to_string(),
+            rubric_version: "1.0".to_string(),
+            total_score: 82,
+            passed: true,
+            verdict: "PASS".to_string(),
+            asset_counts_json: "{}".to_string(),
+            pillars_json: "[]".to_string(),
+            critic_notes_json: "[]".to_string(),
+        })
+        .expect("insert pass");
+        db.record_quality_score(&izumi_db::QualityScoreInput {
+            id: "run-ovr-2".to_string(),
+            target_type: "lesson".to_string(),
+            target_id: "try-n2-9-15".to_string(),
+            profile: "japanese_lesson_v1".to_string(),
+            rubric_version: "1.0".to_string(),
+            total_score: 76,
+            passed: false,
+            verdict: "FAIL".to_string(),
+            asset_counts_json: "{}".to_string(),
+            pillars_json: "[]".to_string(),
+            critic_notes_json: "[]".to_string(),
+        })
+        .expect("insert fail");
+        db.set_quality_override("run-ovr-2", "manual pilot")
+            .expect("override");
+
+        let args = HandoverArgs {
+            db: Some(db_path),
+            output: out_path.clone(),
+            dry_run: false,
+        };
+        handover_impl(&args).expect("handover 1");
+        handover_impl(&args).expect("handover 2");
+
+        let content = fs::read_to_string(&out_path).expect("read handover");
+        assert!(content.contains("# Cutover Header"));
+        assert!(content.contains("try-n2-1-8"));
+        assert!(content.contains("82/100"));
+        assert!(content.contains("try-n2-9-15"));
+        assert!(content.contains("manual pilot"));
+        assert_eq!(content.matches(HANDOVER_BEGIN_MARKER).count(), 1);
     }
 }

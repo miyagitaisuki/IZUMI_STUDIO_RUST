@@ -111,6 +111,10 @@ pub struct BuildArgs {
     #[arg(long)]
     pub override_preview_gate: Option<String>,
 
+    /// Reason to bypass the offline DB Quality Gate when running `--stage all` (stored on latest `run_id`)
+    #[arg(long)]
+    pub override_quality_gate: Option<String>,
+
     /// Path to `apps/opencut` repo root (auto-detected from lesson_dir if omitted)
     #[arg(long)]
     pub repo_dir: Option<PathBuf>,
@@ -123,8 +127,8 @@ pub struct BuildArgs {
     #[arg(long, default_value = "auto")]
     pub visuals: String,
 
-    #[arg(long, default_value = "workspace/opencut.db")]
-    pub db: PathBuf,
+    #[arg(long)]
+    pub db: Option<PathBuf>,
 
     #[arg(long, default_value = "http://127.0.0.1:8700")]
     pub hub_url: String,
@@ -230,6 +234,7 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                 list_steps,
                 from_step,
                 override_preview_gate,
+                override_quality_gate,
                 repo_dir,
                 bundle_only,
                 visuals,
@@ -332,13 +337,25 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                     }
                 }
 
-                let conn = match IzumiDb::open(&db) {
+                let db_path = resolve_pipeline_db_path(db.as_deref(), &abs_lesson);
+                let conn = match IzumiDb::open(&db_path) {
                     Ok(c) => Arc::new(c),
                     Err(err) => {
                         eprintln!("Failed to open DB: {err}");
                         return ExitCode::from(1);
                     }
                 };
+
+                if !dry_run && parsed_stage == BuildStage::Full {
+                    if let Err(err) = verify_offline_quality_gate(
+                        &abs_lesson,
+                        &conn,
+                        override_quality_gate.as_deref(),
+                    ) {
+                        eprintln!("Quality gate blocked --stage all: {err}");
+                        return ExitCode::from(2);
+                    }
+                }
 
                 match run_plan_with_db(
                     &plan,
@@ -371,13 +388,15 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                     }
                 }
             } else {
-                let conn = match IzumiDb::open(&db) {
+                let db_path = resolve_pipeline_db_path(db.as_deref(), &lesson_dir);
+                let conn = match IzumiDb::open(&db_path) {
                     Ok(c) => Arc::new(c),
                     Err(err) => {
                         eprintln!("Failed to open DB: {err}");
                         return ExitCode::from(1);
                     }
                 };
+
                 let cfg = PipelineConfig {
                     hub_url,
                     ..PipelineConfig::default()
@@ -730,6 +749,104 @@ async fn run_assets2b(args: Assets2bArgs) -> ExitCode {
 }
 
 /// Bỏ tiền tố verbatim `\\?\` trên Windows để Python/Node chuẩn hóa được `..` (tránh WinError 123).
+fn verify_offline_quality_gate(
+    lesson_dir: &Path,
+    db: &IzumiDb,
+    override_reason: Option<&str>,
+) -> Result<(), String> {
+    use izumi_gate::asset_extract::{detect_lesson_asset_mode, LessonAssetMode};
+
+    if detect_lesson_asset_mode(lesson_dir) == LessonAssetMode::LegacyExempt {
+        return Ok(());
+    }
+
+    let lesson_id = lesson_dir
+        .file_name()
+        .and_then(|s| s.to_str())
+        .unwrap_or("lesson");
+    let clean_override = override_reason.map(str::trim).filter(|r| !r.is_empty());
+
+    match db
+        .latest_quality_score_for_target("lesson", lesson_id)
+        .map_err(|e| format!("DB lookup failed: {e}"))?
+    {
+        Some(latest) => {
+            if latest.passed
+                || latest.verdict == "PASS"
+                || latest
+                    .override_reason
+                    .as_deref()
+                    .is_some_and(|s| !s.trim().is_empty())
+            {
+                return Ok(());
+            }
+            if let Some(reason) = clean_override {
+                db.set_quality_override(&latest.id, reason)
+                    .map_err(|e| format!("failed to persist quality override: {e}"))?;
+                return Ok(());
+            }
+            Err(format!(
+                "latest run_id='{}' for '{}' has verdict={} (score={}/100); run 'izumi gate score' or pass --override-quality-gate \"<reason>\"",
+                latest.id, lesson_id, latest.verdict, latest.total_score
+            ))
+        }
+        None => {
+            if let Some(reason) = clean_override {
+                let ts = std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map(|d| d.as_nanos())
+                    .unwrap_or(0);
+                let run_id = format!("override-{}-{ts}", std::process::id());
+                let input = izumi_db::QualityScoreInput {
+                    // CLONE_REASON: populate id for audit insert and override update
+                    id: run_id.clone(),
+                    target_type: "lesson".to_string(),
+                    target_id: lesson_id.to_string(),
+                    profile: "japanese_lesson_v1".to_string(),
+                    rubric_version: "1.0".to_string(),
+                    total_score: 0,
+                    passed: false,
+                    verdict: "PENDING_HUMAN_REVIEW".to_string(),
+                    asset_counts_json: "{}".to_string(),
+                    pillars_json: "[]".to_string(),
+                    critic_notes_json: "[\"override without prior quality score\"]".to_string(),
+                };
+                db.record_quality_score(&input)
+                    .map_err(|e| format!("failed to record override audit row: {e}"))?;
+                db.set_quality_override(&run_id, reason)
+                    .map_err(|e| format!("failed to persist quality override: {e}"))?;
+                return Ok(());
+            }
+            Err(format!(
+                "no quality score found in DB for '{lesson_id}'; run 'izumi gate score {}' first or pass --override-quality-gate \"<reason>\"",
+                lesson_dir.display()
+            ))
+        }
+    }
+}
+
+fn resolve_pipeline_db_path(explicit: Option<&Path>, lesson_dir: &Path) -> PathBuf {
+    if let Some(p) = explicit {
+        return p.to_path_buf();
+    }
+    if let Some(env_db) = std::env::var_os("IZUMI_DB_PATH").filter(|v| !v.is_empty()) {
+        return PathBuf::from(env_db);
+    }
+    let mut bases = vec![lesson_dir.to_path_buf()];
+    if let Ok(cwd) = std::env::current_dir() {
+        bases.push(cwd);
+    }
+    for base in bases {
+        for ancestor in base.ancestors() {
+            let ws = ancestor.join("workspace");
+            if ws.is_dir() && ancestor.join("Cargo.toml").is_file() {
+                return ws.join("opencut.db");
+            }
+        }
+    }
+    PathBuf::from("workspace/opencut.db")
+}
+
 fn strip_win_verbatim(path: PathBuf) -> PathBuf {
     let Some(s) = path.to_str() else {
         return path;
@@ -778,5 +895,56 @@ mod tests {
         let repo = PathBuf::from("izumi-studio").join("apps").join("opencut");
         let p = repo.join("lessons").join("try-n2-96-99");
         assert_eq!(infer_opencut_repo_dir(&p), repo);
+    }
+
+    #[test]
+    fn offline_quality_gate_blocks_fail_and_scopes_override_to_run_id() {
+        let db = IzumiDb::open_in_memory().expect("open db");
+        let tmp = std::env::temp_dir().join(format!("izumi_step4_qg_{}", std::process::id()));
+        let lesson = tmp.join("demo-lesson");
+        let _ = std::fs::remove_dir_all(&tmp);
+        std::fs::create_dir_all(&lesson).expect("mkdir lesson");
+        std::fs::write(lesson.join("storyboard.json"), "{}").expect("sb");
+        std::fs::write(
+            lesson.join("visuals.toml"),
+            "schema = \"izumi.visuals.toml/1\"\n",
+        )
+        .expect("toml");
+
+        // Missing score blocks without override.
+        assert!(verify_offline_quality_gate(&lesson, &db, None).is_err());
+
+        // Failed run blocks without override.
+        let fail_row = izumi_db::QualityScoreInput {
+            id: "run-fail-1".to_string(),
+            target_type: "lesson".to_string(),
+            target_id: "demo-lesson".to_string(),
+            profile: "japanese_lesson_v1".to_string(),
+            rubric_version: "1.0".to_string(),
+            total_score: 70,
+            passed: false,
+            verdict: "FAIL".to_string(),
+            asset_counts_json: "{}".to_string(),
+            pillars_json: "[]".to_string(),
+            critic_notes_json: "[]".to_string(),
+        };
+        db.record_quality_score(&fail_row).expect("insert fail");
+        assert!(verify_offline_quality_gate(&lesson, &db, None).is_err());
+
+        // Override allows and persists on run-fail-1.
+        verify_offline_quality_gate(&lesson, &db, Some("human checked")).expect("override pass");
+        let latest = db
+            .latest_quality_score_for_target("lesson", "demo-lesson")
+            .expect("lookup")
+            .expect("row");
+        assert_eq!(latest.override_reason.as_deref(), Some("human checked"));
+
+        // A newer failed run_id is blocked again (not permanently unlocked by lesson_id).
+        let mut fail_row_2 = fail_row;
+        fail_row_2.id = "run-fail-2".to_string();
+        db.record_quality_score(&fail_row_2).expect("insert fail 2");
+        assert!(verify_offline_quality_gate(&lesson, &db, None).is_err());
+
+        let _ = std::fs::remove_dir_all(&tmp);
     }
 }
