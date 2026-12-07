@@ -18,6 +18,18 @@ const IMAGE_GENERATE_PATH: &str = "/image/generate";
 const AUDIO_SFX_PATH: &str = "/audio/sfx";
 const SYSTEM_UNLOAD_PATH: &str = "/system/unload";
 const JOB_PATH_PREFIX: &str = "/jobs/";
+const HEALTH_PATH: &str = "/health";
+
+/// Phản hồi của `GET /health` từ IMEJI v2.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ImejiHealth {
+    pub status: String,
+    pub version: String,
+    #[serde(default)]
+    pub profile: Option<String>,
+    #[serde(default)]
+    pub capabilities: Vec<String>,
+}
 
 /// Đúng `ImageGenerateRequest` ở server. Trường `None` không gửi đi (server dùng mặc định của nó).
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -221,6 +233,11 @@ impl ImejiV2Client {
             })?;
         let timeout = Duration::from_secs_f64(req.wait_timeout_sec + 15.0);
         self.post_json(AUDIO_SFX_PATH, req, timeout).await
+    }
+
+    /// GET `/health`, có thử lại lỗi tạm thời.
+    pub async fn health(&self) -> Result<ImejiHealth, ClientError> {
+        self.get_json(HEALTH_PATH, Duration::from_secs(5)).await
     }
 
     /// GET `/jobs/{id}`, có thử lại lỗi tạm thời.

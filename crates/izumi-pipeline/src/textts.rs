@@ -1,7 +1,7 @@
 //! Client có kiểu cho `services/textts` (Chặng 3 · Mục 3.1).
 //!
 //! Hình dạng dữ liệu theo `services/textts/server.py`:
-//! - `GET /api/v1/health` → `{status, default_engine, aivis_connected, aivis_url, cache_dir, version}`
+//! - `GET /api/v1/health` → `{status, default_engine, aivis_connected, ..., version, capabilities}`
 //! - `GET /api/v1/speakers` → `{ok, engine, speakers: [{value, label}]}` (chỉ giọng "ノーマル")
 //! - `POST /api/v1/assemble` → `AssembleRequest` / `{ok, filename, folder, duration_s, files, marks}`
 //! - `POST /api/v1/check-audio` → `CheckAudioRequest` / `{ok, checked, suspicious, results}`
@@ -34,6 +34,8 @@ pub struct TexttsHealth {
     pub aivis_connected: bool,
     pub aivis_url: String,
     pub version: String,
+    #[serde(default)]
+    pub capabilities: Vec<String>,
 }
 
 /// Một giọng đọc: `value` là mã style của AivisSpeech, `label` là tên hiển thị.
