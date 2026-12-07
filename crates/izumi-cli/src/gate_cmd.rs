@@ -5,6 +5,11 @@ use std::process::ExitCode;
 use clap::Subcommand;
 use izumi_gate::report::{GateReport, Severity};
 
+use crate::quality_cmd::{
+    run_profiles_command, run_promote_anchor_command, run_score_command, PromoteAnchorArgs,
+    QualityScoreArgs,
+};
+
 #[derive(Debug, Subcommand)]
 pub enum GateCommands {
     /// Run Gate 2 (Director schema, cue coverage, short ordering, creative lane)
@@ -65,6 +70,20 @@ pub enum GateCommands {
         #[arg(long)]
         presets_file: Option<PathBuf>,
     },
+    /// List available Quality Engine TOML rubric profiles
+    Profiles {
+        /// Optional on-disk rubrics directory overriding embedded defaults
+        #[arg(long)]
+        rubrics_dir: Option<PathBuf>,
+
+        /// Output JSON summary to stdout
+        #[arg(long)]
+        json: bool,
+    },
+    /// Run Izumi Quality Engine hidden gate (Tier-1 + Tier-2 Blind Critic + telemetry DB)
+    Score(QualityScoreArgs),
+    /// Promote a compressed anchor image (<= 150 KiB) into a rubric profile
+    PromoteAnchor(PromoteAnchorArgs),
 }
 
 /// Định dạng vị trí vi phạm: `file:dòng:cột`, chỉ `file`, hoặc `-`.
@@ -108,7 +127,7 @@ fn print_gate_report(report: &GateReport, as_json: bool) -> ExitCode {
     ExitCode::from(if report.passed { 0 } else { 1 })
 }
 
-pub fn run_gate_command(cmd: GateCommands) -> ExitCode {
+pub async fn run_gate_command(cmd: GateCommands) -> ExitCode {
     match cmd {
         GateCommands::Director {
             lesson_dir,
@@ -180,6 +199,11 @@ pub fn run_gate_command(cmd: GateCommands) -> ExitCode {
             let report = izumi_gate::run_all_gates(&lesson_dir, strict, presets_file.as_deref());
             print_gate_report(&report, json)
         }
+        GateCommands::Profiles { rubrics_dir, json } => {
+            run_profiles_command(rubrics_dir.as_deref(), json)
+        }
+        GateCommands::Score(args) => run_score_command(args).await,
+        GateCommands::PromoteAnchor(args) => run_promote_anchor_command(args),
     }
 }
 
