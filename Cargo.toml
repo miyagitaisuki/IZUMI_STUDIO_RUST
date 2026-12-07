@@ -56,3 +56,8 @@ walkdir = "2"
 opencut-media = { path = "apps/opencut/crates/media", version = "0.1.0" }
 opencut-project = { path = "apps/opencut/crates/project", version = "0.1.0" }
 opencut-render = { path = "apps/opencut/crates/render", version = "0.1.0" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
