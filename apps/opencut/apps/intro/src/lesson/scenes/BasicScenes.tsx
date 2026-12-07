@@ -840,6 +840,14 @@ export const Practice: React.FC<P<PracticeScene>> = ({ scene, duration }) => {
   const ring = interpolate(sec, [countFrom, reveal], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const R = 46;
   const L = 2 * Math.PI * R;
+  const { fontSize: qFontSize } = fitText({
+    text: scene.question,
+    withinWidth: 1180,
+    fontFamily: FONT,
+    fontWeight: 800,
+    maxFontSize: 58,
+    minFontSize: 34,
+  });
   return (
     <SceneFrame duration={duration} title={scene.title}>
       <div
@@ -858,8 +866,8 @@ export const Practice: React.FC<P<PracticeScene>> = ({ scene, duration }) => {
           padding: "28px 34px",
         }}
       >
-        <Pop at={FIRST} from="up">
-          <Jp text={scene.question} auditRole="text" auditId="practice-question" style={{ fontSize: 58, fontWeight: 800, color: C.navy, textWrap: "balance" }} />
+        <Pop at={FIRST} from="up" style={{ textAlign: "center" }}>
+          <Jp text={scene.question} auditRole="text" auditId="practice-question" style={{ fontSize: qFontSize, fontWeight: 800, color: C.navy }} />
         </Pop>
         <div style={{ display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
           {scene.options.map((o, i) => {

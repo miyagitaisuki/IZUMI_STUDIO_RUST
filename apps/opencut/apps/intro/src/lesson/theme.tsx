@@ -94,7 +94,28 @@ function renderRuby(text: string, keyPrefix: string, rtScale: number): ReactNode
       parts.push(ruby);
     }
   }
-  if (last < text.length) parts.push(text.slice(last));
+  if (last < text.length) {
+    const tail = text.slice(last);
+    const orphanMatch = /^(.*?)([一-鿿々ぁ-ん]{1,2}[ぁ-ん]{2,4}[。、．，！？!?」』）)…]*)$/.exec(tail);
+    if (orphanMatch && tail.length > 6 && orphanMatch[1]) {
+      parts.push(orphanMatch[1]);
+      parts.push(
+        <span key={`${keyPrefix}-tail-nb`} style={{ whiteSpace: "nowrap" }}>
+          {orphanMatch[2]}
+        </span>,
+      );
+    } else if (last > 0 && /^[ぁ-ん]{1,4}[。、．，！？!?」』）)…]*$/.test(tail)) {
+      const prev = parts.pop();
+      parts.push(
+        <span key={`${keyPrefix}-tail-nb`} style={{ whiteSpace: "nowrap" }}>
+          {prev}
+          {tail}
+        </span>,
+      );
+    } else {
+      parts.push(tail);
+    }
+  }
   return parts;
 }
 
@@ -132,6 +153,7 @@ export const Jp: React.FC<{
   if (last < text.length) nodes.push(...renderRuby(text.slice(last), `t${last}`, rtScale));
   const mergedStyle: CSSProperties = {
     fontFamily: FONT,
+    lineBreak: "strict",
     ...(hasFuri ? { lineHeight: 1.62 } : {}),
     ...style,
   };
@@ -244,7 +266,7 @@ export const SceneFrame: React.FC<{
   const seconds = frame / fps;
   const enter = spring({ frame, fps, config: { damping: 18, stiffness: 110 } });
   const out = interpolate(seconds, [duration - 0.3, duration], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const headingH = title ? (isShort ? 72 : 82) : 0;
+  const headingH = title ? (isShort ? 108 : 134) : 0;
   const body = (
     <div style={{ display: "flex", flexDirection: "column", justifyContent: isShort ? "flex-start" : "center", alignItems: "center", width: "100%", height: "100%" }}>
       {children}
@@ -270,7 +292,7 @@ export const SceneFrame: React.FC<{
       >
         {title ? (
           <div style={{ paddingLeft: isShort ? 0 : 230 }}>
-            <Heading text={title} compact={isShort} width={zone.width - (isShort ? 40 : 270)} />
+            <Heading text={title} compact={isShort} width={zone.width - (isShort ? 70 : 320)} />
           </div>
         ) : null}
         {disableFit ? (
@@ -293,12 +315,27 @@ const Heading: React.FC<{ text: string; width: number; compact?: boolean }> = ({
     fontFamily: SERIF,
     fontWeight: 700,
     maxFontSize: compact ? 42 : 52,
-    minFontSize: compact ? 28 : 34,
+    minFontSize: compact ? 24 : 30,
   });
   return (
-  <div data-audit-role="text" data-audit-id="scene-heading" style={{ display: "flex", alignItems: "center", gap: compact ? 14 : 18 }}>
+  <div
+    data-audit-role="text"
+    data-audit-id="scene-heading"
+    style={{
+      display: "inline-flex",
+      alignItems: "center",
+      gap: compact ? 14 : 18,
+      background: "rgba(255, 255, 255, 0.92)",
+      padding: compact ? "8px 18px" : "10px 24px",
+      borderRadius: 18,
+      border: "2px solid rgba(191, 219, 254, 0.9)",
+      boxShadow: SHADOW,
+      width: "fit-content",
+      maxWidth: "100%",
+    }}
+  >
     <div style={{ width: compact ? 10 : 12, height: compact ? 42 : 52, borderRadius: 6, background: `linear-gradient(${C.rose}, ${C.pink})`, flexShrink: 0 }} />
-    <Jp text={text} style={{ fontFamily: SERIF, fontSize, fontWeight: 700, color: C.navy }} />
+    <Jp text={text} style={{ fontFamily: SERIF, fontSize, fontWeight: 700, color: C.navy, whiteSpace: "nowrap" }} />
   </div>
   );
 };
