@@ -48,6 +48,7 @@ CopyTo "$root\docs\KICH-BAN-Y-TUONG-VIDEO.md" "$pack\02_MAU-DIRECTOR\_CHI-DIRECT
 CopyTo "$oc\scripts\vislib\CATALOG.md" $q
 CopyTo "$oc\scripts\vislib\presets.py" $q
 CopyTo "$root\docs\VISUALS-TOML-MAU.md" $q
+CopyTo "$root\docs\IZUMI_QUALITY_ENGINE_DESIGN.md" $q
 Write-AssetsMd "$q\assets.md"
 # blender-presets.md sinh từ packages/izumi_blender/presets/presets.json (lệch thì --check dừng)
 python "$root\tools\gen_blender_presets_md.py" --out "$q\blender-presets.md"

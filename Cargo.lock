@@ -1550,6 +1550,7 @@ version = "0.1.0"
 dependencies = [
  "chrono",
  "clap",
+ "hex",
  "izumi-db",
  "izumi-gate",
  "izumi-hub",
@@ -1561,6 +1562,7 @@ dependencies = [
  "reqwest",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "tokio",
  "tracing-subscriber",
 ]

@@ -58,6 +58,11 @@ jobs:
             exit 1
           fi
 
+      - name: Chặn sửa lén rubric/golden chung PR tính năng (Quality Engine)
+        env:
+          BASE: ${{ github.base_ref }}
+        run: python3 .github/scripts/check_rubric_guard.py --base "$BASE"
+
       - uses: actions/setup-python@v5
         if: needs.changes.outputs.sync_rules == 'true'
         with:

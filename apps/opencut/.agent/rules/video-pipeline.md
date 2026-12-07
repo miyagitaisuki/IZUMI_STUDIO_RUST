@@ -110,3 +110,10 @@ Thử nghiệm làm trong `workspace/style_clones/`, không làm trong `apps/int
 - **Claude Code:** director gọi subagent `video-coder` (hook chặn file ý tưởng). Chi tiết: skill `soan-bai-video` (`references/tach-vai-video.md`).
 - **Antigravity và agent khác:** coder làm trong **một hội thoại mới**, chỉ nhận đường dẫn bài. Không có hook chặn,
   nên coder tự tuân thủ danh sách cấm đọc ở trên. Hội thoại đã làm director thì không làm coder cho bài đó.
+
+## Quality Engine & lệnh `izumi gate` (Q1–Q3)
+
+Chi tiết kiến trúc và tham số đầy đủ xem tại `docs/IZUMI_QUALITY_ENGINE_DESIGN.md` (gói Drive: `01_QUY-TAC/IZUMI_QUALITY_ENGINE_DESIGN.md`):
+- `izumi gate profiles [--rubrics-dir <dir>] [--json]` — liệt kê rubric profile (`japanese_lesson_v1`, `code_review_v1`, `personal_memory_pet`, `experimental`).
+- `izumi gate score <lesson_dir> [--profile <name>] [--json]` — chấm điểm Tier-1 (media budget + asset contract) & Tier-2 Blind Critic, ghi `quality_scores` ledger.
+- `izumi gate promote-anchor <image_path> --profile <name> [--yes]` — đưa ảnh tham chiếu (`<= 150 KiB`, tối đa 3 ảnh/profile) vào `crates/izumi-gate/rubrics/anchors/` (dry-run nếu thiếu `--yes`).

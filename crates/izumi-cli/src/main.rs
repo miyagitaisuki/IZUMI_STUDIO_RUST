@@ -2,6 +2,7 @@ mod doctor;
 mod gate_cmd;
 mod hub_cmd;
 mod parity_cmd;
+mod quality_cmd;
 mod scene_cmd;
 mod step3_cmd;
 mod step4_cmd;
@@ -138,7 +139,7 @@ async fn main() -> ExitCode {
             ExitCode::from(doctor::exit_code_for(&report.overall))
         }
         Commands::Hub { command } => hub_cmd::run_hub_command(command).await,
-        Commands::Gate { command } => gate_cmd::run_gate_command(command),
+        Commands::Gate { command } => gate_cmd::run_gate_command(command).await,
         Commands::Parity { command } => parity_cmd::run_parity_command(command),
         Commands::Db { command } => step3_cmd::run_db_command(command),
         Commands::Media { command } => step3_cmd::run_media_command(command).await,
