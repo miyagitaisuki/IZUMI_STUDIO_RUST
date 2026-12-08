@@ -53,12 +53,12 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
-### 2026-12-08: Thêm `lesson.ts audit-preview`
+### 2026-12-08: Thêm `lesson.ts audit-preview` (`3c7bd2a`)
 
 - Chạy DOM audit rồi preview trên cùng một Chromium; `-o` là thư mục preview, `--out` là `layout_report.json`. Giữ nguyên `check --audit-mode` và `preview`.
 - Kiểm chứng: chạy thật trên `try-n2-1-8`, 24 khung trong 83 s.
 
-### 2026-12-08: Intro/outro không còn giật vòng lặp 4 s
+### 2026-12-08: Intro/outro không còn giật vòng lặp 4 s (`dfe11b6`)
 
 - `apps/intro/src/Intro.tsx`: bỏ `<Loop>` 4 s; video nền phát `playbackRate={0.5}` kèm phóng nhẹ 4%. Clip 5 s phủ được cảnh dài tối đa khoảng 10 s, dài hơn thì giữ khung cuối.
 - Kiểm chứng: `bun test` 84 pass, 1 fail (`pv.test.ts` thiếu file trong `public`, lỗi có sẵn khi không có thay đổi này); preview `try-n2-1-8` chạy xong.
