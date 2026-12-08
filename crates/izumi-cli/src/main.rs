@@ -1,3 +1,4 @@
+mod canary_cmd;
 mod doctor;
 mod gate_cmd;
 mod hub_cmd;

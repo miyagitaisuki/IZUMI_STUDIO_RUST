@@ -1,5 +1,6 @@
 pub mod assets2b;
 pub mod blender;
+pub mod canary;
 pub mod clients;
 pub mod imeji;
 pub mod layout_report;
