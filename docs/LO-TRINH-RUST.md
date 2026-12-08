@@ -290,6 +290,7 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 | — | Pha 3.5 Adaptive & Settled-Frame Critic Sampling (PR draft) | Đang làm (Draft PR) | `7f319d8` | `preview-sampling.ts` + manifest v1 + Gemini File API fallback + gate preview jpg/webp; PR 1 không đụng rubric, bump `japanese_lesson_v1` 1.1 để PR 2. Chưa merge; local còn tồn đọng FFmpeg 8.1.3 404 và ca parity `19_tsc_valid`. |
 | 8 | Bước 1/4 trước khi cắt Python: vá cổng preview (layout report, manifest, vân tay đầu vào), gắn điểm chất lượng với đầu vào, khóa `is_micro_lesson`, `lesson.ts audit-preview` | Đang làm (Draft PR) | `dfe11b6`, `3c7bd2a` | `audit-preview` chưa nối `plan.rs` (Bước 3). Còn Bước 2–4. |
 | 8 | Bước 2/4: media native (brand, mix, âm thanh, QC video), brand tĩnh | Đang làm | `3b65324` | Còn `assets2b`, chuyển script phụ; xóa script Python dồn sang bước 3. |
+| 8 | Bước 2 phần 2: assets2b + script phụ | Xong trên nhánh `feat/ch8-assets2b-callers` | `6994ac5` | 2026-12-08 |
 | 6–8 | | Chưa bắt đầu | | |
 
 **Ghi chú Chặng 5 (cập nhật):** toàn bộ code Chặng 5 (5.1–5.6) đã vào `main`. Bốn dịch vụ thật trên máy Windows RTX 5060 Ti đã qua smoke-test: AivisSpeech (4 giọng), `textts`, `imeji_v2` (CUDA 12), Blender 4.5.17 LTS (EEVEE Next/OptiX). Phần nghiệm thu end-to-end trên máy thật (5.2/5.5 `native-render`, 1.6 shadow, 2.2/2.5 FFmpeg, 4.6 năm bài `visuals.toml`) gom vào đợt Tổng duyệt giữa kỳ trước Chặng 6.
@@ -539,3 +540,12 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
   1. `assets2b`: tự bật IMEJI và `resolve_visuals_assets`.
   2. Chuyển script phụ sang `izumi media`.
   3. Bước 3: xóa 4 script Python cùng lúc cắt `4_build.py` (thầy đã duyệt 2026-12-08).
+
+## Báo cáo tiến độ — 2026-12-08 — Claude Code (Chặng 8 · bước 2 phần 2)
+
+- **Chặng/mục:** Chặng 8, bước 2: assets2b và script phụ.
+- **Đã xong:** tự bật IMEJI; `resolve_visuals`; bước `imeji assets` native (không xin GPU lease kép); script phụ và catalog gọi `izumi`.
+- **Kiểm chứng:** `cargo fmt/clippy/test/doc` cho mọi crate `izumi-*` đạt; guardrails 0 lỗi, 36 cảnh báo; `check_rust_arch.py` đạt; test hub 107 ca đạt; `izumi contracts` 0 lệch; `izumi_bin.py media mix` + `qc-video` trên clip thử PASSED.
+- **Chưa xong/lệch:** chưa chạy với IMEJI thật; `test_post_rejected_without_token_over_http` chập chờn (WinError 10053); `lesson_qc.py` còn các lệnh `pron/engine/layout/report` chưa port (`opencut_ptc.py`, `mcp.rs`, `publish_*` còn dùng) nên bước 3 chưa xóa được file này.
+- **Bước tiếp theo:** ⚠️ quyết định port `lesson_qc report/engine/pron/layout` trong bước 3 hay giữ Python; sau đó cắt `opencut_ptc.py`/`4_build.py`.
+
