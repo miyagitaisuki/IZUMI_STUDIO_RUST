@@ -11,6 +11,7 @@ use crate::layout_report::LayoutReport;
 use crate::lease_guard::{acquire_gpu_or_fallback, LeaseError};
 use crate::plan::{filter_existing_mix_args, BuildPlan, PlanError};
 use crate::preview_manifest::PreviewManifest;
+use crate::preview_stamp::{InputDigest, STAMP_PATH};
 use crate::runner::{run_step, RunnerError, StepRunResult};
 use crate::schema::{SceneBundle, SchemaError};
 
@@ -71,9 +72,15 @@ fn is_preview_image_ext(path: &Path) -> bool {
         })
 }
 
-/// Verify `<lesson_dir>/_preview/` has at least one non-empty preview image
-/// (`.png`/`.jpg`/`.jpeg`/`.webp`) and `layout_report.json` (if present) reports
-/// zero errors (Chặng 1 · Mục 1.5, không dùng Ollama theo Q5).
+/// Cổng preview (Chặng 1 · Mục 1.5, không dùng Ollama theo Q5), fail-closed.
+///
+/// Đòi đủ: ảnh preview không rỗng trong `_preview/`, `layout_report.json` 0 lỗi,
+/// `_preview/manifest.json` khớp file thật, và dấu băm đầu vào ([`InputDigest`])
+/// trùng với đầu vào hiện tại. `override_reason` khác rỗng thì bỏ qua cổng.
+///
+/// # Errors
+/// [`PipelineError::PreviewGateFailed`] khi thiếu hoặc lệch một điều kiện trên,
+/// [`PipelineError::Io`] khi không đọc được file.
 pub fn verify_preview_gate(
     lesson_dir: &Path,
     override_reason: Option<&str>,
@@ -120,36 +127,44 @@ pub fn verify_preview_gate(
     }
 
     let layout_path = lesson_dir.join("layout_report.json");
-    if layout_path.is_file() {
-        let raw = fs::read_to_string(&layout_path)?;
-        match dom_audit_error_count(&raw) {
-            Ok(0) => {}
-            Ok(errors) => {
-                return Err(PipelineError::PreviewGateFailed {
-                    reason: format!("layout_report.json has {errors} DOM audit error(s)"),
-                });
-            }
-            Err(reason) => {
-                return Err(PipelineError::PreviewGateFailed {
-                    reason: format!("layout_report.json: {reason}"),
-                });
-            }
+    if !layout_path.is_file() {
+        return Err(gate_failed(
+            "missing layout_report.json — run `--stage preview` first".to_string(),
+        ));
+    }
+    let raw = fs::read_to_string(&layout_path)?;
+    match dom_audit_error_count(&raw) {
+        Ok(0) => {}
+        Ok(errors) => {
+            return Err(gate_failed(format!(
+                "layout_report.json has {errors} DOM audit error(s)"
+            )));
         }
+        Err(reason) => return Err(gate_failed(format!("layout_report.json: {reason}"))),
     }
 
-    // Mục 5.6 PR 2: `preview --manifest` là opt-in; nếu có `_preview/manifest.json` thì mọi khung phải có thật.
     let manifest_path = preview_dir.join("manifest.json");
-    if manifest_path.is_file() {
-        let raw = fs::read_to_string(&manifest_path)?;
-        let manifest =
-            PreviewManifest::parse(&raw).map_err(|e| PipelineError::PreviewGateFailed {
-                reason: format!("manifest.json: {e}"),
-            })?;
-        manifest
-            .verify_frames(&preview_dir)
-            .map_err(|e| PipelineError::PreviewGateFailed {
-                reason: format!("manifest.json: {e}"),
-            })?;
+    if !manifest_path.is_file() {
+        return Err(gate_failed(
+            "missing _preview/manifest.json — run `--stage preview` first".to_string(),
+        ));
+    }
+    let raw = fs::read_to_string(&manifest_path)?;
+    PreviewManifest::parse(&raw)
+        .and_then(|manifest| manifest.verify_frames(&preview_dir))
+        .map_err(|e| gate_failed(format!("manifest.json: {e}")))?;
+
+    let Some(stamp) = InputDigest::read_stamp(lesson_dir)? else {
+        return Err(gate_failed(format!(
+            "missing {STAMP_PATH} — run `--stage preview` (without `--from`) first"
+        )));
+    };
+    let changed = InputDigest::compute(lesson_dir)?.changed_from(&stamp);
+    if !changed.is_empty() {
+        return Err(gate_failed(format!(
+            "stale preview, inputs changed since it was built: {}",
+            changed.join(", ")
+        )));
     }
 
     Ok(PreviewGateReport {
@@ -157,6 +172,10 @@ pub fn verify_preview_gate(
         checked_images: image_count,
         detail: format!("ok ({image_count} preview image(s))"),
     })
+}
+
+fn gate_failed(reason: String) -> PipelineError {
+    PipelineError::PreviewGateFailed { reason }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -499,6 +518,37 @@ mod preview_gate_tests {
         dir
     }
 
+    const MANIFEST_01: &str = r#"{"version": 1, "frames": [
+      {"path": "01.png", "start": 0, "end": 6, "cues": [0, 0], "template": "title"}
+    ]}"#;
+
+    /// Thư mục bài qua được cổng: ảnh, layout report sạch, manifest và dấu băm.
+    fn passing_lesson(tag: &str) -> PathBuf {
+        let dir = temp_dir(tag);
+        let preview = dir.join("_preview");
+        fs::create_dir_all(&preview).expect("mkdir _preview");
+        fs::write(preview.join("01.png"), b"PNGDATA").expect("write png");
+        fs::write(preview.join("manifest.json"), MANIFEST_01).expect("write manifest");
+        fs::write(dir.join("layout_report.json"), layout_report_json(0)).expect("write layout");
+        fs::write(dir.join("project.yaml"), "target_duration_s: 600\n").expect("write yaml");
+        stamp(&dir);
+        dir
+    }
+
+    fn stamp(dir: &Path) {
+        InputDigest::compute(dir)
+            .and_then(|digest| digest.write_stamp(dir))
+            .expect("write stamp");
+    }
+
+    fn assert_blocked(dir: &Path, needle: &str) {
+        let err = verify_preview_gate(dir, None).expect_err("must fail");
+        assert!(
+            matches!(err, PipelineError::PreviewGateFailed { ref reason } if reason.contains(needle)),
+            "expected '{needle}', got: {err}"
+        );
+    }
+
     #[test]
     fn missing_preview_dir_fails_gate() {
         let dir = temp_dir("missing");
@@ -520,12 +570,7 @@ mod preview_gate_tests {
 
     #[test]
     fn valid_png_and_clean_layout_report_pass() {
-        let dir = temp_dir("valid");
-        let preview = dir.join("_preview");
-        fs::create_dir_all(&preview).expect("mkdir _preview");
-        fs::write(preview.join("01.png"), b"PNGDATA").expect("write png");
-        fs::write(dir.join("layout_report.json"), layout_report_json(0)).expect("write layout");
-
+        let dir = passing_lesson("valid");
         let report = verify_preview_gate(&dir, None).expect("must pass");
         assert_eq!(report.status, "pass");
         assert_eq!(report.checked_images, 1);
@@ -534,15 +579,37 @@ mod preview_gate_tests {
 
     #[test]
     fn valid_jpeg_preview_frames_pass_gate() {
-        let dir = temp_dir("valid_jpg");
+        let dir = passing_lesson("valid_jpg");
         let preview = dir.join("_preview");
-        fs::create_dir_all(&preview).expect("mkdir _preview");
-        fs::write(preview.join("01-vn-cue0.jpg"), b"JPEGDATA").expect("write jpg");
-        fs::write(dir.join("layout_report.json"), layout_report_json(0)).expect("write layout");
-
+        fs::rename(preview.join("01.png"), preview.join("01.jpg")).expect("rename");
+        fs::write(
+            preview.join("manifest.json"),
+            MANIFEST_01.replace("01.png", "01.jpg"),
+        )
+        .expect("write manifest");
         let report = verify_preview_gate(&dir, None).expect("jpg must pass");
-        assert_eq!(report.status, "pass");
         assert_eq!(report.checked_images, 1);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn changed_or_added_input_makes_preview_stale() {
+        let dir = passing_lesson("stale");
+        fs::write(dir.join("project.yaml"), "target_duration_s: 90\n").expect("edit yaml");
+        assert_blocked(&dir, "project.yaml");
+        stamp(&dir);
+        fs::write(dir.join("storyboard.json"), "{}").expect("add storyboard");
+        assert_blocked(&dir, "storyboard.json");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn missing_manifest_or_stamp_fails_gate() {
+        let dir = passing_lesson("no_stamp");
+        InputDigest::remove_stamp(&dir).expect("remove stamp");
+        assert_blocked(&dir, "inputs.sha256.json");
+        fs::remove_file(dir.join("_preview").join("manifest.json")).expect("remove manifest");
+        assert_blocked(&dir, "manifest.json");
         let _ = fs::remove_dir_all(&dir);
     }
 
@@ -569,10 +636,7 @@ mod preview_gate_tests {
         // Mỗi lần gọi một thư mục riêng: test chạy song song nên không được dùng chung.
         static CASE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
         let case = CASE.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
-        let dir = temp_dir(&format!("layout_case_{case}"));
-        let preview = dir.join("_preview");
-        fs::create_dir_all(&preview).expect("mkdir _preview");
-        fs::write(preview.join("01.png"), b"PNGDATA").expect("write png");
+        let dir = passing_lesson(&format!("layout_case_{case}"));
         fs::write(dir.join("layout_report.json"), raw).expect("write layout");
         let result = verify_preview_gate(&dir, None);
         let _ = fs::remove_dir_all(&dir);
@@ -607,12 +671,10 @@ mod preview_gate_tests {
     }
 
     #[test]
-    fn absent_layout_report_is_not_audited_and_passes() {
-        let dir = temp_dir("no_layout");
-        let preview = dir.join("_preview");
-        fs::create_dir_all(&preview).expect("mkdir _preview");
-        fs::write(preview.join("01.png"), b"PNGDATA").expect("write png");
-        assert!(verify_preview_gate(&dir, None).is_ok());
+    fn absent_layout_report_fails_gate() {
+        let dir = passing_lesson("no_layout");
+        fs::remove_file(dir.join("layout_report.json")).expect("remove layout");
+        assert_blocked(&dir, "missing layout_report.json");
         let _ = fs::remove_dir_all(&dir);
     }
 
@@ -631,10 +693,8 @@ mod preview_gate_tests {
         manifest_frame: &str,
         frame: Option<(&str, &[u8])>,
     ) -> Result<PreviewGateReport, PipelineError> {
-        let dir = temp_dir(tag);
+        let dir = passing_lesson(tag);
         let preview = dir.join("_preview");
-        fs::create_dir_all(&preview).expect("mkdir _preview");
-        fs::write(preview.join("01.png"), b"PNGDATA").expect("write png");
         if let Some((name, bytes)) = frame {
             fs::write(preview.join(name), bytes).expect("write frame");
         }

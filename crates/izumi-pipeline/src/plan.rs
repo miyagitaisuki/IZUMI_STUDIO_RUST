@@ -309,48 +309,61 @@ pub fn read_bgm_mood(lesson_dir: &Path) -> String {
     "long".to_string()
 }
 
-/// Matches `_is_micro_lesson` in `4_build.py` (reads `project.yaml` and audio/timeline JSON).
-pub fn is_micro_lesson(lesson_dir: &Path, lesson_name: &str) -> bool {
-    let proj_path = lesson_dir.join("project.yaml");
-    if let Ok(raw) = fs::read_to_string(&proj_path) {
+/// Bài ngắn (bỏ brand intro) hay không; `project.yaml` là nguồn quyết định.
+///
+/// `skip_brand_intro: true` hoặc `target_duration_s` trong `project.yaml` khóa kết quả,
+/// thời lượng đo sau TTS không lật lại được kế hoạch. Chỉ khi `project.yaml` không khai
+/// mới đọc `.audio_manifest.json` / `.timeline.json`. Chặt hơn `_is_micro_lesson` của
+/// `4_build.py`: không có nguồn nào thì báo lỗi thay vì coi là bài dài.
+///
+/// # Errors
+/// [`PlanError::Validation`] khi `target_duration_s` không phải số dương, hoặc không có
+/// nguồn thời lượng nào.
+pub fn is_micro_lesson(lesson_dir: &Path, lesson_name: &str) -> Result<bool, PlanError> {
+    let mut target = None;
+    if let Ok(raw) = fs::read_to_string(lesson_dir.join("project.yaml")) {
         let clean = raw.strip_prefix('\u{FEFF}').unwrap_or(&raw);
-        for line in clean.lines() {
-            let trimmed = line.trim();
-            if trimmed.starts_with('#') || trimmed.is_empty() {
+        // Chỉ khóa ở cột 0: khóa lồng trong khối khác không phải thiết lập của bài.
+        for line in clean.lines().filter(|l| !l.starts_with([' ', '\t', '#'])) {
+            let Some((key, value)) = line.split_once(':') else {
                 continue;
-            }
-            if let Some((k, v)) = trimmed.split_once(':') {
-                let key = k.trim();
-                let val = v.trim().trim_matches('"').trim_matches('\'');
-                if key == "skip_brand_intro" && val.eq_ignore_ascii_case("true") {
-                    return true;
+            };
+            let value = value.split(" #").next().unwrap_or_default();
+            let value = value.trim().trim_matches(['"', '\'']);
+            match key.trim() {
+                "skip_brand_intro" if value.eq_ignore_ascii_case("true") => return Ok(true),
+                "target_duration_s" => {
+                    let seconds = value.parse::<f64>().ok().filter(|d| *d > 0.0);
+                    target = Some(seconds.ok_or_else(|| {
+                        PlanError::Validation(format!(
+                            "project.yaml: target_duration_s phải là số dương, đang là '{value}'"
+                        ))
+                    })?);
                 }
-                if key == "target_duration_s" {
-                    if let Ok(dur) = val.parse::<f64>() {
-                        if dur > 0.0 && dur < MICRO_LESSON_THRESHOLD_S {
-                            return true;
-                        }
-                    }
-                }
+                _ => {}
             }
         }
+    }
+    if let Some(seconds) = target {
+        return Ok(seconds < MICRO_LESSON_THRESHOLD_S);
     }
 
     for suffix in [".audio_manifest.json", ".timeline.json"] {
         let cand = lesson_dir.join(format!("{lesson_name}{suffix}"));
-        if let Some(data) = read_json_file(&cand) {
-            let total = data
-                .get("total_duration_s")
-                .and_then(Value::as_f64)
-                .or_else(|| data.get("duration_s").and_then(Value::as_f64));
-            if let Some(dur) = total {
-                if dur > 0.0 && dur < MICRO_LESSON_THRESHOLD_S {
-                    return true;
-                }
-            }
+        let Some(data) = read_json_file(&cand) else {
+            continue;
+        };
+        let total = data
+            .get("total_duration_s")
+            .and_then(Value::as_f64)
+            .or_else(|| data.get("duration_s").and_then(Value::as_f64));
+        if let Some(seconds) = total.filter(|d| *d > 0.0) {
+            return Ok(seconds < MICRO_LESSON_THRESHOLD_S);
         }
     }
-    false
+    Err(PlanError::Validation(format!(
+        "không biết thời lượng bài '{lesson_name}': thêm target_duration_s vào project.yaml"
+    )))
 }
 
 /// Matches `_blender_shots` in `4_build.py`.
@@ -527,7 +540,7 @@ pub fn build_lesson_plan(
         ],
     );
 
-    let micro = is_micro_lesson(lesson_dir, &name);
+    let micro = is_micro_lesson(lesson_dir, &name)?;
     let intro_clip = if micro {
         at(".intro.mp4")
     } else {
@@ -1149,6 +1162,32 @@ mod tests {
         assert_eq!(diffs.len(), 2);
         assert_eq!(diffs[0].field, "needs_gpu");
         assert_eq!(diffs[1].field, "args");
+    }
+
+    #[test]
+    fn micro_lesson_is_locked_by_project_yaml_and_fails_closed() {
+        let dir = std::env::temp_dir().join(format!("izumi_micro_lock_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).expect("mkdir");
+        assert!(is_micro_lesson(&dir, "demo").is_err());
+
+        fs::write(
+            dir.join("demo.audio_manifest.json"),
+            r#"{"total_duration_s": 40}"#,
+        )
+        .expect("manifest");
+        assert!(is_micro_lesson(&dir, "demo").expect("from manifest"));
+
+        fs::write(
+            dir.join("project.yaml"),
+            "target_duration_s: 600  # bài dài\n",
+        )
+        .expect("yaml");
+        assert!(!is_micro_lesson(&dir, "demo").expect("locked by yaml"));
+
+        fs::write(dir.join("project.yaml"), "target_duration_s: abc\n").expect("yaml");
+        assert!(is_micro_lesson(&dir, "demo").is_err());
+        let _ = fs::remove_dir_all(&dir);
     }
 
     #[test]

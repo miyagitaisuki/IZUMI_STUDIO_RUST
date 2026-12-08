@@ -288,6 +288,7 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 | 5 | Tổng duyệt 1 (nghiệm thu thật trên Windows, RTX 5060 Ti, bài `biz-mail-ch4-2`): 2.2, 5.2, 5.5, 5.6 | PASS | PR «tổng duyệt 1 + 4 bản vá» (commit ghi sau khi merge) | 2.2: -15.96 LUFS, 6/6 ok. 5.2: 0 frame lệch. 5.5: `h264_nvenc` cq25 + lease hub. 5.6: 7/7 PNG, manifest v1. Bốn bản vá theo đường chạy thật: `strip_win_verbatim` (WinError 123), không xin lease kép khi `native-render`, bỏ `stage_scenes` khi có `IZUMI_NATIVE_RENDERED_MP4` và `<name>.project.json`, và `tracing` cho `izumi pipeline`. |
 | — | Pha 3.3 Golden Canary (PR draft) | Đang làm (Draft PR) | `78d8b16` | `izumi-pipeline::canary` + `izumi gate canary freeze`/`run`; N=2 drift ±3/±5; gitignore `workspace/canary`. Chưa merge. |
 | — | Pha 3.5 Adaptive & Settled-Frame Critic Sampling (PR draft) | Đang làm (Draft PR) | `7f319d8` | `preview-sampling.ts` + manifest v1 + Gemini File API fallback + gate preview jpg/webp; PR 1 không đụng rubric, bump `japanese_lesson_v1` 1.1 để PR 2. Chưa merge; local còn tồn đọng FFmpeg 8.1.3 404 và ca parity `19_tsc_valid`. |
+| 8 | Bước 1/4 trước khi cắt Python: vá cổng preview (layout report, manifest, vân tay đầu vào), gắn điểm chất lượng với đầu vào, khóa `is_micro_lesson`, `lesson.ts audit-preview` | Đang làm (Draft PR) | nhánh `feat/preview-gate-hardening` | `audit-preview` chưa nối `plan.rs` (Bước 3). Còn Bước 2–4. |
 | 6–8 | | Chưa bắt đầu | | |
 
 **Ghi chú Chặng 5 (cập nhật):** toàn bộ code Chặng 5 (5.1–5.6) đã vào `main`. Bốn dịch vụ thật trên máy Windows RTX 5060 Ti đã qua smoke-test: AivisSpeech (4 giọng), `textts`, `imeji_v2` (CUDA 12), Blender 4.5.17 LTS (EEVEE Next/OptiX). Phần nghiệm thu end-to-end trên máy thật (5.2/5.5 `native-render`, 1.6 shadow, 2.2/2.5 FFmpeg, 4.6 năm bài `visuals.toml`) gom vào đợt Tổng duyệt giữa kỳ trước Chặng 6.
@@ -503,3 +504,20 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
   2. Dọn các `expect`/`unwrap` production và thêm `CLONE_REASON`.
   3. ⚠️ Quyết định: giữ dò trong tiến trình hay chuyển sang `pick_*_probed`.
 
+## Báo cáo tiến độ — 2026-12-08 — Claude Code (Chặng 8, bước 1/4: vá cổng)
+
+- **Chặng/mục:** Chặng 8, bước 1 trong kế hoạch 4 bước đã chốt.
+- **Đã xong:** `verify_preview_gate` fail-closed (`layout_report.json`, `_preview/manifest.json`, `_preview/inputs.sha256.json`); điểm chất lượng gắn `inputs_hash`; đường `scene_bundle.json` qua cùng hai cổng; `is_micro_lesson` theo `project.yaml`; `lesson.ts audit-preview`; intro/outro bỏ vòng lặp 4 s.
+- **Kiểm chứng:**
+  - `cargo test` các crate `izumi-*`: 625 pass, 0 fail.
+  - `cargo clippy -D warnings` và `cargo doc -D warnings` các crate `izumi-*`: sạch; guardrails 0 lỗi, 36 cảnh báo.
+  - `audit-preview` chạy thật trên `try-n2-1-8`: 24 khung, 83 s (hai bước cũ khoảng 102 s).
+  - `bun test`: 84 pass, 1 fail có sẵn (`pv.test.ts` thiếu file trong `public`).
+- **Chưa xong / lệch:**
+  - Không chạy được lệnh `--workspace` trên máy này (`opencut-media` thiếu header FFmpeg); feature `native-render` chưa kiểm.
+  - `audit-preview` chưa nối `plan.rs`.
+  - Golden Canary `try-n2-1-8` (kỳ vọng 85, chạy lại 80) đang FAIL, đóng băng lại ở Bước 4.
+- **Bước tiếp theo:**
+  1. ⚠️ Thầy duyệt PR bước 1.
+  2. Bước 2: runner media/assets native và brand tĩnh.
+  3. Bước 3: cắt `opencut_ptc.py` và `4_build.py`, nối `audit-preview`.

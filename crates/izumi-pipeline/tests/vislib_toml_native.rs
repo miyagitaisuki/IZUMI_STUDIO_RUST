@@ -45,6 +45,8 @@ fn toml_only_lesson_uses_native_step_and_skips_make_visuals() {
         "schema = \"izumi.visuals.toml/1\"\n",
     )
     .expect("toml");
+    // Kế hoạch đòi biết thời lượng bài (fail-closed).
+    fs::write(lesson.join("project.yaml"), "target_duration_s: 600\n").expect("yaml");
     let plan = build_lesson_plan(&lesson, &env_for(&root), &PlanOptions::default()).expect("plan");
     assert_eq!(plan.steps[0].label, "vislib_toml");
     assert!(matches!(
@@ -75,6 +77,8 @@ fn toml_choice_without_file_is_an_error() {
     let lesson = root.join("demo-make");
     fs::create_dir_all(&lesson).expect("mkdir");
     fs::write(lesson.join("make_visuals.py"), "").expect("py");
+    // Kế hoạch đòi biết thời lượng bài (fail-closed).
+    fs::write(lesson.join("project.yaml"), "target_duration_s: 600\n").expect("yaml");
     assert!(resolve_visuals_source(&lesson, VisualsSource::Toml).is_err());
     let opts = PlanOptions {
         stage: BuildStage::Full,
@@ -160,6 +164,8 @@ fn vislib_toml_runs_after_blender_shots_and_imeji_assets() {
         r#"{"scenes":[{"scene_id":"s1","image_prompt":"cozy cafe"}]}"#,
     )
     .expect("write storyboard");
+    // Kế hoạch đòi biết thời lượng bài (fail-closed).
+    fs::write(lesson.join("project.yaml"), "target_duration_s: 600\n").expect("yaml");
     let opts = PlanOptions {
         visuals: VisualsSource::Toml,
         ..Default::default()

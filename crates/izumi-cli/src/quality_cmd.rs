@@ -15,6 +15,7 @@ use izumi_gate::asset_extract::{
 use izumi_gate::rubric::{builtin_profile_names, load_rubric, RubricMode};
 use izumi_gate::scorecard::{AssetContract, AssetInventory};
 use izumi_pipeline::preview_manifest::PreviewManifest;
+use izumi_pipeline::preview_stamp::InputDigest;
 use izumi_pipeline::quality_gate::{
     run_hidden_quality_gate, BlindCriticConfig, QualityGateRequest, QualityGateStatus,
     DEFAULT_CRITIC_TIMEOUT_SECS,
@@ -302,6 +303,15 @@ pub fn run_profiles_command(rubrics_dir: Option<&Path>, as_json: bool) -> ExitCo
 }
 
 /// Runs the hidden quality gate (Tier-1 + Tier-2 Blind Critic + `izumi-db` telemetry).
+/// Vân tay đầu vào của preview đang được chấm; `None` khi không có preview còn khớp.
+fn scored_inputs_hash(lesson_dir: &Path) -> std::io::Result<Option<String>> {
+    let Some(stamp) = InputDigest::read_stamp(lesson_dir)? else {
+        return Ok(None);
+    };
+    let current = InputDigest::compute(lesson_dir)?;
+    Ok((current == stamp).then(|| current.fingerprint()))
+}
+
 pub async fn run_score_command(args: QualityScoreArgs) -> ExitCode {
     if !args.lesson_dir.is_dir() {
         eprintln!("Lesson directory not found: {}", args.lesson_dir.display());
@@ -473,6 +483,20 @@ pub async fn run_score_command(args: QualityScoreArgs) -> ExitCode {
         .unwrap_or("lesson")
         .to_string();
 
+    // Băm trước khi gọi critic: điểm thuộc về preview đang chấm, không phải bản sửa sau đó.
+    let inputs_hash = match scored_inputs_hash(&args.lesson_dir) {
+        Ok(hash) => hash,
+        Err(err) => {
+            eprintln!("Failed to hash lesson inputs: {err}");
+            return ExitCode::from(1);
+        }
+    };
+    if inputs_hash.is_none() {
+        eprintln!(
+            "Warning: preview is missing or stale; this score will not unlock `--stage all`. Run `--stage preview` first."
+        );
+    }
+
     let req = QualityGateRequest {
         target_type: "lesson".to_string(),
         target_id,
@@ -500,6 +524,13 @@ pub async fn run_score_command(args: QualityScoreArgs) -> ExitCode {
             return ExitCode::from(1);
         }
     };
+
+    if let Some(hash) = inputs_hash {
+        if let Err(err) = db.set_quality_inputs_hash(&outcome.record_id, &hash) {
+            eprintln!("Failed to bind score to lesson inputs: {err}");
+            return ExitCode::from(1);
+        }
+    }
 
     if args.json {
         match serde_json::to_string_pretty(&outcome) {
