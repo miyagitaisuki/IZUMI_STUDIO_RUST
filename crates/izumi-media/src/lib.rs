@@ -8,8 +8,10 @@ use tokio::process::Command;
 pub mod brand;
 pub mod mix;
 pub mod qc;
+pub mod sounds;
 pub mod units;
 pub mod video_encoder;
+pub mod video_qc;
 
 pub const CONTACT_SHEET_RATIOS: [f64; 6] = [0.10, 0.25, 0.45, 0.65, 0.85, 0.95];
 pub const DEFAULT_TARGET_LUFS: f64 = -16.0;
@@ -50,6 +52,25 @@ pub enum MediaError {
 
     #[error("invalid fps (must be 1..=240): {0}")]
     InvalidFps(u32),
+
+    #[error("missing media file: {0}")]
+    MissingFile(String),
+
+    #[error("video QC failed, see {0}")]
+    QcFailed(String),
+
+    #[error("invalid probe result: {0}")]
+    InvalidProbe(String),
+
+    #[error("invalid events file '{path}': {reason}")]
+    InvalidEvents { path: String, reason: String },
+
+    #[error("i/o error at '{path}': {source}")]
+    Io {
+        path: String,
+        #[source]
+        source: std::io::Error,
+    },
 }
 
 pub fn compute_contact_sheet_timestamps(duration_sec: f64) -> Result<Vec<f64>, MediaError> {
@@ -148,7 +169,87 @@ pub fn parse_ffprobe_duration(stdout: &str) -> Result<f64, MediaError> {
     Ok(val)
 }
 
+/// ffmpeg của trộn tiếng và QC: biến `OPENCUT_FFMPEG` nếu có, không thì tìm trên PATH.
+/// Bản đó có thể thiếu `libx264`, nên bước mã hoá hình ([`brand`]) luôn dùng `ffmpeg` trên PATH.
+pub(crate) fn ffmpeg_program() -> String {
+    std::env::var("OPENCUT_FFMPEG")
+        .ok()
+        .filter(|value| !value.trim().is_empty())
+        .unwrap_or_else(|| "ffmpeg".to_string())
+}
+
+/// Chạy ffmpeg ghi đè đầu ra, chỉ in lỗi.
+pub(crate) async fn run_ffmpeg(
+    program: &str,
+    args: Vec<String>,
+    timeout_ms: u64,
+) -> Result<(), MediaError> {
+    let mut full = vec!["-y".to_string(), "-v".to_string(), "error".to_string()];
+    full.extend(args);
+    run_cmd(program, &full, timeout_ms).await?;
+    Ok(())
+}
+
+/// Tạo thư mục cha của `out` nếu chưa có.
+pub(crate) async fn create_parent(out: &Path) -> Result<(), MediaError> {
+    if let Some(parent) = out.parent().filter(|p| !p.as_os_str().is_empty()) {
+        tokio::fs::create_dir_all(parent)
+            .await
+            .map_err(|source| MediaError::Io {
+                path: parent.display().to_string(),
+                source,
+            })?;
+    }
+    Ok(())
+}
+
 async fn run_cmd(program: &str, args: &[String], timeout_ms: u64) -> Result<String, MediaError> {
+    let (stdout, _) = run_captured(program, args, timeout_ms).await?;
+    Ok(stdout)
+}
+
+/// ffprobe: mọi luồng và thông tin container dưới dạng JSON.
+pub(crate) async fn probe_streams(
+    input: &Path,
+    timeout_ms: u64,
+) -> Result<serde_json::Value, MediaError> {
+    let args: Vec<String> = [
+        "-v",
+        "error",
+        "-show_streams",
+        "-show_format",
+        "-of",
+        "json",
+    ]
+    .iter()
+    .map(ToString::to_string)
+    .chain([input.display().to_string()])
+    .collect();
+    let stdout = run_cmd("ffprobe", &args, timeout_ms).await?;
+    serde_json::from_str(&stdout).map_err(|e| MediaError::InvalidProbe(e.to_string()))
+}
+
+/// Chạy một bộ lọc đo trên `input` và trả log (stderr) của ffmpeg.
+pub(crate) async fn ffmpeg_log(
+    input: &str,
+    filter: &[&str],
+    timeout_ms: u64,
+) -> Result<String, MediaError> {
+    let args: Vec<String> = ["-hide_banner", "-nostats", "-i", input]
+        .iter()
+        .chain(filter)
+        .chain(&["-f", "null", "-"])
+        .map(ToString::to_string)
+        .collect();
+    let (_, stderr) = run_captured(&ffmpeg_program(), &args, timeout_ms).await?;
+    Ok(stderr)
+}
+
+async fn run_captured(
+    program: &str,
+    args: &[String],
+    timeout_ms: u64,
+) -> Result<(String, String), MediaError> {
     let mut cmd = Command::new(program);
     cmd.args(args).stdin(Stdio::null()).kill_on_drop(true);
 
@@ -172,7 +273,10 @@ async fn run_cmd(program: &str, args: &[String], timeout_ms: u64) -> Result<Stri
         });
     }
 
-    Ok(String::from_utf8_lossy(&output.stdout).to_string())
+    Ok((
+        String::from_utf8_lossy(&output.stdout).into_owned(),
+        String::from_utf8_lossy(&output.stderr).into_owned(),
+    ))
 }
 
 pub async fn probe_duration_sec(input: &Path, timeout_ms: u64) -> Result<f64, MediaError> {
@@ -187,6 +291,29 @@ pub async fn probe_duration_sec(input: &Path, timeout_ms: u64) -> Result<f64, Me
     ];
     let stdout = run_cmd("ffprobe", &args, timeout_ms).await?;
     parse_ffprobe_duration(&stdout)
+}
+
+/// File có ít nhất một luồng tiếng không.
+///
+/// # Errors
+/// ffprobe không chạy được hoặc báo lỗi.
+pub async fn has_audio(input: &Path, timeout_ms: u64) -> Result<bool, MediaError> {
+    let args: Vec<String> = [
+        "-v",
+        "error",
+        "-select_streams",
+        "a",
+        "-show_entries",
+        "stream=index",
+        "-of",
+        "csv=p=0",
+    ]
+    .iter()
+    .map(ToString::to_string)
+    .chain([input.display().to_string()])
+    .collect();
+    let stdout = run_cmd("ffprobe", &args, timeout_ms).await?;
+    Ok(!stdout.trim().is_empty())
 }
 
 pub async fn generate_contact_sheet(

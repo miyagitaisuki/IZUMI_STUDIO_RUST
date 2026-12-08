@@ -365,8 +365,69 @@ async fn run_native_step(
     log_path: &Path,
     started: Instant,
 ) -> Result<StepRunResult, RunnerError> {
+    let timeout_ms = step.timeout_s.saturating_mul(1000);
     let lesson_dir = match native {
         NativeStep::GateCoder { lesson_dir } => lesson_dir,
+        NativeStep::QcVideo { video, short } => {
+            let spec = izumi_media::video_qc::VideoSpec::lesson(*short);
+            let report_path = izumi_media::video_qc::default_report_path(video);
+            let result = izumi_media::video_qc::check_video(video, spec, &report_path, timeout_ms)
+                .await
+                .and_then(|report| {
+                    if report.passed() {
+                        Ok(())
+                    } else {
+                        Err(izumi_media::MediaError::QcFailed(
+                            report_path.display().to_string(),
+                        ))
+                    }
+                });
+            return finish_media_step(step, result, log_path, started).await;
+        }
+        NativeStep::BrandConcat {
+            brand_dir,
+            clip,
+            out,
+        } => {
+            let result = izumi_media::brand::concat(brand_dir, clip, out, timeout_ms).await;
+            return finish_media_step(step, result, log_path, started).await;
+        }
+        NativeStep::Mix {
+            audio_dir,
+            video,
+            out,
+            mood,
+            bgm_delay_s,
+            events,
+        } => {
+            let sidecar = |suffix: &str| {
+                events.as_ref().map(|stem| {
+                    let mut path = stem.as_os_str().to_owned();
+                    path.push(suffix);
+                    PathBuf::from(path)
+                })
+            };
+            let mut opts =
+                // CLONE_REASON: MixOptions sở hữu đường dẫn, NativeStep chỉ được mượn
+                izumi_media::mix::MixOptions::new(video.clone(), out.clone(), audio_dir.clone());
+            // CLONE_REASON: MixOptions sở hữu mood
+            opts.mood = Some(mood.clone());
+            opts.bgm_delay_s = f64::from(*bgm_delay_s);
+            opts.markers = sidecar(".markers.json");
+            opts.ink_events = sidecar(".ink-events.json");
+            opts.sfx_events = sidecar(".sfx-events.json");
+            let result = izumi_media::mix::mix(&opts, timeout_ms).await;
+            return finish_media_step(step, result, log_path, started).await;
+        }
+        NativeStep::BrandApply {
+            brand_dir,
+            video,
+            out,
+            short,
+        } => {
+            let result = izumi_media::brand::apply(brand_dir, video, out, *short, timeout_ms).await;
+            return finish_media_step(step, result, log_path, started).await;
+        }
         // `run_step` dựng mp4 trước subprocess; không đi qua đường này.
         NativeStep::OpencutRender { .. } => {
             return Err(RunnerError::Native {
@@ -424,6 +485,39 @@ async fn run_native_step(
         duration_ms,
         timed_out: false,
         // CLONE_REASON: StepRunResult sở hữu đường dẫn log
+        log_path: log_path.to_path_buf(),
+    })
+}
+
+/// Ghi log và đổi kết quả của một bước media chạy trong tiến trình.
+async fn finish_media_step(
+    step: &Step,
+    result: Result<(), izumi_media::MediaError>,
+    log_path: &Path,
+    started: Instant,
+) -> Result<StepRunResult, RunnerError> {
+    let body = match &result {
+        Ok(()) => "ok\n".to_string(),
+        Err(err) => format!("{err}\n"),
+    };
+    tokio::fs::write(log_path, body)
+        .await
+        .map_err(|source| RunnerError::Io {
+            // CLONE_REASON: RunnerError::Io sở hữu label
+            label: step.label.clone(),
+            source,
+        })?;
+    result.map_err(|err| RunnerError::Native {
+        // CLONE_REASON: RunnerError::Native sở hữu label
+        label: step.label.clone(),
+        message: err.to_string(),
+    })?;
+    Ok(StepRunResult {
+        // CLONE_REASON: StepRunResult sở hữu label
+        label: step.label.clone(),
+        exit_code: 0,
+        duration_ms: u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX),
+        timed_out: false,
         log_path: log_path.to_path_buf(),
     })
 }

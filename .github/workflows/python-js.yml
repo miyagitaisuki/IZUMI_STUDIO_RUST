@@ -125,6 +125,10 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: python tools/gen_brand_golden.py --check
+      - name: Golden đối số mix (izumi-media::mix) phải khớp lesson_audio.py
+        env:
+          PYTHONUTF8: "1"
+        run: python tools/gen_mix_golden.py --check
 
   hub-tests:
     name: Hub stdlib tests & contracts
