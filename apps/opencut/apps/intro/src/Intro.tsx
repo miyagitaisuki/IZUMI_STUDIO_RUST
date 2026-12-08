@@ -2,7 +2,6 @@ import {
   AbsoluteFill,
   Audio,
   Img,
-  Loop,
   OffthreadVideo,
   Sequence,
   interpolate,
@@ -70,13 +69,17 @@ export const Intro: React.FC<IntroProps> = ({ scene, avatar, voice, voiceSeconds
               }}
             />
           ) : (
-            <Loop durationInFrames={Math.round(fps * 4)}>
-              <OffthreadVideo
-                src={staticFile(scene.video_bg)}
-                muted
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
-            </Loop>
+            <OffthreadVideo
+              src={staticFile(scene.video_bg)}
+              muted
+              playbackRate={0.5}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                transform: `scale(${1 + 0.04 * (frame / Math.max(1, durationInFrames))})`,
+              }}
+            />
           )}
           <AbsoluteFill
             style={{
