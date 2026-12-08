@@ -90,31 +90,17 @@ fn brand_args_match_python_golden() {
     }
 }
 
-// ---- Drift: hằng số phải khớp brand_intro.py ----
-
-fn python_source() -> String {
-    let path = concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../../apps/opencut/scripts/brand_intro.py"
-    );
-    // Chuẩn hoá CRLF -> LF: checkout Windows (autocrlf) ghi CRLF, còn các mẫu so khớp dùng "\n".
-    std::fs::read_to_string(path)
-        .unwrap_or_else(|e| panic!("không đọc được {path}: {e}"))
-        .replace("\r\n", "\n")
-}
+// ---- Khóa hằng số chuẩn của izumi_media::brand (đã tách khỏi brand_intro.py) ----
 
 #[test]
-fn constants_match_python_source() {
-    let src = python_source();
-    assert!(
-        src.contains("\nINTRO_SECONDS = 6.0\n"),
-        "INTRO_SECONDS lệch brand_intro.py"
-    );
-    assert!(src.contains("\nFPS = 30\n"), "FPS lệch brand_intro.py");
+fn constants_match_expected_brand_spec() {
     assert_eq!(izumi_media::brand::FPS, 30);
     assert_eq!(izumi_media::brand::INTRO_SECONDS, "6.0");
+    let args = apply_long_args("in.mp4", "corner.png", "out.mp4");
+    let expected = ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18"];
     assert!(
-        src.contains("ENC = [\"-c:v\", \"libx264\", \"-pix_fmt\", \"yuv420p\", \"-crf\", \"18\""),
-        "ENC lệch brand_intro.py"
+        args.windows(expected.len())
+            .any(|w| w.iter().map(String::as_str).eq(expected)),
+        "thiếu chuỗi cờ encoder chuẩn trong apply_long_args"
     );
 }

@@ -15,6 +15,7 @@ pub mod runner;
 pub mod scene_cache;
 pub mod schema;
 pub mod textts;
+pub mod thumbnail;
 pub mod tts;
 pub mod video_encode;
 pub mod vislib_toml;
