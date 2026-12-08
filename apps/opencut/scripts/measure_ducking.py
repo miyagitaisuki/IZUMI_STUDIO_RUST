@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How much the music drops under the voice (auto-ducking), measured on a real clip (standard library only).
 
-It runs the same music chain as `lesson_audio.py mix` twice, once with the voice as the sidechain key
+It runs the same music chain as `izumi media mix` twice, once with the voice as the sidechain key
 (ducked) and once without (plain), then compares the music level in the frames where the voice speaks.
 
   python scripts/measure_ducking.py lessons/demo-visuals/demo.mp4 --seconds 60
@@ -23,8 +23,15 @@ import wave
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import lesson_audio  # noqa: E402
+import izumi_bin  # noqa: E402
 
+APP = Path(__file__).resolve().parent.parent
+BGM = APP / "assets" / "audio" / "bgm" / "soft-pad.wav"
+# Chép từ crates/izumi-media/src/mix.rs; test `measure_ducking_uses_the_same_chain` bắt lệch.
+MUSIC_FILTER = "loudnorm=I=-30:TP=-3:LRA=7,volume={music_db}dB"
+DUCK_FILTER = "sidechaincompress=threshold={threshold}:ratio={ratio}:attack=120:release=1400:makeup=1"
+DUCK_RATIO = 3.5
+DUCK_THRESHOLD = 0.025
 RATE = 16000
 FRAME = int(RATE * 0.05)  # 50 ms
 ACTIVE_DB = -40.0
@@ -62,17 +69,17 @@ def frame_db(samples: list[int]) -> list[float]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("source", help="a video or audio file with the voice")
-    parser.add_argument("--bgm", help="music file (default: the generated pad, as lesson_audio uses)")
+    parser.add_argument("--bgm", help="music file (default: the generated pad, as izumi media mix uses)")
     parser.add_argument("--seconds", type=float, default=60)
-    parser.add_argument("--duck-threshold", type=float, default=lesson_audio.DUCK_THRESHOLD, help="sidechain threshold, as lesson_audio mix --duck-threshold")
-    parser.add_argument("--duck-ratio", type=float, default=lesson_audio.DUCK_RATIO, help="compressor ratio, as lesson_audio mix --duck-ratio")
+    parser.add_argument("--duck-threshold", type=float, default=DUCK_THRESHOLD, help="sidechain threshold, as izumi media mix --duck-threshold")
+    parser.add_argument("--duck-ratio", type=float, default=DUCK_RATIO, help="compressor ratio, as izumi media mix --duck-ratio")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
     exe = ffmpeg()
-    bgm = Path(args.bgm) if args.bgm else lesson_audio.BGM
+    bgm = Path(args.bgm) if args.bgm else BGM
     if not bgm.exists():
-        lesson_audio.make()
+        subprocess.run(izumi_bin.command("media", "make-sounds"), cwd=str(APP), check=True)
     src = Path(args.source).resolve()
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
@@ -81,11 +88,11 @@ def main() -> int:
         plain = tmp / "plain.wav"
         run([exe, "-y", "-loglevel", "error", "-t", str(args.seconds), "-i", str(src), "-vn", "-ac", "1",
              "-ar", str(RATE), "-c:a", "pcm_s16le", str(voice)])
-        music = lesson_audio.MUSIC_FILTER.format(music_db=0.0)
+        music = MUSIC_FILTER.format(music_db=0.0)
         base = ["-stream_loop", "-1", "-i", str(bgm), "-t", str(args.seconds), "-ac", "1", "-ar", str(RATE),
                 "-c:a", "pcm_s16le"]
         run([exe, "-y", "-loglevel", "error", "-i", str(voice), *base[:2], "-i", str(bgm), "-t", str(args.seconds),
-             "-filter_complex", f"[1:a]{music}[m];[m][0:a]{lesson_audio.DUCK_FILTER.format(ratio=args.duck_ratio, threshold=args.duck_threshold)}[d]", "-map", "[d]",
+             "-filter_complex", f"[1:a]{music}[m];[m][0:a]{DUCK_FILTER.format(ratio=args.duck_ratio, threshold=args.duck_threshold)}[d]", "-map", "[d]",
              "-ac", "1", "-ar", str(RATE), "-c:a", "pcm_s16le", str(ducked)])
         run([exe, "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(bgm), "-t", str(args.seconds),
              "-filter_complex", f"[0:a]{music}[m]", "-map", "[m]", "-ac", "1", "-ar", str(RATE),
@@ -110,7 +117,7 @@ def main() -> int:
         "music_db_ducked_while_voice": round(mean_db(d_db, active), 2),
         "reduction_db_while_voice": round(mean_db(p_db, active) - mean_db(d_db, active), 2),
         "reduction_db_in_pauses": round(mean_db(p_db, quiet) - mean_db(d_db, quiet), 2) if quiet else None,
-        "note": "The target in lesson_audio is 18-24 dB; a smaller number means the music barely ducks.",
+        "note": "The target of the mix is 18-24 dB; a smaller number means the music barely ducks.",
     }
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -1556,6 +1556,9 @@ class Runner:
         python = os.environ.get("OPENCUT_PYTHON") or ("python" if paths.FROZEN else sys.executable)
         return [python, str(paths.SCRIPTS / script), *args]
 
+    def _izumi(self, *args: str) -> list[str]:
+        return self._py("izumi_bin.py", *args)
+
     def _lesson_args(
         self,
         spec: dict,
@@ -1687,25 +1690,25 @@ class Runner:
         return str(mp4)
 
     def _brand_intro(self, job: dict, out: Path, name: str, intro_path: str | None) -> str:
-        """Intro logo IZUMI project 6s (scripts/brand_intro.py) mở đầu mọi video dài: đứng trước intro
+        """Intro logo IZUMI project 6s (`izumi media brand-concat`) mở đầu mọi video dài: đứng trước intro
         của bài nên phụ đề, chapter và mascot được timeline dời theo như mọi intro."""
         brand = paths.REPO / "assets" / "brand" / "izumi_intro_16x9.mp4"
-        if intro_path:
-            joined = out / f"{name}.brand-intro.mp4"
-            cmd = self._py("brand_intro.py", "concat", str(intro_path), "-o", str(joined))
-        else:
-            joined = brand
-            cmd = self._py("brand_intro.py")
+        if not intro_path:
+            if not brand.is_file():
+                raise JobError(f"missing brand intro: {brand}")
+            return str(brand)
+        joined = out / f"{name}.brand-intro.mp4"
+        cmd = self._izumi("media", "brand-concat", str(intro_path), "-o", str(joined))
         hash_file = out / f"{name}.brand-intro.hash"
-        key = _hash_text(_hash_files(brand), _hash_files(Path(intro_path)) if intro_path else "")
+        key = _hash_text(_hash_files(brand), _hash_files(Path(intro_path)))
         if brand.is_file() and joined.is_file() and hash_file.is_file() and hash_file.read_text(encoding="utf-8").strip() == key:
             return str(joined)
-        self._log(job["id"], "\n=== brand intro (logo 6s" + (" + intro of the lesson" if intro_path else "") + ") ===")
+        self._log(job["id"], "\n=== brand intro (logo 6s + intro of the lesson) ===")
         done = _run_with_timeout(cmd, cwd=paths.REPO, timeout_s=600.0)
         self._log(job["id"], (done.stdout + done.stderr)[-1500:])
         if done.returncode != 0 or not joined.is_file():
             raise JobError(f"brand intro failed (exit {done.returncode})")
-        hash_file.write_text(_hash_text(_hash_files(brand), _hash_files(Path(intro_path)) if intro_path else ""), encoding="utf-8")
+        hash_file.write_text(_hash_text(_hash_files(brand), _hash_files(Path(intro_path))), encoding="utf-8")
         return str(joined)
 
     def _build(self, job: dict) -> None:
@@ -1829,7 +1832,7 @@ class Runner:
         # "brand-v2": intro IZUMI project không có nhạc nền; BGM bắt đầu sau 6s intro (trên video dài).
         mix_key = _hash_text(_hash_files(video, markers, ink_events, sfx_events), spec["bgm"], spec.get("format", "long"), "brand-v2")
         if not self._cached(job, "mix", mix_key, [final]):
-            mix = self._py("lesson_audio.py", "mix", str(video), "-o", str(mixed))
+            mix = self._izumi("media", "mix", str(video), "-o", str(mixed))
             if markers.exists():
                 mix += ["--markers", str(markers)]
             if ink_events.exists():
@@ -1843,7 +1846,7 @@ class Runner:
             else:
                 mix += ["--mood", "shorts" if spec.get("format") == "shorts" else "long"]
             self._run(job, "mix", mix, key=mix_key)
-            brand = self._py("brand_intro.py", "apply", str(mixed), "-o", str(final))
+            brand = self._izumi("media", "brand-apply", str(mixed), "-o", str(final))
             if spec.get("format") == "shorts":
                 brand.append("--short")
             self._run(job, "mix", brand, key=mix_key)
@@ -1851,7 +1854,7 @@ class Runner:
 
         qc_key = _hash_text(_hash_files(final), spec.get("format"))
         if not self._cached(job, "qc", qc_key, [out / f"{name}.qc-report.json"]):
-            qc_cmd = self._py("lesson_qc.py", "video", str(final))
+            qc_cmd = self._izumi("media", "qc-video", str(final))
             if spec.get("format") == "shorts":
                 qc_cmd.append("--short")
             self._run(job, "qc", qc_cmd, key=qc_key)

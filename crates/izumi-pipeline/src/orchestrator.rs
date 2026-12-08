@@ -279,8 +279,7 @@ async fn run_plan_inner(
             database.record_step_start(jid, &step.label)?;
         }
 
-        let guard = if step.needs_gpu && !owns_render_lease(&step, cfg!(feature = "native-render"))
-        {
+        let guard = if step.needs_gpu && !owns_gpu_lease(&step, cfg!(feature = "native-render")) {
             match acquire_gpu_or_fallback(
                 hub_url,
                 ollama_url,
@@ -450,14 +449,14 @@ pub async fn run_build(
     })
 }
 
-/// Bước `OpencutRender` khi bật `native-render` tự xin GPU lease trong tiến trình (Mục 5.2),
-/// nên vòng lặp không xin thêm lease cho bước subprocess cùng việc đó (tránh lease kép).
-fn owns_render_lease(step: &crate::plan::Step, native_render_enabled: bool) -> bool {
-    native_render_enabled
-        && matches!(
-            step.native,
-            Some(crate::plan::NativeStep::OpencutRender { .. })
-        )
+/// Bước tự xin GPU lease trong tiến trình thì vòng lặp không xin thêm (tránh lease kép):
+/// `Assets2b` luôn vậy, `OpencutRender` chỉ khi bật `native-render` (Mục 5.2).
+fn owns_gpu_lease(step: &crate::plan::Step, native_render_enabled: bool) -> bool {
+    match step.native {
+        Some(crate::plan::NativeStep::Assets2b { .. }) => true,
+        Some(crate::plan::NativeStep::OpencutRender { .. }) => native_render_enabled,
+        _ => false,
+    }
 }
 
 #[cfg(test)]
@@ -488,12 +487,12 @@ mod render_lease_tests {
 
     #[test]
     fn native_render_on_opencut_step_owns_lease() {
-        assert!(owns_render_lease(&step(Some(render_native())), true));
+        assert!(owns_gpu_lease(&step(Some(render_native())), true));
     }
 
     #[test]
     fn native_render_off_keeps_subprocess_lease() {
-        assert!(!owns_render_lease(&step(Some(render_native())), false));
+        assert!(!owns_gpu_lease(&step(Some(render_native())), false));
     }
 
     #[test]
@@ -501,8 +500,8 @@ mod render_lease_tests {
         let gate = NativeStep::GateCoder {
             lesson_dir: PathBuf::from("."),
         };
-        assert!(!owns_render_lease(&step(Some(gate)), true));
-        assert!(!owns_render_lease(&step(None), true));
+        assert!(!owns_gpu_lease(&step(Some(gate)), true));
+        assert!(!owns_gpu_lease(&step(None), true));
     }
 }
 

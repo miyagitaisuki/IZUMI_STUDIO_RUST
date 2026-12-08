@@ -3,6 +3,7 @@ pub mod blender;
 pub mod canary;
 pub mod clients;
 pub mod imeji;
+pub mod imeji_start;
 pub mod layout_report;
 pub mod lease_guard;
 pub mod orchestrator;
