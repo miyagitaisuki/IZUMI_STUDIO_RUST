@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { AbsoluteFill, Img, Loop, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
 import { IzumiLayered, buildVnVisemes, parseIzumiSpec } from "../IzumiLayered";
 import { mouthAt } from "../visemes";
@@ -141,6 +141,13 @@ const SceneOverlay: React.FC<{ overlay?: OverlaySpec; isShort?: boolean }> = ({ 
 };
 
 
+const isBackgroundOverlay = (overlay?: OverlaySpec): boolean =>
+  overlay?.kind === "grid_notebook" ||
+  overlay?.kind === "washi_paper" ||
+  overlay?.kind === "dust_particles" ||
+  overlay?.kind === "god_ray" ||
+  overlay?.kind === "luminous_ribbon";
+
 const BoardStage: React.FC<{ scene: LessonScene; hideBoard?: boolean; beats?: number[]; length?: number }> = ({
   scene,
   hideBoard = false,
@@ -172,23 +179,25 @@ const BoardStage: React.FC<{ scene: LessonScene; hideBoard?: boolean; beats?: nu
   const sp =
     (lineSprites && lineSprites[activeIdx]) ||
     ("sprite" in scene && typeof scene.sprite === "string" ? scene.sprite : "izumi-vn/izumi_teacher/O01_explaining.png");
+  const isSoloTeacher = !lineSprites || new Set(lineSprites.map((s) => (s.includes("cast/fumi") ? "fumi" : s.includes("cast/hana") ? "hana" : "izumi"))).size <= 1;
   const lst =
-    "listenerSprite" in scene && typeof scene.listenerSprite === "string" && scene.listenerSprite.trim()
+    !isSoloTeacher && "listenerSprite" in scene && typeof scene.listenerSprite === "string" && scene.listenerSprite.trim()
       ? scene.listenerSprite
       : undefined;
+  const overlay = "overlay" in scene ? scene.overlay : undefined;
   const breath = 1 + Math.sin(frame / 24) * 0.004;
+  const camScale = isVideoBg ? interpolate(frame / fps, [0, Math.max(0.5, length ?? 5)], [1, 1.04], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       {bg ? (
         isVideoBg ? (
-          <Loop durationInFrames={Math.round(fps * 5)}>
-            <OffthreadVideo src={staticFile(bg)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-          </Loop>
+          <OffthreadVideo src={staticFile(bg)} muted style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${camScale})` }} />
         ) : (
           <Img src={staticFile(bg)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         )
       ) : null}
       <AbsoluteFill style={{ background: "rgba(255, 255, 255, 0.36)" }} />
+      {overlay && isBackgroundOverlay(overlay) ? <SceneOverlay overlay={overlay} isShort={isShort} /> : null}
       {showCast ? (
         <>
           {lst ? <VnAvatar sprite={lst} frame={frame} fps={fps} mouth="n" opacity={1} breath={breath} side="left" hasBoard /> : null}
@@ -226,16 +235,32 @@ const Body: React.FC<{ scene: LessonScene; duration: number; beats?: number[]; l
       return <Examples scene={scene} duration={duration} beats={beats} />;
     case "practice": {
       const realDuration = length ?? duration;
+      const questionEndSec = Array.isArray(beats) && beats.length >= 2 && beats[1] > 0 ? beats[1] : undefined;
       return (
         <>
-          <Practice scene={scene} duration={realDuration} />
-          <Accent kind="check" at={practiceTiming(realDuration, scene.think ?? 5, scene.options.length, scene.delay ?? 0).reveal} duration={2.2} pos={{ right: 420, top: 140 }} />
+          <Practice scene={scene} duration={realDuration} beats={beats} />
+          <Accent kind="check" at={practiceTiming(realDuration, scene.think ?? 5, scene.options.length, scene.delay ?? 0, questionEndSec).reveal} duration={2.2} pos={{ right: 420, top: 140 }} />
         </>
       );
     }
-    case "vn":
+    case "vn": {
       // Lesson passes a huge `duration` so the transition does the leaving; `length` is the real time.
-      return <Vn scene={scene} duration={length ?? duration} beats={beats} hideBoard={hideBoard} />;
+      const vnW = useVideoConfig();
+      const vnShort = vnW.width < vnW.height;
+      return (
+        <Vn
+          scene={scene}
+          duration={length ?? duration}
+          beats={beats}
+          hideBoard={hideBoard}
+          bgOverlay={
+            scene.overlay && isBackgroundOverlay(scene.overlay) ? (
+              <SceneOverlay overlay={scene.overlay} isShort={vnShort} />
+            ) : undefined
+          }
+        />
+      );
+    }
     case "keyword":
       return <Keyword scene={scene} duration={duration} />;
     case "custom_scene": {
@@ -284,8 +309,15 @@ export const SceneView: React.FC<{
   const content = (
     <>
       <BoardStage scene={scene} hideBoard={hideBoard} beats={beats} length={length ?? duration} />
+      {overlay && scene.template === "keyword" && isBackgroundOverlay(overlay) ? (
+        <div style={{ position: "absolute", inset: 0, zIndex: 0, pointerEvents: "none" }}>
+          <SceneOverlay overlay={overlay} isShort={isShort} />
+        </div>
+      ) : null}
       <Body scene={scene} duration={duration} beats={beats} length={length} hideBoard={hideBoard} cueOffset={cueOffset} />
-      {overlay ? <SceneOverlay overlay={overlay} isShort={isShort} /> : null}
+      {overlay && !isBackgroundOverlay(overlay) ? (
+        <SceneOverlay overlay={overlay} isShort={isShort} />
+      ) : null}
       {"accent" in scene && scene.accent ? (
         <Accent
           kind={scene.accent}

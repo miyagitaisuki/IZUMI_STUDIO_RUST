@@ -830,11 +830,12 @@ export const Examples: React.FC<P<ExamplesScene> & { beats?: number[] }> = ({ sc
 const LETTERS = ["1", "2", "3", "4"];
 
 /** Question and choices, a ring counting down, then the right choice lights up. */
-export const Practice: React.FC<P<PracticeScene>> = ({ scene, duration }) => {
+export const Practice: React.FC<P<PracticeScene> & { beats?: number[] }> = ({ scene, duration, beats }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const sec = frame / fps;
-  const { countFrom, reveal } = practiceTiming(duration, scene.think ?? 5, scene.options.length, scene.delay ?? 0);
+  const questionEndSec = Array.isArray(beats) && beats.length >= 2 && beats[1] > 0 ? beats[1] : undefined;
+  const { countFrom, reveal } = practiceTiming(duration, scene.think ?? 5, scene.options.length, scene.delay ?? 0, questionEndSec);
   const shown = useReveal(reveal);
   const left = Math.max(0, Math.ceil(reveal - sec));
   const ring = interpolate(sec, [countFrom, reveal], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });

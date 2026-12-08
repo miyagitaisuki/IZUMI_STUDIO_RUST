@@ -3,121 +3,179 @@
     "ok": false,
     "errors": [
       "[scenes.1.accent_duration] Input should be greater than 0"
-    ]
+    ],
+    "warning_codes": []
   },
   "accent_ok": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "accent_pointer_no_pos": {
     "ok": false,
     "errors": [
       "[scenes.1] pointer accent 'arrow_handdrawn' requires `accent_pos` so it targets an item on the board instead of floating in empty space"
-    ]
+    ],
+    "warning_codes": []
   },
   "accent_pointer_with_pos": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "accent_unknown": {
     "ok": false,
     "errors": [
       "[scenes.1] unknown `accent` 'no_such_accent' (see section 8.2 of build/brief.md)"
-    ]
+    ],
+    "warning_codes": []
   },
   "anchor_none_cue_ok": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "aspect_invalid": {
     "ok": false,
     "errors": [
       "[aspect] Input should be '16:9' or '9:16'"
-    ]
+    ],
+    "warning_codes": []
   },
   "bgm_dict": {
     "ok": false,
     "errors": [
       "[storyboard] bgm: không dùng AI tạo nhạc (dict/prompt) cho BGM — nhạc nền chính thức dùng Google Lyria (`assets/audio/bgm/lyria_*.mp3`). Hãy bỏ trường `bgm` hoặc chỉ ghi tên mood/track Lyria (vd: 'upbeat', 'vn', 'clubroom', 'long'); AI âm thanh chỉ dùng cho `sfx_prompts`."
-    ]
+    ],
+    "warning_codes": []
   },
   "bgm_long_str": {
     "ok": false,
     "errors": [
       "[storyboard] bgm: không dùng AI tạo nhạc (dict/prompt) cho BGM — nhạc nền chính thức dùng Google Lyria (`assets/audio/bgm/lyria_*.mp3`). Hãy bỏ trường `bgm` hoặc chỉ ghi tên mood/track Lyria (vd: 'upbeat', 'vn', 'clubroom', 'long'); AI âm thanh chỉ dùng cho `sfx_prompts`."
-    ]
+    ],
+    "warning_codes": []
   },
   "bgm_name": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "bgm_spaces": {
     "ok": false,
     "errors": [
       "[storyboard] bgm: không dùng AI tạo nhạc (dict/prompt) cho BGM — nhạc nền chính thức dùng Google Lyria (`assets/audio/bgm/lyria_*.mp3`). Hãy bỏ trường `bgm` hoặc chỉ ghi tên mood/track Lyria (vd: 'upbeat', 'vn', 'clubroom', 'long'); AI âm thanh chỉ dùng cho `sfx_prompts`."
-    ]
+    ],
+    "warning_codes": []
   },
   "broken_furigana": {
     "ok": false,
     "errors": [
       "[scenes.1] broken furigana after kana (あ{あ}) in 'あ{あ}'; place {reading} immediately after Kanji so it does not leak as literal braces"
-    ]
+    ],
+    "warning_codes": []
   },
   "creative_repeat_ok": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "cue_end_before_start": {
     "ok": false,
     "errors": [
       "[scenes.1] `cue_end` (3) < `cue_start` (5)"
-    ]
+    ],
+    "warning_codes": []
   },
   "cue_negative": {
     "ok": false,
     "errors": [
       "[scenes.1.cue_start] Input should be greater than or equal to 0"
-    ]
+    ],
+    "warning_codes": []
   },
   "deprecated_overlay": {
     "ok": false,
     "errors": [
       "[scenes.1] deprecated overlay 'bokeh_warm' is forbidden"
+    ],
+    "warning_codes": []
+  },
+  "dir_indoor_dust_ok": {
+    "ok": true,
+    "errors": [],
+    "warning_codes": []
+  },
+  "dir_indoor_overlay_sakura_warn": {
+    "ok": true,
+    "errors": [],
+    "warning_codes": [
+      "DIR_INDOOR_WEATHER_PARTICLES"
+    ]
+  },
+  "dir_indoor_particles_rain_warn": {
+    "ok": true,
+    "errors": [],
+    "warning_codes": [
+      "DIR_INDOOR_WEATHER_PARTICLES"
+    ]
+  },
+  "dir_outdoor_sakura_ok": {
+    "ok": true,
+    "errors": [],
+    "warning_codes": []
+  },
+  "dir_quiz_after_intro_ok": {
+    "ok": true,
+    "errors": [],
+    "warning_codes": []
+  },
+  "dir_quiz_first_warn": {
+    "ok": true,
+    "errors": [],
+    "warning_codes": [
+      "DIR_QUIZ_MISSING_INTRO"
     ]
   },
   "duplicate_scene_id": {
     "ok": false,
     "errors": [
       "[storyboard] scenes[1] (s00): duplicate scene_id"
-    ]
+    ],
+    "warning_codes": []
   },
   "empty_background": {
     "ok": false,
     "errors": [
       "[scenes.1.background] String should have at least 1 character"
-    ]
+    ],
+    "warning_codes": []
   },
   "empty_lesson_id": {
     "ok": false,
     "errors": [
       "[lesson_id] String should have at least 1 character"
-    ]
+    ],
+    "warning_codes": []
   },
   "empty_scene_id": {
     "ok": false,
     "errors": [
       "[scenes.1.scene_id] String should have at least 1 character"
-    ]
+    ],
+    "warning_codes": []
   },
   "extra_unknown_key_ok": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "factory_custom_scene": {
     "ok": false,
     "errors": [
       "[storyboard] scenes[1] (s01): custom_scene is forbidden in lane='factory'"
-    ]
+    ],
+    "warning_codes": []
   },
   "factory_diversity_4": {
     "ok": false,
@@ -126,185 +184,220 @@
       "[storyboard] scenes[2] (s02): repeats main_component 'cards' back-to-back with scenes[1] — vary components for visual rhythm",
       "[storyboard] scenes[3] (s03): repeats main_component 'cards' back-to-back with scenes[2] — vary components for visual rhythm",
       "[storyboard] low component diversity: only 1 distinct component(s) across 4 scenes (require >= 2)"
-    ]
+    ],
+    "warning_codes": []
   },
   "factory_lane_valid": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "factory_no_overlay": {
     "ok": false,
     "errors": [
       "[storyboard] scenes[1] (s01): layer 3 `overlay` is required in lane='factory'"
-    ]
+    ],
+    "warning_codes": []
   },
   "factory_repeat_comp": {
     "ok": false,
     "errors": [
       "[storyboard] scenes[1] (s01): repeats main_component 'cards' back-to-back with scenes[0] — vary components for visual rhythm"
-    ]
+    ],
+    "warning_codes": []
   },
   "forbidden_time_key": {
     "ok": false,
     "errors": [
       "[scenes.1] forbidden hardcoded timing key 'start_s' (use Audio-First `anchor` or `cue_start` instead)"
-    ]
+    ],
+    "warning_codes": []
   },
   "invalid_json": {
     "ok": false,
     "errors": [
       "invalid JSON in storyboard.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
-    ]
+    ],
+    "warning_codes": []
   },
   "ja_outside_quotes_warn_only": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "lane_invalid": {
     "ok": false,
     "errors": [
       "[lane] Input should be 'creative' or 'factory'"
-    ]
+    ],
+    "warning_codes": []
   },
   "lesson_18": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "lesson_4": {
     "ok": false,
     "errors": [
       "[scenes.1] bare lesson number without '第' ('四課'/'八課'/'4課'/'8課') in '4課 あいさつ' causes AivisTTS to misread as よっか/ようか; prefix with '第'"
-    ]
+    ],
+    "warning_codes": []
   },
   "lesson_d4": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "lesson_dk8": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "lesson_fw8": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "lesson_k4": {
     "ok": false,
     "errors": [
       "[scenes.1] bare lesson number without '第' ('四課'/'八課'/'4課'/'8課') in '四課 あいさつ' causes AivisTTS to misread as よっか/ようか; prefix with '第'"
-    ]
+    ],
+    "warning_codes": []
   },
   "lesson_k8": {
     "ok": false,
     "errors": [
       "[scenes.1] bare lesson number without '第' ('四課'/'八課'/'4課'/'8課') in '八課 あいさつ' causes AivisTTS to misread as よっか/ようか; prefix with '第'"
-    ]
+    ],
+    "warning_codes": []
   },
   "lesson_pre": {
     "ok": false,
     "errors": [
       "[scenes.1] bare lesson number without '第' ('四課'/'八課'/'4課'/'8課') in 'その四課' causes AivisTTS to misread as よっか/ようか; prefix with '第'"
-    ]
+    ],
+    "warning_codes": []
   },
   "lesson_z8": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "level_invalid": {
     "ok": false,
     "errors": [
       "[level] Input should be 'N5', 'N4', 'N3', 'N2' or 'N1'"
-    ]
+    ],
+    "warning_codes": []
   },
   "line_at_limit_vi": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "line_ja_at_limit": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "line_ja_long": {
     "ok": false,
     "errors": [
       "[storyboard] scenes[1].text_lines[0]: length 40 exceeds N2 limit (36 chars): 'ああああああああああああああああああああああああああああああああ...'"
-    ]
+    ],
+    "warning_codes": []
   },
   "line_ja_over_limit": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "line_over_limit_vi": {
     "ok": false,
     "errors": [
       "[storyboard] scenes[1].text_lines[0]: length 43 exceeds N2 limit (42 chars): 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...'"
-    ]
+    ],
+    "warning_codes": []
   },
   "missing_anchor": {
     "ok": false,
     "errors": [
       "[scenes.1] must provide `anchor` (e.g. 'u00..u02') or `cue_start` — never omit timing anchor"
-    ]
+    ],
+    "warning_codes": []
   },
   "n3_bare_kanji_ok": {
     "ok": false,
     "errors": [
       "[storyboard] scenes[1].text_lines[0]: level N3 requires furigana on Kanji (use `漢字{かな}` or `{漢字|かな}`): '日本語'"
-    ]
+    ],
+    "warning_codes": []
   },
   "n4_bare_kanji": {
     "ok": false,
     "errors": [
       "[storyboard] scenes[1].text_lines[0]: level N4 requires furigana on Kanji (use `漢字{かな}` or `{漢字|かな}`): '日本語'"
-    ]
+    ],
+    "warning_codes": []
   },
   "n5_bare_kanji": {
     "ok": false,
     "errors": [
       "[storyboard] scenes[1].text_lines[0]: level N5 requires furigana on Kanji (use `漢字{かな}` or `{漢字|かな}`): '漢字を勉強します'"
-    ]
+    ],
+    "warning_codes": []
   },
   "n5_ruby_ok": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "n5_ruby_pipe_ok": {
     "ok": false,
     "errors": [
       "[storyboard] scenes[1].text_lines[0]: level N5 requires furigana on Kanji (use `漢字{かな}` or `{漢字|かな}`): '{漢字|かんじ}を勉強'"
-    ]
+    ],
+    "warning_codes": []
   },
   "no_lesson_id": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "overlay_dep_in_list": {
     "ok": false,
     "errors": [
       "[scenes.1] deprecated overlay 'sparkle_dust' is forbidden"
-    ]
+    ],
+    "warning_codes": []
   },
   "overlay_empty_list": {
     "ok": false,
     "errors": [
       "[scenes.1] layer 3 `overlay` list must contain at least one non-empty item"
-    ]
+    ],
+    "warning_codes": []
   },
   "overlay_empty_str": {
     "ok": false,
     "errors": [
       "[scenes.1] layer 3 `overlay` must be non-empty (e.g. 'dust_particles', 'danmaku', 'sfx:whoosh')"
-    ]
+    ],
+    "warning_codes": []
   },
   "overlay_null": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "overlay_prefix_bokeh": {
     "ok": false,
     "errors": [
       "[scenes.1] deprecated overlay 'bokeh_x' is forbidden"
-    ]
+    ],
+    "warning_codes": []
   },
   "real_try_n2_48_52": {
     "ok": false,
@@ -317,70 +410,83 @@
       "[scenes.21] deprecated overlay 'light_leak_warm' is forbidden",
       "[scenes.23] deprecated overlay 'bokeh_warm' is forbidden",
       "[scenes.27] deprecated overlay 'sparkle_dust' is forbidden"
-    ]
+    ],
+    "warning_codes": []
   },
   "role_invalid": {
     "ok": false,
     "errors": [
       "[scenes.1.role] Input should be 'hook', 'content', 'quiz', 'recap' or 'cta'"
-    ]
+    ],
+    "warning_codes": []
   },
   "role_ok": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "scene_not_object": {
     "ok": false,
     "errors": [
       "[scenes.1] Input should be a valid dictionary or instance of StoryboardScene"
-    ]
+    ],
+    "warning_codes": []
   },
   "scenes_not_list": {
     "ok": false,
     "errors": [
       "[scenes] Input should be a valid list"
-    ]
+    ],
+    "warning_codes": []
   },
   "single_scene": {
     "ok": false,
     "errors": [
       "[scenes] List should have at least 2 items after validation, not 1"
-    ]
+    ],
+    "warning_codes": []
   },
   "source_bad": {
     "ok": false,
     "errors": [
       "[scenes.1] `source` 'bad source' sai định dạng: <SÁCH>-<bài>[-<trang/mục>], vd 'MNN-L12-p3'"
-    ]
+    ],
+    "warning_codes": []
   },
   "source_ok": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "time_key_duration": {
     "ok": false,
     "errors": [
       "[scenes.1] forbidden hardcoded timing key 'duration' (use Audio-First `anchor` or `cue_start` instead)"
-    ]
+    ],
+    "warning_codes": []
   },
   "time_key_null_ok": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   },
   "top_level_array": {
     "ok": false,
     "errors": [
       "[storyboard] Input should be a valid dictionary or instance of Storyboard"
-    ]
+    ],
+    "warning_codes": []
   },
   "unknown_component": {
     "ok": false,
     "errors": [
       "[scenes.1.main_component] Input should be 'cards', 'doc', 'chalkboard', 'kaiwa', 'drills', 'compare', 'email', 'grammar', 'chart', 'title_card', 'image_scene', 'practice', 'dialogue', 'vn' or 'custom_scene'"
-    ]
+    ],
+    "warning_codes": []
   },
   "valid_minimal": {
     "ok": true,
-    "errors": []
+    "errors": [],
+    "warning_codes": []
   }
 }

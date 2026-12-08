@@ -506,6 +506,48 @@ def structure_warnings(raw: dict[str, Any], lesson_dir: Path) -> list[str]:
     return warns
 
 
+INDOOR_BACKGROUNDS = frozenset({
+    "office", "office2", "class", "seminar", "lobby", "desk", "desk2", "meeting", "meeting2",
+    "lounge", "workspace", "library", "kitchen", "bedroom",
+})
+INDOOR_BG_KEYWORDS = ("office", "classroom", "meeting", "indoor", "desk", "library", "lounge")
+OUTDOOR_WEATHER = frozenset({"sakura", "rain", "snow"})
+
+
+def quiz_intro_and_indoor_warnings(scenes: list[dict[str, Any]]) -> list[str]:
+    """Cảnh báo mềm, khớp luật `check_quiz_intro_and_indoor_particles` ở Rust (parity `dir_*`).
+
+    - `DIR_QUIZ_MISSING_INTRO`: cảnh đầu là quiz/practice mà chưa có dẫn nhập.
+    - `DIR_INDOOR_WEATHER_PARTICLES`: nền trong nhà nhưng gắn hạt ngoài trời (sakura/rain/snow).
+    Không chặn bài; mã nằm đầu câu cảnh báo để `--check` và test parity đối chiếu.
+    """
+    warns: list[str] = []
+    if not scenes:
+        return warns
+    first = scenes[0]
+    if first.get("role") in ("quiz", "practice") or first.get("main_component") in ("quiz", "practice"):
+        warns.append(
+            "[DIR_QUIZ_MISSING_INTRO] scenes[0] "
+            f"({first.get('scene_id')}): cảnh đầu tiên là `quiz` nhưng thiếu câu/cảnh dẫn nhập trước đó"
+        )
+    for idx, sc in enumerate(scenes):
+        bg = str(sc.get("background") or "").strip().lower()
+        is_indoor = bg in INDOOR_BACKGROUNDS or any(kw in bg for kw in INDOOR_BG_KEYWORDS)
+        if not is_indoor:
+            continue
+        particles = sc.get("particles")
+        particle_kind = particles.strip().lower() if isinstance(particles, str) else ""
+        overlay = sc.get("overlay")
+        items = [overlay] if isinstance(overlay, str) else (overlay if isinstance(overlay, list) else [])
+        overlay_weather = any(isinstance(s, str) and s.strip().lower() in OUTDOOR_WEATHER for s in items)
+        if particle_kind in OUTDOOR_WEATHER or overlay_weather:
+            warns.append(
+                f"[DIR_INDOOR_WEATHER_PARTICLES] scenes[{idx}] ({sc.get('scene_id')}): "
+                f"nền trong nhà ('{sc.get('background')}') nhưng gắn hạt ngoài trời ('{particle_kind}')"
+            )
+    return warns
+
+
 def validate_storyboard_file(storyboard_path: Path | str) -> tuple[bool, list[str], dict[str, Any] | None]:
     """Validate `storyboard.json`; on PASS writes `build/.approved_hash` & `build/filtered_api_docs.md`."""
     sb_path = Path(storyboard_path).resolve()
@@ -559,6 +601,7 @@ def validate_storyboard_file(storyboard_path: Path | str) -> tuple[bool, list[st
         + screen_language_warnings(raw["scenes"])
         + pacing_and_blender_warnings(raw, lesson_dir, proj_cfg)
         + structure_warnings(raw, lesson_dir)
+        + quiz_intro_and_indoor_warnings(raw["scenes"])
     )
     return True, [], approval
 

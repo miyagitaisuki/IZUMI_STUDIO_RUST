@@ -138,8 +138,8 @@ export const Jp: React.FC<{
   const nodes: ReactNode[] = [];
   let last = 0;
   const hlStyle: CSSProperties = onDark
-    ? { color: C.red, fontWeight: 800, background: "rgba(255, 255, 255, 0.94)", padding: "1px 8px", borderRadius: 10 }
-    : { color: C.red, fontWeight: 800 };
+    ? { color: "#dc2626", fontWeight: 800, background: "rgba(255, 255, 255, 0.94)", padding: "1px 8px", borderRadius: 10 }
+    : { color: "#dc2626", fontWeight: 800 };
   for (const m of text.matchAll(HIGHLIGHT)) {
     const at = m.index ?? 0;
     if (at > last) nodes.push(...renderRuby(text.slice(last, at), `p${at}`, rtScale));

@@ -666,6 +666,7 @@ pub fn validate_storyboard_with_defaults(
     if lane == "factory" {
         check_factory_lane(&sb.scenes, &mut out);
     }
+    check_quiz_intro_and_indoor_particles(&sb.scenes, &mut out);
     out
 }
 
@@ -753,6 +754,94 @@ fn check_factory_lane(scenes: &[SceneSpec], out: &mut Vec<GateViolation>) {
     }
 }
 
+fn check_quiz_intro_and_indoor_particles(scenes: &[SceneSpec], out: &mut Vec<GateViolation>) {
+    if let Some(first) = scenes.first() {
+        let is_quiz = first
+            .role
+            .as_deref()
+            .is_some_and(|r| r == "quiz" || r == "practice")
+            || matches!(first.main_component.as_str(), "quiz" | "practice");
+        if is_quiz {
+            out.push(GateViolation::warning(
+                "DIR_QUIZ_MISSING_INTRO",
+                Some(FILE.to_string()),
+                None,
+                None,
+                format!(
+                    "scenes[0] ({}): cảnh đầu tiên là `quiz` nhưng thiếu câu/cảnh dẫn nhập trước đó",
+                    first.scene_id
+                ),
+                Some("Thêm cảnh mở đầu/dẫn nhập trước khi vào Trắc nghiệm đầu tiên"),
+            ));
+        }
+    }
+
+    for (idx, sc) in scenes.iter().enumerate() {
+        let bg_low = sc.background.trim().to_ascii_lowercase();
+        let is_indoor = matches!(
+            bg_low.as_str(),
+            "office"
+                | "office2"
+                | "class"
+                | "seminar"
+                | "lobby"
+                | "desk"
+                | "desk2"
+                | "meeting"
+                | "meeting2"
+                | "lounge"
+                | "workspace"
+                | "library"
+                | "kitchen"
+                | "bedroom"
+        ) || [
+            "office",
+            "classroom",
+            "meeting",
+            "indoor",
+            "desk",
+            "library",
+            "lounge",
+        ]
+        .iter()
+        .any(|kw| bg_low.contains(kw));
+        if is_indoor {
+            let particle_kind = sc
+                .extra
+                .get("particles")
+                .and_then(|v| v.as_str())
+                .map(|s| s.trim().to_ascii_lowercase())
+                .unwrap_or_default();
+            let overlay_weather = match &sc.overlay {
+                Some(Overlay::One(s)) => {
+                    let low = s.trim().to_ascii_lowercase();
+                    matches!(low.as_str(), "sakura" | "rain" | "snow")
+                }
+                Some(Overlay::Many(items)) => items.iter().any(|s| {
+                    let low = s.trim().to_ascii_lowercase();
+                    matches!(low.as_str(), "sakura" | "rain" | "snow")
+                }),
+                None => false,
+            };
+            let outdoor_weather =
+                matches!(particle_kind.as_str(), "sakura" | "rain" | "snow") || overlay_weather;
+            if outdoor_weather {
+                out.push(GateViolation::warning(
+                    "DIR_INDOOR_WEATHER_PARTICLES",
+                    Some(FILE.to_string()),
+                    None,
+                    None,
+                    format!(
+                        "scenes[{idx}] ({}): nền trong nhà ('{}') nhưng gắn hạt ngoài trời ('{particle_kind}')",
+                        sc.scene_id, sc.background
+                    ),
+                    Some("Đổi sang `dust` hoặc `sparkle` cho bối cảnh trong nhà"),
+                ));
+            }
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -776,6 +865,20 @@ mod tests {
             scene("s1", "cards", "dust_particles")
         );
         assert!(run(&json).is_empty());
+    }
+
+    #[test]
+    fn warns_when_quiz_is_first_or_indoor_has_outdoor_particles() {
+        let json = r#"{
+            "lesson_id":"x",
+            "scenes":[
+                {"scene_id":"s0","role":"quiz","background":"OFFICE","main_component":"cards","overlay":"dust_particles","anchor":"u00","particles":"sakura"},
+                {"scene_id":"s1","role":"content","background":"CLASS","main_component":"vn","overlay":"dust_particles","anchor":"u01"}
+            ]
+        }"#;
+        let codes = run(json);
+        assert!(codes.contains(&"DIR_QUIZ_MISSING_INTRO".to_string()));
+        assert!(codes.contains(&"DIR_INDOOR_WEATHER_PARTICLES".to_string()));
     }
 
     #[test]
