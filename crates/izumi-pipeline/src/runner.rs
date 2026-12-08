@@ -364,6 +364,7 @@ async fn run_native_step(
     native: &NativeStep,
     log_path: &Path,
     started: Instant,
+    hub_url: &str,
 ) -> Result<StepRunResult, RunnerError> {
     let timeout_ms = step.timeout_s.saturating_mul(1000);
     let lesson_dir = match native {
@@ -382,7 +383,7 @@ async fn run_native_step(
                         ))
                     }
                 });
-            return finish_media_step(step, result, log_path, started).await;
+            return finish_in_process_step(step, result, log_path, started).await;
         }
         NativeStep::BrandConcat {
             brand_dir,
@@ -390,7 +391,7 @@ async fn run_native_step(
             out,
         } => {
             let result = izumi_media::brand::concat(brand_dir, clip, out, timeout_ms).await;
-            return finish_media_step(step, result, log_path, started).await;
+            return finish_in_process_step(step, result, log_path, started).await;
         }
         NativeStep::Mix {
             audio_dir,
@@ -417,7 +418,7 @@ async fn run_native_step(
             opts.ink_events = sidecar(".ink-events.json");
             opts.sfx_events = sidecar(".sfx-events.json");
             let result = izumi_media::mix::mix(&opts, timeout_ms).await;
-            return finish_media_step(step, result, log_path, started).await;
+            return finish_in_process_step(step, result, log_path, started).await;
         }
         NativeStep::BrandApply {
             brand_dir,
@@ -426,7 +427,7 @@ async fn run_native_step(
             short,
         } => {
             let result = izumi_media::brand::apply(brand_dir, video, out, *short, timeout_ms).await;
-            return finish_media_step(step, result, log_path, started).await;
+            return finish_in_process_step(step, result, log_path, started).await;
         }
         // `run_step` dựng mp4 trước subprocess; không đi qua đường này.
         NativeStep::OpencutRender { .. } => {
@@ -434,6 +435,13 @@ async fn run_native_step(
                 label: step.label.clone(),
                 message: "opencut_render không chạy như bước native độc lập".to_string(),
             });
+        }
+        NativeStep::Assets2b {
+            lesson_dir,
+            repo_dir,
+        } => {
+            let result = run_assets2b_step(step, lesson_dir, repo_dir, hub_url).await;
+            return finish_in_process_step(step, result, log_path, started).await;
         }
         NativeStep::VislibToml {
             lesson_dir,
@@ -489,10 +497,29 @@ async fn run_native_step(
     })
 }
 
-/// Ghi log và đổi kết quả của một bước media chạy trong tiến trình.
-async fn finish_media_step(
+/// Bước 2b trong tiến trình: `repo_dir` là `apps/opencut`, gốc dự án ở trên hai cấp.
+async fn run_assets2b_step(
     step: &Step,
-    result: Result<(), izumi_media::MediaError>,
+    lesson_dir: &Path,
+    repo_dir: &Path,
+    hub_url: &str,
+) -> Result<(), String> {
+    use crate::assets2b::{project_db_path, run, Assets2bConfig};
+
+    let root = repo_dir.parent().and_then(Path::parent).unwrap_or(repo_dir);
+    let cfg = Assets2bConfig::for_project(root, hub_url, None, None);
+    let db = izumi_db::IzumiDb::open(&project_db_path(root)).map_err(|e| e.to_string())?;
+    let limit = std::time::Duration::from_secs(step.timeout_s);
+    match tokio::time::timeout(limit, run(lesson_dir, &cfg, &db)).await {
+        Ok(result) => result.map(drop).map_err(|e| e.to_string()),
+        Err(_) => Err(format!("quá hạn {} giây", step.timeout_s)),
+    }
+}
+
+/// Ghi log và đổi kết quả của một bước chạy trong tiến trình.
+async fn finish_in_process_step<E: std::fmt::Display>(
+    step: &Step,
+    result: Result<(), E>,
     log_path: &Path,
     started: Instant,
 ) -> Result<StepRunResult, RunnerError> {
@@ -600,7 +627,7 @@ pub async fn run_step(
         Some(NativeStep::OpencutRender { project, output }) => {
             rendered_mp4 = render_before_step(step, project, output, &logs_dir, hub_url).await?;
         }
-        Some(native) => return run_native_step(step, native, &log_path, started).await,
+        Some(native) => return run_native_step(step, native, &log_path, started, hub_url).await,
     }
 
     // "audit preview" là bước gộp (`lesson.ts audit-preview`), cũng cần TSX đã đồng bộ.

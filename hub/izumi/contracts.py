@@ -275,6 +275,21 @@ def _commands(reg: Registry) -> list[Finding]:
     return out
 
 
+def _missing_in_rust_cli(base: Path, words: list[str]) -> list[str]:
+    """`izumi_bin.py` chuyển tiếp sang binary Rust: lệnh con và cờ phải có trong mã clap của `izumi-cli`."""
+    src = base.resolve().parents[1] / "crates" / "izumi-cli" / "src"
+    text = "".join(_read(f) or "" for f in sorted(src.glob("*.rs")))
+    missing = []
+    for word in words:
+        if word.startswith("--"):
+            pattern = rf"\b{word[2:].replace('-', '_')}\s*:"
+        else:
+            pattern = rf"\b{''.join(part.capitalize() for part in word.split('-'))}\b"
+        if not re.search(pattern, text):
+            missing.append(word)
+    return missing
+
+
 def _cli_manifests(reg: Registry) -> list[Finding]:
     """File khai báo lệnh CLI (`izumi.commands.json`): script có thật, lệnh con và mọi cờ có trong mã script."""
     import json as _json
@@ -317,10 +332,13 @@ def _cli_manifests(reg: Registry) -> list[Finding]:
             if script is None or not script.is_file():
                 bad.append(f"{name}: không thấy script {script}")
                 continue
-            text = _read(script) or ""
             words = [t for t in after if isinstance(t, str) and not t.startswith("{")]
             words += [t.get(k) for t in after if isinstance(t, dict) for k in ("opt", "flag", "repeat") if t.get(k)]
-            missing = [w for w in words if f'"{w}"' not in text and f"'{w}'" not in text]
+            if script.name == "izumi_bin.py":
+                missing = _missing_in_rust_cli(base, words)
+            else:
+                text = _read(script) or ""
+                missing = [w for w in words if f'"{w}"' not in text and f"'{w}'" not in text]
             params = set((item.get("params") or {}))
             used = {t.get("pos") or t.get("param") for t in argv if isinstance(t, dict)}
             if missing:

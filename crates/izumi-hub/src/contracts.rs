@@ -376,6 +376,51 @@ fn check_mcp_entries(reg: &Registry) -> Vec<Finding> {
 // CLI manifests (`izumi.commands.json`)
 // ---------------------------------------------------------------------------
 
+/// `izumi_bin.py` chuyển tiếp sang binary Rust: lệnh con và cờ phải có trong mã clap của
+/// `izumi-cli`. `base` là thư mục app (`apps/opencut`).
+fn missing_in_rust_cli<'a>(base: &Path, words: Vec<&'a str>) -> Vec<&'a str> {
+    let src = base.join("../../crates/izumi-cli/src");
+    let text: String = fs::read_dir(src)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter(|entry| entry.path().extension().is_some_and(|ext| ext == "rs"))
+        .filter_map(|entry| fs::read_to_string(entry.path()).ok())
+        .collect();
+    words
+        .into_iter()
+        .filter(|word| match word.strip_prefix("--") {
+            Some(flag) => !has_word(&text, &flag.replace('-', "_"), Some(':')),
+            None => !has_word(&text, &pascal_case(word), None),
+        })
+        .collect()
+}
+
+fn pascal_case(kebab: &str) -> String {
+    kebab
+        .split('-')
+        .flat_map(|part| {
+            let mut chars = part.chars();
+            chars
+                .next()
+                .map(|first| first.to_ascii_uppercase())
+                .into_iter()
+                .chain(chars)
+        })
+        .collect()
+}
+
+/// `needle` đứng thành một từ; có `then` thì ký tự khác trắng kế tiếp phải là nó.
+fn has_word(text: &str, needle: &str, then: Option<char>) -> bool {
+    let is_word = |c: char| c.is_alphanumeric() || c == '_';
+    text.match_indices(needle).any(|(at, _)| {
+        let rest = &text[at + needle.len()..];
+        !text[..at].chars().next_back().is_some_and(is_word)
+            && !rest.chars().next().is_some_and(is_word)
+            && then.is_none_or(|c| rest.trim_start().starts_with(c))
+    })
+}
+
 fn check_cli_manifests(reg: &Registry) -> Vec<Finding> {
     let mut out = Vec::new();
     for svc in reg.enabled() {
@@ -499,13 +544,17 @@ fn check_cli_manifests(reg: &Registry) -> Vec<Finding> {
                 }
             }
 
-            let missing: Vec<&str> = words
-                .into_iter()
-                .filter(|w| {
-                    !script_text.contains(&format!("\"{w}\""))
-                        && !script_text.contains(&format!("'{w}'"))
-                })
-                .collect();
+            let missing: Vec<&str> = if script_name == "izumi_bin.py" {
+                missing_in_rust_cli(base, words)
+            } else {
+                words
+                    .into_iter()
+                    .filter(|w| {
+                        !script_text.contains(&format!("\"{w}\""))
+                            && !script_text.contains(&format!("'{w}'"))
+                    })
+                    .collect()
+            };
             if !missing.is_empty() {
                 bad.push(format!(
                     "{name}: {script_name} không có {}",
@@ -803,4 +852,20 @@ fn py_non_code_lines(text: &str) -> BTreeSet<usize> {
         }
     }
     skip
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn izumi_bin_words_are_checked_against_the_rust_cli() {
+        let app = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../apps/opencut");
+        let known = vec!["media", "qc-video", "--bgm-delay"];
+        assert!(missing_in_rust_cli(&app, known).is_empty());
+        assert_eq!(
+            missing_in_rust_cli(&app, vec!["khong-co", "--khong-co"]),
+            ["khong-co", "--khong-co"]
+        );
+    }
 }

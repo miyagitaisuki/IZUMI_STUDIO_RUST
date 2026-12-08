@@ -193,7 +193,7 @@
       "name": "audio_mix",
       "description": "Trộn nhạc nền dưới giọng (ducking), chuông chương, tiếng phấn/SFX, chuẩn -16 LUFS -> video final.",
       "cwd": ".",
-      "argv": ["{python}", "scripts/lesson_audio.py", "mix", {"pos": "video"}, {"opt": "--out", "param": "out"},
+      "argv": ["{python}", "scripts/izumi_bin.py", "media", "mix", {"pos": "video"}, {"opt": "--out", "param": "out"},
         {"opt": "--markers", "param": "markers"}, {"opt": "--bgm", "param": "bgm"}, {"opt": "--mood", "param": "mood"},
         {"opt": "--music-db", "param": "music_db"}, {"opt": "--ink-events", "param": "ink_events"}, {"opt": "--sfx-events", "param": "sfx_events"}],
       "params": {
@@ -213,7 +213,7 @@
       "name": "qc_video",
       "description": "QC video cuối: kích thước, thời lượng, âm lượng, khung đen/đứng hình (Short: 1080x1920, < 60 s).",
       "cwd": ".",
-      "argv": ["{python}", "scripts/lesson_qc.py", "video", {"pos": "file"}, {"flag": "--short", "param": "short"}],
+      "argv": ["{python}", "scripts/izumi_bin.py", "media", "qc-video", {"pos": "file"}, {"flag": "--short", "param": "short"}],
       "params": {"file": {"type": "string", "format": "path"}, "short": {"type": "boolean"}},
       "required": ["file"],
       "readonly": true,
@@ -251,12 +251,11 @@
       "name": "gen_assets",
       "description": "Sinh ảnh và sound effect (SFX) cho bài theo storyboard.json (image_prompt, sfx_prompts) qua IMEJI v2; ghi build/imeji_assets.json (không sinh BGM).",
       "cwd": ".",
-      "argv": ["{python}", "pipeline/2b_gen_assets.py", {"pos": "target"}, {"flag": "--dry-run", "param": "dry_run"}, {"flag": "--keep-vram", "param": "keep_vram"}, {"opt": "--engine", "param": "engine"}],
+      "argv": ["{python}", "scripts/izumi_bin.py", "pipeline", "assets2b", {"pos": "target"}, {"flag": "--dry-run", "param": "dry_run"}, {"flag": "--keep-vram", "param": "keep_vram"}],
       "params": {
         "target": {"type": "string", "format": "path", "description": "lessons/<ten> hoặc lessons/<ten>/storyboard.json"},
         "dry_run": {"type": "boolean"},
-        "keep_vram": {"type": "boolean", "description": "không nhả VRAM sau khi xong"},
-        "engine": {"type": "string", "enum": ["python", "rust"], "description": "python (mặc định): đường cũ; rust: bản native `izumi pipeline assets2b`, cùng đầu ra"}
+        "keep_vram": {"type": "boolean", "description": "không nhả VRAM sau khi xong"}
       },
       "required": ["target"],
       "timeout": 3600

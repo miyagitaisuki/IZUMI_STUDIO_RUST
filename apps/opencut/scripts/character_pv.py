@@ -15,8 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import lesson_audio  # noqa: E402
-import lesson_qc  # noqa: E402
+import izumi_bin  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 PUBLIC_DIR = REPO / "apps" / "intro" / "public"
@@ -286,22 +285,19 @@ def cmd_prepare() -> int:
 def mix_with_safe_peak(raw_mp4: Path, final_mp4: Path) -> None:
     """Mix Lyria BGM + chapter chimes + SFX onto raw_mp4, clamping True Peak <= -1.8 dBFS so AAC stays < -1.0 dBFS."""
     tmp_mixed = OUT_DIR / f"_tmp_mix_{final_mp4.name}"
-    lesson_audio.mix(
-        raw_mp4,
-        tmp_mixed,
-        bgm=BGM_FILE,
-        markers=OUT_DIR / "channel-intro-vn.markers.json",
-        music_db=-6.5,
-        sfx_events_path=OUT_DIR / "channel-intro-vn.sfx-events.json",
-    )
-    exe = lesson_audio.ffmpeg()
-    lesson_audio.run([
-        exe, "-y", "-loglevel", "error",
+    subprocess.run(izumi_bin.command(
+        "media", "mix", str(raw_mp4.resolve()), "--out", str(tmp_mixed.resolve()),
+        "--bgm", str(BGM_FILE.resolve()), "--music-db", "-6.5",
+        "--markers", str((OUT_DIR / "channel-intro-vn.markers.json").resolve()),
+        "--sfx-events", str((OUT_DIR / "channel-intro-vn.sfx-events.json").resolve()),
+    ), cwd=str(REPO), check=True)
+    subprocess.run([
+        os.environ.get("OPENCUT_FFMPEG") or "ffmpeg", "-y", "-loglevel", "error",
         "-i", str(tmp_mixed),
         "-af", "loudnorm=I=-16.0:TP=-2.2:LRA=11",
         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
         str(final_mp4),
-    ])
+    ], check=True)
     tmp_mixed.unlink(missing_ok=True)
 
 
@@ -319,7 +315,8 @@ def cmd_render() -> int:
         mix_with_safe_peak(raw_mp4, final_mp4)
         raw_mp4.unlink(missing_ok=True)
         print(f"mixed {final_mp4}")
-        rc = lesson_qc.main(["video", str(final_mp4)])
+        rc = subprocess.run(izumi_bin.command("media", "qc-video", str(final_mp4.resolve())),
+                            cwd=str(REPO), check=False).returncode
         if rc != 0:
             return rc
     return 0

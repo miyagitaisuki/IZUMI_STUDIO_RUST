@@ -133,6 +133,11 @@ pub enum NativeStep {
     },
     /// Kiểm video cuối (`izumi_media::video_qc`); không đạt thì bước lỗi.
     QcVideo { video: PathBuf, short: bool },
+    /// Sinh ảnh/SFX qua IMEJI v2 (`assets2b::run`); bước này tự xin GPU lease.
+    Assets2b {
+        lesson_dir: PathBuf,
+        repo_dir: PathBuf,
+    },
     /// Gắn logo góc, Short thêm intro dọc (`izumi_media::brand::apply`).
     BrandApply {
         brand_dir: PathBuf,
@@ -614,6 +619,13 @@ pub fn build_lesson_plan(
             ),
             repo,
             true,
+        );
+        set_native(
+            &mut steps,
+            NativeStep::Assets2b {
+                lesson_dir: lesson_dir.to_path_buf(),
+                repo_dir: repo.to_path_buf(),
+            },
         );
     }
 

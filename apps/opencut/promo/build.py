@@ -174,8 +174,8 @@ def build(name: str, stage: str) -> Path:
     events.write_text(json.dumps(sfx_events(spec)), encoding="utf-8")
     mixed = out / f"{stage}.mixed.mp4"
     music = spec.get("music", {})
-    mix = [sys.executable, str(APP / "scripts" / "lesson_audio.py"), "mix", str(raw), "-o", str(mixed),
-           "--sfx-events", str(events)]
+    izumi = [sys.executable, str(APP / "scripts" / "izumi_bin.py"), "media"]
+    mix = [*izumi, "mix", str(raw), "--out", str(mixed), "--sfx-events", str(events)]
     if music.get("file"):
         mix += ["--bgm", str(APP / music["file"]), "--music-db", str(music.get("db", -7))]
     run(mix, APP)
@@ -189,7 +189,7 @@ def build(name: str, stage: str) -> Path:
     raw.unlink()
     mixed.unlink()
     if stage == "final":
-        run([sys.executable, str(APP / "scripts" / "lesson_qc.py"), "video", str(final)], APP)
+        run([*izumi, "qc-video", str(final)], APP)
     return final
 
 

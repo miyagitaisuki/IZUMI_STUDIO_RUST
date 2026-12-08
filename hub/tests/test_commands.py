@@ -2,6 +2,7 @@
 import json
 import textwrap
 import unittest
+from pathlib import Path
 
 from izumi import contracts
 from izumi.commands import Catalog, CommandError, from_openapi
@@ -229,6 +230,12 @@ class CliSource(unittest.TestCase):
         self.assertEqual(found[0].level, "fail")
         self.assertIn("--khong-co", found[0].where)
         self.assertIn("thua", found[0].where)
+
+    def test_izumi_bin_commands_are_checked_against_the_rust_cli(self):
+        words = ["media", "qc-video", "--bgm-delay"]
+        base = Path(__file__).resolve().parents[2] / "apps" / "opencut"
+        self.assertEqual(contracts._missing_in_rust_cli(base, words), [])
+        self.assertEqual(contracts._missing_in_rust_cli(base, ["khong-co", "--khong-co"]), ["khong-co", "--khong-co"])
 
 
 if __name__ == "__main__":

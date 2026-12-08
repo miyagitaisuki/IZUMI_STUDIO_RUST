@@ -307,6 +307,10 @@ Hướng tiếp theo, theo thứ tự đề xuất:
 
 Ghi theo ngày, từ mới đến cũ.
 
+### 2026-12-08: `contracts` kiểm lệnh chuyển sang Rust (`6994ac5`)
+
+- Lệnh trong `izumi.commands.json` đi qua `scripts/izumi_bin.py` được so lệnh con và cờ với mã clap của `crates/izumi-cli`.
+
 ### 2026-11-27: Aoi không chạy lệnh xóa; `mcp-config` thêm `qwen-local`
 
 - `qwen.py`: chặn lệnh `destructive` hoặc tên có `delete/remove/purge/gc/clear/reset/prune/wipe/drop`; từ chối

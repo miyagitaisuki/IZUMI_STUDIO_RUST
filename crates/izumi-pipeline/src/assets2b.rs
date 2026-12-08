@@ -22,6 +22,7 @@ use crate::clients::ClientError;
 use crate::imeji::{
     AssetKind, AudioSfxRequest, GenerateResponse, ImageGenerateRequest, ImejiV2Client,
 };
+use crate::imeji_start::{ensure_running, ImejiAutostart, ImejiStartError};
 use crate::lease_guard::{acquire_gpu_or_fallback, GpuLeaseGuard, LeaseError};
 
 /// Tiền tố khóa `scene_cache` cho asset IMEJI (không cần migration: dùng chung bảng).
@@ -33,6 +34,7 @@ pub const HOLDER: &str = "2b_gen_assets";
 /// Thời hạn lease (giây), cùng mức với `izumi_pipeline` khi xin lease.
 pub const LEASE_TTL_SEC: u64 = 1800;
 
+const DEFAULT_IMEJI_URL: &str = "http://127.0.0.1:8002";
 const IMAGE_WAIT_SEC: f64 = 120.0;
 const SFX_WAIT_SEC: f64 = 90.0;
 const MAX_WAIT_SEC: f64 = 300.0;
@@ -50,6 +52,8 @@ pub enum Assets2bError {
     Lease(#[from] LeaseError),
     #[error(transparent)]
     Imeji(#[from] ClientError),
+    #[error(transparent)]
+    Start(#[from] ImejiStartError),
     #[error("IMEJI v2 job '{job_id}' failed: {message}")]
     JobFailed { job_id: String, message: String },
     #[error("IMEJI v2 job '{job_id}' timed out after {secs}s")]
@@ -77,6 +81,8 @@ pub struct Assets2bConfig {
     pub dry_run: bool,
     pub unload_after: bool,
     pub poll_interval: Duration,
+    /// Tự bật IMEJI khi cần sinh asset; `None` thì coi như dịch vụ đã chạy.
+    pub autostart: Option<ImejiAutostart>,
 }
 
 impl Assets2bConfig {
@@ -92,8 +98,36 @@ impl Assets2bConfig {
             dry_run: false,
             unload_after: true,
             poll_interval: DEFAULT_POLL_INTERVAL,
+            autostart: None,
         }
     }
+
+    /// Cấu hình chạy thật trong dự án: tham số, rồi `IMEJI_V2_URL` / `IMEJI_ROOT`, rồi mặc định
+    /// dưới `root`; có tự bật IMEJI.
+    #[must_use]
+    pub fn for_project(
+        root: &Path,
+        hub_url: &str,
+        imeji_url: Option<String>,
+        imeji_root: Option<PathBuf>,
+    ) -> Self {
+        let env = |key: &str| std::env::var(key).ok().filter(|v| !v.trim().is_empty());
+        let url = imeji_url
+            .or_else(|| env("IMEJI_V2_URL"))
+            .unwrap_or_else(|| DEFAULT_IMEJI_URL.to_owned());
+        let imeji_root = imeji_root
+            .or_else(|| env("IMEJI_ROOT").map(PathBuf::from))
+            .unwrap_or_else(|| root.join("services").join("imeji"));
+        let mut cfg = Self::new(url, hub_url, imeji_root.join("assets"));
+        cfg.autostart = Some(ImejiAutostart::new(imeji_root));
+        cfg
+    }
+}
+
+/// DB dùng chung của dự án, nơi có `scene_cache`.
+#[must_use]
+pub fn project_db_path(root: &Path) -> PathBuf {
+    root.join("workspace").join("opencut.db")
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -121,7 +155,7 @@ pub async fn run(
 
     let client = ImejiV2Client::new(cfg.imeji_url.as_str());
     let lease: Option<GpuLeaseGuard> = if has_requests && !cfg.dry_run {
-        acquire_gpu_or_fallback(&cfg.hub_url, None, HOLDER, LEASE_TTL_SEC, 0).await?
+        prepare_gpu(&client, cfg).await?
     } else {
         None
     };
@@ -163,6 +197,144 @@ pub async fn run(
         manifest_path,
         has_requests,
         docs_updated,
+    })
+}
+
+/// Bật IMEJI nếu được yêu cầu, rồi xin lease cho cả lô.
+async fn prepare_gpu(
+    client: &ImejiV2Client,
+    cfg: &Assets2bConfig,
+) -> Result<Option<GpuLeaseGuard>, Assets2bError> {
+    if let Some(auto) = &cfg.autostart {
+        ensure_running(client, &cfg.hub_url, auto).await?;
+    }
+    Ok(acquire_gpu_or_fallback(&cfg.hub_url, None, HOLDER, LEASE_TTL_SEC, 0).await?)
+}
+
+/// Giải `image_prompt` / `images[].prompt` còn trống ảnh trong `visuals.json`
+/// (port `imeji_v2.resolve_visuals_assets`). Trả số ảnh đã gắn; không có file thì 0.
+///
+/// # Errors
+/// File không phải JSON, IMEJI hoặc lease lỗi, hoặc không ghi lại được file.
+pub async fn resolve_visuals(
+    visuals_path: &Path,
+    cfg: &Assets2bConfig,
+    db: &IzumiDb,
+) -> Result<usize, Assets2bError> {
+    if !visuals_path.is_file() {
+        return Ok(0);
+    }
+    let mut data: Value = serde_json::from_slice(&read_bytes(visuals_path)?)?;
+    let pending = pending_visuals(&data)?;
+    if pending.is_empty() || cfg.dry_run {
+        return Ok(0);
+    }
+    let lesson_id = visuals_path
+        .parent()
+        .and_then(Path::file_name)
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default();
+
+    let client = ImejiV2Client::new(cfg.imeji_url.as_str());
+    let lease = prepare_gpu(&client, cfg).await?;
+    let mut generated = 0;
+    let mut failure = None;
+    for item in &pending {
+        let tags = ["opencut", item.tag];
+        match image_asset(&client, cfg, db, &lesson_id, tags, &item.spec).await {
+            Ok(asset) if !asset.remotion_src.is_empty() => {
+                if let Some(slot) = data
+                    .pointer_mut(&item.object)
+                    .and_then(Value::as_object_mut)
+                {
+                    slot.insert(item.field.to_owned(), Value::String(asset.remotion_src));
+                    generated += 1;
+                }
+            }
+            Ok(_) => {}
+            Err(err) => {
+                failure = Some(err);
+                break;
+            }
+        }
+    }
+    if generated > 0 && cfg.unload_after {
+        if let Err(err) = client.unload().await {
+            tracing::warn!(%err, "{UNLOAD_FAILED_HINT}");
+        }
+    }
+    release_lease(lease).await;
+    if let Some(err) = failure {
+        return Err(err);
+    }
+    if generated > 0 {
+        let mut text = serde_json::to_string_pretty(&data)?;
+        text.push('\n');
+        write_bytes(visuals_path, text.as_bytes())?;
+    }
+    Ok(generated)
+}
+
+/// Một ảnh còn thiếu trong `visuals.json`: object chứa nó (JSON pointer) và trường cần điền.
+#[derive(Debug)]
+struct PendingVisual {
+    object: String,
+    field: &'static str,
+    tag: &'static str,
+    spec: ImageSpec,
+}
+
+fn pending_visuals(data: &Value) -> Result<Vec<PendingVisual>, Assets2bError> {
+    let mut pending = Vec::new();
+    let scenes = data.get("scenes").and_then(Value::as_array);
+    for (i, sc) in scenes.into_iter().flatten().enumerate() {
+        let sid = i.to_string();
+        if truthy(sc.get("image_prompt")) && !truthy(sc.get("image")) {
+            pending.push(PendingVisual {
+                object: format!("/scenes/{i}"),
+                field: "image",
+                tag: "visuals",
+                spec: visual_spec(&sid, &sc["image_prompt"], sc, None)?,
+            });
+        }
+        let images = sc.get("images").and_then(Value::as_array);
+        for (j, im) in images.into_iter().flatten().enumerate() {
+            if truthy(im.get("prompt")) && !truthy(im.get("src")) {
+                pending.push(PendingVisual {
+                    object: format!("/scenes/{i}/images/{j}"),
+                    field: "src",
+                    tag: "image_scene",
+                    spec: visual_spec(&sid, &im["prompt"], im, Some(sc))?,
+                });
+            }
+        }
+    }
+    Ok(pending)
+}
+
+/// `style_preset` lấy của mục, không có thì của cảnh; `seed` của mục, mặc định 42.
+fn visual_spec(
+    sid: &str,
+    prompt: &Value,
+    item: &Value,
+    scene: Option<&Value>,
+) -> Result<ImageSpec, Assets2bError> {
+    let style = |v: &Value| {
+        v.get("style_preset")
+            .filter(|s| truthy(Some(*s)))
+            .map(as_text)
+    };
+    Ok(ImageSpec {
+        raw: Value::Null,
+        prompt: as_text(prompt),
+        style_preset: style(item)
+            .or_else(|| scene.and_then(style))
+            .unwrap_or_else(|| "ui_flat".to_owned()),
+        width: None,
+        height: None,
+        negative: String::new(),
+        seed: optional_i64(item, "seed", sid, 0)?.unwrap_or(42),
+        caption: Value::Null,
     })
 }
 
@@ -456,7 +628,8 @@ async fn generate_all(
                     entries.push(json!({ "dry_run": true, "request": img.raw }));
                     continue;
                 }
-                let asset = image_asset(client, cfg, db, lesson_id, &scene.sid, img).await?;
+                let tags = [lesson_id, scene.sid.as_str()];
+                let asset = image_asset(client, cfg, db, lesson_id, tags, img).await?;
                 entries.push(json!({
                     "asset_id": asset.asset_id,
                     "disk_path": asset.disk_path,
@@ -496,7 +669,7 @@ async fn image_asset(
     cfg: &Assets2bConfig,
     db: &IzumiDb,
     lesson_id: &str,
-    sid: &str,
+    tags: [&str; 2],
     img: &ImageSpec,
 ) -> Result<Asset, Assets2bError> {
     let key = cache_key(&json!({
@@ -507,7 +680,7 @@ async fn image_asset(
         "width": img.width,
         "height": img.height,
         "seed": img.seed,
-        "tags": [lesson_id, sid],
+        "tags": tags,
         "use_cache": true,
         "semantic_reuse": true,
     }))?;
@@ -521,7 +694,7 @@ async fn image_asset(
     req.height = img.height;
     req.style_preset = Some(img.style_preset.to_owned());
     req.seed = img.seed;
-    req.tags = vec![lesson_id.to_owned(), sid.to_owned()];
+    req.tags = tags.map(str::to_owned).to_vec();
     req.wait_timeout_sec = IMAGE_WAIT_SEC.min(MAX_WAIT_SEC);
 
     let res = client.generate_image(&req).await?;
@@ -888,6 +1061,38 @@ mod tests {
         assert!(hit.cache_hit);
         assert_eq!(hit.remotion_src, "imeji-images/a1.png");
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn only_empty_visual_slots_are_pending() {
+        let data = json!({ "scenes": [
+            { "image_prompt": "a", "style_preset": "anime", "seed": 7 },
+            { "image_prompt": "b", "image": "x.png" },
+            { "style_preset": "photo", "images": [
+                { "prompt": "c" },
+                { "prompt": "d", "src": "y.png" },
+                { "prompt": "e", "style_preset": "ink" },
+            ] },
+            "không phải object",
+        ] });
+        let got: Vec<(String, &str, String, i64)> = pending_visuals(&data)
+            .expect("pending")
+            .into_iter()
+            .map(|p| (p.object, p.field, p.spec.style_preset, p.spec.seed))
+            .collect();
+        assert_eq!(
+            got,
+            [
+                ("/scenes/0".to_owned(), "image", "anime".to_owned(), 7),
+                (
+                    "/scenes/2/images/0".to_owned(),
+                    "src",
+                    "photo".to_owned(),
+                    42
+                ),
+                ("/scenes/2/images/2".to_owned(), "src", "ink".to_owned(), 42),
+            ]
+        );
     }
 
     #[test]

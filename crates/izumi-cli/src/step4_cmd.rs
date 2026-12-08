@@ -57,7 +57,7 @@ pub struct BlenderShotsArgs {
 
 #[derive(Debug, clap::Args)]
 pub struct Assets2bArgs {
-    /// Thư mục bài (chứa storyboard.json đã duyệt)
+    /// Thư mục bài (chứa storyboard.json đã duyệt), hoặc chính file storyboard.json
     pub lesson_dir: PathBuf,
 
     /// Chỉ liệt kê yêu cầu, không gọi IMEJI, không xin lease
@@ -67,6 +67,10 @@ pub struct Assets2bArgs {
     /// Không gọi /system/unload sau batch (giữ VRAM)
     #[arg(long)]
     pub keep_vram: bool,
+
+    /// Giải image_prompt trong file `<bai>.visuals.json` này thay vì đọc storyboard
+    #[arg(long)]
+    pub visuals: Option<PathBuf>,
 
     /// Địa chỉ IMEJI v2 (mặc định: biến IMEJI_V2_URL, rồi http://127.0.0.1:8002)
     #[arg(long)]
@@ -734,33 +738,23 @@ async fn run_blender_shots(args: BlenderShotsArgs) -> ExitCode {
     }
 }
 
-async fn run_assets2b(args: Assets2bArgs) -> ExitCode {
+async fn run_assets2b(mut args: Assets2bArgs) -> ExitCode {
+    // Nhận cả đường dẫn storyboard.json, như `2b_gen_assets.py`.
+    if args.lesson_dir.ends_with("storyboard.json") {
+        args.lesson_dir.pop();
+    }
     let root = crate::resolve_root(None);
-    let imeji_url = args
-        .imeji_url
-        .or_else(|| {
-            std::env::var("IMEJI_V2_URL")
-                .ok()
-                .filter(|v| !v.trim().is_empty())
-        })
-        .unwrap_or_else(|| "http://127.0.0.1:8002".to_string());
-    let imeji_root = args
-        .imeji_root
-        .or_else(|| {
-            std::env::var("IMEJI_ROOT")
-                .ok()
-                .filter(|v| !v.trim().is_empty())
-                .map(PathBuf::from)
-        })
-        .unwrap_or_else(|| root.join("services").join("imeji"));
-    let assets_dir = imeji_root.join("assets");
     let hub_url = PipelineConfig::default().hub_url;
-
-    let mut cfg = izumi_pipeline::assets2b::Assets2bConfig::new(imeji_url, hub_url, assets_dir);
+    let mut cfg = izumi_pipeline::assets2b::Assets2bConfig::for_project(
+        &root,
+        &hub_url,
+        args.imeji_url,
+        args.imeji_root,
+    );
     cfg.dry_run = args.dry_run;
     cfg.unload_after = !args.keep_vram;
 
-    let db_path = root.join("workspace").join("opencut.db");
+    let db_path = izumi_pipeline::assets2b::project_db_path(&root);
     let db = match IzumiDb::open(&db_path) {
         Ok(db) => db,
         Err(err) => {
@@ -771,6 +765,22 @@ async fn run_assets2b(args: Assets2bArgs) -> ExitCode {
             return ExitCode::from(1);
         }
     };
+
+    if let Some(visuals) = args.visuals {
+        return match izumi_pipeline::assets2b::resolve_visuals(&visuals, &cfg, &db).await {
+            Ok(generated) => {
+                println!(
+                    "[2b_gen_assets] OK: {} (generated={generated})",
+                    visuals.display()
+                );
+                ExitCode::SUCCESS
+            }
+            Err(err) => {
+                eprintln!("[2b_gen_assets] FAIL: {err}");
+                ExitCode::from(1)
+            }
+        };
+    }
 
     let name = args
         .lesson_dir
