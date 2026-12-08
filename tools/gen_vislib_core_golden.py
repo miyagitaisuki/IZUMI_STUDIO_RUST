@@ -245,6 +245,10 @@ def harvest_effects() -> list[dict[str, Any]]:
     """Storyboard thật của parity gate: mọi danh sách cảnh, và từng cảnh cho `scene_overlay_kinds`."""
     out: list[dict[str, Any]] = []
     for path in sorted(PARITY.glob("*/storyboard.json")):
+        # Ca `dir_*` chỉ kiểm cảnh báo DIR_* của gate Director (parity_dir_warnings.rs), không phải đầu vào effects_menu;
+        # bỏ qua để golden effects_menu không đổi theo ca đó.
+        if path.parent.name.startswith("dir_"):
+            continue
         rel = path.relative_to(REPO).as_posix()
         try:
             data = json.loads(path.read_text(encoding="utf-8-sig"))

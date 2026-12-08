@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -31,6 +32,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PARITY = REPO / "crates" / "izumi-gate" / "tests" / "parity"
 GATE = REPO / "apps" / "opencut" / "pipeline" / "2_gate_director.py"
+WARNING_CODE_RE = re.compile(r"\[cảnh báo\] \[(DIR_[A-Z_]+)\]")
 
 
 def run_python_gate(case_dir: Path) -> dict[str, object]:
@@ -46,7 +48,13 @@ def run_python_gate(case_dir: Path) -> dict[str, object]:
             check=False,
         )
     errors = [ln[4:] for ln in proc.stderr.splitlines() if ln.startswith("  - ")]
-    return {"ok": proc.returncode == 0, "errors": errors}
+    # Mã cảnh báo `DIR_*` (luật mềm, không chặn) in dạng `  [cảnh báo] [DIR_...] ...` khi PASS.
+    warning_codes = sorted(
+        m.group(1)
+        for ln in proc.stdout.splitlines()
+        if (m := WARNING_CODE_RE.search(ln))
+    )
+    return {"ok": proc.returncode == 0, "errors": errors, "warning_codes": warning_codes}
 
 
 _CONSTANTS_CODE = r"""
@@ -110,6 +118,11 @@ def check() -> int:
         elif committed[case]["ok"] != fresh[case]["ok"]:
             problems.append(
                 f"{case}: golden ghi ok={committed[case]['ok']} nhưng gate Python hiện cho ok={fresh[case]['ok']}"
+            )
+        elif committed[case].get("warning_codes") != fresh[case]["warning_codes"]:
+            problems.append(
+                f"{case}: golden ghi cảnh báo {committed[case].get('warning_codes')} "
+                f"nhưng gate Python hiện cho {fresh[case]['warning_codes']}"
             )
     committed_consts = json.loads((PARITY / "python_constants.json").read_text(encoding="utf-8"))
     fresh_consts = dump_python_constants()

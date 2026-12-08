@@ -96,6 +96,16 @@ export const CustomSceneShell: React.FC<CustomSceneShellProps> = ({
 
   return (
     <AbsoluteFill data-custom-scene-shell={sceneId}>
+      <AbsoluteFill
+        data-audit-role="backdrop"
+        style={{
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          background: "rgba(15, 23, 42, 0.54)",
+          pointerEvents: "none",
+        }}
+      />
       <CustomSceneErrorBoundary sceneId={sceneId}>
         <div style={safeStyle}>{children}</div>
       </CustomSceneErrorBoundary>

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { AbsoluteFill, Img, Loop, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { IzumiLayered, buildVnVisemes, parseIzumiSpec } from "../../IzumiLayered";
 import { mouthAt } from "../../visemes";
 import { Accent } from "../Accent";
@@ -325,7 +325,7 @@ export const VnAvatar: React.FC<{
  * Visual novel prototype: the sprite stands on the left, the text box sits at the bottom.
  * Lines take the first 65% of the scene when there is a choice, else all of it.
  */
-export const Vn: React.FC<P<VnScene> & { beats?: number[]; hideBoard?: boolean }> = ({ scene, duration, beats, hideBoard }) => {
+export const Vn: React.FC<P<VnScene> & { beats?: number[]; hideBoard?: boolean; bgOverlay?: ReactNode }> = ({ scene, duration, beats, hideBoard, bgOverlay }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const isShort = width < height;
@@ -352,8 +352,10 @@ export const Vn: React.FC<P<VnScene> & { beats?: number[]; hideBoard?: boolean }
   const sprite = hideSprite ? "" : spriteAt(idx);
   const prevSprite = hideSprite ? "" : idx > 0 ? spriteAt(idx - 1) : sprite;
   const who = (s: string) => (s.includes("cast/fumi") ? "fumi" : s.includes("cast/hana") ? "hana" : "izumi");
+  const speakerIds = new Set(scene.lines.map((_, k) => who(spriteAt(k))).filter(Boolean));
+  const hasMultipleSpeakers = speakerIds.size > 1;
   let listenerSprite: string | undefined;
-  if (!hideSprite && sprite) {
+  if (!hideSprite && sprite && hasMultipleSpeakers) {
     for (let k = idx - 1; k >= -1 && !listenerSprite; k--) {
       const cand = k >= 0 ? spriteAt(k) : (scene.sprite ?? "");
       if (cand && who(cand) !== who(sprite)) listenerSprite = cand;
@@ -390,29 +392,31 @@ export const Vn: React.FC<P<VnScene> & { beats?: number[]; hideBoard?: boolean }
   const cam = scene.camera;
   const clampOpt = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
   const camPan = cam ? interpolate(t, [0, Math.max(0.5, duration)], [cam.from, cam.to], clampOpt) : 0.5;
-  const camScale = cam ? interpolate(t, [0, Math.max(0.5, duration)], [1, cam.scale], clampOpt) : 1;
+  const camScale = cam
+    ? interpolate(t, [0, Math.max(0.5, duration)], [1, cam.scale], clampOpt)
+    : isVideoBg
+      ? interpolate(t, [0, Math.max(0.5, duration)], [1, 1.04], clampOpt)
+      : 1;
   const ring = scene.ring;
   const ringAt = ring?.at ?? 1;
   const ringDraw = ring ? interpolate(t, [ringAt, ringAt + 1], [1, 0], clampOpt) : 0;
 
   return (
     <AbsoluteFill style={{ background: scene.background ? "#fff" : `linear-gradient(180deg, ${C.pinkSoft} 0%, ${C.sky} 100%)`, fontFamily: FONT }}>
-      <div style={{ position: "absolute", inset: 0, transformOrigin: `${camPan * 100}% 50%`, transform: `scale(${camScale})` }}>
       {scene.background ? (
-        <AbsoluteFill>
+        <AbsoluteFill style={{ transformOrigin: `${camPan * 100}% 50%`, transform: `scale(${camScale})` }}>
           {isVideoBg ? (
-            <Loop durationInFrames={Math.round(fps * 5)}>
-              <OffthreadVideo
-                src={staticFile(scene.background)}
-                muted
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
-            </Loop>
+            <OffthreadVideo
+              src={staticFile(scene.background)}
+              muted
+              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            />
           ) : (
             <Img src={staticFile(scene.background)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
           )}
         </AbsoluteFill>
       ) : null}
+      {bgOverlay ? <AbsoluteFill style={{ pointerEvents: "none", zIndex: 0 }}>{bgOverlay}</AbsoluteFill> : null}
 
       {scene.board?.document && !choiceOn && !hideBoard ? (
         <DocumentBoard spec={scene.board.document} idx={idx} frame={frame} fps={fps} lineStart={(i) => (hasBeats ? beats![i] : i * (talkEnd / n))} />
@@ -886,26 +890,14 @@ export const Vn: React.FC<P<VnScene> & { beats?: number[]; hideBoard?: boolean }
           wideBoard={Boolean(scene.board && !hideBoard && (scene.board.style === "cards" || scene.board.document))}
         />
       ) : null}
-      {/* Izumi VN sprite shifted right so the left/center stays clear, with smooth crossfade & lip-sync */}
-      {!hideSprite && sprite && prevSprite && prevSprite !== sprite && spriteFade < 1 ? (
-        <VnAvatar
-          sprite={prevSprite}
-          frame={frame}
-          fps={fps}
-          mouth={mouth}
-          opacity={1 - spriteFade}
-          breath={breath}
-          isShort={isShort}
-          hasBoard={Boolean(scene.board && !hideBoard)}
-        />
-      ) : null}
+      {/* Izumi VN sprite shifted right so the left/center stays clear, with full opacity (no ghosting) & lip-sync */}
       {!hideSprite && sprite ? (
         <VnAvatar
           sprite={sprite}
           frame={frame}
           fps={fps}
           mouth={mouth}
-          opacity={spriteFade}
+          opacity={1}
           breath={breath}
           bob={!choiceOn && talkProgress < 0.97 && !parseIzumiSpec(sprite) ? 1 : 0}
           isShort={isShort}
@@ -1046,7 +1038,6 @@ export const Vn: React.FC<P<VnScene> & { beats?: number[]; hideBoard?: boolean }
           />
         </svg>
       ) : null}
-      </div>
     </AbsoluteFill>
   );
 };

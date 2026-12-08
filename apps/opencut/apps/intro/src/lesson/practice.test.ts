@@ -17,3 +17,9 @@ test("never reveals before the choices are up", () => {
   const t = practiceTiming(1, 5, 4);
   expect(t.reveal).toBe(t.countFrom);
 });
+
+test("anchors 5s countdown strictly after question audio ends (questionEndSec)", () => {
+  const t = practiceTiming(16, 5, 4, 0, 6.2);
+  expect(t.countFrom).toBeCloseTo(6.2);
+  expect(t.reveal).toBeCloseTo(11.2);
+});
