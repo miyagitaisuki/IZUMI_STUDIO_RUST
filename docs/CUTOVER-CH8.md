@@ -44,13 +44,14 @@ Bản phát hành gồm 1 file `izumi.exe` đi kèm Remotion bundle (`apps/openc
 ## Snapshot Quality DB (`izumi gate handover`)
 
 - **Nguồn DB:** `D:\AI\izumi-studio-rust\workspace\opencut.db`
-- **Baseline (`japanese_lesson_v1` v1.0):** median `82.0/100` (min `82`, max `82`, n=1)
+- **Baseline (`japanese_lesson_v1` v1.1):** median `82.5/100` (min `80`, max `85`, n=2)
 
 ### Bảng điểm bài học mới nhất
 
 | Bài học | Profile | Điểm | Verdict | Override | Run ID | Cập nhật |
 |---|---|---:|---|---|---|---|
-| `try-n2-1-8` | `japanese_lesson_v1` | 82/100 | PASS | - | `23ad4b9c` | `2026-12-07T16:09:07.409239800+00:00` |
+| `try-n2-1-8` | `japanese_lesson_v1` | 85/100 | PASS | - | `41b9fe6a` | `2026-12-08T11:28:52.502588600+00:00` |
+| `try-n2-9-15` | `japanese_lesson_v1` | 81/100 | PASS | - | `e79d88d0` | `2026-12-08T01:13:37.842994600+00:00` |
 
 ### Override & Nợ kỹ thuật cần xử lý
 

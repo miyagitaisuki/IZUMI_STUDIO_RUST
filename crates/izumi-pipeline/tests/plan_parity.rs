@@ -74,6 +74,13 @@ fn setup_fake_try_n2_96_99(base: &Path) -> PathBuf {
         .to_string(),
     )
     .expect("write short visuals");
+    // Kế hoạch đòi biết thời lượng bài (fail-closed); 600 s = bài dài, đúng với golden.
+    fs::write(
+        lesson.join("project.yaml"),
+        "target_duration_s: 600
+",
+    )
+    .expect("write yaml");
     lesson
 }
 

@@ -22,7 +22,7 @@
 // a Chrome/Chromium binary to use it instead of Remotion's own.
 
 import { bundleApp } from "./bundle.ts";
-import { runDomAudit } from "./dom-audit.ts";
+import { openAuditBrowser, runDomAudit, type SharedBrowser } from "./dom-audit.ts";
 import { concatClipsLossless, writeCacheMeta } from "./scene-cache.ts";
 import { loadScenePlan } from "./scene-plan.ts";
 import { layoutText } from "line_cut/core";
@@ -258,10 +258,10 @@ export function buildProps(visualsPath: string, projectPath: string, forceAspect
   return props;
 }
 
-async function openComposition(props: LessonProps) {
+async function openComposition(props: LessonProps, puppeteerInstance?: SharedBrowser) {
   const serveUrl = await bundleApp(root);
   const browserExecutable = process.env.REMOTION_BROWSER || null;
-  const composition = await selectComposition({ serveUrl, id: "Lesson", inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds });
+  const composition = await selectComposition({ serveUrl, id: "Lesson", inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds, puppeteerInstance });
   return { serveUrl, composition, browserExecutable };
 }
 
@@ -541,11 +541,11 @@ function writeSfxEventsIfAny(visualsPath: string, projectPath: string, videoPath
   writeFileSync(out, JSON.stringify({ events }, null, 2) + "\n", "utf8");
 }
 
-async function preview(visualsPath: string, projectPath: string): Promise<string> {
+async function preview(visualsPath: string, projectPath: string, puppeteerInstance?: SharedBrowser): Promise<string> {
   const props = buildProps(visualsPath, projectPath);
   const dir = resolve(option("-o") ?? join(root, "out", `${basename(visualsPath).replace(/\.visuals\.json$|\.json$/, "")}-preview`));
   mkdirSync(dir, { recursive: true });
-  const { serveUrl, composition, browserExecutable } = await openComposition(props);
+  const { serveUrl, composition, browserExecutable } = await openComposition(props, puppeteerInstance);
   const sampleOnly = hasFlag("--sample");
   const atRaw = option("--at");
   let atOverride: number | undefined;
@@ -605,6 +605,7 @@ async function preview(visualsPath: string, projectPath: string): Promise<string
       browserExecutable,
       chromiumOptions,
       timeoutInMilliseconds,
+      puppeteerInstance,
       imageFormat: usePng ? "png" : "jpeg",
       ...(usePng ? {} : { jpegQuality: DEFAULT_PREVIEW_JPEG_QUALITY }),
       scale,
@@ -793,6 +794,46 @@ function cuesOf(path: string): { cues: Cue[]; title?: string; errors: string[]; 
   return { cues: project.subtitles ?? [], title: typeof project.title === "string" ? project.title : undefined, errors: [], warnings: [] };
 }
 
+/** Kiểm visuals với kịch bản; `audit` thì chạy thêm DOM audit. Trả `false` khi có lỗi. */
+async function check(a: string, b: string, audit: boolean, reportOut?: string, browser?: SharedBrowser): Promise<boolean> {
+  const { cues, errors: scriptErrors, warnings: scriptWarnings } = cuesOf(b);
+  const dir = dirname(resolve(a));
+  const found = (src: string) => {
+    if (src.startsWith("izumi-layers:")) {
+      const body = src.split(":")[1] || "default";
+      return existsSync(join(root, "public", "izumi-layers", "body", `${body}.png`));
+    }
+    return existsSync(resolve(dir, src)) || existsSync(join(root, "public", src));
+  };
+  const visualsData = readJson<VisualsFile>(resolve(a));
+  const report = validate(visualsData, cues.length, found);
+  const errors = [...scriptErrors, ...report.errors];
+  const warnings = [...scriptWarnings, ...report.warnings];
+  for (const w of warnings) console.log(`warning: ${w}`);
+  for (const e of errors) console.log(`error: ${e}`);
+  if (errors.length) return false;
+
+  if (audit) {
+    const aspect: "16:9" | "9:16" = hasFlag("--short") || visualsData.aspect === "9:16" ? "9:16" : "16:9";
+    const props = buildProps(a, b, aspect);
+    const reportPath = reportOut ?? join(dir, "layout_report.json");
+    const domReport = await runDomAudit({ root, visualsPath: a, aspect, props, reportPath, browser });
+    for (const sc of domReport.scenes) {
+      for (const v of sc.violations) {
+        console.log(`audit ${v.severity} [scene ${sc.scene_index} ${sc.template} @f${sc.frame}]: ${v.code} — ${v.message}`);
+      }
+    }
+    console.log(
+      `${a}: audit ${domReport.summary.ok ? "ok" : "FAILED"} (${domReport.summary.passed_scenes}/${domReport.summary.total_scenes} scenes passed, ` +
+        `${domReport.summary.error_count} errors, ${domReport.summary.warning_count} warnings, ${domReport.summary.duration_ms} ms) -> ${resolve(reportPath)}`,
+    );
+    if (!domReport.summary.ok) return false;
+  } else {
+    console.log(`${a}: ok (${warnings.length} warnings)`);
+  }
+  return true;
+}
+
 async function main() {
   const [cmd, a, b] = process.argv.slice(2);
   try {
@@ -801,41 +842,20 @@ async function main() {
       const { cues, title } = cuesOf(a);
       console.log(buildPrompt(cues, title));
     } else if (cmd === "check" && a && b) {
-      const { cues, errors: scriptErrors, warnings: scriptWarnings } = cuesOf(b);
-      const dir = dirname(resolve(a));
-      const found = (src: string) => {
-        if (src.startsWith("izumi-layers:")) {
-          const body = src.split(":")[1] || "default";
-          return existsSync(join(root, "public", "izumi-layers", "body", `${body}.png`));
-        }
-        return existsSync(resolve(dir, src)) || existsSync(join(root, "public", src));
-      };
-      const visualsData = readJson<VisualsFile>(resolve(a));
-      const report = validate(visualsData, cues.length, found);
-      const errors = [...scriptErrors, ...report.errors];
-      const warnings = [...scriptWarnings, ...report.warnings];
-      for (const w of warnings) console.log(`warning: ${w}`);
-      for (const e of errors) console.log(`error: ${e}`);
-      if (errors.length) process.exit(1);
-
-      if (hasFlag("--audit-mode") || hasFlag("--audit")) {
-        const aspect: "16:9" | "9:16" = hasFlag("--short") || visualsData.aspect === "9:16" ? "9:16" : "16:9";
-        const props = buildProps(a, b, aspect);
-        const reportPath = option("--out") ?? option("-o") ?? join(dir, "layout_report.json");
-        const domReport = await runDomAudit({ root, visualsPath: a, aspect, props, reportPath });
-        for (const sc of domReport.scenes) {
-          for (const v of sc.violations) {
-            console.log(`audit ${v.severity} [scene ${sc.scene_index} ${sc.template} @f${sc.frame}]: ${v.code} — ${v.message}`);
-          }
-        }
-        console.log(
-          `${a}: audit ${domReport.summary.ok ? "ok" : "FAILED"} (${domReport.summary.passed_scenes}/${domReport.summary.total_scenes} scenes passed, ` +
-            `${domReport.summary.error_count} errors, ${domReport.summary.warning_count} warnings, ${domReport.summary.duration_ms} ms) -> ${resolve(reportPath)}`,
-        );
-        if (!domReport.summary.ok) process.exit(1);
-      } else {
-        console.log(`${a}: ok (${warnings.length} warnings)`);
+      const audit = hasFlag("--audit-mode") || hasFlag("--audit");
+      if (!(await check(a, b, audit, option("--out") ?? option("-o")))) process.exit(1);
+    } else if (cmd === "audit-preview" && a && b) {
+      // DOM audit rồi preview trên cùng một Chromium; audit lỗi thì không dựng preview.
+      const browser = await openAuditBrowser();
+      let ok = false;
+      try {
+        // `-o` ở đây là thư mục preview, nên báo cáo audit chỉ nhận `--out`.
+        ok = await check(a, b, true, option("--out"), browser);
+        if (ok) await preview(a, b, browser);
+      } finally {
+        await browser.close({ silent: true });
       }
+      if (!ok) process.exit(1);
     } else if (cmd === "thumbnail" && a) {
       console.log(await thumbnail(resolve(a)));
     } else if (cmd === "short" && a && b) {

@@ -509,7 +509,8 @@ pub async fn run_step(
         Some(native) => return run_native_step(step, native, &log_path, started).await,
     }
 
-    if step.label == "dom audit" {
+    // "audit preview" là bước gộp (`lesson.ts audit-preview`), cũng cần TSX đã đồng bộ.
+    if matches!(step.label.as_str(), "dom audit" | "audit preview") {
         sync_custom_scenes(lesson_dir, &step.cwd).map_err(|source| RunnerError::Io {
             // CLONE_REASON: RunnerError::Io sở hữu tên bước khi đồng bộ custom_scenes lỗi
             label: step.label.clone(),

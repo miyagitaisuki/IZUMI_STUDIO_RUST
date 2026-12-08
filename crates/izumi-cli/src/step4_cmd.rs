@@ -7,6 +7,7 @@ use izumi_db::IzumiDb;
 use izumi_pipeline::clients::PipelineConfig;
 use izumi_pipeline::orchestrator::{run_plan_with_db, verify_preview_gate};
 use izumi_pipeline::plan::{build_lesson_plan, BuildStage, PlanEnv, PlanOptions, VisualsSource};
+use izumi_pipeline::preview_stamp::InputDigest;
 use izumi_pipeline::schema::{export_typescript_types, SceneBundle};
 
 #[derive(Debug, Subcommand)]
@@ -357,6 +358,23 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                     }
                 }
 
+                // Dấu băm preview chỉ ghi cho lượt chạy đủ bước: `--from` có thể dùng lại
+                // đầu ra cũ nên giữ nguyên dấu cũ (đầu vào đổi thì cổng sẽ chặn).
+                let preview_inputs =
+                    if !dry_run && parsed_stage == BuildStage::Preview && from_step.is_none() {
+                        match InputDigest::remove_stamp(&abs_lesson)
+                            .and_then(|()| InputDigest::compute(&abs_lesson))
+                        {
+                            Ok(digest) => Some(digest),
+                            Err(err) => {
+                                eprintln!("Failed to hash preview inputs: {err}");
+                                return ExitCode::from(1);
+                            }
+                        }
+                    } else {
+                        None
+                    };
+
                 match run_plan_with_db(
                     &plan,
                     &abs_lesson,
@@ -369,6 +387,12 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                 .await
                 {
                     Ok(report) => {
+                        if let Some(before) = preview_inputs {
+                            if let Err(err) = stamp_preview(&abs_lesson, &before) {
+                                eprintln!("Preview not stamped: {err}");
+                                return ExitCode::from(2);
+                            }
+                        }
                         if !dry_run && parsed_stage == BuildStage::Preview {
                             if let Err(err) =
                                 verify_preview_gate(&abs_lesson, override_preview_gate.as_deref())
@@ -396,6 +420,27 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                         return ExitCode::from(1);
                     }
                 };
+
+                // Đường bundle cũng phải qua đủ hai cổng, không được thành lối đi vòng.
+                if !dry_run {
+                    let raw = tokio::fs::canonicalize(&lesson_dir).await;
+                    // CLONE_REASON: lesson_dir còn dùng cho run_build phía dưới
+                    let abs_lesson = strip_win_verbatim(raw.unwrap_or_else(|_| lesson_dir.clone()));
+                    if let Err(err) =
+                        verify_preview_gate(&abs_lesson, override_preview_gate.as_deref())
+                    {
+                        eprintln!("Preview gate blocked bundle build: {err}");
+                        return ExitCode::from(2);
+                    }
+                    if let Err(err) = verify_offline_quality_gate(
+                        &abs_lesson,
+                        &conn,
+                        override_quality_gate.as_deref(),
+                    ) {
+                        eprintln!("Quality gate blocked bundle build: {err}");
+                        return ExitCode::from(2);
+                    }
+                }
 
                 let cfg = PipelineConfig {
                     hub_url,
@@ -749,6 +794,19 @@ async fn run_assets2b(args: Assets2bArgs) -> ExitCode {
 }
 
 /// Bỏ tiền tố verbatim `\\?\` trên Windows để Python/Node chuẩn hóa được `..` (tránh WinError 123).
+/// Ghi dấu băm preview, trừ khi đầu vào bị sửa trong lúc đang dựng.
+fn stamp_preview(lesson_dir: &Path, before: &InputDigest) -> Result<(), String> {
+    let after = InputDigest::compute(lesson_dir).map_err(|e| e.to_string())?;
+    let changed = after.changed_from(before);
+    if !changed.is_empty() {
+        return Err(format!(
+            "inputs changed while the preview was building: {}",
+            changed.join(", ")
+        ));
+    }
+    after.write_stamp(lesson_dir).map_err(|e| e.to_string())
+}
+
 fn verify_offline_quality_gate(
     lesson_dir: &Path,
     db: &IzumiDb,
@@ -766,28 +824,46 @@ fn verify_offline_quality_gate(
         .unwrap_or("lesson");
     let clean_override = override_reason.map(str::trim).filter(|r| !r.is_empty());
 
+    let current_hash = InputDigest::compute(lesson_dir)
+        .map_err(|e| format!("failed to hash lesson inputs: {e}"))?
+        .fingerprint();
+
     match db
         .latest_quality_score_for_target("lesson", lesson_id)
         .map_err(|e| format!("DB lookup failed: {e}"))?
     {
         Some(latest) => {
-            if latest.passed
+            let accepted = latest.passed
                 || latest.verdict == "PASS"
                 || latest
                     .override_reason
                     .as_deref()
-                    .is_some_and(|s| !s.trim().is_empty())
-            {
+                    .is_some_and(|s| !s.trim().is_empty());
+            // Điểm (hay override) chỉ có giá trị cho đúng bộ đầu vào đã được xét.
+            let same_inputs = db
+                .quality_inputs_hash(&latest.id)
+                .map_err(|e| format!("DB lookup failed: {e}"))?
+                .is_some_and(|hash| hash == current_hash);
+            if accepted && same_inputs {
                 return Ok(());
             }
             if let Some(reason) = clean_override {
                 db.set_quality_override(&latest.id, reason)
+                    .and_then(|_| db.set_quality_inputs_hash(&latest.id, &current_hash))
                     .map_err(|e| format!("failed to persist quality override: {e}"))?;
                 return Ok(());
             }
+            let problem = if accepted {
+                "was judged on different lesson inputs".to_string()
+            } else {
+                format!(
+                    "has verdict={} (score={}/100)",
+                    latest.verdict, latest.total_score
+                )
+            };
             Err(format!(
-                "latest run_id='{}' for '{}' has verdict={} (score={}/100); run 'izumi gate score' or pass --override-quality-gate \"<reason>\"",
-                latest.id, lesson_id, latest.verdict, latest.total_score
+                "latest run_id='{}' for '{lesson_id}' {problem}; run 'izumi gate score' or pass --override-quality-gate \"<reason>\"",
+                latest.id
             ))
         }
         None => {
@@ -816,6 +892,7 @@ fn verify_offline_quality_gate(
                 db.record_quality_score(&input)
                     .map_err(|e| format!("failed to record override audit row: {e}"))?;
                 db.set_quality_override(&run_id, reason)
+                    .and_then(|_| db.set_quality_inputs_hash(&run_id, &current_hash))
                     .map_err(|e| format!("failed to persist quality override: {e}"))?;
                 return Ok(());
             }
@@ -946,6 +1023,20 @@ mod tests {
         fail_row_2.id = "run-fail-2".to_string();
         db.record_quality_score(&fail_row_2).expect("insert fail 2");
         assert!(verify_offline_quality_gate(&lesson, &db, None).is_err());
+
+        // A PASS only counts for the inputs it judged.
+        let mut pass_row = fail_row_2;
+        pass_row.id = "run-pass".to_string();
+        pass_row.passed = true;
+        pass_row.verdict = "PASS".to_string();
+        db.record_quality_score(&pass_row).expect("insert pass");
+        assert!(verify_offline_quality_gate(&lesson, &db, None).is_err());
+        let hash = InputDigest::compute(&lesson).expect("hash").fingerprint();
+        db.set_quality_inputs_hash("run-pass", &hash).expect("bind");
+        verify_offline_quality_gate(&lesson, &db, None).expect("bound pass");
+        std::fs::write(lesson.join("storyboard.json"), r#"{"title":"edited"}"#).expect("edit");
+        let err = verify_offline_quality_gate(&lesson, &db, None).expect_err("stale score");
+        assert!(err.contains("different lesson inputs"), "got: {err}");
 
         let _ = std::fs::remove_dir_all(&tmp);
     }

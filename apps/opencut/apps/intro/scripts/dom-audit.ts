@@ -48,12 +48,25 @@ export type LayoutReport = {
   }[];
 };
 
+export type SharedBrowser = Awaited<ReturnType<typeof openBrowser>>;
+
+/** Mở Chromium với đúng tuỳ chọn của audit; preview dùng chung được. */
+export function openAuditBrowser(): Promise<SharedBrowser> {
+  return openBrowser("chrome", {
+    browserExecutable: process.env.REMOTION_BROWSER || null,
+    chromiumOptions: CHROMIUM_OPTIONS,
+    logLevel: "error",
+  });
+}
+
 export async function runDomAudit(params: {
   root: string;
   visualsPath: string;
   aspect: Aspect;
   props: LessonProps;
   reportPath: string;
+  /** Trình duyệt dùng chung; người gọi tự đóng. */
+  browser?: SharedBrowser;
 }): Promise<LayoutReport> {
   const { root, visualsPath, aspect, props, reportPath } = params;
   const startedAt = Date.now();
@@ -62,11 +75,7 @@ export async function runDomAudit(params: {
 
   const serveUrl = await bundleApp(root);
   const browserExecutable = process.env.REMOTION_BROWSER || null;
-  const browser = await openBrowser("chrome", {
-    browserExecutable,
-    chromiumOptions: CHROMIUM_OPTIONS,
-    logLevel: "error",
-  });
+  const browser = params.browser ?? (await openAuditBrowser());
 
   const sceneResults: LayoutReport["scenes"] = [];
   let viewport = { width: aspect === "9:16" ? 1080 : 1920, height: aspect === "9:16" ? 1920 : 1080 };
@@ -169,7 +178,7 @@ export async function runDomAudit(params: {
     mkdirSync(dirname(boxOut), { recursive: true });
     writeFileSync(boxOut, JSON.stringify({ aspect, viewport, snapshots: textBoxes }, null, 2) + "\n", "utf8");
   } finally {
-    await browser.close({ silent: true });
+    if (!params.browser) await browser.close({ silent: true });
   }
 
   const errorCount = sceneResults.reduce(

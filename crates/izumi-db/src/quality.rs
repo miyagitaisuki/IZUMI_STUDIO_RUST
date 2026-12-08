@@ -75,14 +75,15 @@ pub(crate) fn init_quality_schema(conn: &Connection) -> Result<(), DbError> {
              pillars_json TEXT NOT NULL,
              critic_notes_json TEXT NOT NULL,
              override_reason TEXT,
-             created_at TEXT NOT NULL
+             created_at TEXT NOT NULL,
+             inputs_hash TEXT
          );
          CREATE INDEX IF NOT EXISTS idx_quality_scores_profile_ver
              ON quality_scores(profile, rubric_version, created_at DESC);
          CREATE INDEX IF NOT EXISTS idx_quality_scores_target
              ON quality_scores(target_type, target_id, created_at DESC);",
     )?;
-    // Migrate pre-Pha-2 DBs that lack `override_reason`.
+    // Migrate older DBs that lack `override_reason` or `inputs_hash`.
     let mut stmt = conn.prepare("PRAGMA table_info(quality_scores)")?;
     let cols: Vec<String> = stmt
         .query_map([], |row| row.get::<_, String>(1))?
@@ -92,6 +93,9 @@ pub(crate) fn init_quality_schema(conn: &Connection) -> Result<(), DbError> {
             "ALTER TABLE quality_scores ADD COLUMN override_reason TEXT",
             [],
         )?;
+    }
+    if !cols.iter().any(|c| c == "inputs_hash") {
+        conn.execute("ALTER TABLE quality_scores ADD COLUMN inputs_hash TEXT", [])?;
     }
     Ok(())
 }
@@ -377,6 +381,45 @@ impl IzumiDb {
         Ok(changed > 0)
     }
 
+    /// Binds a run to the fingerprint of the lesson inputs it judged.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`DbError::InvalidInput`] if an argument is empty or `run_id` does not exist,
+    /// or [`DbError::Sqlite`].
+    pub fn set_quality_inputs_hash(&self, run_id: &str, inputs_hash: &str) -> Result<(), DbError> {
+        if run_id.trim().is_empty() || inputs_hash.trim().is_empty() {
+            return Err(DbError::InvalidInput(
+                "run_id and inputs_hash must not be empty".to_string(),
+            ));
+        }
+        let changed = self.write_tx(|tx| {
+            let n = tx.execute(
+                "UPDATE quality_scores SET inputs_hash = ?1 WHERE id = ?2",
+                params![inputs_hash, run_id],
+            )?;
+            Ok(n)
+        })?;
+        if changed == 0 {
+            return Err(DbError::InvalidInput(format!(
+                "quality run_id '{run_id}' not found"
+            )));
+        }
+        Ok(())
+    }
+
+    /// Fingerprint recorded for a run; `None` for unbound or unknown runs.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`DbError::Sqlite`] if the query fails.
+    pub fn quality_inputs_hash(&self, run_id: &str) -> Result<Option<String>, DbError> {
+        let conn = self.lock_conn();
+        let mut stmt = conn.prepare("SELECT inputs_hash FROM quality_scores WHERE id = ?1")?;
+        let mut rows = stmt.query_map(params![run_id], |row| row.get::<_, Option<String>>(0))?;
+        Ok(rows.next().transpose()?.flatten())
+    }
+
     /// Lists the latest `quality_scores` record per distinct `target_id` for `target_type`.
     ///
     /// # Errors
@@ -559,5 +602,6 @@ mod tests {
             .collect::<Result<_, _>>()
             .expect("collect");
         assert!(cols.iter().any(|c| c == "override_reason"));
+        assert!(cols.iter().any(|c| c == "inputs_hash"));
     }
 }
