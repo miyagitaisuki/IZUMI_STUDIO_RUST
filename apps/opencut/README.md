@@ -53,6 +53,10 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
+### 2026-12-08: Brand tĩnh vào git, media chạy bằng Rust (nhánh `feat/ch8-native-media-assets`)
+
+- `assets/brand/` không còn bị ignore. `izumi pipeline build` chạy brand, mix và QC video bằng `izumi-media`; `4_build.py` vẫn dùng script Python.
+
 ### 2026-12-08: Thêm `lesson.ts audit-preview` (`3c7bd2a`)
 
 - Chạy DOM audit rồi preview trên cùng một Chromium; `-o` là thư mục preview, `--out` là `layout_report.json`. Giữ nguyên `check --audit-mode` và `preview`.

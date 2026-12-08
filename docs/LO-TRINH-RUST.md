@@ -289,6 +289,7 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 | — | Pha 3.3 Golden Canary (PR draft) | Đang làm (Draft PR) | `78d8b16` | `izumi-pipeline::canary` + `izumi gate canary freeze`/`run`; N=2 drift ±3/±5; gitignore `workspace/canary`. Chưa merge. |
 | — | Pha 3.5 Adaptive & Settled-Frame Critic Sampling (PR draft) | Đang làm (Draft PR) | `7f319d8` | `preview-sampling.ts` + manifest v1 + Gemini File API fallback + gate preview jpg/webp; PR 1 không đụng rubric, bump `japanese_lesson_v1` 1.1 để PR 2. Chưa merge; local còn tồn đọng FFmpeg 8.1.3 404 và ca parity `19_tsc_valid`. |
 | 8 | Bước 1/4 trước khi cắt Python: vá cổng preview (layout report, manifest, vân tay đầu vào), gắn điểm chất lượng với đầu vào, khóa `is_micro_lesson`, `lesson.ts audit-preview` | Đang làm (Draft PR) | `dfe11b6`, `3c7bd2a` | `audit-preview` chưa nối `plan.rs` (Bước 3). Còn Bước 2–4. |
+| 8 | Bước 2/4: media native (brand, mix, âm thanh, QC video), brand tĩnh | Đang làm | nhánh `feat/ch8-native-media-assets` | Còn `assets2b`, chuyển script phụ; xóa script Python dồn sang bước 3. |
 | 6–8 | | Chưa bắt đầu | | |
 
 **Ghi chú Chặng 5 (cập nhật):** toàn bộ code Chặng 5 (5.1–5.6) đã vào `main`. Bốn dịch vụ thật trên máy Windows RTX 5060 Ti đã qua smoke-test: AivisSpeech (4 giọng), `textts`, `imeji_v2` (CUDA 12), Blender 4.5.17 LTS (EEVEE Next/OptiX). Phần nghiệm thu end-to-end trên máy thật (5.2/5.5 `native-render`, 1.6 shadow, 2.2/2.5 FFmpeg, 4.6 năm bài `visuals.toml`) gom vào đợt Tổng duyệt giữa kỳ trước Chặng 6.
@@ -521,3 +522,20 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
   1. ⚠️ Thầy duyệt PR bước 1.
   2. Bước 2: runner media/assets native và brand tĩnh.
   3. Bước 3: cắt `opencut_ptc.py` và `4_build.py`, nối `audit-preview`.
+
+## Báo cáo tiến độ — 2026-12-08 — Claude Code (Chặng 8, bước 2/4: media)
+
+- **Chặng/mục:** Chặng 8, bước 2, phần media.
+- **Đã xong:** brand, mix, sinh âm thanh, QC video chạy trong Rust; nối vào `plan.rs`/`runner.rs`; 5 lệnh `izumi media`; 3 file brand tĩnh.
+- **Kiểm chứng:**
+  - `cargo clippy -D warnings`, `cargo test` cho `izumi-media`, `izumi-pipeline`, `izumi-cli`: xanh.
+  - Golden `mix_args.json` (9 ca, sinh từ `lesson_audio.py`) khớp.
+  - Trên bài thật: `mix`, `brand-apply --short`, `brand-concat` ra file trùng md5 với Python; báo cáo QC trùng nội dung.
+- **Chưa xong / lệch:**
+  - Chưa chạy `brand-apply` bản dài và `izumi pipeline build --stage all` trọn bài.
+  - `assets2b` (tự bật IMEJI, `resolve_visuals_assets`) và script phụ chưa chuyển.
+  - Không xóa được `lesson_qc.py` ở bước 2: `opencut_ptc.py` còn import phần đọc/phát âm. `brand_intro.py`, `lesson_audio.py`, `2b_gen_assets.py` còn được `4_build.py` gọi.
+- **Bước tiếp theo:**
+  1. `assets2b`: tự bật IMEJI và `resolve_visuals_assets`.
+  2. Chuyển script phụ sang `izumi media`.
+  3. Bước 3: xóa 4 script Python cùng lúc cắt `4_build.py` (thầy đã duyệt 2026-12-08).

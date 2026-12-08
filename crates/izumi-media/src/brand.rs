@@ -1,12 +1,15 @@
-//! Nhận diện kênh: nối intro logo và gắn logo góc (Chặng 2 · Mục 2.4).
+//! Nhận diện kênh: nối intro logo và gắn logo góc (Chặng 2 · Mục 2.4, Chặng 8).
 //!
 //! Port đúng đối số ffmpeg của `apps/opencut/scripts/brand_intro.py` (`concat`, `apply`).
-//! Hàm ở đây thuần: không chạy ffmpeg, không gọi ffprobe. Người gọi tự đo `has_audio`
-//! và `duration_s` của từng clip (Python làm việc này bằng `_has_audio` và `_duration`),
-//! rồi truyền vào. Chỉ phần tạo danh sách đối số được port; việc chạy ffmpeg nằm ở bước khác.
+//! Các hàm `*_args` thuần (so golden); [`concat()`] và [`apply()`] đo clip bằng ffprobe rồi chạy
+//! ffmpeg. Ba file nhận diện trong `assets/brand/` là tài sản tĩnh đã commit, không sinh lại.
 //!
 //! Golden: `tests/golden/brand_args.json`, sinh bằng `python3 tools/gen_brand_golden.py`.
 //! Không sửa tay golden; nếu Python đổi thì sinh lại.
+
+use std::path::{Path, PathBuf};
+
+use crate::MediaError;
 
 /// Số khung hình mỗi giây của intro và chuẩn hoá (`FPS` trong Python).
 pub const FPS: u32 = 30;
@@ -157,4 +160,116 @@ pub fn apply_short_args(
     push_str(&mut args, ENC);
     args.push(out.to_string());
     args
+}
+
+/// Ba file nhận diện trong `assets/brand/`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BrandAssets {
+    pub intro_16x9: PathBuf,
+    pub intro_9x16: PathBuf,
+    pub corner: PathBuf,
+}
+
+impl BrandAssets {
+    /// # Errors
+    /// [`MediaError::MissingFile`] nếu thiếu một trong ba file.
+    pub fn load(brand_dir: &Path) -> Result<Self, MediaError> {
+        let required = |name: &str| {
+            let path = brand_dir.join(name);
+            if path.is_file() {
+                Ok(path)
+            } else {
+                Err(MediaError::MissingFile(path.display().to_string()))
+            }
+        };
+        Ok(Self {
+            intro_16x9: required("izumi_intro_16x9.mp4")?,
+            intro_9x16: required("izumi_intro_9x16.mp4")?,
+            corner: required("izumi_corner.png")?,
+        })
+    }
+}
+
+async fn probe(path: &Path, timeout_ms: u64) -> Result<Probe, MediaError> {
+    if !path.is_file() {
+        return Err(MediaError::MissingFile(path.display().to_string()));
+    }
+    Ok(Probe {
+        has_audio: crate::has_audio(path, timeout_ms).await?,
+        duration_s: crate::probe_duration_sec(path, timeout_ms).await?,
+    })
+}
+
+/// Nối intro logo 16:9 với `clip` (intro của bài) thành `out` 1920x1080.
+///
+/// # Errors
+/// Thiếu file nhận diện hoặc `clip`, hay ffprobe/ffmpeg lỗi.
+pub async fn concat(
+    brand_dir: &Path,
+    clip: &Path,
+    out: &Path,
+    timeout_ms: u64,
+) -> Result<(), MediaError> {
+    let assets = BrandAssets::load(brand_dir)?;
+    let intro = assets.intro_16x9.display().to_string();
+    let second = clip.display().to_string();
+    let args = concat_args(
+        (&intro, probe(&assets.intro_16x9, timeout_ms).await?),
+        (&second, probe(clip, timeout_ms).await?),
+        &out.display().to_string(),
+        1920,
+        1080,
+    );
+    crate::create_parent(out).await?;
+    crate::run_ffmpeg("ffmpeg", args, timeout_ms).await
+}
+
+/// Gắn nhận diện vào video đã mix: bài dài chỉ đặt logo góc, Short nối thêm intro dọc.
+///
+/// # Errors
+/// Thiếu file nhận diện hoặc `video`, hay ffprobe/ffmpeg lỗi.
+pub async fn apply(
+    brand_dir: &Path,
+    video: &Path,
+    out: &Path,
+    short: bool,
+    timeout_ms: u64,
+) -> Result<(), MediaError> {
+    let assets = BrandAssets::load(brand_dir)?;
+    if !video.is_file() {
+        return Err(MediaError::MissingFile(video.display().to_string()));
+    }
+    let video_arg = video.display().to_string();
+    let corner = assets.corner.display().to_string();
+    let out_arg = out.display().to_string();
+    let args = if short {
+        let intro = assets.intro_9x16.display().to_string();
+        apply_short_args(
+            (&intro, probe(&assets.intro_9x16, timeout_ms).await?),
+            (&video_arg, probe(video, timeout_ms).await?),
+            &corner,
+            &out_arg,
+        )
+    } else {
+        apply_long_args(&video_arg, &corner, &out_arg)
+    };
+    crate::create_parent(out).await?;
+    crate::run_ffmpeg("ffmpeg", args, timeout_ms).await
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn missing_brand_asset_is_reported_by_path() {
+        let dir = std::env::temp_dir().join(format!("izumi_brand_missing_{}", std::process::id()));
+        std::fs::create_dir_all(&dir).expect("mkdir");
+        let err = BrandAssets::load(&dir).expect_err("empty dir");
+        assert!(
+            err.to_string().contains("izumi_intro_16x9.mp4"),
+            "got: {err}"
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }

@@ -1,0 +1,400 @@
+{
+  "source": "apps/opencut/scripts/lesson_audio.py",
+  "sfx_files": [
+    "pop",
+    "click",
+    "whoosh",
+    "ting",
+    "chime",
+    "chalk",
+    "camera_shutter",
+    "impact_flash_hit"
+  ],
+  "music_files": [
+    "Sakura Girl.mp3",
+    "liria_x.mp3",
+    "lyria_upbeat_quiz_30s.mp3",
+    "lyria_upbeat_school.mp3",
+    "lyria_vn_school_clubroom.mp3",
+    "lyria_vn_school_shorts_30s.mp3",
+    "lyria_starry_night.mp3"
+  ],
+  "cases": [
+    {
+      "name": "plain",
+      "video": "demo.mp4",
+      "args": [
+        "-i",
+        "demo.mp4",
+        "-stream_loop",
+        "-1",
+        "-i",
+        "audio/bgm/lyria_vn_school_clubroom.mp3",
+        "-filter_complex",
+        "[0:a]asplit=2[voice][key];[1:a]loudnorm=I=-30:TP=-3:LRA=7,volume=-7.0dB[music];[music][key]sidechaincompress=threshold=0.025:ratio=3.5:attack=120:release=1400:makeup=1[ducked];[voice][ducked]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16.0:TP=-1.0:LRA=11[a]",
+        "-map",
+        "0:v",
+        "-map",
+        "[a]",
+        "-c:v",
+        "copy",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        "-shortest",
+        "out.mp4"
+      ]
+    },
+    {
+      "name": "mood_long_delay",
+      "video": "try-n2-1-8.mp4",
+      "mood": "long",
+      "bgm_delay_s": 6.0,
+      "args": [
+        "-i",
+        "try-n2-1-8.mp4",
+        "-stream_loop",
+        "-1",
+        "-i",
+        "audio/bgm/lyria_vn_school_clubroom.mp3",
+        "-filter_complex",
+        "[0:a]asplit=2[voice][key];[1:a]loudnorm=I=-30:TP=-3:LRA=7,volume=-7.0dB,aformat=channel_layouts=stereo,afade=t=in:st=0:d=0.4,adelay=6000|6000[music];[music][key]sidechaincompress=threshold=0.025:ratio=3.5:attack=120:release=1400:makeup=1[ducked];[voice][ducked]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16.0:TP=-1.0:LRA=11[a]",
+        "-map",
+        "0:v",
+        "-map",
+        "[a]",
+        "-c:v",
+        "copy",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        "-shortest",
+        "out.mp4"
+      ]
+    },
+    {
+      "name": "mood_shorts",
+      "video": "demo.short.mp4",
+      "mood": "shorts",
+      "args": [
+        "-i",
+        "demo.short.mp4",
+        "-stream_loop",
+        "-1",
+        "-i",
+        "audio/bgm/lyria_upbeat_quiz_30s.mp3",
+        "-filter_complex",
+        "[0:a]asplit=2[voice][key];[1:a]loudnorm=I=-30:TP=-3:LRA=7,volume=-7.0dB[music];[music][key]sidechaincompress=threshold=0.025:ratio=3.5:attack=120:release=1400:makeup=1[ducked];[voice][ducked]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16.0:TP=-1.0:LRA=11[a]",
+        "-map",
+        "0:v",
+        "-map",
+        "[a]",
+        "-c:v",
+        "copy",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        "-shortest",
+        "out.mp4"
+      ]
+    },
+    {
+      "name": "mood_unknown",
+      "video": "bai-3.mp4",
+      "mood": "khong-co",
+      "args": [
+        "-i",
+        "bai-3.mp4",
+        "-stream_loop",
+        "-1",
+        "-i",
+        "audio/bgm/lyria_vn_school_shorts_30s.mp3",
+        "-filter_complex",
+        "[0:a]asplit=2[voice][key];[1:a]loudnorm=I=-30:TP=-3:LRA=7,volume=-7.0dB[music];[music][key]sidechaincompress=threshold=0.025:ratio=3.5:attack=120:release=1400:makeup=1[ducked];[voice][ducked]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16.0:TP=-1.0:LRA=11[a]",
+        "-map",
+        "0:v",
+        "-map",
+        "[a]",
+        "-c:v",
+        "copy",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        "-shortest",
+        "out.mp4"
+      ]
+    },
+    {
+      "name": "mood_word",
+      "video": "bai-4.mp4",
+      "mood": "Upbeat.mp3",
+      "music_db": -4.0,
+      "duck_ratio": 4.0,
+      "args": [
+        "-i",
+        "bai-4.mp4",
+        "-stream_loop",
+        "-1",
+        "-i",
+        "audio/bgm/lyria_upbeat_school.mp3",
+        "-filter_complex",
+        "[0:a]asplit=2[voice][key];[1:a]loudnorm=I=-30:TP=-3:LRA=7,volume=-4.0dB[music];[music][key]sidechaincompress=threshold=0.025:ratio=4.0:attack=120:release=1400:makeup=1[ducked];[voice][ducked]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16.0:TP=-1.0:LRA=11[a]",
+        "-map",
+        "0:v",
+        "-map",
+        "[a]",
+        "-c:v",
+        "copy",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        "-shortest",
+        "out.mp4"
+      ]
+    },
+    {
+      "name": "chapters",
+      "video": "demo.mp4",
+      "markers": {
+        "markers": [
+          {
+            "kind": "chapter",
+            "time": 0.2
+          },
+          {
+            "kind": "chapter",
+            "time": 31.2509
+          },
+          {
+            "kind": "scene",
+            "time": 9
+          },
+          {
+            "kind": "chapter",
+            "at": 12
+          }
+        ]
+      },
+      "args": [
+        "-i",
+        "demo.mp4",
+        "-stream_loop",
+        "-1",
+        "-i",
+        "audio/bgm/lyria_vn_school_clubroom.mp3",
+        "-i",
+        "audio/sfx/chime.wav",
+        "-filter_complex",
+        "[0:a]asplit=2[voice][key];[1:a]loudnorm=I=-30:TP=-3:LRA=7,volume=-7.0dB[music];[music][key]sidechaincompress=threshold=0.025:ratio=3.5:attack=120:release=1400:makeup=1[ducked];[2:a]volume=-12dB,asplit=2[s0][s1];[s0]adelay=12000|12000[d0];[s1]adelay=31250|31250[d1];[voice][ducked][d0][d1]amix=inputs=4:duration=first:normalize=0,loudnorm=I=-16.0:TP=-1.0:LRA=11[a]",
+        "-map",
+        "0:v",
+        "-map",
+        "[a]",
+        "-c:v",
+        "copy",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        "-shortest",
+        "out.mp4"
+      ]
+    },
+    {
+      "name": "chalk",
+      "video": "demo.mp4",
+      "ink": {
+        "events": [
+          {
+            "startSec": 1.5,
+            "durationSec": 0.02
+          },
+          {
+            "startSec": 2.0015,
+            "durationSec": 12
+          },
+          {
+            "startSec": 4,
+            "durationSec": 0.06
+          },
+          "rác"
+        ]
+      },
+      "args": [
+        "-i",
+        "demo.mp4",
+        "-stream_loop",
+        "-1",
+        "-i",
+        "audio/bgm/lyria_vn_school_clubroom.mp3",
+        "-stream_loop",
+        "-1",
+        "-i",
+        "audio/sfx/chalk.wav",
+        "-filter_complex",
+        "[0:a]asplit=2[voice][key];[1:a]loudnorm=I=-30:TP=-3:LRA=7,volume=-7.0dB[music];[music][key]sidechaincompress=threshold=0.025:ratio=3.5:attack=120:release=1400:makeup=1[ducked];[2:a]volume=-14dB,asplit=2[c0][c1];[c0]atrim=start=0:duration=10.000,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.03,afade=t=out:st=9.970:d=0.03,adelay=2001|2001[cd0];[c1]atrim=start=3:duration=0.060,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.03,afade=t=out:st=0.030:d=0.03,adelay=4000|4000[cd1];[voice][ducked][cd0][cd1]amix=inputs=4:duration=first:normalize=0,loudnorm=I=-16.0:TP=-1.0:LRA=11[a]",
+        "-map",
+        "0:v",
+        "-map",
+        "[a]",
+        "-c:v",
+        "copy",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        "-shortest",
+        "out.mp4"
+      ]
+    },
+    {
+      "name": "sfx",
+      "video": "demo.mp4",
+      "sfx": {
+        "events": [
+          {
+            "startSec": 1,
+            "kind": "whoosh"
+          },
+          {
+            "atSec": 2.5,
+            "kind": "POP"
+          },
+          {
+            "startSec": 3
+          },
+          {
+            "startSec": 4,
+            "kind": "sub_bass_drop"
+          },
+          {
+            "startSec": 5,
+            "kind": "camera_shutter"
+          },
+          {
+            "startSec": 6,
+            "kind": "lạ"
+          },
+          {
+            "startSec": -1,
+            "kind": "pop"
+          },
+          {
+            "startSec": 7,
+            "file": "extra/boom.wav"
+          },
+          {
+            "startSec": 8,
+            "path": "extra/boom.wav"
+          },
+          {
+            "startSec": 9,
+            "file": "extra/missing.wav",
+            "kind": "pop"
+          },
+          {
+            "startSec": 10,
+            "kind": "ting"
+          }
+        ]
+      },
+      "args": [
+        "-i",
+        "demo.mp4",
+        "-stream_loop",
+        "-1",
+        "-i",
+        "audio/bgm/lyria_vn_school_clubroom.mp3",
+        "-i",
+        "audio/sfx/pop.wav",
+        "-i",
+        "audio/sfx/whoosh.wav",
+        "-i",
+        "audio/sfx/ting.wav",
+        "-i",
+        "audio/sfx/camera_shutter.wav",
+        "-i",
+        "extra/boom.wav",
+        "-filter_complex",
+        "[0:a]asplit=2[voice][key];[1:a]loudnorm=I=-30:TP=-3:LRA=7,volume=-7.0dB[music];[music][key]sidechaincompress=threshold=0.025:ratio=3.5:attack=120:release=1400:makeup=1[ducked];[2:a]volume=-14dB,asplit=2[xpop0][xpop1];[xpop0]adelay=2500|2500[xdpop0];[xpop1]adelay=3000|3000[xdpop1];[3:a]volume=-16dB,asplit=1[xwhoosh0];[xwhoosh0]adelay=1000|1000[xdwhoosh0];[4:a]volume=-14dB,asplit=1[xting0];[xting0]adelay=10000|10000[xdting0];[5:a]volume=-14dB,asplit=1[xcamera_shutter0];[xcamera_shutter0]adelay=5000|5000[xdcamera_shutter0];[6:a]volume=-14dB,asplit=2[xc0_0][xc0_1];[xc0_0]adelay=7000|7000[xcd0_0];[xc0_1]adelay=8000|8000[xcd0_1];[voice][ducked][xdpop0][xdpop1][xdwhoosh0][xdting0][xdcamera_shutter0][xcd0_0][xcd0_1]amix=inputs=9:duration=first:normalize=0,loudnorm=I=-16.0:TP=-1.0:LRA=11[a]",
+        "-map",
+        "0:v",
+        "-map",
+        "[a]",
+        "-c:v",
+        "copy",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        "-shortest",
+        "out.mp4"
+      ]
+    },
+    {
+      "name": "everything",
+      "video": "demo.mp4",
+      "mood": "long",
+      "bgm_delay_s": 6.0,
+      "markers": [
+        {
+          "kind": "chapter",
+          "time": 10
+        }
+      ],
+      "ink": [
+        {
+          "startSec": 1,
+          "durationSec": 2
+        }
+      ],
+      "sfx": [
+        {
+          "startSec": 2,
+          "kind": "click"
+        },
+        {
+          "startSec": 3,
+          "file": "extra/boom.wav"
+        }
+      ],
+      "args": [
+        "-i",
+        "demo.mp4",
+        "-stream_loop",
+        "-1",
+        "-i",
+        "audio/bgm/lyria_starry_night.mp3",
+        "-i",
+        "audio/sfx/chime.wav",
+        "-stream_loop",
+        "-1",
+        "-i",
+        "audio/sfx/chalk.wav",
+        "-i",
+        "audio/sfx/click.wav",
+        "-i",
+        "extra/boom.wav",
+        "-filter_complex",
+        "[0:a]asplit=2[voice][key];[1:a]loudnorm=I=-30:TP=-3:LRA=7,volume=-7.0dB,aformat=channel_layouts=stereo,afade=t=in:st=0:d=0.4,adelay=6000|6000[music];[music][key]sidechaincompress=threshold=0.025:ratio=3.5:attack=120:release=1400:makeup=1[ducked];[2:a]volume=-12dB,asplit=1[s0];[s0]adelay=10000|10000[d0];[3:a]volume=-14dB,asplit=1[c0];[c0]atrim=start=0:duration=2.000,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.03,afade=t=out:st=1.970:d=0.03,adelay=1000|1000[cd0];[4:a]volume=-14dB,asplit=1[xclick0];[xclick0]adelay=2000|2000[xdclick0];[5:a]volume=-14dB,asplit=1[xc0_0];[xc0_0]adelay=3000|3000[xcd0_0];[voice][ducked][d0][cd0][xdclick0][xcd0_0]amix=inputs=6:duration=first:normalize=0,loudnorm=I=-16.0:TP=-1.0:LRA=11[a]",
+        "-map",
+        "0:v",
+        "-map",
+        "[a]",
+        "-c:v",
+        "copy",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        "-shortest",
+        "out.mp4"
+      ]
+    }
+  ]
+}

@@ -115,6 +115,31 @@ pub enum NativeStep {
         name: String,
         public_dir: PathBuf,
     },
+    /// Nối intro logo với intro của bài (`izumi_media::brand::concat`).
+    BrandConcat {
+        brand_dir: PathBuf,
+        clip: PathBuf,
+        out: PathBuf,
+    },
+    /// Trộn nhạc nền và hiệu ứng (`izumi_media::mix::mix`). File mốc vắng thì bỏ qua.
+    Mix {
+        audio_dir: PathBuf,
+        video: PathBuf,
+        out: PathBuf,
+        mood: String,
+        bgm_delay_s: u32,
+        /// Tiền tố `<bai>` của các file `.markers.json`, `.ink-events.json`, `.sfx-events.json`.
+        events: Option<PathBuf>,
+    },
+    /// Kiểm video cuối (`izumi_media::video_qc`); không đạt thì bước lỗi.
+    QcVideo { video: PathBuf, short: bool },
+    /// Gắn logo góc, Short thêm intro dọc (`izumi_media::brand::apply`).
+    BrandApply {
+        brand_dir: PathBuf,
+        video: PathBuf,
+        out: PathBuf,
+        short: bool,
+    },
 }
 
 /// Bước `vislib_toml` (native): thay cho `gate coder` + `make_visuals` khi bài dùng `visuals.toml`.
@@ -474,6 +499,13 @@ fn push_step(
     });
 }
 
+/// Chuyển bước vừa thêm sang chạy trong tiến trình; `program`/`args` giữ để so golden Python.
+fn set_native(steps: &mut [Step], native: NativeStep) {
+    if let Some(step) = steps.last_mut() {
+        step.native = Some(native);
+    }
+}
+
 fn script_args(repo_dir: &Path, relative: &str, extra: &[String]) -> Vec<String> {
     let mut out = Vec::with_capacity(1 + extra.len());
     let mut script_path = repo_dir.to_path_buf();
@@ -559,6 +591,9 @@ pub fn build_lesson_plan(
     ];
 
     let mut steps = Vec::with_capacity(22);
+    let brand_dir = repo.join("assets").join("brand");
+    let file = |suffix: &str| lesson_dir.join(format!("{name}{suffix}"));
+    let audio_dir = repo.join("assets").join("audio");
 
     let use_toml = resolve_visuals_source(lesson_dir, opts.visuals)?;
     if !use_toml {
@@ -691,6 +726,15 @@ pub fn build_lesson_plan(
             repo,
             false,
         );
+        set_native(
+            &mut steps,
+            NativeStep::BrandConcat {
+                // CLONE_REASON: brand_dir dùng lại cho bước logo góc
+                brand_dir: brand_dir.clone(),
+                clip: file(".intro.mp4"),
+                out: file(".brand-intro.mp4"),
+            },
+        );
     }
 
     // 9. scenes
@@ -766,7 +810,8 @@ pub fn build_lesson_plan(
             "mix".to_string(),
             at(".mp4"),
             "--mood".to_string(),
-            mood,
+            // CLONE_REASON: mood còn dùng cho bước native bên dưới
+            mood.clone(),
             "--bgm-delay".to_string(),
             bgm_delay_str,
             "--markers".to_string(),
@@ -780,6 +825,18 @@ pub fn build_lesson_plan(
         ],
     );
     push_step(&mut steps, "mix", py, mix_args, repo, false);
+    set_native(
+        &mut steps,
+        NativeStep::Mix {
+            // CLONE_REASON: audio_dir dùng lại cho Short
+            audio_dir: audio_dir.clone(),
+            video: file(".mp4"),
+            out: file(".mixed.mp4"),
+            mood,
+            bgm_delay_s: if micro { 0 } else { BRAND_INTRO_SECONDS as u32 },
+            events: Some(lesson_dir.join(&name)),
+        },
+    );
 
     // 14. corner logo
     push_step(
@@ -799,6 +856,16 @@ pub fn build_lesson_plan(
         repo,
         false,
     );
+    set_native(
+        &mut steps,
+        NativeStep::BrandApply {
+            // CLONE_REASON: brand_dir dùng lại cho Short
+            brand_dir: brand_dir.clone(),
+            video: file(".mixed.mp4"),
+            out: file(".final.mp4"),
+            short: false,
+        },
+    );
 
     // 15. qc video
     push_step(
@@ -812,6 +879,14 @@ pub fn build_lesson_plan(
         ),
         repo,
         false,
+    );
+
+    set_native(
+        &mut steps,
+        NativeStep::QcVideo {
+            video: file(".final.mp4"),
+            short: false,
+        },
     );
 
     // 16. thumbnail
@@ -882,6 +957,17 @@ pub fn build_lesson_plan(
             repo,
             false,
         );
+        set_native(
+            &mut steps,
+            NativeStep::Mix {
+                audio_dir,
+                video: file(".short.mp4"),
+                out: file(".short.mixed.mp4"),
+                mood: "shorts".to_string(),
+                bgm_delay_s: 0,
+                events: None,
+            },
+        );
         push_step(
             &mut steps,
             "short logo",
@@ -900,6 +986,15 @@ pub fn build_lesson_plan(
             repo,
             false,
         );
+        set_native(
+            &mut steps,
+            NativeStep::BrandApply {
+                brand_dir,
+                video: file(".short.mixed.mp4"),
+                out: file(".short.final.mp4"),
+                short: true,
+            },
+        );
         push_step(
             &mut steps,
             "short qc",
@@ -915,6 +1010,13 @@ pub fn build_lesson_plan(
             ),
             repo,
             false,
+        );
+        set_native(
+            &mut steps,
+            NativeStep::QcVideo {
+                video: file(".short.final.mp4"),
+                short: true,
+            },
         );
     }
 
