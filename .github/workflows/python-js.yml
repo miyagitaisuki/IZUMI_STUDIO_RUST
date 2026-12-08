@@ -23,6 +23,7 @@ jobs:
       tauri: ${{ steps.classify.outputs.tauri }}
       opencut_rust: ${{ steps.classify.outputs.opencut_rust }}
       assets: ${{ steps.classify.outputs.assets }}
+      services: ${{ steps.classify.outputs.services }}
       sync_rules: ${{ steps.classify.outputs.sync_rules }}
     steps:
       - uses: actions/checkout@v4
@@ -237,15 +238,32 @@ jobs:
   services:
     name: textts & IMEJI service tests (uv.lock)
     needs: changes
-    if: needs.changes.outputs.docs_only != 'true'
+    if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.services == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
       - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: "services/*/uv.lock"
       - name: Install ffmpeg
-        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+        timeout-minutes: 3
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo DEBIAN_FRONTEND=noninteractive apt-get \
+              -o Acquire::http::Timeout=15 \
+              -o Acquire::https::Timeout=15 \
+              -o Acquire::Retries=3 \
+              update -qq
+            sudo DEBIAN_FRONTEND=noninteractive apt-get \
+              -o Acquire::http::Timeout=15 \
+              -o Acquire::https::Timeout=15 \
+              -o Acquire::Retries=3 \
+              install -y -qq --no-install-recommends ffmpeg
+          fi
       - name: textts tests
         working-directory: services/textts
         env:
