@@ -1,5 +1,5 @@
 name = "japanese_lesson_v1"
-version = "1.0"
+version = "1.1"
 mode = "enforce"
 min_total_score = 80
 
