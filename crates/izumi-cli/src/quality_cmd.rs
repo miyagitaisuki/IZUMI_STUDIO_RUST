@@ -765,8 +765,11 @@ pub fn handover_impl(args: &HandoverArgs) -> Result<String, String> {
     let latest_lessons = db
         .list_latest_quality_scores_by_target("lesson", 100)
         .map_err(|e| format!("failed to query quality_scores: {e}"))?;
+    let active_rubric_ver = load_rubric("japanese_lesson_v1", None)
+        .map(|r| r.version)
+        .unwrap_or_else(|_| "1.0".to_string());
     let baseline = db
-        .quality_baseline("japanese_lesson_v1", "1.0", 5)
+        .quality_baseline("japanese_lesson_v1", &active_rubric_ver, 5)
         .map_err(|e| format!("failed to query quality_baseline: {e}"))?;
 
     let mut snap = String::new();
@@ -783,7 +786,7 @@ pub fn handover_impl(args: &HandoverArgs) -> Result<String, String> {
     } else {
         let _ = writeln!(
             snap,
-            "- **Baseline (`japanese_lesson_v1` v1.0):** chưa đủ mẫu đạt (`cold-start`)"
+            "- **Baseline (`japanese_lesson_v1` v{active_rubric_ver}):** chưa đủ mẫu đạt (`cold-start`)"
         );
     }
 
@@ -1155,7 +1158,9 @@ mod tests {
             target_type: "lesson".to_string(),
             target_id: "try-n2-1-8".to_string(),
             profile: "japanese_lesson_v1".to_string(),
-            rubric_version: "1.0".to_string(),
+            rubric_version: load_rubric("japanese_lesson_v1", None)
+                .expect("load rubric")
+                .version,
             total_score: 82,
             passed: true,
             verdict: "PASS".to_string(),
@@ -1169,7 +1174,9 @@ mod tests {
             target_type: "lesson".to_string(),
             target_id: "try-n2-9-15".to_string(),
             profile: "japanese_lesson_v1".to_string(),
-            rubric_version: "1.0".to_string(),
+            rubric_version: load_rubric("japanese_lesson_v1", None)
+                .expect("load rubric")
+                .version,
             total_score: 76,
             passed: false,
             verdict: "FAIL".to_string(),

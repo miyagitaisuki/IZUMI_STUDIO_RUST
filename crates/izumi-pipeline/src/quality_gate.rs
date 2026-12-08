@@ -27,6 +27,7 @@ use thiserror::Error;
 use uuid::Uuid;
 
 use crate::lease_guard::GpuLeaseGuard;
+use crate::preview_manifest::{PreviewFrame, PreviewManifest};
 
 /// Default window for historical median baseline comparison.
 pub const DEFAULT_BASELINE_WINDOW: usize = 5;
@@ -41,9 +42,11 @@ pub const DEFAULT_GEMINI_CRITIC_MODEL: &str = "gemini-4-hydrogen";
 pub const DEFAULT_GEMINI_API_BASE: &str = "https://generativelanguage.googleapis.com";
 
 const MAX_GEMINI_ANCHORS: usize = 3;
-const MAX_GEMINI_PREVIEW_FRAMES: usize = 6;
+/// Upper bound on preview frames forwarded to Gemini Critic under Adaptive Sampling (Phase 3.5).
+pub const MAX_GEMINI_PREVIEW_FRAMES: usize = 24;
 const MAX_INLINE_IMAGE_BYTES: u64 = 10 * 1024 * 1024;
-const MAX_TOTAL_INLINE_BYTES: u64 = 15 * 1024 * 1024;
+/// Cap on total raw bytes sent via `inlineData` before Gemini File API fallback (Phase 3.5).
+pub const MAX_TOTAL_INLINE_BYTES: u64 = 14 * 1024 * 1024;
 const MAX_CRITIC_RETRIES: usize = 2;
 
 /// Errors raised before or during telemetry persistence in the hidden quality gate.
@@ -243,19 +246,113 @@ pub fn select_even_preview_frames(frames: &[String], max_frames: usize) -> Vec<&
         .collect()
 }
 
+/// Computes adaptive preview frame count for Blind Critic (1 frame/sample up to cap).
+#[must_use]
+pub fn adaptive_preview_frame_limit(total_frames: usize) -> usize {
+    total_frames.min(MAX_GEMINI_PREVIEW_FRAMES)
+}
+
+/// Gemini API connection settings shared by the blind-critic image upload path.
+struct GeminiApi<'a> {
+    client: &'a reqwest::Client,
+    base: &'a str,
+    api_key: &'a str,
+}
+
+impl GeminiApi<'_> {
+    async fn upload_file(&self, mime: &str, bytes: Vec<u8>) -> Result<String, String> {
+        let url = format!("{}/upload/v1beta/files", self.base);
+        let resp = self
+            .client
+            .post(&url)
+            .header("x-goog-api-key", self.api_key)
+            .header("X-Goog-Upload-Protocol", "raw")
+            .header(reqwest::header::CONTENT_TYPE, mime)
+            .body(bytes)
+            .send()
+            .await
+            .map_err(|e| format!("gemini file upload request failed: {e}"))?;
+        let status = resp.status();
+        if !status.is_success() {
+            let body = resp.text().await.unwrap_or_default();
+            let snippet: String = body.chars().take(200).collect();
+            return Err(format!("gemini file upload HTTP {status}: {snippet}"));
+        }
+        let json = resp
+            .json::<serde_json::Value>()
+            .await
+            .map_err(|e| format!("invalid gemini file upload JSON: {e}"))?;
+        if json
+            .pointer("/file/state")
+            .and_then(serde_json::Value::as_str)
+            == Some("FAILED")
+        {
+            return Err("gemini file upload returned state=FAILED".to_string());
+        }
+        json.pointer("/file/uri")
+            .or_else(|| json.get("uri"))
+            .and_then(serde_json::Value::as_str)
+            .map(str::to_owned)
+            .ok_or_else(|| "gemini file upload response missing file.uri".to_string())
+    }
+}
+
+async fn load_manifest_meta_by_filename(frames: &[String]) -> BTreeMap<String, PreviewFrame> {
+    let mut map = BTreeMap::new();
+    let Some(parent) = frames.first().and_then(|f| Path::new(f).parent()) else {
+        return map;
+    };
+    let manifest_path = parent.join("manifest.json");
+    let Ok(raw) = tokio::fs::read_to_string(&manifest_path).await else {
+        return map;
+    };
+    let Ok(manifest) = PreviewManifest::parse(&raw) else {
+        return map;
+    };
+    for frame in manifest.frames {
+        if let Some(name) = Path::new(&frame.path).file_name().and_then(|n| n.to_str()) {
+            map.insert(name.to_owned(), frame);
+        }
+    }
+    map
+}
+
+fn format_frame_label(label: &str, file_name: &str, meta: Option<&PreviewFrame>) -> String {
+    let Some(m) = meta else {
+        return format!("{label}: {file_name}");
+    };
+    let mut tags = Vec::new();
+    if let Some(id) = m.scene_id.as_deref() {
+        tags.push(format!("scene={id}"));
+    }
+    if let Some(role) = m.role.as_deref() {
+        tags.push(format!("role={role}"));
+    }
+    if let Some(ts) = m.timestamp_sec {
+        tags.push(format!("t={ts:.2}s"));
+    }
+    if tags.is_empty() {
+        format!("{label}: {file_name}")
+    } else {
+        format!("{label}: {file_name} [{}]", tags.join(", "))
+    }
+}
+
 async fn append_image_part(
+    api: &GeminiApi<'_>,
     parts: &mut Vec<serde_json::Value>,
     label: &str,
     path: &Path,
+    frame_meta: Option<&PreviewFrame>,
     total_inline_bytes: &mut u64,
-) -> bool {
+) -> Result<bool, String> {
     let Some(mime) = image_mime_type(path) else {
         tracing::warn!(path = %path.display(), "skipping unsupported image extension for critic");
-        return false;
+        return Ok(false);
     };
     let Ok(meta) = tokio::fs::metadata(path).await else {
         tracing::warn!(path = %path.display(), "skipping unreadable or missing image for critic");
-        return false;
+        return Ok(false);
     };
     let size = meta.len();
     if !meta.is_file() || size == 0 || size > MAX_INLINE_IMAGE_BYTES {
@@ -265,34 +362,34 @@ async fn append_image_part(
             max = MAX_INLINE_IMAGE_BYTES,
             "skipping empty or oversized image for critic"
         );
-        return false;
-    }
-    if total_inline_bytes.saturating_add(size) > MAX_TOTAL_INLINE_BYTES {
-        tracing::warn!(
-            path = %path.display(),
-            size,
-            total = *total_inline_bytes,
-            cap = MAX_TOTAL_INLINE_BYTES,
-            "skipping image because total inline payload cap would be exceeded"
-        );
-        return false;
+        return Ok(false);
     }
     let Ok(bytes) = tokio::fs::read(path).await else {
         tracing::warn!(path = %path.display(), "failed to read image bytes for critic");
-        return false;
+        return Ok(false);
     };
-    *total_inline_bytes = total_inline_bytes.saturating_add(size);
     let file_name = path.file_name().and_then(|n| n.to_str()).unwrap_or("image");
-    parts.push(serde_json::json!({
-        "text": format!("{label}: {file_name}"),
-    }));
+    let full_label = format_frame_label(label, file_name, frame_meta);
+    if total_inline_bytes.saturating_add(size) > MAX_TOTAL_INLINE_BYTES {
+        let file_uri = api.upload_file(mime, bytes).await?;
+        parts.push(serde_json::json!({ "text": full_label }));
+        parts.push(serde_json::json!({
+            "fileData": {
+                "mimeType": mime,
+                "fileUri": file_uri,
+            }
+        }));
+        return Ok(true);
+    }
+    *total_inline_bytes = total_inline_bytes.saturating_add(size);
+    parts.push(serde_json::json!({ "text": full_label }));
     parts.push(serde_json::json!({
         "inlineData": {
             "mimeType": mime,
             "data": encode_base64(&bytes),
         }
     }));
-    true
+    Ok(true)
 }
 
 fn resolve_anchors_dir(anchors_dir: &str) -> Option<PathBuf> {
@@ -433,7 +530,10 @@ fn build_gemini_prompt(payload: &BlindCriticRequest) -> Result<String, String> {
             "- 60%..=79% of weight: Noticeable defects that need targeted fixes before release.\n",
             "- <60% of weight: Major/broken issues failing floor.\n",
             "Grading Rule: If a pillar has zero defects, award >= 90% of its weight (do not cap at 80%).\n",
-            "Every deduction MUST cite a concrete preview frame filename or observed inventory metric.\n\n",
+            "Every deduction MUST cite a concrete preview frame filename or observed ",
+            "inventory metric.\n",
+            "Repeated-Defect Cap: If the same defect type appears across multiple preview frames, ",
+            "deduct AT MOST ONCE per pillar (do NOT stack identical deductions per frame).\n\n",
             "Critic Settings:\n{}\n\n",
             "Observed Asset Inventory:\n{}\n\n",
             "Return ONLY valid JSON matching:\n",
@@ -468,30 +568,52 @@ async fn call_gemini_blind_critic(
         return Err(format!("invalid gemini critic model id: '{model}'"));
     }
 
+    let timeout = Duration::from_secs(cfg.timeout_secs.max(1));
+    let client = reqwest::Client::builder()
+        .timeout(timeout)
+        .build()
+        .map_err(|e| format!("failed to build HTTP client: {e}"))?;
+
+    let api = GeminiApi {
+        client: &client,
+        base,
+        api_key,
+    };
+
     let prompt = build_gemini_prompt(payload)?;
     let mut parts = vec![serde_json::json!({ "text": prompt })];
 
     let mut total_inline_bytes = 0u64;
     for anchor in collect_anchor_paths(&payload.critic_settings.anchors_dir).await {
         let _ = append_image_part(
+            &api,
             &mut parts,
             "Anchor reference",
             &anchor,
+            None,
             &mut total_inline_bytes,
         )
-        .await;
+        .await?;
     }
-    let selected_frames =
-        select_even_preview_frames(&payload.preview_frames, MAX_GEMINI_PREVIEW_FRAMES);
+    let manifest_meta = load_manifest_meta_by_filename(&payload.preview_frames).await;
+    let frame_limit = adaptive_preview_frame_limit(payload.preview_frames.len());
+    let selected_frames = select_even_preview_frames(&payload.preview_frames, frame_limit);
     let mut attached_frames = 0usize;
     for frame in selected_frames {
+        let path = Path::new(frame);
+        let meta = path
+            .file_name()
+            .and_then(|n| n.to_str())
+            .and_then(|name| manifest_meta.get(name));
         if append_image_part(
+            &api,
             &mut parts,
             "Preview frame",
-            Path::new(frame),
+            path,
+            meta,
             &mut total_inline_bytes,
         )
-        .await
+        .await?
         {
             attached_frames += 1;
         }
@@ -513,12 +635,6 @@ async fn call_gemini_blind_critic(
             }
         }
     });
-
-    let timeout = Duration::from_secs(cfg.timeout_secs.max(1));
-    let client = reqwest::Client::builder()
-        .timeout(timeout)
-        .build()
-        .map_err(|e| format!("failed to build HTTP client: {e}"))?;
 
     let url = format!("{base}/v1beta/models/{model}:generateContent");
     let mut resp_opt = None;
@@ -884,5 +1000,25 @@ mod tests {
         assert!(prompt.contains("\"min_illustrated_scene_ratio\""));
         assert!(prompt.contains("\"min_sfx_cues\""));
         assert!(prompt.contains("\"require_bgm_mood\""));
+        assert!(
+            prompt.contains("Repeated-Defect Cap"),
+            "prompt must cap repeated deductions per defect type"
+        );
+    }
+
+    #[test]
+    fn adaptive_preview_limit_and_inline_cap_match_phase_3_5_spec() {
+        assert_eq!(MAX_TOTAL_INLINE_BYTES, 14 * 1024 * 1024);
+        assert_eq!(adaptive_preview_frame_limit(0), 0);
+        assert_eq!(adaptive_preview_frame_limit(1), 1);
+        assert_eq!(adaptive_preview_frame_limit(14), 14);
+        assert_eq!(adaptive_preview_frame_limit(40), MAX_GEMINI_PREVIEW_FRAMES);
+
+        let frames: Vec<String> = (0..30).map(|i| format!("{i:02}-vn.jpg")).collect();
+        let picked =
+            select_even_preview_frames(&frames, adaptive_preview_frame_limit(frames.len()));
+        assert_eq!(picked.len(), MAX_GEMINI_PREVIEW_FRAMES);
+        assert_eq!(picked.first().copied(), Some("00-vn.jpg"));
+        assert_eq!(picked.last().copied(), Some("29-vn.jpg"));
     }
 }

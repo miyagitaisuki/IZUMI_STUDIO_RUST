@@ -62,7 +62,7 @@ function prepareInkLayers(own: Ink | Ink[] | undefined, width: number, height: n
 }
 import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { cpus, freemem, totalmem } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
@@ -70,6 +70,12 @@ import { basename, dirname, join, resolve } from "node:path";
 import { align, karaoke, type Heard } from "../src/lesson/karaoke.ts";
 import { planScenes } from "../src/lesson/plan.ts";
 import { practiceTiming } from "../src/lesson/practice.ts";
+import {
+  DEFAULT_MAX_PREVIEW_FRAMES,
+  DEFAULT_PREVIEW_JPEG_QUALITY,
+  previewRenderScale,
+  selectAdaptivePreviewSamples,
+} from "../src/lesson/preview-sampling.ts";
 import { buildPrompt } from "../src/lesson/prompt.ts";
 import { parseScript } from "../src/lesson/script.ts";
 import { validate } from "../src/lesson/validate.ts";
@@ -541,31 +547,85 @@ async function preview(visualsPath: string, projectPath: string): Promise<string
   mkdirSync(dir, { recursive: true });
   const { serveUrl, composition, browserExecutable } = await openComposition(props);
   const sampleOnly = hasFlag("--sample");
-  const seenKinds = new Set<string>();
-  const segments = sampleOnly
-    ? props.segments.filter((s) => {
-        const key = s.scene.template === "vn" && (s.scene as { board?: unknown }).board ? "vn-board" : s.scene.template;
-        if (seenKinds.has(key)) return false;
-        seenKinds.add(key);
-        return true;
-      })
-    : props.segments;
-  let n = 0;
-  const frames: { path: string; start: number; end: number; cues: [number, number]; template: string }[] = [];
-  for (const s of segments) {
-    // Late enough for everything to have popped in; before the fade-out.
-    const at = option("--at"); // e.g. 0.1: shortly after each scene starts, as the video first shows it
-    const seconds = at !== undefined ? s.start + (s.end - s.start) * Number(at) : Math.min(s.start + Math.max(0.5, (s.end - s.start) * 0.8), s.end - 0.4);
-    const frame = Math.max(0, Math.min(composition.durationInFrames - 1, Math.round(seconds * FPS)));
-    const file = join(dir, `${String(n + 1).padStart(2, "0")}-${s.scene.template}-cue${s.cues[0]}.png`);
-    await renderStill({ composition, serveUrl, output: file, frame, inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds });
-    console.log(`${file}  (${s.start.toFixed(2)}–${s.end.toFixed(2)} s, cues ${s.cues[0]}–${s.cues[1]})`);
-    frames.push({ path: file, start: s.start, end: s.end, cues: [s.cues[0], s.cues[1]], template: s.scene.template });
-    n++;
+  const atRaw = option("--at");
+  let atOverride: number | undefined;
+  if (atRaw !== undefined) {
+    const parsedAt = Number(atRaw);
+    if (atRaw.startsWith("-") || !Number.isFinite(parsedAt)) {
+      throw new Error(`--at must be a finite number (got: ${atRaw})`);
+    }
+    atOverride = parsedAt;
   }
-  // Mục 5.6: --manifest <file> (opt-in) ghi danh sách khung để Rust đọc; không có cờ thì không đổi gì.
-  const manifestPath = option("--manifest");
-  if (manifestPath) {
+  const maxFramesRaw = option("--max-frames");
+  let maxFrames = sampleOnly ? DEFAULT_MAX_PREVIEW_FRAMES : Number.MAX_SAFE_INTEGER;
+  if (maxFramesRaw !== undefined) {
+    const parsedMax = Number(maxFramesRaw);
+    if (maxFramesRaw.startsWith("-") || !Number.isInteger(parsedMax) || parsedMax < 1) {
+      throw new Error(`--max-frames must be a positive integer (got: ${maxFramesRaw})`);
+    }
+    maxFrames = parsedMax;
+  }
+  const formatOpt = (option("--format") ?? "jpeg").toLowerCase();
+  if (formatOpt !== "jpeg" && formatOpt !== "jpg" && formatOpt !== "png") {
+    throw new Error(`--format must be jpeg, jpg, or png (got: ${formatOpt})`);
+  }
+  const usePng = formatOpt === "png";
+  const ext = usePng ? "png" : "jpg";
+  const scale = usePng ? 1 : previewRenderScale(composition.width, composition.height);
+
+  // Clean stale preview frames and manifest before rendering so old .png/.jpg never mix.
+  for (const entry of readdirSync(dir)) {
+    if (/^\d+-.*\.(png|jpe?g|webp)$/i.test(entry) || entry === "manifest.json") {
+      rmSync(join(dir, entry), { force: true });
+    }
+  }
+
+  const samples = selectAdaptivePreviewSamples(props.segments, { maxFrames, atOverride });
+  const frames: {
+    path: string;
+    start: number;
+    end: number;
+    cues: [number, number];
+    template: string;
+    scene_id: string;
+    role: string;
+    timestamp_sec: number;
+  }[] = [];
+
+  for (const sample of samples) {
+    const s = sample.segment;
+    const frame = Math.max(0, Math.min(composition.durationInFrames - 1, Math.round(sample.timestampSec * FPS)));
+    const file = join(dir, `${sample.fileStem}.${ext}`);
+    await renderStill({
+      composition,
+      serveUrl,
+      output: file,
+      frame,
+      inputProps: props,
+      browserExecutable,
+      chromiumOptions,
+      timeoutInMilliseconds,
+      imageFormat: usePng ? "png" : "jpeg",
+      ...(usePng ? {} : { jpegQuality: DEFAULT_PREVIEW_JPEG_QUALITY }),
+      scale,
+    });
+    console.log(
+      `${file}  (${s.start.toFixed(2)}–${s.end.toFixed(2)} s @ ${sample.timestampSec.toFixed(2)}s [${sample.role}], cues ${s.cues[0]}–${s.cues[1]})`,
+    );
+    frames.push({
+      path: file,
+      start: s.start,
+      end: s.end,
+      cues: [s.cues[0], s.cues[1]],
+      template: s.scene.template,
+      scene_id: sample.sceneId,
+      role: sample.role,
+      timestamp_sec: sample.timestampSec,
+    });
+  }
+  // Phase 3.5: always emit manifest.json (unless --no-manifest) so Rust critic receives settled metadata.
+  if (!hasFlag("--no-manifest")) {
+    const manifestPath = option("--manifest") ?? join(dir, "manifest.json");
     writeFileSync(resolve(manifestPath), JSON.stringify({ version: 1, frames }, null, 2) + "\n", "utf8");
   }
   return dir;

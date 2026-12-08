@@ -60,8 +60,20 @@ pub fn dom_audit_error_count(raw: &str) -> Result<u64, String> {
         .map_err(|error| error.to_string())
 }
 
-/// Verify `<lesson_dir>/_preview/*.png` has at least one non-empty PNG and `layout_report.json`
-/// (if present) reports zero errors (Chặng 1 · Mục 1.5, không dùng Ollama theo Q5).
+fn is_preview_image_ext(path: &Path) -> bool {
+    path.extension()
+        .and_then(|e| e.to_str())
+        .is_some_and(|ext| {
+            matches!(
+                ext.to_ascii_lowercase().as_str(),
+                "png" | "jpg" | "jpeg" | "webp"
+            )
+        })
+}
+
+/// Verify `<lesson_dir>/_preview/` has at least one non-empty preview image
+/// (`.png`/`.jpg`/`.jpeg`/`.webp`) and `layout_report.json` (if present) reports
+/// zero errors (Chặng 1 · Mục 1.5, không dùng Ollama theo Q5).
 pub fn verify_preview_gate(
     lesson_dir: &Path,
     override_reason: Option<&str>,
@@ -84,23 +96,26 @@ pub fn verify_preview_gate(
         });
     }
 
-    let mut png_count = 0usize;
+    let mut image_count = 0usize;
     for entry in fs::read_dir(&preview_dir)? {
         let entry = entry?;
         let path = entry.path();
-        if path.extension().and_then(|e| e.to_str()) == Some("png") {
+        if is_preview_image_ext(&path) {
             let meta = fs::metadata(&path)?;
             if meta.len() == 0 {
                 return Err(PipelineError::PreviewGateFailed {
                     reason: format!("empty preview image (0 bytes): {}", path.display()),
                 });
             }
-            png_count += 1;
+            image_count += 1;
         }
     }
-    if png_count == 0 {
+    if image_count == 0 {
         return Err(PipelineError::PreviewGateFailed {
-            reason: format!("no .png files found in {}", preview_dir.display()),
+            reason: format!(
+                "no preview image files (.png/.jpg/.jpeg/.webp) found in {}",
+                preview_dir.display()
+            ),
         });
     }
 
@@ -139,8 +154,8 @@ pub fn verify_preview_gate(
 
     Ok(PreviewGateReport {
         status: "pass".to_string(),
-        checked_images: png_count,
-        detail: format!("ok ({png_count} preview PNG(s))"),
+        checked_images: image_count,
+        detail: format!("ok ({image_count} preview image(s))"),
     })
 }
 
@@ -512,6 +527,20 @@ mod preview_gate_tests {
         fs::write(dir.join("layout_report.json"), layout_report_json(0)).expect("write layout");
 
         let report = verify_preview_gate(&dir, None).expect("must pass");
+        assert_eq!(report.status, "pass");
+        assert_eq!(report.checked_images, 1);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn valid_jpeg_preview_frames_pass_gate() {
+        let dir = temp_dir("valid_jpg");
+        let preview = dir.join("_preview");
+        fs::create_dir_all(&preview).expect("mkdir _preview");
+        fs::write(preview.join("01-vn-cue0.jpg"), b"JPEGDATA").expect("write jpg");
+        fs::write(dir.join("layout_report.json"), layout_report_json(0)).expect("write layout");
+
+        let report = verify_preview_gate(&dir, None).expect("jpg must pass");
         assert_eq!(report.status, "pass");
         assert_eq!(report.checked_images, 1);
         let _ = fs::remove_dir_all(&dir);

@@ -803,7 +803,9 @@ fn verify_offline_quality_gate(
                     target_type: "lesson".to_string(),
                     target_id: lesson_id.to_string(),
                     profile: "japanese_lesson_v1".to_string(),
-                    rubric_version: "1.0".to_string(),
+                    rubric_version: izumi_gate::rubric::load_rubric("japanese_lesson_v1", None)
+                        .map(|r| r.version)
+                        .unwrap_or_else(|_| "1.0".to_string()),
                     total_score: 0,
                     passed: false,
                     verdict: "PENDING_HUMAN_REVIEW".to_string(),

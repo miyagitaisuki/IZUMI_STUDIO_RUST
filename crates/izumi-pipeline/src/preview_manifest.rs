@@ -30,6 +30,12 @@ pub struct PreviewFrame {
     pub end: f64,
     pub cues: [u64; 2],
     pub template: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scene_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub role: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub timestamp_sec: Option<f64>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -162,5 +168,23 @@ mod tests {
             Err(PreviewManifestError::MissingFrame(_))
         ));
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn parses_optional_settled_frame_metadata_v1() {
+        let raw = r#"{"version": 1, "frames": [
+          {"path": "01-practice-cue4-q.jpg", "start": 10.0, "end": 25.0,
+           "cues": [4, 6], "template": "practice",
+           "scene_id": "scene-01-practice-cue4",
+           "role": "practice_question", "timestamp_sec": 14.5}
+        ]}"#;
+        let m = PreviewManifest::parse(raw).expect("parse v1 with optional metadata");
+        assert_eq!(m.frames.len(), 1);
+        assert_eq!(
+            m.frames[0].scene_id.as_deref(),
+            Some("scene-01-practice-cue4")
+        );
+        assert_eq!(m.frames[0].role.as_deref(), Some("practice_question"));
+        assert_eq!(m.frames[0].timestamp_sec, Some(14.5));
     }
 }
