@@ -237,8 +237,8 @@ fn kill_step_group(pid: u32) {
 
 /// Giữ PID của bước đang chạy để diệt cả nhóm khi future bị huỷ giữa chừng (Chặng 1 · 1.2).
 /// `kill_on_drop` của tokio chỉ diệt tiến trình trực tiếp, không diệt cháu.
-struct StepGroupGuard {
-    pid: Option<u32>,
+pub(crate) struct StepGroupGuard {
+    pub(crate) pid: Option<u32>,
 }
 
 impl Drop for StepGroupGuard {
@@ -250,7 +250,7 @@ impl Drop for StepGroupGuard {
 }
 
 /// Diệt cây tiến trình của bước rồi thu hồi tiến trình trực tiếp.
-async fn kill_process_tree(child: &mut tokio::process::Child) {
+pub(crate) async fn kill_process_tree(child: &mut tokio::process::Child) {
     if let Some(pid) = child.id() {
         kill_step_group(pid);
     }
@@ -450,6 +450,29 @@ async fn run_native_step(
         } => {
             return run_vislib_toml_step(step, lesson_dir, name, public_dir, log_path, started)
                 .await;
+        }
+        NativeStep::Thumbnail {
+            lesson_dir,
+            intro_app,
+            repo_dir,
+            node_bin,
+            name,
+            title,
+            is_short,
+        } => {
+            let args = crate::thumbnail::ThumbnailRenderArgs {
+                lesson_dir,
+                intro_app,
+                repo_dir,
+                node_bin,
+                name,
+                title,
+                is_short: *is_short,
+                force: false,
+                timeout_ms,
+            };
+            let result = crate::thumbnail::render_thumbnail(&args).await.map(|_| ());
+            return finish_in_process_step(step, result, log_path, started).await;
         }
     };
     // CLONE_REASON: spawn_blocking cần sở hữu đường dẫn vào closure

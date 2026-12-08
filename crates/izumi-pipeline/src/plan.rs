@@ -145,6 +145,16 @@ pub enum NativeStep {
         out: PathBuf,
         short: bool,
     },
+    /// Sinh `<name>.thumb.json` và dựng `<name>.thumb.png` qua `thumbnail::render_thumbnail`.
+    Thumbnail {
+        lesson_dir: PathBuf,
+        intro_app: PathBuf,
+        repo_dir: PathBuf,
+        node_bin: String,
+        name: String,
+        title: String,
+        is_short: bool,
+    },
 }
 
 /// Bước `vislib_toml` (native): thay cho `gate coder` + `make_visuals` khi bài dùng `visuals.toml`.
@@ -917,11 +927,26 @@ pub fn build_lesson_plan(
                 // CLONE_REASON: tên bài cần giữ lại cho nhánh Short và BuildPlan
                 name.clone(),
                 "--title".to_string(),
-                title,
+                // CLONE_REASON: title dùng lại cho NativeStep::Thumbnail bên dưới
+                title.clone(),
             ],
         ),
         repo,
         false,
+    );
+    set_native(
+        &mut steps,
+        NativeStep::Thumbnail {
+            lesson_dir: lesson_dir.to_path_buf(),
+            // CLONE_REASON: intro_app còn dùng cho bước Short phía sau
+            intro_app: intro_app.clone(),
+            repo_dir: repo.to_path_buf(),
+            node_bin: node.to_string(),
+            // CLONE_REASON: tên bài còn dùng cho nhánh Short và BuildPlan
+            name: name.clone(),
+            title,
+            is_short: false,
+        },
     );
 
     // 17-20. Optional Short pipeline

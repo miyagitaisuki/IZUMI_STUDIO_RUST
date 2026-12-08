@@ -1648,6 +1648,7 @@ dependencies = [
  "izumi-media",
  "izumi-vislib",
  "opencut-render",
+ "regex",
  "reqwest",
  "serde",
  "serde_json",
