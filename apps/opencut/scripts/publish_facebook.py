@@ -387,7 +387,7 @@ def main():
                    help="Use description verbatim instead of formatting for Facebook")
     a.add_argument("--youtube-url", help="YouTube URL to post as the first comment when published")
     a.add_argument("--dry-run", action="store_true", help="Print planned payload without uploading")
-    a.add_argument("--qc-report", help="lesson_qc.py report JSON; real upload requires status PASSED")
+    a.add_argument("--qc-report", help="izumi media qc-report JSON; real upload requires status PASSED")
     a.add_argument("--qc-override", metavar="REASON",
                    help="Upload without a PASSED QC report; REASON is written to qc_overrides.jsonl")
     a.add_argument("--publish-at", help="ISO 8601 future time with UTC offset (>= 10 min ahead)")
