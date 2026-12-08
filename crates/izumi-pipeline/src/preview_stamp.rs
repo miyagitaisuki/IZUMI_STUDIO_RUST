@@ -76,6 +76,7 @@ impl InputDigest {
     #[must_use]
     pub fn changed_from(&self, other: &Self) -> Vec<String> {
         let names: BTreeSet<&String> = self.files.keys().chain(other.files.keys()).collect();
+        // CLONE_REASON: trả danh sách tên sở hữu riêng, `names` chỉ mượn từ hai bộ băm
         names
             .into_iter()
             .filter(|name| self.files.get(*name) != other.files.get(*name))
