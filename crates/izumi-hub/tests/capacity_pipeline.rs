@@ -197,11 +197,15 @@ fn test_single_flight_and_adaptive_ttl() {
     assert_eq!(calls.load(Ordering::SeqCst), 2);
 }
 
+/// `clear_no_summary_cache` xóa cache toàn cục: các test dùng nó phải chạy lần lượt.
+static NO_SUMMARY_CACHE: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
 #[tokio::test]
 async fn test_prefers_summary_api() {
     let tmp = TempDir::new("prefers_summary");
     let (port, calls, handle) = spawn_fake_lesson_jobs(true).await;
     let reg = make_registry(&tmp, port);
+    let _cache = NO_SUMMARY_CACHE.lock().await;
     pipeline::clear_no_summary_cache();
 
     let ov = pipeline::lesson_jobs(&reg, 8).await;
@@ -219,6 +223,7 @@ async fn test_falls_back_and_remembers() {
     let tmp = TempDir::new("fallback_remembers");
     let (port, calls, handle) = spawn_fake_lesson_jobs(false).await;
     let reg = make_registry(&tmp, port);
+    let _cache = NO_SUMMARY_CACHE.lock().await;
     pipeline::clear_no_summary_cache();
 
     let first = pipeline::lesson_jobs(&reg, 8).await;
@@ -238,6 +243,7 @@ async fn test_capacity_report() {
     let tmp = TempDir::new("capacity_report");
     let (port, _calls, handle) = spawn_fake_lesson_jobs(false).await;
     let reg = make_registry(&tmp, port);
+    let _cache = NO_SUMMARY_CACHE.lock().await;
     pipeline::clear_no_summary_cache();
 
     let ov: Value = pipeline::overview(&reg).await;
