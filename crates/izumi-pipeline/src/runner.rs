@@ -19,7 +19,7 @@ pub const NATIVE_RENDERED_ENV: &str = "IZUMI_NATIVE_RENDERED_MP4";
 const RENDER_LEASE_TTL_SEC: u64 = 1800;
 
 /// Dựng mp4 của bước render bằng `opencut-render` trong tiến trình, trước subprocess của bước.
-/// Trả về đường dẫn mp4 để đặt vào `NATIVE_RENDERED_ENV`; `None` khi không bật feature `native-render`.
+/// Trả về đường dẫn mp4 cho `NATIVE_RENDERED_ENV`; fail-closed khi tắt `native-render`.
 ///
 /// Bản cuối chọn NVENC cq25 chỉ khi giữ được GPU lease từ hub; mọi trường hợp khác rơi về x264 (có log).
 #[cfg(feature = "native-render")]
@@ -75,17 +75,24 @@ async fn render_before_step(
             message: error.to_string(),
         })?;
 
+    let post = verify_rendered_output(&label, output, &report.output, 30_000).await?;
     let log_path = logs_dir.join(format!("{}.native.json", sanitize_log_name(&step.label)));
-    let body = serde_json::to_string_pretty(&report).map_err(|error| RunnerError::Native {
+    let payload = serde_json::json!({
+        "render": report,
+        "post_check": post,
+    });
+    let body = serde_json::to_string_pretty(&payload).map_err(|error| RunnerError::Native {
         // CLONE_REASON: nhãn bước được chuyển vào closure/lỗi (sở hữu String)
         label: label.clone(),
         message: error.to_string(),
     })?;
-    fs::write(&log_path, body).map_err(|source| RunnerError::Io {
-        // CLONE_REASON: nhãn bước được chuyển vào closure/lỗi (sở hữu String)
-        label: label.clone(),
-        source,
-    })?;
+    tokio::fs::write(&log_path, body)
+        .await
+        .map_err(|source| RunnerError::Io {
+            // CLONE_REASON: nhãn bước được chuyển vào closure/lỗi (sở hữu String)
+            label: label.clone(),
+            source,
+        })?;
     Ok(Some(report.output))
 }
 
@@ -131,6 +138,126 @@ mod codec_map_tests {
     }
 }
 
+/// Kết quả hậu kiểm tệp MP4 ngay sau bước `opencut-render`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct RenderPostCheck {
+    pub path: PathBuf,
+    pub size_bytes: u64,
+    pub duration_s: f64,
+    pub has_audio: bool,
+}
+
+/// Kiểm tra thuần các thông số hậu kiểm render (dung lượng, thời lượng, luồng tiếng).
+///
+/// # Errors
+/// Trả về thông báo lỗi khi tệp rỗng, thời lượng không hợp lệ, thiếu luồng tiếng,
+/// hoặc lệch thời lượng vượt ngưỡng cho phép so với kỳ vọng.
+pub fn validate_render_probe(
+    size_bytes: u64,
+    duration_s: f64,
+    has_audio: bool,
+    expected_duration_s: Option<f64>,
+) -> Result<(), String> {
+    if size_bytes == 0 {
+        return Err("rendered video is empty (0 bytes)".to_string());
+    }
+    if !duration_s.is_finite() || duration_s <= 0.0 {
+        return Err(format!("invalid rendered video duration: {duration_s}"));
+    }
+    if !has_audio {
+        return Err("rendered video has no audio stream".to_string());
+    }
+    if let Some(expected) = expected_duration_s {
+        if !expected.is_finite() || expected <= 0.0 {
+            return Err(format!("invalid expected duration: {expected}"));
+        }
+        let tolerance = (expected * 0.01).max(2.0);
+        let drift = (duration_s - expected).abs();
+        if drift > tolerance {
+            return Err(format!(
+                "rendered duration {:.2}s drifts from {:.2}s (drift {:.2}s > {:.2}s)",
+                duration_s, expected, drift, tolerance,
+            ));
+        }
+    }
+    Ok(())
+}
+
+/// Xác minh tệp đích tồn tại và khớp đường dẫn thực với đầu ra kỳ vọng.
+///
+/// # Errors
+/// Trả về lỗi nếu tệp không tồn tại, không đọc được canonical path, hoặc khác đường dẫn kỳ vọng.
+pub async fn verify_rendered_paths(expected: &Path, actual: &Path) -> Result<u64, String> {
+    let meta = tokio::fs::metadata(actual)
+        .await
+        .map_err(|e| format!("rendered output missing {}: {e}", actual.display()))?;
+    if !meta.is_file() {
+        return Err(format!(
+            "rendered output is not a file: {}",
+            actual.display()
+        ));
+    }
+    let exp_canon = tokio::fs::canonicalize(expected)
+        .await
+        .map_err(|e| format!("cannot canonicalize expected {}: {e}", expected.display()))?;
+    let act_canon = tokio::fs::canonicalize(actual)
+        .await
+        .map_err(|e| format!("cannot canonicalize actual {}: {e}", actual.display()))?;
+    if exp_canon != act_canon {
+        return Err(format!(
+            "rendered output {} does not match expected {}",
+            act_canon.display(),
+            exp_canon.display()
+        ));
+    }
+    Ok(meta.len())
+}
+
+#[cfg(feature = "native-render")]
+async fn verify_rendered_output(
+    label: &str,
+    expected: &Path,
+    actual: &Path,
+    timeout_ms: u64,
+) -> Result<RenderPostCheck, RunnerError> {
+    let size_bytes = verify_rendered_paths(expected, actual)
+        .await
+        .map_err(|message| RunnerError::Native {
+            label: label.to_string(),
+            message,
+        })?;
+    if size_bytes == 0 {
+        return Err(RunnerError::Native {
+            label: label.to_string(),
+            message: "rendered video is empty (0 bytes)".to_string(),
+        });
+    }
+    let duration_s = izumi_media::probe_duration_sec(actual, timeout_ms)
+        .await
+        .map_err(|err| RunnerError::Native {
+            label: label.to_string(),
+            message: format!("post-render duration probe failed: {err}"),
+        })?;
+    let has_audio = izumi_media::has_audio(actual, timeout_ms)
+        .await
+        .map_err(|err| RunnerError::Native {
+            label: label.to_string(),
+            message: format!("post-render audio probe failed: {err}"),
+        })?;
+    validate_render_probe(size_bytes, duration_s, has_audio, None).map_err(|message| {
+        RunnerError::Native {
+            label: label.to_string(),
+            message,
+        }
+    })?;
+    Ok(RenderPostCheck {
+        path: actual.to_path_buf(),
+        size_bytes,
+        duration_s,
+        has_audio,
+    })
+}
+
 #[cfg(not(feature = "native-render"))]
 async fn render_before_step(
     step: &Step,
@@ -139,8 +266,16 @@ async fn render_before_step(
     logs_dir: &Path,
     hub_url: &str,
 ) -> Result<Option<PathBuf>, RunnerError> {
-    let _ = (step, project, output, logs_dir, hub_url);
-    Ok(None)
+    let _ = (project, output, logs_dir, hub_url);
+    Err(RunnerError::Native {
+        // CLONE_REASON: RunnerError::Native owns the step label string.
+        label: step.label.clone(),
+        message: concat!(
+            "native-render feature is disabled; rebuild izumi with ",
+            "`--features native-render` (silent Python render fallback is disabled)",
+        )
+        .to_string(),
+    })
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -643,7 +778,7 @@ pub async fn run_step(
     let log_path = logs_dir.join(format!("{}.log", sanitize_log_name(&step.label)));
     let started = Instant::now();
 
-    // Mục 5.2: mp4 dựng trước bước subprocess; không có feature thì None và Python tự render.
+    // Mục 5.2 + Chặng 8: mp4 dựng trước bước subprocess; tắt feature sẽ fail-closed.
     let mut rendered_mp4: Option<PathBuf> = None;
     match &step.native {
         None => {}
@@ -1027,5 +1162,65 @@ mod tests {
         assert!(reg.contains(exp));
         assert!(reg.contains("\"try-n2-1-8/DemoCard\": CustomScene_0,"));
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn validate_render_probe_rejects_empty_silent_and_drifted_video() {
+        assert!(validate_render_probe(1024, 60.0, true, Some(60.5)).is_ok());
+        assert!(validate_render_probe(0, 60.0, true, None).is_err());
+        assert!(validate_render_probe(1024, 0.0, true, None).is_err());
+        assert!(validate_render_probe(1024, f64::NAN, true, None).is_err());
+        assert!(validate_render_probe(1024, 60.0, false, None).is_err());
+        assert!(validate_render_probe(1024, 60.0, true, Some(70.0)).is_err());
+    }
+
+    #[tokio::test]
+    async fn verify_rendered_paths_checks_existence_and_canonical_match() {
+        let tmp = std::env::temp_dir().join(format!("izumi_render_paths_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).expect("mkdir");
+        let a = tmp.join("a.mp4");
+        let b = tmp.join("b.mp4");
+        fs::write(&a, b"fake-mp4").expect("write a");
+        fs::write(&b, b"fake-mp4").expect("write b");
+
+        assert_eq!(verify_rendered_paths(&a, &a).await.expect("same file"), 8);
+        assert!(verify_rendered_paths(&a, &b).await.is_err());
+        assert!(verify_rendered_paths(&a, &tmp.join("missing.mp4"))
+            .await
+            .is_err());
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[cfg(not(feature = "native-render"))]
+    #[tokio::test]
+    async fn render_step_fails_closed_when_native_render_feature_is_off() {
+        let tmp =
+            std::env::temp_dir().join(format!("izumi_render_failclosed_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).expect("mkdir");
+        let step = Step {
+            label: "render".to_string(),
+            program: "python".to_string(),
+            args: vec![],
+            cwd: tmp.clone(),
+            needs_gpu: true,
+            timeout_s: 30,
+            inputs: Vec::new(),
+            outputs: Vec::new(),
+            native: Some(NativeStep::OpencutRender {
+                project: tmp.join("lesson.project.json"),
+                output: tmp.join("lesson.mp4"),
+            }),
+        };
+        let err = run_step(&step, &tmp, "http://127.0.0.1:1")
+            .await
+            .expect_err("must fail-closed without native-render");
+        let msg = err.to_string();
+        assert!(
+            msg.contains("native-render feature is disabled"),
+            "unexpected error: {msg}"
+        );
+        let _ = fs::remove_dir_all(&tmp);
     }
 }
