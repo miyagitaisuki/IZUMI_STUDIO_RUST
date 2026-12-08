@@ -8,6 +8,7 @@ use tokio::process::Command;
 pub mod brand;
 pub mod mix;
 pub mod qc;
+pub mod qc_report;
 pub mod sounds;
 pub mod units;
 pub mod video_encoder;
