@@ -2908,6 +2908,680 @@
    "ok": []
   },
   {
+   "id": "parity:dir_indoor_dust_ok:ceiling_warnings",
+   "fn": "ceiling_warnings",
+   "args": [
+    [
+     {
+      "scene_id": "s00",
+      "background": "bg",
+      "main_component": "title_card",
+      "overlay": [
+       "dust_particles"
+      ],
+      "anchor": "u00",
+      "text_lines": [
+       "Bài 0"
+      ]
+     },
+     {
+      "scene_id": "s01",
+      "background": "office",
+      "main_component": "cards",
+      "overlay": [
+       "dust_particles"
+      ],
+      "particles": "dust",
+      "anchor": "u01",
+      "text_lines": [
+       "Bài 1"
+      ]
+     }
+    ]
+   ],
+   "ok": []
+  },
+  {
+   "id": "parity:dir_indoor_dust_ok:effect_warnings",
+   "fn": "effect_warnings",
+   "args": [
+    [
+     {
+      "scene_id": "s00",
+      "background": "bg",
+      "main_component": "title_card",
+      "overlay": [
+       "dust_particles"
+      ],
+      "anchor": "u00",
+      "text_lines": [
+       "Bài 0"
+      ]
+     },
+     {
+      "scene_id": "s01",
+      "background": "office",
+      "main_component": "cards",
+      "overlay": [
+       "dust_particles"
+      ],
+      "particles": "dust",
+      "anchor": "u01",
+      "text_lines": [
+       "Bài 1"
+      ]
+     }
+    ]
+   ],
+   "ok": [
+    "accent: chỉ 0/2 cảnh có sticker (mục tiêu >= 50%)"
+   ]
+  },
+  {
+   "id": "parity:dir_indoor_dust_ok:kinds:0",
+   "fn": "scene_overlay_kinds",
+   "args": [
+    {
+     "scene_id": "s00",
+     "background": "bg",
+     "main_component": "title_card",
+     "overlay": [
+      "dust_particles"
+     ],
+     "anchor": "u00",
+     "text_lines": [
+      "Bài 0"
+     ]
+    }
+   ],
+   "ok": [
+    "dust_particles"
+   ]
+  },
+  {
+   "id": "parity:dir_indoor_dust_ok:kinds:1",
+   "fn": "scene_overlay_kinds",
+   "args": [
+    {
+     "scene_id": "s01",
+     "background": "office",
+     "main_component": "cards",
+     "overlay": [
+      "dust_particles"
+     ],
+     "particles": "dust",
+     "anchor": "u01",
+     "text_lines": [
+      "Bài 1"
+     ]
+    }
+   ],
+   "ok": [
+    "dust_particles"
+   ]
+  },
+  {
+   "id": "parity:dir_indoor_overlay_sakura_warn:ceiling_warnings",
+   "fn": "ceiling_warnings",
+   "args": [
+    [
+     {
+      "scene_id": "s00",
+      "background": "bg",
+      "main_component": "title_card",
+      "overlay": [
+       "dust_particles"
+      ],
+      "anchor": "u00",
+      "text_lines": [
+       "Bài 0"
+      ]
+     },
+     {
+      "scene_id": "s01",
+      "background": "classroom",
+      "main_component": "cards",
+      "overlay": [
+       "sakura"
+      ],
+      "anchor": "u01",
+      "text_lines": [
+       "Bài 1"
+      ]
+     }
+    ]
+   ],
+   "ok": []
+  },
+  {
+   "id": "parity:dir_indoor_overlay_sakura_warn:effect_warnings",
+   "fn": "effect_warnings",
+   "args": [
+    [
+     {
+      "scene_id": "s00",
+      "background": "bg",
+      "main_component": "title_card",
+      "overlay": [
+       "dust_particles"
+      ],
+      "anchor": "u00",
+      "text_lines": [
+       "Bài 0"
+      ]
+     },
+     {
+      "scene_id": "s01",
+      "background": "classroom",
+      "main_component": "cards",
+      "overlay": [
+       "sakura"
+      ],
+      "anchor": "u01",
+      "text_lines": [
+       "Bài 1"
+      ]
+     }
+    ]
+   ],
+   "ok": [
+    "accent: chỉ 0/2 cảnh có sticker (mục tiêu >= 50%)"
+   ]
+  },
+  {
+   "id": "parity:dir_indoor_overlay_sakura_warn:kinds:0",
+   "fn": "scene_overlay_kinds",
+   "args": [
+    {
+     "scene_id": "s00",
+     "background": "bg",
+     "main_component": "title_card",
+     "overlay": [
+      "dust_particles"
+     ],
+     "anchor": "u00",
+     "text_lines": [
+      "Bài 0"
+     ]
+    }
+   ],
+   "ok": [
+    "dust_particles"
+   ]
+  },
+  {
+   "id": "parity:dir_indoor_overlay_sakura_warn:kinds:1",
+   "fn": "scene_overlay_kinds",
+   "args": [
+    {
+     "scene_id": "s01",
+     "background": "classroom",
+     "main_component": "cards",
+     "overlay": [
+      "sakura"
+     ],
+     "anchor": "u01",
+     "text_lines": [
+      "Bài 1"
+     ]
+    }
+   ],
+   "ok": []
+  },
+  {
+   "id": "parity:dir_indoor_particles_rain_warn:ceiling_warnings",
+   "fn": "ceiling_warnings",
+   "args": [
+    [
+     {
+      "scene_id": "s00",
+      "background": "bg",
+      "main_component": "title_card",
+      "overlay": [
+       "dust_particles"
+      ],
+      "anchor": "u00",
+      "text_lines": [
+       "Bài 0"
+      ]
+     },
+     {
+      "scene_id": "s01",
+      "background": "OFFICE",
+      "main_component": "cards",
+      "overlay": [
+       "dust_particles"
+      ],
+      "particles": "rain",
+      "anchor": "u01",
+      "text_lines": [
+       "Bài 1"
+      ]
+     }
+    ]
+   ],
+   "ok": []
+  },
+  {
+   "id": "parity:dir_indoor_particles_rain_warn:effect_warnings",
+   "fn": "effect_warnings",
+   "args": [
+    [
+     {
+      "scene_id": "s00",
+      "background": "bg",
+      "main_component": "title_card",
+      "overlay": [
+       "dust_particles"
+      ],
+      "anchor": "u00",
+      "text_lines": [
+       "Bài 0"
+      ]
+     },
+     {
+      "scene_id": "s01",
+      "background": "OFFICE",
+      "main_component": "cards",
+      "overlay": [
+       "dust_particles"
+      ],
+      "particles": "rain",
+      "anchor": "u01",
+      "text_lines": [
+       "Bài 1"
+      ]
+     }
+    ]
+   ],
+   "ok": [
+    "accent: chỉ 0/2 cảnh có sticker (mục tiêu >= 50%)"
+   ]
+  },
+  {
+   "id": "parity:dir_indoor_particles_rain_warn:kinds:0",
+   "fn": "scene_overlay_kinds",
+   "args": [
+    {
+     "scene_id": "s00",
+     "background": "bg",
+     "main_component": "title_card",
+     "overlay": [
+      "dust_particles"
+     ],
+     "anchor": "u00",
+     "text_lines": [
+      "Bài 0"
+     ]
+    }
+   ],
+   "ok": [
+    "dust_particles"
+   ]
+  },
+  {
+   "id": "parity:dir_indoor_particles_rain_warn:kinds:1",
+   "fn": "scene_overlay_kinds",
+   "args": [
+    {
+     "scene_id": "s01",
+     "background": "OFFICE",
+     "main_component": "cards",
+     "overlay": [
+      "dust_particles"
+     ],
+     "particles": "rain",
+     "anchor": "u01",
+     "text_lines": [
+      "Bài 1"
+     ]
+    }
+   ],
+   "ok": [
+    "dust_particles"
+   ]
+  },
+  {
+   "id": "parity:dir_outdoor_sakura_ok:ceiling_warnings",
+   "fn": "ceiling_warnings",
+   "args": [
+    [
+     {
+      "scene_id": "s00",
+      "background": "bg",
+      "main_component": "title_card",
+      "overlay": [
+       "dust_particles"
+      ],
+      "anchor": "u00",
+      "text_lines": [
+       "Bài 0"
+      ]
+     },
+     {
+      "scene_id": "s01",
+      "background": "park",
+      "main_component": "cards",
+      "overlay": [
+       "sakura"
+      ],
+      "anchor": "u01",
+      "text_lines": [
+       "Bài 1"
+      ]
+     }
+    ]
+   ],
+   "ok": []
+  },
+  {
+   "id": "parity:dir_outdoor_sakura_ok:effect_warnings",
+   "fn": "effect_warnings",
+   "args": [
+    [
+     {
+      "scene_id": "s00",
+      "background": "bg",
+      "main_component": "title_card",
+      "overlay": [
+       "dust_particles"
+      ],
+      "anchor": "u00",
+      "text_lines": [
+       "Bài 0"
+      ]
+     },
+     {
+      "scene_id": "s01",
+      "background": "park",
+      "main_component": "cards",
+      "overlay": [
+       "sakura"
+      ],
+      "anchor": "u01",
+      "text_lines": [
+       "Bài 1"
+      ]
+     }
+    ]
+   ],
+   "ok": [
+    "accent: chỉ 0/2 cảnh có sticker (mục tiêu >= 50%)"
+   ]
+  },
+  {
+   "id": "parity:dir_outdoor_sakura_ok:kinds:0",
+   "fn": "scene_overlay_kinds",
+   "args": [
+    {
+     "scene_id": "s00",
+     "background": "bg",
+     "main_component": "title_card",
+     "overlay": [
+      "dust_particles"
+     ],
+     "anchor": "u00",
+     "text_lines": [
+      "Bài 0"
+     ]
+    }
+   ],
+   "ok": [
+    "dust_particles"
+   ]
+  },
+  {
+   "id": "parity:dir_outdoor_sakura_ok:kinds:1",
+   "fn": "scene_overlay_kinds",
+   "args": [
+    {
+     "scene_id": "s01",
+     "background": "park",
+     "main_component": "cards",
+     "overlay": [
+      "sakura"
+     ],
+     "anchor": "u01",
+     "text_lines": [
+      "Bài 1"
+     ]
+    }
+   ],
+   "ok": []
+  },
+  {
+   "id": "parity:dir_quiz_after_intro_ok:ceiling_warnings",
+   "fn": "ceiling_warnings",
+   "args": [
+    [
+     {
+      "scene_id": "s00",
+      "role": "hook",
+      "background": "bg",
+      "main_component": "title_card",
+      "overlay": [
+       "dust_particles"
+      ],
+      "anchor": "u00",
+      "text_lines": [
+       "Bài 0"
+      ]
+     },
+     {
+      "scene_id": "s01",
+      "role": "quiz",
+      "background": "bg",
+      "main_component": "cards",
+      "overlay": [
+       "dust_particles"
+      ],
+      "anchor": "u01",
+      "text_lines": [
+       "Bài 1"
+      ]
+     }
+    ]
+   ],
+   "ok": []
+  },
+  {
+   "id": "parity:dir_quiz_after_intro_ok:effect_warnings",
+   "fn": "effect_warnings",
+   "args": [
+    [
+     {
+      "scene_id": "s00",
+      "role": "hook",
+      "background": "bg",
+      "main_component": "title_card",
+      "overlay": [
+       "dust_particles"
+      ],
+      "anchor": "u00",
+      "text_lines": [
+       "Bài 0"
+      ]
+     },
+     {
+      "scene_id": "s01",
+      "role": "quiz",
+      "background": "bg",
+      "main_component": "cards",
+      "overlay": [
+       "dust_particles"
+      ],
+      "anchor": "u01",
+      "text_lines": [
+       "Bài 1"
+      ]
+     }
+    ]
+   ],
+   "ok": [
+    "accent: chỉ 0/2 cảnh có sticker (mục tiêu >= 50%)"
+   ]
+  },
+  {
+   "id": "parity:dir_quiz_after_intro_ok:kinds:0",
+   "fn": "scene_overlay_kinds",
+   "args": [
+    {
+     "scene_id": "s00",
+     "role": "hook",
+     "background": "bg",
+     "main_component": "title_card",
+     "overlay": [
+      "dust_particles"
+     ],
+     "anchor": "u00",
+     "text_lines": [
+      "Bài 0"
+     ]
+    }
+   ],
+   "ok": [
+    "dust_particles"
+   ]
+  },
+  {
+   "id": "parity:dir_quiz_after_intro_ok:kinds:1",
+   "fn": "scene_overlay_kinds",
+   "args": [
+    {
+     "scene_id": "s01",
+     "role": "quiz",
+     "background": "bg",
+     "main_component": "cards",
+     "overlay": [
+      "dust_particles"
+     ],
+     "anchor": "u01",
+     "text_lines": [
+      "Bài 1"
+     ]
+    }
+   ],
+   "ok": [
+    "dust_particles"
+   ]
+  },
+  {
+   "id": "parity:dir_quiz_first_warn:ceiling_warnings",
+   "fn": "ceiling_warnings",
+   "args": [
+    [
+     {
+      "scene_id": "s00",
+      "role": "quiz",
+      "background": "bg",
+      "main_component": "cards",
+      "overlay": [
+       "dust_particles"
+      ],
+      "anchor": "u00",
+      "text_lines": [
+       "Bài 0"
+      ]
+     },
+     {
+      "scene_id": "s01",
+      "role": "content",
+      "background": "bg",
+      "main_component": "cards",
+      "overlay": [
+       "dust_particles"
+      ],
+      "anchor": "u01",
+      "text_lines": [
+       "Bài 1"
+      ]
+     }
+    ]
+   ],
+   "ok": []
+  },
+  {
+   "id": "parity:dir_quiz_first_warn:effect_warnings",
+   "fn": "effect_warnings",
+   "args": [
+    [
+     {
+      "scene_id": "s00",
+      "role": "quiz",
+      "background": "bg",
+      "main_component": "cards",
+      "overlay": [
+       "dust_particles"
+      ],
+      "anchor": "u00",
+      "text_lines": [
+       "Bài 0"
+      ]
+     },
+     {
+      "scene_id": "s01",
+      "role": "content",
+      "background": "bg",
+      "main_component": "cards",
+      "overlay": [
+       "dust_particles"
+      ],
+      "anchor": "u01",
+      "text_lines": [
+       "Bài 1"
+      ]
+     }
+    ]
+   ],
+   "ok": [
+    "accent: chỉ 0/2 cảnh có sticker (mục tiêu >= 50%)"
+   ]
+  },
+  {
+   "id": "parity:dir_quiz_first_warn:kinds:0",
+   "fn": "scene_overlay_kinds",
+   "args": [
+    {
+     "scene_id": "s00",
+     "role": "quiz",
+     "background": "bg",
+     "main_component": "cards",
+     "overlay": [
+      "dust_particles"
+     ],
+     "anchor": "u00",
+     "text_lines": [
+      "Bài 0"
+     ]
+    }
+   ],
+   "ok": [
+    "dust_particles"
+   ]
+  },
+  {
+   "id": "parity:dir_quiz_first_warn:kinds:1",
+   "fn": "scene_overlay_kinds",
+   "args": [
+    {
+     "scene_id": "s01",
+     "role": "content",
+     "background": "bg",
+     "main_component": "cards",
+     "overlay": [
+      "dust_particles"
+     ],
+     "anchor": "u01",
+     "text_lines": [
+      "Bài 1"
+     ]
+    }
+   ],
+   "ok": [
+    "dust_particles"
+   ]
+  },
+  {
    "id": "parity:duplicate_scene_id:ceiling_warnings",
    "fn": "ceiling_warnings",
    "args": [
