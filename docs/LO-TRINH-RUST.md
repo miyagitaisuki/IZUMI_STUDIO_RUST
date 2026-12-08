@@ -289,7 +289,7 @@ phải báo cáo cho thầy theo mẫu dưới đây, **và** cập nhật bản
 | — | Pha 3.3 Golden Canary (PR draft) | Đang làm (Draft PR) | `78d8b16` | `izumi-pipeline::canary` + `izumi gate canary freeze`/`run`; N=2 drift ±3/±5; gitignore `workspace/canary`. Chưa merge. |
 | — | Pha 3.5 Adaptive & Settled-Frame Critic Sampling (PR draft) | Đang làm (Draft PR) | `7f319d8` | `preview-sampling.ts` + manifest v1 + Gemini File API fallback + gate preview jpg/webp; PR 1 không đụng rubric, bump `japanese_lesson_v1` 1.1 để PR 2. Chưa merge; local còn tồn đọng FFmpeg 8.1.3 404 và ca parity `19_tsc_valid`. |
 | 8 | Bước 1/4 trước khi cắt Python: vá cổng preview (layout report, manifest, vân tay đầu vào), gắn điểm chất lượng với đầu vào, khóa `is_micro_lesson`, `lesson.ts audit-preview` | Đang làm (Draft PR) | `dfe11b6`, `3c7bd2a` | `audit-preview` chưa nối `plan.rs` (Bước 3). Còn Bước 2–4. |
-| 8 | Bước 2/4: media native (brand, mix, âm thanh, QC video), brand tĩnh | Đang làm | nhánh `feat/ch8-native-media-assets` | Còn `assets2b`, chuyển script phụ; xóa script Python dồn sang bước 3. |
+| 8 | Bước 2/4: media native (brand, mix, âm thanh, QC video), brand tĩnh | Đang làm | `3b65324` | Còn `assets2b`, chuyển script phụ; xóa script Python dồn sang bước 3. |
 | 6–8 | | Chưa bắt đầu | | |
 
 **Ghi chú Chặng 5 (cập nhật):** toàn bộ code Chặng 5 (5.1–5.6) đã vào `main`. Bốn dịch vụ thật trên máy Windows RTX 5060 Ti đã qua smoke-test: AivisSpeech (4 giọng), `textts`, `imeji_v2` (CUDA 12), Blender 4.5.17 LTS (EEVEE Next/OptiX). Phần nghiệm thu end-to-end trên máy thật (5.2/5.5 `native-render`, 1.6 shadow, 2.2/2.5 FFmpeg, 4.6 năm bài `visuals.toml`) gom vào đợt Tổng duyệt giữa kỳ trước Chặng 6.
