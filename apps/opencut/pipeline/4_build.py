@@ -491,7 +491,14 @@ def _aoi_qc_hashes(lesson: Path) -> dict[str, str]:
 def _run_aoi_preview_qc(lesson: Path) -> dict:
     """Kiểm tra ảnh mẫu trong `<lesson>/_preview/` (không dùng Ollama theo Q5) và lưu `build/aoi_preview_qc.json`."""
     preview_dir = lesson / "_preview"
-    images = sorted(preview_dir.glob("*.png")) if preview_dir.is_dir() else []
+    images = (
+        sorted(
+            p for p in preview_dir.iterdir()
+            if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
+        )
+        if preview_dir.is_dir()
+        else []
+    )
     hashes = _aoi_qc_hashes(lesson)
     report: dict = {
         "status": "PASS",
@@ -501,7 +508,7 @@ def _run_aoi_preview_qc(lesson: Path) -> dict:
     }
     if not images:
         report["status"] = "FAIL"
-        report["issues"].append({"image": "_preview", "issue": "không tìm thấy ảnh PNG nào trong _preview/"})
+        report["issues"].append({"image": "_preview", "issue": "không tìm thấy ảnh preview (.png/.jpg/.jpeg/.webp) nào trong _preview/"})
     else:
         for im in images:
             if im.stat().st_size == 0:

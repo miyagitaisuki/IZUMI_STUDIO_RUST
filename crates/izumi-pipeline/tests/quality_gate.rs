@@ -154,9 +154,15 @@ async fn releases_gpu_lease_before_critic_and_persists_pass_with_baseline() {
     assert_eq!(out2.status, QualityGateStatus::Passed);
     assert!((out2.delta_vs_baseline.expect("delta") - 0.0).abs() < 1e-9);
     assert_eq!(
-        db.list_quality_scores("japanese_lesson_v1", "1.0", 10)
-            .expect("list")
-            .len(),
+        db.list_quality_scores(
+            "japanese_lesson_v1",
+            &izumi_gate::rubric::load_rubric("japanese_lesson_v1", None)
+                .expect("load rubric")
+                .version,
+            10,
+        )
+        .expect("list")
+        .len(),
         2
     );
 }
@@ -209,7 +215,13 @@ async fn critic_http_error_fails_closed_to_pending_human_review() {
     ));
     assert!(out.scorecard.is_none());
     let rows = db
-        .list_quality_scores("japanese_lesson_v1", "1.0", 5)
+        .list_quality_scores(
+            "japanese_lesson_v1",
+            &izumi_gate::rubric::load_rubric("japanese_lesson_v1", None)
+                .expect("load rubric")
+                .version,
+            5,
+        )
         .expect("list");
     assert_eq!(rows.len(), 1);
     assert_eq!(rows[0].verdict, "PENDING_HUMAN_REVIEW");
@@ -339,7 +351,13 @@ async fn built_in_gemini_hydrogen_critic_sends_key_and_parses_scorecard() {
     assert_eq!(out.status, QualityGateStatus::Passed);
     assert_eq!(out.scorecard.as_ref().expect("card").total_score, 90);
     let rows = db
-        .list_quality_scores("japanese_lesson_v1", "1.0", 5)
+        .list_quality_scores(
+            "japanese_lesson_v1",
+            &izumi_gate::rubric::load_rubric("japanese_lesson_v1", None)
+                .expect("load rubric")
+                .version,
+            5,
+        )
         .expect("list");
     assert_eq!(rows.len(), 1);
     assert_eq!(rows[0].verdict, "PASS");
@@ -388,7 +406,13 @@ async fn built_in_gemini_critic_http_error_fails_closed_to_pending_review() {
         QualityGateStatus::PendingHumanReview { ref reason } if reason.contains("429")
     ));
     let rows = db
-        .list_quality_scores("japanese_lesson_v1", "1.0", 5)
+        .list_quality_scores(
+            "japanese_lesson_v1",
+            &izumi_gate::rubric::load_rubric("japanese_lesson_v1", None)
+                .expect("load rubric")
+                .version,
+            5,
+        )
         .expect("list");
     assert_eq!(rows.len(), 1);
     assert_eq!(rows[0].verdict, "PENDING_HUMAN_REVIEW");
