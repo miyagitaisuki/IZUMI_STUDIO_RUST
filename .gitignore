@@ -65,3 +65,4 @@ node_modules/
 
 # Bản chạy shadow (1.6): copy bài + output render, không commit
 workspace/shadow/
+workspace/canary/

@@ -5,6 +5,7 @@ use std::process::ExitCode;
 use clap::Subcommand;
 use izumi_gate::report::{GateReport, Severity};
 
+use crate::canary_cmd::{run_canary_command, CanaryCommands};
 use crate::quality_cmd::{
     run_handover_command, run_profiles_command, run_promote_anchor_command, run_score_command,
     HandoverArgs, PromoteAnchorArgs, QualityScoreArgs,
@@ -86,6 +87,11 @@ pub enum GateCommands {
     PromoteAnchor(PromoteAnchorArgs),
     /// Export Quality DB snapshot (scores, overrides, technical debt) to docs/CUTOVER-CH8.md
     Handover(HandoverArgs),
+    /// Freeze and run Golden Canary checks for Blind Critic stability
+    Canary {
+        #[command(subcommand)]
+        command: CanaryCommands,
+    },
 }
 
 /// Định dạng vị trí vi phạm: `file:dòng:cột`, chỉ `file`, hoặc `-`.
@@ -207,6 +213,7 @@ pub async fn run_gate_command(cmd: GateCommands) -> ExitCode {
         GateCommands::Score(args) => run_score_command(args).await,
         GateCommands::PromoteAnchor(args) => run_promote_anchor_command(args),
         GateCommands::Handover(args) => run_handover_command(args),
+        GateCommands::Canary { command } => run_canary_command(command).await,
     }
 }
 
