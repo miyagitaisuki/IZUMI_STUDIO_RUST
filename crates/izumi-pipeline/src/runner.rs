@@ -620,10 +620,19 @@ async fn run_native_step(
             repo_dir,
             python_bin,
         } => {
-            let result =
-                run_blender_shot_step(step, lesson_dir, spec_path, repo_dir, python_bin, hub_url)
-                    .await;
-            return finish_in_process_step(step, result, log_path, started).await;
+            // Làm rỗng log của lần chạy trước; output của shot và dòng trạng thái được nối vào sau.
+            tokio::fs::write(log_path, b"")
+                .await
+                .map_err(|source| RunnerError::Io {
+                    // CLONE_REASON: RunnerError::Io sở hữu label
+                    label: step.label.clone(),
+                    source,
+                })?;
+            let result = run_blender_shot_step(
+                step, lesson_dir, spec_path, repo_dir, python_bin, hub_url, log_path,
+            )
+            .await;
+            return finish_logged_step(step, result, log_path, started).await;
         }
     };
     // CLONE_REASON: spawn_blocking cần sở hữu đường dẫn vào closure
@@ -698,6 +707,7 @@ async fn run_blender_shot_step(
     repo_dir: &Path,
     python_bin: &str,
     hub_url: &str,
+    log_path: &Path,
 ) -> Result<(), String> {
     use crate::assets2b::project_db_path;
     use crate::blender::{run_one_shot, BlenderShotsConfig};
@@ -706,6 +716,9 @@ async fn run_blender_shot_step(
     let mut cfg = BlenderShotsConfig::new(root, hub_url);
     cfg.python_bin = python_bin.to_string();
     cfg.timeout = std::time::Duration::from_secs(step.timeout_s.max(1));
+    cfg.log_path = Some(log_path.to_path_buf());
+    // CLONE_REASON: BlenderShotsConfig sở hữu cwd, Step chỉ được mượn
+    cfg.cwd = Some(step.cwd.clone());
     let db = izumi_db::IzumiDb::open(&project_db_path(root)).map_err(|e| e.to_string())?;
     run_one_shot(lesson_dir, spec_path, &cfg, &db)
         .await
@@ -720,17 +733,53 @@ async fn finish_in_process_step<E: std::fmt::Display>(
     log_path: &Path,
     started: Instant,
 ) -> Result<StepRunResult, RunnerError> {
-    let body = match &result {
-        Ok(()) => "ok\n".to_string(),
-        Err(err) => format!("{err}\n"),
-    };
-    tokio::fs::write(log_path, body)
+    tokio::fs::write(log_path, status_line(&result))
         .await
         .map_err(|source| RunnerError::Io {
             // CLONE_REASON: RunnerError::Io sở hữu label
             label: step.label.clone(),
             source,
         })?;
+    step_outcome(step, result, log_path, started)
+}
+
+/// Như [`finish_in_process_step`] nhưng nối trạng thái vào log đã có output của tiến trình con.
+async fn finish_logged_step<E: std::fmt::Display>(
+    step: &Step,
+    result: Result<(), E>,
+    log_path: &Path,
+    started: Instant,
+) -> Result<StepRunResult, RunnerError> {
+    let line = status_line(&result);
+    let appended = async {
+        let mut file = tokio::fs::OpenOptions::new()
+            .append(true)
+            .open(log_path)
+            .await?;
+        file.write_all(line.as_bytes()).await?;
+        file.flush().await
+    };
+    appended.await.map_err(|source| RunnerError::Io {
+        // CLONE_REASON: RunnerError::Io sở hữu label
+        label: step.label.clone(),
+        source,
+    })?;
+    step_outcome(step, result, log_path, started)
+}
+
+fn status_line<E: std::fmt::Display>(result: &Result<(), E>) -> String {
+    match result {
+        Ok(()) => "ok\n".to_string(),
+        Err(err) => format!("{err}\n"),
+    }
+}
+
+fn step_outcome<E: std::fmt::Display>(
+    step: &Step,
+    result: Result<(), E>,
+    log_path: &Path,
+    started: Instant,
+) -> Result<StepRunResult, RunnerError> {
     result.map_err(|err| RunnerError::Native {
         // CLONE_REASON: RunnerError::Native sở hữu label
         label: step.label.clone(),
@@ -1213,6 +1262,64 @@ mod tests {
         .expect("run_step must return after timeout; grandchild must not keep pipes open");
         let err = res.expect_err("must time out");
         assert!(matches!(err, RunnerError::TimedOut { .. }));
+
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    /// Shot lỗi: log của bước giữ stdout, stderr và dòng lỗi; tiến trình con chạy trong `step.cwd`.
+    #[tokio::test]
+    async fn failing_blender_shot_keeps_child_output_in_step_log_and_runs_in_step_cwd() {
+        let tmp = std::env::temp_dir().join(format!("izumi_runner_bl_log_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        let repo_dir = tmp.join("apps").join("opencut");
+        let package = tmp.join("packages").join("izumi_blender");
+        let lesson = repo_dir.join("lessons").join("demo");
+        let spec = lesson.join("blender_shots").join("shot_a.json");
+        fs::create_dir_all(&package).expect("mkdir package");
+        fs::create_dir_all(lesson.join("blender_shots")).expect("mkdir shots");
+        fs::create_dir_all(lesson.join("_logs")).expect("mkdir logs");
+        fs::create_dir_all(tmp.join("workspace")).expect("mkdir workspace");
+        fs::write(&spec, r#"{"camera":"wide"}"#).expect("write spec");
+        fs::write(lesson.join("_logs").join("blender_shot_a.log"), "stale\n").expect("old log");
+        fs::write(
+            package.join("cli.py"),
+            "import sys\n\
+             open('cwd-marker.txt', 'w').close()\n\
+             print('out-marker')\n\
+             print('err-marker', file=sys.stderr)\n\
+             sys.exit(3)\n",
+        )
+        .expect("write fake cli");
+
+        let python_bin = if cfg!(windows) { "python" } else { "python3" };
+        let step = Step {
+            label: "blender shot_a".to_string(),
+            program: python_bin.to_string(),
+            args: Vec::new(),
+            cwd: repo_dir.clone(),
+            needs_gpu: true,
+            timeout_s: 60,
+            inputs: Vec::new(),
+            outputs: Vec::new(),
+            native: Some(NativeStep::BlenderShot {
+                lesson_dir: lesson.clone(),
+                spec_path: spec,
+                repo_dir: repo_dir.clone(),
+                python_bin: python_bin.to_string(),
+            }),
+        };
+
+        let err = run_step(&step, &lesson, "http://127.0.0.1:1")
+            .await
+            .expect_err("fake shot must fail");
+        assert!(matches!(err, RunnerError::Native { .. }), "{err}");
+        let log =
+            fs::read_to_string(lesson.join("_logs").join("blender_shot_a.log")).expect("read log");
+        assert!(log.contains("out-marker"), "{log}");
+        assert!(log.contains("err-marker"), "{log}");
+        assert!(log.contains("exit Some(3)"), "{log}");
+        assert!(!log.contains("stale"), "{log}");
+        assert!(repo_dir.join("cwd-marker.txt").is_file());
 
         let _ = fs::remove_dir_all(&tmp);
     }
