@@ -6,7 +6,7 @@
 > - Quy trình 3 cổng: [`apps/opencut/.agent/rules/video-pipeline.md`](../apps/opencut/.agent/rules/video-pipeline.md)
 > - Skill soạn bài: [`apps/opencut/.claude/skills/soan-bai-video/SKILL.md`](../apps/opencut/.claude/skills/soan-bai-video/SKILL.md)
 > - Chuẩn TRY! N2: [`apps/opencut/.claude/skills/soan-bai-video/references/try-n2.md`](../apps/opencut/.claude/skills/soan-bai-video/references/try-n2.md)
-> - Đề xuất visual & nghiệm thu: [`DE-XUAT-VISUAL-2026-11-26.md`](DE-XUAT-VISUAL-2026-11-26.md)
+> - Đề xuất visual & nghiệm thu: [`archive/DE-XUAT-VISUAL-2026-11-26.md`](archive/DE-XUAT-VISUAL-2026-11-26.md)
 > - Mở rộng 2.5D/3D Blender: [`BLENDER-MO-RONG.md`](BLENDER-MO-RONG.md)
 
 ---

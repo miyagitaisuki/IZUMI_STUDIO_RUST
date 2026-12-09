@@ -21,13 +21,13 @@ jobs:
   changes:
     name: Phân loại thay đổi (PR)
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     outputs:
       docs_only: ${{ steps.classify.outputs.docs_only }}
-      spine: ${{ steps.classify.outputs.spine }}
       rust: ${{ steps.classify.outputs.rust }}
       tauri: ${{ steps.classify.outputs.tauri }}
       opencut_rust: ${{ steps.classify.outputs.opencut_rust }}
-      assets: ${{ steps.classify.outputs.assets }}
+      cargo_deny: ${{ steps.classify.outputs.cargo_deny }}
       sync_rules: ${{ steps.classify.outputs.sync_rules }}
     steps:
       - uses: actions/checkout@v4
@@ -44,6 +44,7 @@ jobs:
     needs: changes
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
@@ -79,6 +80,7 @@ jobs:
     if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.rust == 'true'
     name: Core Workspace (fmt, clippy, guardrails, arch, test, doc, ts-rs)
     runs-on: windows-latest
+    timeout-minutes: 35
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -97,6 +99,13 @@ jobs:
       # nên test Rust cần node_modules của workspace (quy tắc 7: cài ở gốc repo).
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
+
+      - name: Cache Bun packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.USERPROFILE }}\.bun\install\cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
 
       - name: Install workspace dependencies (bun, for gate tsc parity)
         run: bun install --frozen-lockfile
@@ -165,10 +174,11 @@ jobs:
           }
 
   tauri-ui-check:
-    name: Tauri v2 Desktop UI (check & test)
+    name: Tauri v2 Desktop UI (test)
     needs: changes
     if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.tauri == 'true'
     runs-on: windows-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -188,13 +198,17 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
 
+      - name: Cache Bun packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.USERPROFILE }}\.bun\install\cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+
       - name: Install workspace dependencies (bun, for gate tsc)
         run: bun install --frozen-lockfile
 
-      - name: Check Tauri app
-        run: cargo check --manifest-path apps/izumi-ui/src-tauri/Cargo.toml
-
-      - name: Test Tauri app
+      - name: Test Tauri app (compiles lib, bin & tests)
         run: cargo test --manifest-path apps/izumi-ui/src-tauri/Cargo.toml
 
   opencut-rust:
@@ -202,6 +216,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.opencut_rust == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -222,7 +237,7 @@ jobs:
       # FFmpeg được build đúng bản ghim (ffmpeg.json) từ mã nguồn: bản prebuilt trên release
       # chưa dùng được, và Windows chỉ cross-compile từ Linux nên job Linux là chỗ build.
       - name: Install FFmpeg build tools
-        run: sudo apt-get update -q && sudo apt-get install -y -q nasm pkg-config
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends nasm pkg-config
 
       - name: Cache pinned FFmpeg build
         uses: actions/cache@v4
@@ -265,8 +280,9 @@ jobs:
   cargo-deny:
     name: Cargo Deny (licenses, bans, sources, advisories)
     needs: changes
-    if: needs.changes.outputs.docs_only != 'true'
+    if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.cargo_deny == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

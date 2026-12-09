@@ -1,6 +1,6 @@
 # OpenCut IMEJI: Lộ trình phát triển
 
-Cập nhật: 2026-11-20. Tài liệu tổng cho các phiên làm việc sau. Trạng thái chi tiết từng phiên nằm ở [lessons/HANDOFF_OpenCut_IMEJI.md](lessons/HANDOFF_OpenCut_IMEJI.md).
+Cập nhật: 2026-11-20. Tài liệu tổng cho các phiên làm việc sau. Trạng thái chi tiết từng phiên nằm ở [lessons/HANDOFF_OpenCut_IMEJI.md](../../apps/opencut/lessons/HANDOFF_OpenCut_IMEJI.md).
 
 ## 1. Định vị
 
@@ -91,8 +91,8 @@ Không làm: video editor GUI, plugin system, Editor API. `apps/desktop` (GPUI),
 
 ## 6. Liên kết
 
-- Trạng thái và bẫy vận hành: [lessons/HANDOFF_OpenCut_IMEJI.md](lessons/HANDOFF_OpenCut_IMEJI.md)
-- Hướng dẫn cài Windows: [HUONG-DAN-WINDOWS.md](HUONG-DAN-WINDOWS.md)
+- Trạng thái và bẫy vận hành: [lessons/HANDOFF_OpenCut_IMEJI.md](../../apps/opencut/lessons/HANDOFF_OpenCut_IMEJI.md)
+- Hướng dẫn cài Windows: [apps/opencut/HUONG-DAN-WINDOWS.md](../../apps/opencut/HUONG-DAN-WINDOWS.md)
 - Pipeline bài giảng: `scripts/opencut_ptc.py`, `scripts/lesson_jobs.py`, `scripts/lesson_qc.py`
 
 ## 7. Trạng thái các bước (cập nhật sau phiên này)
