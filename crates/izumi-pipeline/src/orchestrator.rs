@@ -1,5 +1,6 @@
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::time::Instant;
 
 use izumi_db::IzumiDb;
 use serde::{Deserialize, Serialize};
@@ -12,8 +13,11 @@ use crate::lease_guard::{acquire_gpu_or_fallback, LeaseError};
 use crate::plan::{filter_existing_mix_args, BuildPlan, PlanError};
 use crate::preview_manifest::PreviewManifest;
 use crate::preview_stamp::{InputDigest, STAMP_PATH};
-use crate::runner::{run_step, RunnerError, StepRunResult};
+use crate::runner::{run_step_with_telemetry, RunnerError, StepRunResult};
 use crate::schema::{SceneBundle, SchemaError};
+use crate::telemetry::{
+    now_epoch_ms, phase_for_step, write_job_summary_files, TelemetryEvent, TelemetrySink,
+};
 
 #[derive(Debug, Error)]
 pub enum PipelineError {
@@ -270,13 +274,65 @@ async fn run_plan_inner(
         });
     }
 
+    let telemetry_job_id = match &job_id {
+        Some(id) => {
+            // CLONE_REASON: telemetry_job_id sở hữu bản sao job_id cho sự kiện JSONL
+            id.clone()
+        }
+        None => Uuid::new_v4().to_string(),
+    };
+    let sink = match TelemetrySink::open(lesson_dir, &telemetry_job_id) {
+        Ok(s) => Some(s),
+        Err(err) => {
+            tracing::warn!(%err, "Khong mo duoc TelemetrySink; tiep tuc build");
+            None
+        }
+    };
+    let job_started = Instant::now();
+    if let Some(s) = &sink {
+        s.emit_blocking(&TelemetryEvent::JobTimeline {
+            ts_ms: now_epoch_ms(),
+            // CLONE_REASON: sự kiện telemetry sở hữu job_id
+            job_id: telemetry_job_id.clone(),
+            // CLONE_REASON: sự kiện telemetry sở hữu lesson_id
+            lesson: plan.lesson_id.clone(),
+            phase: "job_start".to_string(),
+            status: "started".to_string(),
+            elapsed_ms: 0,
+        });
+    }
+
+    let finalize_telemetry = |sink: &Option<TelemetrySink>, status: &str, phase: &str| {
+        if let Some(s) = sink {
+            let elapsed_ms = u64::try_from(job_started.elapsed().as_millis()).unwrap_or(u64::MAX);
+            s.emit_blocking(&TelemetryEvent::JobTimeline {
+                ts_ms: now_epoch_ms(),
+                // CLONE_REASON: sự kiện kết thúc job sở hữu job_id
+                job_id: telemetry_job_id.clone(),
+                // CLONE_REASON: sự kiện kết thúc job sở hữu lesson_id
+                lesson: plan.lesson_id.clone(),
+                phase: phase.to_string(),
+                status: status.to_string(),
+                elapsed_ms,
+            });
+            s.flush();
+            let _ = write_job_summary_files(s.job_dir());
+        }
+    };
+
     let mut results = Vec::with_capacity(steps.len());
     let mut total_ms: u64 = 0;
 
     for raw_step in steps {
         let step = filter_existing_mix_args(raw_step);
+        let step_started = Instant::now();
+        let start_ts_ms = now_epoch_ms();
+        let phase = phase_for_step(&step.label);
         if let (Some(database), Some(jid)) = (db, job_id.as_deref()) {
-            database.record_step_start(jid, &step.label)?;
+            if let Err(err) = database.record_step_start(jid, &step.label) {
+                finalize_telemetry(&sink, "failed", "failed");
+                return Err(PipelineError::Db(err));
+            }
         }
 
         let guard = if step.needs_gpu && !owns_gpu_lease(&step, cfg!(feature = "native-render")) {
@@ -291,13 +347,31 @@ async fn run_plan_inner(
             {
                 Ok(g) => g,
                 Err(err) => {
+                    let elapsed_ms =
+                        u64::try_from(step_started.elapsed().as_millis()).unwrap_or(u64::MAX);
+                    if let Some(s) = &sink {
+                        s.emit_blocking(&TelemetryEvent::StagePerf {
+                            ts_ms: now_epoch_ms(),
+                            // CLONE_REASON: StagePerf sở hữu job_id
+                            job_id: telemetry_job_id.clone(),
+                            // CLONE_REASON: StagePerf sở hữu tên bước
+                            stage: step.label.clone(),
+                            phase: phase.to_string(),
+                            start_ts_ms,
+                            finish_ts_ms: now_epoch_ms(),
+                            duration_ms: elapsed_ms,
+                            status: "lease_failed".to_string(),
+                            exit_code: None,
+                        });
+                    }
+                    finalize_telemetry(&sink, "failed", "failed");
                     if let (Some(database), Some(jid)) = (db, job_id.as_deref()) {
                         let _ = database.record_step_finish(
                             jid,
                             &step.label,
                             "lease_failed",
                             None,
-                            0,
+                            elapsed_ms,
                             None,
                         );
                         let _ = database.update_job_status(jid, "failed", Some(&err.to_string()));
@@ -309,7 +383,7 @@ async fn run_plan_inner(
             None
         };
 
-        let step_res = run_step(&step, lesson_dir, hub_url).await;
+        let step_res = run_step_with_telemetry(&step, lesson_dir, hub_url, sink.as_ref()).await;
 
         if let Some(g) = guard {
             let _ = g.release().await;
@@ -317,43 +391,81 @@ async fn run_plan_inner(
 
         match step_res {
             Ok(ok_res) => {
+                if let Some(s) = &sink {
+                    let finish_ts_ms = now_epoch_ms();
+                    s.emit_blocking(&TelemetryEvent::StagePerf {
+                        ts_ms: finish_ts_ms,
+                        // CLONE_REASON: StagePerf sở hữu job_id
+                        job_id: telemetry_job_id.clone(),
+                        // CLONE_REASON: StagePerf sở hữu tên bước
+                        stage: step.label.clone(),
+                        phase: phase.to_string(),
+                        start_ts_ms,
+                        finish_ts_ms,
+                        duration_ms: ok_res.duration_ms,
+                        status: "done".to_string(),
+                        exit_code: Some(ok_res.exit_code),
+                    });
+                }
                 if let (Some(database), Some(jid)) = (db, job_id.as_deref()) {
                     let log_str = ok_res.log_path.display().to_string();
-                    database.record_step_finish(
+                    if let Err(err) = database.record_step_finish(
                         jid,
                         &step.label,
                         "done",
                         Some(ok_res.exit_code),
                         ok_res.duration_ms,
                         Some(&log_str),
-                    )?;
+                    ) {
+                        finalize_telemetry(&sink, "failed", "failed");
+                        return Err(PipelineError::Db(err));
+                    }
                 }
                 total_ms = total_ms.saturating_add(ok_res.duration_ms);
                 results.push(ok_res);
             }
             Err(err) => {
+                let elapsed_ms =
+                    u64::try_from(step_started.elapsed().as_millis()).unwrap_or(u64::MAX);
+                let (status, code, log_opt) = match &err {
+                    RunnerError::TimedOut { log_path, .. } => {
+                        ("timed_out", Some(124), Some(log_path.display().to_string()))
+                    }
+                    RunnerError::NonZeroExit {
+                        exit_code,
+                        log_path,
+                        ..
+                    } => (
+                        "failed",
+                        Some(*exit_code),
+                        Some(log_path.display().to_string()),
+                    ),
+                    _ => ("failed", None, None),
+                };
+                if let Some(s) = &sink {
+                    let finish_ts_ms = now_epoch_ms();
+                    s.emit_blocking(&TelemetryEvent::StagePerf {
+                        ts_ms: finish_ts_ms,
+                        // CLONE_REASON: StagePerf sở hữu job_id
+                        job_id: telemetry_job_id.clone(),
+                        // CLONE_REASON: StagePerf sở hữu tên bước
+                        stage: step.label.clone(),
+                        phase: phase.to_string(),
+                        start_ts_ms,
+                        finish_ts_ms,
+                        duration_ms: elapsed_ms,
+                        status: status.to_string(),
+                        exit_code: code,
+                    });
+                }
+                finalize_telemetry(&sink, status, "failed");
                 if let (Some(database), Some(jid)) = (db, job_id.as_deref()) {
-                    let (status, code, log_opt) = match &err {
-                        RunnerError::TimedOut { log_path, .. } => {
-                            ("timed_out", Some(124), Some(log_path.display().to_string()))
-                        }
-                        RunnerError::NonZeroExit {
-                            exit_code,
-                            log_path,
-                            ..
-                        } => (
-                            "failed",
-                            Some(*exit_code),
-                            Some(log_path.display().to_string()),
-                        ),
-                        _ => ("failed", None, None),
-                    };
                     let _ = database.record_step_finish(
                         jid,
                         &step.label,
                         status,
                         code,
-                        0,
+                        elapsed_ms,
                         log_opt.as_deref(),
                     );
                     let _ = database.update_job_status(jid, "failed", Some(&err.to_string()));
@@ -363,6 +475,7 @@ async fn run_plan_inner(
         }
     }
 
+    finalize_telemetry(&sink, "done", "completed");
     if let (Some(database), Some(jid)) = (db, job_id.as_deref()) {
         database.update_job_status(jid, "done", None)?;
     }

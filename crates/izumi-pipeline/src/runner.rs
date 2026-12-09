@@ -11,6 +11,7 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::process::Command;
 
 use crate::plan::{NativeStep, Step};
+use crate::telemetry::{parse_prefixed_line, TelemetrySink, JOB_ID_ENV};
 
 /// Biến môi trường báo cho `opencut_ptc.py` biết mp4 vừa được Rust dựng (Mục 5.2).
 pub const NATIVE_RENDERED_ENV: &str = "IZUMI_NATIVE_RENDERED_MP4";
@@ -956,6 +957,17 @@ pub async fn run_step(
     lesson_dir: &Path,
     hub_url: &str,
 ) -> Result<StepRunResult, RunnerError> {
+    run_step_with_telemetry(step, lesson_dir, hub_url, None).await
+}
+
+/// Thực thi một `Step` có gắn tùy chọn `TelemetrySink` để truyền `IZUMI_JOB_ID`
+/// và thu nhận các dòng `@@IZUMI_TELEMETRY ` từ stderr tiến trình con.
+pub(crate) async fn run_step_with_telemetry(
+    step: &Step,
+    lesson_dir: &Path,
+    hub_url: &str,
+    telemetry: Option<&TelemetrySink>,
+) -> Result<StepRunResult, RunnerError> {
     let logs_dir = lesson_dir.join("_logs");
     fs::create_dir_all(&logs_dir).map_err(|source| RunnerError::LogDir {
         // CLONE_REASON: RunnerError::LogDir sở hữu đường dẫn cho thông báo lỗi
@@ -1027,6 +1039,9 @@ pub async fn run_step(
     if let Some(path) = &rendered_mp4 {
         cmd.env(NATIVE_RENDERED_ENV, path);
     }
+    if let Some(sink) = telemetry {
+        cmd.env(JOB_ID_ENV, sink.job_id());
+    }
     let current_exe = std::env::current_exe().ok();
     for (key, val) in tts_env_overrides(
         &step.label,
@@ -1091,6 +1106,14 @@ pub async fn run_step(
 
     let out_bytes = stdout_task.await.unwrap_or_default();
     let err_bytes = stderr_task.await.unwrap_or_default();
+    if let Some(sink) = telemetry {
+        let stderr_text = String::from_utf8_lossy(&err_bytes);
+        for line in stderr_text.lines() {
+            if let Some(ev) = parse_prefixed_line(line) {
+                sink.emit(&ev);
+            }
+        }
+    }
 
     let mut log_file = File::create(&log_path)
         .await

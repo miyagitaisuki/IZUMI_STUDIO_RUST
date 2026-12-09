@@ -1,4 +1,5 @@
 mod canary_cmd;
+mod diag_cmd;
 mod doctor;
 mod gate_cmd;
 mod hub_cmd;
@@ -13,6 +14,7 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
+use diag_cmd::DiagCommands;
 use gate_cmd::GateCommands;
 use hub_cmd::HubCommands;
 use parity_cmd::ParityCommands;
@@ -98,6 +100,11 @@ enum Commands {
         #[command(subcommand)]
         command: VislibCommands,
     },
+    /// Export per-job telemetry and bottleneck reports (timeline, perf, cost, retries)
+    Diag {
+        #[command(subcommand)]
+        command: DiagCommands,
+    },
 }
 
 pub(crate) fn resolve_root(root_arg: Option<PathBuf>) -> PathBuf {
@@ -114,6 +121,13 @@ pub(crate) fn resolve_root(root_arg: Option<PathBuf>) -> PathBuf {
 
 #[tokio::main]
 async fn main() -> ExitCode {
+    let _ = tracing_subscriber::fmt()
+        .with_writer(std::io::stderr)
+        .with_env_filter(
+            tracing_subscriber::EnvFilter::try_from_default_env()
+                .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("warn")),
+        )
+        .try_init();
     let cli = Cli::parse();
 
     match cli.command {
@@ -145,17 +159,10 @@ async fn main() -> ExitCode {
         Commands::Db { command } => step3_cmd::run_db_command(command),
         Commands::Media { command } => step3_cmd::run_media_command(command).await,
         Commands::Mcp { command } => step3_cmd::run_mcp_command(command).await,
-        Commands::Pipeline { command } => {
-            let _ = tracing_subscriber::fmt()
-                .with_env_filter(
-                    tracing_subscriber::EnvFilter::try_from_default_env()
-                        .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("warn")),
-                )
-                .try_init();
-            step4_cmd::run_pipeline_command(command).await
-        }
+        Commands::Pipeline { command } => step4_cmd::run_pipeline_command(command).await,
         Commands::Sync { command } => step4_cmd::run_sync_command(command).await,
         Commands::Vislib { command } => vislib_cmd::run_vislib_command(command),
+        Commands::Diag { command } => diag_cmd::run_diag_command(command),
         Commands::ScenePlan { args } => scene_cmd::run_scene_plan(args),
     }
 }
