@@ -28,6 +28,7 @@ use uuid::Uuid;
 
 use crate::lease_guard::GpuLeaseGuard;
 use crate::preview_manifest::{PreviewFrame, PreviewManifest};
+use crate::telemetry::redact_text;
 
 /// Default window for historical median baseline comparison.
 pub const DEFAULT_BASELINE_WINDOW: usize = 5;
@@ -159,10 +160,77 @@ pub struct CriticPillarGrade {
     pub notes: Vec<String>,
 }
 
+/// Optional token usage metadata returned by a Gemini or custom HTTP Blind Critic.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CriticUsage {
+    #[serde(default)]
+    pub input_tokens: Option<u64>,
+    #[serde(default)]
+    pub output_tokens: Option<u64>,
+    #[serde(default)]
+    pub thoughts_tokens: Option<u64>,
+}
+
 /// JSON response expected from the Blind Critic endpoint.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct BlindCriticResponse {
     pub pillars: BTreeMap<String, CriticPillarGrade>,
+}
+
+fn u64_field(map: &serde_json::Map<String, serde_json::Value>, key: &str) -> Option<u64> {
+    map.get(key).and_then(serde_json::Value::as_u64)
+}
+
+/// Fail-safe parser for Gemini `usageMetadata`; missing or null fields stay `None`.
+pub(crate) fn extract_gemini_usage(resp_json: &serde_json::Value) -> Option<CriticUsage> {
+    let meta = resp_json.get("usageMetadata")?.as_object()?;
+    let input_tokens = u64_field(meta, "promptTokenCount");
+    let output_tokens = u64_field(meta, "candidatesTokenCount");
+    let thoughts_tokens = u64_field(meta, "thoughtsTokenCount");
+    if input_tokens.is_none() && output_tokens.is_none() && thoughts_tokens.is_none() {
+        return None;
+    }
+    Some(CriticUsage {
+        input_tokens,
+        output_tokens,
+        thoughts_tokens,
+    })
+}
+
+/// Fail-safe parser for optional `usage` object on custom HTTP Blind Critic responses.
+pub(crate) fn extract_http_critic_usage(resp_json: &serde_json::Value) -> Option<CriticUsage> {
+    let usage = resp_json.get("usage")?.as_object()?;
+    let input_tokens = u64_field(usage, "input_tokens");
+    let output_tokens = u64_field(usage, "output_tokens");
+    let thoughts_tokens = u64_field(usage, "thoughts_tokens");
+    if input_tokens.is_none() && output_tokens.is_none() && thoughts_tokens.is_none() {
+        return None;
+    }
+    Some(CriticUsage {
+        input_tokens,
+        output_tokens,
+        thoughts_tokens,
+    })
+}
+
+/// Estimates USD cost for known Gemini critic models (returns `None` for unknown models).
+pub(crate) fn estimate_gemini_cost_usd(model: &str, usage: &CriticUsage) -> Option<f64> {
+    let lower = model.to_ascii_lowercase();
+    let (in_per_m, out_per_m) = if lower.contains("2.5-pro") || lower.contains("3-pro") {
+        (1.25_f64, 10.0_f64)
+    } else if lower.contains("flash-lite") {
+        (0.10_f64, 0.40_f64)
+    } else if lower.contains("flash") {
+        (0.30_f64, 2.50_f64)
+    } else {
+        return None;
+    };
+    let in_tok = usage.input_tokens.unwrap_or(0) as f64;
+    let out_tok = usage
+        .output_tokens
+        .unwrap_or(0)
+        .saturating_add(usage.thoughts_tokens.unwrap_or(0)) as f64;
+    Some((in_tok * in_per_m + out_tok * out_per_m) / 1_000_000.0)
 }
 
 /// Final pipeline control decision from the hidden quality gate.
@@ -669,6 +737,15 @@ async fn call_gemini_blind_critic(
             }
         }
         let backoff_ms = 200u64.saturating_mul(1u64 << attempt);
+        tracing::warn!(
+            target: "izumi_pipeline::retry",
+            stage = "blind_critic",
+            target_url = %redact_text(&url, 180),
+            retry_count = attempt + 1,
+            error = %redact_text(&last_err, 300),
+            recovery = format!("backoff_{backoff_ms}ms"),
+            "retrying gemini blind critic request"
+        );
         tokio::time::sleep(Duration::from_millis(backoff_ms)).await;
     }
     let resp = resp_opt.ok_or(last_err)?;
@@ -685,6 +762,19 @@ async fn call_gemini_blind_critic(
         .map_err(|e| format!("invalid gemini critic JSON scorecard: {e}"))?;
     if parsed.pillars.is_empty() {
         return Err("gemini critic returned empty pillars map".to_string());
+    }
+    if let Some(u) = extract_gemini_usage(&resp_json) {
+        let cost_usd = estimate_gemini_cost_usd(model, &u);
+        tracing::info!(
+            target: "izumi_pipeline::ai_cost",
+            stage = "blind_critic",
+            model = %model,
+            input_tokens = ?u.input_tokens,
+            output_tokens = ?u.output_tokens,
+            thoughts_tokens = ?u.thoughts_tokens,
+            cost_usd = ?cost_usd,
+            "gemini blind critic token usage"
+        );
     }
     Ok(parsed)
 }
@@ -716,9 +806,22 @@ async fn call_blind_critic(
             return Err(format!("critic HTTP {status}: {snippet}"));
         }
 
-        let parsed = resp
-            .json::<BlindCriticResponse>()
+        let raw_json = resp
+            .json::<serde_json::Value>()
             .await
+            .map_err(|e| format!("invalid critic JSON response: {e}"))?;
+        if let Some(u) = extract_http_critic_usage(&raw_json) {
+            tracing::info!(
+                target: "izumi_pipeline::ai_cost",
+                stage = "blind_critic",
+                model = "custom_http_critic",
+                input_tokens = ?u.input_tokens,
+                output_tokens = ?u.output_tokens,
+                thoughts_tokens = ?u.thoughts_tokens,
+                "custom HTTP blind critic token usage"
+            );
+        }
+        let parsed = serde_json::from_value::<BlindCriticResponse>(raw_json)
             .map_err(|e| format!("invalid critic JSON response: {e}"))?;
         if parsed.pillars.is_empty() {
             return Err("critic returned empty pillars map".to_string());
@@ -842,6 +945,20 @@ pub async fn run_hidden_quality_gate(
     let critic_resp = match call_blind_critic(&req.critic, &critic_req).await {
         Ok(resp) => resp,
         Err(reason) => {
+            let input_summary = format!(
+                "{}:{} frames={}",
+                req.target_type,
+                req.target_id,
+                req.preview_frames.len()
+            );
+            tracing::info!(
+                target: "izumi_pipeline::ai_agent",
+                agent = "blind_critic",
+                %input_summary,
+                output_summary = "pending_human_review",
+                decision_reason = %redact_text(&reason, 300),
+                "blind critic fail-closed"
+            );
             let notes_json = serde_json::to_string(&vec![&reason])?;
             let db_input = QualityScoreInput {
                 // CLONE_REASON: record_id returned in outcome and stored in DB
@@ -878,6 +995,20 @@ pub async fn run_hidden_quality_gate(
     };
 
     // 6. Validate Critic schema strictly (1-to-1 pillars & score <= weight) before scoring.
+    let input_summary = format!(
+        "{}:{} frames={}",
+        req.target_type,
+        req.target_id,
+        req.preview_frames.len()
+    );
+    tracing::info!(
+        target: "izumi_pipeline::ai_agent",
+        agent = "blind_critic",
+        %input_summary,
+        output_summary = %format!("pillars={}", critic_resp.pillars.len()),
+        decision_reason = "critic_scorecard_received",
+        "blind critic completed"
+    );
     let mut raw_scores: BTreeMap<String, (u32, Vec<String>)> = BTreeMap::new();
     let mut all_notes: Vec<String> = Vec::new();
     for (pillar, grade) in critic_resp.pillars {
@@ -1020,5 +1151,65 @@ mod tests {
         assert_eq!(picked.len(), MAX_GEMINI_PREVIEW_FRAMES);
         assert_eq!(picked.first().copied(), Some("00-vn.jpg"));
         assert_eq!(picked.last().copied(), Some("29-vn.jpg"));
+    }
+}
+
+#[cfg(test)]
+mod telemetry_usage_tests {
+    use super::{
+        estimate_gemini_cost_usd, extract_gemini_usage, extract_http_critic_usage, CriticUsage,
+    };
+
+    #[test]
+    fn extract_gemini_usage_is_fail_safe_for_missing_and_partial_fields() {
+        let empty = serde_json::json!({"candidates": []});
+        assert_eq!(extract_gemini_usage(&empty), None);
+
+        let partial = serde_json::json!({
+            "usageMetadata": {
+                "promptTokenCount": 1200,
+                "candidatesTokenCount": 350,
+                "thoughtsTokenCount": null
+            }
+        });
+        assert_eq!(
+            extract_gemini_usage(&partial),
+            Some(CriticUsage {
+                input_tokens: Some(1200),
+                output_tokens: Some(350),
+                thoughts_tokens: None,
+            })
+        );
+    }
+
+    #[test]
+    fn estimate_gemini_cost_usd_includes_thoughts_and_ignores_unknown() {
+        let u = CriticUsage {
+            input_tokens: Some(1_000_000),
+            output_tokens: Some(500_000),
+            thoughts_tokens: Some(500_000),
+        };
+        let flash = estimate_gemini_cost_usd("gemini-2.5-flash", &u);
+        assert!(flash.is_some_and(|v| (v - 2.80).abs() < 1e-6));
+        assert_eq!(estimate_gemini_cost_usd("local-llama", &u), None);
+    }
+
+    #[test]
+    fn extract_http_critic_usage_handles_absent_and_present_usage() {
+        let absent = serde_json::json!({"pillars": {"visual": {"score": 20, "notes": []}}});
+        assert_eq!(extract_http_critic_usage(&absent), None);
+
+        let present = serde_json::json!({
+            "pillars": {"visual": {"score": 20, "notes": []}},
+            "usage": {"input_tokens": 900, "output_tokens": 120}
+        });
+        assert_eq!(
+            extract_http_critic_usage(&present),
+            Some(CriticUsage {
+                input_tokens: Some(900),
+                output_tokens: Some(120),
+                thoughts_tokens: None,
+            })
+        );
     }
 }

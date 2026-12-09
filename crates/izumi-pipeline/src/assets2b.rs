@@ -829,11 +829,25 @@ async fn poll_job(
     job_id: &str,
     wait_sec: f64,
 ) -> Result<String, Assets2bError> {
-    let deadline = Instant::now() + Duration::from_secs_f64(wait_sec);
+    let started = Instant::now();
+    let deadline = started + Duration::from_secs_f64(wait_sec);
+    let mut polls = 0u32;
     loop {
+        polls = polls.saturating_add(1);
         let job = client.get_job(job_id).await?;
         match job.status.as_str() {
             "completed" => {
+                let duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+                tracing::info!(
+                    target: "izumi_pipeline::ai_cost",
+                    stage = "assets_2b",
+                    model = "imeji_local_gpu",
+                    imeji_job_id = %job_id,
+                    polls,
+                    duration_ms,
+                    cost_usd = 0.0_f64,
+                    "imeji asset job completed"
+                );
                 return job.asset_id.ok_or_else(|| {
                     Assets2bError::BadResponse(format!(
                         "job '{job_id}' completed nhưng thiếu asset_id"

@@ -3,6 +3,8 @@ use std::time::Duration;
 use serde_json::{json, Value};
 use thiserror::Error;
 
+use crate::telemetry::redact_text;
+
 #[derive(Debug, Clone)]
 pub struct PipelineConfig {
     pub hub_url: String,
@@ -67,12 +69,12 @@ pub(crate) async fn get_with_retry(
 ) -> Result<reqwest::Response, ClientError> {
     let mut retries = 0usize;
     loop {
-        let retryable = match client.get(url).timeout(timeout).send().await {
+        let retry_reason = match client.get(url).timeout(timeout).send().await {
             Ok(resp) if is_transient_status(resp.status()) => {
                 if retries == backoff.len() {
                     return Ok(resp); // hết lượt thử: để decode báo lỗi Status kèm thân lỗi
                 }
-                true
+                Some(format!("HTTP {}", resp.status().as_u16()))
             }
             Ok(resp) => return Ok(resp),
             Err(source) if source.is_connect() || source.is_timeout() => {
@@ -82,7 +84,7 @@ pub(crate) async fn get_with_retry(
                         source,
                     });
                 }
-                true
+                Some(source.to_string())
             }
             Err(source) => {
                 return Err(ClientError::Http {
@@ -91,8 +93,18 @@ pub(crate) async fn get_with_retry(
                 })
             }
         };
-        if retryable {
-            tokio::time::sleep(backoff[retries]).await;
+        if let Some(reason) = retry_reason {
+            let wait = backoff[retries];
+            tracing::warn!(
+                target: "izumi_pipeline::retry",
+                stage = "http_get",
+                target_url = %redact_text(url, 180),
+                retry_count = retries + 1,
+                error = %redact_text(&reason, 240),
+                recovery = format!("backoff_{}ms", wait.as_millis()),
+                "retrying transient HTTP GET"
+            );
+            tokio::time::sleep(wait).await;
             retries += 1;
         }
     }
