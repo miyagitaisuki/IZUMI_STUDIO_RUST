@@ -405,6 +405,18 @@ TTS_OUT_DIR: Path | None = None
 TTS_RESULT_MARK = "IZUMI_TTS_RESULT "
 
 
+def _resolve_tts_engine(cli_engine: str | None) -> str:
+    """Chọn engine tts: ưu tiên cờ `--engine`, sau đó biến `IZUMI_TTS_ENGINE`, mặc định `python`."""
+    if cli_engine:
+        return cli_engine
+    env_engine = os.environ.get("IZUMI_TTS_ENGINE", "").strip().lower()
+    if not env_engine:
+        return "python"
+    if env_engine in ("python", "rust"):
+        return env_engine
+    raise PtcError(f"IZUMI_TTS_ENGINE không hợp lệ: {env_engine!r} (chỉ nhận 'python' hoặc 'rust')")
+
+
 def _rust_dialogue(body: dict, filename: str) -> dict:
     """Tổng hợp qua bản Rust (`izumi pipeline tts`): Rust lấy từ điển, kiểm cache, gọi textts một lần, tải file.
     Trả về cùng dạng như `textts_call`, với `files` trỏ tới file đã nằm trong thư mục bài."""
@@ -413,7 +425,11 @@ def _rust_dialogue(body: dict, filename: str) -> dict:
     TTS_OUT_DIR.mkdir(parents=True, exist_ok=True)
     request_path = TTS_OUT_DIR / f"{filename}.tts-request.json"
     request_path.write_text(json.dumps(body, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    binary = os.environ.get("IZUMI_RUST_BIN", "izumi")
+    binary = (
+        (os.environ.get("IZUMI_RUST_BIN") or "").strip()
+        or (os.environ.get("IZUMI_BIN") or "").strip()
+        or "izumi"
+    )
     cmd = [binary, "pipeline", "tts", "--body", str(request_path), "--out-dir", str(TTS_OUT_DIR),
            "--name", filename, "--textts-url", TEXTTS_URL]
     try:
@@ -1656,9 +1672,9 @@ def main(argv: list[str] | None = None) -> int:
                              "(video, Short). Each keeps its output in <name>.tts.json or the project, so the "
                              "next stage runs later without the earlier ones (default all)")
     lesson.add_argument("--no-qc", action="store_true", help="Skip the listen-back check and the engine check")
-    lesson.add_argument("--engine", choices=["python", "rust"], default="python",
+    lesson.add_argument("--engine", choices=["python", "rust"], default=None,
                         help="tts engine: python (default, calls textts directly) or rust (izumi pipeline tts, "
-                             "content-hash cache in scene_cache)")
+                             "content-hash cache in scene_cache); falls back to IZUMI_TTS_ENGINE env var")
     lesson.add_argument("--strict-vislib", action="store_true",
                         help="Fail if lessons/<name>/make_visuals.py importing scripts.vislib is missing")
     lesson.add_argument("--scene-cache", action="store_true",
@@ -1688,7 +1704,7 @@ def main(argv: list[str] | None = None) -> int:
             png = render_thumbnail(out, name, title=args.title, visuals_path=vis, force=args.force, is_short=args.short)
             print(str(png))
             return 0
-        TTS_ENGINE = getattr(args, "engine", "python") or "python"
+        TTS_ENGINE = _resolve_tts_engine(getattr(args, "engine", None))
         TTS_OUT_DIR = Path(args.out) if getattr(args, "out", None) else None
         print(json.dumps(make_lesson(args), ensure_ascii=False, indent=2))
         return 0
