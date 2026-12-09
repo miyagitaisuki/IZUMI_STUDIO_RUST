@@ -13,6 +13,7 @@ pub mod preview_stamp;
 pub mod quality_gate;
 pub mod runner;
 pub mod scene_cache;
+pub mod scenes_stage;
 pub mod schema;
 pub mod telemetry;
 pub mod textts;
