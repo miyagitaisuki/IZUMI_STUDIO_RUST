@@ -450,10 +450,11 @@ pub async fn run_build(
 }
 
 /// Bước tự xin GPU lease trong tiến trình thì vòng lặp không xin thêm (tránh lease kép):
-/// `Assets2b` luôn vậy, `OpencutRender` chỉ khi bật `native-render` (Mục 5.2).
+/// `Assets2b` và `BlenderShot` luôn vậy, `OpencutRender` chỉ khi bật `native-render` (Mục 5.2).
 fn owns_gpu_lease(step: &crate::plan::Step, native_render_enabled: bool) -> bool {
     match step.native {
-        Some(crate::plan::NativeStep::Assets2b { .. }) => true,
+        Some(crate::plan::NativeStep::Assets2b { .. })
+        | Some(crate::plan::NativeStep::BlenderShot { .. }) => true,
         Some(crate::plan::NativeStep::OpencutRender { .. }) => native_render_enabled,
         _ => false,
     }
@@ -493,6 +494,17 @@ mod render_lease_tests {
     #[test]
     fn native_render_off_keeps_subprocess_lease() {
         assert!(!owns_gpu_lease(&step(Some(render_native())), false));
+    }
+
+    #[test]
+    fn blender_shot_always_owns_lease() {
+        let shot = NativeStep::BlenderShot {
+            lesson_dir: PathBuf::from("lessons/demo"),
+            spec_path: PathBuf::from("lessons/demo/blender_shots/s1.json"),
+            repo_dir: PathBuf::from("apps/opencut"),
+            python_bin: "python".to_string(),
+        };
+        assert!(owns_gpu_lease(&step(Some(shot)), false));
     }
 
     #[test]

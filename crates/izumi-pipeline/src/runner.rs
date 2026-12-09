@@ -609,6 +609,17 @@ async fn run_native_step(
             let result = crate::thumbnail::render_thumbnail(&args).await.map(|_| ());
             return finish_in_process_step(step, result, log_path, started).await;
         }
+        NativeStep::BlenderShot {
+            lesson_dir,
+            spec_path,
+            repo_dir,
+            python_bin,
+        } => {
+            let result =
+                run_blender_shot_step(step, lesson_dir, spec_path, repo_dir, python_bin, hub_url)
+                    .await;
+            return finish_in_process_step(step, result, log_path, started).await;
+        }
     };
     // CLONE_REASON: spawn_blocking cần sở hữu đường dẫn vào closure
     let dir = lesson_dir.clone();
@@ -672,6 +683,29 @@ async fn run_assets2b_step(
         Ok(result) => result.map(drop).map_err(|e| e.to_string()),
         Err(_) => Err(format!("quá hạn {} giây", step.timeout_s)),
     }
+}
+
+/// Bước dựng một shot Blender trong tiến trình (cache `scene_cache` + tự xin GPU lease).
+async fn run_blender_shot_step(
+    step: &Step,
+    lesson_dir: &Path,
+    spec_path: &Path,
+    repo_dir: &Path,
+    python_bin: &str,
+    hub_url: &str,
+) -> Result<(), String> {
+    use crate::assets2b::project_db_path;
+    use crate::blender::{run_one_shot, BlenderShotsConfig};
+
+    let root = repo_dir.parent().and_then(Path::parent).unwrap_or(repo_dir);
+    let mut cfg = BlenderShotsConfig::new(root, hub_url);
+    cfg.python_bin = python_bin.to_string();
+    cfg.timeout = std::time::Duration::from_secs(step.timeout_s.max(1));
+    let db = izumi_db::IzumiDb::open(&project_db_path(root)).map_err(|e| e.to_string())?;
+    run_one_shot(lesson_dir, spec_path, &cfg, &db)
+        .await
+        .map(drop)
+        .map_err(|e| e.to_string())
 }
 
 /// Ghi log và đổi kết quả của một bước chạy trong tiến trình.
