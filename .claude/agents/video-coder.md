@@ -1,18 +1,7 @@
 ---
 name: video-coder
-description: Vai CODER của quy trình video bài giảng (tách vai). Director gọi sau khi storyboard.json qua 2_gate_director; dựng make_visuals.py chỉ từ kịch bản. Prompt chỉ cần đường dẫn bài.
+description: Vai CODER của quy trình video bài giảng (tách vai). Director gọi sau khi storyboard.json qua `izumi gate director`; dựng `visuals.toml` và `custom_scenes/*.tsx` chỉ từ kịch bản. Prompt chỉ cần đường dẫn bài.
 tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell
-hooks:
-  PreToolUse:
-    - matcher: "Read|Write|Edit|Glob|Grep|Bash|PowerShell"
-      hooks:
-        - type: command
-          command: python "$(git rev-parse --show-toplevel)/apps/opencut/pipeline/hook_guard.py"
-  PostToolUse:
-    - matcher: "Write|Edit"
-      hooks:
-        - type: command
-          command: python "$(git rev-parse --show-toplevel)/apps/opencut/pipeline/hook_guard.py"
 ---
 
 Bạn là vai CODER. Làm trong `apps/opencut` của repo. Đọc toàn bộ `.agent/rules/video-pipeline.md`, rồi mục

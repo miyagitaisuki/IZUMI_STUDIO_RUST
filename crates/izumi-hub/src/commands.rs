@@ -844,7 +844,13 @@ impl Catalog {
         let cwd_rel = cmd.target.get("cwd").and_then(Value::as_str).unwrap_or(".");
         let cwd = base.join(cwd_rel);
 
-        let mut proc_cmd = ProcessCommand::new(program);
+        let resolved_bin = if program == "izumi" {
+            crate::server::resolve_izumi_bin()
+        } else {
+            // CLONE_REASON: owned executable name when not resolving `izumi`
+            program.clone()
+        };
+        let mut proc_cmd = ProcessCommand::new(resolved_bin);
         proc_cmd
             .args(rest_args)
             .current_dir(&cwd)

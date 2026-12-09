@@ -28,14 +28,15 @@ Bản phát hành gồm 1 file `izumi.exe` đi kèm Remotion bundle (`apps/openc
 | **PR #133–#139** | Xóa Hub Python, port `tts`/`scenes`/`qbank`/`short`/`factory`, xóa `4_build.py`/`opencut_ptc.py`/`2b_gen_assets.py`, đồng bộ tài liệu | Đã gộp |
 | **PR #140** | Dọn `docs/archive/`, tối ưu CI path filters & cache | Đã gộp |
 | **PR #143** | Cắt hoàn toàn `make_visuals.py`, `ruff_python_*`, fallback `opencut_ptc.py --render` trong `crates/` | Đã mở (Draft) |
-| **Đợt gỡ `lesson_jobs` & audit** (`feat/ch8-remove-lesson-jobs-and-audit-fixes`) | Gỡ daemon `lesson_jobs.py` khỏi `izumi-hub`/`izumi-cli`/`opencut-cli` MCP + vá các mục P0/P1 từ báo cáo audit bảo mật & độ ổn định | Đang triển khai |
-| **Các PR dọn Python kế tiếp** | Chuyển 3 CI guard sang Rust/Bash, xóa ~159 file `.py` thừa ngoài `tests/golden_lessons/`, và PR riêng dọn 19 file `.py` trong `tests/golden_lessons/fixtures/` | Kế tiếp |
+| **PR #144** | Gỡ daemon `lesson_jobs.py` khỏi `izumi-hub`/`izumi-cli`/`opencut-cli` MCP + vá các mục P0/P1 từ báo cáo audit bảo mật & độ ổn định | Đã gộp |
+| **Đợt xóa Python thừa & CI thuần Rust/Bash** (`feat/ch8-remove-redundant-python`) | Chuyển 3 CI guard (`check_rubric_guard`, `sync_agent_rules`, `check_rust_arch`) sang Bash/Rust, cắt 4 job Python thừa khỏi `python-js.yml`, gỡ `hook_guard.py`, xóa sạch 133 file `.py` thừa ngoài `tests/golden_lessons/` | Đang triển khai |
+| **PR chốt hạ `tests/golden_lessons/`** | PR riêng dọn 19 file `.py` trong `tests/golden_lessons/fixtures/` (giữ `.script.vi.txt` mà `vislib_toml_native.rs` cần) | Kế tiếp |
 
 ## 3. Checklist hoàn tất Chặng 8+
 
-- [x] Xóa lớp điều phối Python cũ (`4_build.py`, `opencut_ptc.py`, `2b_gen_assets.py` — PR #138; `make_visuals.py` & `ruff_python_*` — PR #143; gỡ `lesson_jobs.py` khỏi Hub/CLI/MCP).
+- [x] Xóa lớp điều phối Python cũ (`4_build.py`, `opencut_ptc.py`, `2b_gen_assets.py` — PR #138; `make_visuals.py` & `ruff_python_*` — PR #143; gỡ `lesson_jobs.py` khỏi Hub/CLI/MCP — PR #144; xóa 133 file `.py` thừa & chuyển 3 CI guard sang Bash/Rust).
 - [x] Giữ lại đúng 5 dịch vụ/script AI/render chuyên dụng (`services/textts`, `services/imeji`, `packages/izumi_blender`, `packages/line_cut/scripts/font_strokes.py`, `apps/opencut/scripts/whisper_sidecar.py`).
-- [ ] Xóa sạch toàn bộ `.py` thừa trong `apps/opencut/scripts/`, `apps/opencut/pipeline/`, `tools/`, `tests/golden_lessons/fixtures/` ở các PR kế tiếp.
+- [ ] Dọn riêng 19 file `.py` trong `tests/golden_lessons/fixtures/` ở PR chốt hạ cuối cùng.
 - [ ] Chạy toàn bộ CI (`cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, Tauri clippy/test) xanh 100% trước khi mở lại sản xuất video.
 
 <!-- BEGIN:HANDOVER-DB-SNAPSHOT -->

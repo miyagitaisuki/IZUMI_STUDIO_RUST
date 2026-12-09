@@ -5,9 +5,24 @@
       "name": "lesson_prompt",
       "description": "Lời nhắc (prompt) để mô hình ngôn ngữ viết file cảnh .visuals.json từ kịch bản hoặc project (bước soạn cảnh).",
       "cwd": "apps/intro",
-      "argv": ["node", "scripts/lesson.ts", "prompt", {"pos": "source"}],
-      "params": {"source": {"type": "string", "format": "path", "description": "kịch bản .script.vi.txt hoặc .project.json"}},
-      "required": ["source"],
+      "argv": [
+        "node",
+        "scripts/lesson.ts",
+        "prompt",
+        {
+          "pos": "source"
+        }
+      ],
+      "params": {
+        "source": {
+          "type": "string",
+          "format": "path",
+          "description": "kịch bản .script.vi.txt hoặc .project.json"
+        }
+      },
+      "required": [
+        "source"
+      ],
       "readonly": true,
       "timeout": 60
     },
@@ -15,15 +30,58 @@
       "name": "lesson_check",
       "description": "Kiểm file cảnh .visuals.json với kịch bản: thẻ, độ dài hộp thoại (vi <= 82, text <= 48 ký tự), ảnh thiếu, ink. audit=true dựng thử từng cảnh và báo chữ tràn, che nhân vật (layout_report.json). Lỗi thì exit 1.",
       "cwd": "apps/intro",
-      "argv": ["node", "scripts/lesson.ts", "check", {"pos": "visuals"}, {"pos": "script"}, {"flag": "--audit-mode", "param": "audit"}, {"flag": "--short", "param": "short"}, {"opt": "--out", "param": "out"}],
+      "argv": [
+        "node",
+        "scripts/lesson.ts",
+        "check",
+        {
+          "pos": "visuals"
+        },
+        {
+          "pos": "script"
+        },
+        {
+          "flag": "--audit-mode",
+          "param": "audit"
+        },
+        {
+          "flag": "--short",
+          "param": "short"
+        },
+        {
+          "opt": "--out",
+          "param": "out"
+        }
+      ],
       "params": {
-        "visuals": {"type": "string", "format": "path", "description": "lessons/<ten>/<ten>.visuals.json"},
-        "script": {"type": "string", "format": "path", "description": "lessons/<ten>/<ten>.script.vi.txt hoặc .project.json"},
-        "audit": {"type": "boolean", "description": "kiểm bố cục bằng cách dựng thử (chậm hơn)"},
-        "short": {"type": "boolean", "description": "kiểm theo khung 9:16"},
-        "out": {"type": "string", "format": "path", "description": "nơi ghi layout_report.json khi audit"}
+        "visuals": {
+          "type": "string",
+          "format": "path",
+          "description": "lessons/<ten>/<ten>.visuals.json"
+        },
+        "script": {
+          "type": "string",
+          "format": "path",
+          "description": "lessons/<ten>/<ten>.script.vi.txt hoặc .project.json"
+        },
+        "audit": {
+          "type": "boolean",
+          "description": "kiểm bố cục bằng cách dựng thử (chậm hơn)"
+        },
+        "short": {
+          "type": "boolean",
+          "description": "kiểm theo khung 9:16"
+        },
+        "out": {
+          "type": "string",
+          "format": "path",
+          "description": "nơi ghi layout_report.json khi audit"
+        }
       },
-      "required": ["visuals", "script"],
+      "required": [
+        "visuals",
+        "script"
+      ],
       "readonly": true,
       "timeout": 600
     },
@@ -31,15 +89,57 @@
       "name": "lesson_preview",
       "description": "Xuất ảnh tĩnh từng cảnh (PNG) để kiểm bằng mắt trước khi render: sprite, khung chat, chữ tràn. sample=true: mỗi kiểu cảnh một ảnh. In thư mục ảnh.",
       "cwd": "apps/intro",
-      "argv": ["node", "scripts/lesson.ts", "preview", {"pos": "visuals"}, {"pos": "project"}, {"flag": "--sample", "param": "sample"}, {"opt": "--at", "param": "at"}, {"opt": "-o", "param": "out"}],
+      "argv": [
+        "node",
+        "scripts/lesson.ts",
+        "preview",
+        {
+          "pos": "visuals"
+        },
+        {
+          "pos": "project"
+        },
+        {
+          "flag": "--sample",
+          "param": "sample"
+        },
+        {
+          "opt": "--at",
+          "param": "at"
+        },
+        {
+          "opt": "-o",
+          "param": "out"
+        }
+      ],
       "params": {
-        "visuals": {"type": "string", "format": "path"},
-        "project": {"type": "string", "format": "path", "description": "lessons/<ten>/<ten>.project.json (có sau stage tts)"},
-        "sample": {"type": "boolean", "description": "mỗi kiểu cảnh một ảnh"},
-        "at": {"type": "number", "description": "vị trí trong cảnh, 0..1 (mặc định ~0.8)"},
-        "out": {"type": "string", "format": "path", "description": "thư mục ảnh (mặc định apps/intro/out/<ten>-preview)"}
+        "visuals": {
+          "type": "string",
+          "format": "path"
+        },
+        "project": {
+          "type": "string",
+          "format": "path",
+          "description": "lessons/<ten>/<ten>.project.json (có sau stage tts)"
+        },
+        "sample": {
+          "type": "boolean",
+          "description": "mỗi kiểu cảnh một ảnh"
+        },
+        "at": {
+          "type": "number",
+          "description": "vị trí trong cảnh, 0..1 (mặc định ~0.8)"
+        },
+        "out": {
+          "type": "string",
+          "format": "path",
+          "description": "thư mục ảnh (mặc định apps/intro/out/<ten>-preview)"
+        }
       },
-      "required": ["visuals", "project"],
+      "required": [
+        "visuals",
+        "project"
+      ],
       "readonly": true,
       "timeout": 900
     },
@@ -47,13 +147,40 @@
       "name": "lesson_short_preview",
       "description": "Ảnh tĩnh kiểm bố cục cho bản Short 9:16 quanh cảnh ngữ pháp.",
       "cwd": "apps/intro",
-      "argv": ["node", "scripts/lesson.ts", "short-preview", {"pos": "visuals"}, {"pos": "project"}, {"opt": "--grammar", "param": "grammar"}],
+      "argv": [
+        "node",
+        "scripts/lesson.ts",
+        "short-preview",
+        {
+          "pos": "visuals"
+        },
+        {
+          "pos": "project"
+        },
+        {
+          "opt": "--grammar",
+          "param": "grammar"
+        }
+      ],
       "params": {
-        "visuals": {"type": "string", "format": "path", "description": "lessons/<ten>/<ten>.short-1.visuals.json"},
-        "project": {"type": "string", "format": "path"},
-        "grammar": {"type": "integer", "description": "số cue của cảnh ngữ pháp"}
+        "visuals": {
+          "type": "string",
+          "format": "path",
+          "description": "lessons/<ten>/<ten>.short-1.visuals.json"
+        },
+        "project": {
+          "type": "string",
+          "format": "path"
+        },
+        "grammar": {
+          "type": "integer",
+          "description": "số cue của cảnh ngữ pháp"
+        }
       },
-      "required": ["visuals", "project"],
+      "required": [
+        "visuals",
+        "project"
+      ],
       "readonly": true,
       "timeout": 900
     },
@@ -61,196 +188,485 @@
       "name": "lesson_ink_events",
       "description": "Ghi <ten>.ink-events.json (mốc nét phấn) để lesson_audio mix chèn tiếng phấn.",
       "cwd": "apps/intro",
-      "argv": ["node", "scripts/lesson.ts", "ink-events", {"pos": "visuals"}, {"pos": "project"}, {"opt": "--grammar", "param": "grammar"}, {"opt": "-o", "param": "out"}],
+      "argv": [
+        "node",
+        "scripts/lesson.ts",
+        "ink-events",
+        {
+          "pos": "visuals"
+        },
+        {
+          "pos": "project"
+        },
+        {
+          "opt": "--grammar",
+          "param": "grammar"
+        },
+        {
+          "opt": "-o",
+          "param": "out"
+        }
+      ],
       "params": {
-        "visuals": {"type": "string", "format": "path"},
-        "project": {"type": "string", "format": "path"},
-        "grammar": {"type": "integer", "description": "chỉ cảnh ngữ pháp này (cho Short)"},
-        "out": {"type": "string", "format": "path"}
+        "visuals": {
+          "type": "string",
+          "format": "path"
+        },
+        "project": {
+          "type": "string",
+          "format": "path"
+        },
+        "grammar": {
+          "type": "integer",
+          "description": "chỉ cảnh ngữ pháp này (cho Short)"
+        },
+        "out": {
+          "type": "string",
+          "format": "path"
+        }
       },
-      "required": ["visuals", "project"],
+      "required": [
+        "visuals",
+        "project"
+      ],
       "timeout": 300
     },
     {
       "name": "lesson_build_scenes",
       "description": "Render nền cảnh Visual Novel (Remotion) từ .visuals.json rồi gắn làm hình nền của project. In đường dẫn video cảnh.",
       "cwd": "apps/intro",
-      "argv": ["node", "scripts/lesson.ts", "build", {"pos": "visuals"}, {"pos": "project"}, {"opt": "-o", "param": "out"}],
+      "argv": [
+        "node",
+        "scripts/lesson.ts",
+        "build",
+        {
+          "pos": "visuals"
+        },
+        {
+          "pos": "project"
+        },
+        {
+          "opt": "-o",
+          "param": "out"
+        }
+      ],
       "params": {
-        "visuals": {"type": "string", "format": "path"},
-        "project": {"type": "string", "format": "path"},
-        "out": {"type": "string", "format": "path"}
+        "visuals": {
+          "type": "string",
+          "format": "path"
+        },
+        "project": {
+          "type": "string",
+          "format": "path"
+        },
+        "out": {
+          "type": "string",
+          "format": "path"
+        }
       },
-      "required": ["visuals", "project"],
+      "required": [
+        "visuals",
+        "project"
+      ],
       "timeout": 7200
     },
     {
       "name": "lesson_short",
       "description": "Render video Short 9:16 (< 60 giây) quanh cảnh ngữ pháp. In đường dẫn video.",
       "cwd": "apps/intro",
-      "argv": ["node", "scripts/lesson.ts", "short", {"pos": "visuals"}, {"pos": "project"}, {"opt": "--grammar", "param": "grammar"}, {"opt": "-o", "param": "out"}],
+      "argv": [
+        "node",
+        "scripts/lesson.ts",
+        "short",
+        {
+          "pos": "visuals"
+        },
+        {
+          "pos": "project"
+        },
+        {
+          "opt": "--grammar",
+          "param": "grammar"
+        },
+        {
+          "opt": "-o",
+          "param": "out"
+        }
+      ],
       "params": {
-        "visuals": {"type": "string", "format": "path"},
-        "project": {"type": "string", "format": "path"},
-        "grammar": {"type": "integer", "description": "số cue của cảnh ngữ pháp"},
-        "out": {"type": "string", "format": "path"}
+        "visuals": {
+          "type": "string",
+          "format": "path"
+        },
+        "project": {
+          "type": "string",
+          "format": "path"
+        },
+        "grammar": {
+          "type": "integer",
+          "description": "số cue của cảnh ngữ pháp"
+        },
+        "out": {
+          "type": "string",
+          "format": "path"
+        }
       },
-      "required": ["visuals", "project", "grammar"],
+      "required": [
+        "visuals",
+        "project",
+        "grammar"
+      ],
       "timeout": 3600
     },
     {
       "name": "intro_speak",
       "description": "Lồng tiếng một cảnh intro/outro bằng AivisSpeech và tính khẩu hình; ghi public/voices/<ten>.wav và scenes/<ten>.props.json.",
       "cwd": "apps/intro",
-      "argv": ["bun", "run", "scripts/speak.ts", {"pos": "scene"}],
-      "params": {"scene": {"type": "string", "format": "path", "description": "lessons/<ten>/<ten>.intro.json hoặc .outro.json"}},
-      "required": ["scene"],
+      "argv": [
+        "bun",
+        "run",
+        "scripts/speak.ts",
+        {
+          "pos": "scene"
+        }
+      ],
+      "params": {
+        "scene": {
+          "type": "string",
+          "format": "path",
+          "description": "lessons/<ten>/<ten>.intro.json hoặc .outro.json"
+        }
+      },
+      "required": [
+        "scene"
+      ],
       "timeout": 600
     },
     {
       "name": "intro_render",
       "description": "Render intro/outro (Remotion) từ file props do intro_speak tạo.",
       "cwd": "apps/intro",
-      "argv": ["bun", "run", "scripts/render.ts", {"pos": "props"}, {"opt": "-o", "param": "out"}],
+      "argv": [
+        "bun",
+        "run",
+        "scripts/render.ts",
+        {
+          "pos": "props"
+        },
+        {
+          "opt": "-o",
+          "param": "out"
+        }
+      ],
       "params": {
-        "props": {"type": "string", "format": "path", "description": "apps/intro/scenes/<ten>.intro.props.json"},
-        "out": {"type": "string", "format": "path", "description": "lessons/<ten>/<ten>.intro.mp4"}
+        "props": {
+          "type": "string",
+          "format": "path",
+          "description": "apps/intro/scenes/<ten>.intro.props.json"
+        },
+        "out": {
+          "type": "string",
+          "format": "path",
+          "description": "lessons/<ten>/<ten>.intro.mp4"
+        }
       },
-      "required": ["props"],
+      "required": [
+        "props"
+      ],
       "timeout": 3600
     },
     {
       "name": "audio_mix",
       "description": "Trộn nhạc nền dưới giọng (ducking), chuông chương, tiếng phấn/SFX, chuẩn -16 LUFS -> video final.",
       "cwd": ".",
-      "argv": ["{python}", "scripts/izumi_bin.py", "media", "mix", {"pos": "video"}, {"opt": "--out", "param": "out"},
-        {"opt": "--markers", "param": "markers"}, {"opt": "--bgm", "param": "bgm"}, {"opt": "--mood", "param": "mood"},
-        {"opt": "--music-db", "param": "music_db"}, {"opt": "--ink-events", "param": "ink_events"}, {"opt": "--sfx-events", "param": "sfx_events"}],
+      "argv": [
+        "izumi",
+        "media",
+        "mix",
+        {
+          "pos": "video"
+        },
+        {
+          "opt": "--out",
+          "param": "out"
+        },
+        {
+          "opt": "--markers",
+          "param": "markers"
+        },
+        {
+          "opt": "--bgm",
+          "param": "bgm"
+        },
+        {
+          "opt": "--mood",
+          "param": "mood"
+        },
+        {
+          "opt": "--music-db",
+          "param": "music_db"
+        },
+        {
+          "opt": "--ink-events",
+          "param": "ink_events"
+        },
+        {
+          "opt": "--sfx-events",
+          "param": "sfx_events"
+        }
+      ],
       "params": {
-        "video": {"type": "string", "format": "path", "description": "lessons/<ten>/<ten>.mp4"},
-        "out": {"type": "string", "format": "path", "description": "lessons/<ten>/<ten>.final.mp4"},
-        "markers": {"type": "string", "format": "path"},
-        "bgm": {"type": "string", "format": "path", "description": "file nhạc nền tùy chọn (mặc định tự chọn BGM chính thức Google Lyria trong assets/audio/bgm/)"},
-        "mood": {"type": "string", "description": "long, shorts, upbeat, vn, clubroom"},
-        "music_db": {"type": "number"},
-        "ink_events": {"type": "string", "format": "path"},
-        "sfx_events": {"type": "string", "format": "path"}
+        "video": {
+          "type": "string",
+          "format": "path",
+          "description": "lessons/<ten>/<ten>.mp4"
+        },
+        "out": {
+          "type": "string",
+          "format": "path",
+          "description": "lessons/<ten>/<ten>.final.mp4"
+        },
+        "markers": {
+          "type": "string",
+          "format": "path"
+        },
+        "bgm": {
+          "type": "string",
+          "format": "path",
+          "description": "file nhạc nền tùy chọn (mặc định tự chọn BGM chính thức Google Lyria trong assets/audio/bgm/)"
+        },
+        "mood": {
+          "type": "string",
+          "description": "long, shorts, upbeat, vn, clubroom"
+        },
+        "music_db": {
+          "type": "number"
+        },
+        "ink_events": {
+          "type": "string",
+          "format": "path"
+        },
+        "sfx_events": {
+          "type": "string",
+          "format": "path"
+        }
       },
-      "required": ["video", "out"],
+      "required": [
+        "video",
+        "out"
+      ],
       "timeout": 1800
     },
     {
       "name": "qc_video",
       "description": "QC video cuối: kích thước, thời lượng, âm lượng, khung đen/đứng hình (Short: 1080x1920, < 60 s).",
       "cwd": ".",
-      "argv": ["{python}", "scripts/izumi_bin.py", "media", "qc-video", {"pos": "file"}, {"flag": "--short", "param": "short"}],
-      "params": {"file": {"type": "string", "format": "path"}, "short": {"type": "boolean"}},
-      "required": ["file"],
+      "argv": [
+        "izumi",
+        "media",
+        "qc-video",
+        {
+          "pos": "file"
+        },
+        {
+          "flag": "--short",
+          "param": "short"
+        }
+      ],
+      "params": {
+        "file": {
+          "type": "string",
+          "format": "path"
+        },
+        "short": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "file"
+      ],
       "readonly": true,
-      "timeout": 900
-    },
-    {
-      "name": "qc_engine",
-      "description": "Kiểm cách đọc của AivisSpeech so với furigana trong project; fix=true dạy textts cách đọc đúng.",
-      "cwd": ".",
-      "argv": ["{python}", "scripts/lesson_qc.py", "engine", {"pos": "project"}, {"flag": "--fix", "param": "fix"}],
-      "params": {"project": {"type": "string", "format": "path"}, "fix": {"type": "boolean"}},
-      "required": ["project"],
       "timeout": 900
     },
     {
       "name": "qc_report",
       "description": "Mọi bước QC một lần, trả JSON: phát âm, engine, bố cục (với ảnh preview). out: ghi báo cáo cho cổng duyệt đăng.",
       "cwd": ".",
-      "argv": ["{python}", "scripts/lesson_qc.py", "report", {"pos": "project"}, {"opt": "--words", "param": "words"},
-        {"opt": "--stills", "param": "stills"}, {"opt": "--dom-report", "param": "dom_report"}, {"flag": "--fix", "param": "fix"},
-        {"flag": "--transcribe", "param": "transcribe"}, {"opt": "--out", "param": "out"}],
+      "argv": [
+        "izumi",
+        "media",
+        "qc-report",
+        {
+          "pos": "project"
+        },
+        {
+          "opt": "--words",
+          "param": "words"
+        },
+        {
+          "opt": "--dom-report",
+          "param": "dom_report"
+        },
+        {
+          "opt": "--out",
+          "param": "out"
+        },
+        {
+          "flag": "--json",
+          "param": "json"
+        }
+      ],
       "params": {
-        "project": {"type": "string", "format": "path"},
-        "words": {"type": "string", "format": "path"},
-        "stills": {"type": "string", "format": "path", "description": "thư mục ảnh từ lesson_preview"},
-        "dom_report": {"type": "string", "format": "path", "description": "layout_report.json từ lesson_check audit"},
-        "fix": {"type": "boolean"},
-        "transcribe": {"type": "boolean", "description": "nghe lại bằng faster-whisper (chậm)"},
-        "out": {"type": "string", "format": "path"}
+        "project": {
+          "type": "string",
+          "format": "path"
+        },
+        "words": {
+          "type": "string",
+          "format": "path"
+        },
+        "dom_report": {
+          "type": "string",
+          "format": "path",
+          "description": "layout_report.json từ lesson_check audit"
+        },
+        "out": {
+          "type": "string",
+          "format": "path"
+        },
+        "json": {
+          "type": "boolean"
+        }
       },
-      "required": ["project"],
+      "required": [
+        "project"
+      ],
       "timeout": 3600
     },
     {
       "name": "gen_assets",
       "description": "Sinh ảnh và sound effect (SFX) cho bài theo storyboard.json (image_prompt, sfx_prompts) qua IMEJI v2; ghi build/imeji_assets.json (không sinh BGM).",
       "cwd": ".",
-      "argv": ["{python}", "scripts/izumi_bin.py", "pipeline", "assets2b", {"pos": "target"}, {"flag": "--dry-run", "param": "dry_run"}, {"flag": "--keep-vram", "param": "keep_vram"}],
+      "argv": [
+        "izumi",
+        "pipeline",
+        "assets2b",
+        {
+          "pos": "target"
+        },
+        {
+          "flag": "--dry-run",
+          "param": "dry_run"
+        },
+        {
+          "flag": "--keep-vram",
+          "param": "keep_vram"
+        }
+      ],
       "params": {
-        "target": {"type": "string", "format": "path", "description": "lessons/<ten> hoặc lessons/<ten>/storyboard.json"},
-        "dry_run": {"type": "boolean"},
-        "keep_vram": {"type": "boolean", "description": "không nhả VRAM sau khi xong"}
+        "target": {
+          "type": "string",
+          "format": "path",
+          "description": "lessons/<ten> hoặc lessons/<ten>/storyboard.json"
+        },
+        "dry_run": {
+          "type": "boolean"
+        },
+        "keep_vram": {
+          "type": "boolean",
+          "description": "không nhả VRAM sau khi xong"
+        }
       },
-      "required": ["target"],
+      "required": [
+        "target"
+      ],
       "timeout": 3600
     },
     {
       "name": "vislib_check",
-      "description": "Kiểm kịch bản, .visuals.json hoặc cả thư mục bài theo Nhà kho tổng scripts/vislib.",
+      "description": "Kiểm tra tệp .visuals.json (hoặc thư mục chứa *.visuals.json) bằng izumi vislib validate.",
       "cwd": ".",
-      "argv": ["{python}", "-m", "scripts.vislib", "check", {"pos": "target"}, {"opt": "--cues", "param": "cues"}, {"flag": "--short", "param": "short"}],
+      "argv": [
+        "izumi",
+        "vislib",
+        "validate",
+        {
+          "pos": "target"
+        },
+        {
+          "flag": "--json",
+          "param": "json"
+        },
+        {
+          "flag": "--strict",
+          "param": "strict"
+        }
+      ],
       "params": {
-        "target": {"type": "string", "format": "path", "description": "lessons/<ten>, file .visuals.json hoặc .script.vi.txt"},
-        "cues": {"type": "integer"},
-        "short": {"type": "boolean"}
+        "target": {
+          "type": "string",
+          "format": "path",
+          "description": "lessons/<ten>/<ten>.visuals.json hoặc thư mục lessons/<ten>"
+        },
+        "json": {
+          "type": "boolean"
+        },
+        "strict": {
+          "type": "boolean"
+        }
       },
-      "required": ["target"],
+      "required": [
+        "target"
+      ],
       "readonly": true,
       "timeout": 300
-    },
-    {
-      "name": "lesson_status",
-      "description": "Trạng thái bài theo mô hình tách vai: 5 bước (y-tuong, brief, storyboard, make_visuals, doi-chieu), bước hiện tại, vai làm tiếp (DIRECTOR/CODER) và lệnh tiếp theo. init=true chép mẫu y-tuong.md.",
-      "cwd": ".",
-      "argv": ["{python}", "pipeline/status.py", {"pos": "lesson_dir"}, {"flag": "--init", "param": "init"}, {"flag": "--json", "param": "json"}],
-      "params": {"lesson_dir": {"type": "string", "format": "path", "description": "thư mục bài, ví dụ lessons/<ten>"}, "init": {"type": "boolean"}, "json": {"type": "boolean"}},
-      "required": ["lesson_dir"],
-      "timeout": 60
-    },
-    {
-      "name": "get_brief",
-      "description": "Bước 1 dây chuyền: sinh build/brief.md cho bài học (cấu hình project.yaml, style_recipe, lịch sử component, thoại/cues, menu component).",
-      "cwd": ".",
-      "argv": ["{python}", "pipeline/1_get_brief.py", {"pos": "lesson_dir"}, {"opt": "--lessons-root", "param": "lessons_root"}, {"flag": "--stdout", "param": "stdout"}],
-      "params": {
-        "lesson_dir": {"type": "string", "format": "path", "description": "thư mục bài, ví dụ lessons/<ten>"},
-        "lessons_root": {"type": "string", "format": "path"},
-        "stdout": {"type": "boolean"}
-      },
-      "required": ["lesson_dir"],
-      "timeout": 60
     },
     {
       "name": "gate_director",
       "description": "Bước 2 dây chuyền: kiểm duyệt storyboard.json (3 lớp hình, cấm lặp component liên tiếp, đa dạng >=3, furigana); đạt thì ghi build/.approved_hash và build/filtered_api_docs.md.",
       "cwd": ".",
-      "argv": ["{python}", "pipeline/2_gate_director.py", {"pos": "storyboard"}, {"flag": "--hook", "param": "hook"}, {"flag": "--gen-assets", "param": "gen_assets"}],
+      "argv": [
+        "izumi",
+        "gate",
+        "director",
+        {
+          "pos": "lesson_dir"
+        }
+      ],
       "params": {
-        "storyboard": {"type": "string", "format": "path", "description": "lessons/<ten>/storyboard.json"},
-        "hook": {"type": "boolean"},
-        "gen_assets": {"type": "boolean", "description": "chạy luôn bước 2b sinh asset qua IMEJI v2"}
+        "lesson_dir": {
+          "type": "string",
+          "format": "path",
+          "description": "lessons/<ten>"
+        }
       },
-      "required": ["storyboard"],
+      "required": [
+        "lesson_dir"
+      ],
       "timeout": 3600
     },
     {
       "name": "gate_coder",
-      "description": "Bước 3 dây chuyền: kiểm tra AST make_visuals.py (import scripts.vislib, cấm mã màu hex cứng, cấm số giây cứng, khớp storyboard.json đã duyệt).",
+      "description": "Bước 3 dây chuyền: kiểm duyệt visuals.toml và custom_scenes/*.tsx bằng izumi gate coder.",
       "cwd": ".",
-      "argv": ["{python}", "pipeline/3_gate_coder.py", {"pos": "make_visuals"}, {"opt": "--storyboard", "param": "storyboard"}, {"flag": "--no-require-approval", "param": "no_require_approval"}, {"flag": "--hook", "param": "hook"}],
+      "argv": [
+        "izumi",
+        "gate",
+        "coder",
+        {
+          "pos": "lesson_dir"
+        }
+      ],
       "params": {
-        "make_visuals": {"type": "string", "format": "path", "description": "lessons/<ten>/make_visuals.py"},
-        "storyboard": {"type": "string", "format": "path"},
-        "no_require_approval": {"type": "boolean"},
-        "hook": {"type": "boolean"}
+        "lesson_dir": {
+          "type": "string",
+          "format": "path",
+          "description": "lessons/<ten>"
+        }
       },
-      "required": ["make_visuals"],
+      "required": [
+        "lesson_dir"
+      ],
       "readonly": true,
       "timeout": 60
     }
