@@ -18,6 +18,7 @@ pub mod telemetry;
 pub mod textts;
 pub mod thumbnail;
 pub mod tts;
+pub mod tts_stage;
 pub mod video_encode;
 pub mod vislib_toml;
 

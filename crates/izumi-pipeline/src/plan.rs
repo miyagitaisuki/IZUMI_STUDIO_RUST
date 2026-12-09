@@ -165,6 +165,15 @@ pub enum NativeStep {
         repo_dir: PathBuf,
         python_bin: String,
     },
+    /// Chạy bước `tts` trong tiến trình Rust (`tts_stage::run_tts_stage`).
+    Tts {
+        lesson_dir: PathBuf,
+        repo_dir: PathBuf,
+        node_bin: String,
+        name: String,
+        title: String,
+        level: String,
+    },
 }
 
 /// Bước `vislib_toml` (native): thay cho `gate coder` + `make_visuals` khi bài dùng `visuals.toml`.
@@ -717,6 +726,20 @@ pub fn build_lesson_plan(
     tts_args.push("--stage".to_string());
     tts_args.push("tts".to_string());
     push_step(&mut steps, "tts", py, tts_args, repo, false);
+    set_native(
+        &mut steps,
+        NativeStep::Tts {
+            lesson_dir: lesson_dir.to_path_buf(),
+            repo_dir: repo.to_path_buf(),
+            node_bin: node.to_string(),
+            // CLONE_REASON: NativeStep::Tts sở hữu name, title và level
+            name: name.clone(),
+            // CLONE_REASON: NativeStep::Tts sở hữu title
+            title: title.clone(),
+            // CLONE_REASON: NativeStep::Tts sở hữu level
+            level: opts.level.clone(),
+        },
+    );
 
     // 4-7. intro & outro voice + render
     for kind in ["intro", "outro"] {

@@ -520,6 +520,37 @@ pub struct TexttsReadings {
     pub aivis_dict: serde_json::Value,
 }
 
+/// Body của `POST /api/v1/readings` (`ReadingInput` trong server.py).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AddReadingRequest {
+    pub word: String,
+    pub reading: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub accent: Option<u32>,
+}
+
+impl AddReadingRequest {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.word.trim().is_empty() {
+            return Err("word không được rỗng".to_string());
+        }
+        if self.reading.trim().is_empty() {
+            return Err("reading không được rỗng".to_string());
+        }
+        Ok(())
+    }
+}
+
+/// Phản hồi của `POST /api/v1/readings`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AddReadingResponse {
+    pub ok: bool,
+    pub word: String,
+    pub reading: String,
+    #[serde(default)]
+    pub aivis_synced: bool,
+}
+
 /// Phản hồi của `POST /api/v1/dialogue` (`_result` trong server.py).
 /// `qc` chỉ có khi bật `options.auto_qc`; giữ dạng `Value` vì báo cáo QC chưa có mô hình riêng.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -555,6 +586,7 @@ pub struct LessonResponse {
     pub question_count: u64,
 }
 
+const READINGS_PATH: &str = "/api/v1/readings";
 const DIALOGUE_PATH: &str = "/api/v1/dialogue";
 const LESSON_PATH: &str = "/api/v1/lesson";
 
@@ -600,6 +632,20 @@ impl TexttsClient {
     /// Từ điển cách đọc chữ Hán (`GET /api/v1/readings`). Dùng cho khóa cache tts: đổi từ điển thì khóa đổi.
     pub async fn readings(&self) -> Result<TexttsReadings, ClientError> {
         self.get_json("/api/v1/readings", Duration::from_secs(15))
+            .await
+    }
+
+    /// Thêm hoặc cập nhật cách đọc một từ chữ Hán (`POST /api/v1/readings`).
+    pub async fn add_reading(
+        &self,
+        req: &AddReadingRequest,
+    ) -> Result<AddReadingResponse, ClientError> {
+        req.validate()
+            .map_err(|reason| ClientError::InvalidRequest {
+                endpoint: READINGS_PATH.to_string(),
+                reason,
+            })?;
+        self.post_json(READINGS_PATH, req, Duration::from_secs(20))
             .await
     }
 

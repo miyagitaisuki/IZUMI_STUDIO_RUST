@@ -680,6 +680,49 @@ async fn run_native_step(
             .await;
             return finish_logged_step(step, result, log_path, started).await;
         }
+        NativeStep::Tts {
+            lesson_dir,
+            repo_dir,
+            node_bin,
+            name,
+            title,
+            level,
+        } => {
+            let mut cfg = crate::tts_stage::TtsStageConfig::from_env(
+                lesson_dir.to_path_buf(),
+                repo_dir.to_path_buf(),
+                // CLONE_REASON: TtsStageConfig sở hữu node_bin, name, title, level
+                node_bin.clone(),
+                // CLONE_REASON: TtsStageConfig sở hữu name
+                name.clone(),
+                // CLONE_REASON: TtsStageConfig sở hữu title
+                title.clone(),
+                // CLONE_REASON: TtsStageConfig sở hữu level
+                level.clone(),
+                hub_url.to_string(),
+            );
+            cfg.timeout_ms = timeout_ms;
+            let limit = Duration::from_millis(timeout_ms.max(1_000));
+            let result =
+                match tokio::time::timeout(limit, crate::tts_stage::run_tts_stage(&cfg)).await {
+                    Ok(res) => res
+                        .map(|out| format!("ok: {}", out.state_path.display()))
+                        .map_err(|e| e.to_string()),
+                    Err(_) => Err(format!("quá hạn {} giây", step.timeout_s)),
+                };
+            let log_body = match &result {
+                Ok(msg) => format!("{msg}\n"),
+                Err(err) => format!("{err}\n"),
+            };
+            tokio::fs::write(log_path, log_body)
+                .await
+                .map_err(|source| RunnerError::Io {
+                    // CLONE_REASON: RunnerError::Io sở hữu label
+                    label: step.label.clone(),
+                    source,
+                })?;
+            return step_outcome(step, result.map(drop), log_path, started);
+        }
     };
     // CLONE_REASON: spawn_blocking cần sở hữu đường dẫn vào closure
     let dir = lesson_dir.clone();
