@@ -23,7 +23,6 @@ Chỉ dùng thư viện chuẩn.
 from __future__ import annotations
 
 import os
-import sys
 from pathlib import Path
 from typing import Any, Callable
 
@@ -38,6 +37,10 @@ class IzumiUnavailable(IzumiError):
     """Không tìm thấy hub Izumi trên máy này (hoặc đã tắt bằng `IZUMI_CLIENT=off`)."""
 
 
+class CommandError(RuntimeError):
+    """Lỗi gọi lệnh qua danh mục (giữ tương thích interface với test)."""
+
+
 OFF_ENV = "IZUMI_CLIENT"
 
 
@@ -47,12 +50,6 @@ def disabled() -> bool:
 
 
 def hub_dir() -> Path | None:
-    env = os.environ.get("IZUMI_HUB")
-    cands = [Path(env)] if env else []
-    cands += [p / "hub" for p in _HERE.parents]  # <studio>/apps/opencut/scripts -> <studio>/hub
-    for c in cands:
-        if (c / "izumi" / "commands.py").is_file():
-            return c
     return None
 
 
@@ -60,23 +57,11 @@ _catalog = None
 
 
 def _get_catalog():
-    global _catalog
     if disabled():
         raise IzumiUnavailable(f"{OFF_ENV}=off: không gọi qua danh mục Izumi")
     if _catalog is not None:
         return _catalog
-    hub = hub_dir()
-    if hub is None:
-        raise IzumiUnavailable("không tìm thấy hub Izumi (đặt IZUMI_HUB=<repo gộp>\\hub)")
-    if str(hub) not in sys.path:
-        sys.path.insert(0, str(hub))
-    try:
-        from izumi.commands import Catalog  # type: ignore
-        from izumi.registry import Registry  # type: ignore
-    except ImportError as e:
-        raise IzumiUnavailable(f"không nạp được izumi từ {hub}: {e}") from e
-    _catalog = Catalog(Registry.load())
-    return _catalog
+    raise IzumiUnavailable("Python Hub đã gỡ — dùng đường dự phòng HTTP hoặc `izumi hub` CLI")
 
 
 def available() -> bool:
@@ -90,8 +75,6 @@ def available() -> bool:
 def call(name: str, args: dict[str, Any] | None = None, *, timeout: float = 600.0, autostart: bool = True) -> Any:
     """Chạy lệnh `name` (ví dụ `imeji_v2.generate_sfx`) với tham số `args`, trả kết quả JSON đã giải mã."""
     cat = _get_catalog()
-    from izumi.commands import CommandError  # type: ignore
-
     try:
         try:
             cat.get(name)
@@ -113,8 +96,6 @@ def routable(name: str) -> bool:
         cat = _get_catalog()
     except IzumiUnavailable:
         return False
-    from izumi.commands import CommandError  # type: ignore
-
     try:
         cat.get(name)
         return True
