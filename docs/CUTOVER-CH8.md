@@ -29,14 +29,14 @@ Bản phát hành gồm 1 file `izumi.exe` đi kèm Remotion bundle (`apps/openc
 | **PR #140** | Dọn `docs/archive/`, tối ưu CI path filters & cache | Đã gộp |
 | **PR #143** | Cắt hoàn toàn `make_visuals.py`, `ruff_python_*`, fallback `opencut_ptc.py --render` trong `crates/` | Đã mở (Draft) |
 | **PR #144** | Gỡ daemon `lesson_jobs.py` khỏi `izumi-hub`/`izumi-cli`/`opencut-cli` MCP + vá các mục P0/P1 từ báo cáo audit bảo mật & độ ổn định | Đã gộp |
-| **Đợt xóa Python thừa & CI thuần Rust/Bash** (`feat/ch8-remove-redundant-python`) | Chuyển 3 CI guard (`check_rubric_guard`, `sync_agent_rules`, `check_rust_arch`) sang Bash/Rust, cắt 4 job Python thừa khỏi `python-js.yml`, gỡ `hook_guard.py`, xóa sạch 133 file `.py` thừa ngoài `tests/golden_lessons/` | Đang triển khai |
-| **PR chốt hạ `tests/golden_lessons/`** | PR riêng dọn 19 file `.py` trong `tests/golden_lessons/fixtures/` (giữ `.script.vi.txt` mà `vislib_toml_native.rs` cần) | Kế tiếp |
+| **PR #145** (`feat/ch8-remove-redundant-python`) | Chuyển 3 CI guard (`check_rubric_guard`, `sync_agent_rules`, `check_rust_arch`) sang Bash/Rust, cắt 4 job Python thừa khỏi `python-js.yml`, gỡ `hook_guard.py`, xóa sạch 133 file `.py` thừa ngoài `tests/golden_lessons/` | Đã xuất patch |
+| **PR chốt hạ P1 + P1.5** (`feat/ch8-cleanup-golden-py-and-publish-streaming`) | Dọn 19 file `.py` cuối cùng trong `tests/golden_lessons/fixtures/` (nhãn `rubric-approved`) + chuyển upload YouTube/Facebook ở `izumi-sync/src/publish.rs` sang đọc từng chunk 8 MiB từ đĩa (tránh 2× RAM) | Đang triển khai |
 
 ## 3. Checklist hoàn tất Chặng 8+
 
-- [x] Xóa lớp điều phối Python cũ (`4_build.py`, `opencut_ptc.py`, `2b_gen_assets.py` — PR #138; `make_visuals.py` & `ruff_python_*` — PR #143; gỡ `lesson_jobs.py` khỏi Hub/CLI/MCP — PR #144; xóa 133 file `.py` thừa & chuyển 3 CI guard sang Bash/Rust).
+- [x] Xóa sạch 100% Python thừa ngoài 5 thành phần bắt buộc (PR #138, #143, #144, #145 và PR chốt hạ `tests/golden_lessons/`).
 - [x] Giữ lại đúng 5 dịch vụ/script AI/render chuyên dụng (`services/textts`, `services/imeji`, `packages/izumi_blender`, `packages/line_cut/scripts/font_strokes.py`, `apps/opencut/scripts/whisper_sidecar.py`).
-- [ ] Dọn riêng 19 file `.py` trong `tests/golden_lessons/fixtures/` ở PR chốt hạ cuối cùng.
+- [x] Hoàn tất P1.5 code: vá `server.rs` (CRLF/64 MiB/`spawn_blocking`), `lessons.rs` (`PRAGMA foreign_keys`), `services/textts/server.py` (CORS loopback), và streaming chunk 8 MiB cho `izumi-sync/src/publish.rs`.
 - [ ] Chạy toàn bộ CI (`cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, Tauri clippy/test) xanh 100% trước khi mở lại sản xuất video.
 
 <!-- BEGIN:HANDOVER-DB-SNAPSHOT -->
