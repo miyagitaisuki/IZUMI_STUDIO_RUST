@@ -62,7 +62,7 @@ function prepareInkLayers(own: Ink | Ink[] | undefined, width: number, height: n
 }
 import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { cpus, freemem, totalmem } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
@@ -137,6 +137,24 @@ async function whisperSetup(): Promise<void> {
   console.log(`whisper ready in ${whisperDir}`);
 }
 
+function safeFileSize(path: string): number {
+  try {
+    return statSync(path).size;
+  } catch {
+    return 0;
+  }
+}
+
+/** Ghi sự kiện telemetry có cấu trúc ra stderr (tuyệt đối không ghi stdout để tránh gãy parser). */
+function emitTelemetry(event: Record<string, unknown>): void {
+  const payload = {
+    ts_ms: Date.now(),
+    job_id: process.env.IZUMI_JOB_ID || "unknown",
+    ...event,
+  };
+  process.stderr.write(`@@IZUMI_TELEMETRY ${JSON.stringify(payload)}\n`);
+}
+
 /**
  * Listens to the lesson's voice and writes when each token was said, next to the
  * project, so `--captions` can light the text at the real pace.
@@ -151,8 +169,10 @@ function words(projectPath: string): string {
   for (const clip of (project.audio ?? []).filter((a) => a.duration)) {
     const wav = join(whisperDir, "voice.wav");
     const audioPath = resolve(dirname(resolve(projectPath)), clip.path);
+    const decT0 = Date.now();
     const dec = spawnSync(process.env.OPENCUT_FFMPEG || "ffmpeg", ["-y", "-loglevel", "error", "-i", audioPath, "-ar", "16000", "-ac", "1", wav], { stdio: "inherit" });
     if (dec.status !== 0) throw new Error(`ffmpeg could not read ${clip.path}`);
+    emitTelemetry({ kind: "ffmpeg", stage: "whisper_decode", command: `ffmpeg -i ${basename(audioPath)} -ar 16000 -ac 1`, codec: "pcm_s16le", duration_ms: Math.max(0, Date.now() - decT0), output_bytes: safeFileSize(wav), output_frames: null });
     const base = join(whisperDir, "voice");
     const run = spawnSync(exe, ["-m", model, "-f", wav, "-l", "ja", "-ojf", "-of", base], { stdio: ["ignore", "ignore", "inherit"] });
     if (run.status !== 0) throw new Error("whisper failed");
@@ -409,7 +429,9 @@ async function shortVideo(visualsPath: string, projectPath: string): Promise<str
   const silent = out.replace(/\.mp4$/, ".silent.mp4");
   const { serveUrl, composition, browserExecutable } = await openById("Short", props);
   mkdirSync(dirname(out), { recursive: true });
+  const shortT0 = Date.now();
   await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: silent, inputProps: props, browserExecutable, chromiumOptions, concurrency, timeoutInMilliseconds, muted: true, logLevel: "error" });
+  emitTelemetry({ kind: "ffmpeg", stage: "remotion_short_render", command: `remotion render Short -> ${basename(silent)}`, codec: "h264", duration_ms: Math.max(0, Date.now() - shortT0), output_bytes: safeFileSize(silent), output_frames: composition.durationInFrames });
   const project = readJson<Project>(projectPath);
   // The voice is the longest clip: a project with an intro/outro lists those first, and they are not the lesson's voice.
   const audio = [...(project.audio ?? [])].filter((a) => a.duration).sort((x, y) => (y.duration ?? 0) - (x.duration ?? 0))[0];
@@ -418,6 +440,7 @@ async function shortVideo(visualsPath: string, projectPath: string): Promise<str
   const voiceStart = audio.start ?? 0;
   const cuts = spans.map(([s, e], i) => `[1:a]atrim=start=${Math.max(0, s - voiceStart).toFixed(3)}:end=${(e - voiceStart).toFixed(3)},asetpts=PTS-STARTPTS[a${i}]`);
   const joined = `${spans.map((_, i) => `[a${i}]`).join("")}concat=n=${spans.length}:v=0:a=1[ajoin];[ajoin]loudnorm=I=-16:TP=-1.0:LRA=11[aout]`;
+  const muxT0 = Date.now();
   const mux = spawnSync(
     process.env.OPENCUT_FFMPEG || "ffmpeg",
     ["-y", "-loglevel", "error", "-i", silent, "-i", audio.path, "-filter_complex", [...cuts, joined].join(";"), "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", out],
@@ -425,6 +448,7 @@ async function shortVideo(visualsPath: string, projectPath: string): Promise<str
   );
   rmSync(silent, { force: true });
   if (mux.status !== 0) throw new Error("ffmpeg could not add the voice");
+  emitTelemetry({ kind: "ffmpeg", stage: "short_audio_mux", command: `ffmpeg mux short -> ${basename(out)}`, codec: "copy+aac", duration_ms: Math.max(0, Date.now() - muxT0), output_bytes: safeFileSize(out), output_frames: null });
   writeInkEventsIfAny(visualsPath, projectPath, out, grammarCue);
   writeSfxEventsIfAny(visualsPath, projectPath, out, grammarCue);
   return out;
@@ -716,6 +740,16 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
           logLevel: "error",
         });
         renameSync(tmpOut, seg.clip_path);
+        const sceneRenderMs = Math.max(0, Date.now() - t0);
+        emitTelemetry({
+          kind: "ffmpeg",
+          stage: "remotion_scene",
+          command: `remotion scene ${seg.scene_index + 1}/${plan.scenes.length} (${seg.template})`,
+          codec: "h264",
+          duration_ms: sceneRenderMs,
+          output_bytes: safeFileSize(seg.clip_path),
+          output_frames: seg.duration_frames,
+        });
         writeCacheMeta(seg.clip_path, {
           scene_hash: seg.scene_hash,
           scene_index: seg.scene_index,
@@ -747,6 +781,7 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
 
   const { serveUrl, composition, browserExecutable } = await openComposition(props);
   let shown = -1;
+  const fullT0 = Date.now();
   await renderMedia({
     composition,
     serveUrl,
@@ -764,6 +799,15 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
       const pct = Math.floor(progress * 10) * 10;
       if (pct !== shown) process.stderr.write(`rendering ${(shown = pct)}%\n`);
     },
+  });
+  emitTelemetry({
+    kind: "ffmpeg",
+    stage: "remotion_render",
+    command: `remotion render Lesson -> ${basename(output)}`,
+    codec: "h264",
+    duration_ms: Math.max(0, Date.now() - fullT0),
+    output_bytes: safeFileSize(output),
+    output_frames: composition.durationInFrames,
   });
   writeInkEventsIfAny(visualsPath, projectPath, output);
   writeSfxEventsIfAny(visualsPath, projectPath, output);
