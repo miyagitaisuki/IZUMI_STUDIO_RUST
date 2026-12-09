@@ -91,6 +91,32 @@ class RustDialogueEngine(unittest.TestCase):
         with self.assertRaises(ptc.PtcError):
             ptc._rust_dialogue({"title": "t", "filename": "1-02", "script": "x"}, "1-02")
 
+    def test_rust_engine_falls_back_to_izumi_bin_env(self) -> None:
+        out = self.dir / "lesson"
+        ptc.TTS_OUT_DIR = out
+        body = {"title": "hoi_thoai", "filename": "1-03", "script": "[1] こんにちは\n",
+                "options": {"srt": True, "format": "mp3"}}
+        with mock.patch.dict(os.environ, {"IZUMI_RUST_BIN": "   ", "IZUMI_BIN": self._fake(_FAKE_OK)}):
+            result = ptc._rust_dialogue(body, "1-03")
+        self.assertTrue(Path(result["files"]["audio"]).is_file())
+
+
+class TtsEngineResolution(unittest.TestCase):
+    def test_defaults_to_python_without_env(self) -> None:
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("IZUMI_TTS_ENGINE", None)
+            self.assertEqual(ptc._resolve_tts_engine(None), "python")
+
+    def test_env_rust_activates_and_cli_flag_overrides(self) -> None:
+        with mock.patch.dict(os.environ, {"IZUMI_TTS_ENGINE": "rust"}):
+            self.assertEqual(ptc._resolve_tts_engine(None), "rust")
+            self.assertEqual(ptc._resolve_tts_engine("python"), "python")
+
+    def test_invalid_env_value_fails_closed(self) -> None:
+        with mock.patch.dict(os.environ, {"IZUMI_TTS_ENGINE": "unknown"}):
+            with self.assertRaises(ptc.PtcError):
+                ptc._resolve_tts_engine(None)
+
 
 if __name__ == "__main__":
     unittest.main()
