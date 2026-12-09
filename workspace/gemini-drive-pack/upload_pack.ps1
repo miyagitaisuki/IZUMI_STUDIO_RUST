@@ -1,7 +1,5 @@
 ﻿# Tải bổ sung (hoặc cập nhật với -Update) các file lên Drive, có nghỉ để tránh giới hạn tốc độ.
-# -Check: chỉ so gói trên máy với Drive (pack_check.py), không tải gì; exit 1 nếu lệch.
-param([switch]$Update, [switch]$Check)
-if ($Check) { python "$PSScriptRoot\pack_check.py"; exit $LASTEXITCODE }
+param([switch]$Update)
 # gdrive thường không nằm trong PATH: dùng bản của plugin Gemini (giống drive_handoff.py) nếu thiếu.
 if (-not (Get-Command gdrive -ErrorAction SilentlyContinue)) {
     $gdriveDir = Join-Path $HOME '.gemini\config\plugins\gdrive\skills\gdrive\scripts'

@@ -62,18 +62,11 @@ jobs:
       - name: Chặn sửa lén rubric/golden chung PR tính năng (Quality Engine)
         env:
           BASE: ${{ github.base_ref }}
-        run: python3 .github/scripts/check_rubric_guard.py --base "$BASE"
-
-      - uses: actions/setup-python@v5
-        if: needs.changes.outputs.sync_rules == 'true'
-        with:
-          python-version: "3.12"
+        run: bash .github/scripts/check_rubric_guard.sh --base "$BASE"
 
       - name: AGENTS.md phải khớp CLAUDE.md (chỉ khi chạm một trong hai)
         if: needs.changes.outputs.sync_rules == 'true'
-        env:
-          PYTHONUTF8: "1"
-        run: python tools/sync_agent_rules.py --check
+        run: bash .github/scripts/sync_agent_rules.sh --check
 
   core-guardrails:
     needs: changes
@@ -135,9 +128,7 @@ jobs:
           & .github/scripts/check_rust_guardrails.ps1 -IsPullRequest:$isPr -BaseRef $baseRef
 
       - name: "[5/8] Verify Rust workspace architecture layering (cargo metadata)"
-        shell: pwsh
-        run: |
-          python .github/scripts/check_rust_arch.py
+        run: cargo test -p izumi-cli --test arch_guard
 
       - name: "[6/8] Run workspace tests"
         run: cargo test --workspace --exclude opencut-media --exclude opencut-render --exclude opencut-cli

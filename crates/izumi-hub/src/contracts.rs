@@ -352,8 +352,8 @@ fn check_mcp_entries(reg: &Registry) -> Vec<Finding> {
 // CLI manifests (`izumi.commands.json`)
 // ---------------------------------------------------------------------------
 
-/// `izumi_bin.py` chuyển tiếp sang binary Rust: lệnh con và cờ phải có trong mã clap của
-/// `izumi-cli`. `base` là thư mục app (`apps/opencut`).
+/// Binary Rust `izumi`: lệnh con và cờ phải có trong mã clap của `izumi-cli`.
+/// `base` là thư mục app (`apps/opencut`).
 fn missing_in_rust_cli<'a>(base: &Path, words: Vec<&'a str>) -> Vec<&'a str> {
     let src = base.join("../../crates/izumi-cli/src");
     let text: String = fs::read_dir(src)
@@ -468,42 +468,37 @@ fn check_cli_manifests(reg: &Registry) -> Vec<Finding> {
             let cwd_rel = item.get("cwd").and_then(Value::as_str).unwrap_or(".");
             let cwd = base.join(cwd_rel);
 
+            let is_direct_izumi = argv.first().and_then(Value::as_str) == Some("izumi");
             let mut script: Option<PathBuf> = None;
             let mut after: Vec<&Value> = Vec::new();
-            for (i, tok) in argv.iter().enumerate() {
-                let Some(s) = tok.as_str() else { continue };
-                if s == "-m" {
-                    if let Some(mod_name) = argv.get(i + 1).and_then(Value::as_str) {
-                        let mod_path = cwd.join(mod_name.replace('.', "/"));
-                        script = Some(if mod_path.is_dir() {
-                            mod_path.join("__main__.py")
-                        } else {
-                            mod_path.with_extension("py")
-                        });
-                        after = argv.iter().skip(i + 2).collect();
+            if is_direct_izumi {
+                after = argv.iter().skip(1).collect();
+            } else {
+                for (i, tok) in argv.iter().enumerate() {
+                    let Some(s) = tok.as_str() else { continue };
+                    if s == "-m" {
+                        if let Some(mod_name) = argv.get(i + 1).and_then(Value::as_str) {
+                            let mod_path = cwd.join(mod_name.replace('.', "/"));
+                            script = Some(if mod_path.is_dir() {
+                                mod_path.join("__main__.py")
+                            } else {
+                                mod_path.with_extension("py")
+                            });
+                            after = argv.iter().skip(i + 2).collect();
+                            break;
+                        }
+                    }
+                    if s.ends_with(".py")
+                        || s.ends_with(".ts")
+                        || s.ends_with(".js")
+                        || s.ends_with(".mjs")
+                    {
+                        script = Some(cwd.join(s));
+                        after = argv.iter().skip(i + 1).collect();
                         break;
                     }
                 }
-                if s.ends_with(".py")
-                    || s.ends_with(".ts")
-                    || s.ends_with(".js")
-                    || s.ends_with(".mjs")
-                {
-                    script = Some(cwd.join(s));
-                    after = argv.iter().skip(i + 1).collect();
-                    break;
-                }
             }
-
-            let Some(script_path) = script.filter(|p| p.is_file()) else {
-                bad.push(format!("{name}: không thấy script"));
-                continue;
-            };
-            let script_text = fs::read_to_string(&script_path).unwrap_or_default();
-            let script_name = script_path
-                .file_name()
-                .map(|n| n.to_string_lossy().into_owned())
-                .unwrap_or_default();
 
             let mut words: Vec<&str> = Vec::new();
             for tok in &after {
@@ -520,22 +515,38 @@ fn check_cli_manifests(reg: &Registry) -> Vec<Finding> {
                 }
             }
 
-            let missing: Vec<&str> = if script_name == "izumi_bin.py" {
-                missing_in_rust_cli(base, words)
+            if is_direct_izumi {
+                let missing = missing_in_rust_cli(base, words);
+                if !missing.is_empty() {
+                    bad.push(format!("{name}: izumi không có {}", missing.join(", ")));
+                }
             } else {
-                words
-                    .into_iter()
-                    .filter(|w| {
-                        !script_text.contains(&format!("\"{w}\""))
-                            && !script_text.contains(&format!("'{w}'"))
-                    })
-                    .collect()
-            };
-            if !missing.is_empty() {
-                bad.push(format!(
-                    "{name}: {script_name} không có {}",
-                    missing.join(", ")
-                ));
+                let Some(script_path) = script.filter(|p| p.is_file()) else {
+                    bad.push(format!("{name}: không thấy script"));
+                    continue;
+                };
+                let script_text = fs::read_to_string(&script_path).unwrap_or_default();
+                let script_name = script_path
+                    .file_name()
+                    .map(|n| n.to_string_lossy().into_owned())
+                    .unwrap_or_default();
+                let missing: Vec<&str> = if script_name == "izumi_bin.py" {
+                    missing_in_rust_cli(base, words)
+                } else {
+                    words
+                        .into_iter()
+                        .filter(|w| {
+                            !script_text.contains(&format!("\"{w}\""))
+                                && !script_text.contains(&format!("'{w}'"))
+                        })
+                        .collect()
+                };
+                if !missing.is_empty() {
+                    bad.push(format!(
+                        "{name}: {script_name} không có {}",
+                        missing.join(", ")
+                    ));
+                }
             }
 
             let params: BTreeSet<&str> = item

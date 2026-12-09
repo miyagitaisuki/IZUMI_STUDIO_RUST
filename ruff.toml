@@ -4,7 +4,6 @@
 #   F7  misplaced return/yield/break/continue
 #   F82 undefined names (`F821`): the 14 NameErrors in `_lesson_jobs` after the monolith split were this
 target-version = "py310"
-exclude = ["crates/izumi-gate/tests/parity_coder"]
 
 [lint]
 select = ["E9", "F63", "F7", "F82"]

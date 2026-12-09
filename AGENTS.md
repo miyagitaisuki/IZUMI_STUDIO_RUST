@@ -15,7 +15,7 @@ Mọi agent làm việc trong repo này theo **cùng một bộ luật**, dù ch
 
 ## Quy tắc repo
 
-<!-- BEGIN:CLAUDE-RULES (sinh từ CLAUDE.md bằng tools/sync_agent_rules.py, không sửa tay) -->
+<!-- BEGIN:CLAUDE-RULES (sinh từ CLAUDE.md bằng .github/scripts/sync_agent_rules.sh, không sửa tay) -->
 
 **Repo này là gì:** `IZUMI_STUDIO_RUST` — lõi điều phối Izumi Studio viết lại bằng Rust (mục tiêu: một file `izumi.exe`, không cần Python runtime cho lõi). Đang chuyển dần từ `IMEJI_STUDIO`; dây chuyền sản xuất video hiện tại vẫn chạy được trong lúc chuyển.
 
@@ -58,7 +58,7 @@ Mọi agent làm việc trong repo này theo **cùng một bộ luật**, dù ch
     * Hằng số chép tay từ Python phải có test drift so với `crates/izumi-gate/tests/parity/python_constants.json`.
     * CI chạy `python tools/gen_gate_parity_golden.py --check` và đỏ nếu golden đã commit lệch gate Python.
     * **Schema chung:** `schemas/storyboard.schema.json` được xuất từ Pydantic bằng `python tools/gen_storyboard_schema.py` (không sửa tay; CI chạy `--check`). Đổi mô hình `Storyboard`/`StoryboardScene` thì sinh lại schema. Test `crates/izumi-gate/tests/schema_bridge.rs` buộc Rust không bao giờ lỏng hơn schema (thêm trường mới thì gõ kiểu cho nó trong `SceneSpec`/`StoryboardFile`, đừng nhét vào `extra`). Schema chỉ diễn đạt cấu trúc; luật liên trường vẫn do gate và parity giữ.
-14. **Mọi agent theo cùng một bộ luật (Claude, Antigravity, Codex...):** `AGENTS.md` (Antigravity/Codex tự đọc) chứa phần "Quy tắc repo" được **sinh từ file này**, kèm quy tắc Rust R1–R13 và quy trình làm việc chuẩn. Sửa `CLAUDE.md` xong phải chạy `python tools/sync_agent_rules.py` rồi commit cả `AGENTS.md`; CI chạy `--check` và đỏ nếu lệch. Luật mới áp dụng cho mọi agent thì ghi vào `CLAUDE.md` (nếu là quy tắc repo) hoặc phần Rust/quy trình của `AGENTS.md`, không chỉ nói miệng trong một cuộc trò chuyện.
+14. **Mọi agent theo cùng một bộ luật (Claude, Antigravity, Codex...):** `AGENTS.md` (Antigravity/Codex tự đọc) chứa phần "Quy tắc repo" được **sinh từ file này**, kèm quy tắc Rust R1–R13 và quy trình làm việc chuẩn. Sửa `CLAUDE.md` xong phải chạy `bash .github/scripts/sync_agent_rules.sh` rồi commit cả `AGENTS.md`; CI chạy `--check` và đỏ nếu lệch. Luật mới áp dụng cho mọi agent thì ghi vào `CLAUDE.md` (nếu là quy tắc repo) hoặc phần Rust/quy trình của `AGENTS.md`, không chỉ nói miệng trong một cuộc trò chuyện.
 15. **Báo cáo khi xong việc (mọi AI: Claude Code, Izumi/Antigravity, Nagi, Codex...).** Khi xong một việc, một PR hoặc
     hết phiên, báo cáo cho thầy theo mẫu ở `docs/LO-TRINH-RUST.md` mục 6: chặng/mục, đã xong, kiểm chứng (lệnh và kết
     quả thật), chưa xong/lệch, **bước tiếp theo** (1–3 việc cụ thể, đánh dấu ⚠️ việc cần thầy duyệt). Cập nhật bảng
@@ -107,5 +107,5 @@ R13. **Định dạng câu trả lời khi viết mã:** Thiết kế / Cargo.to
   (quy tắc repo 13: parity Rust ↔ Python).
 - **Đổi mô hình `Storyboard` bên Python thì sinh lại schema** (`python tools/gen_storyboard_schema.py`) và golden
   (`python tools/gen_gate_parity_golden.py`); CI kiểm `--check`.
-- **Sửa `CLAUDE.md` thì chạy `python tools/sync_agent_rules.py`** để cập nhật phần "Quy tắc repo" ở trên.
+- **Sửa `CLAUDE.md` thì chạy `bash .github/scripts/sync_agent_rules.sh`** để cập nhật phần "Quy tắc repo" ở trên.
 - Cần thứ chỉ máy người dùng có (GPU, AivisSpeech, ComfyUI, Drive) thì nói rõ cần gì, đừng giả lập kết quả.
