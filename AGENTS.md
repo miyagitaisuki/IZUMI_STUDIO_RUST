@@ -34,7 +34,7 @@ Mọi agent làm việc trong repo này theo **cùng một bộ luật**, dù ch
 4. **Thư mục còn đồng bộ từ repo cũ: không sửa ở đây** (`packages/line_cut/`). Sửa ở repo cũ
    (`D:\AI\LINE_OPEN\line_cut`) rồi chạy `python tools/import_repos.py`.
    **Đã chuyển hẳn, sửa trực tiếp ở đây:** `hub/` (P0), `apps/opencut/`, `services/imeji/` và `services/textts/`
-   (2026-11-25, `CUTOVER.md`). Repo cũ `D:\AI\OPENCUT`, `D:\AI\IMEJI`, `D:\AI\IMEJI_IZUMI`, `D:\AI\ttts\textts`
+   (2026-11-25, `docs/archive/CUTOVER-2026-11.md`). Repo cũ `D:\AI\OPENCUT`, `D:\AI\IMEJI`, `D:\AI\IMEJI_IZUMI`, `D:\AI\ttts\textts`
    đã đóng băng: không sửa ở đó.
 5. Mỗi thư mục đã nhập vẫn có `README.md`/`CLAUDE.md` riêng: khi làm việc trong thư mục nào thì đọc và
    theo quy tắc của thư mục đó.

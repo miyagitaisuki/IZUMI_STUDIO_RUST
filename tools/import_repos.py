@@ -35,7 +35,7 @@ BINARY = ["*.png", "*.webp", "*.jpg", "*.jpeg", "*.gif", "*.mp4", "*.webm", "*.m
 REPOS: dict[str, dict] = {
     "line_cut": {"src": AI / "LINE_OPEN/line_cut", "ref": "main", "prefix": "packages/line_cut"},
 }
-# Đã chuyển hẳn sang repo này ngày 2026-11-25 (CUTOVER.md), sửa trực tiếp, không nhập lại:
+# Đã chuyển hẳn sang repo này ngày 2026-11-25 (docs/archive/CUTOVER-2026-11.md), sửa trực tiếp, không nhập lại:
 #   textts   D:\AI\ttts\textts (main) đóng băng ở c456fe6 -> services/textts/
 #   opencut  D:\AI\OPENCUT (feat/architecture-audit) đóng băng ở f52981b1 -> apps/opencut/
 #   imeji    D:\AI\IMEJI (main) đóng băng ở eb8eb2f -> services/imeji/ (ảnh assets/ lọc khỏi lịch sử)

@@ -13,7 +13,7 @@ window: textts voice, scenes, mascot, music, QC and a gated YouTube upload.
 There is no GUI and no editor. The CLI (`opencut`) and the MCP server are the
 interfaces.
 
-The pipeline is described in [ROADMAP.md](ROADMAP.md). The current state and
+The active Rust migration roadmap is in [docs/LO-TRINH-RUST.md](../../docs/LO-TRINH-RUST.md) (archived OpenCut roadmap: [docs/archive/OPENCUT-ROADMAP.md](../../docs/archive/OPENCUT-ROADMAP.md)). The current state and
 the operating notes are in [lessons/HANDOFF_OpenCut_IMEJI.md](lessons/HANDOFF_OpenCut_IMEJI.md)
 (local, git-ignored).
 

@@ -1,6 +1,6 @@
 # Hướng dẫn cho phiên làm việc trong repo này
 
-1. **Đọc [README.md](README.md) trước khi làm bất kỳ việc gì.** Đọc cả mục "Lịch sử thay đổi" để biết trạng thái hiện tại. Sau đó đọc [ROADMAP.md](ROADMAP.md) nếu việc liên quan đến lộ trình.
+1. **Đọc [README.md](README.md) trước khi làm bất kỳ việc gì.** Đọc cả mục "Lịch sử thay đổi" để biết trạng thái hiện tại. Sau đó đọc [docs/LO-TRINH-RUST.md](../../docs/LO-TRINH-RUST.md) (lộ trình lịch sử cũ: [docs/archive/OPENCUT-ROADMAP.md](../../docs/archive/OPENCUT-ROADMAP.md)) nếu việc liên quan đến lộ trình.
 2. **Sau mỗi thay đổi, ghi vào "Lịch sử thay đổi" trong README.md**: ngày, nội dung, PR hoặc commit.
 3. Không commit, push, merge hay publish khi người dùng chưa yêu cầu rõ. Publish YouTube chỉ qua bước duyệt của người.
 4. `scripts/`: lõi chạy bằng thư viện chuẩn. **Không import thư viện ngoài ở đầu file**; thư viện nặng (PIL, numpy, librosa, faster_whisper...) import trong hàm và khai báo trong extras của `pyproject.toml`. CI kiểm (`tools/test_architecture.py`, xem `docs/ARCHITECTURE.md` ở gốc repo).
