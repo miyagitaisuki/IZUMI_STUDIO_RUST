@@ -14,6 +14,7 @@ pub mod quality_gate;
 pub mod runner;
 pub mod scene_cache;
 pub mod schema;
+pub mod telemetry;
 pub mod textts;
 pub mod thumbnail;
 pub mod tts;
