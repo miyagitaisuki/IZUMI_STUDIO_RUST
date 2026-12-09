@@ -158,6 +158,13 @@ pub enum NativeStep {
         title: String,
         is_short: bool,
     },
+    /// Dựng một shot Blender qua `blender::run_one_shot` (cache `scene_cache` + GPU lease).
+    BlenderShot {
+        lesson_dir: PathBuf,
+        spec_path: PathBuf,
+        repo_dir: PathBuf,
+        python_bin: String,
+    },
 }
 
 /// Bước `vislib_toml` (native): thay cho `gate coder` + `make_visuals` khi bài dùng `visuals.toml`.
@@ -674,6 +681,15 @@ pub fn build_lesson_plan(
             ],
             repo,
             true,
+        );
+        set_native(
+            &mut steps,
+            NativeStep::BlenderShot {
+                lesson_dir: lesson_dir.to_path_buf(),
+                spec_path,
+                repo_dir: repo.to_path_buf(),
+                python_bin: py.to_string(),
+            },
         );
     }
 
@@ -1441,6 +1457,50 @@ mod tests {
         assert_eq!(plan.steps.len() + 1, default_plan.steps.len());
         assert!(default_plan.steps.iter().any(|s| s.label == "dom audit"));
         assert!(default_plan.steps.iter().any(|s| s.label == "preview"));
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn blender_shots_attach_native_step() {
+        let tmp = std::env::temp_dir().join(format!("izumi_plan_bl_{}", std::process::id()));
+        let lesson = tmp.join("demo-bl");
+        let blender_dir = lesson.join("blender_shots");
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&blender_dir).expect("mkdir");
+        fs::write(
+            lesson.join("project.yaml"),
+            "title: Demo\ntarget_duration_s: 600\n",
+        )
+        .expect("yaml");
+        fs::write(lesson.join("make_visuals.py"), "# stub\n").expect("make");
+        let spec = blender_dir.join("intro_3d.json");
+        fs::write(&spec, r#"{"camera":"wide"}"#).expect("spec");
+
+        let env = PlanEnv {
+            repo_dir: tmp.join("apps").join("opencut"),
+            python_bin: "python".to_string(),
+            bun_bin: "bun".to_string(),
+            node_bin: "node".to_string(),
+        };
+        let plan = build_lesson_plan(&lesson, &env, &PlanOptions::default()).expect("plan");
+        let step = plan
+            .steps
+            .iter()
+            .find(|s| s.label == "blender intro_3d")
+            .expect("blender step");
+        assert!(step.needs_gpu);
+        assert!(matches!(
+            &step.native,
+            Some(NativeStep::BlenderShot {
+                lesson_dir,
+                spec_path,
+                repo_dir,
+                python_bin,
+            }) if lesson_dir == &lesson
+                && spec_path == &spec
+                && repo_dir == &env.repo_dir
+                && python_bin == "python"
+        ));
         let _ = fs::remove_dir_all(&tmp);
     }
 }

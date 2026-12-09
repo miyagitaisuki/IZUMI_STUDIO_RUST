@@ -248,6 +248,36 @@ pub async fn run_shots(
     result
 }
 
+/// Chạy một shot đơn lẻ qua cùng cơ chế cache (`scene_cache`) và GPU lease của [`run_shots`].
+pub async fn run_one_shot(
+    lesson_dir: &Path,
+    spec: &Path,
+    cfg: &BlenderShotsConfig,
+    db: &IzumiDb,
+) -> Result<ShotRecord, BlenderShotsError> {
+    let lesson_name = lesson_dir
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    let specs = [spec.to_path_buf()];
+    let mut lease: Option<GpuLeaseGuard> = None;
+    let result = run_batch(&lesson_name, &specs, cfg, db, &mut lease).await;
+    if let Some(guard) = lease.take() {
+        let _ = guard.release().await;
+    }
+    let mut outcome = result?;
+    let Some(record) = outcome.shots.pop() else {
+        return Err(BlenderShotsError::MissingOutput {
+            stem: spec
+                .file_stem()
+                .map(|s| s.to_string_lossy().into_owned())
+                .unwrap_or_else(|| "shot".to_string()),
+            path: spec.to_path_buf(),
+        });
+    };
+    Ok(record)
+}
+
 async fn run_batch(
     lesson_name: &str,
     specs: &[PathBuf],
@@ -399,4 +429,46 @@ async fn kill_tree(pid: Option<u32>, child: &mut Child) {
     let _ = pid;
     let _ = child.start_kill();
     let _ = child.wait().await;
+}
+
+#[cfg(test)]
+mod single_shot_tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn run_one_shot_hits_cache_without_spawning_python() {
+        let dir_name = format!("izumi_blender_one_shot_{}", std::process::id());
+        let root = std::env::temp_dir().join(dir_name);
+        let lesson = root.join("lessons").join("demo");
+        let blender_dir = lesson.join("blender_shots");
+        let _ = fs::remove_dir_all(&root);
+        assert!(fs::create_dir_all(&blender_dir).is_ok());
+
+        let spec = blender_dir.join("shot_a.json");
+        assert!(fs::write(&spec, r#"{"camera":"wide"}"#).is_ok());
+
+        let key = shot_key(&spec, &root).expect("shot_key");
+        let output = shot_output(&root, "demo", "shot_a");
+        if let Some(parent) = output.parent() {
+            assert!(fs::create_dir_all(parent).is_ok());
+        }
+        assert!(fs::write(&output, b"fake-mp4").is_ok());
+
+        let db = IzumiDb::open(&root.join("cache.db")).expect("open db");
+        let cache_key = format!("{CACHE_PREFIX}{key}");
+        db.put_scene_cache(&cache_key, "demo", &key, &output.display().to_string())
+            .expect("put cache");
+
+        let mut cfg = BlenderShotsConfig::new(&root, "http://127.0.0.1:1");
+        cfg.python_bin = "nonexistent-python-binary-for-test".to_string();
+
+        let rec = run_one_shot(&lesson, &spec, &cfg, &db)
+            .await
+            .expect("cached shot should succeed without spawning");
+        assert_eq!(rec.stem, "shot_a");
+        assert_eq!(rec.status, ShotStatus::Cached);
+        assert_eq!(rec.output, output);
+
+        let _ = fs::remove_dir_all(&root);
+    }
 }
