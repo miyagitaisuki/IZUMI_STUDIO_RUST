@@ -39,6 +39,7 @@ pub struct SceneCacheEntry {
     pub scene_hash: String,
     pub output_path: String,
     pub updated_at: String,
+    pub render_duration_ms: i64,
 }
 
 /// Khóa `scene_cache` của một clip cảnh: tiền tố `scene:` tách nó khỏi `imeji:`, `blender:`, `tts:`.
@@ -69,6 +70,7 @@ fn ensure_scene_cache_columns(conn: &Connection) -> Result<(), DbError> {
         ("size_bytes", "INTEGER NOT NULL DEFAULT 0"),
         ("aspect", "TEXT NOT NULL DEFAULT '16:9'"),
         ("last_used_at", "REAL NOT NULL DEFAULT 0"),
+        ("render_duration_ms", "INTEGER NOT NULL DEFAULT 0"),
     ];
     for (name, decl) in wanted {
         if !existing.iter().any(|c| c == name) {
@@ -324,24 +326,39 @@ impl IzumiDb {
         scene_hash: &str,
         output_path: &str,
     ) -> Result<(), DbError> {
+        self.put_scene_cache_timed(cache_key, lesson_code, scene_hash, output_path, 0)
+    }
+
+    /// Ghi mục `scene_cache` kèm thời gian dựng (`render_duration_ms`) để tính cache savings.
+    pub fn put_scene_cache_timed(
+        &self,
+        cache_key: &str,
+        lesson_code: &str,
+        scene_hash: &str,
+        output_path: &str,
+        render_duration_ms: i64,
+    ) -> Result<(), DbError> {
         if cache_key.trim().is_empty() {
             return Err(DbError::InvalidInput(
                 "cache_key must not be empty".to_string(),
             ));
         }
         let now = Utc::now().to_rfc3339();
+        let dur = render_duration_ms.max(0);
         self.write_tx(|tx| {
             tx.execute(
                 "INSERT INTO scene_cache (
-                     cache_key, lesson_code, scene_hash, output_path, updated_at
+                     cache_key, lesson_code, scene_hash, output_path, updated_at,
+                     render_duration_ms
                  )
-                 VALUES (?1, ?2, ?3, ?4, ?5)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6)
                  ON CONFLICT(cache_key) DO UPDATE SET
                    lesson_code = excluded.lesson_code,
                    scene_hash = excluded.scene_hash,
                    output_path = excluded.output_path,
-                   updated_at = excluded.updated_at",
-                params![cache_key, lesson_code, scene_hash, output_path, now],
+                   updated_at = excluded.updated_at,
+                   render_duration_ms = excluded.render_duration_ms",
+                params![cache_key, lesson_code, scene_hash, output_path, now, dur],
             )?;
             Ok(())
         })
@@ -350,7 +367,8 @@ impl IzumiDb {
     pub fn get_scene_cache(&self, cache_key: &str) -> Result<Option<SceneCacheEntry>, DbError> {
         let conn = self.lock_conn();
         let mut stmt = conn.prepare(
-            "SELECT cache_key, lesson_code, scene_hash, output_path, updated_at
+            "SELECT cache_key, lesson_code, scene_hash, output_path, updated_at,
+                    render_duration_ms
              FROM scene_cache WHERE cache_key = ?1",
         )?;
         let entry = stmt
@@ -361,6 +379,7 @@ impl IzumiDb {
                     scene_hash: row.get(2)?,
                     output_path: row.get(3)?,
                     updated_at: row.get(4)?,
+                    render_duration_ms: row.get(5)?,
                 })
             })
             .optional()?;
@@ -704,5 +723,30 @@ mod scene_clip_tests {
         drop(conn);
         drop(db);
         let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+#[cfg(test)]
+mod scene_cache_timing_tests {
+    use super::IzumiDb;
+
+    #[test]
+    fn put_scene_cache_timed_persists_render_duration_ms() {
+        let db = IzumiDb::open_in_memory().expect("open in-memory db");
+        db.put_scene_cache_timed("tts:abc", "bai1", "abc", "a.mp3", 12_345)
+            .expect("put timed");
+        let got = db
+            .get_scene_cache("tts:abc")
+            .expect("get timed")
+            .expect("entry present");
+        assert_eq!(got.render_duration_ms, 12_345);
+
+        db.put_scene_cache("tts:def", "bai1", "def", "b.mp3")
+            .expect("put default");
+        let got_def = db
+            .get_scene_cache("tts:def")
+            .expect("get default")
+            .expect("entry present");
+        assert_eq!(got_def.render_duration_ms, 0);
     }
 }

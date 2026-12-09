@@ -18,7 +18,7 @@
 
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use izumi_db::{DbError, IzumiDb};
 use serde_json::{json, Value};
@@ -147,7 +147,18 @@ pub async fn run_dialogue(
     let timeline = cfg.out_dir.join(format!("{}.timeline.json", cfg.name));
     let meta = cfg.out_dir.join(format!("{}{META_SUFFIX}", cfg.name));
 
-    if let Some(response) = cached_response(db, &cache_key, &audio, &srt, &timeline, &meta)? {
+    let key_prefix = &key[..key.len().min(12)];
+    if let Some((response, saved_ms)) =
+        cached_response(db, &cache_key, &audio, &srt, &timeline, &meta)?
+    {
+        tracing::info!(
+            target: "izumi_pipeline::cache",
+            layer = "tts",
+            %key_prefix,
+            hit = true,
+            saved_ms_est = saved_ms.max(0) as u64,
+            "tts cache hit"
+        );
         return Ok(TtsOutcome {
             status: TtsStatus::Cached,
             key,
@@ -161,13 +172,30 @@ pub async fn run_dialogue(
 
     let mut lease: Option<GpuLeaseGuard> =
         acquire_gpu_or_fallback(&cfg.hub_url, None, HOLDER, LEASE_TTL_SEC, 0).await?;
+    let render_started = Instant::now();
     let result = render(&client, &req, cfg, &audio, &srt, &timeline, &meta).await;
+    let render_ms = i64::try_from(render_started.elapsed().as_millis()).unwrap_or(i64::MAX);
     if let Some(guard) = lease.take() {
         let _ = guard.release().await;
     }
     let response = result?;
 
-    db.put_scene_cache(&cache_key, &cfg.name, &key, &audio.display().to_string())?;
+    db.put_scene_cache_timed(
+        &cache_key,
+        &cfg.name,
+        &key,
+        &audio.display().to_string(),
+        render_ms,
+    )?;
+    tracing::info!(
+        target: "izumi_pipeline::cache",
+        layer = "tts",
+        %key_prefix,
+        hit = false,
+        saved_ms_est = 0u64,
+        render_ms,
+        "tts cache miss"
+    );
     Ok(TtsOutcome {
         status: TtsStatus::Rendered,
         key,
@@ -187,7 +215,7 @@ fn cached_response(
     srt: &Path,
     timeline: &Path,
     meta: &Path,
-) -> Result<Option<Value>, TtsError> {
+) -> Result<Option<(Value, i64)>, TtsError> {
     if !(audio.is_file() && srt.is_file() && timeline.is_file() && meta.is_file()) {
         return Ok(None);
     }
@@ -199,7 +227,9 @@ fn cached_response(
     }
     // Meta hỏng thì coi như không có cache: tổng hợp lại thay vì trả dữ liệu thiếu.
     let text = fs::read_to_string(meta).map_err(|e| io_err(meta, e))?;
-    Ok(serde_json::from_str::<Value>(&text).ok())
+    Ok(serde_json::from_str::<Value>(&text)
+        .ok()
+        .map(|val| (val, entry.render_duration_ms)))
 }
 
 async fn render(

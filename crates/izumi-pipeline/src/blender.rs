@@ -17,7 +17,7 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use izumi_db::{DbError, IzumiDb};
 use serde_json::Value;
@@ -314,6 +314,15 @@ async fn run_batch(
         if output.is_file() {
             if let Some(entry) = db.get_scene_cache(&cache_key)? {
                 if entry.output_path == output.display().to_string() {
+                    let key_prefix = &key[..key.len().min(12)];
+                    tracing::info!(
+                        target: "izumi_pipeline::cache",
+                        layer = "blender",
+                        %key_prefix,
+                        hit = true,
+                        saved_ms_est = entry.render_duration_ms.max(0) as u64,
+                        "blender shot cache hit"
+                    );
                     outcome.shots.push(ShotRecord {
                         stem,
                         status: ShotStatus::Cached,
@@ -341,8 +350,26 @@ async fn run_batch(
             *lease = acquire_gpu_or_fallback(&cfg.hub_url, None, HOLDER, ttl, 0).await?;
         }
 
+        let render_started = Instant::now();
         render_one(spec, &stem, &output, cfg).await?;
-        db.put_scene_cache(&cache_key, lesson_name, &key, &output.display().to_string())?;
+        let render_ms = i64::try_from(render_started.elapsed().as_millis()).unwrap_or(i64::MAX);
+        db.put_scene_cache_timed(
+            &cache_key,
+            lesson_name,
+            &key,
+            &output.display().to_string(),
+            render_ms,
+        )?;
+        let key_prefix = &key[..key.len().min(12)];
+        tracing::info!(
+            target: "izumi_pipeline::cache",
+            layer = "blender",
+            %key_prefix,
+            hit = false,
+            saved_ms_est = 0u64,
+            render_ms,
+            "blender shot cache miss"
+        );
         outcome.shots.push(ShotRecord {
             stem,
             status: ShotStatus::Rendered,
