@@ -95,7 +95,7 @@ impl TtsStageConfig {
     }
 }
 
-fn env_url(var: &str, default: &str) -> String {
+pub(crate) fn env_url(var: &str, default: &str) -> String {
     std::env::var(var)
         .ok()
         .map(|s| s.trim().trim_end_matches('/').to_string())
@@ -358,7 +358,7 @@ pub fn word_candidates(text: &str) -> Vec<(String, String)> {
     out
 }
 
-fn resolve_abs(path: &Path) -> PathBuf {
+pub(crate) fn resolve_abs(path: &Path) -> PathBuf {
     fs::canonicalize(path)
         .or_else(|_| std::path::absolute(path))
         .unwrap_or_else(|_| path.to_path_buf())

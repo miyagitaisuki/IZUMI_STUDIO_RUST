@@ -174,6 +174,15 @@ pub enum NativeStep {
         title: String,
         level: String,
     },
+    /// Chạy bước `scenes` trong tiến trình Rust (`scenes_stage::run_scenes_stage`).
+    Scenes {
+        lesson_dir: PathBuf,
+        repo_dir: PathBuf,
+        node_bin: String,
+        name: String,
+        intro_clip: Option<PathBuf>,
+        outro_clip: Option<PathBuf>,
+    },
 }
 
 /// Bước `vislib_toml` (native): thay cho `gate coder` + `make_visuals` khi bài dùng `visuals.toml`.
@@ -808,6 +817,23 @@ pub fn build_lesson_plan(
     scenes_args.push("--stage".to_string());
     scenes_args.push("scenes".to_string());
     push_step(&mut steps, "scenes", py, scenes_args, repo, false);
+    let intro_file = file(if micro {
+        ".intro.mp4"
+    } else {
+        ".brand-intro.mp4"
+    });
+    set_native(
+        &mut steps,
+        NativeStep::Scenes {
+            lesson_dir: lesson_dir.to_path_buf(),
+            repo_dir: repo.to_path_buf(),
+            node_bin: node.to_string(),
+            // CLONE_REASON: NativeStep::Scenes sở hữu name
+            name: name.clone(),
+            intro_clip: Some(intro_file),
+            outro_clip: Some(file(".outro.mp4")),
+        },
+    );
 
     if opts.combined_audit_preview {
         // 10+11 (gộp). audit preview: dùng chung một Chromium cho DOM audit và preview.
