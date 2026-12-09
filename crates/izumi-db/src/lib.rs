@@ -6,6 +6,7 @@ use rusqlite::{params, Connection, OptionalExtension, Transaction, TransactionBe
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
+pub mod factory;
 pub mod quality;
 pub use quality::{QualityBaseline, QualityScoreInput, QualityScoreRecord};
 

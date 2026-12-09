@@ -16,6 +16,7 @@ pub mod runner;
 pub mod scene_cache;
 pub mod scenes_stage;
 pub mod schema;
+pub mod short;
 pub mod telemetry;
 pub mod textts;
 pub mod thumbnail;

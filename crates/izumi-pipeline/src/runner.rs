@@ -1021,27 +1021,31 @@ fn tts_env_overrides(
     envs
 }
 
-/// Bỏ qua đuôi Python `opencut_ptc.py --render` sau khi `opencut-render` native đã hoàn tất
-/// nếu bước không cần tạo Short (`--short`) và không bật ghi `factory_db`/`OPENCUT_FACTORY_TRACK`.
+fn arg_flag_value<'a>(args: &'a [String], flag: &str) -> Option<&'a str> {
+    let prefix = format!("{flag}=");
+    for (idx, arg) in args.iter().enumerate() {
+        if let Some(val) = arg.strip_prefix(&prefix) {
+            return Some(val);
+        }
+        if arg == flag {
+            return args
+                .get(idx + 1)
+                .map(String::as_str)
+                .filter(|v| !v.starts_with('-'));
+        }
+    }
+    None
+}
+
+/// Hoàn tất đuôi render native (`<name>.qc.json`, `<name>.qbank.json`, `--short` và
+/// `--factory-db`/`OPENCUT_FACTORY_TRACK=1`) để bỏ qua hẳn `opencut_ptc.py --render`.
 ///
-/// Nếu `<name>.tts.json` có mảng `questions` (bài QBank) kèm `audio` hợp lệ, hàm tự ghi
-/// `<name>.qbank.json` qua `qbank::write_qbank_manifest`, rồi ghi `<name>.qc.json` từ `state["qc"]`
-/// và trả `Ok(Some(qc_path))`. Ngược lại trả `Ok(None)` để `run_step` tiếp tục `opencut_ptc.py`.
+/// Trả `Ok(None)` chỉ khi `<name>.tts.json` không tồn tại/hỏng hoặc thiếu `qc` object.
 async fn try_complete_native_render_tail(
     step: &Step,
     output: &Path,
     factory_track_env: Option<&OsStr>,
 ) -> Result<Option<PathBuf>, RunnerError> {
-    if step
-        .args
-        .iter()
-        .any(|arg| arg == "--short" || arg == "--factory-db" || arg.starts_with("--factory-db="))
-    {
-        return Ok(None);
-    }
-    if factory_track_env.is_some_and(|v| v == OsStr::new("1")) {
-        return Ok(None);
-    }
     let Some(out_dir) = output.parent() else {
         return Ok(None);
     };
@@ -1061,12 +1065,15 @@ async fn try_complete_native_render_tail(
     let Some(obj) = state.as_object() else {
         return Ok(None);
     };
-    let Some(qc) = obj.get("qc").filter(|v| v.is_object()) else {
+    let Some(qc_orig) = obj.get("qc").filter(|v| v.is_object()) else {
         return Ok(None);
     };
-    match obj.get("questions") {
-        None | Some(serde_json::Value::Null) => {}
-        Some(serde_json::Value::Array(items)) if items.is_empty() => {}
+    // CLONE_REASON: giữ bản sao qc để chèn thêm `short` khi có `--short`
+    let mut qc = qc_orig.clone();
+
+    let qbank_input = match obj.get("questions") {
+        None | Some(serde_json::Value::Null) => None,
+        Some(serde_json::Value::Array(items)) if items.is_empty() => None,
         Some(serde_json::Value::Array(items)) => {
             let Some(audio_str) = obj
                 .get("audio")
@@ -1076,16 +1083,52 @@ async fn try_complete_native_render_tail(
             else {
                 return Ok(None);
             };
-            crate::qbank::write_qbank_manifest(out_dir, stem, items, Path::new(audio_str), qc)
-                .map_err(|err| RunnerError::Native {
-                    // CLONE_REASON: RunnerError::Native sở hữu nhãn bước
-                    label: step.label.clone(),
-                    message: err.to_string(),
-                })?;
+            Some((items, audio_str))
         }
         Some(_) => return Ok(None),
+    };
+
+    if step.args.iter().any(|arg| arg == "--short") {
+        let vis_raw = arg_flag_value(&step.args, "--visuals")
+            .filter(|v| *v != "auto" && !v.trim().is_empty())
+            .map(PathBuf::from)
+            .unwrap_or_else(|| out_dir.join(format!("{stem}.visuals.json")));
+        let vis_path = if vis_raw.is_relative() && !vis_raw.is_file() {
+            step.cwd.join(&vis_raw)
+        } else {
+            vis_raw
+        };
+        let proj_path = obj
+            .get("project")
+            .and_then(serde_json::Value::as_str)
+            .filter(|s| !s.trim().is_empty())
+            .map(PathBuf::from)
+            .unwrap_or_else(|| out_dir.join(format!("{stem}.project.json")));
+        let short_val = if vis_path.is_file() && proj_path.is_file() {
+            match crate::short::make_short(&step.cwd, &vis_path, &proj_path, None).await {
+                Ok(v) => v,
+                Err(err) => serde_json::json!({ "error": err.to_string() }),
+            }
+        } else {
+            serde_json::json!({
+                "error": "needs --visuals (scenes) to pick a grammar point"
+            })
+        };
+        if let Some(qc_map) = qc.as_object_mut() {
+            qc_map.insert("short".to_string(), short_val);
+        }
     }
-    let mut body = serde_json::to_string_pretty(qc).map_err(|err| RunnerError::Native {
+
+    if let Some((items, audio_str)) = qbank_input {
+        crate::qbank::write_qbank_manifest(out_dir, stem, items, Path::new(audio_str), &qc)
+            .map_err(|err| RunnerError::Native {
+                // CLONE_REASON: RunnerError::Native sở hữu nhãn bước
+                label: step.label.clone(),
+                message: err.to_string(),
+            })?;
+    }
+
+    let mut body = serde_json::to_string_pretty(&qc).map_err(|err| RunnerError::Native {
         // CLONE_REASON: RunnerError::Native sở hữu nhãn bước
         label: step.label.clone(),
         message: err.to_string(),
@@ -1099,6 +1142,45 @@ async fn try_complete_native_render_tail(
             label: step.label.clone(),
             source,
         })?;
+
+    let explicit_db = arg_flag_value(&step.args, "--factory-db")
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(PathBuf::from);
+    let track_enabled =
+        explicit_db.is_some() || factory_track_env.is_some_and(|v| v == OsStr::new("1"));
+    if track_enabled {
+        let db_path = explicit_db.unwrap_or_else(|| {
+            let root = step
+                .cwd
+                .parent()
+                .and_then(Path::parent)
+                .unwrap_or(&step.cwd);
+            crate::assets2b::project_db_path(root)
+        });
+        let title = arg_flag_value(&step.args, "--title")
+            .or_else(|| obj.get("title").and_then(serde_json::Value::as_str))
+            .unwrap_or(stem);
+        let level = arg_flag_value(&step.args, "--level").unwrap_or("N5");
+        let stem_own = stem.to_string();
+        let title_own = title.to_string();
+        let level_own = level.to_string();
+        let out_dir_own = out_dir.to_path_buf();
+        let output_own = output.to_path_buf();
+        let _ = tokio::task::spawn_blocking(move || {
+            crate::short::track_factory_render(
+                db_path,
+                &stem_own,
+                &title_own,
+                &level_own,
+                &out_dir_own,
+                &output_own,
+                &qc,
+            );
+        })
+        .await;
+    }
+
     Ok(Some(qc_path))
 }
 
@@ -1792,29 +1874,47 @@ mod tests {
         let clean_state = serde_json::json!({ "questions": [], "qc": { "ok": true } });
         fs::write(tmp.join("demo.tts.json"), clean_state.to_string()).expect("write clean");
 
-        // 3. --short, --factory-db (1-token and 2-token), or OPENCUT_FACTORY_TRACK=1 -> fallback
+        // 3. --short & --factory-db native (no fallback)
         let short_step = base_step(vec!["--short".to_string()]);
         let res = try_complete_native_render_tail(&short_step, &mp4, None)
             .await
             .expect("ok");
-        assert!(res.is_none());
+        assert_eq!(res, Some(tmp.join("demo.qc.json")));
+        let short_qc = fs::read_to_string(tmp.join("demo.qc.json")).expect("read short qc");
+        assert!(short_qc.contains("needs --visuals"));
+        let _ = fs::remove_file(tmp.join("demo.qc.json"));
 
-        let fdb_eq = base_step(vec!["--factory-db=/tmp/f.db".to_string()]);
+        let fdb_path = tmp.join("factory_eq.db");
+        let fdb_eq = base_step(vec![format!("--factory-db={}", fdb_path.display())]);
         let res = try_complete_native_render_tail(&fdb_eq, &mp4, None)
             .await
             .expect("ok");
-        assert!(res.is_none());
+        assert_eq!(res, Some(tmp.join("demo.qc.json")));
+        assert!(fdb_path.is_file());
+        let _ = fs::remove_file(tmp.join("demo.qc.json"));
 
-        let fdb_sep = base_step(vec!["--factory-db".to_string(), "/tmp/f.db".to_string()]);
+        let fdb_sep_path = tmp.join("factory_sep.db");
+        let fdb_sep = base_step(vec![
+            "--factory-db".to_string(),
+            fdb_sep_path.display().to_string(),
+        ]);
         let res = try_complete_native_render_tail(&fdb_sep, &mp4, None)
             .await
             .expect("ok");
-        assert!(res.is_none());
+        assert_eq!(res, Some(tmp.join("demo.qc.json")));
+        assert!(fdb_sep_path.is_file());
+        let _ = fs::remove_file(tmp.join("demo.qc.json"));
 
-        let res = try_complete_native_render_tail(&render_step, &mp4, Some(OsStr::new("1")))
+        let opencut_cwd = tmp.join("apps").join("opencut");
+        fs::create_dir_all(&opencut_cwd).expect("mkdir opencut");
+        let mut env_step = base_step(vec![]);
+        env_step.cwd = opencut_cwd;
+        let res = try_complete_native_render_tail(&env_step, &mp4, Some(OsStr::new("1")))
             .await
             .expect("ok");
-        assert!(res.is_none());
+        assert_eq!(res, Some(tmp.join("demo.qc.json")));
+        assert!(tmp.join("workspace").join("opencut.db").is_file());
+        let _ = fs::remove_file(tmp.join("demo.qc.json"));
 
         // 4. Non-empty QBank questions with missing/empty audio -> fallback
         let qbank_no_audio = serde_json::json!({
