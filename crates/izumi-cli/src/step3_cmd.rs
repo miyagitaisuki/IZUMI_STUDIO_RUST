@@ -5,8 +5,12 @@ use clap::{Args, Subcommand};
 use izumi_db::IzumiDb;
 use izumi_mcp::McpContext;
 use izumi_media::mix::{MixOptions, DEFAULT_DUCK_RATIO, DEFAULT_DUCK_THRESHOLD, DEFAULT_MUSIC_DB};
+use izumi_media::qc_report::{
+    build_qc_report, QcReportOptions, DEFAULT_CER_THRESHOLD, DEFAULT_WHISPER_TIMEOUT_MS,
+};
 use izumi_media::video_qc::{check_video, default_report_path, VideoSpec};
 use izumi_media::DEFAULT_TARGET_LUFS;
+use izumi_pipeline::lease_guard::acquire_gpu_or_fallback;
 
 #[derive(Debug, Subcommand)]
 pub enum DbCommands {
@@ -129,6 +133,38 @@ pub enum MediaCommands {
         json: Option<PathBuf>,
 
         #[arg(long, default_value_t = 3_600_000)]
+        timeout_ms: u64,
+    },
+    /// Tạo báo cáo QC tổng hợp (pron qua whisper_sidecar.py + DOM layout + circuit breaker)
+    QcReport {
+        project: PathBuf,
+
+        #[arg(long)]
+        words: Option<PathBuf>,
+
+        #[arg(long)]
+        dom_report: Option<PathBuf>,
+
+        /// Chạy `whisper_sidecar.py` để nghe lại audio thay vì đọc `.words.json` có sẵn
+        #[arg(long)]
+        transcribe: bool,
+
+        #[arg(long)]
+        model: Option<String>,
+
+        #[arg(long)]
+        compute_type: Option<String>,
+
+        #[arg(long)]
+        device: Option<String>,
+
+        #[arg(long, default_value_t = DEFAULT_CER_THRESHOLD)]
+        cer_threshold: f64,
+
+        #[arg(long)]
+        out: Option<PathBuf>,
+
+        #[arg(long, default_value_t = DEFAULT_WHISPER_TIMEOUT_MS)]
         timeout_ms: u64,
     },
 }
@@ -334,6 +370,67 @@ pub async fn run_media_command(cmd: MediaCommands) -> ExitCode {
                         println!("  {} {name}", if *ok { "ok  " } else { "FAIL" });
                     }
                     println!("{} {}", report.status, report_path.display());
+                    ExitCode::from(u8::from(!report.passed()))
+                }
+                Err(err) => {
+                    eprintln!("error: {err}");
+                    ExitCode::from(2)
+                }
+            }
+        }
+        MediaCommands::QcReport {
+            project,
+            words,
+            dom_report,
+            transcribe,
+            model,
+            compute_type,
+            device,
+            cer_threshold,
+            out,
+            timeout_ms,
+        } => {
+            let mut opts = QcReportOptions::new(project);
+            opts.words_path = words;
+            opts.dom_report = dom_report;
+            opts.transcribe = transcribe;
+            opts.cer_threshold = cer_threshold;
+            opts.timeout_ms = timeout_ms;
+            if let Some(m) = model {
+                opts.model = m;
+            }
+            if let Some(c) = compute_type {
+                opts.compute_type = c;
+            }
+            if let Some(d) = device {
+                opts.device = d;
+            }
+            let _lease = if opts.transcribe && !opts.device.trim().eq_ignore_ascii_case("cpu") {
+                let hub_url = std::env::var("IZUMI_HUB_URL")
+                    .unwrap_or_else(|_| "http://127.0.0.1:8787".to_string());
+                let ttl_sec = (opts.timeout_ms / 1000).clamp(10, 3600);
+                match acquire_gpu_or_fallback(&hub_url, None, "izumi_qc_report", ttl_sec, 0).await {
+                    Ok(guard) => guard,
+                    Err(err) => {
+                        eprintln!("error: failed to acquire GPU lease for qc-report: {err}");
+                        return ExitCode::from(2);
+                    }
+                }
+            } else {
+                None
+            };
+            match build_qc_report(&opts, out.as_deref()).await {
+                Ok(report) => {
+                    println!(
+                        "{} (issues={}, unchecked={}, circuit={})",
+                        report.status.as_str(),
+                        report.issues.len(),
+                        report.unchecked.len(),
+                        report.circuit
+                    );
+                    if let Some(dest) = &out {
+                        println!("{}", dest.display());
+                    }
                     ExitCode::from(u8::from(!report.passed()))
                 }
                 Err(err) => {

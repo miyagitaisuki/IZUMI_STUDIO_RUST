@@ -262,10 +262,10 @@ def log_override(video, reason, report):
 
 
 def gate_qc(path):
-    """Refuses a real upload unless the lesson's QC report (`lesson_qc.py report --out`) says PASSED.
+    """Refuses a real upload unless the lesson's QC report (`izumi media qc-report --out`) says PASSED.
     A dry run needs no report: it uploads nothing."""
     if not path:
-        sys.exit("refusing to upload: no --qc-report. Make one: python scripts/lesson_qc.py report <project.json> --out <file>")
+        sys.exit("refusing to upload: no --qc-report. Make one: izumi media qc-report <project.json> --out <file>")
     try:
         report = json.load(open(path, encoding="utf-8"))
     except (OSError, ValueError) as error:
@@ -507,7 +507,7 @@ def main():
     a.add_argument("--update-video", metavar="VIDEO_ID",
                    help="Update description (and optional --title) of an existing YouTube video instead of uploading")
     a.add_argument("--dry-run", action="store_true")
-    a.add_argument("--qc-report", help="lesson_qc.py report JSON; a real upload needs status PASSED")
+    a.add_argument("--qc-report", help="izumi media qc-report JSON; a real upload needs status PASSED")
     a.add_argument("--qc-override", metavar="REASON",
                    help="upload without a PASSED QC report, for a reviewed false alarm: REASON is written to the override log")
     a.add_argument("--publish-at", help="ISO 8601 time (with offset) to publish at; YouTube keeps the video private until then")
