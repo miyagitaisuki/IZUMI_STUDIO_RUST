@@ -602,6 +602,7 @@ scenes = [
             ["ばかりに", "ことはない", "に比{くら}べて", "もんか", "というものだ"],
         ),
         115, 122,
+        overlay=OVERLAY.CINEMA_LETTERBOX,
         sfx=[{"kind": "pop"}],
         hide_sprite=True,
     ),

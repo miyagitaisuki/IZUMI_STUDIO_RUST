@@ -71,6 +71,5 @@ L.save(scenes, check=True, strict=True)
 
 ## 4. Assets từ IMEJI v2 (`build/imeji_assets.json`)
 - Không cần tự tạo lại đường dẫn — dùng trực tiếp `remotion_src` dưới đây trong `image_scene(...)` hoặc `background`:
-- **BGM:** `D:\AI\izumi-studio\services\imeji\assets\audio\aud_1a214fff7ce66b8f9b5.ogg` (tự động nạp khi mix audio)
-- **Image `s07_case2_sample_image`[0] (試作品{しさくひん}二冊{にさつ}が到着{とうちゃく}):** `src="imeji-images/img_1a215882833ce46594d.png"`
-- **SFX `s01_hook_no_deadline` (`s01_hook_no_deadline_sfx_0`):** `D:\AI\izumi-studio\services\imeji\assets\audio\aud_1a2150209706ecb09b0.ogg`
+- **Image `s07_case2_sample_image`[0] (試作品{しさくひん}二冊{にさつ}が到着{とうちゃく}):** `src="imeji-images/img_1a24a9b8ad56ddef076.png"`
+- **SFX `s01_hook_no_deadline` (`s01_hook_no_deadline_sfx_0`):** `D:\AI\izumi-studio-rust\services\imeji\assets\audio\aud_1a2150209706ecb09b0.ogg`

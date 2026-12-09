@@ -74,6 +74,7 @@ Không để mặc định: chọn theo **cảm xúc và việc dạy** của c�
 ### 8.1 Overlay (20); trong ngoặc là số lần đã dùng trên 664 cảnh cũ
 - `dust_particles` (19): bụi sáng nhẹ; giảng bảng phấn, hồi tưởng
 - `progress_pill` (80): nhãn tiến độ; danh sách thẻ / bài luyện nhiều mục
+- `cinema_letterbox` (0): viền điện ảnh; mở bài bằng tình huống, đoạn kịch tính
 - `white_flash` (7): chớp trắng; chuyển chặng, đổi thời điểm
 - `god_ray` (3): tia sáng; khoảnh khắc vỡ lẽ, lộ câu đinh
 - `luminous_ribbon` (3): dải sáng; tổng kết, chuyển sang phần mới
