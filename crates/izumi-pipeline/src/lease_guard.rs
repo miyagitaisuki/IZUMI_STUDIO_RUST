@@ -1,4 +1,5 @@
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::Instant;
 
 use thiserror::Error;
 
@@ -18,15 +19,32 @@ pub enum LeaseError {
 pub struct GpuLeaseGuard {
     hub_url: String,
     lease_id: String,
+    holder: String,
+    wait_ms: u64,
+    acquired_at: Instant,
     released: AtomicBool,
+    queue_logged: AtomicBool,
 }
 
 impl GpuLeaseGuard {
     pub fn new(hub_url: impl Into<String>, lease_id: impl Into<String>) -> Self {
+        Self::with_metrics(hub_url, lease_id, "unknown", 0)
+    }
+
+    pub(crate) fn with_metrics(
+        hub_url: impl Into<String>,
+        lease_id: impl Into<String>,
+        holder: impl Into<String>,
+        wait_ms: u64,
+    ) -> Self {
         Self {
             hub_url: hub_url.into(),
             lease_id: lease_id.into(),
+            holder: holder.into(),
+            wait_ms,
+            acquired_at: Instant::now(),
             released: AtomicBool::new(false),
+            queue_logged: AtomicBool::new(false),
         }
     }
 
@@ -34,8 +52,26 @@ impl GpuLeaseGuard {
         &self.lease_id
     }
 
+    fn log_queue_once(&self) {
+        if self.queue_logged.swap(true, Ordering::SeqCst) {
+            return;
+        }
+        let exec_ms = u64::try_from(self.acquired_at.elapsed().as_millis()).unwrap_or(u64::MAX);
+        tracing::info!(
+            target: "izumi_pipeline::queue",
+            resource = "gpu",
+            holder = %self.holder,
+            lease_id = %self.lease_id,
+            wait_ms = self.wait_ms,
+            exec_ms,
+            fallback_used = false,
+            "gpu lease released"
+        );
+    }
+
     /// Explicitly release the GPU lease asynchronously (idempotent).
     pub async fn release(self) -> Result<(), ClientError> {
+        self.log_queue_once();
         if self.released.swap(true, Ordering::SeqCst) {
             return Ok(());
         }
@@ -46,6 +82,7 @@ impl GpuLeaseGuard {
 
 impl Drop for GpuLeaseGuard {
     fn drop(&mut self) {
+        self.log_queue_once();
         if self.released.swap(true, Ordering::SeqCst) {
             return;
         }
@@ -76,10 +113,21 @@ pub async fn acquire_gpu_or_fallback(
     min_vram_mb: u64,
 ) -> Result<Option<GpuLeaseGuard>, LeaseError> {
     let client = HubLeaseClient::new(hub_url);
-    match client.acquire(holder, ttl_sec, min_vram_mb).await {
-        Ok(lease_id) => Ok(Some(GpuLeaseGuard::new(hub_url, lease_id))),
+    let started = Instant::now();
+    let res = client.acquire(holder, ttl_sec, min_vram_mb).await;
+    let wait_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+    match res {
+        Ok(lease_id) => Ok(Some(GpuLeaseGuard::with_metrics(
+            hub_url, lease_id, holder, wait_ms,
+        ))),
         Err(ClientError::Http { endpoint, source }) => {
             tracing::warn!(
+                target: "izumi_pipeline::queue",
+                resource = "gpu",
+                %holder,
+                wait_ms,
+                exec_ms = 0u64,
+                fallback_used = true,
                 %endpoint,
                 %source,
                 "izumi-hub unreachable; continuing in fallback mode without GPU lease"
@@ -90,7 +138,18 @@ pub async fn acquire_gpu_or_fallback(
             endpoint,
             status: 409,
             body,
-        }) => Err(LeaseError::Busy { endpoint, body }),
+        }) => {
+            tracing::warn!(
+                target: "izumi_pipeline::queue",
+                resource = "gpu",
+                %holder,
+                wait_ms,
+                status = "busy",
+                %endpoint,
+                "gpu lease busy at hub"
+            );
+            Err(LeaseError::Busy { endpoint, body })
+        }
         Err(other) => Err(LeaseError::Client(other)),
     }
 }

@@ -2,6 +2,7 @@
 
 pub mod events;
 pub mod report;
+pub mod resources;
 
 use std::fs::{self, OpenOptions};
 use std::io::{BufWriter, Write};
@@ -18,6 +19,7 @@ pub use report::{
     load_events, resolve_latest_job_dir, write_job_summary_files, CostReport, JobDiagBundle,
     PerfReport, RetriesReport, TimelineReport,
 };
+pub use resources::ResourceSampler;
 
 const CHANNEL_CAPACITY: usize = 512;
 const MAX_FIELD_CHARS: usize = 4_000;
@@ -116,11 +118,41 @@ impl TelemetrySink {
         }
     }
 
+    /// Tạo bản sao nhẹ (`Send`) để luồng nền (như [`ResourceSampler`]) phát sự kiện song song.
+    pub fn emitter(&self) -> TelemetryEmitter {
+        TelemetryEmitter {
+            // CLONE_REASON: TelemetryEmitter chuyển sang luồng nền nên cần sở hữu job_id
+            job_id: self.job_id.clone(),
+            // CLONE_REASON: mpsc::SyncSender cho phép nhân bản kênh gửi sang luồng lấy mẫu
+            tx: self.tx.clone(),
+        }
+    }
+
     /// Chờ luồng nền ghi sạch bộ đệm xuống đĩa (tối đa 5 giây để tránh treo nếu đĩa bận).
     pub fn flush(&self) {
         let (ack_tx, ack_rx) = mpsc::sync_channel::<()>(1);
         if self.tx.send(SinkMessage::Flush(ack_tx)).is_ok() {
             let _ = ack_rx.recv_timeout(Duration::from_secs(5));
+        }
+    }
+}
+
+/// Tay cầm gửi sự kiện nhẹ (`Send`) dùng chung kênh với [`TelemetrySink`].
+pub struct TelemetryEmitter {
+    job_id: String,
+    tx: SyncSender<SinkMessage>,
+}
+
+impl TelemetryEmitter {
+    /// Trả về `job_id` của phiên ghi hiện tại.
+    pub fn job_id(&self) -> &str {
+        &self.job_id
+    }
+
+    /// Đẩy một sự kiện vào hàng đợi ghi (không chặn nếu kênh tạm đầy).
+    pub fn emit(&self, event: &TelemetryEvent) {
+        if let Some(line) = redacted_line(event) {
+            let _ = self.tx.try_send(SinkMessage::Line(line));
         }
     }
 }

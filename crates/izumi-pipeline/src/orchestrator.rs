@@ -1,6 +1,6 @@
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use izumi_db::IzumiDb;
 use serde::{Deserialize, Serialize};
@@ -16,7 +16,8 @@ use crate::preview_stamp::{InputDigest, STAMP_PATH};
 use crate::runner::{run_step_with_telemetry, RunnerError, StepRunResult};
 use crate::schema::{SceneBundle, SchemaError};
 use crate::telemetry::{
-    now_epoch_ms, phase_for_step, write_job_summary_files, TelemetryEvent, TelemetrySink,
+    now_epoch_ms, phase_for_step, write_job_summary_files, ResourceSampler, TelemetryEvent,
+    TelemetrySink,
 };
 
 #[derive(Debug, Error)]
@@ -288,6 +289,9 @@ async fn run_plan_inner(
             None
         }
     };
+    let mut sampler = sink
+        .as_ref()
+        .map(|s| ResourceSampler::start(s.emitter(), Duration::from_secs(5), "job_start"));
     let job_started = Instant::now();
     if let Some(s) = &sink {
         s.emit_blocking(&TelemetryEvent::JobTimeline {
@@ -302,7 +306,13 @@ async fn run_plan_inner(
         });
     }
 
-    let finalize_telemetry = |sink: &Option<TelemetrySink>, status: &str, phase: &str| {
+    let finalize_telemetry = |sink: &Option<TelemetrySink>,
+                              sampler: &mut Option<ResourceSampler>,
+                              status: &str,
+                              phase: &str| {
+        if let Some(rs) = sampler.take() {
+            rs.stop();
+        }
         if let Some(s) = sink {
             let elapsed_ms = u64::try_from(job_started.elapsed().as_millis()).unwrap_or(u64::MAX);
             s.emit_blocking(&TelemetryEvent::JobTimeline {
@@ -325,12 +335,15 @@ async fn run_plan_inner(
 
     for raw_step in steps {
         let step = filter_existing_mix_args(raw_step);
+        if let Some(ref rs) = sampler {
+            rs.set_stage(&step.label);
+        }
         let step_started = Instant::now();
         let start_ts_ms = now_epoch_ms();
         let phase = phase_for_step(&step.label);
         if let (Some(database), Some(jid)) = (db, job_id.as_deref()) {
             if let Err(err) = database.record_step_start(jid, &step.label) {
-                finalize_telemetry(&sink, "failed", "failed");
+                finalize_telemetry(&sink, &mut sampler, "failed", "failed");
                 return Err(PipelineError::Db(err));
             }
         }
@@ -364,7 +377,7 @@ async fn run_plan_inner(
                             exit_code: None,
                         });
                     }
-                    finalize_telemetry(&sink, "failed", "failed");
+                    finalize_telemetry(&sink, &mut sampler, "failed", "failed");
                     if let (Some(database), Some(jid)) = (db, job_id.as_deref()) {
                         let _ = database.record_step_finish(
                             jid,
@@ -417,7 +430,7 @@ async fn run_plan_inner(
                         ok_res.duration_ms,
                         Some(&log_str),
                     ) {
-                        finalize_telemetry(&sink, "failed", "failed");
+                        finalize_telemetry(&sink, &mut sampler, "failed", "failed");
                         return Err(PipelineError::Db(err));
                     }
                 }
@@ -458,7 +471,7 @@ async fn run_plan_inner(
                         exit_code: code,
                     });
                 }
-                finalize_telemetry(&sink, status, "failed");
+                finalize_telemetry(&sink, &mut sampler, status, "failed");
                 if let (Some(database), Some(jid)) = (db, job_id.as_deref()) {
                     let _ = database.record_step_finish(
                         jid,
@@ -475,7 +488,7 @@ async fn run_plan_inner(
         }
     }
 
-    finalize_telemetry(&sink, "done", "completed");
+    finalize_telemetry(&sink, &mut sampler, "done", "completed");
     if let (Some(database), Some(jid)) = (db, job_id.as_deref()) {
         database.update_job_status(jid, "done", None)?;
     }

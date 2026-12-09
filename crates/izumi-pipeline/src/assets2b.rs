@@ -697,10 +697,12 @@ async fn image_asset(
     req.tags = tags.map(str::to_owned).to_vec();
     req.wait_timeout_sec = IMAGE_WAIT_SEC.min(MAX_WAIT_SEC);
 
+    let gen_started = Instant::now();
     let res = client.generate_image(&req).await?;
     let asset_id = resolve_job(client, cfg, &res, req.wait_timeout_sec).await?;
+    let gen_ms = i64::try_from(gen_started.elapsed().as_millis()).unwrap_or(i64::MAX);
     let info = asset_info(client, cfg, AssetKind::Image, &asset_id).await?;
-    store_if_present(db, &key, lesson_id, &asset_id, &info.disk_path)?;
+    store_if_present(db, &key, lesson_id, &asset_id, &info.disk_path, gen_ms)?;
     Ok(Asset {
         asset_id,
         disk_path: info.disk_path,
@@ -740,10 +742,12 @@ async fn sfx_asset(
     req.tags = vec![lesson_id.to_owned(), sid.to_owned(), "sfx".to_owned()];
     req.wait_timeout_sec = SFX_WAIT_SEC.min(MAX_WAIT_SEC);
 
+    let gen_started = Instant::now();
     let res = client.generate_sfx(&req).await?;
     let asset_id = resolve_job(client, cfg, &res, req.wait_timeout_sec).await?;
+    let gen_ms = i64::try_from(gen_started.elapsed().as_millis()).unwrap_or(i64::MAX);
     let info = asset_info(client, cfg, AssetKind::Audio, &asset_id).await?;
-    store_if_present(db, &key, lesson_id, &asset_id, &info.disk_path)?;
+    store_if_present(db, &key, lesson_id, &asset_id, &info.disk_path, gen_ms)?;
     Ok(Asset {
         asset_id,
         disk_path: info.disk_path,
@@ -773,6 +777,15 @@ fn cached_asset(
     if !path.is_file() {
         return Ok(None);
     }
+    let key_prefix = &key[..key.len().min(18)];
+    tracing::info!(
+        target: "izumi_pipeline::cache",
+        layer = "imeji",
+        %key_prefix,
+        hit = true,
+        saved_ms_est = entry.render_duration_ms.max(0) as u64,
+        "imeji cache hit"
+    );
     let remotion_src = path
         .strip_prefix(&cfg.assets_dir)
         .map(|rel| remotion_from_relpath(&rel.to_string_lossy().replace('\\', "/")))
@@ -794,11 +807,22 @@ fn store_if_present(
     lesson_id: &str,
     asset_id: &str,
     disk_path: &str,
+    render_duration_ms: i64,
 ) -> Result<(), Assets2bError> {
     if disk_path.is_empty() || !Path::new(disk_path).is_file() {
         return Ok(());
     }
-    db.put_scene_cache(key, lesson_id, asset_id, disk_path)?;
+    db.put_scene_cache_timed(key, lesson_id, asset_id, disk_path, render_duration_ms)?;
+    let key_prefix = &key[..key.len().min(18)];
+    tracing::info!(
+        target: "izumi_pipeline::cache",
+        layer = "imeji",
+        %key_prefix,
+        hit = false,
+        saved_ms_est = 0u64,
+        render_duration_ms,
+        "imeji cache miss"
+    );
     Ok(())
 }
 
