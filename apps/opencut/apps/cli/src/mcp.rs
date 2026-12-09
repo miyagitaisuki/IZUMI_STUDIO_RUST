@@ -4,6 +4,7 @@
 //! Decoding is blocking work, so every tool runs it on Tokio's blocking
 //! pool and the server keeps answering while a long seek runs.
 
+use std::ffi::OsString;
 use std::path::PathBuf;
 
 use base64::Engine;
@@ -78,9 +79,11 @@ struct QcParams {
     project: PathBuf,
     /// Whisper's words file (`lesson.ts words` writes it). Without it the pronunciation check is skipped and reported as unchecked.
     words: Option<PathBuf>,
-    /// Folder of scene stills (`lesson.ts preview`). Without it the layout check is skipped and reported as unchecked.
+    /// Path to DOM `layout_report.json` (`lesson.ts check --audit-mode` or `audit-preview`).
+    dom_report: Option<PathBuf>,
+    /// Legacy stills folder (`lesson.ts preview`); used as fallback to locate `layout_report.json` when `dom_report` is omitted.
     stills: Option<PathBuf>,
-    /// Teach textts the readings of the engine's suspect lines (they apply only after the voice is made again).
+    /// Deprecated (ignored by native `izumi media qc-report`; kept for MCP schema compatibility).
     fix_readings: Option<bool>,
 }
 
@@ -230,7 +233,7 @@ impl OpenCut {
     }
 
     #[tool(
-        description = "Quality check of a lesson project.json before rendering: the voice against the furigana (AivisSpeech), Whisper's transcript against the text (pronunciation, needs words), and text outside the safe area (layout, needs stills). Returns ok, each check's counts, and an issue list: line numbers, the text, what was heard or read, and the fix to make. Fix the furigana or wording in project.json, run it again, and render only when ok is true. unchecked lists checks that could not run; they are not passes.",
+        description = "Quality check of a lesson project.json before rendering via native `izumi media qc-report`: Whisper's transcript against the text (pronunciation, needs words) and DOM layout audit (needs dom_report or a stills folder with layout_report.json). Returns ok, each check's counts, circuit-breaker state, and an issue list. Fix the furigana or wording in project.json, run it again, and render only when ok is true. unchecked lists checks that could not run; they are not passes.",
         annotations(read_only_hint = true)
     )]
     async fn qc_project(
@@ -373,38 +376,82 @@ impl OpenCut {
     }
 }
 
-/// A result as structured JSON content.
-/// Runs `scripts/lesson_qc.py report`. Exit 1 means issues were found, which is an answer, not a failure:
-/// the JSON on stdout is returned either way.
-fn run_qc(params: QcParams) -> Result<serde_json::Value, Failure> {
-    let repo = std::env::var_os("OPENCUT_REPO")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| {
-            PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-                .join("..")
-                .join("..")
-        });
-    let python = std::env::var("OPENCUT_PYTHON").unwrap_or_else(|_| "python".into());
-    let mut command = std::process::Command::new(&python);
-    command
-        .arg(repo.join("scripts").join("lesson_qc.py"))
-        .arg("report")
-        .arg(&params.project);
+fn resolve_izumi_bin(env_bin: Option<OsString>) -> OsString {
+    env_bin
+        .filter(|value| value.to_str().is_none_or(|s| !s.trim().is_empty()))
+        .unwrap_or_else(|| OsString::from("izumi"))
+}
+
+fn resolve_dom_report(params: &QcParams) -> Option<PathBuf> {
+    if let Some(dom) = &params.dom_report {
+        return Some(dom.to_path_buf());
+    }
+    let stills = params.stills.as_ref()?;
+    if stills.is_file()
+        && stills
+            .extension()
+            .is_some_and(|ext| ext.eq_ignore_ascii_case("json"))
+    {
+        return Some(stills.to_path_buf());
+    }
+    let in_dir = stills.join("layout_report.json");
+    if in_dir.is_file() {
+        return Some(in_dir);
+    }
+    let beside = stills
+        .parent()
+        .map(|parent| parent.join("layout_report.json"))?;
+    if beside.is_file() {
+        return Some(beside);
+    }
+    None
+}
+
+fn build_qc_args(params: &QcParams) -> Vec<OsString> {
+    let mut args = vec![
+        OsString::from("media"),
+        OsString::from("qc-report"),
+        params.project.as_os_str().to_os_string(),
+        OsString::from("--json"),
+    ];
     if let Some(words) = &params.words {
-        command.arg("--words").arg(words);
+        args.push(OsString::from("--words"));
+        args.push(words.as_os_str().to_os_string());
     }
-    if let Some(stills) = &params.stills {
-        command.arg("--stills").arg(stills);
+    if let Some(dom_report) = resolve_dom_report(params) {
+        args.push(OsString::from("--dom-report"));
+        args.push(dom_report.into_os_string());
     }
-    if params.fix_readings.unwrap_or(false) {
-        command.arg("--fix");
-    }
-    let output = command
+    args
+}
+
+/// Runs `izumi media qc-report <project> --json`. Exit 1 means issues or unchecked items
+/// were found, which is an answer, not a failure: the JSON on stdout is returned either way.
+fn run_qc(params: QcParams) -> Result<serde_json::Value, Failure> {
+    // Deprecated legacy flag; retained in QcParams for MCP schema compatibility.
+    let _ = params.fix_readings;
+    let izumi = resolve_izumi_bin(std::env::var_os("IZUMI_BIN"));
+    let args = build_qc_args(&params);
+    let output = std::process::Command::new(&izumi)
+        .args(&args)
         .output()
-        .map_err(|error| failure(format!("cannot run {python}: {error} (set OPENCUT_PYTHON)")))?;
+        .map_err(|error| {
+            failure(format!(
+                "cannot run {}: {error} (set IZUMI_BIN)",
+                izumi.to_string_lossy()
+            ))
+        })?;
+    if !matches!(output.status.code(), Some(0 | 1)) {
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        return Err(failure(format!(
+            "izumi media qc-report failed ({}): {}",
+            output.status,
+            stderr.trim()
+        )));
+    }
     serde_json::from_slice(&output.stdout).map_err(|_| {
         failure(format!(
-            "lesson_qc printed no report: {}",
+            "izumi media qc-report printed no JSON report: {}",
             String::from_utf8_lossy(&output.stderr).trim()
         ))
     })
@@ -564,4 +611,93 @@ fn job_summary(job: &serde_json::Value) -> serde_json::Value {
         "qc_status": job["outputs"]["qc_status"],
         "warnings": job["outputs"]["warnings"],
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn resolve_izumi_bin_prefers_non_empty_env() {
+        assert_eq!(resolve_izumi_bin(None), OsString::from("izumi"));
+        assert_eq!(
+            resolve_izumi_bin(Some(OsString::new())),
+            OsString::from("izumi")
+        );
+        assert_eq!(
+            resolve_izumi_bin(Some(OsString::from("   "))),
+            OsString::from("izumi")
+        );
+        assert_eq!(
+            resolve_izumi_bin(Some(OsString::from("/opt/izumi"))),
+            OsString::from("/opt/izumi")
+        );
+    }
+
+    #[test]
+    fn build_qc_args_uses_native_cli_and_dom_report() {
+        let params = QcParams {
+            project: PathBuf::from("lesson.project.json"),
+            words: Some(PathBuf::from("lesson.words.json")),
+            dom_report: Some(PathBuf::from("layout_report.json")),
+            stills: Some(PathBuf::from("_preview")),
+            fix_readings: Some(true),
+        };
+        let args = build_qc_args(&params);
+        assert_eq!(
+            args,
+            vec![
+                OsString::from("media"),
+                OsString::from("qc-report"),
+                OsString::from("lesson.project.json"),
+                OsString::from("--json"),
+                OsString::from("--words"),
+                OsString::from("lesson.words.json"),
+                OsString::from("--dom-report"),
+                OsString::from("layout_report.json"),
+            ]
+        );
+    }
+
+    #[test]
+    fn resolve_dom_report_falls_back_to_stills_dir_and_parent() {
+        let dir_name = format!("opencut_mcp_qc_test_{}", std::process::id());
+        let root = std::env::temp_dir().join(dir_name);
+        let stills = root.join("_preview");
+        let empty_dir = root.join("empty");
+        assert!(std::fs::create_dir_all(&stills).is_ok());
+        assert!(std::fs::create_dir_all(&empty_dir).is_ok());
+        let report = stills.join("layout_report.json");
+        let still_png = stills.join("scene1.png");
+        assert!(std::fs::write(&report, "{}").is_ok());
+        assert!(std::fs::write(&still_png, b"png").is_ok());
+
+        let in_dir = QcParams {
+            project: PathBuf::from("lesson.project.json"),
+            words: None,
+            dom_report: None,
+            stills: Some(stills),
+            fix_readings: None,
+        };
+        assert_eq!(resolve_dom_report(&in_dir), Some(report.to_path_buf()));
+
+        let from_png = QcParams {
+            project: PathBuf::from("lesson.project.json"),
+            words: None,
+            dom_report: None,
+            stills: Some(still_png),
+            fix_readings: None,
+        };
+        assert_eq!(resolve_dom_report(&from_png), Some(report));
+
+        let missing = QcParams {
+            project: PathBuf::from("lesson.project.json"),
+            words: None,
+            dom_report: None,
+            stills: Some(empty_dir),
+            fix_readings: None,
+        };
+        assert_eq!(resolve_dom_report(&missing), None);
+        let _ = std::fs::remove_dir_all(&root);
+    }
 }

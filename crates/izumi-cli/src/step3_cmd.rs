@@ -166,6 +166,10 @@ pub enum MediaCommands {
 
         #[arg(long, default_value_t = DEFAULT_WHISPER_TIMEOUT_MS)]
         timeout_ms: u64,
+
+        /// Xuất báo cáo JSON đầy đủ ra stdout (dành cho MCP/công cụ tự động)
+        #[arg(long)]
+        json: bool,
     },
 }
 
@@ -389,6 +393,7 @@ pub async fn run_media_command(cmd: MediaCommands) -> ExitCode {
             cer_threshold,
             out,
             timeout_ms,
+            json,
         } => {
             let mut opts = QcReportOptions::new(project);
             opts.words_path = words;
@@ -421,15 +426,25 @@ pub async fn run_media_command(cmd: MediaCommands) -> ExitCode {
             };
             match build_qc_report(&opts, out.as_deref()).await {
                 Ok(report) => {
-                    println!(
-                        "{} (issues={}, unchecked={}, circuit={})",
-                        report.status.as_str(),
-                        report.issues.len(),
-                        report.unchecked.len(),
-                        report.circuit
-                    );
-                    if let Some(dest) = &out {
-                        println!("{}", dest.display());
+                    if json {
+                        match serde_json::to_string(&report) {
+                            Ok(payload) => println!("{payload}"),
+                            Err(err) => {
+                                eprintln!("error: failed to serialize qc report: {err}");
+                                return ExitCode::from(2);
+                            }
+                        }
+                    } else {
+                        println!(
+                            "{} (issues={}, unchecked={}, circuit={})",
+                            report.status.as_str(),
+                            report.issues.len(),
+                            report.unchecked.len(),
+                            report.circuit
+                        );
+                        if let Some(dest) = &out {
+                            println!("{}", dest.display());
+                        }
                     }
                     ExitCode::from(u8::from(!report.passed()))
                 }
@@ -457,5 +472,39 @@ pub async fn run_mcp_command(cmd: McpCommands) -> ExitCode {
                 ExitCode::from(1)
             }
         },
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use clap::Parser;
+
+    use super::MediaCommands;
+
+    #[derive(Parser)]
+    struct TestMediaCli {
+        #[command(subcommand)]
+        cmd: MediaCommands,
+    }
+
+    #[test]
+    fn qc_report_json_flag_defaults_false_and_parses_true() {
+        let default_cli =
+            TestMediaCli::try_parse_from(["media", "qc-report", "lesson.project.json"]);
+        assert!(matches!(
+            default_cli,
+            Ok(TestMediaCli {
+                cmd: MediaCommands::QcReport { json: false, .. }
+            })
+        ));
+
+        let json_cli =
+            TestMediaCli::try_parse_from(["media", "qc-report", "lesson.project.json", "--json"]);
+        assert!(matches!(
+            json_cli,
+            Ok(TestMediaCli {
+                cmd: MediaCommands::QcReport { json: true, .. }
+            })
+        ));
     }
 }
