@@ -1,21 +1,21 @@
 # Asset đang có trên máy (tự quét, không cần khai báo)
 
 ## Mới thêm gần đây
-- Nhạc nền: `soft-pad.wav`
-- Minh họa khác: `character_art/trailer/hana_fullbody.png`
-- Minh họa khác: `character_art/trailer/fumi_fullbody.png`
-- Minh họa khác: `character_art/trailer/izumi_fullbody.png`
-- Minh họa khác: `character_art/trailer/trio_festival.jpg`
-- Minh họa khác: `character_art/trailer/hana_library_nap.jpg`
-- Minh họa khác: `character_art/trailer/hana_sunset_walk.jpg`
-- Minh họa khác: `character_art/trailer/fumi_kendo.jpg`
-- Minh họa khác: `character_art/trailer/izumi_calligraphy.jpg`
-- Minh họa khác: `character_art/trailer/izumi_classroom_board.png`
-- Minh họa khác: `character_art/trailer/trio_library.jpg`
-- Minh họa khác: `character_art/hana_fullbody_trailer.png`
-- Minh họa khác: `character_art/izumi_classroom_board_trailer.png`
-- Minh họa khác: `mockups/mockup_email_app.png`
-- Minh họa khác: `mockups/mockup_station_board.png`
+- Nhân vật Izumi (trang phục/pose): `izumi_teacher/O01_sleepy.webp`
+- Nhân vật Izumi (trang phục/pose): `izumi_teacher/O01_listening.webp`
+- Nhân vật Izumi (trang phục/pose): `izumi_school/O01_smile.webp`
+- Nhân vật Izumi (trang phục/pose): `izumi_school/O01_shy.webp`
+- Nhân vật Izumi (trang phục/pose): `izumi_school/O01_cheer.webp`
+- Nhân vật Izumi (trang phục/pose): `izumi_doctor/O01_surprised.webp`
+- Nhân vật Izumi (trang phục/pose): `izumi_doctor/O01_smile.webp`
+- Nhân vật Izumi (trang phục/pose): `izumi_doctor/O01_pointing.webp`
+- Nhân vật Izumi (trang phục/pose): `izumi_doctor/O01_listening.webp`
+- Nhân vật Izumi (trang phục/pose): `izumi_doctor/O01_happy.webp`
+- Nhân vật Izumi (trang phục/pose): `izumi_doctor/O01_E08.webp`
+- Nhân vật Izumi (trang phục/pose): `izumi_doctor/O01_E07.webp`
+- Nhân vật Izumi (trang phục/pose): `izumi_winter/O01_worried.webp`
+- Nhân vật Izumi (trang phục/pose): `izumi_winter/O01_thinking.webp`
+- Nhân vật Izumi (trang phục/pose): `izumi_winter/O01_surprised.webp`
 
 ## Ảnh nền (67)
 Dùng: `background="scenes/background/<file>"`
@@ -75,9 +75,9 @@ Dùng: `"illustrations/<đường dẫn>"`
 - `mockups/`: mockup_browser.png, mockup_email_app.png, mockup_ic_card.png, mockup_menu_paper.png, mockup_menu_wood.png, mockup_receipt_konbini.png, mockup_shinkansen_ticket.png, mockup_smartphone_desk.png, mockup_station_board.png
 - `overlays/`: magical_transition_cutout.png, tex_grid_notebook.png, tex_washi_paper.png
 
-## Nhạc nền (10)
+## Nhạc nền (12)
 Dùng: `"bgm": "<mood hoặc tên file>" trong storyboard.json (chỉ lyria_*)`
-- liria_classroom_sunshine.mp3, lyria_energetic_hook_30s.mp3, lyria_morning_science_lab.mp3, lyria_starry_night_drift.mp3, lyria_upbeat_quiz_30s.mp3, lyria_upbeat_school_lively.mp3, lyria_vn_school_afternoon.mp3, lyria_vn_school_clubroom.mp3, lyria_vn_school_shorts_30s.mp3, soft-pad.wav
+- Sakura Girl - Sunflower.mp3, Sakura Girl - Teddy Bear.mp3, liria_classroom_sunshine.mp3, lyria_energetic_hook_30s.mp3, lyria_morning_science_lab.mp3, lyria_starry_night_drift.mp3, lyria_upbeat_quiz_30s.mp3, lyria_upbeat_school_lively.mp3, lyria_vn_school_afternoon.mp3, lyria_vn_school_clubroom.mp3, lyria_vn_school_shorts_30s.mp3, soft-pad.wav
 
 ## Đồ vật 3D (7)
 Dùng: `props trong blender_shots/*.json (đường dẫn file)`
