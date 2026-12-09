@@ -142,6 +142,7 @@ class StagedBuild(unittest.TestCase):
             self.cancelled = set()
             self.engine = list(engine)  # one scenes-stage engine result per pass
             self.calls: list[str] = []
+            self.cmds: list[tuple[str, list[str]]] = []
             self.quota = lesson_jobs.youtube_quota.Ledger(Path(tempfile.gettempdir()) / f"quota-test-{uuid.uuid4().hex}.json")
 
         def _log(self, job_id, text):
@@ -159,6 +160,7 @@ class StagedBuild(unittest.TestCase):
 
         def _run(self, job, stage, cmd, key=None):
             self.calls.append(stage)
+            self.cmds.append((stage, list(cmd)))
             job["stages"][stage] = {"status": "running", "started": 0, "input_hash": key}
             self.store.save(job)
             text = ""
@@ -198,6 +200,13 @@ class StagedBuild(unittest.TestCase):
         self.store.save(job)
         return self.FakeRunner(self.store, engine), job
 
+    def make_qbank(self, engine=()):
+        spec = lesson_jobs.validate({"chapter": 1, "name": "lesson1"})
+        job = new_job("b1")
+        job["spec"] = spec
+        self.store.save(job)
+        return self.FakeRunner(self.store, engine), job
+
     def build(self, runner, job_id):
         job = self.store.get(job_id)
         runner._build(job)
@@ -206,7 +215,12 @@ class StagedBuild(unittest.TestCase):
     def test_fresh_job_runs_every_stage(self):
         runner, _ = self.make()
         job = self.build(runner, "b1")
-        self.assertEqual(runner.calls, ["tts", "scenes", "render", "mix", "mix", "qc", "publish"])  # mix, then brand_intro apply
+        self.assertEqual(runner.calls, ["render", "mix", "mix", "qc", "publish"])  # mix, then brand_intro apply
+        build_cmd = next(cmd for st, cmd in runner.cmds if st == "render")
+        self.assertIn("build", build_cmd)
+        self.assertIn("all", build_cmd)
+        self.assertNotIn("tts", build_cmd)
+        self.assertNotIn("scenes", build_cmd)
         self.assertEqual(job["status"], "awaiting_approval")
 
     def test_unchanged_rebuild_reuses_stages(self):
@@ -224,16 +238,18 @@ class StagedBuild(unittest.TestCase):
         self.store.save(job)
         runner.calls.clear()
         self.build(runner, "b1")
-        self.assertEqual(runner.calls[:3], ["tts", "scenes", "render"])
+        self.assertEqual(runner.calls[:1], ["render"])
 
     def test_engine_taught_readings_voices_again(self):
-        runner, _ = self.make(engine=[{"retry": True, "ok": False}, {"retry": False, "ok": True}])
+        runner, _ = self.make_qbank(engine=[{"retry": True, "ok": False}, {"retry": False, "ok": True}])
         job = self.build(runner, "b1")
         self.assertEqual(runner.calls[:4], ["tts", "scenes", "tts", "scenes"])
+        qbank_cmd = next(cmd for st, cmd in runner.cmds if st == "tts")
+        self.assertIn("qbank", qbank_cmd)
         self.assertEqual(job["status"], "awaiting_approval")
 
     def test_lines_still_failing_go_to_quarantine_and_accept_finishes(self):
-        runner, _ = self.make(engine=[{"retry": True, "ok": False}, {"retry": False, "ok": False}])
+        runner, _ = self.make_qbank(engine=[{"retry": True, "ok": False}, {"retry": False, "ok": False}])
         job = self.build(runner, "b1")
         self.assertEqual(job["status"], "quarantine")
         self.assertNotIn("render", runner.calls)
@@ -255,7 +271,7 @@ class StagedBuild(unittest.TestCase):
         runner.queue.get()  # the queued build entry; this test runs the build itself
         runner.calls.clear()
         self.build(runner, "b1")
-        self.assertEqual(runner.calls, ["tts", "scenes", "render", "mix", "mix", "qc", "publish"])  # mix, then brand_intro apply
+        self.assertEqual(runner.calls, ["render", "mix", "mix", "qc", "publish"])  # mix, then brand_intro apply
 
 
 
@@ -501,7 +517,7 @@ class WebhookTests(unittest.TestCase):
         dummy_script.write_text("[1] あ // a\n", encoding="utf-8")
         store = lesson_jobs.Store(self.root / "jobs")
         job = new_job("jq1", "running")
-        job["spec"].update({"name": "minna-test", "title": "Test", "level": "N5", "script": str(dummy_script),
+        job["spec"].update({"name": "minna-test", "title": "Test", "level": "N5", "source": "chapter", "chapter": 1, "script": str(dummy_script),
                             "dry_run": False, "mascot": None, "karaoke": True, "burn_subtitles": False})
         store.save(job)
 

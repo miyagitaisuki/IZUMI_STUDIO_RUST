@@ -145,18 +145,6 @@ class ScriptsUseIt(unittest.TestCase):
             self.assertEqual(lesson_qc.textts_readings("http://x"), {"a": "b"})
         self.assertEqual(opened.call_args.args[0], "http://x/api/v1/readings")
 
-    def test_opencut_ptc_keeps_http_500_hint(self):
-        import opencut_ptc
-
-        izumi_client._catalog = FakeCatalog({"textts.generate_dialogue"},
-                                            fail="textts.generate_dialogue: HTTP 500: ffmpeg")
-        with self.assertRaisesRegex(opencut_ptc.PtcError, "HTTP 500"):
-            opencut_ptc.textts_call("textts.generate_dialogue", "POST", "/api/v1/dialogue", {"script": "x"})
-
-        izumi_client._catalog = FakeCatalog()
-        with mock.patch.object(opencut_ptc, "http_json", return_value={"items": [1]}) as direct:
-            self.assertEqual(opencut_ptc.textts_preview("x"), [1])
-        direct.assert_called_once_with("POST", f"{opencut_ptc.TEXTTS_URL}/api/v1/preview-script", {"script": "x"}, 120)
 
 
 if __name__ == "__main__":

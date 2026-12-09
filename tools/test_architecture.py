@@ -47,11 +47,9 @@ HUB_GATEWAYS = {"apps/opencut/scripts/izumi_client.py", "apps/opencut/scripts/te
 # File trong `apps` tự gọi HTTP, kèm lý do. Thêm file mới vào đây phải có lý do: dịch vụ của Izumi (textts, IMEJI v2)
 # thì gọi qua izumi_client.call/call_or (docs/ARCHITECTURE.md mục 6), không viết client HTTP mới.
 HTTP_CLIENTS = {
-    "apps/opencut/scripts/opencut_ptc.py": "đường dự phòng của call_or (textts) + QBank (app ngoài) + IMEJI v1 (deprecated)",
     "apps/opencut/scripts/lesson_qc.py": "đường dự phòng của call_or (textts) + AivisSpeech (engine ngoài, 10101)",
     "apps/opencut/scripts/pron_review.py": "đường dự phòng của call_or (textts)",
     "apps/opencut/scripts/imeji_v2.py": "đường dự phòng khi không có hub (_via_izumi trước)",
-    "apps/opencut/pipeline/4_build.py": "GPU lease của hub; dỡ VRAM imeji_v2 thẳng khi hub tắt",
     "apps/opencut/scripts/_lesson_jobs/config.py": "webhook báo lỗi (ngoài)",
     "apps/opencut/scripts/opencut_scenes.py": "Anthropic API (ngoài)",
     "apps/opencut/scripts/style_miner.py": "Gemini API (ngoài)",
@@ -59,7 +57,7 @@ HTTP_CLIENTS = {
     "apps/opencut/scripts/publish_facebook.py": "Facebook Graph API (ngoài)",
 }
 # Gọi dịch vụ của Izumi mà không đi qua izumi_client: chỉ khi hub tắt nên không thể đi qua hub.
-SERVICE_HTTP_EXCEPTIONS = {"apps/opencut/pipeline/4_build.py"}
+SERVICE_HTTP_EXCEPTIONS: set[str] = set()
 SERVICE_URL = re.compile(r"127\.0\.0\.1:(8000|8002)\b|\b(TEXTTS_URL|IMEJI_V2_URL)\b")
 IZUMI_CALL = re.compile(r"\b(_izumi|izumi_client)\.call(_or)?\(")
 HTTP_MODULES = ("urllib.request", "http.client", "requests", "httpx", "aiohttp")

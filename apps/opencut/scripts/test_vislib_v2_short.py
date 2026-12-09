@@ -23,7 +23,6 @@ if str(REPO / "scripts") not in sys.path:
     sys.path.insert(0, str(REPO / "scripts"))
 
 import lesson_qc  # noqa: E402
-import opencut_ptc  # noqa: E402
 from scripts.vislib import (  # noqa: E402
     BG,
     AudioManifest,
@@ -288,14 +287,6 @@ class TestVislibV2AndShortAudit(unittest.TestCase):
             # Pitfall 1 check: strip <bookmark> and both furigana formats before TTS & align long-furigana bookmark by reading_offset
             self.assertEqual(clean_text_for_tts("{承|うけたまわ}<bookmark mark='A'/>りました"), "承りました")
             self.assertEqual(clean_text_for_tts("承{うけたまわ}[[<bookmark mark='B'/>ります]]"), "承ります")
-
-            # parse_lesson_script must strip <bookmark> before sending to textts
-            bm_script = ldir / "bm.script.vi.txt"
-            bm_script.write_text("[1] {承|うけたまわ}<bookmark mark='A'/>りました。 // Đã tiếp nhận.\n", encoding="utf-8")
-            plain_tts, tr_tts, _ = opencut_ptc.parse_lesson_script(bm_script)
-            self.assertNotIn("bookmark", plain_tts)
-            self.assertNotIn("bookmark", tr_tts)
-            self.assertIn("承{うけたまわ}りました。", plain_tts)
 
             # Single-kanji long-furigana bookmark alignment: 承(うけたまわ = 5 moras) + <bookmark> + ります (3 moras)
             aq_uketa = {

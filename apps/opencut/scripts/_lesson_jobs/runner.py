@@ -1569,43 +1569,31 @@ class Runner:
         """The options every stage of a job gets (the stage flag is added per call). Returns the command and,
         for a script source, the files whose bytes decide whether a stage can be reused."""
         name = spec["name"]
-        cmd = self._py("opencut_ptc.py", "lesson", "--out", str(out), "--name", name, "--title", spec["title"])
         inputs: list[Path] | None = None
-        if spec["source"] == "questions":
-            for qid in spec["questions"]:
-                cmd += ["--question", str(qid)]
-        elif spec["source"] == "chapter":
-            cmd += ["--chapter", str(spec["chapter"])]
-            if spec["limit"]:
-                cmd += ["--limit", str(spec["limit"])]
-        else:
-            if spec["source"] == "script":
-                script_path = out / f"{name}.script.vi.txt"
-                script_path.write_text(spec["script"].replace("\r\n", "\n"), encoding="utf-8")
-                visuals = out / f"{name}.visuals.json"
-                if spec["visuals"] is not None:
-                    visuals.write_text(json.dumps(spec["visuals"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if spec["source"] in ("questions", "chapter"):
+            cmd = self._izumi("pipeline", "qbank", "--out", str(out), "--name", name, "--title", spec["title"])
+            if spec["source"] == "questions":
+                for qid in spec["questions"]:
+                    cmd += ["--question", str(qid)]
             else:
-                script_path = Path(spec["script_path"])
-                visuals = script_path.with_name(re.sub(r"\.script(\.vi)?\.txt$|\.txt$", "", script_path.name) + ".visuals.json")
-            cmd += ["--script", str(script_path)]
-            # No scenes file: Claude writes one from the imported cues (opencut_scenes.py).
-            cmd += ["--visuals", str(visuals) if visuals.exists() else "auto"]
-            inputs = [script_path, visuals]
-            if spec["karaoke"]:
-                cmd.append("--karaoke")
+                cmd += ["--chapter", str(spec["chapter"])]
+                if spec["limit"]:
+                    cmd += ["--limit", str(spec["limit"])]
+            return cmd, inputs
+
+        if spec["source"] == "script":
+            script_path = out / f"{name}.script.vi.txt"
+            script_path.write_text(spec["script"].replace("\r\n", "\n"), encoding="utf-8")
+            visuals = out / f"{name}.visuals.json"
+            if spec["visuals"] is not None:
+                visuals.write_text(json.dumps(spec["visuals"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        else:
+            script_path = Path(spec["script_path"])
+            visuals = script_path.with_name(re.sub(r"\.script(\.vi)?\.txt$|\.txt$", "", script_path.name) + ".visuals.json")
+        inputs = [script_path, visuals]
+        cmd = self._izumi("pipeline", "build", str(out), "--title", spec["title"])
         if spec["level"]:
             cmd += ["--level", spec["level"]]
-        if spec["mascot"]:
-            cmd += ["--mascot", spec["mascot"]]
-        if spec["burn_subtitles"]:
-            cmd.append("--burn-subtitles")
-        if spec.get("format") == "shorts":
-            cmd.append("--short")
-        if intro:
-            cmd += ["--intro", intro]
-        if outro:
-            cmd += ["--outro", outro]
         return cmd, inputs
 
     def _ensure_intro_outro(self, job: dict, spec: dict, out: Path, kind: str) -> str | None:
@@ -1724,6 +1712,7 @@ class Runner:
         self.store.save(job)
 
         base, inputs = self._lesson_args(spec, out)
+        is_qbank = spec.get("source") in ("questions", "chapter")
         voices = paths.REPO / "scripts" / "lesson_voices.json"
         state = out / f"{name}.tts.json"
         project = out / f"{name}.project.json"
@@ -1731,7 +1720,8 @@ class Runner:
         job["outputs"]["video"] = str(video)
 
         if spec["dry_run"]:
-            self._run(job, "tts", base + ["--stage", "tts", "--dry-run"])
+            dry_flags = ["--stage", "tts", "--dry-run"] if is_qbank else ["--stage", "all", "--dry-run"]
+            self._run(job, "tts", base + dry_flags)
             for s in ("scenes", "render", "mix", "qc", "publish"):
                 job["stages"][s]["status"] = "skipped"
             job["status"] = "done"
@@ -1745,68 +1735,82 @@ class Runner:
         if intro_path or outro_path:
             base, inputs = self._lesson_args(spec, out, intro=intro_path, outro=outro_path)
 
-        taught = job["outputs"].get("readings_taught") or []
-        tts_key = _hash_text(name, spec["title"], spec["level"], taught, _hash_files(*inputs, voices)) if inputs else None
-        attempts = 2
-        ran_tts = False
-        engine_ok: bool | None = None
-        for attempt in range(1, attempts + 1):
-            # A second pass is a real voice pass: the cached result of the first one is not valid any more.
-            key = None if (attempt > 1 or ran_tts) else tts_key
-            if not self._cached(job, "tts", key, [state]):
-                self._run(job, "tts", base + ["--stage", "tts"], key=key)
-                ran_tts = True
-            scenes_key = _hash_text(
-                tts_key, spec["mascot"], spec["karaoke"], spec.get("intro"), spec.get("outro"), _hash_files(inputs[1])
-            ) if tts_key else None
-            # After a fresh voice pass the scenes are drawn again (cue times may have moved).
-            ran_scenes = ran_tts or not self._cached(job, "scenes", scenes_key, [project])
-            if ran_scenes:
-                try:
-                    report = _last_json(self._run(job, "scenes", base + ["--stage", "scenes"], key=scenes_key)) or {}
-                except JobError as error:
-                    if job["stages"]["scenes"].get("exit_code") != 3:  # 3: the scenes need a person
-                        raise
-                    job["status"] = "quarantine"
-                    job["error"] = f"the scenes need review: {error}"
-                    self.store.save(job)
-                    self._log(job["id"], f"\n!! quarantine: {job['error']}")
-                    send_webhook(
-                        "quarantine",
-                        f"Bài {name} bị đưa vào QUARANTINE (lỗi cảnh)",
-                        job["error"],
-                        data={"job_id": job["id"], "lesson": name, "stage": "scenes"},
-                    )
-                    return
-                job["outputs"]["scenes"] = report
-                self.store.save(job)
-            else:
-                report = job["outputs"].get("scenes") or {}
-            engine_ok = ((report.get("qc") or {}).get("engine") or {}).get("ok")
-            if not report.get("retry"):
-                break
-            if attempt < attempts:
-                self._log(job["id"], "\n>>> the engine check taught textts new readings: voicing the lesson again")
-                ran_tts = False  # next pass re-voices
-        if engine_ok is False:
-            job["status"] = "quarantine"
-            job["error"] = ("engine QC still finds lines the reader cannot say right after the rebuilds (see "
-                            "qc.json). Fix the script or readings, then POST /jobs/<id>/retry {\"force\": true}; "
-                            "or POST /jobs/<id>/accept to continue to review")
+        if not is_qbank:
+            for s in ("tts", "scenes"):
+                if job["stages"][s].get("status") != "done":
+                    job["stages"][s]["status"] = "skipped"
             self.store.save(job)
-            self._log(job["id"], f"\n!! quarantine: {job['error']}")
-            send_webhook(
-                "quarantine",
-                f"Bài {name} bị đưa vào QUARANTINE (engine QC)",
-                job["error"],
-                data={"job_id": job["id"], "lesson": name, "stage": "engine_qc"},
+            build_key = _hash_text(
+                name, spec["title"], spec["level"], spec.get("intro"), spec.get("outro"),
+                _hash_files(*inputs, voices) if inputs else None,
             )
-            return
+            if not self._cached(job, "render", build_key, [video]):
+                stdout = self._run(job, "render", base + ["--stage", "all"], key=build_key)
+                job["outputs"]["render"] = _last_json(stdout)
+        else:
+            taught = job["outputs"].get("readings_taught") or []
+            tts_key = _hash_text(name, spec["title"], spec["level"], taught, _hash_files(*inputs, voices)) if inputs else None
+            attempts = 2
+            ran_tts = False
+            engine_ok: bool | None = None
+            scenes_key: str | None = None
+            for attempt in range(1, attempts + 1):
+                # A second pass is a real voice pass: the cached result of the first one is not valid any more.
+                key = None if (attempt > 1 or ran_tts) else tts_key
+                if not self._cached(job, "tts", key, [state]):
+                    self._run(job, "tts", base + ["--stage", "tts"], key=key)
+                    ran_tts = True
+                scenes_key = _hash_text(
+                    tts_key, spec["mascot"], spec["karaoke"], spec.get("intro"), spec.get("outro"), _hash_files(inputs[1])
+                ) if tts_key else None
+                # After a fresh voice pass the scenes are drawn again (cue times may have moved).
+                ran_scenes = ran_tts or not self._cached(job, "scenes", scenes_key, [project])
+                if ran_scenes:
+                    try:
+                        report = _last_json(self._run(job, "scenes", base + ["--stage", "scenes"], key=scenes_key)) or {}
+                    except JobError as error:
+                        if job["stages"]["scenes"].get("exit_code") != 3:  # 3: the scenes need a person
+                            raise
+                        job["status"] = "quarantine"
+                        job["error"] = f"the scenes need review: {error}"
+                        self.store.save(job)
+                        self._log(job["id"], f"\n!! quarantine: {job['error']}")
+                        send_webhook(
+                            "quarantine",
+                            f"Bài {name} bị đưa vào QUARANTINE (lỗi cảnh)",
+                            job["error"],
+                            data={"job_id": job["id"], "lesson": name, "stage": "scenes"},
+                        )
+                        return
+                    job["outputs"]["scenes"] = report
+                    self.store.save(job)
+                else:
+                    report = job["outputs"].get("scenes") or {}
+                engine_ok = ((report.get("qc") or {}).get("engine") or {}).get("ok")
+                if not report.get("retry"):
+                    break
+                if attempt < attempts:
+                    self._log(job["id"], "\n>>> the engine check taught textts new readings: voicing the lesson again")
+                    ran_tts = False  # next pass re-voices
+            if engine_ok is False:
+                job["status"] = "quarantine"
+                job["error"] = ("engine QC still finds lines the reader cannot say right after the rebuilds (see "
+                                "qc.json). Fix the script or readings, then POST /jobs/<id>/retry {\"force\": true}; "
+                                "or POST /jobs/<id>/accept to continue to review")
+                self.store.save(job)
+                self._log(job["id"], f"\n!! quarantine: {job['error']}")
+                send_webhook(
+                    "quarantine",
+                    f"Bài {name} bị đưa vào QUARANTINE (engine QC)",
+                    job["error"],
+                    data={"job_id": job["id"], "lesson": name, "stage": "engine_qc"},
+                )
+                return
 
-        render_key = _hash_text(scenes_key, _hash_files(project), spec["burn_subtitles"], spec.get("format")) if scenes_key else None
-        if ran_scenes or not self._cached(job, "render", render_key, [video]):
-            stdout = self._run(job, "render", base + ["--stage", "render"], key=render_key)
-            job["outputs"]["render"] = _last_json(stdout)
+            render_key = _hash_text(scenes_key, _hash_files(project), spec["burn_subtitles"], spec.get("format")) if scenes_key else None
+            if ran_scenes or not self._cached(job, "render", render_key, [video]):
+                stdout = self._run(job, "render", base + ["--stage", "render"], key=render_key)
+                job["outputs"]["render"] = _last_json(stdout)
         short_video = out / f"{name}.short.mp4"
         if spec.get("format") == "shorts" and short_video.exists():
             video = short_video
@@ -1876,14 +1880,12 @@ class Runner:
         meta = out / f"{name}.thumb.json"
         png = out / f"{name}.thumb.png"
         if not meta.exists():
-            import opencut_ptc
-            thumb_spec = opencut_ptc.build_thumbnail_spec(
-                name,
-                title=spec.get("title", ""),
-                visuals_path=out / f"{name}.visuals.json",
-                overrides=spec.get("thumbnail") if isinstance(spec.get("thumbnail"), dict) else None,
-                is_short=is_short,
-            )
+            thumb_spec = {
+                "lessonLabel": name,
+                "topic": spec.get("title", "") or name,
+                **({"short": True} if is_short else {}),
+                **(spec.get("thumbnail") if isinstance(spec.get("thumbnail"), dict) else {}),
+            }
             meta.write_text(json.dumps(thumb_spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         node = os.environ.get("OPENCUT_NODE", "node")
         cmd = [node, "scripts/lesson.ts", "thumbnail", str(meta), "-o", str(png)]

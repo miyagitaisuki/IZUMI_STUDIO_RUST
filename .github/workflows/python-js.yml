@@ -102,14 +102,6 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: python tools/gen_blender_presets_md.py --check
-      - name: Golden parity bước 2b (2b_gen_assets.py với IMEJI giả) phải khớp golden đã commit
-        env:
-          PYTHONUTF8: "1"
-        run: python tools/gen_2b_parity_golden.py --check
-      - name: Golden khóa shot Blender (3.4) phải khớp _shot_key của Python
-        env:
-          PYTHONUTF8: "1"
-        run: python tools/gen_blender_key_golden.py --check
       - name: Golden khóa cache tts (3.2) phải khớp tts_cache_key.py
         env:
           PYTHONUTF8: "1"
@@ -151,9 +143,7 @@ jobs:
         run: |
           python -m unittest apps/opencut/scripts/test_assets.py -v
           python -m unittest apps/opencut/scripts/test_opencut_db_tx.py -v
-          python -m unittest apps/opencut/scripts/test_4_build_hardening.py -v
           python -m unittest apps/opencut/scripts/test_phase5a.py -v
-          python -m unittest apps/opencut/scripts/test_opencut_ptc_native_skip.py -v
           python -m unittest apps/opencut/scripts/test_phase5b.py -v
       - name: Run OpenCut lesson_jobs, publish & stdlib-only script tests (hermetic, no Remotion/textts)
         env:
@@ -164,12 +154,10 @@ jobs:
           python -m unittest apps/opencut/scripts/test_publish_facebook.py -v
           python -m unittest apps/opencut/scripts/test_publish_youtube.py -v
           python -m unittest apps/opencut/scripts/test_izumi_client.py -v
-          python -m unittest apps/opencut/scripts/test_tts_engine.py -v
           python -m unittest tools/test_architecture.py -v
           python -m unittest apps/opencut/scripts/test_youtube_quota.py -v
           python -m unittest apps/opencut/scripts/test_pron_review.py -v
           python -m unittest apps/opencut/scripts/test_homograph_suggest.py -v
-          python -m unittest apps/opencut/scripts/test_line_qc_cache.py -v
           python -m unittest apps/opencut/scripts/test_scene_spec.py -v
           python -m unittest apps/opencut/scripts/test_audit_fixes.py -v
           python -m unittest apps/opencut/scripts/test_phase3.py -v
@@ -211,7 +199,6 @@ jobs:
           python -m unittest apps/opencut/scripts/test_phase2b.py -v
           python -m unittest apps/opencut/scripts/test_phase4.py -v
           python -m unittest apps/opencut/scripts/test_lesson_tools.py -v
-          python -m unittest apps/opencut/scripts/test_custom_scene_gate.py -v
           python -m unittest apps/opencut/scripts/test_vislib.py -v
           python -m unittest apps/opencut/scripts/test_line_cut_ptc.py -v
           python -m unittest apps/opencut/scripts/test_vislib_v2_short.py -v

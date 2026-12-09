@@ -94,35 +94,6 @@ class Phase5ATests(unittest.TestCase):
             warns_nobl = g2.pacing_and_blender_warnings(raw, ldir, {})
         self.assertFalse(any("izumi_blender" in w for w in warns_nobl))
 
-    def test_4_build_aoi_hard_gate_hash_and_override(self):
-        b4 = _load("apps/opencut/pipeline/4_build.py", "_test_4_build_p5a")
-        ldir = self.root / "bai-qc"
-        (ldir / "_preview").mkdir(parents=True)
-        (ldir / "make_visuals.py").write_text("# v1\n", encoding="utf-8")
-        (ldir / "storyboard.json").write_text('{"scenes": []}\n', encoding="utf-8")
-        (ldir / "_preview" / "01.png").write_bytes(b"\x89PNG\r\n\x1a\n")
-
-        # Chưa có aoi_preview_qc.json -> khóa cứng
-        ok, msg = b4._verify_aoi_preview_gate(ldir)
-        self.assertFalse(ok)
-        self.assertIn("aoi_preview_qc.json", msg)
-
-        # Chạy preview QC PASS -> mở khóa
-        rep = b4._run_aoi_preview_qc(ldir)
-        self.assertEqual(rep["status"], "PASS")
-        ok2, _ = b4._verify_aoi_preview_gate(ldir)
-        self.assertTrue(ok2)
-
-        # Sửa make_visuals.py sau khi preview PASS -> tự khóa cứng lại do lệch SHA-256
-        (ldir / "make_visuals.py").write_text("# v2 modified\n", encoding="utf-8")
-        ok3, msg3 = b4._verify_aoi_preview_gate(ldir)
-        self.assertFalse(ok3)
-        self.assertIn("make_visuals_sha256", msg3)
-
-        # Override có lý do -> cho qua
-        ok4, msg4 = b4._verify_aoi_preview_gate(ldir, override_reason="Ollama bảo trì")
-        self.assertTrue(ok4)
-        self.assertIn("overridden", msg4)
 
 
 if __name__ == "__main__":

@@ -23,7 +23,6 @@ Verifies:
 """
 from __future__ import annotations
 
-import importlib.util
 import json
 from pathlib import Path
 import subprocess
@@ -347,34 +346,7 @@ class TestPhase4PipelineGatekeepers(unittest.TestCase):
             self.assertIn("video-pipeline.md", pointer.read_text(encoding="utf-8"))
         self.assertFalse((REPO / "pipeline" / "WORKFLOW.md").exists())
 
-    def test_build_runs_imeji_for_scene_prompts_and_puts_shots_in_public(self):
-        spec = importlib.util.spec_from_file_location("build4", PIPELINE / "4_build.py")
-        build = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(build)
-        with tempfile.TemporaryDirectory() as tmp:
-            lesson = Path(tmp) / "demo"
-            (lesson / "blender_shots").mkdir(parents=True)
-            shot = lesson / "blender_shots" / "hook.json"
-            shot.write_text("{}", encoding="utf-8")
-            (lesson / "storyboard.json").write_text(
-                json.dumps({"scenes": [{"image_prompt": "a desk"}]}), encoding="utf-8")
-            steps = {label: command for label, command, _ in build.build_steps(lesson)}
-            self.assertIn("imeji assets", steps)
-            out = Path(steps["blender hook"][-1])
-            self.assertEqual(out.parts[-4:], ("public", "blender-shots", "demo", "hook.mp4"))
-            self.assertFalse(build._shot_is_current(lesson, shot))
-            (lesson / "storyboard.json").write_text(json.dumps({"scenes": [{}]}), encoding="utf-8")
-            self.assertNotIn("imeji assets", [label for label, _, _ in build.build_steps(lesson)])
 
-    def test_single_build_command_always_brands_the_video(self):
-        spec = importlib.util.spec_from_file_location("build4", PIPELINE / "4_build.py")
-        build = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(build)
-        labels = [label for label, _, _ in build.build_steps(REPO / "lessons" / "demo")]
-        self.assertLess(labels.index("brand intro"), labels.index("scenes"))
-        self.assertLess(labels.index("mix"), labels.index("corner logo"))
-        preview = [label for label, _, _ in build.build_steps(REPO / "lessons" / "demo", "preview")]
-        self.assertNotIn("render", preview)
 
     def test_official_lyria_bgm_policy_and_sfx_only_imeji(self):
         from scripts import imeji_v2, lesson_audio
@@ -406,28 +378,11 @@ class TestPhase4PipelineGatekeepers(unittest.TestCase):
             self.assertNotEqual(res_dict.returncode, 0)
             self.assertIn("Google Lyria", res_dict.stderr)
 
-            # 2) Short Lyria mood string passes 2_gate_director and flows to 4_build mix --mood
+            # 2) Short Lyria mood string passes 2_gate_director
             sb_mood = dict(sb, bgm="upbeat")
             sb_path.write_text(json.dumps(sb_mood, ensure_ascii=False, indent=2), encoding="utf-8")
             res_mood = _run_py(PIPELINE / "2_gate_director.py", str(sb_path))
             self.assertEqual(res_mood.returncode, 0, msg=res_mood.stderr)
-
-            spec = importlib.util.spec_from_file_location("build4", PIPELINE / "4_build.py")
-            build = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(build)
-            steps = {label: command for label, command, _ in build.build_steps(lesson)}
-            self.assertNotIn("imeji assets", steps)
-            self.assertIn("upbeat", steps["mix"])
-            self.assertIn("--bgm-delay", steps["mix"])
-            self.assertEqual(steps["mix"][steps["mix"].index("--bgm-delay") + 1], "6")
-
-            # 2b) Short mix must NOT delay BGM because Short prepends INTRO_9x16 in short logo after mix
-            (lesson / "demo-bgm.short.visuals.json").write_text(
-                json.dumps({"scenes": [{"template": "grammar", "cue": 0, "parts": [{"text": "A"}, {"text": "B"}]}]}),
-                encoding="utf-8",
-            )
-            steps_with_short = {label: command for label, command, _ in build.build_steps(lesson)}
-            self.assertNotIn("--bgm-delay", steps_with_short["short mix"])
 
             # 2c) Actual ffmpeg mix with bgm_delay_s keeps intro silent and starts BGM afterwards
             picked_for_mix = lesson_audio.user_music(mood="long", seed="minna-19")
