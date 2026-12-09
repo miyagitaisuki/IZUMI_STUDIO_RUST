@@ -24,6 +24,55 @@ pub enum PipelineCommands {
     BlenderShots(Box<BlenderShotsArgs>),
     /// Bước 3.2 native: tổng hợp hội thoại qua textts với cache khóa nội dung (thay lời gọi tts trong `opencut_ptc.py`)
     Tts(Box<TtsArgs>),
+    /// Chạy bài QBank native (--question / --chapter), thay `opencut_ptc.py lesson`
+    Qbank(Box<QbankArgs>),
+}
+
+#[derive(Debug, clap::Args)]
+pub struct QbankArgs {
+    /// Thư mục đầu ra cho bài QBank
+    #[arg(long)]
+    pub out: PathBuf,
+
+    /// Tên bài (mặc định: tên thư mục --out)
+    #[arg(long)]
+    pub name: Option<String>,
+
+    /// Tiêu đề bài học
+    #[arg(long)]
+    pub title: Option<String>,
+
+    /// ID câu hỏi QBank (có thể lặp lại nhiều lần)
+    #[arg(long = "question")]
+    pub questions: Vec<u64>,
+
+    /// ID chương QBank (lấy toàn bộ câu nghe trong chương)
+    #[arg(long)]
+    pub chapter: Option<u64>,
+
+    /// Giới hạn số câu khi dùng --chapter (0 = không giới hạn)
+    #[arg(long, default_value_t = 0)]
+    pub limit: usize,
+
+    /// Giai đoạn cần chạy: all, tts, scenes, render
+    #[arg(long, default_value = "all")]
+    pub stage: String,
+
+    /// Chỉ sinh kịch bản và kiểm tra, không gọi TTS/render
+    #[arg(long)]
+    pub dry_run: bool,
+
+    /// Số lượt thử lại tối đa khi Engine QC dạy reading mới
+    #[arg(long, default_value_t = 2)]
+    pub max_attempts: usize,
+
+    /// Địa chỉ Hub (mặc định: IZUMI_HUB_URL hoặc http://127.0.0.1:8700)
+    #[arg(long)]
+    pub hub_url: Option<String>,
+
+    /// Thư mục gốc `apps/opencut` (tự suy ra từ --out nếu bỏ trống)
+    #[arg(long)]
+    pub repo_dir: Option<PathBuf>,
 }
 
 #[derive(Debug, clap::Args)]
@@ -232,6 +281,7 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
         PipelineCommands::Assets2b(args) => run_assets2b(*args).await,
         PipelineCommands::BlenderShots(args) => run_blender_shots(*args).await,
         PipelineCommands::Tts(args) => run_tts(*args).await,
+        PipelineCommands::Qbank(args) => run_qbank(*args).await,
         PipelineCommands::Build(args) => {
             let BuildArgs {
                 lesson_dir,
@@ -953,6 +1003,73 @@ fn strip_win_verbatim(path: PathBuf) -> PathBuf {
         return PathBuf::from(rest);
     }
     path
+}
+
+async fn run_qbank(args: QbankArgs) -> ExitCode {
+    let QbankArgs {
+        out,
+        name,
+        title,
+        questions,
+        chapter,
+        limit,
+        stage,
+        dry_run,
+        max_attempts,
+        hub_url,
+        repo_dir,
+    } = args;
+    if !matches!(stage.as_str(), "all" | "tts" | "scenes" | "render") {
+        eprintln!("Invalid --stage '{stage}' (expected 'all', 'tts', 'scenes', or 'render')");
+        return ExitCode::from(2);
+    }
+    let abs_raw = tokio::fs::canonicalize(&out)
+        .await
+        .or_else(|_| std::path::absolute(&out))
+        .unwrap_or(out);
+    let abs_out = strip_win_verbatim(abs_raw);
+    let lesson_name = name.unwrap_or_else(|| {
+        abs_out
+            .file_name()
+            .and_then(|s| s.to_str())
+            .filter(|s| !s.is_empty())
+            .unwrap_or("qbank")
+            .to_string()
+    });
+    // CLONE_REASON: dùng tên bài làm tiêu đề mặc định khi không truyền --title
+    let lesson_title = title.unwrap_or_else(|| lesson_name.clone());
+    let resolved_repo = repo_dir.unwrap_or_else(|| infer_opencut_repo_dir(&abs_out));
+    let resolved_hub = hub_url
+        .or_else(|| std::env::var("IZUMI_HUB_URL").ok())
+        .filter(|s| !s.trim().is_empty())
+        .unwrap_or_else(|| "http://127.0.0.1:8700".to_string());
+    let mut cfg = izumi_pipeline::qbank::QbankLessonConfig::from_env(
+        abs_out,
+        resolved_repo,
+        "node".to_string(),
+        lesson_name,
+        lesson_title,
+        resolved_hub,
+    );
+    cfg.question_ids = questions;
+    cfg.chapter_id = chapter;
+    cfg.limit = limit;
+    cfg.stage = stage;
+    cfg.dry_run = dry_run;
+    cfg.max_attempts = max_attempts;
+
+    match izumi_pipeline::qbank::run_qbank_lesson(&cfg).await {
+        Ok(report) => {
+            if let Ok(pretty) = serde_json::to_string_pretty(&report) {
+                println!("{pretty}");
+            }
+            ExitCode::SUCCESS
+        }
+        Err(err) => {
+            eprintln!("izumi pipeline qbank failed: {err}");
+            ExitCode::FAILURE
+        }
+    }
 }
 
 #[cfg(test)]

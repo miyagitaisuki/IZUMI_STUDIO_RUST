@@ -105,6 +105,9 @@ pub enum ScenesStageError {
 
     #[error("lỗi chương bài học: {0}")]
     Chapter(String),
+
+    #[error("lỗi QBank: {0}")]
+    Qbank(String),
 }
 
 fn io_err(path: &Path, source: std::io::Error) -> ScenesStageError {
@@ -695,7 +698,23 @@ pub async fn run_scenes_stage(
             }
         }
     }
-    let markers = add_chapter_markers(&project_path, &chapters)?;
+    let mut markers = 0usize;
+    if let Some(questions) = state.get("questions").and_then(Value::as_array) {
+        if !questions.is_empty() {
+            let starts: Vec<usize> = state
+                .get("starts")
+                .and_then(Value::as_array)
+                .map(|arr| {
+                    arr.iter()
+                        .filter_map(|v| v.as_u64().and_then(|n| usize::try_from(n).ok()))
+                        .collect()
+                })
+                .unwrap_or_default();
+            markers += crate::qbank::add_question_markers(&project_path, questions, &starts)
+                .map_err(|e| ScenesStageError::Qbank(e.to_string()))?;
+        }
+    }
+    markers += add_chapter_markers(&project_path, &chapters)?;
 
     let client = TexttsClient::new(&cfg.textts_url);
     let voices_path = cfg.repo_dir.join("scripts").join("lesson_voices.json");
