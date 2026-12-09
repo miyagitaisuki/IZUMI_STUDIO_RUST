@@ -18,6 +18,8 @@ pub const NATIVE_RENDERED_ENV: &str = "IZUMI_NATIVE_RENDERED_MP4";
 pub const TTS_ENGINE_ENV: &str = "IZUMI_TTS_ENGINE";
 /// Biến môi trường trỏ tới binary `izumi` cho `opencut_ptc.py --engine rust`.
 pub const RUST_BIN_ENV: &str = "IZUMI_RUST_BIN";
+/// Biến môi trường bật ghi trạng thái factory trong `opencut_ptc.py`.
+const FACTORY_TRACK_ENV: &str = "OPENCUT_FACTORY_TRACK";
 
 /// TTL của GPU lease giữ cho bước dựng bản cuối (giây), đủ cho một bài dài.
 #[cfg(feature = "native-render")]
@@ -879,6 +881,74 @@ fn tts_env_overrides(
     envs
 }
 
+/// Bỏ qua đuôi Python `opencut_ptc.py --render` sau khi `opencut-render` native đã hoàn tất
+/// nếu bước không cần tạo Short (`--short`), không bật ghi `factory_db`/`OPENCUT_FACTORY_TRACK`,
+/// và `<name>.tts.json` không có câu hỏi QBank (`questions` rỗng).
+///
+/// Khi đủ điều kiện, hàm tự ghi `<name>.qc.json` từ `state["qc"]` và trả `Ok(Some(qc_path))`.
+/// Ngược lại trả `Ok(None)` để `run_step` tiếp tục chạy `opencut_ptc.py` với `NATIVE_RENDERED_ENV`.
+async fn try_complete_native_render_tail(
+    step: &Step,
+    output: &Path,
+    factory_track_env: Option<&OsStr>,
+) -> Result<Option<PathBuf>, RunnerError> {
+    if step
+        .args
+        .iter()
+        .any(|arg| arg == "--short" || arg == "--factory-db" || arg.starts_with("--factory-db="))
+    {
+        return Ok(None);
+    }
+    if factory_track_env.is_some_and(|v| v == OsStr::new("1")) {
+        return Ok(None);
+    }
+    let Some(out_dir) = output.parent() else {
+        return Ok(None);
+    };
+    let Some(stem) = output.file_stem().and_then(OsStr::to_str) else {
+        return Ok(None);
+    };
+    if stem.is_empty() {
+        return Ok(None);
+    }
+    let state_path = out_dir.join(format!("{stem}.tts.json"));
+    let Ok(raw) = tokio::fs::read_to_string(&state_path).await else {
+        return Ok(None);
+    };
+    let Ok(state) = serde_json::from_str::<serde_json::Value>(&raw) else {
+        return Ok(None);
+    };
+    let Some(obj) = state.as_object() else {
+        return Ok(None);
+    };
+    let has_questions = match obj.get("questions") {
+        None | Some(serde_json::Value::Null) => false,
+        Some(serde_json::Value::Array(items)) => !items.is_empty(),
+        Some(_) => return Ok(None),
+    };
+    if has_questions {
+        return Ok(None);
+    }
+    let Some(qc) = obj.get("qc").filter(|v| v.is_object()) else {
+        return Ok(None);
+    };
+    let mut body = serde_json::to_string_pretty(qc).map_err(|err| RunnerError::Native {
+        // CLONE_REASON: RunnerError::Native sở hữu nhãn bước
+        label: step.label.clone(),
+        message: err.to_string(),
+    })?;
+    body.push('\n');
+    let qc_path = out_dir.join(format!("{stem}.qc.json"));
+    tokio::fs::write(&qc_path, body)
+        .await
+        .map_err(|source| RunnerError::Io {
+            // CLONE_REASON: RunnerError::Io sở hữu nhãn bước
+            label: step.label.clone(),
+            source,
+        })?;
+    Ok(Some(qc_path))
+}
+
 /// Execute a single `Step` with per-step timeout, tree kill on timeout, and log streaming
 /// into `<lesson_dir>/_logs/<step>.log` (Chặng 1 · Mục 1.2).
 pub async fn run_step(
@@ -902,6 +972,35 @@ pub async fn run_step(
         None => {}
         Some(NativeStep::OpencutRender { project, output }) => {
             rendered_mp4 = render_before_step(step, project, output, &logs_dir, hub_url).await?;
+            if let Some(mp4) = &rendered_mp4 {
+                let factory_env = std::env::var_os(FACTORY_TRACK_ENV);
+                if let Some(qc_path) =
+                    try_complete_native_render_tail(step, mp4, factory_env.as_deref()).await?
+                {
+                    let note = format!(
+                        "native render complete: {}\nqc written: {}\npython render tail skipped\n",
+                        mp4.display(),
+                        qc_path.display()
+                    );
+                    tokio::fs::write(&log_path, note)
+                        .await
+                        .map_err(|source| RunnerError::Io {
+                            // CLONE_REASON: RunnerError::Io sở hữu nhãn bước
+                            label: step.label.clone(),
+                            source,
+                        })?;
+                    let duration_ms =
+                        u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+                    return Ok(StepRunResult {
+                        // CLONE_REASON: StepRunResult sở hữu nhãn bước
+                        label: step.label.clone(),
+                        exit_code: 0,
+                        duration_ms,
+                        timed_out: false,
+                        log_path,
+                    });
+                }
+            }
         }
         Some(native) => return run_native_step(step, native, &log_path, started, hub_url).await,
     }
@@ -1432,5 +1531,134 @@ mod tests {
 
         let envs_blank = tts_env_overrides("tts", Some(OsStr::new("  ")), None, Some(&test_bin));
         assert_eq!(envs_blank, vec![(TTS_ENGINE_ENV, OsString::from("rust"))]);
+    }
+
+    #[tokio::test]
+    async fn native_render_tail_writes_qc_and_skips_python_when_eligible() {
+        let tmp = std::env::temp_dir().join(format!("izumi_render_tail_ok_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).expect("mkdir");
+        let tts_state = serde_json::json!({
+            "questions": [],
+            "qc": { "voice": { "ok": true }, "engine": { "ok": true } }
+        });
+        fs::write(tmp.join("demo.tts.json"), tts_state.to_string()).expect("write tts.json");
+
+        let step = Step {
+            label: "render".to_string(),
+            program: "python".to_string(),
+            args: vec!["scripts/opencut_ptc.py".to_string(), "--render".to_string()],
+            cwd: tmp.clone(),
+            needs_gpu: true,
+            timeout_s: 30,
+            inputs: Vec::new(),
+            outputs: Vec::new(),
+            native: None,
+        };
+        let mp4 = tmp.join("demo.mp4");
+        let qc_path = try_complete_native_render_tail(&step, &mp4, None)
+            .await
+            .expect("ok")
+            .expect("should skip python tail");
+        assert_eq!(qc_path, tmp.join("demo.qc.json"));
+        let written = fs::read_to_string(&qc_path).expect("read qc.json");
+        assert!(written.ends_with('\n'));
+        let parsed: serde_json::Value = serde_json::from_str(&written).expect("valid json");
+        assert_eq!(parsed["voice"]["ok"], true);
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[tokio::test]
+    async fn native_render_tail_falls_back_on_short_factory_or_qbank_questions() {
+        let tmp = std::env::temp_dir().join(format!("izumi_render_tail_fb_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).expect("mkdir");
+        let mp4 = tmp.join("demo.mp4");
+        let base_step = |args: Vec<String>| Step {
+            label: "render".to_string(),
+            program: "python".to_string(),
+            args,
+            cwd: tmp.clone(),
+            needs_gpu: true,
+            timeout_s: 30,
+            inputs: Vec::new(),
+            outputs: Vec::new(),
+            native: None,
+        };
+        let render_step = base_step(vec!["--render".to_string()]);
+
+        // 1. Missing or malformed .tts.json -> fallback
+        let res = try_complete_native_render_tail(&render_step, &mp4, None)
+            .await
+            .expect("ok");
+        assert!(res.is_none());
+        fs::write(tmp.join("demo.tts.json"), "{bad json").expect("write bad");
+        let res = try_complete_native_render_tail(&render_step, &mp4, None)
+            .await
+            .expect("ok");
+        assert!(res.is_none());
+
+        // 2. Non-object qc or invalid questions type -> fallback
+        let null_qc = serde_json::json!({ "questions": [], "qc": null });
+        fs::write(tmp.join("demo.tts.json"), null_qc.to_string()).expect("write null qc");
+        let res = try_complete_native_render_tail(&render_step, &mp4, None)
+            .await
+            .expect("ok");
+        assert!(res.is_none());
+
+        let bad_q = serde_json::json!({ "questions": "bad", "qc": { "ok": true } });
+        fs::write(tmp.join("demo.tts.json"), bad_q.to_string()).expect("write bad q");
+        let res = try_complete_native_render_tail(&render_step, &mp4, None)
+            .await
+            .expect("ok");
+        assert!(res.is_none());
+
+        let clean_state = serde_json::json!({ "questions": [], "qc": { "ok": true } });
+        fs::write(tmp.join("demo.tts.json"), clean_state.to_string()).expect("write clean");
+
+        // 3. --short, --factory-db (1-token and 2-token), or OPENCUT_FACTORY_TRACK=1 -> fallback
+        let short_step = base_step(vec!["--short".to_string()]);
+        let res = try_complete_native_render_tail(&short_step, &mp4, None)
+            .await
+            .expect("ok");
+        assert!(res.is_none());
+
+        let fdb_eq = base_step(vec!["--factory-db=/tmp/f.db".to_string()]);
+        let res = try_complete_native_render_tail(&fdb_eq, &mp4, None)
+            .await
+            .expect("ok");
+        assert!(res.is_none());
+
+        let fdb_sep = base_step(vec!["--factory-db".to_string(), "/tmp/f.db".to_string()]);
+        let res = try_complete_native_render_tail(&fdb_sep, &mp4, None)
+            .await
+            .expect("ok");
+        assert!(res.is_none());
+
+        let res = try_complete_native_render_tail(&render_step, &mp4, Some(OsStr::new("1")))
+            .await
+            .expect("ok");
+        assert!(res.is_none());
+
+        // 4. Non-empty QBank questions -> fallback
+        let qbank_state = serde_json::json!({
+            "questions": [{ "id": "q1" }],
+            "qc": { "ok": true }
+        });
+        fs::write(tmp.join("demo.tts.json"), qbank_state.to_string()).expect("write qbank");
+        let res = try_complete_native_render_tail(&render_step, &mp4, None)
+            .await
+            .expect("ok");
+        assert!(res.is_none());
+        assert!(!tmp.join("demo.qc.json").exists());
+
+        // 5. Absent or null questions with object qc -> eligible to skip
+        let no_q = serde_json::json!({ "qc": { "ok": true } });
+        fs::write(tmp.join("demo.tts.json"), no_q.to_string()).expect("write no_q");
+        let res = try_complete_native_render_tail(&render_step, &mp4, None)
+            .await
+            .expect("ok");
+        assert_eq!(res, Some(tmp.join("demo.qc.json")));
+        let _ = fs::remove_dir_all(&tmp);
     }
 }
