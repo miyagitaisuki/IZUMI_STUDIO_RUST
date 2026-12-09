@@ -101,7 +101,7 @@ Quy tắc:
 
 ### 2.4 Nhận diện kênh
 
-- Intro logo **IZUMI project** 6 giây và logo góc trên trái (ô 泉), do `pipeline/4_build.py` tự gắn.
+- Intro logo **IZUMI project** 6 giây và logo góc trên trái (ô 泉), do `izumi pipeline build` tự gắn.
 - Tiêu đề cảnh lùi vào 230 px, chừa góc trên trái cho logo.
 - Không dùng logo IMEJI, ảnh nền hay hình minh họa của thương hiệu "IMEJI日本語教室" (`assets/aistudio/*`,
   `assets/fb/hero.jpg`). `brand/marks/` (logo OpenCut) không thuộc nhận diện video bài giảng.
@@ -225,7 +225,7 @@ nhận diện cho tới khi được đưa vào bài giảng theo điều kiện
 ## 5. Kiểm tra
 
 1. `bun run test` trong `apps/intro` khi sửa code hình.
-2. `pipeline/4_build.py <bài> --stage preview`: DOM audit 0 lỗi, rồi xem ảnh.
+2. `izumi pipeline build <bài> --stage preview`: DOM audit 0 lỗi, rồi xem ảnh.
 3. **[đề xuất]** Xem ảnh ở cỡ điện thoại: đọc được chữ nhỏ nhất không, mắt nhìn đúng chỗ không, có dấu lạ ở góc
    nền không.
 

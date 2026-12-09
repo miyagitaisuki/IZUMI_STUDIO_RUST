@@ -39,16 +39,16 @@ Ngoài repo (gọi qua HTTP, không thuộc Izumi): **QBank** (8765, ngân hàng
 ## 3. Luồng một video
 
 Quy trình duy nhất: [`apps/opencut/.agent/rules/video-pipeline.md`](../apps/opencut/.agent/rules/video-pipeline.md).
-Không đi đường vòng qua `pipeline/4_build.py`.
+Không đi đường vòng qua `izumi pipeline build`.
 
 ```text
 y-tuong.md ──(thầy duyệt)──► 1_get_brief.py ──► storyboard.json ──► 2_gate_director.py ──(thầy duyệt)
    │                                                                                   │
    ▼                                                                                   ▼
-[2b_gen_assets.py: ảnh/SFX qua IMEJI v2]                        make_visuals.py ──► 3_gate_coder.py
+[izumi pipeline assets2b: ảnh/SFX qua IMEJI v2]                 visuals.toml / make_visuals.py ──► izumi gate
                                                                                        │
                                                                                        ▼
-4_build.py: giọng (textts) → cảnh (vislib) → render (Remotion) → trộn âm → QC → intro/logo
+izumi pipeline build: giọng (textts) → cảnh (Remotion/vislib) → render → trộn âm → QC → intro/logo
    │
    ▼
 doi-chieu.md (lệch = lỗ hổng kịch bản) ──► backup Drive ──(thầy duyệt)──► đăng YouTube / Facebook
@@ -95,7 +95,7 @@ nhất quán qua hai DB hoặc textts bỏ được `numpy<2` (README, lộ trì
 | **core** | Đường chạy thật mỗi bài; sửa phải có test, CI xanh | `hub/izumi`, `apps/opencut/{pipeline,scripts,apps/intro/src/lesson}`, `services/textts`, `services/imeji` (v2), `packages/line_cut` |
 | **beta** | Dùng được, đang hoàn thiện | `packages/izumi_blender`, các style đã nối vào bài (`OVERLAY.*` trong `vislib/CATALOG.md`), trợ lý Aoi |
 | **lab** | Thử nghiệm, không bài nào phụ thuộc | Hiệu ứng trong `apps/opencut/apps/intro/src/styles/chua-dung.json`, `apps/opencut/workspace/style_clones/`, `apps/opencut/style_recipes/` |
-| **deprecated** | Chờ xóa, không thêm tính năng | IMEJI v1 (8001, chỉ bật khi `IMEJI_V1_ALLOW=1`; xóa sau một chu kỳ chạy ổn trên RTX 5060 Ti, kèm `services/imeji/tests/test_ptc_client.py` và các đường v1 trong `opencut_ptc.py`) |
+| **deprecated** | Chờ xóa, không thêm tính năng | IMEJI v1 (8001, chỉ bật khi `IMEJI_V1_ALLOW=1`; xóa sau một chu kỳ chạy ổn trên RTX 5060 Ti, kèm `services/imeji/tests/test_ptc_client.py`) |
 
 Thử nghiệm **mới** ghi vào bảng này ở hàng `lab` ngay từ đầu (hoặc vào một danh sách kiểu `chua-dung.json`); lên
 `core` khi có bài thật dùng và có test.

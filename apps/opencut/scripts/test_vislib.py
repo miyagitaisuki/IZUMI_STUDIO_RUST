@@ -1,4 +1,4 @@
-"""Unit tests for the OpenCut Visual Component Library (`scripts/vislib`) and `opencut_ptc` integration."""
+"""Unit tests for the OpenCut Visual Component Library (`scripts/vislib`)."""
 import json
 import os
 import sys

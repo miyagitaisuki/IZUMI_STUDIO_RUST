@@ -1,4 +1,4 @@
-"""Tests for lesson_qc.py, lesson_audio.py and the lesson-script parser in opencut_ptc.py.
+"""Tests for lesson_qc.py and lesson_audio.py.
 
   python -m unittest scripts/test_lesson_tools.py
 """

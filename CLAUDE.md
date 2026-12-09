@@ -4,7 +4,7 @@
 
 **Ranh giới hiện tại:**
 - **Rust (Cargo workspace, `crates/`):** `izumi-cli` (binary `izumi`), `izumi-hub` (:8700, GPU Lease), `izumi-gate` (gate Director & Coder), `izumi-pipeline` (nhạc trưởng build, `ts-rs`), `izumi-db` (SQLite WAL), `izumi-media` (FFmpeg), `izumi-mcp`, `izumi-sync` (Drive). Thêm `apps/izumi-ui` (Tauri v2).
-- **Python / JS còn sống, sửa trực tiếp ở đây:** `hub/`, `apps/opencut/` (Remotion, `pipeline/`), `services/imeji/`, `services/textts/` (xem quy tắc 4).
+- **Python / JS còn sống, sửa trực tiếp ở đây:** `apps/opencut/` (Remotion, `vislib`/gate legacy, `whisper_sidecar.py`), `packages/izumi_blender/`, `services/imeji/`, `services/textts/` (xem quy tắc 4). Lõi điều phối (`hub/`, `4_build.py`, `opencut_ptc.py`, `2b_gen_assets.py`) đã cắt hẳn sang `izumi.exe`.
 - **Lộ trình và trạng thái:** `docs/LO-TRINH-RUST.md` (9 chặng, bảng "Tiến độ"), `README.md` (mục "Việc tiếp theo").
 
 **Lệnh Rust chuẩn** (chạy từ gốc repo; Windows có thể dùng `tools/review.ps1`):
@@ -27,14 +27,13 @@
    bằng `tools/test_architecture.py`.
 7. Thư viện JS/TS cài một lần ở gốc repo (`bun install`, bun workspace: `apps/opencut/apps/intro` +
    `packages/line_cut`, một bản `remotion`/`react`). Không chạy `bun install` hay `npm install` trong thư mục con.
-8. Chạy dịch vụ qua Izumi (`hub\izumi.cmd up`), để mọi dịch vụ nhận đúng biến `*_URL` và đường dẫn dùng chung.
-9. **Danh mục lệnh (P4):** mọi chức năng của dịch vụ là một lệnh. Tìm bằng `hub\izumi.cmd commands -q <từ>`, chạy
-   bằng `hub\izumi.cmd call <lệnh> ...`; script OpenCut gọi `izumi_client.call("<lệnh>", {...})`, không viết client
-   HTTP mới. Thêm endpoint FastAPI thì ghi `summary=` (mô tả cho AI) rồi `izumi commands --write-skill`;
-   `izumi contracts` phải 0 lệch. QBank là app ngoài, không thuộc Izumi.
-10. **Video bài giảng mới: phân vai Nagi (Gemini App) & Izumi:** Nagi (Gemini App) đảm nhiệm vai **Director** và **Coder** trên Drive (`IZUMI-STUDIO-GEMINI`). **Izumi (Antigravity)** chỉ kéo bài về, chạy gate, render, QC (`apps/opencut/pipeline/4_build.py`), **upload backup video lên Drive `youtube` (chạy trong `apps/opencut`: `python scripts/backup_videos_drive.py lessons/<ten>`)**, rồi mới xác nhận đăng YouTube / Facebook sau khi thầy duyệt. Không viết thẳng `make_visuals.py` từ giáo trình. Chi tiết: `apps/opencut/.agent/rules/video-pipeline.md`.
-11. **Không tạo pipeline mới khi người dùng chưa cho phép rõ.** Pipeline gồm: quy trình, workflow, skill hay tài liệu các bước thứ hai, script/lệnh dựng video mới, hoặc đường render đi vòng qua `pipeline/4_build.py`. Thiếu bước thì nêu ra và xin phép; không tự viết đường khác. Quy trình duy nhất: `apps/opencut/.agent/rules/video-pipeline.md`.
-12. **Quản lý VRAM & 16GB RAM (không dùng Aoi / Ollama):** Dự án đã bỏ trợ lý cục bộ Aoi / Ollama (`Q5`). Trước khi chạy `pipeline/4_build.py` hoặc Blender, luôn ưu tiên CLI (`agy`) và tắt `imeji_v2` để nhường trọn VRAM + 16GB RAM cho render. Không chạy model local song song với render.
+8. Chạy dịch vụ qua Izumi (`izumi hub dashboard --up` hoặc `izumi hub start`), để mọi dịch vụ nhận đúng biến `*_URL` và đường dẫn dùng chung.
+9. **Danh mục lệnh (P4):** mọi chức năng của dịch vụ là một lệnh qua MCP gateway (`izumi hub mcp`); script OpenCut
+   gọi `izumi_client.call("<lệnh>", {...})`, không viết client HTTP mới. Thêm endpoint FastAPI thì ghi `summary=`
+   (mô tả cho AI); `izumi hub contracts` phải 0 lệch. QBank là app ngoài, không thuộc Izumi.
+10. **Video bài giảng mới: phân vai Nagi (Gemini App) & Izumi:** Nagi (Gemini App) đảm nhiệm vai **Director** và **Coder** trên Drive (`IZUMI-STUDIO-GEMINI`). **Izumi (Antigravity)** chỉ kéo bài về, chạy gate, render, QC (`izumi pipeline build`), **upload backup video lên Drive `youtube` (chạy trong `apps/opencut`: `python scripts/backup_videos_drive.py lessons/<ten>`)**, rồi mới xác nhận đăng YouTube / Facebook sau khi thầy duyệt. Không viết thẳng `make_visuals.py` từ giáo trình. Chi tiết: `apps/opencut/.agent/rules/video-pipeline.md`.
+11. **Không tạo pipeline mới khi người dùng chưa cho phép rõ.** Pipeline gồm: quy trình, workflow, skill hay tài liệu các bước thứ hai, script/lệnh dựng video mới, hoặc đường render đi vòng qua `izumi pipeline build`. Thiếu bước thì nêu ra và xin phép; không tự viết đường khác. Quy trình duy nhất: `apps/opencut/.agent/rules/video-pipeline.md`.
+12. **Quản lý VRAM & 16GB RAM (không dùng Aoi / Ollama):** Dự án đã bỏ trợ lý cục bộ Aoi / Ollama (`Q5`). Trước khi chạy `izumi pipeline build` hoặc Blender, luôn ưu tiên CLI (`agy`) và tắt `imeji_v2` để nhường trọn VRAM + 16GB RAM cho render. Không chạy model local song song với render.
 13. **Port hoặc đồng bộ luật giữa Python và Rust (gate Director và tương tự):**
     * Viết ca parity trước (`crates/izumi-gate/tests/parity/<ca>/storyboard.json`), sinh lại golden bằng `python tools/gen_gate_parity_golden.py`, rồi mới viết code Rust. Golden do gate Python sinh, không tự tay sửa.
     * Không nới test cho khớp code. Đổi kỳ vọng của test phải có đối chiếu với Python và ghi lý do trong PR.

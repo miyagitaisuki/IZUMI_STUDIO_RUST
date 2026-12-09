@@ -32,7 +32,7 @@ Tài liệu này bổ sung các quy tắc riêng cho giáo trình **TRY! N2** (k
 
 ## 4. Thumbnail chính thức loạt TRY! N2 (duyệt 2026-11-29)
 - **Nền cố định:** `apps/intro/public/thumbnails/try-n2/bg.webp` (cô Izumi mặc yukata đứng chính giữa lễ hội pháo hoa).
-- **Component & tự động hóa:** `TryN2Thumbnail.tsx` (`layout: "try-n2"`), `scripts/opencut_ptc.py` tự động chọn mẫu này cho mọi bài `try-n2-*` hoặc tiêu đề chứa `TRY! N2`.
+- **Component & tự động hóa:** `TryN2Thumbnail.tsx` (`layout: "try-n2"`), `izumi-pipeline::thumbnail` tự động chọn mẫu này cho mọi bài `try-n2-*` hoặc tiêu đề chứa `TRY! N2`.
 - **Bố cục 4 góc (tuyệt đối không để chữ đè cô Izumi ở giữa):**
   - **Trên trái (`seriesLines`):** `["TRY!", "N2"]` — vàng sáng `#ffd600`, viền trắng dày, vệt cọ vàng nền.
   - **Dưới trái (`lessonLines`):** `["第N課", "(X〜Y)"]` — xanh dương `#2076e5`, viền trắng dày + viền ngoài `#0b2250`.

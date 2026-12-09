@@ -389,7 +389,7 @@ def _hash_text(*parts) -> str:
 
 
 def _last_json(text: str) -> dict | None:
-    """opencut_ptc prints its report as the last JSON object of its output."""
+    """izumi pipeline prints its report as the last JSON object of its output."""
     start = text.rfind("\n{")
     start = 0 if text.startswith("{") and start < 0 else start + 1
     while start >= 0:

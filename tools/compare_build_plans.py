@@ -3,7 +3,7 @@
 
 Không render, không chạy bước nào. Hai đầu vào là JSON sinh bằng:
     izumi pipeline build <bai> --plan-json --repo-dir apps/opencut > rust.json
-    python apps/opencut/pipeline/4_build.py <bai> --plan-json      > python.json
+    # đối chiếu với golden lịch sử trong tests/golden_lessons/<bai>/plan.full.json
 
 Lưu ý: `--repo-dir` bắt buộc khi bài nằm ngoài repo này (vd `D:\\AI\\izumi-studio\\apps\\opencut\\lessons\\...`), nếu không
 Rust tự suy ra `apps/opencut` từ đường dẫn bài và cwd của mọi bước lệch.
