@@ -1022,11 +1022,11 @@ fn tts_env_overrides(
 }
 
 /// Bỏ qua đuôi Python `opencut_ptc.py --render` sau khi `opencut-render` native đã hoàn tất
-/// nếu bước không cần tạo Short (`--short`), không bật ghi `factory_db`/`OPENCUT_FACTORY_TRACK`,
-/// và `<name>.tts.json` không có câu hỏi QBank (`questions` rỗng).
+/// nếu bước không cần tạo Short (`--short`) và không bật ghi `factory_db`/`OPENCUT_FACTORY_TRACK`.
 ///
-/// Khi đủ điều kiện, hàm tự ghi `<name>.qc.json` từ `state["qc"]` và trả `Ok(Some(qc_path))`.
-/// Ngược lại trả `Ok(None)` để `run_step` tiếp tục chạy `opencut_ptc.py` với `NATIVE_RENDERED_ENV`.
+/// Nếu `<name>.tts.json` có mảng `questions` (bài QBank) kèm `audio` hợp lệ, hàm tự ghi
+/// `<name>.qbank.json` qua `qbank::write_qbank_manifest`, rồi ghi `<name>.qc.json` từ `state["qc"]`
+/// và trả `Ok(Some(qc_path))`. Ngược lại trả `Ok(None)` để `run_step` tiếp tục `opencut_ptc.py`.
 async fn try_complete_native_render_tail(
     step: &Step,
     output: &Path,
@@ -1061,17 +1061,30 @@ async fn try_complete_native_render_tail(
     let Some(obj) = state.as_object() else {
         return Ok(None);
     };
-    let has_questions = match obj.get("questions") {
-        None | Some(serde_json::Value::Null) => false,
-        Some(serde_json::Value::Array(items)) => !items.is_empty(),
-        Some(_) => return Ok(None),
-    };
-    if has_questions {
-        return Ok(None);
-    }
     let Some(qc) = obj.get("qc").filter(|v| v.is_object()) else {
         return Ok(None);
     };
+    match obj.get("questions") {
+        None | Some(serde_json::Value::Null) => {}
+        Some(serde_json::Value::Array(items)) if items.is_empty() => {}
+        Some(serde_json::Value::Array(items)) => {
+            let Some(audio_str) = obj
+                .get("audio")
+                .and_then(serde_json::Value::as_str)
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+            else {
+                return Ok(None);
+            };
+            crate::qbank::write_qbank_manifest(out_dir, stem, items, Path::new(audio_str), qc)
+                .map_err(|err| RunnerError::Native {
+                    // CLONE_REASON: RunnerError::Native sở hữu nhãn bước
+                    label: step.label.clone(),
+                    message: err.to_string(),
+                })?;
+        }
+        Some(_) => return Ok(None),
+    }
     let mut body = serde_json::to_string_pretty(qc).map_err(|err| RunnerError::Native {
         // CLONE_REASON: RunnerError::Native sở hữu nhãn bước
         label: step.label.clone(),
@@ -1803,17 +1816,34 @@ mod tests {
             .expect("ok");
         assert!(res.is_none());
 
-        // 4. Non-empty QBank questions -> fallback
-        let qbank_state = serde_json::json!({
-            "questions": [{ "id": "q1" }],
-            "qc": { "ok": true }
+        // 4. Non-empty QBank questions with missing/empty audio -> fallback
+        let qbank_no_audio = serde_json::json!({
+            "questions": [{ "id": 7323 }],
+            "audio": "   ",
+            "qc": { "voice": { "ok": true }, "engine": { "ok": true } }
         });
-        fs::write(tmp.join("demo.tts.json"), qbank_state.to_string()).expect("write qbank");
+        fs::write(tmp.join("demo.tts.json"), qbank_no_audio.to_string()).expect("write qbank");
         let res = try_complete_native_render_tail(&render_step, &mp4, None)
             .await
             .expect("ok");
         assert!(res.is_none());
         assert!(!tmp.join("demo.qc.json").exists());
+
+        // 4b. Non-empty QBank questions with valid audio -> writes demo.qbank.json and skips Python
+        let qbank_ok = serde_json::json!({
+            "questions": [{ "id": 7323 }],
+            "audio": "demo.mp3",
+            "qc": { "voice": { "ok": true }, "engine": { "ok": true } }
+        });
+        fs::write(tmp.join("demo.tts.json"), qbank_ok.to_string()).expect("write qbank ok");
+        let res = try_complete_native_render_tail(&render_step, &mp4, None)
+            .await
+            .expect("ok");
+        assert_eq!(res, Some(tmp.join("demo.qc.json")));
+        let qbank_manifest = fs::read_to_string(tmp.join("demo.qbank.json")).expect("qbank.json");
+        assert!(qbank_manifest.contains(r#""attach_audio""#));
+        let _ = fs::remove_file(tmp.join("demo.qc.json"));
+        let _ = fs::remove_file(tmp.join("demo.qbank.json"));
 
         // 5. Absent or null questions with object qc -> eligible to skip
         let no_q = serde_json::json!({ "qc": { "ok": true } });

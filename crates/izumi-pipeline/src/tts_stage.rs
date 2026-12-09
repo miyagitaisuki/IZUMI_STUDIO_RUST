@@ -166,11 +166,11 @@ fn io_err(path: &Path, source: std::io::Error) -> TtsStageError {
     }
 }
 
-fn is_speech(line: &str) -> bool {
+pub(crate) fn is_speech(line: &str) -> bool {
     SPEECH_RE.is_match(line) && !line.trim_start().starts_with("[pause")
 }
 
-fn to_textts_ruby(text: &str) -> String {
+pub(crate) fn to_textts_ruby(text: &str) -> String {
     QBANK_RUBY_RE.replace_all(text, "$1{$2}").into_owned()
 }
 
@@ -587,7 +587,7 @@ fn build_dialogue_body(title: &str, name: &str, script: &str, roles: Option<&Val
     body
 }
 
-async fn voice_with_qc(
+pub(crate) async fn voice_with_qc(
     client: &TexttsClient,
     cfg: &TtsStageConfig,
     tts_cfg: &TtsConfig,
@@ -767,7 +767,7 @@ async fn fetch_audio_queries(
     queries
 }
 
-async fn build_timelock_outputs(
+pub(crate) async fn build_timelock_outputs(
     client: &TexttsClient,
     cfg: &TtsStageConfig,
     translated_path: &Path,
