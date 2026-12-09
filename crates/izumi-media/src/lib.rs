@@ -1,6 +1,6 @@
 use std::path::Path;
 use std::process::Stdio;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use thiserror::Error;
 use tokio::process::Command;
@@ -179,16 +179,78 @@ pub(crate) fn ffmpeg_program() -> String {
         .unwrap_or_else(|| "ffmpeg".to_string())
 }
 
-/// Chạy ffmpeg ghi đè đầu ra, chỉ in lỗi.
+/// Rút gọn câu lệnh FFmpeg phục vụ log có cấu trúc (tối đa `max_chars` ký tự).
+pub(crate) fn format_ffmpeg_command(program: &str, args: &[String], max_chars: usize) -> String {
+    let mut raw = String::from(program);
+    for arg in args {
+        raw.push(' ');
+        raw.push_str(arg);
+    }
+    let mut chars = raw.chars();
+    let mut out = String::new();
+    for _ in 0..max_chars {
+        match chars.next() {
+            Some(ch) => out.push(ch),
+            None => return out,
+        }
+    }
+    if chars.next().is_some() {
+        out.push_str("...");
+    }
+    out
+}
+
+/// Suy đoán đường dẫn file đầu ra từ đối số cuối cùng của FFmpeg (bỏ qua `-` / cờ `-...`).
+pub(crate) fn infer_ffmpeg_output_path(args: &[String]) -> Option<&Path> {
+    let last = args.last()?.trim();
+    if last.is_empty() || last == "-" || last.starts_with('-') {
+        return None;
+    }
+    Some(Path::new(last))
+}
+
+/// Chạy ffmpeg ghi đè đầu ra, chỉ in lỗi, kèm log thời lượng và dung lượng đầu ra.
 pub(crate) async fn run_ffmpeg(
     program: &str,
     args: Vec<String>,
     timeout_ms: u64,
 ) -> Result<(), MediaError> {
+    let output_path = infer_ffmpeg_output_path(&args).map(Path::to_path_buf);
     let mut full = vec!["-y".to_string(), "-v".to_string(), "error".to_string()];
     full.extend(args);
-    run_cmd(program, &full, timeout_ms).await?;
-    Ok(())
+    let cmd_summary = format_ffmpeg_command(program, &full, 240);
+    let started = Instant::now();
+    let res = run_cmd(program, &full, timeout_ms).await;
+    let duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+    match res {
+        Ok(_) => {
+            let output_bytes = match output_path.as_deref() {
+                Some(path) => tokio::fs::metadata(path)
+                    .await
+                    .map(|m| m.len())
+                    .unwrap_or(0),
+                None => 0,
+            };
+            tracing::info!(
+                target: "izumi_media::ffmpeg",
+                command = %cmd_summary,
+                duration_ms,
+                output_bytes,
+                "ffmpeg command completed"
+            );
+            Ok(())
+        }
+        Err(err) => {
+            tracing::warn!(
+                target: "izumi_media::ffmpeg",
+                command = %cmd_summary,
+                duration_ms,
+                error = %err,
+                "ffmpeg command failed"
+            );
+            Err(err)
+        }
+    }
 }
 
 /// Tạo thư mục cha của `out` nếu chưa có.
@@ -387,5 +449,38 @@ mod tests {
         let dur = parse_ffprobe_duration("123.456\r\n").expect("valid duration");
         assert!((dur - 123.456).abs() < 1e-6);
         assert!(parse_ffprobe_duration("N/A").is_err());
+    }
+}
+
+#[cfg(test)]
+mod ffmpeg_telemetry_tests {
+    use super::{format_ffmpeg_command, infer_ffmpeg_output_path};
+    use std::path::Path;
+
+    #[test]
+    fn format_ffmpeg_command_truncates_safely() {
+        let args = vec![
+            "-i".to_string(),
+            "in.mp4".to_string(),
+            "out.mp4".to_string(),
+        ];
+        assert_eq!(
+            format_ffmpeg_command("ffmpeg", &args, 64),
+            "ffmpeg -i in.mp4 out.mp4"
+        );
+        assert_eq!(format_ffmpeg_command("ffmpeg", &args, 10), "ffmpeg -i ...");
+    }
+
+    #[test]
+    fn infer_ffmpeg_output_path_skips_flags_and_stdout() {
+        assert_eq!(
+            infer_ffmpeg_output_path(&["-i".to_string(), "a.mp4".to_string(), "b.mp4".to_string()]),
+            Some(Path::new("b.mp4"))
+        );
+        assert_eq!(
+            infer_ffmpeg_output_path(&["-f".to_string(), "null".to_string(), "-".to_string()]),
+            None
+        );
+        assert_eq!(infer_ffmpeg_output_path(&["-version".to_string()]), None);
     }
 }
