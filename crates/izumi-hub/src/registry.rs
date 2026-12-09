@@ -2008,23 +2008,6 @@ fn default_services() -> Vec<(&'static str, Value)> {
             }),
         ),
         (
-            "lesson_jobs",
-            json!({
-                "title": "OpenCut Lesson Jobs",
-                "kind": "daemon",
-                "repo": "opencut",
-                "command": ["{python}", "scripts/lesson_jobs.py", "serve", "--port", "{port}"],
-                "port": 8790,
-                "health": "/health",
-                "url_env": "LESSON_JOBS_URL",
-                "depends_on": ["textts", "imeji_v2"],
-                "start_timeout": 45.0,
-                "description": "Hàng đợi dựng video: textts -> cảnh -> render -> mix -> QC -> chờ người duyệt đăng.",
-                "links": {"Dashboard": "/dashboard"},
-                "data_dirs": {"lessons": "lessons"}
-            }),
-        ),
-        (
             "opencut",
             json!({
                 "title": "OpenCut CLI",

@@ -527,6 +527,11 @@ pub fn relocate_sqlite(
             path: db.to_path_buf(),
             source,
         })?;
+    conn.execute_batch("PRAGMA foreign_keys = ON;")
+        .map_err(|source| LessonError::Sqlite {
+            path: db.to_path_buf(),
+            source,
+        })?;
 
     let tables = list_user_tables(&conn, db)?;
     let mut changes: Vec<(String, String, i64, String)> = Vec::new();

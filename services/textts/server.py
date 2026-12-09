@@ -66,11 +66,12 @@ app = FastAPI(
     lifespan=_lifespan,
 )
 
-# Cho phép CORS để các client web / local AI tool có thể gọi
+# Chỉ cho phép CORS từ loopback nội bộ (tránh wildcard kèm credentials)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=[],
+    allow_origin_regex=r"^https?://(127\.0\.0\.1|localhost)(:\d+)?$",
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )

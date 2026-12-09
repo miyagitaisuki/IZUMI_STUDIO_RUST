@@ -117,15 +117,7 @@ impl TempWorkspace {
     fn registry(&self, services: Value) -> Registry {
         let mut svc_map = serde_json::Map::new();
         for off in [
-            "aivis",
-            "qbank",
-            "textts",
-            "imeji",
-            "imeji_v2",
-            "lesson_jobs",
-            "opencut",
-            "line_cut",
-            "blender",
+            "aivis", "qbank", "textts", "imeji", "imeji_v2", "opencut", "line_cut", "blender",
         ] {
             svc_map.insert(off.to_string(), json!({ "enabled": false }));
         }

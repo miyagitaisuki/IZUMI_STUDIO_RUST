@@ -610,13 +610,15 @@ async function loadOverview(fresh = false) {
     const jobs = lj.jobs || lj.recent || [];
     const totalJobs = lj.total ?? jobs.length ?? 0;
     const el = $("kpi-lessons-val");
-    if (el) el.textContent = lj.available ? String(totalJobs) : "Tắt";
+    if (el) el.textContent = lj.available ? String(totalJobs) : "Rust CLI";
     const cards = [
-      ["lesson_jobs", lj.available ? `${totalJobs} job` : (lj.error || "chưa bật"), !!lj.available],
       ["textts", (o.textts || {}).available ? "sẵn sàng" : ((o.textts || {}).error || "chưa bật"), !!(o.textts || {}).available],
       ["imeji_budget", (o.imeji_budget || {}).available ? "sẵn sàng" : ((o.imeji_budget || {}).error || "chưa bật"), !!(o.imeji_budget || {}).available],
     ];
-    const summaryHtml = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">${cards.map(([k, v, ok]) => `
+    if (lj.available) {
+      cards.unshift(["lesson_jobs", `${totalJobs} job`, true]);
+    }
+    const summaryHtml = `<div class="grid grid-cols-1 sm:grid-cols-${cards.length} gap-2.5 mb-3">${cards.map(([k, v, ok]) => `
       <div class="p-2.5 rounded-lg border border-border-subtle bg-slate-50/70">
         <div class="text-[11px] font-mono text-ink-muted">${esc(k)}</div>
         <div class="text-xs font-medium mt-0.5 ${ok ? "text-emerald-text" : "text-ink-secondary"}">${esc(v)}</div>
@@ -627,7 +629,7 @@ async function loadOverview(fresh = false) {
             <span class="font-mono font-medium text-ink-primary">${esc(x.name || x.id || x.slug)}</span>
             <span class="px-2 py-0.5 rounded-full bg-slate-100 text-ink-secondary">${esc(x.stage || x.status || "ready")}</span>
           </div>`).join("")}</div>`
-      : '<div class="text-xs text-ink-muted">Bật dịch vụ `lesson_jobs` để xem danh sách bài học trực tiếp.</div>';
+      : '<div class="text-xs text-ink-muted">Chạy dựng bài bằng `izumi pipeline build` (thuần Rust).</div>';
     $("overview-pipeline").innerHTML = summaryHtml + listHtml;
   } catch { $("overview-pipeline").innerHTML = '<div class="text-xs text-ink-muted">Không tải được tổng quan.</div>'; }
 }

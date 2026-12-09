@@ -1,44 +1,42 @@
-# Sổ tay Đóng gói `izumi.exe` & Cắt Python Điều phối (Chặng 8)
+# Sổ tay Đóng gói `izumi.exe` & Cắt Một Chiều Sang Thuần Rust (Chặng 8+)
 
-Tài liệu này khóa quy trình build bản phát hành `izumi.exe`, tiêu chí **10 bài thật liên tiếp** trước khi gỡ bỏ lớp điều phối Python, và danh mục đồng bộ tài liệu toàn dự án.
+Tài liệu này khóa quy trình build bản phát hành `izumi.exe`, chủ trương **cắt một chiều sang thuần Rust** (khóa ngày `2026-12-09`), và danh mục dọn sạch toàn bộ Python thừa ngoài danh sách dịch vụ bắt buộc.
 
 ## 1. Build bản phát hành `izumi.exe`
 
-Workspace đã cấu hình `[profile.release]` trong `Cargo.toml` (`lto = "thin"`, `codegen-units = 1`, `strip = "symbols"`):
+Workspace đã cấu hình `[profile.release]` trong `Cargo.toml` (`lto = "thin"`, `codegen-units = 1`, `strip = "symbols"`). Để ghép MP4 trong tiến trình (thay hoàn toàn đường Python render), luôn bật cờ `--features native-render`:
 
 ```powershell
-# Build binary phát hành tối ưu
-cargo build --release -p izumi-cli
+# Trên Windows, đảm bảo đã chuẩn bị FFmpeg C libs tại apps/opencut/.cache/media/current
+# (hoặc đặt biến môi trường FFMPEG_DIR theo apps/opencut/HUONG-DAN-WINDOWS.md)
+cargo build --release -p izumi-cli --features native-render
 
 # Xác minh môi trường sản xuất (FFmpeg, ffprobe, bun, node, npm, git, blender, GPU, AivisSpeech :10101)
 .\target\release\izumi.exe doctor
 ```
 
-Bản phát hành gồm 1 file `izumi.exe` đi kèm Remotion bundle (`apps/opencut/apps/intro`) và 4 dịch vụ thật đã ghim (`AivisSpeech :10101`, `textts :8000`, `imeji_v2 :8002`, `Blender 4.5.17 LTS`).
+Bản phát hành gồm 1 file `izumi.exe` đi kèm Remotion bundle (`apps/opencut/apps/intro`) và đúng **5 thành phần Python bắt buộc** (`services/textts :8000`, `services/imeji :8002`, `packages/izumi_blender`, `packages/line_cut/scripts/font_strokes.py`, `apps/opencut/scripts/whisper_sidecar.py`) cộng `AivisSpeech :10101`.
 
-## 2. Điều kiện cắt Python điều phối (10 bài thật liên tiếp)
+## 2. Chủ trương cắt một chiều thuần Rust (khóa 2026-12-09)
 
-> **Cổng duyệt bắt buộc:** Tuyệt đối **không xóa** `4_build.py`, phần điều phối của `opencut_ptc.py`, hay `vislib` Python cho tới khi hoàn tất đủ **10/10 bài thật liên tiếp** dưới đây (không lệch QC, không cần sửa tay) và được thầy duyệt.
+> **Quyết định chính thức:** Tạm dừng sản xuất video vô thời hạn để chuyển dứt điểm 100% tầng điều phối sang thuần Rust. **Không rollback**, **không giữ tương thích ngược** cho `make_visuals.py` hay `vislib` Python, và **không chờ tiêu chí 10 bài thật** cũ.
 
-| # | Mã bài | Định dạng (`visuals.toml` / `.py`) | `izumi parity` / Audio QC (`LUFS`, `dBTP`) | Khung đen / Lệch frame | Kết luận |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | `try-n2-1-8` | `visuals.toml` | Hydrogen `82/100 PASS`; `-16.0 LUFS` / `-2.2 dBFS` (Short: `-15.7 LUFS` / `-4.0 dBFS`) | `0 / 0` | Đạt (2026-12-08) |
-| 2 | `...` | `visuals.toml` | `...` | `0 / 0` | Chờ chạy |
-| 3 | `...` | `visuals.toml` | `...` | `0 / 0` | Chờ chạy |
-| 4 | `...` | `visuals.toml` | `...` | `0 / 0` | Chờ chạy |
-| 5 | `...` | `visuals.toml` | `...` | `0 / 0` | Chờ chạy |
-| 6 | `...` | `visuals.toml` | `...` | `0 / 0` | Chờ chạy |
-| 7 | `...` | `visuals.toml` | `...` | `0 / 0` | Chờ chạy |
-| 8 | `...` | `visuals.toml` | `...` | `0 / 0` | Chờ chạy |
-| 9 | `...` | `visuals.toml` | `...` | `0 / 0` | Chờ chạy |
-| 10 | `...` | `visuals.toml` | `...` | `0 / 0` | Chờ chạy |
+### Lộ trình PR hoàn tất cắt Python
 
-## 3. Checklist sau khi đạt 10/10 bài & thầy duyệt cắt
+| PR | Phạm vi | Trạng thái |
+| :--- | :--- | :--- |
+| **PR #133–#139** | Xóa Hub Python, port `tts`/`scenes`/`qbank`/`short`/`factory`, xóa `4_build.py`/`opencut_ptc.py`/`2b_gen_assets.py`, đồng bộ tài liệu | Đã gộp |
+| **PR #140** | Dọn `docs/archive/`, tối ưu CI path filters & cache | Đã gộp |
+| **PR #143** | Cắt hoàn toàn `make_visuals.py`, `ruff_python_*`, fallback `opencut_ptc.py --render` trong `crates/` | Đã mở (Draft) |
+| **Đợt gỡ `lesson_jobs` & audit** (`feat/ch8-remove-lesson-jobs-and-audit-fixes`) | Gỡ daemon `lesson_jobs.py` khỏi `izumi-hub`/`izumi-cli`/`opencut-cli` MCP + vá các mục P0/P1 từ báo cáo audit bảo mật & độ ổn định | Đang triển khai |
+| **Các PR dọn Python kế tiếp** | Chuyển 3 CI guard sang Rust/Bash, xóa ~159 file `.py` thừa ngoài `tests/golden_lessons/`, và PR riêng dọn 19 file `.py` trong `tests/golden_lessons/fixtures/` | Kế tiếp |
 
-- [x] Xóa lớp điều phối Python cũ (`apps/opencut/pipeline/4_build.py`, `apps/opencut/scripts/opencut_ptc.py`, `apps/opencut/pipeline/2b_gen_assets.py` — PR #138; giữ `vislib` Python tới khi ngừng nhận `make_visuals.py`).
-- [x] Giữ lại các dịch vụ AI/render chuyên dụng (`services/textts`, `services/imeji`, `packages/izumi_blender`, Remotion `apps/opencut/apps/intro`, `whisper_sidecar.py`).
-- [x] Cập nhật đồng bộ: `CLAUDE.md` ➔ `AGENTS.md` (`python tools/sync_agent_rules.py --check`), `video-pipeline.md`, `SKILL.md` và bản sao trong `workspace/gemini-drive-pack/` (PR #139; chạy `upload_pack.ps1 -Update` trên Windows để đẩy lên Drive).
-- [ ] Chạy toàn bộ CI (`cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, `check_rust_arch.py`, `check_rust_guardrails.ps1`) xác nhận xanh 100%.
+## 3. Checklist hoàn tất Chặng 8+
+
+- [x] Xóa lớp điều phối Python cũ (`4_build.py`, `opencut_ptc.py`, `2b_gen_assets.py` — PR #138; `make_visuals.py` & `ruff_python_*` — PR #143; gỡ `lesson_jobs.py` khỏi Hub/CLI/MCP).
+- [x] Giữ lại đúng 5 dịch vụ/script AI/render chuyên dụng (`services/textts`, `services/imeji`, `packages/izumi_blender`, `packages/line_cut/scripts/font_strokes.py`, `apps/opencut/scripts/whisper_sidecar.py`).
+- [ ] Xóa sạch toàn bộ `.py` thừa trong `apps/opencut/scripts/`, `apps/opencut/pipeline/`, `tools/`, `tests/golden_lessons/fixtures/` ở các PR kế tiếp.
+- [ ] Chạy toàn bộ CI (`cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, Tauri clippy/test) xanh 100% trước khi mở lại sản xuất video.
 
 <!-- BEGIN:HANDOVER-DB-SNAPSHOT -->
 ## Snapshot Quality DB (`izumi gate handover`)

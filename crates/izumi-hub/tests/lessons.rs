@@ -143,26 +143,6 @@ fn test_group_member_disabled_is_skipped() {
 }
 
 #[test]
-fn test_lesson_jobs_needs_imeji_v2() {
-    let (_tmp, reg) = make_group_workspace("lesson_jobs_dep");
-    let order: Vec<&str> = reg
-        .start_order(&["lesson_jobs"])
-        .expect("start_order")
-        .into_iter()
-        .map(|s| s.name.as_str())
-        .collect();
-    let imeji_pos = order
-        .iter()
-        .position(|&name| name == "imeji_v2")
-        .expect("imeji_v2 in order");
-    let jobs_pos = order
-        .iter()
-        .position(|&name| name == "lesson_jobs")
-        .expect("lesson_jobs in order");
-    assert!(imeji_pos < jobs_pos);
-}
-
-#[test]
 fn test_plan() {
     let (_tmp, root, _dest) = make_lessons_fixture("plan");
     let rows: BTreeMap<String, _> = lessons::plan(&root, 14.0)

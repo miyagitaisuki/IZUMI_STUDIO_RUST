@@ -428,3 +428,27 @@ fn test_mcp_config_shape() {
     assert!(!cli_cmd.contains("-m izumi"));
     assert!(!cli_cmd.contains("PYTHONPATH"));
 }
+
+#[tokio::test]
+async fn test_proxy_rejects_crlf_injection() {
+    let (_tmp, _reg, _state, app) = make_hub("proxy_crlf", None);
+    let (code, body) = call_app(
+        &app,
+        "GET",
+        "/svc/lesson_jobs/quota%0d%0aX-Injected:%201",
+        None,
+        &[],
+    )
+    .await;
+    assert_eq!(code, StatusCode::BAD_REQUEST, "path crlf body: {body}");
+
+    let (qcode, qbody) = call_app(
+        &app,
+        "GET",
+        "/svc/lesson_jobs/quota?a=1%0aX-Injected:1",
+        None,
+        &[],
+    )
+    .await;
+    assert_eq!(qcode, StatusCode::BAD_REQUEST, "query crlf body: {qbody}");
+}

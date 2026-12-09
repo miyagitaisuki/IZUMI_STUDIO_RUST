@@ -72,7 +72,8 @@ struct AudioTrack {
     next_pts: i64,
 }
 
-// The scaler holds a raw `SwsContext`; the writer owns it exclusively.
+// SAFETY: `VideoWriter` owns its FFmpeg encoder contexts and raw `SwsContext`
+// exclusively without shared interior mutability, so moving ownership across threads is sound.
 unsafe impl Send for VideoWriter {}
 
 impl VideoWriter {
