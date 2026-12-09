@@ -15,8 +15,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import izumi_client  # noqa: E402
 
-sys.path.insert(0, str(izumi_client.hub_dir()))
-from izumi.commands import CommandError  # noqa: E402
+from izumi_client import CommandError  # noqa: E402
 
 
 class FakeCatalog:

@@ -102,6 +102,8 @@ def local_names(path: Path, roots: list[Path]) -> set[str]:
     """Module/gói cùng thư mục (và các thư mục gốc dự án), để không nhầm là thư viện ngoài."""
     names: set[str] = set()
     for d in {path.parent, *roots}:
+        if not d.is_dir():
+            continue
         for p in d.iterdir():
             if p.suffix == ".py":
                 names.add(p.stem)
@@ -113,8 +115,8 @@ def local_names(path: Path, roots: list[Path]) -> set[str]:
 class StdlibOnly(unittest.TestCase):
     def test_hub_and_tools_use_only_the_standard_library(self):
         problems = []
-        for path in tracked("hub", "tools", "packages/izumi_blender/cli.py"):
-            allowed = STDLIB | local_names(path, [ROOT / "hub", ROOT / "hub" / "izumi"]) | {HUB_PACKAGE}
+        for path in tracked("tools", "packages/izumi_blender/cli.py"):
+            allowed = STDLIB | local_names(path, [])
             allowed |= STDLIB_EXCEPTIONS.get(rel(path), set())
             for name, line, _ in imports(path):
                 if name not in allowed:
