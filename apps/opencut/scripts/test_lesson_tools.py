@@ -10,7 +10,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import lesson_qc  # noqa: E402
-import opencut_ptc  # noqa: E402
 
 
 class Pronunciation(unittest.TestCase):
@@ -60,21 +59,6 @@ class Layout(unittest.TestCase):
             data = lesson_qc.layout_data(Path(tmp), (90, 36, 1830, 680))
             self.assertTrue(data["ok"], data)
             self.assertIn("skipped", data["scenes"][0])
-
-
-class LessonScript(unittest.TestCase):
-    def test_chapters_translation_and_plain_script(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "x.script.vi.txt"
-            path.write_text(
-                "# comment\n## Mở bài\n[1] こんにちは。 // Xin chào.\n[pause=500]\n## Hội thoại\n[2] はい。 // Vâng.\n[3] いいえ。 // Không.\n",
-                encoding="utf-8",
-            )
-            plain, translated, chapters = opencut_ptc.parse_lesson_script(path)
-            self.assertEqual(plain, "[1] こんにちは。\n[pause=500]\n[2] はい。\n[3] いいえ。\n")
-            self.assertIn("// Vâng.", translated)
-            self.assertNotIn("##", translated)
-            self.assertEqual(chapters, [("Mở bài", 0), ("Hội thoại", 1)])
 
 
 if __name__ == "__main__":

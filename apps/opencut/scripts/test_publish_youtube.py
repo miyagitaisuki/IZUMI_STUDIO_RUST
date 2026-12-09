@@ -6,7 +6,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lesson_jobs
-import opencut_ptc
 import publish_youtube
 
 
@@ -85,64 +84,7 @@ class PublishYoutubeTests(unittest.TestCase):
             self.assertEqual(cmd[cmd.index("--thumbnail") + 1], str(out / "minna-16.short-1.thumb.png"))
             self.assertEqual(runner._publish_units(job), 1750)
 
-    def test_build_thumbnail_spec_long_and_short(self):
-        with tempfile.TemporaryDirectory() as td:
-            vis = Path(td) / "minna-15.short-1.visuals.json"
-            vis.write_text(json.dumps({
-                "scenes": [
-                    {"template": "grammar", "title": "Xin phép", "result": {"text": "〜てもいいですか"}},
-                    {"template": "examples", "items": [
-                        {"text": "写真{しゃしん}を撮{と}ってもいいですか", "translation": "chụp ảnh"},
-                        {"text": "ここに座{すわ}ってもいいですか", "translation": "ngồi đây"},
-                        {"text": "海{うみ}で泳{およ}いでもいいですか", "translation": "bơi"},
-                    ]},
-                ]
-            }, ensure_ascii=False), encoding="utf-8")
-            long_spec = opencut_ptc.build_thumbnail_spec("minna-15", title="Bài 15", visuals_path=vis, is_short=False)
-            self.assertEqual(long_spec["lessonLabel"], "BÀI 15")
-            self.assertEqual(long_spec["ribbon"], "〜てもいいですか")
-            self.assertEqual(len(long_spec["examples"]), 3)
-            self.assertNotIn("short", long_spec)
 
-            short_spec = opencut_ptc.build_thumbnail_spec("minna-15.short-1", title="Bài 15", visuals_path=vis, is_short=True)
-            self.assertTrue(short_spec["short"])
-            self.assertEqual(len(short_spec["examples"]), 2)
-            self.assertEqual(short_spec["examples"][0]["jp"], "写真を撮ってもいいですか")
-
-            vis19 = Path(td) / "minna-19.visuals.json"
-            vis19.write_text(json.dumps({
-                "scenes": [
-                    {"template": "vn", "board": {"title": "気{き}をつける た形{けい}", "formula": "[[て]] → [[た]] ／ [[で]] → [[だ]]"}},
-                    {"template": "vn", "board": {"title": "た形{けい}に変{か}えよう", "drills": [
-                        {"word": "登{のぼ}ります", "tail": "→ 登{のぼ}った"},
-                        {"word": "泊{と}まります", "tail": "→ 泊{と}まった"},
-                    ]}},
-                ]
-            }, ensure_ascii=False), encoding="utf-8")
-            spec19 = opencut_ptc.build_thumbnail_spec("minna-19", title="第19課", visuals_path=vis19)
-            self.assertEqual(spec19["ribbon"], "〜た形")
-            self.assertEqual(spec19["examples"][0]["jp"], "登ります → 登った")
-
-    def test_build_thumbnail_spec_business_series(self):
-        """Loạt 【ビジネス日本語】: nhãn chương, tên loạt, chủ đề từ tiêu đề, ví dụ từ thẻ まとめ (không phải Minna)."""
-        with tempfile.TemporaryDirectory() as td:
-            vis = Path(td) / "biz-x.visuals.json"
-            vis.write_text(json.dumps({"scenes": [
-                {"template": "vn", "board": {"title": "ルール", "style": "cards", "rows": [{"jp": "件名{けんめい}"}]}},
-                {"template": "vn", "board": {"title": "今日{きょう}のまとめ", "style": "cards", "rows": [
-                    {"jp": "連絡{れんらく}は締{し}め切{き}り"}, {"jp": "お礼{れい}は素早{すばや}く"}]}},
-            ]}, ensure_ascii=False), encoding="utf-8")
-            spec = opencut_ptc.build_thumbnail_spec(
-                "biz-x", title="【ビジネス日本語】第4章 ② メールの文例 | Tiếng Nhật cho người Việt", visuals_path=vis)
-            self.assertEqual(spec["layout"], "business")
-            self.assertEqual(spec["jpLines"], ["第4章 ②", "メールの", "文例"])
-            self.assertEqual(spec["viLines"][0], "Chương 4 ②:")
-            self.assertTrue(spec["background"].startswith("thumbnails/biz/"))
-            (Path(td) / "thumbnail.json").write_text(json.dumps(
-                {"jp": ["第4章", "メールの文例"], "vi": ["Chương 4", "Mẫu email"]}, ensure_ascii=False), encoding="utf-8")
-            custom = opencut_ptc.build_thumbnail_spec("biz-x", title="【ビジネス日本語】第4章 ② メールの文例", visuals_path=vis)
-            self.assertEqual((custom["jpLines"], custom["viLines"]), (["第4章", "メールの文例"], ["Chương 4", "Mẫu email"]))
-            self.assertNotIn("Minna", json.dumps(spec, ensure_ascii=False))
 
     def test_channel_listing_and_full_video_edit(self):
         from unittest import mock
@@ -223,44 +165,6 @@ class PublishYoutubeTests(unittest.TestCase):
 
 
 
-    def test_option_a_vietnamese_titles_parse_business_and_try_n2(self):
-        biz = opencut_ptc.build_thumbnail_spec(
-            "biz-req-ch3-1",
-            title="【Tiếng Nhật thương mại】Chương 3 ① | Cách viết thư đề nghị (依頼状)",
-        )
-        self.assertEqual(biz["layout"], "business")
-        self.assertEqual(biz["jpLines"][0], "第3章 ①")
-        self.assertIn("依頼状", biz["topic"])
-        self.assertEqual(biz["viLines"][0], "Chương 3 ①:")
-
-        tryn2 = opencut_ptc.build_thumbnail_spec(
-            "try-n2-61-65",
-            title="【TRY! N2】Bài 7 (61–65) | Ngữ pháp N2: 〜一方で, 〜ことから",
-        )
-        self.assertEqual(tryn2["layout"], "try-n2")
-        self.assertEqual(tryn2["lessonLines"], ["第7課", "(61〜65)"])
-        self.assertNotEqual(tryn2["jpLines"], ["第7課"])
-
-        # W1: TRY! N2 Option A với chủ đề Nhật sau dấu |
-        tryn2_ch6 = opencut_ptc.build_thumbnail_spec(
-            "try-n2-48-52",
-            title="【TRY! N2】Bài 6 (48–52) | Ngữ pháp N2: 苦労した5年間 (1)",
-        )
-        self.assertIn("苦労", "".join(tryn2_ch6["jpLines"]))
-
-        # W2: Business Option A thuần tiếng Việt sau | không nhét câu Việt vào jpLines
-        biz_vi = opencut_ptc.build_thumbnail_spec(
-            "biz-mail-ch4-1",
-            title="【Tiếng Nhật thương mại】Chương 4 ① | Cấu trúc & định dạng email công việc cơ bản",
-        )
-        self.assertEqual(biz_vi["jpLines"], ["第4章 ①"])
-
-        # W3: Minna topic tiếng Việt không bị cắt ngang giữa chữ
-        minna = opencut_ptc.build_thumbnail_spec(
-            "minna-20",
-            title="【Minna no Nihongo】Bài 20 | Thể thông thường & hội thoại thân mật (普通形)",
-        )
-        self.assertFalse(minna["topic"].endswith("thâ"))
 
 
 if __name__ == "__main__":

@@ -97,7 +97,6 @@ class AssetsAreWired(unittest.TestCase):
         for rel in (
             "promo/upscale.py",
             "scripts/imeji_v2.py",
-            "scripts/opencut_ptc.py",
             "scripts/vislib/guardrails.py",
         ):
             self.assertIsNone(

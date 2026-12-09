@@ -3,7 +3,6 @@ import json
 import os
 import sys
 import tempfile
-import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -14,7 +13,6 @@ if str(REPO) not in sys.path:
 if str(REPO / "scripts") not in sys.path:
     sys.path.insert(0, str(REPO / "scripts"))
 
-import opencut_ptc  # noqa: E402
 from scripts.vislib import (  # noqa: E402
     ACCENT,
     BG,
@@ -143,25 +141,6 @@ class TestVislib(unittest.TestCase):
             vjson.write_text(json.dumps({"scenes": [{"template": "title", "cue": 0, "title": "Test"}]}), encoding="utf-8")
             self.assertEqual(vislib_cli(["check", str(vjson)]), 0)
 
-    def test_opencut_ptc_check_vislib_submission(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            d = Path(tmp)
-            r_missing = opencut_ptc.check_vislib_submission(d, strict=False)
-            self.assertFalse(r_missing["ok"])
-            with self.assertRaises(opencut_ptc.PtcError):
-                opencut_ptc.check_vislib_submission(d, strict=True)
-
-            vjson = d / "x.visuals.json"
-            vjson.write_text("{}", encoding="utf-8")
-            time.sleep(0.02)
-            mv = d / "make_visuals.py"
-            mv.write_text("from scripts.vislib import *\n", encoding="utf-8")
-            # Set vjson mtime explicitly older by 5 seconds to test stale detection
-            old_t = mv.stat().st_mtime - 5.0
-            os.utime(vjson, (old_t, old_t))
-            r_stale = opencut_ptc.check_vislib_submission(d, vjson, strict=True)
-            self.assertTrue(r_stale["ok"])
-            self.assertTrue(r_stale["stale"])
 
     def test_invalid_outfit_raises(self):
         self.assertIn("izumi_teacher", OUTFITS)
