@@ -59,36 +59,23 @@ fn toml_only_lesson_uses_native_step_and_skips_make_visuals() {
 }
 
 #[test]
-fn both_files_is_an_error_unless_a_side_is_chosen() {
-    let root = scratch("both");
-    let lesson = root.join("demo-both");
-    fs::create_dir_all(&lesson).expect("mkdir");
-    fs::write(lesson.join("visuals.toml"), "schema = \"x\"\n").expect("toml");
-    fs::write(lesson.join("make_visuals.py"), "").expect("py");
-    assert!(resolve_visuals_source(&lesson, VisualsSource::Auto).is_err());
-    assert!(!resolve_visuals_source(&lesson, VisualsSource::Make).expect("make"));
-    assert!(resolve_visuals_source(&lesson, VisualsSource::Toml).expect("toml"));
-    let _ = fs::remove_dir_all(&root);
-}
-
-#[test]
 fn toml_choice_without_file_is_an_error() {
     let root = scratch("no_toml");
-    let lesson = root.join("demo-make");
+    let lesson = root.join("demo-empty");
     fs::create_dir_all(&lesson).expect("mkdir");
-    fs::write(lesson.join("make_visuals.py"), "").expect("py");
     // Kế hoạch đòi biết thời lượng bài (fail-closed).
     fs::write(lesson.join("project.yaml"), "target_duration_s: 600\n").expect("yaml");
     assert!(resolve_visuals_source(&lesson, VisualsSource::Toml).is_err());
+    assert!(resolve_visuals_source(&lesson, VisualsSource::Auto).expect("auto"));
     let opts = PlanOptions {
         stage: BuildStage::Full,
         title_override: None,
         level: "N5".to_string(),
-        visuals: VisualsSource::Make,
+        visuals: VisualsSource::Auto,
         ..Default::default()
     };
     let plan = build_lesson_plan(&lesson, &env_for(&root), &opts).expect("plan");
-    assert_eq!(plan.steps[0].label, "gate coder");
+    assert_eq!(plan.steps[0].label, "vislib_toml");
     let _ = fs::remove_dir_all(&root);
 }
 

@@ -34,7 +34,7 @@ pub fn phase_for_step(label: &str) -> &'static str {
     if lower.contains("director") || lower.contains("plan") {
         return "planning";
     }
-    if lower.contains("script") || lower.contains("vislib") || lower.contains("make_visuals") {
+    if lower.contains("script") || lower.contains("vislib") {
         return "script";
     }
     if lower.contains("tts") || lower.contains("voice") {

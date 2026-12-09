@@ -256,7 +256,7 @@ fn schema_error(message: impl Into<String>) -> GateViolation {
         None,
         None,
         message,
-        Some("Sửa storyboard.json theo schema của 2_gate_director.py"),
+        Some("Sửa storyboard.json theo schema của `izumi gate director`"),
     )
 }
 
@@ -1134,19 +1134,6 @@ mod constants_drift_tests {
         let mut out: Vec<String> = items.iter().map(|s| (*s).to_string()).collect();
         out.sort();
         out
-    }
-
-    /// Ngưỡng BGM không có hằng số tên riêng bên Python (nằm trong điều kiện `len(...) > 48`),
-    /// nên không xuất được vào golden. Thay vào đó kiểm trực tiếp mã nguồn Python: nếu Python
-    /// đổi ngưỡng mà Rust không đổi (hoặc ngược lại) thì test này đỏ.
-    #[test]
-    fn bgm_max_chars_matches_python_threshold() {
-        const PY_GATE: &str = include_str!("../../../apps/opencut/pipeline/2_gate_director.py");
-        assert!(
-            PY_GATE.contains("len(self.bgm.strip()) > 48"),
-            "Python gate không còn ngưỡng BGM 48 ký tự; đồng bộ BGM_MAX_CHARS"
-        );
-        assert_eq!(BGM_MAX_CHARS, 48, "BGM_MAX_CHARS phải khớp Python (48)");
     }
 
     #[test]

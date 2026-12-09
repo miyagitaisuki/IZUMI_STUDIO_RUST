@@ -8,9 +8,9 @@ use izumi_gate::tsx_approval::{
     prepare_tsx_approval, tsx_approval_violation, write_tsx_approval, TSX_APPROVAL_FILE,
 };
 
-/// Bài parity hợp lệ (có make_visuals và TSX), sao chép ra thư mục tạm, bỏ file duyệt cũ.
+/// Bài mẫu hợp lệ (dùng `visuals.toml` và TSX), sao chép ra thư mục tạm, bỏ file duyệt cũ.
 fn valid_lesson(tag: &str) -> PathBuf {
-    let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/parity_coder_py/19_tsc_valid");
+    let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/tsx_valid");
     // Đặt trong cây repo (CARGO_TARGET_TMPDIR): tsc của gate tìm tsconfig theo tổ tiên thư mục bài.
     let dst = Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("approve_{tag}"));
     let _ = fs::remove_dir_all(&dst);

@@ -10,7 +10,6 @@ use std::path::Path;
 use serde_json::Value;
 use walkdir::WalkDir;
 
-use crate::coverage::scan_calls;
 use crate::hash::strip_bom;
 
 /// Một vi phạm lane: mã (`LANE_FACTORY` hoặc `LANE_UNREADABLE`), file liên quan và thông điệp.
@@ -63,16 +62,6 @@ pub fn lane_violations(lesson_dir: &Path) -> Vec<LaneViolation> {
     }
 
     let mut out = Vec::new();
-    if let Ok(source) = fs::read_to_string(lesson_dir.join("make_visuals.py")) {
-        if scan_calls(strip_bom(&source)).custom_scene_calls > 0 {
-            out.push(LaneViolation {
-                code: "LANE_FACTORY",
-                file: "make_visuals.py",
-                message: "L.custom_scene(...) is forbidden when project.yaml sets lane='factory'"
-                    .to_string(),
-            });
-        }
-    }
     if has_custom_tsx(lesson_dir) {
         out.push(LaneViolation {
             code: "LANE_FACTORY",

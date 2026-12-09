@@ -536,27 +536,6 @@ mod tests {
         "sidechaincompress=threshold=0.025:ratio=3.5:attack=120:release=1400:makeup=1";
 
     #[test]
-    fn measure_ducking_uses_the_same_chain() {
-        let script = include_str!("../../../apps/opencut/scripts/measure_ducking.py");
-        for line in [
-            format!(
-                "MUSIC_FILTER = \"{}\"",
-                music_filter(0.0).replace("0.0dB", "{music_db}dB")
-            ),
-            format!(
-                "DUCK_FILTER = \"{}\"",
-                duck_filter(DEFAULT_DUCK_RATIO, DEFAULT_DUCK_THRESHOLD)
-                    .replace("0.025", "{threshold}")
-                    .replace("3.5", "{ratio}")
-            ),
-            format!("DUCK_RATIO = {DEFAULT_DUCK_RATIO}"),
-            format!("DUCK_THRESHOLD = {DEFAULT_DUCK_THRESHOLD}"),
-        ] {
-            assert!(script.contains(&line), "measure_ducking.py thiếu: {line}");
-        }
-    }
-
-    #[test]
     fn music_filter_matches_python_default() {
         assert_eq!(music_filter(-7.0), GOLDEN_MUSIC);
     }

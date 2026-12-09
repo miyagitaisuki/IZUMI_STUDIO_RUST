@@ -350,7 +350,7 @@ pub fn verify_approved(lesson_dir: &Path) -> Result<(), Assets2bError> {
     let hash_path = lesson_dir.join("build").join(".approved_hash");
     if !hash_path.exists() {
         return Err(Assets2bError::NotApproved(format!(
-            "missing {} — run `python pipeline/2_gate_director.py {}` first",
+            "missing {} — run `izumi gate director {}` first",
             hash_path.display(),
             sb_path.display()
         )));
@@ -361,7 +361,7 @@ pub fn verify_approved(lesson_dir: &Path) -> Result<(), Assets2bError> {
     let expected = approved.get("storyboard_sha256").and_then(Value::as_str);
     if expected != Some(actual.as_str()) {
         return Err(Assets2bError::NotApproved(format!(
-            "storyboard.json modified since approval — re-run `python pipeline/2_gate_director.py {}`",
+            "storyboard.json modified since approval — re-run `izumi gate director {}`",
             sb_path.display()
         )));
     }

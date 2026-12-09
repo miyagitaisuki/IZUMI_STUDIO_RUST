@@ -21,7 +21,7 @@ pub fn approval_violation(lesson_dir: &Path) -> Option<String> {
     let hash_path = lesson_dir.join(APPROVAL_FILE);
     if !hash_path.exists() {
         return Some(format!(
-            "approval gate: missing {APPROVAL_FILE} — run `python pipeline/2_gate_director.py` first"
+            "approval gate: missing {APPROVAL_FILE} — run `izumi gate director` first"
         ));
     }
     let raw = match fs::read_to_string(&hash_path) {
@@ -44,7 +44,7 @@ pub fn approval_violation(lesson_dir: &Path) -> Option<String> {
         // chars() thay vì cắt byte: giá trị JSON bất kỳ không được làm panic khi cắt sai ranh giới ký tự.
         let shown: String = expected.unwrap_or("<thiếu>").chars().take(12).collect();
         Some(format!(
-            "approval gate: storyboard.json changed since approval (expected {shown}, got {}) — re-run `python pipeline/2_gate_director.py`",
+            "approval gate: storyboard.json changed since approval (expected {shown}, got {}) — re-run `izumi gate director`",
             &actual[..12]
         ))
     }

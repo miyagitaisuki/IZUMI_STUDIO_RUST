@@ -36,16 +36,14 @@ impl PlanEnv {
     }
 }
 
-/// Nguồn sinh `.visuals.json` của bài (Mục 4.6): `make_visuals.py` hoặc `visuals.toml`.
+/// Nguồn sinh `.visuals.json` của bài (Chặng 8 thuần Rust: chỉ còn `visuals.toml`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum VisualsSource {
-    /// `visuals.toml` nếu có; có cả hai file thì báo lỗi (không tự chọn).
+    /// Tự động dùng `visuals.toml`.
     #[default]
     Auto,
-    /// Luôn dùng `make_visuals.py`.
-    Make,
-    /// Luôn dùng `visuals.toml`.
+    /// Bắt buộc có `visuals.toml` trên đĩa (báo lỗi nếu thiếu).
     Toml,
 }
 
@@ -204,32 +202,24 @@ pub fn native_vislib_toml_step(lesson_dir: &Path, name: &str, public_dir: &Path)
     }
 }
 
-/// Chọn nguồn visuals. `Auto` với cả hai file là lỗi: không tự đoán.
+/// Xác nhận nguồn visuals thuần Rust (`visuals.toml`).
 pub fn resolve_visuals_source(lesson_dir: &Path, choice: VisualsSource) -> Result<bool, PlanError> {
     let has_toml = lesson_dir.join("visuals.toml").is_file();
-    let has_make = lesson_dir.join("make_visuals.py").is_file();
     match choice {
-        VisualsSource::Make => Ok(false),
         VisualsSource::Toml if !has_toml => Err(PlanError::Validation(format!(
             "{}: không có visuals.toml (đã chọn --visuals toml)",
             lesson_dir.display()
         ))),
-        VisualsSource::Toml => Ok(true),
-        VisualsSource::Auto if has_toml && has_make => Err(PlanError::Validation(format!(
-            "{}: có cả visuals.toml và make_visuals.py; chỉ giữ một file hoặc chọn bằng --visuals toml|make",
-            lesson_dir.display()
-        ))),
-        VisualsSource::Auto => Ok(has_toml),
+        VisualsSource::Auto | VisualsSource::Toml => Ok(true),
     }
 }
 
-/// Bước "gate coder" dạng native, cùng `program`/`args` Python tương đương với bước subprocess.
-pub fn native_gate_coder_step(py: &str, repo: &Path, lesson_dir: &Path) -> Step {
-    let make_visuals = lesson_dir.join("make_visuals.py").display().to_string();
+/// Bước "gate coder" dạng native (`izumi_gate::run_coder_gate`).
+pub fn native_gate_coder_step(_py: &str, repo: &Path, lesson_dir: &Path) -> Step {
     Step {
         label: "gate coder".to_string(),
-        program: py.to_string(),
-        args: script_args(repo, "pipeline/3_gate_coder.py", &[make_visuals]),
+        program: "izumi-gate".to_string(),
+        args: vec!["coder".to_string(), lesson_dir.display().to_string()],
         cwd: repo.to_path_buf(),
         needs_gpu: false,
         timeout_s: step_timeout_s("gate coder"),
@@ -638,11 +628,7 @@ pub fn build_lesson_plan(
     let file = |suffix: &str| lesson_dir.join(format!("{name}{suffix}"));
     let audio_dir = repo.join("assets").join("audio");
 
-    let use_toml = resolve_visuals_source(lesson_dir, opts.visuals)?;
-    if !use_toml {
-        // 1. gate coder (native: izumi_gate::run_coder_gate, parity với 3_gate_coder.py)
-        steps.push(native_gate_coder_step(py, repo, lesson_dir));
-    }
+    let _use_toml = resolve_visuals_source(lesson_dir, opts.visuals)?;
 
     // Optional: imeji assets
     if has_imeji_prompts(lesson_dir) {
@@ -711,23 +697,12 @@ pub fn build_lesson_plan(
         );
     }
 
-    // 2. make_visuals / vislib_toml (chạy SAU imeji assets & blender shots để asset đã có trên đĩa)
-    if use_toml {
-        steps.push(native_vislib_toml_step(
-            lesson_dir,
-            &name,
-            &intro_app.join("public"),
-        ));
-    } else {
-        push_step(
-            &mut steps,
-            "make_visuals",
-            py,
-            vec![lesson_dir.join("make_visuals.py").display().to_string()],
-            repo,
-            false,
-        );
-    }
+    // 2. vislib_toml (chạy SAU imeji assets & blender shots để asset đã có trên đĩa)
+    steps.push(native_vislib_toml_step(
+        lesson_dir,
+        &name,
+        &intro_app.join("public"),
+    ));
 
     // 3. tts
     // CLONE_REASON: ptc_base dùng chung cho 3 bước tts, scenes và render
@@ -1442,9 +1417,9 @@ mod tests {
             node_bin: "node".to_string(),
         };
         let plan = build_lesson_plan(&lesson, &env, &PlanOptions::default()).expect("plan");
-        // Micro lesson skips brand intro -> 19 steps (15 main + 4 short)
+        // Micro lesson skips brand intro -> 18 steps (14 main + 4 short)
         assert!(!plan.steps.iter().any(|s| s.label == "brand intro"));
-        assert_eq!(plan.steps.len(), 19);
+        assert_eq!(plan.steps.len(), 18);
         let mix = plan.steps.iter().find(|s| s.label == "mix").expect("mix");
         assert!(mix.args.contains(&"upbeat".to_string()));
         assert!(mix.args.contains(&"0".to_string()));
@@ -1521,7 +1496,11 @@ mod tests {
             "title: Demo\ntarget_duration_s: 600\n",
         )
         .expect("yaml");
-        fs::write(lesson.join("make_visuals.py"), "# stub\n").expect("make");
+        fs::write(
+            lesson.join("visuals.toml"),
+            "schema = \"izumi.visuals.toml/1\"\n",
+        )
+        .expect("toml");
         let spec = blender_dir.join("intro_3d.json");
         fs::write(&spec, r#"{"camera":"wide"}"#).expect("spec");
 

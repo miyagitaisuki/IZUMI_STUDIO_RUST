@@ -89,10 +89,6 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: python tools/gen_gate_parity_golden.py --check
-      - name: Golden parity gate Coder (3_gate_coder.py) phải khớp gate Python hiện tại
-        env:
-          PYTHONUTF8: "1"
-        run: python tools/gen_coder_parity_golden.py --check
       - name: Golden ops vislib (Chặng 4 · 4.2) phải khớp bộ ghi hiện tại
         env:
           PYTHONUTF8: "1"
@@ -252,10 +248,6 @@ jobs:
           python -m unittest apps/opencut/scripts/test_vislib_v2_short.py -v
           python -m unittest apps/opencut/scripts/test_lesson_qc_video.py -v
           python -m unittest apps/opencut/scripts/test_gate2_structure.py -v
-      - name: Check gate Coder tsc golden matches the Python gate (needs bun + node_modules)
-        env:
-          PYTHONUTF8: "1"
-        run: python tools/gen_coder_parity_golden.py --tsc --check
       - name: Check vislib golden matches validate.ts (bất đối xứng đi lên, Chặng 4 · 4.1)
         working-directory: apps/opencut/apps/intro
         run: bun run scripts/vislib_golden.ts --check

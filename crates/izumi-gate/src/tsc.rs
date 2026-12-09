@@ -3,7 +3,7 @@
 //! Port `_run_tsc_on_custom_scenes` trong `apps/opencut/pipeline/3_gate_coder.py`: ghi một tsconfig tạm
 //! (kế thừa `apps/opencut/apps/intro/tsconfig.json`, thêm paths cho custom-kit / sketch-kit), chạy
 //! `bun x tsc --noEmit -p <cấu hình>` với cwd là thư mục intro, rồi xoá cấu hình tạm.
-//! Golden: `crates/izumi-gate/tests/parity_coder_py/golden_tsc.json`.
+//! Fixture kiểm thử: `crates/izumi-gate/tests/fixtures/tsx_valid/`.
 
 use std::fs;
 use std::io::Read;
@@ -235,7 +235,7 @@ mod tests {
     #[test]
     fn intro_dir_is_found_from_nested_lesson() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-        let lesson = root.join("crates/izumi-gate/tests/parity_coder_py/19_tsc_valid");
+        let lesson = root.join("crates/izumi-gate/tests/fixtures/tsx_valid");
         let found = find_intro_dir(&abs_or_same(&lesson)).expect("tìm thấy intro từ repo");
         assert!(found.ends_with("apps/opencut/apps/intro"));
     }

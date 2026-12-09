@@ -1,24 +1,19 @@
 use std::collections::HashSet;
 use std::fs;
 use std::path::{Component, Path};
-use std::sync::OnceLock;
 use std::time::Instant;
 
-use regex::Regex;
 use serde::Deserialize;
 use walkdir::WalkDir;
 
 use crate::approval::{approval_violation, APPROVAL_FILE};
-use crate::coverage::{coverage_violations, scan_calls};
 use crate::hash::{sha256_normalized, strip_bom};
 use crate::lane::{is_factory_lane, lane_violations};
 use crate::presets::load_overlay_presets;
 use crate::report::{GateMetrics, GateReport, GateViolation, Severity};
-use crate::structure::structure_violations;
 use crate::tsc::custom_scenes_tsc_error;
 use crate::tsx_approval::{tsx_approval_violation, TSX_APPROVAL_FILE};
 use crate::tsx_ast::{check_tsx_gate_extras, check_tsx_source};
-use crate::visuals_ast::{self, AstFinding};
 
 #[derive(Debug, Deserialize)]
 struct SceneManifest {
@@ -54,23 +49,7 @@ fn is_safe_relative_path(rel: &str) -> bool {
     })
 }
 
-fn overlay_py_regex() -> &'static Regex {
-    static RE: OnceLock<Regex> = OnceLock::new();
-    // expect: mẫu regex là hằng biên dịch cố định; chỉ lỗi nếu lập trình viên sửa sai mẫu, và
-    // các test của gate chạy qua hàm này nên lỗi sẽ lộ ngay khi chạy CI (không phụ thuộc đầu vào).
-    RE.get_or_init(|| Regex::new(r"presets\.OVERLAY\.([A-Za-z0-9_]+)").expect("valid regex"))
-}
-
-fn script_hash_py_regex() -> &'static Regex {
-    static RE: OnceLock<Regex> = OnceLock::new();
-    // expect: xem lý do ở overlay_py_regex (mẫu hằng, bị test phủ).
-    RE.get_or_init(|| {
-        Regex::new(r#"(?:SCRIPT_HASH\s*=\s*["']|sha256:\s*)([0-9a-fA-F]{64})"#)
-            .expect("valid hash regex")
-    })
-}
-
-fn inspect_manifest_or_py(
+fn inspect_manifest_or_toml(
     lesson_dir: &Path,
     allowed_overlays: &HashSet<String>,
     metrics: &mut GateMetrics,
@@ -173,109 +152,7 @@ fn inspect_manifest_or_py(
         return;
     }
 
-    // Transitional parity mode: static scan of make_visuals.py (no Python execution)
-    let py_path = lesson_dir.join("make_visuals.py");
     let toml_path = lesson_dir.join("visuals.toml");
-    if py_path.is_file() && toml_path.is_file() {
-        violations.push(GateViolation::warning(
-            "CODER_CONFLICTING_VISUALS",
-            Some("visuals.toml".to_string()),
-            None,
-            None,
-            "Both make_visuals.py and visuals.toml exist; remove one to avoid build conflict",
-            Some("Xóa make_visuals.py nếu bài đã chuyển sang visuals.toml"),
-        ));
-    }
-    if py_path.is_file() {
-        if let Ok(raw) = fs::read_to_string(&py_path) {
-            let clean = strip_bom(&raw);
-            // Luật cấu trúc (port `audit_make_visuals`): import scripts.vislib, Lesson(...), L.save(...).
-            for v in structure_violations(clean) {
-                violations.push(GateViolation::error(
-                    v.code,
-                    Some("make_visuals.py".to_string()),
-                    None,
-                    None,
-                    v.message,
-                    Some("Dùng mẫu: from scripts.vislib import *, L = Lesson(__file__, ...), L.save(...)"),
-                ));
-            }
-            // Luật AST bằng parser Ruff: DIRECTOR_REF, TIMING, HEX_COLOR, CHALK_GLYPH.
-            // Cú pháp lỗi đã dừng ở run_coder_gate, nên ở đây luôn parse được.
-            if let Ok(findings) = visuals_ast::audit(clean) {
-                for f in findings {
-                    violations.push(GateViolation::error(
-                        f.code,
-                        Some("make_visuals.py".to_string()),
-                        Some(f.line),
-                        None,
-                        f.message,
-                        Some("Dùng theme tones/presets, Audio-First L.audio.span/word hoặc cue index; không tham chiếu file director"),
-                    ));
-                }
-            }
-            for cap in overlay_py_regex().captures_iter(clean) {
-                if let Some(m) = cap.get(1) {
-                    let name = m.as_str();
-                    if !allowed_overlays.contains(name) {
-                        violations.push(GateViolation::error(
-                            "CODER_INVALID_OVERLAY",
-                            Some("make_visuals.py".to_string()),
-                            None,
-                            None,
-                            format!("Unknown presets.OVERLAY constant '{name}'"),
-                            Some("Use one of the 17 allowlisted presets.OVERLAY constants"),
-                        ));
-                    }
-                }
-            }
-
-            // Đếm cảnh như `3_gate_coder.py`: lời gọi `L.vn/conv/practice/dialogue/custom_scene`
-            // (thuộc tính, không phải lời gọi trần), bỏ qua chú thích và chuỗi. Chuỗi "custom_scene"
-            // trong text không phải cảnh.
-            let calls = scan_calls(clean);
-            metrics.custom_scenes = calls.custom_scene_calls;
-            metrics.vislib_scenes = calls.scene_calls.saturating_sub(calls.custom_scene_calls);
-            metrics.total_scenes = calls.scene_calls;
-
-            if let Some(cap) = script_hash_py_regex().captures(clean) {
-                if let Some(expected_hex) = cap.get(1).map(|m| m.as_str()) {
-                    let script_candidate = fs::read_dir(lesson_dir).ok().and_then(|entries| {
-                        entries.flatten().find_map(|entry| {
-                            let name = entry.file_name().to_string_lossy().to_string();
-                            if name.ends_with(".script.txt") || name.ends_with(".script.vi.txt") {
-                                Some(entry.path())
-                            } else {
-                                None
-                            }
-                        })
-                    });
-                    if let Some(script_path) = script_candidate {
-                        if let Ok(script_text) = fs::read_to_string(&script_path) {
-                            let actual = sha256_normalized(&script_text);
-                            let ok = actual.eq_ignore_ascii_case(expected_hex);
-                            metrics.hash_ok = Some(ok);
-                            if !ok {
-                                violations.push(GateViolation::error(
-                                    "CODER_HASH_MISMATCH",
-                                    Some("make_visuals.py".to_string()),
-                                    None,
-                                    None,
-                                    format!(
-                                        "SHA256 mismatch: expected {expected_hex}, got {actual}"
-                                    ),
-                                    Some("Regenerate make_visuals.py from latest script"),
-                                ));
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        return;
-    }
-
-    // Native TOML mode: bài mới dùng visuals.toml thay cho make_visuals.py.
     if toml_path.is_file() {
         inspect_visuals_toml(&toml_path, allowed_overlays, metrics, violations);
     }
@@ -406,16 +283,6 @@ fn inspect_visuals_toml(
     metrics.vislib_scenes = total.saturating_sub(custom);
 }
 
-/// Lỗi cú pháp của `make_visuals.py` khi bài dựng bằng make_visuals (không có scenes.json).
-fn make_visuals_syntax_error(lesson_dir: &Path) -> Option<AstFinding> {
-    if lesson_dir.join("scenes.json").is_file() {
-        return None;
-    }
-    let raw = fs::read(lesson_dir.join("make_visuals.py")).ok()?;
-    let text = String::from_utf8_lossy(&raw);
-    visuals_ast::audit(strip_bom(&text)).err()
-}
-
 pub fn run_coder_gate(lesson_dir: &Path, strict: bool, presets_file: Option<&Path>) -> GateReport {
     let started = Instant::now();
     let mut violations = Vec::new();
@@ -444,30 +311,9 @@ pub fn run_coder_gate(lesson_dir: &Path, strict: bool, presets_file: Option<&Pat
         }
     };
 
-    // Nhánh SyntaxError của `audit_make_visuals`: Python dừng ngay với đúng một lỗi, không chạy luật khác.
-    if let Some(finding) = make_visuals_syntax_error(lesson_dir) {
-        violations.push(GateViolation::error(
-            finding.code,
-            Some("make_visuals.py".to_string()),
-            Some(finding.line),
-            None,
-            finding.message,
-            Some("Sửa lỗi cú pháp trong make_visuals.py rồi chạy lại gate"),
-        ));
-        let duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
-        return GateReport::build(
-            "coder",
-            lesson_dir.display().to_string(),
-            strict,
-            duration_ms,
-            metrics,
-            violations,
-        );
-    }
+    inspect_manifest_or_toml(lesson_dir, &allowed_overlays, &mut metrics, &mut violations);
 
-    inspect_manifest_or_py(lesson_dir, &allowed_overlays, &mut metrics, &mut violations);
-
-    // Luật hash duyệt (port 3_gate_coder.py): chỉ kiểm khi có storyboard.json, như Python.
+    // Luật hash duyệt: chỉ kiểm khi có storyboard.json.
     if let Some(msg) = approval_violation(lesson_dir) {
         violations.push(GateViolation::error(
             "CODER_APPROVAL_HASH",
@@ -475,23 +321,7 @@ pub fn run_coder_gate(lesson_dir: &Path, strict: bool, presets_file: Option<&Pat
             None,
             None,
             msg,
-            Some("Chạy lại gate Director và duyệt lại storyboard.json"),
-        ));
-    }
-
-    // Luật độ phủ storyboard (port 3_gate_coder.py): thành phần đã duyệt phải được gọi, đủ số cảnh.
-    for v in coverage_violations(lesson_dir) {
-        let code = match v.code {
-            "COVERAGE_COMPONENT" => "CODER_COVERAGE_COMPONENT",
-            _ => "CODER_COVERAGE_COUNT",
-        };
-        violations.push(GateViolation::error(
-            code,
-            Some("make_visuals.py".to_string()),
-            None,
-            None,
-            v.message,
-            Some("Dựng đủ mọi thành phần đã duyệt và đủ số cảnh theo storyboard.json"),
+            Some("Chạy lại `izumi gate director` và duyệt lại storyboard.json"),
         ));
     }
 
@@ -590,8 +420,8 @@ pub fn run_coder_gate(lesson_dir: &Path, strict: bool, presets_file: Option<&Pat
             None,
             None,
             None,
-            "No scenes found in scenes.json or make_visuals.py",
-            Some("Provide a valid scenes.json manifest or make_visuals.py"),
+            "No scenes found in scenes.json or visuals.toml",
+            Some("Provide a valid scenes.json manifest or visuals.toml"),
         ));
     } else {
         metrics.compute_ratio();

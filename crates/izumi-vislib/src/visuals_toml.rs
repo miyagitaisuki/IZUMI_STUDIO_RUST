@@ -55,7 +55,7 @@ pub const SCHEMA: &str = "izumi.visuals.toml/1";
 /// Schema của chuỗi ops mà file được dịch sang (mục 4.4).
 const OPS_SCHEMA: &str = "izumi.vislib.ops/1";
 /// Tên file kịch bản giả định cho `$lesson_file` (replay không đọc nội dung).
-const LESSON_FILE: &str = "make_visuals.py";
+const LESSON_FILE: &str = "visuals.toml";
 
 type R<T> = Result<T, VislibError>;
 
