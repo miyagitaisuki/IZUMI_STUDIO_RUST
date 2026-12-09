@@ -6,6 +6,7 @@
 
 use std::collections::BTreeSet;
 use std::fs;
+use std::io::{Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
@@ -18,6 +19,8 @@ use thiserror::Error;
 const DEFAULT_YOUTUBE_BASE: &str = "https://www.googleapis.com";
 const DEFAULT_GRAPH_BASE: &str = "https://graph.facebook.com/v21.0";
 const MIN_FB_SCHEDULE_LEAD_SECS: i64 = 10 * 60;
+/// Chunk size (8 MiB, multiple of 256 KiB) for resumable disk-streaming video uploads.
+const RESUMABLE_CHUNK_BYTES: usize = 8 * 1024 * 1024;
 
 /// Errors returned by publish validation, approval gating, and platform API calls.
 #[derive(Debug, Error)]
@@ -392,13 +395,12 @@ impl YouTubeClient {
             return Err(PublishError::Validation(desc_errs.join("; ")));
         }
 
-        let bytes = fs::read(&req.video_path)?;
-        if bytes.is_empty() {
+        let total_len = fs::metadata(&req.video_path)?.len();
+        if total_len == 0 {
             return Err(PublishError::Validation(
                 "file video rỗng (0 byte)".to_string(),
             ));
         }
-        let total_len = bytes.len();
         let upload_started = Instant::now();
 
         let mut status_obj = Map::new();
@@ -450,30 +452,55 @@ impl YouTubeClient {
             })?
             .to_string();
 
-        let range_hdr = if total_len == 0 {
-            "bytes */0".to_string()
-        } else {
-            format!("bytes 0-{}/{total_len}", total_len - 1)
-        };
-        let put_resp = self
-            .client
-            .put(&upload_uri)
-            .header(CONTENT_TYPE, "video/mp4")
-            .header(CONTENT_LENGTH, total_len.to_string())
-            .header(CONTENT_RANGE, range_hdr)
-            .timeout(Duration::from_secs(300))
-            .body(bytes)
-            .send()
-            .await?;
-        let put_status = put_resp.status().as_u16();
-        let put_text = put_resp.text().await.unwrap_or_default();
-        if !(200..300).contains(&put_status) {
-            return Err(PublishError::Api {
-                platform: "youtube",
-                status: put_status,
-                body: put_text,
-            });
+        let mut offset: u64 = 0;
+        let mut final_body = String::new();
+        while offset < total_len {
+            let remaining = total_len - offset;
+            let to_read = usize::try_from(remaining.min(RESUMABLE_CHUNK_BYTES as u64))
+                .unwrap_or(RESUMABLE_CHUNK_BYTES);
+            // CLONE_REASON: owned PathBuf moved into tokio::task::spawn_blocking
+            let chunk = read_file_chunk_async(req.video_path.clone(), offset, to_read).await?;
+            if chunk.is_empty() {
+                return Err(PublishError::Io(std::io::Error::new(
+                    std::io::ErrorKind::UnexpectedEof,
+                    "file video bị cắt ngắn trong khi tải lên",
+                )));
+            }
+            let chunk_len = chunk.len() as u64;
+            let end = offset + chunk_len - 1;
+            let is_last = offset + chunk_len >= total_len;
+            let range_hdr = format!("bytes {offset}-{end}/{total_len}");
+            let put_resp = self
+                .client
+                .put(&upload_uri)
+                .header(CONTENT_TYPE, "video/mp4")
+                .header(CONTENT_LENGTH, chunk_len.to_string())
+                .header(CONTENT_RANGE, range_hdr)
+                .timeout(Duration::from_secs(300))
+                .body(chunk)
+                .send()
+                .await?;
+            let put_status = put_resp.status().as_u16();
+            let put_text = put_resp.text().await.unwrap_or_default();
+            if is_last {
+                if !(200..300).contains(&put_status) {
+                    return Err(PublishError::Api {
+                        platform: "youtube",
+                        status: put_status,
+                        body: put_text,
+                    });
+                }
+                final_body = put_text;
+            } else if put_status != 308 && !(200..300).contains(&put_status) {
+                return Err(PublishError::Api {
+                    platform: "youtube",
+                    status: put_status,
+                    body: put_text,
+                });
+            }
+            offset += chunk_len;
         }
+        let put_text = final_body;
         let parsed: Value = serde_json::from_str(&put_text)?;
         let video_id = parsed
             .get("id")
@@ -489,7 +516,7 @@ impl YouTubeClient {
             target: "izumi_sync::upload",
             platform = "youtube",
             video_id = %video_id,
-            output_bytes = total_len as u64,
+            output_bytes = total_len,
             duration_ms,
             privacy = %req.privacy_status,
             "youtube upload completed"
@@ -624,8 +651,8 @@ impl FacebookClient {
         published: bool,
     ) -> Result<String, PublishError> {
         verify_publish_gate(approval)?;
-        let bytes = fs::read(video_path)?;
-        if bytes.is_empty() {
+        let total_len = fs::metadata(video_path)?.len();
+        if total_len == 0 {
             return Err(PublishError::Validation(
                 "file video rỗng (0 byte)".to_string(),
             ));
@@ -633,6 +660,7 @@ impl FacebookClient {
         let url = format!("{}/{}/videos", self.graph_base, self.page_id);
 
         // Phase 1: start
+        let total_str = total_len.to_string();
         let start_resp = self
             .client
             .post(&url)
@@ -640,7 +668,7 @@ impl FacebookClient {
             .form(&[
                 ("access_token", self.access_token.as_str()),
                 ("upload_phase", "start"),
-                ("file_size", &bytes.len().to_string()),
+                ("file_size", total_str.as_str()),
             ])
             .send()
             .await?;
@@ -664,33 +692,77 @@ impl FacebookClient {
             })?
             .to_string();
 
-        // Phase 2: transfer
-        let (boundary, mp_body) = build_multipart(
-            &[
-                ("access_token", self.access_token.as_str()),
-                ("upload_phase", "transfer"),
-                ("upload_session_id", session_id.as_str()),
-                ("start_offset", "0"),
-            ],
-            Some((
-                "video_file_chunk",
-                "chunk.mp4",
-                "application/octet-stream",
-                &bytes,
-            )),
-        );
-        let tx_resp = self
-            .client
-            .post(&url)
-            .header(
-                CONTENT_TYPE,
-                format!("multipart/form-data; boundary={boundary}"),
-            )
-            .timeout(Duration::from_secs(180))
-            .body(mp_body)
-            .send()
-            .await?;
-        let _ = parse_api_json("facebook", tx_resp).await?;
+        // Phase 2: transfer (stream chunks from disk, max 8 MiB per request)
+        let mut offset = parse_fb_offset(&start_json, "start_offset").unwrap_or(0);
+        let mut end_offset = parse_fb_offset(&start_json, "end_offset")
+            .unwrap_or_else(|| total_len.min(RESUMABLE_CHUNK_BYTES as u64));
+        while offset < total_len {
+            let raw_win = end_offset.saturating_sub(offset);
+            let window = if raw_win == 0 {
+                RESUMABLE_CHUNK_BYTES as u64
+            } else {
+                raw_win.min(RESUMABLE_CHUNK_BYTES as u64)
+            };
+            let remaining = total_len - offset;
+            let to_read = usize::try_from(window.min(remaining)).unwrap_or(RESUMABLE_CHUNK_BYTES);
+            let chunk = read_file_chunk_async(video_path.to_path_buf(), offset, to_read).await?;
+            if chunk.is_empty() {
+                return Err(PublishError::Io(std::io::Error::new(
+                    std::io::ErrorKind::UnexpectedEof,
+                    "file video bị cắt ngắn trong khi tải lên Facebook",
+                )));
+            }
+            let offset_str = offset.to_string();
+            let (boundary, mp_body) = build_multipart(
+                &[
+                    ("access_token", self.access_token.as_str()),
+                    ("upload_phase", "transfer"),
+                    ("upload_session_id", session_id.as_str()),
+                    ("start_offset", offset_str.as_str()),
+                ],
+                Some((
+                    "video_file_chunk",
+                    "chunk.mp4",
+                    "application/octet-stream",
+                    &chunk,
+                )),
+            );
+            let tx_resp = self
+                .client
+                .post(&url)
+                .header(
+                    CONTENT_TYPE,
+                    format!("multipart/form-data; boundary={boundary}"),
+                )
+                .timeout(Duration::from_secs(180))
+                .body(mp_body)
+                .send()
+                .await?;
+            let tx_json = parse_api_json("facebook", tx_resp).await?;
+            let chunk_len = chunk.len() as u64;
+            match (
+                parse_fb_offset(&tx_json, "start_offset"),
+                parse_fb_offset(&tx_json, "end_offset"),
+            ) {
+                (Some(next_start), Some(next_end)) if next_start > offset => {
+                    offset = next_start;
+                    end_offset = next_end;
+                }
+                (None, None) => {
+                    offset += chunk_len;
+                    end_offset = offset
+                        .saturating_add(RESUMABLE_CHUNK_BYTES as u64)
+                        .min(total_len);
+                }
+                _ => {
+                    return Err(PublishError::Api {
+                        platform: "facebook",
+                        status: 500,
+                        body: format!("Facebook transfer offset did not advance: {tx_json}"),
+                    });
+                }
+            }
+        }
 
         // Phase 3: finish
         let pub_flag = if published { "true" } else { "false" };
@@ -784,6 +856,30 @@ impl FacebookClient {
             .await?;
         parse_api_json("facebook", resp).await
     }
+}
+
+fn parse_fb_offset(val: &Value, key: &str) -> Option<u64> {
+    let field = val.get(key)?;
+    field
+        .as_u64()
+        .or_else(|| field.as_str().and_then(|s| s.parse::<u64>().ok()))
+}
+
+async fn read_file_chunk_async(
+    path: PathBuf,
+    offset: u64,
+    max_len: usize,
+) -> Result<Vec<u8>, PublishError> {
+    tokio::task::spawn_blocking(move || -> std::io::Result<Vec<u8>> {
+        let mut file = fs::File::open(&path)?;
+        file.seek(SeekFrom::Start(offset))?;
+        let mut buf = Vec::with_capacity(max_len.min(1024 * 1024));
+        file.take(max_len as u64).read_to_end(&mut buf)?;
+        Ok(buf)
+    })
+    .await
+    .map_err(|err| PublishError::Io(std::io::Error::other(err.to_string())))?
+    .map_err(PublishError::Io)
 }
 
 fn no_redirect_client() -> reqwest::Client {
