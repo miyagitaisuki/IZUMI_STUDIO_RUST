@@ -1,22 +1,128 @@
 use std::path::PathBuf;
-use std::process::ExitCode;
+use std::process::{Command, ExitCode};
 use std::time::Duration;
 
 use clap::Subcommand;
+use izumi_hub::capacity;
+use izumi_hub::contracts::{self, project_mcp_json, FindingLevel};
 use izumi_hub::mcp_gateway::serve_stdio;
 use izumi_hub::registry::Registry;
-use izumi_hub::server::serve as serve_dashboard;
-use izumi_hub::shadow::{run_shadow_check, ShadowConfig};
+use izumi_hub::repos;
+use izumi_hub::server::{mcp_config, serve as serve_dashboard, validate_bind};
+use izumi_hub::supervisor::{ActionResult, Supervisor};
 use izumi_hub::HubConfig;
 use serde_json::{json, Value};
 
 #[derive(Debug, Subcommand)]
 pub enum HubCommands {
-    /// Start the local Izumi Hub HTTP server
+    /// Start the local Izumi Hub GPU-lease HTTP server
     Up {
         /// Listening port on 127.0.0.1
         #[arg(long, default_value_t = 8700)]
         port: u16,
+    },
+    /// Start managed Hub services (all or named services, with dependencies)
+    Start {
+        /// Specific service names (empty = all enabled daemons)
+        services: Vec<String>,
+
+        /// Start only the named services without starting dependencies
+        #[arg(long)]
+        no_deps: bool,
+
+        /// Print raw JSON results to stdout
+        #[arg(long)]
+        json: bool,
+
+        /// Hub root directory containing izumi.json (defaults to `<cwd>/hub`)
+        #[arg(long)]
+        hub_root: Option<PathBuf>,
+    },
+    /// Stop managed Hub services
+    Down {
+        /// Specific service names (empty = all managed daemons)
+        services: Vec<String>,
+
+        /// Stop only the named services without stopping dependents
+        #[arg(long)]
+        no_dependents: bool,
+
+        /// Graceful shutdown timeout in seconds
+        #[arg(long, default_value_t = 8)]
+        timeout_sec: u64,
+
+        /// Print raw JSON results to stdout
+        #[arg(long)]
+        json: bool,
+
+        /// Hub root directory containing izumi.json (defaults to `<cwd>/hub`)
+        #[arg(long)]
+        hub_root: Option<PathBuf>,
+    },
+    /// Tail recent log lines for a managed service
+    Logs {
+        /// Service name (e.g. textts, imeji_v2, aivis)
+        service: String,
+
+        /// Number of trailing lines to show
+        #[arg(short = 'n', long, default_value_t = 80)]
+        lines: usize,
+
+        /// Hub root directory containing izumi.json (defaults to `<cwd>/hub`)
+        #[arg(long)]
+        hub_root: Option<PathBuf>,
+    },
+    /// Verify registry-to-code service contracts
+    Contracts {
+        /// Scan repository source files for unknown *_URL reads and hardcoded ports
+        #[arg(long)]
+        scan_code: bool,
+
+        /// Print raw JSON findings to stdout
+        #[arg(long)]
+        json: bool,
+
+        /// Hub root directory containing izumi.json (defaults to `<cwd>/hub`)
+        #[arg(long)]
+        hub_root: Option<PathBuf>,
+    },
+    /// Inspect ecosystem storage and pipeline capacity metrics
+    Capacity {
+        /// Force fresh disk scan instead of cached result
+        #[arg(long)]
+        fresh: bool,
+
+        /// Print raw JSON capacity report to stdout
+        #[arg(long)]
+        json: bool,
+
+        /// Hub root directory containing izumi.json (defaults to `<cwd>/hub`)
+        #[arg(long)]
+        hub_root: Option<PathBuf>,
+    },
+    /// Check Git status across configured ecosystem repositories
+    Repos {
+        /// Run git fetch before inspecting ahead/behind counts
+        #[arg(long)]
+        fetch: bool,
+
+        /// Print raw JSON repository status list to stdout
+        #[arg(long)]
+        json: bool,
+
+        /// Hub root directory containing izumi.json (defaults to `<cwd>/hub`)
+        #[arg(long)]
+        hub_root: Option<PathBuf>,
+    },
+    /// Print MCP client configuration JSON for Rust `izumi hub mcp`
+    McpConfig {
+        /// Optional MCP profile name (full, video, voice, assets, ops)
+        #[arg(long)]
+        profile: Option<String>,
+
+        /// Hub root directory containing izumi.json (defaults to `<cwd>/hub`)
+        #[arg(long)]
+        hub_root: Option<PathBuf>,
     },
     /// Query live Hub and GPU lease status
     Status {
@@ -72,33 +178,23 @@ pub enum HubCommands {
         #[arg(long)]
         json: bool,
     },
-    /// Compare Python Hub (:8700) vs Rust Hub (:8701) in read-only shadow mode
-    Shadow {
-        /// Baseline Python Hub URL
-        #[arg(long, default_value = "http://127.0.0.1:8700")]
-        python_url: String,
-
-        /// Shadow Rust Hub URL
-        #[arg(long, default_value = "http://127.0.0.1:8701")]
-        rust_url: String,
-
-        /// Optional Bearer token forwarded to both servers
-        #[arg(long)]
-        token: Option<String>,
-
-        /// Print raw JSON shadow report to stdout
-        #[arg(long)]
-        json: bool,
-    },
     /// Serve the full Rust Hub dashboard, control API, and /svc/* proxy
     Dashboard {
         /// Bind host (non-loopback requires IZUMI_TOKEN)
         #[arg(long, default_value = "127.0.0.1")]
         host: String,
 
-        /// Listening port (use 8701 for Chặng 6.6 shadow mode)
+        /// Listening port
         #[arg(long, default_value_t = 8700)]
         port: u16,
+
+        /// Start all enabled Hub services before serving the dashboard
+        #[arg(long)]
+        up: bool,
+
+        /// Open the dashboard URL in the default browser
+        #[arg(long)]
+        open: bool,
 
         /// Hub root directory containing izumi.json (defaults to `<cwd>/hub`)
         #[arg(long)]
@@ -148,6 +244,48 @@ async fn handle_hub_response(resp: reqwest::Response, as_json: bool) -> ExitCode
     ExitCode::from(if ok { 0 } else { 1 })
 }
 
+fn load_registry(hub_root: Option<PathBuf>) -> Result<Registry, ExitCode> {
+    let root = resolve_hub_root(hub_root);
+    Registry::load(None, root).map_err(|err| {
+        eprintln!("Failed to load Hub registry: {err}");
+        ExitCode::from(1)
+    })
+}
+
+fn print_action_results(results: &[ActionResult], as_json: bool) -> ExitCode {
+    if as_json {
+        if let Ok(pretty) = serde_json::to_string_pretty(results) {
+            println!("{pretty}");
+        }
+    } else {
+        for r in results {
+            let mark = if r.ok { "OK" } else { "ERR" };
+            println!("[{mark}] {} ({}): {}", r.name, r.action, r.detail);
+        }
+    }
+    let all_ok = results.iter().all(|r| r.ok);
+    ExitCode::from(if all_ok { 0 } else { 1 })
+}
+
+fn open_dashboard_browser(host: &str, port: u16) {
+    let connect_host = if host == "0.0.0.0" || host == "::" || host == "[::]" {
+        "127.0.0.1"
+    } else {
+        host
+    };
+    let url = if connect_host.contains(':') && !connect_host.starts_with('[') {
+        format!("http://[{connect_host}]:{port}/")
+    } else {
+        format!("http://{connect_host}:{port}/")
+    };
+    #[cfg(target_os = "windows")]
+    let _ = Command::new("cmd").args(["/C", "start", "", &url]).spawn();
+    #[cfg(target_os = "macos")]
+    let _ = Command::new("open").arg(&url).spawn();
+    #[cfg(all(not(target_os = "windows"), not(target_os = "macos")))]
+    let _ = Command::new("xdg-open").arg(&url).spawn();
+}
+
 pub async fn run_hub_command(cmd: HubCommands) -> ExitCode {
     match cmd {
         HubCommands::Up { port } => {
@@ -166,6 +304,172 @@ pub async fn run_hub_command(cmd: HubCommands) -> ExitCode {
                     ExitCode::from(1)
                 }
             }
+        }
+        HubCommands::Start {
+            services,
+            no_deps,
+            json: as_json,
+            hub_root,
+        } => {
+            let reg = match load_registry(hub_root) {
+                Ok(r) => r,
+                Err(code) => return code,
+            };
+            let sup = Supervisor::new(reg);
+            let names: Vec<&str> = services.iter().map(String::as_str).collect();
+            match sup.start(&names, !no_deps, true).await {
+                Ok(results) => print_action_results(&results, as_json),
+                Err(err) => {
+                    eprintln!("Failed to start services: {err}");
+                    ExitCode::from(1)
+                }
+            }
+        }
+        HubCommands::Down {
+            services,
+            no_dependents,
+            timeout_sec,
+            json: as_json,
+            hub_root,
+        } => {
+            let reg = match load_registry(hub_root) {
+                Ok(r) => r,
+                Err(code) => return code,
+            };
+            let sup = Supervisor::new(reg);
+            let names: Vec<&str> = services.iter().map(String::as_str).collect();
+            match sup
+                .stop(&names, !no_dependents, Duration::from_secs(timeout_sec))
+                .await
+            {
+                Ok(results) => print_action_results(&results, as_json),
+                Err(err) => {
+                    eprintln!("Failed to stop services: {err}");
+                    ExitCode::from(1)
+                }
+            }
+        }
+        HubCommands::Logs {
+            service,
+            lines,
+            hub_root,
+        } => {
+            let reg = match load_registry(hub_root) {
+                Ok(r) => r,
+                Err(code) => return code,
+            };
+            let sup = Supervisor::new(reg);
+            for line in sup.tail(&service, lines) {
+                println!("{line}");
+            }
+            ExitCode::from(0)
+        }
+        HubCommands::Contracts {
+            scan_code,
+            json: as_json,
+            hub_root,
+        } => {
+            let reg = match load_registry(hub_root) {
+                Ok(r) => r,
+                Err(code) => return code,
+            };
+            let findings = contracts::check(&reg, scan_code);
+            let summary = contracts::summary(&findings);
+            let has_fail = findings.iter().any(|f| f.level == FindingLevel::Fail);
+            if as_json {
+                let payload = json!({ "summary": summary, "findings": findings });
+                if let Ok(pretty) = serde_json::to_string_pretty(&payload) {
+                    println!("{pretty}");
+                }
+            } else {
+                for f in &findings {
+                    let lvl = f.level.as_str().to_ascii_uppercase();
+                    println!(
+                        "[{lvl}] {}:{} ({}) — {}",
+                        f.service, f.kind, f.where_found, f.detail
+                    );
+                }
+                println!(
+                    "Contracts summary: ok={} warn={} fail={}",
+                    summary.get("ok").copied().unwrap_or(0),
+                    summary.get("warn").copied().unwrap_or(0),
+                    summary.get("fail").copied().unwrap_or(0)
+                );
+            }
+            ExitCode::from(if has_fail { 1 } else { 0 })
+        }
+        HubCommands::Capacity {
+            fresh,
+            json: as_json,
+            hub_root,
+        } => {
+            let reg = match load_registry(hub_root) {
+                Ok(r) => r,
+                Err(code) => return code,
+            };
+            let rep = capacity::report(&reg, None, None, None, fresh);
+            if as_json {
+                if let Ok(pretty) = serde_json::to_string_pretty(&rep) {
+                    println!("{pretty}");
+                }
+            } else {
+                println!("Capacity overall: {}", rep.level);
+                for m in &rep.metrics {
+                    let val = m
+                        .value
+                        .map_or_else(|| "-".to_string(), |v| format!("{v:.1} {}", m.unit));
+                    println!("  [{}] {}: {} ({})", m.level, m.label, val, m.detail);
+                }
+            }
+            ExitCode::from(if rep.level == "over" { 1 } else { 0 })
+        }
+        HubCommands::Repos {
+            fetch,
+            json: as_json,
+            hub_root,
+        } => {
+            let reg = match load_registry(hub_root) {
+                Ok(r) => r,
+                Err(code) => return code,
+            };
+            let rows = repos::status_all(&reg, fetch);
+            if as_json {
+                if let Ok(pretty) = serde_json::to_string_pretty(&rows) {
+                    println!("{pretty}");
+                }
+            } else {
+                for r in &rows {
+                    let branch = r.branch.as_deref().unwrap_or("-");
+                    println!(
+                        "[{}] {} ({branch}, changed={})",
+                        r.state.as_str(),
+                        r.key,
+                        r.changed
+                    );
+                }
+            }
+            ExitCode::from(0)
+        }
+        HubCommands::McpConfig { profile, hub_root } => {
+            let reg = match load_registry(hub_root) {
+                Ok(r) => r,
+                Err(code) => return code,
+            };
+            let out = if let Some(prof) = profile.as_deref() {
+                match project_mcp_json(&reg, Some(prof)) {
+                    Ok(v) => v,
+                    Err(err) => {
+                        eprintln!("Failed to build MCP config: {err}");
+                        return ExitCode::from(1);
+                    }
+                }
+            } else {
+                mcp_config(&reg)
+            };
+            if let Ok(pretty) = serde_json::to_string_pretty(&out) {
+                println!("{pretty}");
+            }
+            ExitCode::from(0)
         }
         HubCommands::Status { url, json } => {
             let client = reqwest::Client::new();
@@ -242,65 +546,47 @@ pub async fn run_hub_command(cmd: HubCommands) -> ExitCode {
                 }
             }
         }
-        HubCommands::Shadow {
-            python_url,
-            rust_url,
-            token,
-            json: as_json,
-        } => {
-            let mut cfg = ShadowConfig::new(python_url, rust_url);
-            cfg.token = token.or_else(|| std::env::var("IZUMI_TOKEN").ok());
-            let rep = run_shadow_check(&cfg).await;
-            if as_json {
-                if let Ok(pretty) = serde_json::to_string_pretty(&rep) {
-                    println!("{pretty}");
-                }
-            } else {
-                println!(
-                    "Hub Shadow: {}/{} matched ({} drifted) [{} vs {}]",
-                    rep.matched,
-                    rep.endpoints.len(),
-                    rep.drifted,
-                    rep.baseline_url,
-                    rep.shadow_url
-                );
-                for ep in &rep.endpoints {
-                    let tag = if ep.matched { "OK" } else { "DRIFT" };
-                    println!("  [{tag}] {}", ep.endpoint);
-                    for d in &ep.diffs {
-                        println!("      - {d}");
-                    }
-                }
-            }
-            ExitCode::from(if rep.ok { 0 } else { 1 })
-        }
         HubCommands::Dashboard {
             host,
             port,
+            up,
+            open,
             hub_root,
             token,
         } => {
-            let root = resolve_hub_root(hub_root);
-            let reg = match Registry::load(None, root) {
+            let reg = match load_registry(hub_root) {
                 Ok(r) => r,
-                Err(err) => {
-                    eprintln!("Failed to load Hub registry: {err}");
-                    return ExitCode::from(1);
-                }
+                Err(code) => return code,
             };
             let tok = token.or_else(|| std::env::var("IZUMI_TOKEN").ok().filter(|v| !v.is_empty()));
+            if validate_bind(&host, tok.as_deref()) != 0 {
+                let code = serve_dashboard(reg, &host, port, tok).await;
+                let exit_u8 = u8::try_from(code).unwrap_or(1);
+                return ExitCode::from(exit_u8);
+            }
+            if up {
+                // CLONE_REASON: share loaded Registry with Supervisor before passing to serve
+                let sup = Supervisor::new(reg.clone());
+                match sup.start(&[], true, true).await {
+                    Ok(results) => {
+                        let _ = print_action_results(&results, false);
+                    }
+                    Err(err) => {
+                        eprintln!("Warning: failed to start Hub services: {err}");
+                    }
+                }
+            }
+            if open {
+                open_dashboard_browser(&host, port);
+            }
             let code = serve_dashboard(reg, &host, port, tok).await;
             let exit_u8 = u8::try_from(code).unwrap_or(1);
             ExitCode::from(exit_u8)
         }
         HubCommands::Mcp { profile, hub_root } => {
-            let root = resolve_hub_root(hub_root);
-            let reg = match Registry::load(None, root) {
+            let reg = match load_registry(hub_root) {
                 Ok(r) => r,
-                Err(err) => {
-                    eprintln!("Failed to load Hub registry: {err}");
-                    return ExitCode::from(1);
-                }
+                Err(code) => return code,
             };
             let reader = tokio::io::BufReader::new(tokio::io::stdin());
             let writer = tokio::io::stdout();

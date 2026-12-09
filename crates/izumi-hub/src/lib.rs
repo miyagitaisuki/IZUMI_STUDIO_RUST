@@ -14,7 +14,6 @@ pub mod registry;
 pub mod repos;
 pub mod routes;
 pub mod server;
-pub mod shadow;
 pub mod state;
 pub mod supervisor;
 
