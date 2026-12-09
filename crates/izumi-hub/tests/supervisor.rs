@@ -111,15 +111,7 @@ impl TempWorkspace {
         // Disable default services so tests only touch their own services.
         let mut svc_map = serde_json::Map::new();
         for disabled in [
-            "aivis",
-            "qbank",
-            "textts",
-            "imeji",
-            "imeji_v2",
-            "lesson_jobs",
-            "opencut",
-            "line_cut",
-            "blender",
+            "aivis", "qbank", "textts", "imeji", "imeji_v2", "opencut", "line_cut", "blender",
         ] {
             svc_map.insert(disabled.to_string(), json!({ "enabled": false }));
         }

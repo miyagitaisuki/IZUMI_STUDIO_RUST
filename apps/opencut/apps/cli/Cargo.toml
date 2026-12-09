@@ -3,6 +3,7 @@ name = "opencut-cli"
 description = "OpenCut headless: probe, frames and thumbnails from the command line, and an MCP server for AI agents"
 version.workspace = true
 edition = "2024"
+rust-version.workspace = true
 license.workspace = true
 
 [[bin]]

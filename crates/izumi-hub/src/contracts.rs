@@ -177,11 +177,6 @@ fn check_evidence(reg: &Registry) -> Vec<Finding> {
                 ("health", "imeji/v2/api/router_system.py"),
                 ("command", "imeji/v2/api/app.py"),
             ],
-            "lesson_jobs" => &[
-                ("health", "scripts/_lesson_jobs/http_api.py"),
-                ("port", "scripts/lesson_jobs.py"),
-                ("command", "scripts/lesson_jobs.py"),
-            ],
             "opencut" => &[("mcp", "apps/cli/src/main.rs")],
             _ => continue,
         };
@@ -264,7 +259,7 @@ fn match_evidence(svc: &Service, kind: &str, text: &str) -> bool {
             let p2 = format!("@app.get(\"{health}\")");
             contains_either_quote(text, &p1) || contains_either_quote(text, &p2)
         }
-        ("imeji" | "lesson_jobs", "command") => contains_either_quote(text, "add_parser(\"serve\""),
+        ("imeji", "command") => contains_either_quote(text, "add_parser(\"serve\""),
         ("imeji_v2", "health") => {
             let p1 = format!("@router.get(\"{health}\",");
             let p2 = format!("@router.get(\"{health}\")");
@@ -275,27 +270,6 @@ fn match_evidence(svc: &Service, kind: &str, text: &str) -> bool {
                 .any(|ln| ln.starts_with("app =") || ln.starts_with("app="))
                 || text.contains("create_app(")
                 || text.contains("FastAPI(")
-        }
-        ("lesson_jobs", "health") => {
-            let parts: Vec<&str> = health
-                .trim_matches('/')
-                .split('/')
-                .filter(|s| !s.is_empty())
-                .collect();
-            let dq = parts
-                .iter()
-                .map(|p| format!("\"{p}\""))
-                .collect::<Vec<_>>()
-                .join(", ");
-            let sq = parts
-                .iter()
-                .map(|p| format!("'{p}'"))
-                .collect::<Vec<_>>()
-                .join(", ");
-            text.contains(&format!("parts == [{dq}]")) || text.contains(&format!("parts == [{sq}]"))
-        }
-        ("lesson_jobs", "port") => {
-            contains_either_quote(text, &format!("\"LESSON_JOBS_PORT\", \"{port}\""))
         }
         ("opencut", "mcp") => contains_word_end(text, "Command::Mcp"),
         _ => true,

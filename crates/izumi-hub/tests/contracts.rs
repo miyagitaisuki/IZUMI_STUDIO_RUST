@@ -47,14 +47,7 @@ impl FakeStudio {
     fn registry(&self, textts_override: Value) -> Registry {
         let mut services = serde_json::Map::new();
         for off in [
-            "aivis",
-            "qbank",
-            "imeji",
-            "imeji_v2",
-            "lesson_jobs",
-            "opencut",
-            "line_cut",
-            "blender",
+            "aivis", "qbank", "imeji", "imeji_v2", "opencut", "line_cut", "blender",
         ] {
             services.insert(off.to_string(), json!({ "enabled": false }));
         }

@@ -3,6 +3,7 @@ name = "opencut-project"
 description = "OpenCut's project format (project.json): a timeline of visuals, audio, subtitles and markers, and importers for it"
 version.workspace = true
 edition = "2024"
+rust-version.workspace = true
 license.workspace = true
 
 [dependencies]

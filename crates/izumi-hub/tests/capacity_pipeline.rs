@@ -137,6 +137,7 @@ fn make_registry(tmp: &TempDir, port: u16) -> Registry {
                 "title": "Fake Lesson Jobs",
                 "kind": "daemon",
                 "repo": "fake_repo",
+                "command": ["echo", "fake"],
                 "port": port,
                 "health": "/quota",
                 "depends_on": [],

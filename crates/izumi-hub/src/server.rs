@@ -31,6 +31,7 @@ const DASHBOARD_HTML: &str = include_str!("../assets/dashboard.html");
 const SERVER_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 const ASSET_EXTS: &[&str] = &["png", "jpg", "jpeg", "webp", "gif", "svg"];
+const MAX_PROXY_RESPONSE_BYTES: usize = 64 * 1024 * 1024;
 const DEFAULT_PROFILE_NAMES: &[&str] = &["full", "video", "voice", "assets", "ops"];
 
 const HOP_HEADERS: &[&str] = &[
@@ -337,13 +338,13 @@ async fn dispatch(
     }
 
     if parts.first().map(String::as_str) == Some("svc") && parts.len() >= 2 {
-        let rest = parts[2..].join("/");
+        let raw_rest = extract_raw_proxy_tail(raw_path);
         return handle_proxy(
             &state,
             &method,
             &headers,
             &parts[1],
-            &rest,
+            raw_rest,
             uri.query(),
             &body,
         )
@@ -529,16 +530,18 @@ async fn handle_api_get(
                     }),
                 );
             }
-            match lessons::plan(&root_dir, days) {
-                Ok(rows) => json_response(
+            let root_display = root_dir.to_string_lossy().into_owned();
+            match tokio::task::spawn_blocking(move || lessons::plan(&root_dir, days)).await {
+                Ok(Ok(rows)) => json_response(
                     StatusCode::OK,
                     &json!({
-                        "root": root_dir.to_string_lossy(),
+                        "root": root_display,
                         "archive": dest,
                         "rows": rows
                     }),
                 ),
-                Err(err) => err_response(StatusCode::BAD_REQUEST, &err.to_string()),
+                Ok(Err(err)) => err_response(StatusCode::BAD_REQUEST, &err.to_string()),
+                Err(err) => err_response(StatusCode::INTERNAL_SERVER_ERROR, &err.to_string()),
             }
         }
         ["assets"] => handle_assets_list(&state.reg, q),
@@ -650,18 +653,18 @@ async fn handle_api_post(state: &DashboardState, p: &[&str], raw_body: &Bytes) -
                         .filter_map(|v| v.as_str().map(ToString::to_string))
                         .collect()
                 });
-            let only_refs: Option<Vec<&str>> = only_owned
-                .as_ref()
-                .map(|v| v.iter().map(String::as_str).collect());
-            match lessons::archive(
-                &root,
-                Path::new(dest_str),
-                days,
-                only_refs.as_deref(),
-                apply,
-            ) {
-                Ok(results) => json_response(StatusCode::OK, &json!({ "results": results })),
-                Err(err) => err_response(StatusCode::BAD_REQUEST, &err.to_string()),
+            let dest_path = PathBuf::from(dest_str);
+            match tokio::task::spawn_blocking(move || {
+                let only_refs: Option<Vec<&str>> = only_owned
+                    .as_ref()
+                    .map(|v| v.iter().map(String::as_str).collect());
+                lessons::archive(&root, &dest_path, days, only_refs.as_deref(), apply)
+            })
+            .await
+            {
+                Ok(Ok(results)) => json_response(StatusCode::OK, &json!({ "results": results })),
+                Ok(Err(err)) => err_response(StatusCode::BAD_REQUEST, &err.to_string()),
+                Err(err) => err_response(StatusCode::INTERNAL_SERVER_ERROR, &err.to_string()),
             }
         }
         ["lessons", "restore"] => {
@@ -681,9 +684,16 @@ async fn handle_api_post(state: &DashboardState, p: &[&str], raw_body: &Bytes) -
                 return err_response(StatusCode::BAD_REQUEST, "cần lesson và lessons.archive");
             };
             let apply = body.get("apply").and_then(Value::as_bool).unwrap_or(false);
-            match lessons::restore(Path::new(dest_str), lesson_name, apply) {
-                Ok(result) => json_response(StatusCode::OK, &json!({ "result": result })),
-                Err(err) => err_response(StatusCode::BAD_REQUEST, &err.to_string()),
+            let dest_path = PathBuf::from(dest_str);
+            let lesson_owned = lesson_name.to_string();
+            match tokio::task::spawn_blocking(move || {
+                lessons::restore(&dest_path, &lesson_owned, apply)
+            })
+            .await
+            {
+                Ok(Ok(result)) => json_response(StatusCode::OK, &json!({ "result": result })),
+                Ok(Err(err)) => err_response(StatusCode::BAD_REQUEST, &err.to_string()),
+                Err(err) => err_response(StatusCode::INTERNAL_SERVER_ERROR, &err.to_string()),
             }
         }
         ["assets", "delete"] => {
@@ -958,6 +968,28 @@ fn handle_assets_file(reg: &Registry, q: &HashMap<String, String>) -> Response {
     (StatusCode::OK, headers, bytes).into_response()
 }
 
+fn extract_raw_proxy_tail(raw_path: &str) -> &str {
+    let after_leading = raw_path.trim_start_matches('/');
+    let Some((_svc, after_svc)) = after_leading.split_once('/') else {
+        return "";
+    };
+    let after_svc = after_svc.trim_start_matches('/');
+    match after_svc.split_once('/') {
+        Some((_name, rest)) => rest.trim_start_matches('/'),
+        None => "",
+    }
+}
+
+fn has_unsafe_proxy_target(s: &str) -> bool {
+    if s.bytes()
+        .any(|b| matches!(b, b'\r' | b'\n' | b'\0' | b' ' | b'\t'))
+    {
+        return true;
+    }
+    let lower = s.to_ascii_lowercase();
+    lower.contains("%0d") || lower.contains("%0a") || lower.contains("%00")
+}
+
 async fn handle_proxy(
     state: &DashboardState,
     method: &Method,
@@ -967,6 +999,10 @@ async fn handle_proxy(
     query: Option<&str>,
     body: &Bytes,
 ) -> Response {
+    if has_unsafe_proxy_target(rest) || query.is_some_and(has_unsafe_proxy_target) {
+        return err_response(StatusCode::BAD_REQUEST, "đường dẫn proxy không hợp lệ");
+    }
+
     let svc = match state.reg.get(svc_name) {
         Ok(s) => s,
         Err(RegistryError::ServiceNotFound { .. }) => {
@@ -1028,10 +1064,18 @@ async fn handle_proxy(
             stream.write_all(body).await.map_err(|e| e.to_string())?;
         }
         let mut raw = Vec::new();
+        let limit = MAX_PROXY_RESPONSE_BYTES as u64;
         stream
+            .take(limit.saturating_add(1))
             .read_to_end(&mut raw)
             .await
             .map_err(|e| e.to_string())?;
+        if raw.len() > MAX_PROXY_RESPONSE_BYTES {
+            return Err(format!(
+                "phản hồi vượt giới hạn {} MiB",
+                MAX_PROXY_RESPONSE_BYTES / (1024 * 1024)
+            ));
+        }
         Ok::<Vec<u8>, String>(raw)
     };
 

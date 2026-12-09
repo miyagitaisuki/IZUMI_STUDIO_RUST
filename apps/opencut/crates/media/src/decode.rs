@@ -42,8 +42,8 @@ struct Scaler {
     height: u32,
 }
 
-// The scaler holds a raw `SwsContext`, which FFmpeg lets any one thread use
-// at a time; `VideoDecoder` owns it exclusively.
+// SAFETY: `Scaler` holds a raw FFmpeg `SwsContext`, which is safe to move across
+// threads as long as only one thread accesses it at a time; `VideoDecoder` owns it exclusively.
 unsafe impl Send for Scaler {}
 
 impl VideoDecoder {

@@ -3,6 +3,7 @@ name = "opencut-media"
 description = "Media probing and decoding for OpenCut, on the pinned FFmpeg build"
 version.workspace = true
 edition = "2024"
+rust-version.workspace = true
 license.workspace = true
 # Not a native library of its own: `links` is how Cargo hands the FFmpeg
 # directory to the build scripts of crates that depend on this one

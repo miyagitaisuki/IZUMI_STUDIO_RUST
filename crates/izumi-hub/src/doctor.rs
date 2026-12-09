@@ -14,16 +14,10 @@ use serde::{Deserialize, Serialize};
 use crate::registry::{Registry, Service, ServiceKind};
 
 /// Secret environment variables whose values must NEVER be exposed in diagnostic output.
-pub const SECRET_ENVS: &[(&str, &str)] = &[
-    (
-        "ANTHROPIC_API_KEY",
-        "opencut_scenes.py tự sinh cảnh bằng Claude",
-    ),
-    (
-        "LESSON_JOBS_TOKEN",
-        "bắt buộc nếu lesson_jobs nghe ngoài 127.0.0.1",
-    ),
-];
+pub const SECRET_ENVS: &[(&str, &str)] = &[(
+    "ANTHROPIC_API_KEY",
+    "opencut_scenes.py tự sinh cảnh bằng Claude",
+)];
 
 /// Non-secret optional environment variables reported by [`run`].
 pub const OPTIONAL_ENVS: &[(&str, &str)] = &[
@@ -44,7 +38,6 @@ const REQUIRED_MODULES: &[(&str, &[&str])] = &[
         &["fastapi", "uvicorn", "pydub", "aiohttp", "pydantic", "yaml"],
     ),
     ("imeji", &["fastapi", "uvicorn"]),
-    ("lesson_jobs", &["faster_whisper", "fugashi"]),
 ];
 
 /// Diagnostic severity level for a single [`Check`].

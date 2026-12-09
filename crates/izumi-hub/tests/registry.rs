@@ -81,14 +81,26 @@ fn repo_override_relative_to_workspace() {
 #[test]
 fn start_order_puts_dependencies_first() {
     let ws = TempWorkspace::new("order");
-    let reg = ws.registry(json!({})).expect("valid registry");
+    let reg = ws
+        .registry(json!({
+            "services": {
+                "worker": {
+                    "title": "Worker",
+                    "kind": "daemon",
+                    "repo": "opencut",
+                    "command": ["echo", "ok"],
+                    "depends_on": ["textts", "imeji_v2"]
+                }
+            }
+        }))
+        .expect("valid registry");
     let order: Vec<&str> = reg
-        .start_order(&["lesson_jobs"])
+        .start_order(&["worker"])
         .expect("start_order")
         .into_iter()
         .map(|s| s.name.as_str())
         .collect();
-    assert_eq!(order.last().copied(), Some("lesson_jobs"));
+    assert_eq!(order.last().copied(), Some("worker"));
     let aivis_idx = order
         .iter()
         .position(|&n| n == "aivis")
@@ -105,15 +117,27 @@ fn start_order_puts_dependencies_first() {
 #[test]
 fn dependents_tracks_direct_and_transitive_edges() {
     let ws = TempWorkspace::new("deps");
-    let reg = ws.registry(json!({})).expect("valid registry");
+    let reg = ws
+        .registry(json!({
+            "services": {
+                "worker": {
+                    "title": "Worker",
+                    "kind": "daemon",
+                    "repo": "opencut",
+                    "command": ["echo", "ok"],
+                    "depends_on": ["textts", "imeji_v2"]
+                }
+            }
+        }))
+        .expect("valid registry");
 
     let textts_deps: HashSet<String> = reg.dependents("textts").into_iter().collect();
-    assert_eq!(textts_deps, HashSet::from(["lesson_jobs".to_string()]));
+    assert_eq!(textts_deps, HashSet::from(["worker".to_string()]));
 
     let aivis_deps: HashSet<String> = reg.dependents("aivis").into_iter().collect();
     assert_eq!(
         aivis_deps,
-        HashSet::from(["textts".to_string(), "lesson_jobs".to_string()])
+        HashSet::from(["textts".to_string(), "worker".to_string()])
     );
 }
 
@@ -162,7 +186,7 @@ fn placeholders_and_service_urls_in_env() {
         &["--host", "127.0.0.1", "--port", "8000"]
     );
 
-    let env = reg.env_for(reg.get("lesson_jobs").expect("lesson_jobs"), None);
+    let env = reg.env_for(reg.get("textts").expect("textts"), None);
     assert_eq!(
         env.get("TEXTTS_URL").map(String::as_str),
         Some("http://127.0.0.1:8000")
@@ -236,9 +260,9 @@ fn invalid_configs_are_rejected() {
         .expect_err("missing dep");
     assert!(matches!(err, RegistryError::UnknownDependency { .. }));
 
-    // Dependency cycle: aivis -> lesson_jobs -> textts -> aivis
+    // Dependency cycle: aivis -> textts -> aivis
     let err = ws
-        .registry(json!({ "services": { "aivis": { "depends_on": ["lesson_jobs"] } } }))
+        .registry(json!({ "services": { "aivis": { "depends_on": ["textts"] } } }))
         .expect_err("cycle");
     assert!(matches!(err, RegistryError::DependencyCycle { .. }));
 
