@@ -137,6 +137,10 @@ pub struct BuildArgs {
 
     #[arg(long, default_value = "http://127.0.0.1:8700")]
     pub hub_url: String,
+
+    /// Gộp bước `dom audit` + `preview` thành 1 bước `audit preview` (dùng chung 1 Chromium)
+    #[arg(long)]
+    pub audit_preview: bool,
 }
 
 #[derive(Debug, Subcommand)]
@@ -245,6 +249,7 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                 visuals,
                 db,
                 hub_url,
+                audit_preview,
             } = *args;
             // I/O không đồng bộ: tránh chặn runtime tokio bằng is_dir()/is_file()/canonicalize.
             let is_dir = tokio::fs::metadata(&lesson_dir)
@@ -304,6 +309,7 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                     title_override: title,
                     level,
                     visuals,
+                    combined_audit_preview: audit_preview,
                 };
                 let plan = match build_lesson_plan(&abs_lesson, &env, &opts) {
                     Ok(p) => p,

@@ -85,6 +85,7 @@ fn toml_choice_without_file_is_an_error() {
         title_override: None,
         level: "N5".to_string(),
         visuals: VisualsSource::Make,
+        ..Default::default()
     };
     let plan = build_lesson_plan(&lesson, &env_for(&root), &opts).expect("plan");
     assert_eq!(plan.steps[0].label, "gate coder");

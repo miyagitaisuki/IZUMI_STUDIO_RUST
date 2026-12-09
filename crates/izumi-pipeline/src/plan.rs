@@ -56,6 +56,8 @@ pub struct PlanOptions {
     pub title_override: Option<String>,
     pub level: String,
     pub visuals: VisualsSource,
+    /// Gộp bước `dom audit` + `preview` thành một bước `audit preview` (dùng chung 1 Chromium).
+    pub combined_audit_preview: bool,
 }
 
 impl Default for PlanOptions {
@@ -65,6 +67,7 @@ impl Default for PlanOptions {
             title_override: None,
             level: "N5".to_string(),
             visuals: VisualsSource::Auto,
+            combined_audit_preview: false,
         }
     }
 }
@@ -767,39 +770,59 @@ pub fn build_lesson_plan(
     scenes_args.push("scenes".to_string());
     push_step(&mut steps, "scenes", py, scenes_args, repo, false);
 
-    // 10. dom audit
-    push_step(
-        &mut steps,
-        "dom audit",
-        node,
-        vec![
-            "scripts/lesson.ts".to_string(),
-            "check".to_string(),
-            at(".visuals.json"),
-            at(".project.json"),
-            "--audit-mode".to_string(),
-        ],
-        &intro_app,
-        false,
-    );
+    if opts.combined_audit_preview {
+        // 10+11 (gộp). audit preview: dùng chung một Chromium cho DOM audit và preview.
+        push_step(
+            &mut steps,
+            "audit preview",
+            node,
+            vec![
+                "scripts/lesson.ts".to_string(),
+                "audit-preview".to_string(),
+                at(".visuals.json"),
+                at(".project.json"),
+                "--sample".to_string(),
+                "-o".to_string(),
+                lesson_dir.join("_preview").display().to_string(),
+            ],
+            &intro_app,
+            true,
+        );
+    } else {
+        // 10. dom audit
+        push_step(
+            &mut steps,
+            "dom audit",
+            node,
+            vec![
+                "scripts/lesson.ts".to_string(),
+                "check".to_string(),
+                at(".visuals.json"),
+                at(".project.json"),
+                "--audit-mode".to_string(),
+            ],
+            &intro_app,
+            false,
+        );
 
-    // 11. preview
-    push_step(
-        &mut steps,
-        "preview",
-        node,
-        vec![
-            "scripts/lesson.ts".to_string(),
-            "preview".to_string(),
-            at(".visuals.json"),
-            at(".project.json"),
-            "--sample".to_string(),
-            "-o".to_string(),
-            lesson_dir.join("_preview").display().to_string(),
-        ],
-        &intro_app,
-        true,
-    );
+        // 11. preview
+        push_step(
+            &mut steps,
+            "preview",
+            node,
+            vec![
+                "scripts/lesson.ts".to_string(),
+                "preview".to_string(),
+                at(".visuals.json"),
+                at(".project.json"),
+                "--sample".to_string(),
+                "-o".to_string(),
+                lesson_dir.join("_preview").display().to_string(),
+            ],
+            &intro_app,
+            true,
+        );
+    }
 
     if opts.stage == BuildStage::Preview {
         return Ok(BuildPlan {
@@ -1361,6 +1384,63 @@ mod tests {
         assert!(mix.args.contains(&"upbeat".to_string()));
         assert!(mix.args.contains(&"0".to_string()));
 
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn combined_audit_preview_merges_dom_audit_and_preview_into_one_step() {
+        let tmp =
+            std::env::temp_dir().join(format!("izumi_plan_audit_preview_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        let lesson = tmp.join("lessons").join("demo-ap");
+        fs::create_dir_all(&lesson).expect("mkdir lesson");
+        fs::write(
+            lesson.join("project.yaml"),
+            "lesson_id: demo-ap\ntitle: Demo\ntarget_duration_s: 600\n",
+        )
+        .expect("write project.yaml");
+        let env = PlanEnv {
+            repo_dir: tmp.join("apps").join("opencut"),
+            python_bin: "python".to_string(),
+            bun_bin: "bun".to_string(),
+            node_bin: "node".to_string(),
+        };
+        let opts = PlanOptions {
+            stage: BuildStage::Preview,
+            combined_audit_preview: true,
+            ..Default::default()
+        };
+        let plan = build_lesson_plan(&lesson, &env, &opts).expect("plan");
+        assert!(!plan.steps.iter().any(|s| s.label == "dom audit"));
+        assert!(!plan.steps.iter().any(|s| s.label == "preview"));
+        let ap = plan
+            .steps
+            .iter()
+            .find(|s| s.label == "audit preview")
+            .expect("audit preview step");
+        assert!(ap.needs_gpu);
+        assert_eq!(ap.args[0], "scripts/lesson.ts");
+        assert_eq!(ap.args[1], "audit-preview");
+        assert!(ap.args.contains(&"--sample".to_string()));
+        let preview_dir = lesson.join("_preview").display().to_string();
+        assert!(ap
+            .args
+            .windows(2)
+            .any(|w| w == ["-o", preview_dir.as_str()]));
+        assert_eq!(ap.cwd, env.repo_dir.join("apps").join("intro"));
+
+        let default_plan = build_lesson_plan(
+            &lesson,
+            &env,
+            &PlanOptions {
+                stage: BuildStage::Preview,
+                ..Default::default()
+            },
+        )
+        .expect("default plan");
+        assert_eq!(plan.steps.len() + 1, default_plan.steps.len());
+        assert!(default_plan.steps.iter().any(|s| s.label == "dom audit"));
+        assert!(default_plan.steps.iter().any(|s| s.label == "preview"));
         let _ = fs::remove_dir_all(&tmp);
     }
 }
