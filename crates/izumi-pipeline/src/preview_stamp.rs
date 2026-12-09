@@ -14,9 +14,8 @@ use sha2::{Digest, Sha256};
 /// Đường dẫn file dấu băm, tương đối với thư mục bài.
 pub const STAMP_PATH: &str = "_preview/inputs.sha256.json";
 
-const ROOT_FILES: [&str; 5] = [
+const ROOT_FILES: [&str; 4] = [
     "visuals.toml",
-    "make_visuals.py",
     "storyboard.json",
     "project.yaml",
     "thumbnail.json",
@@ -153,7 +152,6 @@ mod tests {
         let dir = lesson("inputs");
         let inputs = [
             "visuals.toml",
-            "make_visuals.py",
             "storyboard.json",
             "project.yaml",
             "thumbnail.json",

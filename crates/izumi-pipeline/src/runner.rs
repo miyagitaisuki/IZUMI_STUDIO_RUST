@@ -15,8 +15,6 @@ use crate::plan::{NativeStep, Step};
 use crate::telemetry::{now_epoch_ms, TelemetryEvent};
 use crate::telemetry::{parse_prefixed_line, TelemetrySink, JOB_ID_ENV};
 
-/// Biến môi trường báo cho bước hậu kiểm biết mp4 vừa được Rust dựng (Mục 5.2).
-pub const NATIVE_RENDERED_ENV: &str = "IZUMI_NATIVE_RENDERED_MP4";
 /// Biến môi trường bật ghi trạng thái factory trong `try_complete_native_render_tail`.
 const FACTORY_TRACK_ENV: &str = "OPENCUT_FACTORY_TRACK";
 
@@ -24,8 +22,7 @@ const FACTORY_TRACK_ENV: &str = "OPENCUT_FACTORY_TRACK";
 #[cfg(feature = "native-render")]
 const RENDER_LEASE_TTL_SEC: u64 = 1800;
 
-/// Dựng mp4 của bước render bằng `opencut-render` trong tiến trình, trước subprocess của bước.
-/// Trả về đường dẫn mp4 cho `NATIVE_RENDERED_ENV`; fail-closed khi tắt `native-render`.
+/// Dựng mp4 của bước render bằng `opencut-render` trong tiến trình; fail-closed khi tắt `native-render`.
 ///
 /// Bản cuối chọn NVENC cq25 chỉ khi giữ được GPU lease từ hub; mọi trường hợp khác rơi về x264 (có log).
 #[cfg(feature = "native-render")]
@@ -1178,42 +1175,53 @@ pub(crate) async fn run_step_with_telemetry(
     let log_path = logs_dir.join(format!("{}.log", sanitize_log_name(&step.label)));
     let started = Instant::now();
 
-    // Mục 5.2 + Chặng 8: mp4 dựng trước bước subprocess; tắt feature sẽ fail-closed.
-    let mut rendered_mp4: Option<PathBuf> = None;
+    // Chặng 8 thuần Rust: mọi bước native (kể cả OpencutRender) hoàn tất trong tiến trình, không fallback Python.
     match &step.native {
         None => {}
         Some(NativeStep::OpencutRender { project, output }) => {
-            rendered_mp4 =
-                render_before_step(step, project, output, &logs_dir, hub_url, telemetry).await?;
-            if let Some(mp4) = &rendered_mp4 {
-                let factory_env = std::env::var_os(FACTORY_TRACK_ENV);
-                if let Some(qc_path) =
-                    try_complete_native_render_tail(step, mp4, factory_env.as_deref()).await?
-                {
-                    let note = format!(
-                        "native render complete: {}\nqc written: {}\npython render tail skipped\n",
-                        mp4.display(),
-                        qc_path.display()
-                    );
-                    tokio::fs::write(&log_path, note)
-                        .await
-                        .map_err(|source| RunnerError::Io {
-                            // CLONE_REASON: RunnerError::Io sở hữu nhãn bước
-                            label: step.label.clone(),
-                            source,
-                        })?;
-                    let duration_ms =
-                        u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
-                    return Ok(StepRunResult {
-                        // CLONE_REASON: StepRunResult sở hữu nhãn bước
-                        label: step.label.clone(),
-                        exit_code: 0,
-                        duration_ms,
-                        timed_out: false,
-                        log_path,
-                    });
-                }
-            }
+            let Some(mp4) =
+                render_before_step(step, project, output, &logs_dir, hub_url, telemetry).await?
+            else {
+                return Err(RunnerError::Native {
+                    // CLONE_REASON: RunnerError::Native sở hữu nhãn bước
+                    label: step.label.clone(),
+                    message: "native render did not produce an output mp4".to_string(),
+                });
+            };
+            let factory_env = std::env::var_os(FACTORY_TRACK_ENV);
+            let Some(qc_path) =
+                try_complete_native_render_tail(step, &mp4, factory_env.as_deref()).await?
+            else {
+                return Err(RunnerError::Native {
+                    // CLONE_REASON: RunnerError::Native sở hữu nhãn bước
+                    label: step.label.clone(),
+                    message: format!(
+                        "native render tail failed for {} (missing/invalid .tts.json or qc object; Python fallback removed)",
+                        mp4.display()
+                    ),
+                });
+            };
+            let note = format!(
+                "native render complete: {}\nqc written: {}\n",
+                mp4.display(),
+                qc_path.display()
+            );
+            tokio::fs::write(&log_path, note)
+                .await
+                .map_err(|source| RunnerError::Io {
+                    // CLONE_REASON: RunnerError::Io sở hữu nhãn bước
+                    label: step.label.clone(),
+                    source,
+                })?;
+            let duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+            return Ok(StepRunResult {
+                // CLONE_REASON: StepRunResult sở hữu nhãn bước
+                label: step.label.clone(),
+                exit_code: 0,
+                duration_ms,
+                timed_out: false,
+                log_path,
+            });
         }
         Some(native) => return run_native_step(step, native, &log_path, started, hub_url).await,
     }
@@ -1237,9 +1245,6 @@ pub(crate) async fn run_step_with_telemetry(
     #[cfg(unix)]
     cmd.process_group(0);
 
-    if let Some(path) = &rendered_mp4 {
-        cmd.env(NATIVE_RENDERED_ENV, path);
-    }
     if let Some(sink) = telemetry {
         cmd.env(JOB_ID_ENV, sink.job_id());
     }

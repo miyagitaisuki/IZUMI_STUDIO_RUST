@@ -1,7 +1,6 @@
 pub mod approval;
 pub mod asset_extract;
 pub mod coder;
-pub mod coverage;
 pub mod director;
 pub mod hash;
 pub mod jp_text;
@@ -11,11 +10,9 @@ pub mod report;
 pub mod rubric;
 pub mod scorecard;
 pub mod storyboard;
-pub mod structure;
 pub mod tsc;
 pub mod tsx_approval;
 pub mod tsx_ast;
-pub mod visuals_ast;
 
 use std::path::Path;
 use std::time::Instant;

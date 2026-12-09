@@ -27,7 +27,7 @@ const IMAGE_EXTS: &[&str] = &["png", "jpg", "jpeg", "webp"];
 pub enum LessonAssetMode {
     /// Modern lesson with both `storyboard.json` and `visuals.toml` (fail-closed Layer-2).
     Enforce,
-    /// Legacy lesson (`make_visuals.py` or `director_plan.*`), explicitly exempt from Layer-2.
+    /// Legacy lesson (`director_plan.*`), explicitly exempt from Layer-2.
     LegacyExempt,
     /// Missing `storyboard.json` or `visuals.toml` without legacy markers.
     Incomplete,
@@ -112,7 +112,6 @@ pub fn normalize_sfx_id(raw: &str) -> String {
 /// Detects whether `lesson_dir` is `Enforce`, `LegacyExempt`, or `Incomplete`.
 #[must_use]
 pub fn detect_lesson_asset_mode(lesson_dir: &Path) -> LessonAssetMode {
-    let has_legacy_make = lesson_dir.join("make_visuals.py").is_file();
     let has_director_plan = [
         "director_plan.json",
         "director_plan.yaml",
@@ -126,7 +125,7 @@ pub fn detect_lesson_asset_mode(lesson_dir: &Path) -> LessonAssetMode {
         return LessonAssetMode::Enforce;
     }
 
-    if has_legacy_make || has_director_plan {
+    if has_director_plan {
         return LessonAssetMode::LegacyExempt;
     }
 
@@ -1017,21 +1016,14 @@ mod tests {
     }
 
     #[test]
-    fn legacy_lesson_with_make_visuals_or_director_plan_is_exempt() {
-        let tmp = TempDir::new("case");
+    fn legacy_lesson_with_director_plan_is_exempt() {
+        let tmp = TempDir::new("legacy_director");
         let lesson = tmp.path();
-        fs::write(lesson.join("make_visuals.py"), "# legacy\n").expect("write legacy");
+        fs::write(lesson.join("director_plan.json"), "{}").expect("write director_plan");
         fs::write(lesson.join("storyboard.json"), "{}").expect("write sb");
 
         let extracted = extract_lesson_assets(lesson, 256, 256).expect("extract");
         assert_eq!(extracted.mode, LessonAssetMode::LegacyExempt);
         assert!(extracted.layer2_errors.is_empty());
-
-        let tmp2 = TempDir::new("legacy_director");
-        fs::write(tmp2.path().join("director_plan.json"), "{}").expect("write director_plan");
-        assert_eq!(
-            detect_lesson_asset_mode(tmp2.path()),
-            LessonAssetMode::LegacyExempt
-        );
     }
 }

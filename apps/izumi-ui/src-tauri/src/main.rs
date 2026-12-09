@@ -277,7 +277,7 @@ mod tsx_approval_tests {
     /// Sao chép bài hợp lệ vào `target/` của crate (nằm trong cây repo để tsc tìm được tsconfig).
     fn fixture_lesson(tag: &str) -> PathBuf {
         let src = Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../../crates/izumi-gate/tests/parity_coder_py/19_tsc_valid");
+            .join("../../../crates/izumi-gate/tests/fixtures/tsx_valid");
         let dst = Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("target/tsx-approval-tests")
             .join(tag);

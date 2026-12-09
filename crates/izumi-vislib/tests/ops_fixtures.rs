@@ -5,10 +5,8 @@
 
 use std::path::{Path, PathBuf};
 
-use izumi_vislib::ops::{ENV_KEYS, OPS_SCHEMA, OP_KINDS};
+use izumi_vislib::ops::{OPS_SCHEMA, OP_KINDS};
 use izumi_vislib::{parse_ops, validate_ops, Op, OpsFile};
-
-const RECORDER_PY: &str = "apps/opencut/scripts/vislib/recorder.py";
 
 fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
@@ -108,46 +106,6 @@ fn raising_fixture_records_the_error_on_its_call() {
         })
         .count();
     assert_eq!(raised_calls, 1);
-}
-
-/// Drift: hằng số Rust phải khớp `recorder.py`. Đổi một bên mà quên bên kia thì đỏ ở đây.
-#[test]
-fn constants_match_recorder_py() {
-    let text = std::fs::read_to_string(repo_root().join(RECORDER_PY)).expect("đọc recorder.py");
-    assert_eq!(py_string(&text, "SCHEMA"), vec![OPS_SCHEMA.to_string()]);
-    assert_eq!(
-        py_tuple(&text, "OP_KINDS"),
-        OP_KINDS.iter().map(|s| s.to_string()).collect::<Vec<_>>()
-    );
-    assert_eq!(
-        py_tuple(&text, "ENV_KEYS"),
-        ENV_KEYS.iter().map(|s| s.to_string()).collect::<Vec<_>>()
-    );
-}
-
-fn py_line<'a>(text: &'a str, name: &str) -> &'a str {
-    let prefix = format!("{name} = ");
-    text.lines()
-        .find(|l| l.starts_with(&prefix))
-        .unwrap_or_else(|| panic!("recorder.py thiếu {name}"))
-}
-
-fn py_string(text: &str, name: &str) -> Vec<String> {
-    let line = py_line(text, name);
-    vec![line
-        .split('"')
-        .nth(1)
-        .expect("chuỗi trong recorder.py")
-        .to_string()]
-}
-
-fn py_tuple(text: &str, name: &str) -> Vec<String> {
-    py_line(text, name)
-        .split('"')
-        .skip(1)
-        .step_by(2)
-        .map(str::to_string)
-        .collect()
 }
 
 fn doc(ops: &str) -> String {

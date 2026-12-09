@@ -75,16 +75,10 @@ async fn native_gate_fails_like_python_exit_1() {
 }
 
 #[test]
-fn native_step_keeps_python_equivalent_command() {
+fn native_step_uses_native_izumi_gate_metadata() {
     let step = native_step_for(&fixture("01_valid_balanced_50_50"));
-    assert_eq!(step.program, "python");
-    assert!(
-        step.args
-            .iter()
-            .any(|a| a.ends_with("3_gate_coder.py") || a.contains("pipeline/3_gate_coder.py")),
-        "lệnh tương đương Python phải trỏ tới 3_gate_coder.py: {:?}",
-        step.args
-    );
+    assert_eq!(step.program, "izumi-gate");
+    assert_eq!(step.args.first().map(String::as_str), Some("coder"));
     assert!(matches!(step.native, Some(NativeStep::GateCoder { .. })));
 }
 

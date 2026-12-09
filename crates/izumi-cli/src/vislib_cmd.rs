@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use clap::Subcommand;
+use izumi_vislib::asset_index;
 use izumi_vislib::replay::{audio_from_lesson_dir, replay, ReplayInput};
 use izumi_vislib::scan::{check_path, FileReport};
 use izumi_vislib::{export_typescript_types, guardrails, presets, PyValue, RealFs, SKIPPED_RULES};
@@ -41,6 +42,16 @@ pub enum VislibCommands {
         #[arg(long, default_value = "apps/opencut/apps/intro/public")]
         public_dir: PathBuf,
     },
+    /// Sinh chỉ mục tài sản Markdown (thay `tools/gen_assets_md.py`)
+    Assets {
+        /// File đích (bỏ trống để in ra stdout)
+        #[arg(long)]
+        out: Option<PathBuf>,
+
+        /// Thư mục gốc repo (chứa `apps/opencut/apps/intro/public`)
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
 }
 
 pub fn run_vislib_command(command: VislibCommands) -> ExitCode {
@@ -61,7 +72,36 @@ pub fn run_vislib_command(command: VislibCommands) -> ExitCode {
                 ExitCode::from(2)
             }
         },
+        VislibCommands::Assets { out, repo_root } => assets_command(&repo_root, out.as_deref()),
     }
+}
+
+fn assets_command(repo_root: &Path, out: Option<&Path>) -> ExitCode {
+    let md = match asset_index::markdown(repo_root) {
+        Ok(text) => text,
+        Err(err) => {
+            eprintln!("Không tạo được chỉ mục tài sản: {err}");
+            return ExitCode::from(2);
+        }
+    };
+    if let Some(dest) = out {
+        if let Some(parent) = dest.parent() {
+            if !parent.as_os_str().is_empty() {
+                if let Err(err) = std::fs::create_dir_all(parent) {
+                    eprintln!("Không tạo được thư mục {}: {err}", parent.display());
+                    return ExitCode::from(2);
+                }
+            }
+        }
+        if let Err(err) = std::fs::write(dest, md.as_bytes()) {
+            eprintln!("Không ghi được {}: {err}", dest.display());
+            return ExitCode::from(2);
+        }
+        println!("Đã ghi chỉ mục tài sản vào {}", dest.display());
+    } else {
+        print!("{md}");
+    }
+    ExitCode::from(0)
 }
 
 /// Mã thoát: 0 = đạt, 1 = có file lỗi (hoặc cảnh báo khi `--strict`), 2 = lỗi I/O hoặc không có file.

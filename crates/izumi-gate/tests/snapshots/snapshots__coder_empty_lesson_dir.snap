@@ -23,8 +23,8 @@ expression: report
       "file": null,
       "line": null,
       "column": null,
-      "message": "No scenes found in scenes.json or make_visuals.py",
-      "hint": "Provide a valid scenes.json manifest or make_visuals.py"
+      "message": "No scenes found in scenes.json or visuals.toml",
+      "hint": "Provide a valid scenes.json manifest or visuals.toml"
     }
   ]
 }

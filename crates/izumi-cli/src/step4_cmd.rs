@@ -177,7 +177,7 @@ pub struct BuildArgs {
     #[arg(long)]
     pub bundle_only: bool,
 
-    /// Nguồn visuals: `auto` (visuals.toml nếu có; cả hai file thì báo lỗi), `make` hoặc `toml`
+    /// Nguồn visuals: `auto` (mặc định, dùng `visuals.toml`) hoặc `toml` (bắt buộc có file)
     #[arg(long, default_value = "auto")]
     pub visuals: String,
 
@@ -311,20 +311,12 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                 return ExitCode::from(2);
             }
 
-            let has_make_visuals = tokio::fs::metadata(lesson_dir.join("make_visuals.py"))
-                .await
-                .map(|m| m.is_file())
-                .unwrap_or(false);
             let has_visuals_toml = tokio::fs::metadata(lesson_dir.join("visuals.toml"))
                 .await
                 .map(|m| m.is_file())
                 .unwrap_or(false);
             let use_lesson_plan = !bundle_only
-                && (has_make_visuals
-                    || has_visuals_toml
-                    || plan_json
-                    || list_steps
-                    || from_step.is_some());
+                && (has_visuals_toml || plan_json || list_steps || from_step.is_some());
 
             if use_lesson_plan {
                 let parsed_stage = match parse_build_stage(&stage) {
@@ -348,9 +340,7 @@ pub async fn run_pipeline_command(cmd: PipelineCommands) -> ExitCode {
                 let visuals = match parse_visuals_source(&visuals) {
                     Some(v) => v,
                     None => {
-                        eprintln!(
-                            "Invalid --visuals '{visuals}' (expected 'auto', 'make' or 'toml')"
-                        );
+                        eprintln!("Invalid --visuals '{visuals}' (expected 'auto' or 'toml')");
                         return ExitCode::from(2);
                     }
                 };
@@ -647,7 +637,6 @@ pub async fn run_sync_command(cmd: SyncCommands) -> ExitCode {
 fn parse_visuals_source(raw: &str) -> Option<VisualsSource> {
     match raw {
         "auto" => Some(VisualsSource::Auto),
-        "make" => Some(VisualsSource::Make),
         "toml" => Some(VisualsSource::Toml),
         _ => None,
     }
