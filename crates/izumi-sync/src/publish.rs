@@ -7,7 +7,7 @@
 use std::collections::BTreeSet;
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use chrono::{DateTime, Utc};
 use reqwest::header::{CONTENT_LENGTH, CONTENT_RANGE, CONTENT_TYPE, LOCATION};
@@ -399,6 +399,7 @@ impl YouTubeClient {
             ));
         }
         let total_len = bytes.len();
+        let upload_started = Instant::now();
 
         let mut status_obj = Map::new();
         status_obj.insert("privacyStatus".to_string(), json!(req.privacy_status));
@@ -474,7 +475,7 @@ impl YouTubeClient {
             });
         }
         let parsed: Value = serde_json::from_str(&put_text)?;
-        parsed
+        let video_id = parsed
             .get("id")
             .and_then(Value::as_str)
             .map(ToString::to_string)
@@ -482,7 +483,18 @@ impl YouTubeClient {
                 platform: "youtube",
                 status: 500,
                 body: "YouTube upload response missing video id".to_string(),
-            })
+            })?;
+        let duration_ms = u64::try_from(upload_started.elapsed().as_millis()).unwrap_or(u64::MAX);
+        tracing::info!(
+            target: "izumi_sync::upload",
+            platform = "youtube",
+            video_id = %video_id,
+            output_bytes = total_len as u64,
+            duration_ms,
+            privacy = %req.privacy_status,
+            "youtube upload completed"
+        );
+        Ok(video_id)
     }
 
     /// Updates video snippet/status metadata, optionally clearing `publishAt`.
@@ -697,6 +709,13 @@ impl FacebookClient {
             .send()
             .await?;
         let _ = parse_api_json("facebook", fin_resp).await?;
+        tracing::info!(
+            target: "izumi_sync::upload",
+            platform = "facebook",
+            video_id = %video_id,
+            published,
+            "facebook upload completed"
+        );
         Ok(video_id)
     }
 

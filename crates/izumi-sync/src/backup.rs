@@ -8,7 +8,7 @@ use std::collections::HashMap;
 use std::fs::{self, File};
 use std::io::Read;
 use std::path::{Path, PathBuf};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use reqwest::header::{CONTENT_RANGE, CONTENT_TYPE, LOCATION};
 use serde::{Deserialize, Serialize};
@@ -399,6 +399,7 @@ impl DriveBackupClient {
         root_id: &str,
         dry_run: bool,
     ) -> Result<BackupSummary, SyncError> {
+        let backup_started = Instant::now();
         let videos = collect_videos(target, lessons_dir)?;
         let mut folder_cache: HashMap<(String, String), String> = HashMap::new();
         let mut remote_cache: HashMap<String, HashMap<String, DriveFileMeta>> = HashMap::new();
@@ -528,6 +529,16 @@ impl DriveBackupClient {
             }
         }
 
+        let duration_ms = u64::try_from(backup_started.elapsed().as_millis()).unwrap_or(u64::MAX);
+        tracing::info!(
+            target: "izumi_sync::backup",
+            uploaded,
+            skipped,
+            failed,
+            dry_run,
+            duration_ms,
+            "drive backup completed"
+        );
         Ok(BackupSummary {
             uploaded,
             skipped,

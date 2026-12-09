@@ -486,6 +486,41 @@ def delete_video(token, video_id: str) -> None:
     api(token, "DELETE", "/youtube/v3/videos", {"id": video_id})
 
 
+def _record_upload_telemetry(video_path: str, status: str, start_ms: int, finish_ms: int) -> None:
+    """Nối mỏng sự kiện Upload vào events.jsonl của job mới nhất (thuần stdlib, fail-soft)."""
+    try:
+        lesson_dir = os.path.dirname(os.path.abspath(video_path))
+        ptr = os.path.join(lesson_dir, "_logs", "latest_job.json")
+        if not os.path.isfile(ptr):
+            return
+        with open(ptr, encoding="utf-8") as fh:
+            info = json.load(fh)
+        job_id = info.get("job_id")
+        job_dir = info.get("job_dir")
+        if not job_id:
+            return
+        if not job_dir or not os.path.isdir(job_dir):
+            job_dir = os.path.join(lesson_dir, "_logs", "jobs", str(job_id))
+        if not os.path.isdir(job_dir):
+            return
+        ev = {
+            "kind": "stage_perf",
+            "ts_ms": finish_ms,
+            "job_id": str(job_id),
+            "stage": "youtube_upload",
+            "phase": "upload",
+            "start_ts_ms": start_ms,
+            "finish_ts_ms": finish_ms,
+            "duration_ms": max(0, finish_ms - start_ms),
+            "status": status,
+            "exit_code": 0 if status == "success" else 1,
+        }
+        with open(os.path.join(job_dir, "events.jsonl"), "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(ev, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("video", nargs="?")
@@ -573,7 +608,13 @@ def main():
     else:
         gate_qc(o.qc_report)
     token = get_token(o.client, account=o.account or None)
-    vid = upload(token, o.video, meta)["id"]
+    up_start_ms = int(time.time() * 1000)
+    try:
+        vid = upload(token, o.video, meta)["id"]
+    except BaseException:
+        _record_upload_telemetry(o.video, "failed", up_start_ms, int(time.time() * 1000))
+        raise
+    _record_upload_telemetry(o.video, "success", up_start_ms, int(time.time() * 1000))
     print(f"\nUploaded: https://youtu.be/{vid} ({o.privacy})")
     if o.captions:
         upload_captions(token, vid, o.captions, o.caption_lang)
