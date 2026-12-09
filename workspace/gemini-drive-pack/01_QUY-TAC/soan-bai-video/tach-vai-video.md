@@ -16,7 +16,7 @@ Lệnh trạng thái (chạy trong `apps/opencut`, đầu và cuối mỗi lư�
 python pipeline/status.py lessons/<ten>
 ```
 
-hoặc `hub\izumi.cmd call opencut.lesson_status lesson_dir=lessons/<ten>`. Chỉ làm bước mà status báo là của vai mình.
+hoặc công cụ MCP `opencut__lesson_status`. Chỉ làm bước mà status báo là của vai mình.
 
 ## Chế độ `director <bài>`
 
@@ -46,7 +46,7 @@ hoặc `hub\izumi.cmd call opencut.lesson_status lesson_dir=lessons/<ten>`. Ch�
    dừng: hook chỉ chặn file ý tưởng trong hai trường hợp đó.
 2. Chạy status. Nếu bước hiện tại không phải `make_visuals` thì dừng và báo đang chờ ai.
 3. Chỉ đọc `storyboard.json` và `build/filtered_api_docs.md`, cộng phần dựng của skill soan-bai-video. Không mở, tìm hay đoán nội dung `y-tuong.md`. Nếu hook chặn thì đừng tìm đường vòng.
-4. Viết `make_visuals.py`, qua `python pipeline/3_gate_coder.py lessons/<ten>/make_visuals.py`, rồi dựng bằng `python pipeline/4_build.py lessons/<ten>` (`--stage preview` khi chỉ được giao tới preview).
+4. Viết `make_visuals.py`, qua `python pipeline/3_gate_coder.py lessons/<ten>/make_visuals.py`, rồi dựng bằng `izumi pipeline build lessons/<ten>` (`--stage preview` khi chỉ được giao tới preview).
 5. Chỗ kịch bản mơ hồ thì chọn cách đơn giản nhất và ghi vào `build/cau-hoi-coder.md` (cảnh, điều chưa rõ, mình đã chọn gì).
 6. Chạy status, báo đường dẫn bản dựng và `cau-hoi-coder.md`, rồi dừng. Bước tiếp theo là director đối chiếu.
 
@@ -70,7 +70,7 @@ không có hook chặn.
 - Coder không `cd` ra khỏi `apps/opencut` (dùng subshell `(cd apps/intro && ...)`): hook trong
   `apps/opencut/.claude/settings.json` gọi theo đường dẫn tương đối, đổi thư mục là mọi công cụ bị chặn.
 - Coder không đọc README, nên director ghi "Lịch sử thay đổi" sau khi coder báo cáo.
-- Render đủ qua `pipeline/4_build.py`, đã gồm intro logo và logo góc.
+- Render đủ qua `izumi pipeline build`, đã gồm intro logo và logo góc.
 - Người dùng mặc định cho phép dùng subagent cho bước này, không cần hỏi lại.
 
 Dự phòng khi không gọi được subagent: phiên riêng trong `apps/opencut`:

@@ -87,33 +87,33 @@ Hãy đóng vai một **giáo viên ngoại ngữ giàu kinh nghiệm**. Khi vi�
 - **Hiệu ứng bề mặt (`DESIGN.md` 3.3):** Không dùng hiệu ứng blend video/ảnh ánh sáng (bokeh, light leak, sunbeam, sparkle_dust — đã gỡ khỏi overlay). Ô sọc kẻ vở (`grid_notebook`) **chỉ dùng trong slide giới thiệu ngữ pháp**, không dùng ngẫu nhiên trong các cảnh ví dụ.
 - **Vai cố định:** `[1]` **Izumi** (`1431611904`), `[2]` **ふみ** (`606865152`), `[3]` **はな** (`1325133120`).
 - **Tốc độ đọc & Âm thanh (i5-11400F + RTX 5060 Ti 16GB):**
-  - Tốc độ đọc mặc định của cô Izumi là **`1.0` (tốc độ tự nhiên)** (`opencut_ptc.py lesson --speed 1.0`, chỉ chậm theo `--level` khi truyền `--speed 0`), kèm khoảng nghỉ giữa các câu `same_speaker_gap_ms: 1300`, đổi vai `turn_gap_ms: 1800`.
+  - Tốc độ đọc mặc định của cô Izumi là **`1.0` (tốc độ tự nhiên)** (mặc định của `izumi pipeline build`, chỉ chậm theo `--level` khi cấu hình riêng), kèm khoảng nghỉ giữa các câu `same_speaker_gap_ms: 1300`, đổi vai `turn_gap_ms: 1800`.
   - Giữa các phần / slide chuyển cảnh trong `.script.vi.txt` đặt `[pause=4000]` đến `[pause=5000]` (4–5 giây) để người học kịp nhìn và theo dõi slide.
   - Luôn build `cargo build --release -p opencut-cli`, `lesson.ts` / `render.ts` dùng `concurrency: 4` (hoặc `REMOTION_CONCURRENCY`).
   - `lesson_audio.py mix` dùng `--mood long` với ducking mượt (`music_db=-7.0`, `threshold=0.025`, `ratio=3.5`, `attack=120`, `release=1400`) để nhạc nền êm đều, không bị giật cục khi chuyển giữa lúc nói và lúc nghỉ.
 - **Kho BGM chính thức (Google Lyria) & Sinh ảnh/SFX local qua IMEJI v2 (`http://127.0.0.1:8002`):**
   - **Nhạc nền chính thức là Google Lyria (`assets/audio/bgm/lyria_*.mp3`):** `lesson_audio.py mix` tự chọn từ `assets/audio/bgm/lyria_*.mp3` theo `--mood long|shorts|<mood>` (sinh thêm bằng `python tools/media_gen/gen_bgm.py`). Không dùng AI tạo nhạc (IMEJI v2) để tạo BGM.
-  - **IMEJI v2 chỉ dùng sinh ảnh & sound effect (SFX) (`0 VNĐ`):** Dùng MCP `imeji_sd_generate` (sinh ảnh), `imeji_audio_generate_sfx` (sinh SFX), hoặc khai báo `image_prompt`/`image_prompts` / `sfx_prompts` trong `storyboard.json` rồi chạy `python pipeline/2b_gen_assets.py lessons/<ten>` (bridge `scripts/imeji_v2.py`). Kết quả ghi vào `lessons/<ten>/build/imeji_assets.json` và dùng đường dẫn `imeji-images/...`, `imeji-audio/...` trong Remotion.
+  - **IMEJI v2 chỉ dùng sinh ảnh & sound effect (SFX) (`0 VNĐ`):** Dùng MCP `imeji_sd_generate` (sinh ảnh), `imeji_audio_generate_sfx` (sinh SFX), hoặc khai báo `image_prompt`/`image_prompts` / `sfx_prompts` trong `storyboard.json` rồi chạy `izumi pipeline assets2b lessons/<ten>`. Kết quả ghi vào `lessons/<ten>/build/imeji_assets.json` và dùng đường dẫn `imeji-images/...`, `imeji-audio/...` trong Remotion.
   - Kho Hook (4s) & B-roll (6s) không tiếng nằm tại `assets/video/{hooks,broll}/{16x9,9x16}/*.mp4` (truy vấn qua `opencut_scenes.py` `list_video_assets` / `pick_video_asset`); sinh thêm bằng `python tools/media_gen/gen_broll.py`.
   - Bối cảnh `apps/intro/public/backgrounds/` trỏ Junction sang `services/imeji/raw/google_flow/background` (`izumi link`; `scan_assets()` tự tìm ở `IMEJI_BG_DIR` hoặc thư mục đó nếu chưa có Junction).
 
 ## 4. Dựng, mô tả và thumbnail
 Dựng bằng **một lệnh duy nhất** (xem `.agent/rules/video-pipeline.md`):
 ```bash
-python pipeline/4_build.py lessons/<ten> --stage preview   # giọng, cảnh, kiểm DOM, ảnh tĩnh
-python pipeline/4_build.py lessons/<ten>                   # render, mix, intro/logo, QC, thumbnail, Short
+izumi pipeline build lessons/<ten> --stage preview   # giọng, cảnh, kiểm DOM, ảnh tĩnh
+izumi pipeline build lessons/<ten>                   # render, mix, intro/logo, QC, thumbnail, Short
 ```
 - Giới hạn hộp thoại VN: `vi <= 82` ký tự, `text <= 48` ký tự (để khung chat không che cô Izumi).
 - Sau preview kiểm `qc.engine.ok` và `qc.voice`: từ đọc lệch (ví dụ `て形` đọc `てかたち`) thì nạp từ điển đọc vào
   textts rồi chạy lại preview, trước khi render.
    - Soạn kèm `lessons/<ten>/<ten>.description.txt` (không ghi mốc chương thủ công vì `publish_youtube.py --markers` tự ghép từ `<ten>.markers.json`).
-   - Thumbnail do `4_build.py` tạo từ `<ten>.visuals.json`; chữ lặp hoặc sai thì sửa `<ten>.thumb.json`.
+   - Thumbnail do `izumi pipeline build` tạo từ `<ten>.visuals.json`; chữ lặp hoặc sai thì sửa `<ten>.thumb.json`.
    - **Loạt 【ビジネス日本語】 (bài `biz-*`) dùng mẫu thumbnail riêng** (duyệt 2026-11-26): nền minh họa theo chương
      `apps/intro/public/thumbnails/biz/ch<N>.webp` (chưa có thì dùng ảnh có sẵn), cột trái tiêu đề tiếng Nhật xếp
      dòng, cột phải tiêu đề tiếng Việt in hoa, chữ trắng viền tím. Soạn chữ trong `lessons/<ten>/thumbnail.json`
      (hoặc khối `"thumbnail"` của `storyboard.json`): `{"jp": ["第4章 ②", "メールの", "文例"], "vi": ["Chương 4 ②:",
      "Mẫu email", "công việc"]}`; mỗi dòng Nhật ≤ 5 ký tự, dòng Việt ≤ 11 ký tự. Bản Short dùng cùng chữ.
-   - **Loạt TRY! N2 (bài `try-n2-*`) dùng mẫu thumbnail riêng** (duyệt 2026-11-29, `TryN2Thumbnail.tsx`, tự nhận diện bởi `opencut_ptc.py`): nền lễ hội pháo hoa cô Izumi mặc yukata (`apps/intro/public/thumbnails/try-n2/bg.webp`), 4 khối chữ ở 4 góc chừa nhân vật ở giữa: trên trái `TRY! / N2` (vàng + vệt cọ vàng), dưới trái `第N課 / (X〜Y)` (xanh dương), trên phải tiêu đề Nhật 1–2 dòng (đỏ hồng, mỗi dòng ≤ 6 ký tự), dưới phải tiêu đề Việt 1–2 dòng (tím hồng, mỗi dòng ≤ 13 ký tự). Tùy biến chữ qua `lessons/<ten>/thumbnail.json` hoặc `storyboard.json["thumbnail"]` (`{"lesson": ["第5課", "(43〜47)"], "jp": ["就職活動", "(2)"], "vi": ["Hoạt động", "xin việc (2)"]}`).
+   - **Loạt TRY! N2 (bài `try-n2-*`) dùng mẫu thumbnail riêng** (duyệt 2026-11-29, `TryN2Thumbnail.tsx`, tự nhận diện bởi `izumi-pipeline::thumbnail`): nền lễ hội pháo hoa cô Izumi mặc yukata (`apps/intro/public/thumbnails/try-n2/bg.webp`), 4 khối chữ ở 4 góc chừa nhân vật ở giữa: trên trái `TRY! / N2` (vàng + vệt cọ vàng), dưới trái `第N課 / (X〜Y)` (xanh dương), trên phải tiêu đề Nhật 1–2 dòng (đỏ hồng, mỗi dòng ≤ 6 ký tự), dưới phải tiêu đề Việt 1–2 dòng (tím hồng, mỗi dòng ≤ 13 ký tự). Tùy biến chữ qua `lessons/<ten>/thumbnail.json` hoặc `storyboard.json["thumbnail"]` (`{"lesson": ["第5課", "(43〜47)"], "jp": ["就職活動", "(2)"], "vi": ["Hoạt động", "xin việc (2)"]}`).
    - Quy cách **Title YouTube chuẩn (Option A — chốt 2026-12-02):** `【Series】Bài X | Nội dung tiếng Việt (mẫu Nhật)` (3 series chuẩn: `【Minna no Nihongo】`, `【TRY! N2】`, `【Tiếng Nhật thương mại】`). Đặt từ khóa tiếng Việt ("Ngữ pháp", "Từ vựng", "Hội thoại", cấp độ N5/N4/N2) trong ~60 ký tự đầu để dễ search; **bỏ đuôi lặp `| Tiếng Nhật cho người Việt`** (đã có ở tên kênh và dòng `Dự án:`).
    - **Template chuẩn bắt buộc** cho `<ten>.description.txt` (video dài — `publish_youtube.py` sẽ chặn upload nếu thiếu `Cách học hiệu quả:`, `Những việc không nên làm` hoặc `Giấy phép và ghi công`):
 ```text
@@ -149,9 +149,9 @@ Nếu bạn thấy bài học hữu ích, hãy đăng ký kênh để xem các b
 
 ## 6. Hook 0–6s, B-roll & Nhịp Dựng Chuyên Nghiệp
 
-- **Hook 0–6s (Curiosity Gap)**: Ưu tiên dùng `video/hooks/16x9/*.mp4` (hoặc `9x16/*.mp4` cho Shorts) trong `<name>.intro.json` (`"video_bg"`) kèm 1 câu hỏi bẻ gãy kỳ vọng ở 6 giây đầu. Nếu `.intro.json` chưa có `video_bg`, `opencut_ptc.py` (`ensure_hook_and_broll`) sẽ tự động chọn 1 clip trong `assets/video/hooks/`.
+- **Hook 0–6s (Curiosity Gap)**: Ưu tiên dùng `video/hooks/16x9/*.mp4` (hoặc `9x16/*.mp4` cho Shorts) trong `<name>.intro.json` (`"video_bg"`) kèm 1 câu hỏi bẻ gãy kỳ vọng ở 6 giây đầu. Nếu `.intro.json` chưa có `video_bg`, pipeline sẽ tự động chọn 1 clip trong `assets/video/hooks/`.
 - **Nhịp visual 2–3.5s & chống nhồi chữ**: Không để một thẻ đứng yên quá lâu; giữ text trên thẻ/pill ngắn gọn (tránh cảnh báo Content Guardrail trong `validate.ts`: pill ngữ pháp `<= 14` ký tự, item `compare` tiếng Nhật `<= 7` từ (tiếng Việt `<= 48` ký tự), `danmaku.meaning` `<= 6` từ).
-- **Khai thác đủ asset đã có**: Mỗi bài dài nên có ít nhất 1–2 đoạn B-roll (`"background": "video/broll/16x9/*.mp4"` hoặc `"broll": "auto"` trên cảnh `vn` để `opencut_ptc.py` tự điền) ở phần chuyển ý và 1–2 cảnh `ink` (`line_cut`) nhấn mạnh công thức/Kanji trên bảng đen (`"sound": true` để tự trộn tiếng phấn + SFX `whoosh`/`pop`).
+- **Khai thác đủ asset đã có**: Mỗi bài dài nên có ít nhất 1–2 đoạn B-roll (`"background": "video/broll/16x9/*.mp4"` hoặc `"broll": "auto"` trên cảnh `vn` để pipeline tự điền) ở phần chuyển ý và 1–2 cảnh `ink` (`line_cut`) nhấn mạnh công thức/Kanji trên bảng đen (`"sound": true` để tự trộn tiếng phấn + SFX `whoosh`/`pop`).
 - **Quy tắc tọa độ `ink` (`line_cut`) không tràn bảng đen (`LESSON_BOARD_RECT: left=70, top=56, width=1120, height=680`):**
   - Bảng đen 16:9 kết thúc ở `x ≈ 0.62`. Vì vậy mọi dòng `write` phải đặt `x` trong khoảng `0.09..0.24`, cỡ chữ `size: 0.036..0.046` và câu ngắn gọn (`<= 24` ký tự) để 100% nét phấn nằm gọn trong lòng bảng xanh `#2b3a33`.
   - Font viết tay Yomogi không có glyph cho số khoanh tròn (`①②③`) và Katakana 1 byte (`ｶﾀｶﾅ`), nên trong `ink.text` luôn dùng số thường `1. 2. 3.` hoặc `(1)(2)` và Katakana 2 byte. `mark` dùng `target: { x, y, w, h }` và `color: "#rrggbb"`.
@@ -172,7 +172,7 @@ Nếu bạn thấy bài học hữu ích, hãy đăng ký kênh để xem các b
 8. **Kiểm trước khi render:** `bun scripts/lesson.ts check` (báo thẻ quá 6, thẻ dài, bảng tràn, tờ văn bản tràn, so sánh > 3 mục) rồi xem ảnh tĩnh `node scripts/lesson.ts preview … -o …`.
 9. **Đi kèm mỗi bài:** `<ten>.thumb.json` (+ `--name <ten>.short --short`), 1 Short dọc từ `<ten>.short.visuals.json` (`short()` trong `_vislib`, render `node scripts/lesson.ts short … --grammar <cue> --badge ビジネス日本語`), mô tả `.description.txt` và `.short.description.txt`.
 
-Chạy trọn một bài: `python pipeline/4_build.py lessons/<ten>`.
+Chạy trọn một bài: `izumi pipeline build lessons/<ten>`.
 
 ## 8. Bản quyền khi soạn từ sách
 
@@ -184,7 +184,7 @@ Chạy trọn một bài: `python pipeline/4_build.py lessons/<ten>`.
 <!-- izumi:commands:start -->
 <!-- Sinh tự động bởi `izumi commands --write-skill`; đừng sửa tay. -->
 
-Gọi: `hub\izumi.cmd call <lệnh> --json '{...}'` (CLI), công cụ MCP `<dịch vụ>__<tên>` của gateway `izumi`, hoặc `izumi_client.call("<lệnh>", {...})` trong script Python. Xem đầy đủ schema: `izumi commands <lệnh>`.
+Gọi: công cụ MCP `<dịch vụ>__<tên>` của gateway `izumi hub mcp`, hoặc `izumi_client.call("<lệnh>", {...})` trong script Python. Kiểm hợp đồng lệnh: `izumi hub contracts`.
 
 | Lệnh | Việc | Tham số (* = bắt buộc) |
 |---|---|---|
@@ -251,9 +251,6 @@ Gọi: `hub\izumi.cmd call <lệnh> --json '{...}'` (CLI), công cụ MCP `<dị
 | `opencut.lesson_status` | Trạng thái bài theo mô hình tách vai: 5 bước (y-tuong, brief, storyboard, make_visuals, doi-chieu), bước hi... | `lesson_dir`*, `init`, `json` |
 | `opencut.list_quarantine` | Lesson jobs waiting for a person: status quarantine (the scenes or the engine check still fail after the au... |  |
 | `opencut.probe_media` | Read a media file's container, duration, bit rate and streams (video size, frame rate, codecs; audio sample... | `path`* |
-| `opencut.ptc_check` | Kiểm textts, opencut (và QBank nếu đang chạy) có trả lời không. |  |
-| `opencut.ptc_lesson` | Dựng bài: kịch bản (hoặc câu hỏi QBank) -> giọng textts -> project -> cảnh -> (render). stage: tts (giọng +... | `out`*, `name`, `title`, `level`, `script`, `visuals`, `stage`, `karaoke`, `intro`, `outro`, `render`, `short`, `burn_subtitles`, `mascot`, `slides`, `questions`, `chapter`, `limit`, `speed`, `voices`, `no_qc`, `strict_vislib`, `scene_cache`, `dry_run` |
-| `opencut.ptc_thumbnail` | Tạo thumbnail YouTube 1280x720 (hoặc Short 1080x1920) từ .visuals.json của bài. | `out`*, `name`, `title`, `visuals`, `short`, `force` |
 | `opencut.qc_engine` | Kiểm cách đọc của AivisSpeech so với furigana trong project; fix=true dạy textts cách đọc đúng. | `project`*, `fix` |
 | `opencut.qc_project` | Quality check of a lesson project.json before rendering: the voice against the furigana (AivisSpeech), Whis... | `fix_readings`, `project`*, `stills`, `words` |
 | `opencut.qc_report` | Mọi bước QC một lần, trả JSON: phát âm, engine, bố cục (với ảnh preview). out: ghi báo cáo cho cổng duyệt đ... | `project`*, `words`, `stills`, `dom_report`, `fix`, `transcribe`, `out` |

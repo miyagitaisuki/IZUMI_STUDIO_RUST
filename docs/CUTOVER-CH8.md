@@ -35,9 +35,9 @@ Bản phát hành gồm 1 file `izumi.exe` đi kèm Remotion bundle (`apps/openc
 
 ## 3. Checklist sau khi đạt 10/10 bài & thầy duyệt cắt
 
-- [ ] Xóa lớp điều phối Python cũ (`apps/opencut/pipeline/4_build.py`, phần đã port trong `opencut_ptc.py`, `vislib` Python sau khi ngừng nhận `make_visuals.py`).
-- [ ] Giữ lại các dịch vụ AI/render chuyên dụng (`services/textts`, `services/imeji`, `packages/izumi_blender`, Remotion `apps/opencut/apps/intro`).
-- [ ] Cập nhật đồng bộ: `CLAUDE.md` ➔ `AGENTS.md` (chạy `python tools/sync_agent_rules.py --check`), `video-pipeline.md`, và gói Drive (`workspace/gemini-drive-pack/build_pack.ps1 -Upload`).
+- [x] Xóa lớp điều phối Python cũ (`apps/opencut/pipeline/4_build.py`, `apps/opencut/scripts/opencut_ptc.py`, `apps/opencut/pipeline/2b_gen_assets.py` — PR #138; giữ `vislib` Python tới khi ngừng nhận `make_visuals.py`).
+- [x] Giữ lại các dịch vụ AI/render chuyên dụng (`services/textts`, `services/imeji`, `packages/izumi_blender`, Remotion `apps/opencut/apps/intro`, `whisper_sidecar.py`).
+- [x] Cập nhật đồng bộ: `CLAUDE.md` ➔ `AGENTS.md` (`python tools/sync_agent_rules.py --check`), `video-pipeline.md`, `SKILL.md` và bản sao trong `workspace/gemini-drive-pack/` (PR #139; chạy `upload_pack.ps1 -Update` trên Windows để đẩy lên Drive).
 - [ ] Chạy toàn bộ CI (`cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, `check_rust_arch.py`, `check_rust_guardrails.ps1`) xác nhận xanh 100%.
 
 <!-- BEGIN:HANDOVER-DB-SNAPSHOT -->

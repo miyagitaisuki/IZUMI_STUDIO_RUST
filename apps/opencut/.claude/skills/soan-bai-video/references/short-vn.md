@@ -34,7 +34,7 @@ python scripts/lesson_qc.py video <x.short-<cue>.mp4> --short
 Tạo thumbnail dọc 1080×1920 cho Short:
 
 ```powershell
-python scripts/opencut_ptc.py thumbnail --out lessons/<ten> --name <ten>.short-<k> --title "<tieu-de>" --short
+# Thumbnail Short được tạo tự động trong bước `izumi pipeline build lessons/<ten>` (hoặc render qua `node apps/intro/scripts/lesson.ts thumbnail`)
 ```
 
 Xem nhanh các khung hình mẫu trước khi render cả Short:

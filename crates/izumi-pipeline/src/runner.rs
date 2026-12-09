@@ -1,4 +1,4 @@
-use std::ffi::{OsStr, OsString};
+use std::ffi::OsStr;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
@@ -15,13 +15,9 @@ use crate::plan::{NativeStep, Step};
 use crate::telemetry::{now_epoch_ms, TelemetryEvent};
 use crate::telemetry::{parse_prefixed_line, TelemetrySink, JOB_ID_ENV};
 
-/// Biến môi trường báo cho `opencut_ptc.py` biết mp4 vừa được Rust dựng (Mục 5.2).
+/// Biến môi trường báo cho bước hậu kiểm biết mp4 vừa được Rust dựng (Mục 5.2).
 pub const NATIVE_RENDERED_ENV: &str = "IZUMI_NATIVE_RENDERED_MP4";
-/// Biến môi trường bật engine tts Rust trong `opencut_ptc.py` mà không đổi `args` golden.
-pub const TTS_ENGINE_ENV: &str = "IZUMI_TTS_ENGINE";
-/// Biến môi trường trỏ tới binary `izumi` cho `opencut_ptc.py --engine rust`.
-pub const RUST_BIN_ENV: &str = "IZUMI_RUST_BIN";
-/// Biến môi trường bật ghi trạng thái factory trong `opencut_ptc.py`.
+/// Biến môi trường bật ghi trạng thái factory trong `try_complete_native_render_tail`.
 const FACTORY_TRACK_ENV: &str = "OPENCUT_FACTORY_TRACK";
 
 /// TTL của GPU lease giữ cho bước dựng bản cuối (giây), đủ cho một bài dài.
@@ -991,36 +987,6 @@ async fn run_vislib_toml_step(
     }
 }
 
-/// Biến môi trường bổ sung cho bước `tts` để `opencut_ptc.py` chạy qua `izumi pipeline tts`
-/// (cache `scene_cache` + GPU lease) mà vẫn giữ nguyên `args` cho golden `plan_parity`.
-fn tts_env_overrides(
-    step_label: &str,
-    existing_engine: Option<&OsStr>,
-    existing_bin: Option<&OsStr>,
-    current_exe: Option<&Path>,
-) -> Vec<(&'static str, OsString)> {
-    if step_label != "tts" {
-        return Vec::new();
-    }
-    let is_blank =
-        |v: Option<&OsStr>| v.is_none_or(|s| s.to_str().is_some_and(|t| t.trim().is_empty()));
-    let mut envs = Vec::new();
-    if is_blank(existing_engine) {
-        envs.push((TTS_ENGINE_ENV, OsString::from("rust")));
-    }
-    let izumi_exe = current_exe
-        .filter(|_| is_blank(existing_bin))
-        .filter(|exe| {
-            exe.file_stem()
-                .and_then(OsStr::to_str)
-                .is_some_and(|stem| stem.eq_ignore_ascii_case("izumi"))
-        });
-    if let Some(exe) = izumi_exe {
-        envs.push((RUST_BIN_ENV, exe.as_os_str().to_os_string()));
-    }
-    envs
-}
-
 fn arg_flag_value<'a>(args: &'a [String], flag: &str) -> Option<&'a str> {
     let prefix = format!("{flag}=");
     for (idx, arg) in args.iter().enumerate() {
@@ -1276,15 +1242,6 @@ pub(crate) async fn run_step_with_telemetry(
     }
     if let Some(sink) = telemetry {
         cmd.env(JOB_ID_ENV, sink.job_id());
-    }
-    let current_exe = std::env::current_exe().ok();
-    for (key, val) in tts_env_overrides(
-        &step.label,
-        std::env::var_os(TTS_ENGINE_ENV).as_deref(),
-        std::env::var_os(RUST_BIN_ENV).as_deref(),
-        current_exe.as_deref(),
-    ) {
-        cmd.env(key, val);
     }
 
     let mut child = cmd.spawn().map_err(|source| RunnerError::Spawn {
@@ -1764,31 +1721,6 @@ mod tests {
             "unexpected error: {msg}"
         );
         let _ = fs::remove_dir_all(&tmp);
-    }
-
-    #[test]
-    fn tts_env_overrides_defaults_to_rust_and_propagates_izumi_exe() {
-        let izumi_exe = PathBuf::from("/opt/bin/izumi.exe");
-        let envs = tts_env_overrides("tts", None, None, Some(&izumi_exe));
-        assert_eq!(
-            envs,
-            vec![
-                (TTS_ENGINE_ENV, OsString::from("rust")),
-                (RUST_BIN_ENV, izumi_exe.into_os_string()),
-            ]
-        );
-        let scenes = tts_env_overrides("scenes", None, None, Some(Path::new("/bin/izumi")));
-        assert!(scenes.is_empty());
-    }
-
-    #[test]
-    fn tts_env_overrides_respects_existing_env_and_skips_test_binaries() {
-        let test_bin = PathBuf::from("/target/debug/deps/izumi_pipeline-abc123");
-        let envs = tts_env_overrides("tts", Some(OsStr::new("python")), None, Some(&test_bin));
-        assert!(envs.is_empty());
-
-        let envs_blank = tts_env_overrides("tts", Some(OsStr::new("  ")), None, Some(&test_bin));
-        assert_eq!(envs_blank, vec![(TTS_ENGINE_ENV, OsString::from("rust"))]);
     }
 
     #[tokio::test]
