@@ -169,11 +169,17 @@ fn project_mcp_json_builds_full_and_profile() {
 
     let full = project_mcp_json(&reg, None).expect("full mcp json");
     let izumi = &full["mcpServers"]["izumi"];
-    assert_eq!(izumi["args"], json!(["-m", "izumi", "mcp"]));
+    assert_eq!(izumi["command"], json!("izumi"));
     assert_eq!(
-        izumi["env"]["PYTHONPATH"].as_str(),
-        Some(fake.studio.join("hub").to_string_lossy().as_ref())
+        izumi["args"],
+        json!([
+            "hub",
+            "mcp",
+            "--hub-root",
+            fake.studio.join("hub").to_string_lossy().as_ref()
+        ])
     );
+    assert_eq!(izumi["env"], json!({}));
 
     let video = project_mcp_json(&reg, Some("video")).expect("video mcp json");
     let args = video["mcpServers"]["izumi"]["args"]

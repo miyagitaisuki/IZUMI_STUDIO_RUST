@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Izumi Studio Hub — Bảng điều khiển sản xuất</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'canvas': '#F8FAFC',
+            'card': '#FFFFFF',
+            'border-subtle': '#E2E8F0',
+            'navy-primary': '#1E3A8A',
+            'on-navy-primary': '#FFFFFF',
+            'sakura-coral': '#F43F5E',
+            'sakura-tint': '#FFF1F2',
+            'emerald-healthy': '#10B981',
+            'emerald-tint': '#ECFDF5',
+            'emerald-text': '#047857',
+            'amber-warning': '#F59E0B',
+            'amber-tint': '#FFFBEB',
+            'amber-text': '#B45309',
+            'slate-terminal': '#0F172A',
+            'on-slate-terminal': '#F8FAFC',
+            'ink-primary': '#0F172A',
+            'ink-secondary': '#475569',
+            'ink-muted': '#64748B',
+            'navy-tint': '#EFF6FF',
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; font-size: 20px; }
+    body { font-family: 'Inter', 'Noto Sans JP', system-ui, sans-serif; background: #F8FAFC; color: #0F172A; }
+    .nav-item.active { background: #EFF6FF; color: #1E3A8A; font-weight: 600; }
+    .view-panel:not(.active) { display: none !important; }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(2px); }
+  </style>
+</head>
+<body class="bg-canvas text-ink-primary antialiased">
+  <div class="flex min-h-screen">
+    <!-- Left Sidebar -->
+    <aside class="w-64 shrink-0 bg-card border-r border-border-subtle flex flex-col justify-between sticky top-0 h-screen">
+      <div class="overflow-y-auto p-4 space-y-6">
+        <div class="flex items-center justify-between px-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-sakura-tint text-sakura-coral flex items-center justify-center font-bold">
+              <span class="material-symbols-outlined">local_florist</span>
+            </div>
+            <div>
+              <div class="font-semibold text-[15px] leading-tight text-ink-primary">Izumi Studio</div>
+              <div class="text-xs text-ink-muted font-mono">Hub Control</div>
+            </div>
+          </div>
+          <span id="hub-badge" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-tint text-emerald-text">LIVE</span>
+        </div>
+
+        <nav class="space-y-5 text-[13px]">
+          <div>
+            <div class="px-2.5 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Sản xuất</div>
+            <button data-view="overview" onclick="switchView('overview')" class="nav-item active w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-ink-secondary hover:bg-slate-50 transition">
+              <span class="material-symbols-outlined">dashboard</span><span>Tổng quan & Dịch vụ</span>
+            </button>
+            <button data-view="lessons" onclick="switchView('lessons')" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-ink-secondary hover:bg-slate-50 transition">
+              <span class="material-symbols-outlined">movie</span><span>Dây chuyền bài học</span>
+            </button>
+            <button data-view="assets" onclick="switchView('assets')" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-ink-secondary hover:bg-slate-50 transition">
+              <span class="material-symbols-outlined">photo_library</span><span>Kho tài sản IMEJI</span>
+            </button>
+          </div>
+
+          <div>
+            <div class="px-2.5 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Công cụ</div>
+            <button data-view="commands" onclick="switchView('commands')" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-ink-secondary hover:bg-slate-50 transition">
+              <span class="material-symbols-outlined">terminal</span><span>Command Runner</span>
+            </button>
+            <button data-view="aoi" onclick="switchView('aoi')" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-ink-secondary hover:bg-slate-50 transition">
+              <span class="material-symbols-outlined">smart_toy</span><span>Trợ lý Aoi (Local)</span>
+            </button>
+          </div>
+
+          <div>
+            <div class="px-2.5 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Hệ thống</div>
+            <button data-view="doctor" onclick="switchView('doctor')" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-ink-secondary hover:bg-slate-50 transition">
+              <span class="material-symbols-outlined">health_and_safety</span><span>Izumi Doctor</span>
+            </button>
+            <button data-view="contracts" onclick="switchView('contracts')" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-ink-secondary hover:bg-slate-50 transition">
+              <span class="material-symbols-outlined">fact_check</span><span>Contracts & Sức chứa</span>
+            </button>
+            <button data-view="git" onclick="switchView('git')" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-ink-secondary hover:bg-slate-50 transition">
+              <span class="material-symbols-outlined">account_tree</span><span>Git & Môi trường</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Pinned GPU / VRAM Card -->
+      <div class="p-3 border-t border-border-subtle bg-slate-50/70">
+        <div class="bg-card border border-border-subtle rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-ink-primary flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-navy-primary" style="font-size:16px">memory</span>GPU Lease
+            </span>
+            <span id="gpu-pill" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-tint text-emerald-text">Sẵn sàng</span>
+          </div>
+          <div id="gpu-detail" class="text-[11px] text-ink-muted font-mono truncate">Đang kiểm tra VRAM...</div>
+          <button onclick="unloadQwenVram()" class="w-full text-xs font-medium py-1.5 px-2.5 rounded-lg border border-border-subtle bg-white hover:bg-sakura-tint hover:text-sakura-coral hover:border-sakura-coral/40 transition flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined" style="font-size:15px">cleaning_services</span>Xả VRAM (Ollama)
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-card/90 backdrop-blur border-b border-border-subtle px-6 py-3.5 flex items-center justify-between gap-4">
+        <div>
+          <h1 id="page-title" class="text-lg font-semibold text-ink-primary">Chào thầy, sẵn sàng sản xuất bài giảng!</h1>
+          <p id="page-sub" class="text-xs text-ink-muted mt-0.5">Izumi Studio Hub · Bảng điều khiển sản xuất cục bộ</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="refreshCurrent(true)" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-border-subtle bg-white hover:bg-slate-50 text-ink-secondary flex items-center gap-1.5">
+            <span class="material-symbols-outlined" style="font-size:16px">refresh</span>Làm mới
+          </button>
+          <button onclick="upAll()" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-navy-primary hover:bg-blue-900 text-white flex items-center gap-1.5 shadow-sm">
+            <span class="material-symbols-outlined" style="font-size:16px">play_arrow</span>Bật tất cả
+          </button>
+          <button onclick="downAll()" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-border-subtle bg-white hover:bg-sakura-tint hover:text-sakura-coral text-ink-secondary flex items-center gap-1.5">
+            <span class="material-symbols-outlined" style="font-size:16px">stop</span>Tắt tất cả
+          </button>
+          <button onclick="toggleAoiDrawer()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sakura-tint text-sakura-coral hover:bg-rose-100 flex items-center gap-1.5">
+            <span class="material-symbols-outlined" style="font-size:16px">smart_toy</span>Aoi
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="p-6 max-w-[1440px] w-full mx-auto space-y-6">
+        <!-- VIEW 1: OVERVIEW & SERVICES -->
+        <section id="view-overview" class="view-panel active space-y-6">
+          <div id="kpi-row" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+          <div class="bg-card border border-border-subtle rounded-xl p-5">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="text-[15px] font-semibold text-ink-primary">Dịch vụ & Trạng thái</h2>
+                <p class="text-xs text-ink-muted">Quản lý tiến trình nền, Watchdog tự phục hồi và xem log trực tiếp</p>
+              </div>
+              <span id="svc-summary" class="text-xs font-mono text-ink-muted"></span>
+            </div>
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-card border border-border-subtle rounded-xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-[15px] font-semibold text-ink-primary">Dây chuyền sản xuất gần đây</h2>
+                <button onclick="switchView('lessons')" class="text-xs text-navy-primary hover:underline font-medium">Xem toàn bộ →</button>
+              </div>
+              <div id="overview-pipeline" class="text-sm text-ink-secondary">Đang tải...</div>
+            </div>
+            <div class="bg-card border border-border-subtle rounded-xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-[15px] font-semibold text-ink-primary">Sức khỏe hệ thống</h2>
+                <button onclick="switchView('doctor')" class="text-xs text-navy-primary hover:underline font-medium">Mở Doctor →</button>
+              </div>
+              <div id="overview-health" class="space-y-2.5 text-xs text-ink-secondary">Đang tải...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: LESSONS PIPELINE & ARCHIVE -->
+        <section id="view-lessons" class="view-panel space-y-5">
+          <div class="bg-card border border-border-subtle rounded-xl p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-[15px] font-semibold">Vòng đời thư mục bài học (`izumi lessons`)</h2>
+              <p class="text-xs text-ink-muted">Chuyển file nháp/preview của các bài đã xuất bản sang kho lưu trữ (giữ nguyên nguồn + final.mp4)</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-xs text-ink-secondary">Cũ hơn (ngày):</label>
+              <input id="lesson-days" type="number" value="14" min="1" class="w-20 rounded-lg border-border-subtle text-xs py-1.5">
+              <button onclick="loadLessons()" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-border-subtle bg-white hover:bg-slate-50">Quét dry-run</button>
+              <button onclick="archiveLessons(true)" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-navy-primary text-white hover:bg-blue-900">Lưu trữ ngay</button>
+            </div>
+          </div>
+          <div id="lessons-table" class="bg-card border border-border-subtle rounded-xl p-5 text-sm text-ink-secondary">Chọn "Quét dry-run" để xem danh sách...</div>
+        </section>
+
+        <!-- VIEW 3: IMEJI ASSETS -->
+        <section id="view-assets" class="view-panel space-y-5">
+          <div class="bg-card border border-border-subtle rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="asset-cat" onchange="loadAssets()" class="rounded-lg border-border-subtle text-xs py-1.5">
+                <option value="">Tất cả danh mục</option>
+                <option value="characters">Nhân vật</option>
+                <option value="scenes">Bối cảnh</option>
+                <option value="illustrations">Minh họa</option>
+                <option value="images">IMEJI v2 Images</option>
+              </select>
+              <input id="asset-q" oninput="debouncedLoadAssets()" type="search" placeholder="Tìm theo tên file..." class="w-64 rounded-lg border-border-subtle text-xs py-1.5">
+            </div>
+            <div id="asset-count" class="text-xs font-mono text-ink-muted"></div>
+          </div>
+          <div id="assets-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4"></div>
+        </section>
+
+        <!-- VIEW 4: COMMAND RUNNER -->
+        <section id="view-commands" class="view-panel grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="bg-card border border-border-subtle rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold">Danh mục lệnh</h2>
+              <button onclick="loadCommands(true)" class="text-xs text-navy-primary hover:underline">Quét lại</button>
+            </div>
+            <input id="cmd-filter" oninput="renderCommandList()" type="search" placeholder="Lọc lệnh (vd: textts, blender)..." class="w-full rounded-lg border-border-subtle text-xs py-1.5">
+            <div id="cmd-list" class="max-h-[560px] overflow-y-auto divide-y divide-border-subtle text-xs"></div>
+          </div>
+          <div class="lg:col-span-2 bg-card border border-border-subtle rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 id="cmd-sel-title" class="text-[15px] font-semibold font-mono">Chọn một lệnh bên trái</h2>
+                <p id="cmd-sel-desc" class="text-xs text-ink-muted mt-0.5">Chạy trực tiếp qua `/api/call/&lt;command&gt;`</p>
+              </div>
+              <button id="cmd-run-btn" onclick="runSelectedCommand()" disabled class="px-4 py-1.5 rounded-lg text-xs font-medium bg-navy-primary text-white disabled:opacity-40">Chạy lệnh</button>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-xs font-medium text-ink-secondary">Tham số lệnh</label>
+                <div class="inline-flex rounded-lg border border-border-subtle bg-slate-50 p-0.5 text-[11px]">
+                  <button type="button" id="cmd-mode-form" onclick="setCmdInputMode('form')" class="px-2.5 py-1 rounded-md font-medium bg-white text-navy-primary shadow-sm">Form trực quan</button>
+                  <button type="button" id="cmd-mode-json" onclick="setCmdInputMode('json')" class="px-2.5 py-1 rounded-md font-medium text-ink-muted hover:text-ink-primary">JSON thô</button>
+                </div>
+              </div>
+              <div id="cmd-form-wrap" class="space-y-3 bg-slate-50/70 border border-border-subtle rounded-xl p-3.5">
+                <div class="text-xs text-ink-muted">Chọn một lệnh bên trái để hiện biểu mẫu nhập tham số.</div>
+              </div>
+              <textarea id="cmd-body" rows="6" class="hidden w-full font-mono text-xs rounded-lg border-border-subtle bg-slate-50">{}</textarea>
+            </div>
+            <div>
+              <label class="text-xs font-medium text-ink-secondary block mb-1">Kết quả</label>
+              <pre id="cmd-out" class="bg-slate-terminal text-on-slate-terminal font-mono text-xs p-4 rounded-xl overflow-auto max-h-80">(chưa chạy)</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: AOI LOCAL WORKSPACE -->
+        <section id="view-aoi" class="view-panel">
+          <div class="bg-card border border-border-subtle rounded-xl overflow-hidden flex flex-col h-[76vh]">
+            <div class="px-5 py-3.5 border-b border-border-subtle flex items-center justify-between bg-slate-50/60">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-sakura-coral">smart_toy</span>
+                <div>
+                  <div class="text-sm font-semibold">Trợ lý Aoi (Local Qwen)</div>
+                  <div id="aoi-status-line" class="text-[11px] text-ink-muted font-mono">Đang kiểm tra Ollama...</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="clearQwenChat()" class="px-2.5 py-1 rounded-lg text-xs border border-border-subtle bg-white hover:bg-slate-50">Xóa hội thoại</button>
+                <button onclick="unloadQwenVram()" class="px-2.5 py-1 rounded-lg text-xs bg-sakura-tint text-sakura-coral hover:bg-rose-100">Xả VRAM</button>
+              </div>
+            </div>
+            <div id="aoi-messages-main" class="flex-1 overflow-y-auto p-5 space-y-3 bg-canvas"></div>
+            <div class="p-4 border-t border-border-subtle bg-white space-y-2">
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="quickQwen('Chạy Doctor kiểm tra toàn bộ dịch vụ giúp thầy')" class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-navy-tint hover:text-navy-primary">Chạy Doctor</button>
+                <button onclick="quickQwen('Kiểm tra trạng thái GPU Lease và VRAM hiện tại')" class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-navy-tint hover:text-navy-primary">Kiểm tra GPU</button>
+                <button onclick="quickQwen('Liệt kê các lệnh blender hiện có')" class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-navy-tint hover:text-navy-primary">Lệnh Blender</button>
+              </div>
+              <div class="flex gap-2">
+                <label class="px-2.5 py-2 rounded-lg border border-border-subtle bg-slate-50 hover:bg-slate-100 cursor-pointer text-xs text-ink-secondary flex items-center" title="Đính kèm ảnh"><span class="material-symbols-outlined" style="font-size:18px">image</span><input type="file" accept="image/*" multiple onchange="onQwenFiles(this.files);this.value=''" class="hidden"></label><input id="aoi-input-main" onpaste="onQwenPaste(event)" onkeydown="if(event.key==='Enter')sendQwen('main')" type="text" placeholder="Nhắn Aoi (có thể Ctrl+V dán ảnh preview)..." class="flex-1 rounded-lg border-border-subtle text-sm">
+                <button onclick="sendQwen('main')" class="px-4 py-2 rounded-lg text-xs font-semibold bg-navy-primary text-white hover:bg-blue-900">Gửi</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: IZUMI DOCTOR -->
+        <section id="view-doctor" class="view-panel space-y-4">
+          <div class="bg-card border border-border-subtle rounded-xl p-4 flex items-center justify-between">
+            <div>
+              <h2 class="text-[15px] font-semibold">Izumi Doctor</h2>
+              <p id="doctor-summary" class="text-xs text-ink-muted">Kiểm tra Python, FFmpeg, RealESRGAN, NVIDIA GPU, dịch vụ & junctions</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="loadDoctor(false)" class="px-3 py-1.5 rounded-lg text-xs border border-border-subtle bg-white hover:bg-slate-50">Kiểm nhanh</button>
+              <button onclick="loadDoctor(true)" class="px-3 py-1.5 rounded-lg text-xs bg-navy-primary text-white hover:bg-blue-900">Kiểm sâu (+ modules)</button>
+            </div>
+          </div>
+          <div id="doctor-list" class="bg-card border border-border-subtle rounded-xl p-5 space-y-2 text-xs"></div>
+        </section>
+
+        <!-- VIEW 7: CONTRACTS & CAPACITY -->
+        <section id="view-contracts" class="view-panel grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-card border border-border-subtle rounded-xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-[15px] font-semibold">Hợp đồng Registry ↔ Code</h2>
+              <button onclick="loadContracts()" class="text-xs text-navy-primary hover:underline">Kiểm lại</button>
+            </div>
+            <div id="contracts-list" class="space-y-2 text-xs"></div>
+          </div>
+          <div class="bg-card border border-border-subtle rounded-xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-[15px] font-semibold">Sức chứa & Ngưỡng tài nguyên</h2>
+              <button onclick="loadCapacity(true)" class="text-xs text-navy-primary hover:underline">Đo lại</button>
+            </div>
+            <div id="capacity-list" class="space-y-3 text-xs"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: GIT & ENVIRONMENT -->
+        <section id="view-git" class="view-panel space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-card border border-border-subtle rounded-xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="text-[15px] font-semibold">Git Repositories</h2>
+                <button onclick="loadRepos(true)" class="px-2.5 py-1 rounded-lg text-xs border border-border-subtle bg-white hover:bg-slate-50">Fetch remote</button>
+              </div>
+              <div id="repos-list" class="space-y-2 text-xs"></div>
+            </div>
+            <div class="bg-card border border-border-subtle rounded-xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="text-[15px] font-semibold">Junctions & Môi trường máy</h2>
+                <button onclick="fixLinks()" class="px-2.5 py-1 rounded-lg text-xs bg-navy-primary text-white hover:bg-blue-900">Sửa links</button>
+              </div>
+              <div id="machine-list" class="space-y-2 text-xs"></div>
+            </div>
+          </div>
+          <div class="bg-card border border-border-subtle rounded-xl p-5 space-y-2">
+            <div class="flex items-center justify-between">
+              <h2 class="text-[15px] font-semibold">Cấu hình MCP (`.mcp.json`)</h2>
+              <button onclick="loadMcp()" class="text-xs text-navy-primary hover:underline">Tải lại</button>
+            </div>
+            <pre id="mcp-out" class="bg-slate-terminal text-on-slate-terminal font-mono text-xs p-4 rounded-xl overflow-auto max-h-72"></pre>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Right Quick Aoi Drawer -->
+    <aside id="aoi-drawer" class="hidden fixed right-0 top-0 h-screen w-96 max-w-full bg-card border-l border-border-subtle shadow-xl z-30 flex flex-col">
+      <div class="px-4 py-3.5 border-b border-border-subtle flex items-center justify-between bg-slate-50">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-sakura-coral">smart_toy</span>
+          <span class="text-sm font-semibold">Trợ lý Aoi</span>
+        </div>
+        <button onclick="toggleAoiDrawer()" class="p-1 rounded-lg hover:bg-slate-200/70 text-ink-muted">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div id="aoi-messages-drawer" class="flex-1 overflow-y-auto p-4 space-y-3 bg-canvas text-xs"></div>
+      <div class="p-3 border-t border-border-subtle bg-white flex gap-2">
+        <input id="aoi-input-drawer" onkeydown="if(event.key==='Enter')sendQwen('drawer')" type="text" placeholder="Hỏi nhanh Aoi..." class="flex-1 rounded-lg border-border-subtle text-xs">
+        <button onclick="sendQwen('drawer')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-primary text-white">Gửi</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Log Viewer Modal -->
+  <dialog id="logdlg" class="rounded-2xl border border-border-subtle shadow-2xl w-[900px] max-w-[95vw] p-0 bg-card">
+    <div class="px-5 py-3.5 border-b border-border-subtle flex items-center justify-between">
+      <h3 id="logtitle" class="text-sm font-semibold font-mono">Log dịch vụ</h3>
+      <div class="flex items-center gap-2">
+        <button onclick="refreshLog()" class="px-2.5 py-1 rounded-lg text-xs border border-border-subtle hover:bg-slate-50">Tải lại</button>
+        <button onclick="$('logdlg').close()" class="px-2.5 py-1 rounded-lg text-xs bg-slate-100 hover:bg-slate-200">Đóng</button>
+      </div>
+    </div>
+    <pre id="logbody" class="bg-slate-terminal text-on-slate-terminal font-mono text-xs p-4 overflow-auto max-h-[70vh] whitespace-pre-wrap"></pre>
+  </dialog>
+
+  <!-- Asset Preview Modal -->
+  <dialog id="assetdlg" class="rounded-2xl border border-border-subtle shadow-2xl w-[860px] max-w-[95vw] p-0 bg-card">
+    <div class="px-5 py-3.5 border-b border-border-subtle flex items-center justify-between gap-3">
+      <h3 id="asset-modal-title" class="text-sm font-semibold font-mono truncate">Xem tài sản</h3>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="asset-copy-btn" onclick="copyAssetPath(this.dataset.path)" class="px-2.5 py-1 rounded-lg text-xs border border-border-subtle hover:bg-slate-50">Copy đường dẫn</button>
+        <button onclick="$('assetdlg').close()" class="px-2.5 py-1 rounded-lg text-xs bg-slate-100 hover:bg-slate-200">Đóng</button>
+      </div>
+    </div>
+    <div class="p-4 bg-slate-100 flex items-center justify-center max-h-[72vh] overflow-auto">
+      <img id="asset-modal-img" src="" alt="" class="max-h-[66vh] object-contain rounded-lg">
+    </div>
+  </dialog>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-terminal text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg max-w-md"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let CURRENT_VIEW = "overview";
+let STATUS = [];
+let COMMANDS = [];
+let SELECTED_CMD = null;
+let LOGNAME = "";
+let QWEN_MSGS = [];
+let QWEN_IMAGES = [];
+let ASSET_TIMER = null;
+
+function authHeaders(method) {
+  const h = {};
+  if (method && method !== "GET" && method !== "HEAD") {
+    h["X-Izumi"] = "1";
+    h["Content-Type"] = "application/json";
+  }
+  const tok = localStorage.getItem("izumi_token");
+  if (tok) h["Authorization"] = "Bearer " + tok;
+  return h;
+}
+
+async function api(path, opts = {}) {
+  const method = (opts.method || "GET").toUpperCase();
+  const res = await fetch(path, { ...opts, method, headers: { ...authHeaders(method), ...(opts.headers || {}) } });
+  if (res.status === 401) {
+    const tok = prompt("Izumi Hub yêu cầu IZUMI_TOKEN:");
+    if (tok) {
+      localStorage.setItem("izumi_token", tok.trim());
+      return api(path, opts);
+    }
+    throw new Error("Thiếu IZUMI_TOKEN");
+  }
+  const txt = await res.text();
+  let data = null;
+  try { data = JSON.parse(txt); } catch { data = { raw: txt }; }
+  if (!res.ok) throw new Error((data && (data.error || data.detail)) || `HTTP ${res.status}`);
+  return data;
+}
+
+function toast(msg, ms = 4000) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.add("hidden"), ms);
+}
+
+const VIEW_TITLES = {
+  overview: ["Chào thầy, sẵn sàng sản xuất bài giảng!", "Izumi Studio Hub · Bảng điều khiển sản xuất cục bộ"],
+  lessons: ["Dây chuyền bài học", "Quản lý tiến độ và lưu trữ file trung gian (`izumi lessons`)"],
+  assets: ["Kho tài sản IMEJI", "Duyệt nhân vật, bối cảnh, minh họa và ảnh sinh từ IMEJI v2"],
+  commands: ["Command Runner", "Gọi trực tiếp danh mục lệnh hệ sinh thái qua Hub"],
+  aoi: ["Trợ lý Aoi (Local Qwen)", "Không gian làm việc AI cục bộ với bảo vệ GPU Lease"],
+  doctor: ["Izumi Doctor", "Chẩn đoán môi trường, FFmpeg, RealESRGAN, NVIDIA GPU và dịch vụ"],
+  contracts: ["Contracts & Sức chứa", "Kiểm tra hợp đồng cổng/env và ngưỡng ổ đĩa Studio"],
+  git: ["Git & Môi trường", "Trạng thái repo, Windows Junctions và cấu hình MCP"],
+};
+
+function switchView(name) {
+  CURRENT_VIEW = name;
+  document.querySelectorAll(".view-panel").forEach((el) => el.classList.toggle("active", el.id === "view-" + name));
+  document.querySelectorAll(".nav-item").forEach((el) => el.classList.toggle("active", el.dataset.view === name));
+  const [t, s] = VIEW_TITLES[name] || ["Izumi Studio Hub", ""];
+  $("page-title").textContent = t;
+  $("page-sub").textContent = s;
+  refreshCurrent(false);
+}
+
+function toggleAoiDrawer() {
+  $("aoi-drawer").classList.toggle("hidden");
+  renderQwenChat();
+}
+
+function refreshCurrent(fresh = false) {
+  loadGpuStatus();
+  if (CURRENT_VIEW === "overview") { loadStatus(); loadOverview(fresh); loadQuickHealth(); }
+  else if (CURRENT_VIEW === "lessons") loadLessons();
+  else if (CURRENT_VIEW === "assets") loadAssets();
+  else if (CURRENT_VIEW === "commands") loadCommands(fresh);
+  else if (CURRENT_VIEW === "aoi") { loadQwenStatus(); renderQwenChat(); }
+  else if (CURRENT_VIEW === "doctor") loadDoctor(false);
+  else if (CURRENT_VIEW === "contracts") { loadContracts(); loadCapacity(fresh); }
+  else if (CURRENT_VIEW === "git") { loadRepos(false); loadMachine(); loadMcp(); }
+}
+
+async function loadGpuStatus() {
+  try {
+    const g = await api("/api/gpu/status");
+    const busy = !!g.busy;
+    $("gpu-pill").textContent = busy ? `Giữ: ${g.lease?.owner || "busy"}` : "Sẵn sàng";
+    $("gpu-pill").className = busy
+      ? "text-[11px] font-mono px-2 py-0.5 rounded-full bg-amber-tint text-amber-text"
+      : "text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-tint text-emerald-text";
+    const loaded = (g.ollama_loaded || []).map((m) => m.name || m).join(", ");
+    $("gpu-detail").textContent = loaded ? `Ollama: ${loaded}` : "VRAM đang trống";
+    const kpiGpu = $("kpi-gpu-val");
+    if (kpiGpu) kpiGpu.textContent = busy ? (g.lease?.owner || "Busy") : "Sẵn sàng";
+  } catch (e) {
+    $("gpu-detail").textContent = "Không đọc được GPU status";
+  }
+}
+
+async function loadStatus() {
+  try {
+    const r = await api("/api/status");
+    STATUS = Array.isArray(r) ? r : (r.services || []);
+    const isSvcUp = (s) => s.state === "up" || Boolean(s.up);
+    const upCount = STATUS.filter(isSvcUp).length;
+    $("svc-summary").textContent = `${upCount}/${STATUS.length} đang chạy`;
+    $("kpi-row").innerHTML = `
+      <div class="bg-card border border-border-subtle rounded-xl p-4">
+        <div class="text-xs text-ink-muted">Dịch vụ đang chạy</div>
+        <div class="text-2xl font-bold mt-1 text-ink-primary">${upCount} / ${STATUS.length}</div>
+        <div class="text-[11px] text-emerald-text mt-1">Hub Watchdog sẵn sàng</div>
+      </div>
+      <div class="bg-card border border-border-subtle rounded-xl p-4">
+        <div class="text-xs text-ink-muted">Trạng thái GPU Lease</div>
+        <div id="kpi-gpu-val" class="text-2xl font-bold mt-1 text-navy-primary">Sẵn sàng</div>
+        <div class="text-[11px] text-ink-muted mt-1">RTX 5060 Ti 16GB Guard</div>
+      </div>
+      <div class="bg-card border border-border-subtle rounded-xl p-4">
+        <div class="text-xs text-ink-muted">Dây chuyền bài học</div>
+        <div id="kpi-lessons-val" class="text-2xl font-bold mt-1 text-ink-primary">—</div>
+        <div class="text-[11px] text-ink-muted mt-1">Pipeline duy nhất 4_build.py</div>
+      </div>
+      <div class="bg-card border border-border-subtle rounded-xl p-4">
+        <div class="text-xs text-ink-muted">Ổ đĩa & Sức chứa</div>
+        <div id="kpi-disk-val" class="text-2xl font-bold mt-1 text-ink-primary">—</div>
+        <div class="text-[11px] text-ink-muted mt-1">Kiểm soát ngưỡng capacity</div>
+      </div>`;
+    loadGpuStatus();
+    $("services-grid").innerHTML = STATUS.map((s) => {
+      const up = isSvcUp(s);
+      const badge = up
+        ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-tint text-emerald-text">Đang chạy</span>'
+        : '<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-ink-muted">Đang tắt</span>';
+      const port = s.port ? `:${s.port}` : (s.kind || "");
+      const openBtn = (up && s.url)
+        ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg text-xs text-navy-primary bg-navy-tint hover:bg-blue-100 font-medium">Mở UI</a>`
+        : "";
+      return `
+        <div class="border border-border-subtle rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-navy-primary/40 transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-sm text-ink-primary">${esc(s.title || s.name)}</div>
+              <div class="text-xs font-mono text-ink-muted">${esc(s.name)} ${esc(port)}</div>
+            </div>
+            ${badge}
+          </div>
+          <div class="text-[11px] text-ink-secondary truncate">${esc(s.detail || s.url || "")}</div>
+          <div class="flex items-center gap-1.5 pt-1 border-t border-border-subtle">
+            ${up
+              ? `<button data-svc="${esc(s.name)}" onclick="act(this.dataset.svc,'stop')" class="px-2.5 py-1 rounded-lg text-xs border border-border-subtle hover:bg-sakura-tint hover:text-sakura-coral">Tắt</button>
+                 <button data-svc="${esc(s.name)}" onclick="act(this.dataset.svc,'restart')" class="px-2.5 py-1 rounded-lg text-xs border border-border-subtle hover:bg-slate-50">Khởi động lại</button>`
+              : `<button data-svc="${esc(s.name)}" onclick="act(this.dataset.svc,'start')" class="px-2.5 py-1 rounded-lg text-xs bg-navy-primary text-white hover:bg-blue-900">Bật</button>`}
+            ${openBtn}
+            <button data-svc="${esc(s.name)}" onclick="showLog(this.dataset.svc)" class="ml-auto px-2.5 py-1 rounded-lg text-xs text-ink-secondary hover:bg-slate-100">Log</button>
+          </div>
+        </div>`;
+    }).join("");
+  } catch (e) {
+    toast("Lỗi tải trạng thái: " + e.message);
+  }
+}
+
+async function act(name, action) {
+  toast(`${action} ${name}...`);
+  try {
+    const r = await api(`/api/services/${encodeURIComponent(name)}/${action}`, { method: "POST", body: "{}" });
+    toast(r.detail || `${name}: ${action} xong`);
+  } catch (e) { toast("Lỗi: " + e.message); }
+  loadStatus();
+}
+
+async function upAll() {
+  toast("Đang bật các dịch vụ...");
+  try { await api("/api/up", { method: "POST", body: "{}" }); toast("Đã gửi lệnh bật tất cả"); }
+  catch (e) { toast("Lỗi: " + e.message); }
+  loadStatus();
+}
+
+async function downAll() {
+  toast("Đang tắt các dịch vụ...");
+  try { await api("/api/down", { method: "POST", body: "{}" }); toast("Đã tắt các dịch vụ"); }
+  catch (e) { toast("Lỗi: " + e.message); }
+  loadStatus();
+}
+
+function showLog(name) {
+  LOGNAME = name;
+  $("logtitle").textContent = "Log · " + name;
+  $("logdlg").showModal();
+  refreshLog();
+}
+
+async function refreshLog() {
+  $("logbody").textContent = "Đang tải log...";
+  try {
+    const r = await api(`/api/logs/${encodeURIComponent(LOGNAME)}?lines=400`);
+    $("logbody").textContent = (r.lines || []).join("\n") || r.text || "(trống)";
+  } catch (e) { $("logbody").textContent = "Lỗi: " + e.message; }
+}
+
+async function loadOverview(fresh = false) {
+  try {
+    const o = await api("/api/overview" + (fresh ? "?fresh=1" : ""));
+    const lj = o.lesson_jobs || {};
+    const jobs = lj.jobs || lj.recent || [];
+    const totalJobs = lj.total ?? jobs.length ?? 0;
+    const el = $("kpi-lessons-val");
+    if (el) el.textContent = lj.available ? String(totalJobs) : "Tắt";
+    const cards = [
+      ["lesson_jobs", lj.available ? `${totalJobs} job` : (lj.error || "chưa bật"), !!lj.available],
+      ["textts", (o.textts || {}).available ? "sẵn sàng" : ((o.textts || {}).error || "chưa bật"), !!(o.textts || {}).available],
+      ["imeji_budget", (o.imeji_budget || {}).available ? "sẵn sàng" : ((o.imeji_budget || {}).error || "chưa bật"), !!(o.imeji_budget || {}).available],
+    ];
+    const summaryHtml = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">${cards.map(([k, v, ok]) => `
+      <div class="p-2.5 rounded-lg border border-border-subtle bg-slate-50/70">
+        <div class="text-[11px] font-mono text-ink-muted">${esc(k)}</div>
+        <div class="text-xs font-medium mt-0.5 ${ok ? "text-emerald-text" : "text-ink-secondary"}">${esc(v)}</div>
+      </div>`).join("")}</div>`;
+    const listHtml = jobs.length
+      ? `<div class="divide-y divide-border-subtle">${jobs.slice(0, 8).map((x) => `
+          <div class="py-2 flex items-center justify-between gap-2 text-xs">
+            <span class="font-mono font-medium text-ink-primary">${esc(x.name || x.id || x.slug)}</span>
+            <span class="px-2 py-0.5 rounded-full bg-slate-100 text-ink-secondary">${esc(x.stage || x.status || "ready")}</span>
+          </div>`).join("")}</div>`
+      : '<div class="text-xs text-ink-muted">Bật dịch vụ `lesson_jobs` để xem danh sách bài học trực tiếp.</div>';
+    $("overview-pipeline").innerHTML = summaryHtml + listHtml;
+  } catch { $("overview-pipeline").innerHTML = '<div class="text-xs text-ink-muted">Không tải được tổng quan.</div>'; }
+}
+
+async function loadQuickHealth() {
+  try {
+    const [doc, cap] = await Promise.all([api("/api/doctor"), api("/api/capacity")]);
+    const s = doc.summary || {};
+    const m = (cap.metrics || []).find((x) => x.key === "disk_free_pct");
+    if ($("kpi-disk-val") && m) $("kpi-disk-val").textContent = m.detail || "OK";
+    $("overview-health").innerHTML = `
+      <div class="flex justify-between py-1.5 border-b border-border-subtle"><span>Izumi Doctor</span><span class="font-mono text-emerald-text">${s.ok || 0} ổn · ${s.warn || 0} cảnh báo · ${s.fail || 0} lỗi</span></div>
+      ${(cap.metrics || []).slice(0, 4).map((x) => `
+        <div class="flex justify-between py-1.5 border-b border-border-subtle">
+          <span class="text-ink-secondary">${esc(x.label)}</span>
+          <span class="font-mono ${x.level === "ok" ? "text-emerald-text" : "text-amber-text"}">${esc(x.detail)}</span>
+        </div>`).join("")}`;
+  } catch { $("overview-health").textContent = "Không tải được sức khỏe hệ thống."; }
+}
+
+async function loadLessons() {
+  const days = Number($("lesson-days").value || 14);
+  $("lessons-table").textContent = "Đang quét...";
+  try {
+    const r = await api(`/api/lessons?days=${days}`);
+    const items = r.rows || r.plan || r.items || [];
+    $("lessons-table").innerHTML = items.length
+      ? `<div class="divide-y divide-border-subtle">${items.map((it) => `
+          <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono font-medium truncate">${esc(it.lesson || it.name)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] ${it.eligible ? "bg-emerald-tint text-emerald-text" : "bg-slate-100 text-ink-muted"}">${it.eligible ? "Đủ điều kiện" : "Chưa đủ ngày"}</span>
+            </div>
+            <span class="text-ink-muted font-mono shrink-0">${esc((it.movable || []).length)} file · ${((it.movable_bytes || 0) / 1048576).toFixed(1)} MB (tổng ${((it.total || 0) / 1048576).toFixed(1)} MB)</span>
+          </div>`).join("")}</div>`
+      : '<div class="text-xs text-ink-muted">Không có bài nào đủ điều kiện lưu trữ.</div>';
+  } catch (e) { $("lessons-table").textContent = "Lỗi: " + e.message; }
+}
+
+async function archiveLessons(apply) {
+  const days = Number($("lesson-days").value || 14);
+  if (apply && !confirm(`Chuyển file trung gian của các bài đã xuất bản cũ hơn ${days} ngày sang kho lưu trữ?`)) return;
+  try {
+    const r = await api("/api/lessons/archive", { method: "POST", body: JSON.stringify({ days, apply }) });
+    toast(r.detail || "Đã lưu trữ xong");
+    loadLessons();
+  } catch (e) { toast("Lỗi: " + e.message); }
+}
+
+function debouncedLoadAssets() {
+  clearTimeout(ASSET_TIMER);
+  ASSET_TIMER = setTimeout(loadAssets, 250);
+}
+
+async function loadAssets() {
+  const cat = $("asset-cat").value;
+  const q = $("asset-q").value.trim();
+  $("assets-grid").innerHTML = '<div class="text-xs text-ink-muted">Đang tải...</div>';
+  try {
+    const r = await api(`/api/assets?cat=${encodeURIComponent(cat)}&q=${encodeURIComponent(q)}&limit=60`);
+    const items = r.items || [];
+    $("asset-count").textContent = `${items.length} / ${r.total ?? items.length} tệp`;
+    $("assets-grid").innerHTML = items.map((it) => {
+      const src = `/api/assets/file?path=${encodeURIComponent(it.path)}`;
+      return `
+        <div class="bg-card border border-border-subtle rounded-xl overflow-hidden flex flex-col">
+          <button type="button" data-name="${esc(it.name)}" data-src="${esc(src)}" data-path="${esc(it.path)}" onclick="openAssetModal(this.dataset.name,this.dataset.src,this.dataset.path)" class="aspect-video bg-slate-100 flex items-center justify-center overflow-hidden cursor-zoom-in">
+            <img src="${src}" loading="lazy" class="w-full h-full object-contain" alt="${esc(it.name)}">
+          </button>
+          <div class="p-2.5 flex items-center justify-between gap-1 text-[11px]">
+            <span class="font-mono truncate" title="${esc(it.path)}">${esc(it.name)}</span>
+            <div class="flex items-center gap-1 shrink-0">
+              <button data-path="${esc(it.path)}" onclick="copyAssetPath(this.dataset.path)" class="text-ink-muted hover:text-navy-primary" title="Copy đường dẫn">📋</button>
+              <button data-path="${esc(it.path)}" onclick="deleteAssetFile(this.dataset.path)" class="text-ink-muted hover:text-sakura-coral" title="Xóa">✕</button>
+            </div>
+          </div>
+        </div>`;
+    }).join("") || '<div class="text-xs text-ink-muted">Không có ảnh phù hợp.</div>';
+  } catch (e) { $("assets-grid").textContent = "Lỗi: " + e.message; }
+}
+
+function openAssetModal(name, src, relPath) {
+  $("asset-modal-title").textContent = name || relPath;
+  $("asset-modal-img").src = src;
+  $("asset-copy-btn").dataset.path = relPath;
+  $("assetdlg").showModal();
+}
+
+async function copyAssetPath(relPath) {
+  try { await navigator.clipboard.writeText(relPath); toast("Đã copy: " + relPath); }
+  catch { toast(relPath); }
+}
+
+function addQwenImageFile(file) {
+  if (!file || !file.type.startsWith("image/")) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const b64 = String(r.result || "").split(",")[1];
+    if (b64) { QWEN_IMAGES.push(b64); toast(`Đã đính kèm ảnh (${QWEN_IMAGES.length})`); }
+  };
+  r.readAsDataURL(file);
+}
+function onQwenFiles(files) { Array.from(files || []).forEach(addQwenImageFile); }
+function onQwenPaste(e) {
+  const items = (e.clipboardData && e.clipboardData.items) || [];
+  for (const it of items) if (it.type && it.type.startsWith("image/")) addQwenImageFile(it.getAsFile());
+}
+
+async function deleteAssetFile(relPath) {
+  if (!confirm(`Xóa tệp ${relPath}?`)) return;
+  try {
+    await api("/api/assets/delete", { method: "POST", body: JSON.stringify({ path: relPath }) });
+    toast("Đã xóa " + relPath);
+    loadAssets();
+  } catch (e) { toast("Lỗi: " + e.message); }
+}
+
+async function loadCommands(refresh = false) {
+  try {
+    const r = await api("/api/commands" + (refresh ? "?refresh=1" : ""));
+    COMMANDS = r.commands || [];
+    renderCommandList();
+  } catch (e) { toast("Lỗi tải lệnh: " + e.message); }
+}
+
+function renderCommandList() {
+  const q = ($("cmd-filter").value || "").toLowerCase();
+  const cmdName = (c) => c.name || c.id || "";
+  const list = COMMANDS.filter((c) => !q || (cmdName(c) + " " + (c.description || "")).toLowerCase().includes(q));
+  $("cmd-list").innerHTML = list.map((c) => {
+    const id = cmdName(c);
+    return `
+    <button onclick="selectCommand('${esc(id)}')" class="w-full text-left py-2 px-2 hover:bg-navy-tint/60 rounded">
+      <div class="font-mono font-semibold text-ink-primary">${esc(id)}</div>
+      <div class="text-[11px] text-ink-muted truncate">${esc(c.description || "")}</div>
+    </button>`;
+  }).join("");
+}
+
+let CMD_INPUT_MODE = "form";
+
+function resolveFieldSchema(spec) {
+  if (!spec || typeof spec !== "object") return { type: "string" };
+  let base = { ...spec };
+  if (Array.isArray(spec.anyOf)) {
+    const branch = spec.anyOf.find((x) => x && x.type && x.type !== "null");
+    if (branch) base = { ...base, ...branch };
+  }
+  return base;
+}
+
+function setCmdInputMode(mode) {
+  if (mode === "form" && CMD_INPUT_MODE === "json") {
+    try {
+      const parsed = JSON.parse($("cmd-body").value || "{}");
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) syncJsonToForm(parsed);
+    } catch {}
+  } else if (mode === "json" && CMD_INPUT_MODE === "form") {
+    syncFormToJson();
+  }
+  CMD_INPUT_MODE = mode;
+  const isForm = mode === "form";
+  $("cmd-form-wrap").classList.toggle("hidden", !isForm);
+  $("cmd-body").classList.toggle("hidden", isForm);
+  $("cmd-mode-form").className = "px-2.5 py-1 rounded-md font-medium " + (isForm ? "bg-white text-navy-primary shadow-sm" : "text-ink-muted hover:text-ink-primary");
+  $("cmd-mode-json").className = "px-2.5 py-1 rounded-md font-medium " + (!isForm ? "bg-white text-navy-primary shadow-sm" : "text-ink-muted hover:text-ink-primary");
+}
+
+function renderFieldInput(name, rawSpec, isReq) {
+  const s = resolveFieldSchema(rawSpec);
+  const label = rawSpec.title || name;
+  const desc = rawSpec.description || "";
+  const def = rawSpec.default;
+  const reqMark = isReq ? '<span class="text-sakura-coral ml-0.5">*</span>' : "";
+  const hint = desc ? `<span class="text-[10px] text-ink-muted font-normal ml-1.5">— ${esc(desc)}</span>` : "";
+  const baseCls = "cmd-field w-full rounded-lg border border-border-subtle bg-white text-xs py-1.5 px-2.5 focus:outline-none focus:ring-1 focus:ring-navy-primary";
+
+  if (s.type === "boolean") {
+    const checked = def === true ? "checked" : "";
+    return `<label class="flex items-center gap-2 py-1 cursor-pointer select-none">
+      <input type="checkbox" data-field="${esc(name)}" data-ftype="boolean" onchange="syncFormToJson()" ${checked} class="cmd-field rounded border-border-subtle text-navy-primary">
+      <span class="text-xs font-medium text-ink-primary">${esc(label)}${reqMark}</span>${hint}
+    </label>`;
+  }
+
+  let control = "";
+  if (Array.isArray(s.enum) && s.enum.length) {
+    const opts = (isReq ? [] : ['<option value="">— Mặc định —</option>']).concat(
+      s.enum.map((v) => `<option value="${esc(String(v))}" ${def === v ? "selected" : ""}>${esc(String(v))}</option>`)
+    );
+    control = `<select data-field="${esc(name)}" data-ftype="${esc(s.type || "string")}" onchange="syncFormToJson()" class="${baseCls}">${opts.join("")}</select>`;
+  } else if (s.type === "integer" || s.type === "number") {
+    const val = def !== undefined && def !== null ? String(def) : "";
+    const step = s.type === "integer" ? "1" : "any";
+    const min = s.minimum !== undefined ? `min="${s.minimum}"` : "";
+    const max = s.maximum !== undefined ? `max="${s.maximum}"` : "";
+    control = `<input type="number" step="${step}" ${min} ${max} value="${esc(val)}" placeholder="${def !== undefined && def !== null ? esc(String(def)) : "Tùy chọn"}" data-field="${esc(name)}" data-ftype="${esc(s.type)}" oninput="syncFormToJson()" class="${baseCls}">`;
+  } else if (s.type === "array" || s.type === "object") {
+    const val = def !== undefined && def !== null ? JSON.stringify(def) : "";
+    const ph = s.type === "array" ? 'vd: ["tag1", "tag2"]' : 'vd: {"key": "value"}';
+    control = `<textarea rows="2" placeholder="${esc(ph)}" data-field="${esc(name)}" data-ftype="${esc(s.type)}" oninput="syncFormToJson()" class="${baseCls} font-mono">${esc(val)}</textarea>`;
+  } else {
+    const val = def !== undefined && def !== null ? String(def) : "";
+    const longText = /^(prompt|negative_prompt|text|script|content|body)$/i.test(name) || (s.maxLength && s.maxLength > 200);
+    if (longText) {
+      control = `<textarea rows="3" placeholder="Nhập ${esc(label.toLowerCase())}..." data-field="${esc(name)}" data-ftype="string" oninput="syncFormToJson()" class="${baseCls}">${esc(val)}</textarea>`;
+    } else {
+      control = `<input type="text" value="${esc(val)}" placeholder="${isReq ? "Bắt buộc..." : "Tùy chọn"}" data-field="${esc(name)}" data-ftype="string" oninput="syncFormToJson()" class="${baseCls}">`;
+    }
+  }
+
+  return `<div>
+    <label class="block text-xs font-medium text-ink-secondary mb-1">${esc(label)}${reqMark}${hint}</label>
+    ${control}
+  </div>`;
+}
+
+function renderCommandForm(cmd) {
+  const wrap = $("cmd-form-wrap");
+  const schema = cmd.input_schema || {};
+  const props = schema.properties || {};
+  const entries = Object.entries(props);
+  if (!entries.length) {
+    wrap.innerHTML = '<div class="text-xs text-ink-muted">Lệnh này không cần tham số đầu vào — bấm <b>Chạy lệnh</b> để thực thi ngay.</div>';
+    $("cmd-body").value = "{}";
+    return;
+  }
+  const reqSet = new Set(Array.isArray(schema.required) ? schema.required : []);
+  const primary = [];
+  const advanced = [];
+  for (const [k, v] of entries) {
+    if (reqSet.has(k) || entries.length <= 6) primary.push([k, v]);
+    else advanced.push([k, v]);
+  }
+  let html = '<div class="space-y-2.5">' + primary.map(([k, v]) => renderFieldInput(k, v, reqSet.has(k))).join("") + "</div>";
+  if (advanced.length) {
+    html += `<details class="pt-2 border-t border-border-subtle">
+      <summary class="text-xs font-medium text-navy-primary cursor-pointer select-none hover:underline">Tùy chọn nâng cao (${advanced.length} tham số)</summary>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2.5">${advanced.map(([k, v]) => renderFieldInput(k, v, false)).join("")}</div>
+    </details>`;
+  }
+  wrap.innerHTML = html;
+  syncFormToJson();
+}
+
+function syncFormToJson() {
+  const out = {};
+  document.querySelectorAll("#cmd-form-wrap .cmd-field").forEach((el) => {
+    const name = el.dataset.field;
+    const ftype = el.dataset.ftype;
+    if (!name) return;
+    if (ftype === "boolean") {
+      if (el.checked) out[name] = true;
+      return;
+    }
+    const raw = (el.value || "").trim();
+    if (!raw) return;
+    if (ftype === "integer") {
+      const n = parseInt(raw, 10);
+      if (!Number.isNaN(n)) out[name] = n;
+    } else if (ftype === "number") {
+      const n = parseFloat(raw);
+      if (!Number.isNaN(n)) out[name] = n;
+    } else if (ftype === "array" || ftype === "object") {
+      try { out[name] = JSON.parse(raw); } catch { out[name] = raw; }
+    } else {
+      out[name] = el.value;
+    }
+  });
+  $("cmd-body").value = JSON.stringify(out, null, 2);
+}
+
+function syncJsonToForm(obj) {
+  document.querySelectorAll("#cmd-form-wrap .cmd-field").forEach((el) => {
+    const name = el.dataset.field;
+    const ftype = el.dataset.ftype;
+    if (!name || !(name in obj)) return;
+    const v = obj[name];
+    if (ftype === "boolean") el.checked = Boolean(v);
+    else if (ftype === "array" || ftype === "object") el.value = typeof v === "string" ? v : JSON.stringify(v);
+    else el.value = v === null || v === undefined ? "" : String(v);
+  });
+}
+
+function selectCommand(id) {
+  SELECTED_CMD = COMMANDS.find((c) => (c.name || c.id) === id) || null;
+  if (!SELECTED_CMD) return;
+  $("cmd-sel-title").textContent = SELECTED_CMD.name || SELECTED_CMD.id || "";
+  $("cmd-sel-desc").textContent = SELECTED_CMD.description || "";
+  $("cmd-run-btn").disabled = false;
+  renderCommandForm(SELECTED_CMD);
+  setCmdInputMode("form");
+}
+
+async function runSelectedCommand() {
+  if (!SELECTED_CMD) return;
+  if (CMD_INPUT_MODE === "form") syncFormToJson();
+  let body = {};
+  try { body = JSON.parse($("cmd-body").value || "{}"); } catch { return toast("JSON tham số không hợp lệ"); }
+  $("cmd-out").textContent = "Đang chạy...";
+  try {
+    const id = SELECTED_CMD.name || SELECTED_CMD.id;
+    const r = await api(`/api/call/${encodeURIComponent(id)}`, { method: "POST", body: JSON.stringify(body) });
+    $("cmd-out").textContent = JSON.stringify(r, null, 2);
+  } catch (e) { $("cmd-out").textContent = "Lỗi: " + e.message; }
+}
+
+async function loadDoctor(modules = false) {
+  $("doctor-list").textContent = "Đang chạy Doctor...";
+  try {
+    const r = await api("/api/doctor" + (modules ? "?modules=1" : ""));
+    const s = r.summary || {};
+    $("doctor-summary").textContent = `${s.ok || 0} ổn · ${s.warn || 0} cảnh báo · ${s.fail || 0} lỗi`;
+    $("doctor-list").innerHTML = (r.checks || []).map((c) => {
+      const cls = c.level === "ok" ? "bg-emerald-tint text-emerald-text" : (c.level === "warn" ? "bg-amber-tint text-amber-text" : "bg-sakura-tint text-sakura-coral");
+      return `
+        <div class="flex items-start justify-between gap-3 py-2 border-b border-border-subtle">
+          <div>
+            <span class="font-mono font-semibold">${esc(c.group)}/${esc(c.name)}</span>
+            <div class="text-ink-secondary mt-0.5">${esc(c.detail)}</div>
+            ${c.hint ? `<div class="text-[11px] text-ink-muted mt-0.5">→ ${esc(c.hint)}</div>` : ""}
+          </div>
+          <span class="px-2 py-0.5 rounded-full font-mono uppercase text-[10px] ${cls}">${esc(c.level)}</span>
+        </div>`;
+    }).join("");
+  } catch (e) { $("doctor-list").textContent = "Lỗi: " + e.message; }
+}
+
+async function loadContracts() {
+  try {
+    const r = await api("/api/contracts?scan=0");
+    const items = r.findings || [];
+    $("contracts-list").innerHTML = items.map((f) => {
+      const cls = f.level === "ok" ? "text-emerald-text" : (f.level === "warn" ? "text-amber-text" : "text-sakura-coral");
+      return `<div class="py-1.5 border-b border-border-subtle"><span class="font-mono font-semibold ${cls}">[${esc(f.level)}] ${esc(f.service)}/${esc(f.kind)}</span> — ${esc(f.detail)}</div>`;
+    }).join("") || '<div class="text-emerald-text">Tất cả hợp đồng đều khớp.</div>';
+  } catch (e) { $("contracts-list").textContent = "Lỗi: " + e.message; }
+}
+
+async function loadCapacity(fresh = false) {
+  try {
+    const r = await api("/api/capacity" + (fresh ? "?fresh=1" : ""));
+    $("capacity-list").innerHTML = (r.metrics || []).map((m) => `
+      <div class="p-3 rounded-lg border border-border-subtle">
+        <div class="flex justify-between font-medium"><span>${esc(m.label)}</span><span class="font-mono">${esc(m.detail)}</span></div>
+        ${m.next_step ? `<div class="text-[11px] text-ink-muted mt-1">${esc(m.next_step)}</div>` : ""}
+      </div>`).join("");
+  } catch (e) { $("capacity-list").textContent = "Lỗi: " + e.message; }
+}
+
+async function loadRepos(fetchRemote = false) {
+  try {
+    const rows = await api("/api/repos" + (fetchRemote ? "?fetch=1" : ""));
+    $("repos-list").innerHTML = (rows || []).map((r) => `
+      <div class="py-2 border-b border-border-subtle flex justify-between">
+        <span class="font-mono font-semibold">${esc(r.key || r.name)}</span>
+        <span class="text-ink-secondary font-mono">${esc(r.branch || "")} · ${esc(r.state || "")}${r.changed ? ` (${r.changed} sửa)` : ""}${r.ahead ? ` ↑${r.ahead}` : ""}${r.behind ? ` ↓${r.behind}` : ""}</span>
+      </div>`).join("");
+  } catch (e) { $("repos-list").textContent = "Lỗi: " + e.message; }
+}
+
+async function loadMachine() {
+  try {
+    const r = await api("/api/machine");
+    $("machine-list").innerHTML = (r.links || []).map((l) => `
+      <div class="py-1.5 border-b border-border-subtle flex justify-between gap-2">
+        <span class="font-mono truncate">${esc(l.name)}</span>
+        <span class="font-mono ${l.state === "ok" ? "text-emerald-text" : "text-amber-text"}">${esc(l.state)}</span>
+      </div>`).join("");
+  } catch (e) { $("machine-list").textContent = "Lỗi: " + e.message; }
+}
+
+async function fixLinks() {
+  try {
+    await api("/api/links/fix", { method: "POST", body: "{}" });
+    toast("Đã kiểm tra và sửa junctions");
+    loadMachine();
+  } catch (e) { toast("Lỗi: " + e.message); }
+}
+
+async function loadMcp() {
+  try {
+    const r = await api("/api/mcp-config");
+    $("mcp-out").textContent = JSON.stringify(r, null, 2);
+  } catch (e) { $("mcp-out").textContent = "Lỗi: " + e.message; }
+}
+
+async function loadQwenStatus() {
+  try {
+    const r = await api("/api/qwen/status");
+    const loaded = (r.loaded || []).map((m) => m.name || m).join(", ");
+    $("aoi-status-line").textContent = r.ok ? (loaded ? `Đang nạp: ${loaded}` : "Ollama sẵn sàng (VRAM trống)") : "Ollama chưa chạy";
+  } catch { $("aoi-status-line").textContent = "Không kết nối được Ollama"; }
+}
+
+function renderQwenChat(thinking = false) {
+  const html = QWEN_MSGS.map((m) => `
+    <div class="flex ${m.role === "user" ? "justify-end" : "justify-start"}">
+      <div class="max-w-[82%] rounded-xl px-3.5 py-2.5 text-xs whitespace-pre-wrap ${m.role === "user" ? "bg-navy-primary text-white" : "bg-white border border-border-subtle text-ink-primary"}">${esc(m.content)}</div>
+    </div>`).join("") + (thinking ? '<div class="text-xs text-ink-muted italic">Aoi đang xử lý...</div>' : "");
+  const fallback = '<div class="text-xs text-ink-muted">Chào thầy, em là Aoi. Thầy cần kiểm tra dịch vụ, GPU hay tóm tắt log nào ạ?</div>';
+  $("aoi-messages-main").innerHTML = html || fallback;
+  $("aoi-messages-drawer").innerHTML = html || fallback;
+}
+
+function clearQwenChat() { QWEN_MSGS = []; renderQwenChat(); }
+function quickQwen(txt) { $("aoi-input-main").value = txt; sendQwen("main"); }
+
+async function unloadQwenVram() {
+  try {
+    await api("/api/qwen/unload", { method: "POST", body: "{}" });
+    toast("Đã xả VRAM Ollama");
+    loadGpuStatus();
+    loadQwenStatus();
+  } catch (e) { toast("Lỗi xả VRAM: " + e.message); }
+}
+
+async function sendQwen(source) {
+  const inp = $(source === "drawer" ? "aoi-input-drawer" : "aoi-input-main");
+  const text = (inp.value || "").trim();
+  if (!text) return;
+  inp.value = "";
+  const msgObj = QWEN_IMAGES.length ? { role: "user", content: text, images: QWEN_IMAGES.slice() } : { role: "user", content: text };
+  QWEN_IMAGES = [];
+  QWEN_MSGS.push(msgObj);
+  renderQwenChat(true);
+  try {
+    const r = await api("/api/qwen/chat", { method: "POST", body: JSON.stringify({ messages: QWEN_MSGS, allow_tools: true }) });
+    QWEN_MSGS.push({ role: "assistant", content: r.reply || r.content || JSON.stringify(r) });
+  } catch (e) {
+    QWEN_MSGS.push({ role: "assistant", content: "Lỗi: " + e.message });
+  }
+  renderQwenChat(false);
+  loadGpuStatus();
+}
+
+refreshCurrent(false);
+</script>
+</body>
+</html>

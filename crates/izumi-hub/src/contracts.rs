@@ -129,15 +129,19 @@ pub fn summary(findings: &[Finding]) -> BTreeMap<&'static str, usize> {
     out
 }
 
-/// Generates `.mcp.json` configuration pointing to `izumi mcp` (optionally scoped to `profile`).
-///
-/// Mirrors `hub/izumi/machine.py:project_mcp_json`.
+/// Generates `.mcp.json` configuration pointing to `izumi hub mcp` (optionally scoped to `profile`).
 ///
 /// # Errors
 ///
 /// Returns [`RegistryError::UnknownMcpProfile`] if `profile` is `Some` and not defined in `reg`.
 pub fn project_mcp_json(reg: &Registry, profile: Option<&str>) -> Result<Value, RegistryError> {
-    let mut args = vec!["-m".to_string(), "izumi".to_string(), "mcp".to_string()];
+    let hub_root = reg.hub_root().to_string_lossy().into_owned();
+    let mut args = vec![
+        "hub".to_string(),
+        "mcp".to_string(),
+        "--hub-root".to_string(),
+        hub_root,
+    ];
     if let Some(prof_name) = profile {
         let resolved = reg.mcp_profile(Some(prof_name))?;
         args.push("--profile".to_string());
@@ -146,11 +150,9 @@ pub fn project_mcp_json(reg: &Registry, profile: Option<&str>) -> Result<Value, 
     Ok(json!({
         "mcpServers": {
             "izumi": {
-                "command": reg.python(),
+                "command": crate::server::resolve_izumi_bin(),
                 "args": args,
-                "env": {
-                    "PYTHONPATH": reg.hub_root().to_string_lossy()
-                }
+                "env": {}
             }
         }
     }))

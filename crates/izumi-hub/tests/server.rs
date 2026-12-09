@@ -408,7 +408,23 @@ fn test_mcp_config_shape() {
     let reg = Registry::from_value(json!({}), tmp.path().join("hub")).expect("reg");
     let cfg = mcp_config(&reg);
     assert_eq!(
-        cfg["claude_desktop"]["mcpServers"]["izumi"]["args"],
-        json!(["-m", "izumi", "mcp"])
+        cfg["claude_desktop"]["mcpServers"]["izumi"]["command"],
+        json!("izumi")
     );
+    assert_eq!(
+        cfg["claude_desktop"]["mcpServers"]["izumi"]["args"],
+        json!([
+            "hub",
+            "mcp",
+            "--hub-root",
+            tmp.path().join("hub").to_string_lossy().as_ref()
+        ])
+    );
+    assert!(cfg["claude_desktop"]["mcpServers"]["izumi"]["env"]
+        .get("PYTHONPATH")
+        .is_none());
+    let cli_cmd = cfg["claude_code"].as_str().expect("claude_code string");
+    assert!(cli_cmd.contains(" hub mcp --hub-root "));
+    assert!(!cli_cmd.contains("-m izumi"));
+    assert!(!cli_cmd.contains("PYTHONPATH"));
 }

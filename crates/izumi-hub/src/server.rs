@@ -27,7 +27,7 @@ use crate::registry::{Registry, RegistryError};
 use crate::supervisor::Supervisor;
 use crate::{capacity, contracts, doctor, lessons, pipeline, repos};
 
-const DASHBOARD_HTML: &str = include_str!("../../../hub/izumi/dashboard.html");
+const DASHBOARD_HTML: &str = include_str!("../assets/dashboard.html");
 const SERVER_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 const ASSET_EXTS: &[&str] = &["png", "jpg", "jpeg", "webp", "gif", "svg"];
@@ -138,14 +138,26 @@ pub fn is_loopback(host: &str) -> bool {
         .is_ok_and(|ip| ip.is_loopback())
 }
 
+pub(crate) fn resolve_izumi_bin() -> String {
+    std::env::current_exe()
+        .ok()
+        .and_then(|p| {
+            let stem = p.file_stem()?.to_str()?;
+            if stem.eq_ignore_ascii_case("izumi") {
+                Some(p.to_string_lossy().into_owned())
+            } else {
+                None
+            }
+        })
+        .unwrap_or_else(|| "izumi".to_string())
+}
+
 /// Builds the MCP client configuration snippets for Claude Code and Claude Desktop.
 #[must_use]
 pub fn mcp_config(reg: &Registry) -> Value {
+    let izumi_bin = resolve_izumi_bin();
+    let hub_root = reg.hub_root().to_string_lossy().into_owned();
     let mut env = BTreeMap::new();
-    env.insert(
-        "PYTHONPATH".to_string(),
-        reg.hub_root().to_string_lossy().into_owned(),
-    );
     if let Ok(cfg) = std::env::var("IZUMI_CONFIG") {
         if !cfg.is_empty() {
             env.insert("IZUMI_CONFIG".to_string(), cfg);
@@ -157,6 +169,11 @@ pub fn mcp_config(reg: &Registry) -> Value {
         .map(|(k, v)| format!("-e {k}=\"{v}\""))
         .collect::<Vec<_>>()
         .join(" ");
+    let flag_part = if flags.is_empty() {
+        String::new()
+    } else {
+        format!(" {flags}")
+    };
 
     let mut profile_names: BTreeSet<String> = DEFAULT_PROFILE_NAMES
         .iter()
@@ -191,8 +208,8 @@ pub fn mcp_config(reg: &Registry) -> Value {
             format!("izumi-{name}")
         };
         let cmd = format!(
-            "claude mcp add {server} {flags} -- \"{}\" -m izumi mcp{suffix}",
-            reg.python()
+            "claude mcp add {server}{flag_part} -- \
+             \"{izumi_bin}\" hub mcp --hub-root \"{hub_root}\"{suffix}"
         );
         if name == "full" {
             // CLONE_REASON: expose full profile CLI command at top level of mcp_config
@@ -215,8 +232,8 @@ pub fn mcp_config(reg: &Registry) -> Value {
         "claude_desktop": {
             "mcpServers": {
                 "izumi": {
-                    "command": reg.python(),
-                    "args": ["-m", "izumi", "mcp"],
+                    "command": izumi_bin,
+                    "args": ["hub", "mcp", "--hub-root", hub_root],
                     "env": env
                 }
             }
