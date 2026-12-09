@@ -11,6 +11,8 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::process::Command;
 
 use crate::plan::{NativeStep, Step};
+#[cfg(feature = "native-render")]
+use crate::telemetry::{now_epoch_ms, TelemetryEvent};
 use crate::telemetry::{parse_prefixed_line, TelemetrySink, JOB_ID_ENV};
 
 /// Biến môi trường báo cho `opencut_ptc.py` biết mp4 vừa được Rust dựng (Mục 5.2).
@@ -37,8 +39,9 @@ async fn render_before_step(
     output: &Path,
     logs_dir: &Path,
     hub_url: &str,
+    telemetry: Option<&TelemetrySink>,
 ) -> Result<Option<PathBuf>, RunnerError> {
-    use izumi_media::video_encoder::nvidia_gpu_present;
+    use izumi_media::video_encoder::{nvidia_gpu_present, VideoEncoder};
     use opencut_render::{h264_enabled, has_encoder, RenderOptions};
 
     use crate::video_encode::{pick_final_encoder, FinalPolicy};
@@ -64,10 +67,13 @@ async fn render_before_step(
         codec,
         ..RenderOptions::default()
     };
+    let render_started = Instant::now();
     let rendered = tokio::task::spawn_blocking(move || {
         opencut_render::render_project_file(&project_owned, Some(&output_owned), &options, |_| {})
     })
     .await;
+    let render_duration_ms =
+        u64::try_from(render_started.elapsed().as_millis()).unwrap_or(u64::MAX);
     if let Some(lease) = lease {
         let _ = lease.release().await;
     }
@@ -84,6 +90,42 @@ async fn render_before_step(
         })?;
 
     let post = verify_rendered_output(&label, output, &report.output, 30_000).await?;
+    let fallback_note = if nvenc_ok && matches!(pick.encoder, VideoEncoder::X264) {
+        " (nvenc->x264 fallback)"
+    } else {
+        ""
+    };
+    let render_cmd = format!(
+        "opencut-render {}x{} @{}fps{} -> {}",
+        report.width,
+        report.height,
+        report.fps,
+        fallback_note,
+        report.output.display()
+    );
+    tracing::info!(
+        step = %label,
+        codec = %report.video_codec,
+        frames = report.frames,
+        fps = report.fps,
+        duration_ms = render_duration_ms,
+        output_bytes = post.size_bytes,
+        "native opencut-render completed"
+    );
+    if let Some(sink) = telemetry {
+        sink.emit(&TelemetryEvent::Ffmpeg {
+            ts_ms: now_epoch_ms(),
+            job_id: sink.job_id().to_string(),
+            // CLONE_REASON: TelemetryEvent::Ffmpeg owns stage label string
+            stage: label.clone(),
+            command: render_cmd,
+            // CLONE_REASON: TelemetryEvent::Ffmpeg owns codec string
+            codec: Some(report.video_codec.clone()),
+            duration_ms: render_duration_ms,
+            output_bytes: post.size_bytes,
+            output_frames: Some(report.frames),
+        });
+    }
     let log_path = logs_dir.join(format!("{}.native.json", sanitize_log_name(&step.label)));
     let payload = serde_json::json!({
         "render": report,
@@ -273,8 +315,9 @@ async fn render_before_step(
     output: &Path,
     logs_dir: &Path,
     hub_url: &str,
+    telemetry: Option<&TelemetrySink>,
 ) -> Result<Option<PathBuf>, RunnerError> {
-    let _ = (project, output, logs_dir, hub_url);
+    let _ = (project, output, logs_dir, hub_url, telemetry);
     Err(RunnerError::Native {
         // CLONE_REASON: RunnerError::Native owns the step label string.
         label: step.label.clone(),
@@ -983,7 +1026,8 @@ pub(crate) async fn run_step_with_telemetry(
     match &step.native {
         None => {}
         Some(NativeStep::OpencutRender { project, output }) => {
-            rendered_mp4 = render_before_step(step, project, output, &logs_dir, hub_url).await?;
+            rendered_mp4 =
+                render_before_step(step, project, output, &logs_dir, hub_url, telemetry).await?;
             if let Some(mp4) = &rendered_mp4 {
                 let factory_env = std::env::var_os(FACTORY_TRACK_ENV);
                 if let Some(qc_path) =
