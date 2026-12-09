@@ -145,6 +145,10 @@ pub struct BlenderShotsConfig {
     pub dry_run: bool,
     /// Timeout mỗi shot.
     pub timeout: Duration,
+    /// File nhận nối tiếp stdout và stderr của tiến trình con; `None` thì kế thừa của tiến trình cha.
+    pub log_path: Option<PathBuf>,
+    /// Thư mục làm việc của tiến trình con; `None` thì kế thừa của tiến trình cha.
+    pub cwd: Option<PathBuf>,
 }
 
 impl BlenderShotsConfig {
@@ -157,6 +161,8 @@ impl BlenderShotsConfig {
             hub_url: hub_url.into(),
             dry_run: false,
             timeout: Duration::from_secs(DEFAULT_TIMEOUT_SEC),
+            log_path: None,
+            cwd: None,
         }
     }
 }
@@ -366,16 +372,48 @@ async fn render_one(
         .join("cli.py");
     let timeout_secs = cfg.timeout.as_secs().max(1);
 
+    // Đổi `cwd` thì đường dẫn tương đối phải được neo vào thư mục của tiến trình cha trước.
+    let child_path = |path: &Path| -> Result<PathBuf, BlenderShotsError> {
+        if cfg.cwd.is_none() {
+            return Ok(path.to_path_buf());
+        }
+        std::path::absolute(path).map_err(|source| BlenderShotsError::Io {
+            path: path.to_path_buf(),
+            source,
+        })
+    };
+
     let mut cmd = Command::new(&cfg.python_bin);
-    cmd.arg(&cli)
+    cmd.arg(child_path(&cli)?)
         .arg("shot")
         .arg("--spec")
-        .arg(spec)
+        .arg(child_path(spec)?)
         .arg("--out")
-        .arg(output)
+        .arg(child_path(output)?)
         .arg("--timeout")
         .arg(timeout_secs.to_string())
         .kill_on_drop(true);
+    if let Some(dir) = &cfg.cwd {
+        cmd.current_dir(dir);
+    }
+    if let Some(log_path) = &cfg.log_path {
+        // Ghi thẳng vào file (không qua pipe) nên output lớn không gây deadlock và còn lại khi bị diệt.
+        let open_error = |source| BlenderShotsError::Io {
+            // CLONE_REASON: BlenderShotsError sở hữu đường dẫn log để báo lỗi
+            path: log_path.clone(),
+            source,
+        };
+        let stdout = fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(log_path)
+            .map_err(open_error)?;
+        let stderr = stdout.try_clone().map_err(open_error)?;
+        cmd.stdout(stdout)
+            .stderr(stderr)
+            .env("PYTHONUNBUFFERED", "1")
+            .env("PYTHONIOENCODING", "utf-8");
+    }
     if let Some(bin) = &cfg.blender_bin {
         cmd.env("BLENDER_BIN", bin);
     }
