@@ -53,6 +53,26 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
+### 2026-12-10: Bản Short không đứng hình (`2eedec2`)
+
+- Thẻ ví dụ chỉ hiện hai thẻ gần nhất; bản dịch hiện sau câu tiếng Nhật 2 giây (`src/lesson/short-cards.ts`). Bài `try-n2-1-8` thêm ví dụ cho câu 9–11.
+
+### 2026-12-10: Sửa đọc số hai lần và nhãn cấp độ (`0c89810`, `2eedec2`)
+
+- Sửa giọng đọc số hai lần (`3問{さんもん}` từng đọc "san san-mon"): textts bỏ chữ số (và 第) khi furigana đã đọc cả số, giữ số khi chỉ chú âm hậu tố (`1番{ばん}`). Nhãn bản Short lấy `level` trong `project.yaml` thay vì luôn N5. Lưu ý: cache bước `tts` của pipeline không đổi theo code textts, bài cũ phải xóa audio để đọc lại.
+
+### 2026-12-10: Sửa đường dẫn tiếng của bản Short (`2eedec2`)
+
+- Sửa bản Short không ghép được tiếng: đường dẫn mp3 trong `project.json` nay tính từ thư mục chứa file đó, không phải thư mục đang chạy.
+
+### 2026-12-10: Sửa lộ đáp án trắc nghiệm (`cb991c9`)
+
+- Sửa lộ đáp án trắc nghiệm: đồng hồ lấy mốc **bắt đầu** cue đáp án làm lúc đọc xong câu hỏi, nên đếm ngược chạy trong lúc giọng đã đọc đáp án. Nay `planScenes` ghi thêm `beatEnds`, đếm từ lúc cue câu hỏi kết thúc; tiếng "ting" cùng mốc (bỏ `at_s` đoán sẵn của cue `at_reveal` ở cảnh trắc nghiệm); ảnh preview câu hỏi theo mốc mới. Bản Short cũng đếm ngược sau khi đọc xong câu hỏi.
+
+### 2026-12-10: Tăng tốc render và preview (`dd6f56d`)
+
+- Tăng tốc build: `lesson.ts` render bằng `h264_nvenc` khi mã hoá thử được (lỗi thì x264), `--stage preview` render nền bài giảng 1280x720 (để lại `<tên>.visuals.preview`, bản cuối từ chối nền này), nối/gắn logo (`izumi-media::brand`) dùng NVENC, Whisper tự chạy `cuda/float16` khi venv có DLL NVIDIA (đặt `OPENCUT_WHISPER_DEVICE` để ép), tiến độ theo cảnh ở `_logs/render_progress.log` và log `[time]` từng bước. Timeout mặc định của bước `scenes` là 7200 giây.
+
 ### 2026-12-08: Script phụ gọi binary `izumi` (`6994ac5`)
 
 - `audio_mix`, `qc_video`, `gen_assets`, `character_pv`, `promo/build`, `lesson_jobs` gọi `izumi` qua `scripts/izumi_bin.py` (cần `cargo build --release -p izumi-cli`). `gen_assets` bỏ tham số `engine`. `4_build.py` chưa đổi; `qc engine/report` vẫn là Python.
