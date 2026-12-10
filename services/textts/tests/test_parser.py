@@ -5,7 +5,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from core.parser import ScriptError, parse_attrs, parse_script  # noqa: E402
+from core.parser import ScriptError, parse_attrs, parse_script, to_plain, to_tts_text  # noqa: E402
 
 
 def test_basic_lines_and_ids():
@@ -75,3 +75,41 @@ def test_parse_attrs_ignores_malformed_pairs():
 def test_malformed_tag_is_error_not_merged_into_speech():
     with pytest.raises(ScriptError, match="Dòng 2"):
         parse_script("[1] はい。\n[pause=abc]")
+
+
+@pytest.mark.parametrize(
+    ("display", "spoken"),
+    [
+        # Chú âm đã gồm số: bỏ chữ số (và 第).
+        ("3問{さんもん}", "さんもん"),
+        ("1人{ひとり}につき1枚{いちまい}", "ひとりにつきいちまい"),
+        ("11時{じゅういちじ}", "じゅういちじ"),
+        ("第1課{だいいっか}", "だいいっか"),
+        ("第2課{だいにか}", "だいにか"),
+        ("第1問{だいいちもん}", "だいいちもん"),
+        ("3日間{みっかかん}", "みっかかん"),
+        ("10分前{じゅっぷんまえ}", "じゅっぷんまえ"),
+        ("10個{じゅっこ}", "じゅっこ"),
+        ("1文{いちぶん}", "いちぶん"),
+        ("2番{にばん}と4番{よんばん}", "にばんとよんばん"),
+        ("20日{はつか}", "はつか"),
+        ("１番{いちばん}", "いちばん"),
+        # Chú âm chỉ đọc hậu tố: giữ số.
+        ("1番{ばん}", "1ばん"),
+        ("2人{にん}", "2にん"),
+        ("2日{にち}", "2にち"),
+        ("第1課{か}", "第1か"),
+        ("50名様{めいさま}", "50めいさま"),
+        ("4試合{しあい}", "4しあい"),
+        ("1,000円{えん}", "1,000えん"),
+        # Chú âm gắn thẳng sau chữ số.
+        ("第1{だいいち}会議室{かいぎしつ}", "だいいちかいぎしつ"),
+        ("第1{いち}会議室{かいぎしつ}", "第いちかいぎしつ"),
+    ],
+)
+def test_number_before_ruby_is_spoken_once(display, spoken):
+    assert to_tts_text(display) == spoken
+
+
+def test_ruby_on_a_bare_number_is_not_shown():
+    assert to_plain("第1{だいいち}会議室{かいぎしつ}") == "第1会議室"
