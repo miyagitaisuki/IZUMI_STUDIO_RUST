@@ -110,6 +110,17 @@ pub(crate) async fn get_with_retry(
     }
 }
 
+/// The `pid` lets the hub free the lease if this process dies while holding it.
+fn acquire_payload(holder: &str, ttl_sec: u64, min_vram_mb: u64) -> Value {
+    json!({
+        "holder": holder,
+        "ttl_sec": ttl_sec,
+        "min_vram_mb": min_vram_mb,
+        "evict_aoi": true,
+        "pid": std::process::id(),
+    })
+}
+
 pub struct HubLeaseClient {
     base_url: String,
     client: reqwest::Client,
@@ -130,12 +141,7 @@ impl HubLeaseClient {
         min_vram_mb: u64,
     ) -> Result<String, ClientError> {
         let endpoint = format!("{}/gpu/acquire", self.base_url);
-        let payload = json!({
-            "holder": holder,
-            "ttl_sec": ttl_sec,
-            "min_vram_mb": min_vram_mb,
-            "evict_aoi": true,
-        });
+        let payload = acquire_payload(holder, ttl_sec, min_vram_mb);
         let resp = self
             .client
             .post(&endpoint)
@@ -273,5 +279,17 @@ impl AivisClient {
             source,
         })?;
         Ok(bytes.to_vec())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::acquire_payload;
+
+    #[test]
+    fn a_lease_request_names_the_calling_process() {
+        let payload = acquire_payload("scenes", 60, 0);
+        assert_eq!(payload["pid"], std::process::id());
+        assert_eq!(payload["holder"], "scenes");
     }
 }
