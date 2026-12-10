@@ -53,6 +53,12 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
+### 2026-12-10: Sửa lỗi từ nghiệm thu #2 (`try-n2-9-15`) (`122c3b8`)
+
+- `custom_scene` nhận `hide_sprite`; cảnh custom có `transparentBg` và nền là video không còn bị phủ tối 54% đè lên nhân vật.
+- `openById` mở sẵn một trình duyệt cho `selectComposition` (trước đó treo ở bước "setting up the headless browser").
+- Bản Short truyền `sprite` của từng câu thoại, hết cảnh nhân vật này nói bằng hình nhân vật kia.
+
 ### 2026-12-10: Highlight ngữ pháp nổi hơn, gọn prompt ảnh (`20b94f0`)
 
 - `[[...]]`: ô navy đặc chữ trắng, viền sky; trên bong bóng navy (`onDark`) đảo thành ô sky. Ô sky cũ chìm trên thẻ nền sky.
