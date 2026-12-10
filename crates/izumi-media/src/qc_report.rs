@@ -532,7 +532,57 @@ pub async fn run_whisper_sidecar(
         .or_else(|| std::env::var("IZUMI_NLP_PYTHON").ok())
         .unwrap_or_else(|| "python".to_string());
 
-    let mut cmd = Command::new(&python);
+    let dll_dirs = nvidia_dll_dirs(Path::new(&python));
+    // Biến môi trường là lựa chọn tường minh; không đặt thì thử CUDA khi venv có DLL NVIDIA.
+    let explicit = std::env::var_os("OPENCUT_WHISPER_DEVICE").is_some();
+    if !explicit && opts.device == DEFAULT_WHISPER_DEVICE && !dll_dirs.is_empty() {
+        let cuda = ("cuda", "float16");
+        match sidecar_once(&python, sidecar, audio_path, opts, cuda, &dll_dirs).await {
+            Ok(words) => return Ok(words),
+            Err(err @ MediaError::CommandFailed { .. }) => {
+                tracing::warn!(%err, "whisper CUDA lỗi; chạy lại trên CPU");
+            }
+            Err(err) => return Err(err),
+        }
+    }
+    let choice = (opts.device.as_str(), opts.compute_type.as_str());
+    sidecar_once(&python, sidecar, audio_path, opts, choice, &dll_dirs).await
+}
+
+/// Các thư mục `<venv>/Lib/site-packages/nvidia/*/bin` cạnh `python` (CTranslate2 tìm DLL qua `PATH`).
+fn nvidia_dll_dirs(python: &Path) -> Vec<PathBuf> {
+    let Some(venv) = python.parent().and_then(Path::parent) else {
+        return Vec::new();
+    };
+    let Ok(entries) = std::fs::read_dir(venv.join("Lib").join("site-packages").join("nvidia"))
+    else {
+        return Vec::new();
+    };
+    let mut dirs: Vec<PathBuf> = entries
+        .flatten()
+        .map(|entry| entry.path().join("bin"))
+        .filter(|bin| bin.is_dir())
+        .collect();
+    dirs.sort();
+    dirs
+}
+
+async fn sidecar_once(
+    python: &str,
+    sidecar: &Path,
+    audio_path: &Path,
+    opts: &QcReportOptions,
+    (device, compute_type): (&str, &str),
+    dll_dirs: &[PathBuf],
+) -> Result<Vec<WhisperWord>, MediaError> {
+    let mut cmd = Command::new(python);
+    if !dll_dirs.is_empty() {
+        let old = std::env::var_os("PATH").unwrap_or_default();
+        let paths = dll_dirs.iter().cloned().chain(std::env::split_paths(&old));
+        if let Ok(joined) = std::env::join_paths(paths) {
+            cmd.env("PATH", joined);
+        }
+    }
     cmd.args([
         sidecar.display().to_string(),
         "--audio".to_string(),
@@ -541,11 +591,9 @@ pub async fn run_whisper_sidecar(
         // CLONE_REASON: Command::args takes owned Vec/array of String arguments.
         opts.model.clone(),
         "--compute-type".to_string(),
-        // CLONE_REASON: Command::args takes owned Vec/array of String arguments.
-        opts.compute_type.clone(),
+        compute_type.to_string(),
         "--device".to_string(),
-        // CLONE_REASON: Command::args takes owned Vec/array of String arguments.
-        opts.device.clone(),
+        device.to_string(),
     ])
     .env("PYTHONIOENCODING", "utf-8")
     .env("PYTHONUTF8", "1")
@@ -556,19 +604,19 @@ pub async fn run_whisper_sidecar(
         .await
         .map_err(|_| MediaError::Timeout {
             // CLONE_REASON: MediaError::Timeout owns the program name string.
-            program: python.clone(),
+            program: python.to_string(),
             timeout_ms: opts.timeout_ms,
         })?
         .map_err(|source| MediaError::Spawn {
             // CLONE_REASON: MediaError::Spawn owns the program name string.
-            program: python.clone(),
+            program: python.to_string(),
             source,
         })?;
 
     if !output.status.success() {
         let stderr = String::from_utf8_lossy(&output.stderr).trim().to_string();
         return Err(MediaError::CommandFailed {
-            program: python,
+            program: python.to_string(),
             status: output.status.to_string(),
             stderr,
         });

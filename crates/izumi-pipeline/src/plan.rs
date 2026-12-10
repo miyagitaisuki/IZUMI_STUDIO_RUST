@@ -180,6 +180,7 @@ pub enum NativeStep {
         name: String,
         intro_clip: Option<PathBuf>,
         outro_clip: Option<PathBuf>,
+        preview: bool,
     },
 }
 
@@ -291,22 +292,36 @@ struct PythonGoldenStep {
     needs_gpu: bool,
 }
 
-/// Matches `_step_timeout_s` in `4_build.py`.
+/// A whole 1080p lecture can render for more than an hour.
+const SCENES_TIMEOUT_S: u64 = 7200;
+const RENDER_TIMEOUT_S: u64 = 3600;
+const OTHER_TIMEOUT_S: u64 = 900;
+
+/// Matches `_step_timeout_s` in `4_build.py`, except that `scenes` gets two hours.
+///
+/// `IZUMI_RENDER_TIMEOUT_S` overrides the limit of every rendering step.
 pub fn step_timeout_s(label: &str) -> u64 {
+    let render_override = std::env::var("IZUMI_RENDER_TIMEOUT_S").ok();
+    step_timeout_with(label, render_override.as_deref())
+}
+
+fn step_timeout_with(label: &str, render_override: Option<&str>) -> u64 {
     let low = label.to_ascii_lowercase();
-    if low.starts_with("blender ")
+    let default = if low == "scenes" {
+        SCENES_TIMEOUT_S
+    } else if low.starts_with("blender ")
         || low.contains("render")
         || low.contains("remotion")
         || low.contains("mix")
     {
-        std::env::var("IZUMI_RENDER_TIMEOUT_S")
-            .ok()
-            .and_then(|v| v.parse::<u64>().ok())
-            .filter(|&s| s > 0)
-            .unwrap_or(3600)
+        RENDER_TIMEOUT_S
     } else {
-        900
-    }
+        return OTHER_TIMEOUT_S;
+    };
+    render_override
+        .and_then(|v| v.parse::<u64>().ok())
+        .filter(|&s| s > 0)
+        .unwrap_or(default)
 }
 
 fn read_json_file(path: &Path) -> Option<Value> {
@@ -807,6 +822,7 @@ pub fn build_lesson_plan(
             name: name.clone(),
             intro_clip: Some(intro_file),
             outro_clip: Some(file(".outro.mp4")),
+            preview: opts.stage == BuildStage::Preview,
         },
     );
 
@@ -1297,6 +1313,18 @@ impl BuildPlan {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn scenes_gets_two_hours_unless_overridden() {
+        assert_eq!(step_timeout_with("scenes", None), 7200);
+        assert_eq!(step_timeout_with("short render", None), 3600);
+        assert_eq!(step_timeout_with("qc video", None), 900);
+        assert_eq!(step_timeout_with("scenes", Some("10000")), 10_000);
+        assert_eq!(step_timeout_with("mix", Some("60")), 60);
+        assert_eq!(step_timeout_with("qc video", Some("60")), 900);
+        assert_eq!(step_timeout_with("scenes", Some("0")), 7200);
+        assert_eq!(step_timeout_with("scenes", Some("abc")), 7200);
+    }
 
     fn sample_step(label: &str, needs_gpu: bool) -> Step {
         Step {

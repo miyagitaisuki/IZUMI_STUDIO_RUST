@@ -41,6 +41,21 @@ async fn render_before_step(
 
     // CLONE_REASON: nhãn bước được chuyển vào closure/lỗi (sở hữu String)
     let label = step.label.clone();
+    // `lesson.ts --preview-quality` để lại file này: nền 720p thì không dựng bản cuối.
+    let marker = project.with_file_name(
+        project
+            .file_name()
+            .and_then(OsStr::to_str)
+            .unwrap_or_default()
+            .replace(".project.json", ".visuals.preview"),
+    );
+    if marker.is_file() {
+        return Err(RunnerError::Native {
+            label,
+            message: "hình nền đang là bản xem trước 720p: chạy lại từ bước scenes (--stage all)"
+                .to_string(),
+        });
+    }
     let nvenc_ok = has_encoder("h264_nvenc") && nvidia_gpu_present(10_000).await;
     let pick = pick_final_encoder(
         hub_url,
@@ -723,6 +738,7 @@ async fn run_native_step(
             name,
             intro_clip,
             outro_clip,
+            preview,
         } => {
             let mut cfg = crate::scenes_stage::ScenesStageConfig::from_env(
                 lesson_dir.to_path_buf(),
@@ -737,6 +753,7 @@ async fn run_native_step(
                 outro_clip.clone(),
             );
             cfg.timeout_ms = timeout_ms;
+            cfg.preview = *preview;
             let limit = Duration::from_millis(timeout_ms.max(1_000));
             let result = match tokio::time::timeout(
                 limit,

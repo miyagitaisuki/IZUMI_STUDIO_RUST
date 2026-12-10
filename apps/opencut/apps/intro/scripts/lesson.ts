@@ -62,7 +62,7 @@ function prepareInkLayers(own: Ink | Ink[] | undefined, width: number, height: n
 }
 import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { cpus, freemem, totalmem } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
@@ -80,6 +80,7 @@ import { buildPrompt } from "../src/lesson/prompt.ts";
 import { parseScript } from "../src/lesson/script.ts";
 import { validate } from "../src/lesson/validate.ts";
 import { runScenePool, sceneLimit } from "../src/lesson/scene-pool.ts";
+import { encoderOptions, PREVIEW_SCALE, sceneProgress } from "../src/lesson/render-options.ts";
 import { bodyRange, roundMs, totalFramesOf } from "../src/lesson/timeline.ts";
 export { bodyRange };
 import type { Cue, LessonProps, VisualsFile } from "../src/lesson/types.ts";
@@ -115,6 +116,32 @@ function parseSceneOverride(): number | undefined {
   sceneLimit({ override: value, totalBytes: 0, freeBytes: 0 }); // ném lỗi sớm nếu không hợp lệ
   return value;
 }
+
+let nvencProbe: boolean | undefined;
+/** Mã hoá thử một khung bằng h264_nvenc; `OPENCUT_NVENC=0` để tắt. */
+function nvencAvailable(): boolean {
+  if (process.env.OPENCUT_NVENC === "0") return false;
+  nvencProbe ??=
+    spawnSync(process.env.OPENCUT_FFMPEG || "ffmpeg", ["-loglevel", "error", "-f", "lavfi", "-i", "color=s=256x256", "-frames:v", "1", "-c:v", "h264_nvenc", "-f", "null", "-"], { stdio: "ignore", timeout: 30_000 }).status === 0;
+  return nvencProbe;
+}
+
+/** `renderMedia` bằng NVENC khi có; NVENC lỗi thì render lại bằng x264. */
+async function renderEncoded(options: Parameters<typeof renderMedia>[0], preview = false): Promise<void> {
+  const nvenc = nvencAvailable();
+  process.stderr.write(`encoder: ${nvenc ? "h264_nvenc" : "libx264"}\n`);
+  try {
+    await renderMedia({ ...options, ...encoderOptions({ nvenc, preview }) });
+  } catch (error) {
+    if (!nvenc) throw error;
+    console.warn(`lesson: NVENC lỗi, render lại bằng libx264: ${error instanceof Error ? error.message : error}`);
+    nvencProbe = false;
+    await renderMedia({ ...options, ...encoderOptions({ nvenc: false, preview }) });
+  }
+}
+
+/** File đánh dấu `<name>.visuals.preview`: hình nền hiện tại là bản 720p, không được dựng bản cuối từ nó. */
+const previewMarker = (video: string) => video.replace(/\.mp4$/i, ".preview");
 
 function readJson<T>(path: string): T {
   // A BOM (PowerShell's Set-Content) would break JSON.parse.
@@ -430,7 +457,7 @@ async function shortVideo(visualsPath: string, projectPath: string): Promise<str
   const { serveUrl, composition, browserExecutable } = await openById("Short", props);
   mkdirSync(dirname(out), { recursive: true });
   const shortT0 = Date.now();
-  await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: silent, inputProps: props, browserExecutable, chromiumOptions, concurrency, timeoutInMilliseconds, muted: true, logLevel: "error" });
+  await renderEncoded({ composition, serveUrl, codec: "h264", outputLocation: silent, inputProps: props, browserExecutable, chromiumOptions, concurrency, timeoutInMilliseconds, muted: true, logLevel: "error" });
   emitTelemetry({ kind: "ffmpeg", stage: "remotion_short_render", command: `remotion render Short -> ${basename(silent)}`, codec: "h264", duration_ms: Math.max(0, Date.now() - shortT0), output_bytes: safeFileSize(silent), output_frames: composition.durationInFrames });
   const project = readJson<Project>(projectPath);
   // The voice is the longest clip: a project with an intro/outro lists those first, and they are not the lesson's voice.
@@ -680,6 +707,19 @@ async function shortPreview(visualsPath: string, projectPath: string): Promise<s
   return dir;
 }
 
+/** Ghi tiến độ ra stderr và `_logs/render_progress.log` (đọc được trong lúc build đang chạy). */
+function progressReporter(output: string): (label: string) => void {
+  const log = join(dirname(output), "_logs", "render_progress.log");
+  mkdirSync(dirname(log), { recursive: true });
+  const t0 = Date.now();
+  writeFileSync(log, "", "utf8");
+  return (label) => {
+    const line = `${label} ${((Date.now() - t0) / 1000).toFixed(0)}s`;
+    process.stderr.write(`${line}\n`);
+    appendFileSync(log, `${line}\n`, "utf8");
+  };
+}
+
 async function render(visualsPath: string, projectPath: string): Promise<string> {
   const props = buildProps(visualsPath, projectPath);
   const name = basename(projectPath).replace(/\.project\.json$|\.json$/, "");
@@ -708,6 +748,8 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
       // Mục 5.4: tối đa 2 cảnh song song; RAM trống dưới 12 GB thì về 1; `--scene-concurrency N` ghi đè.
       const sceneOverride = parseSceneOverride();
       let activeLimit = 1;
+      let done = 0;
+      const report = progressReporter(output);
       let lastReason = "";
       const currentLimit = (): number => {
         const next = sceneLimit({ override: sceneOverride, totalBytes: totalmem(), freeBytes: freemem() });
@@ -724,7 +766,7 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
         process.stderr.write(
           `[scene-cache] rendering scene ${seg.scene_index + 1}/${plan.scenes.length} (${seg.template}, frames ${seg.start_frame}-${seg.end_frame}, hash ${seg.scene_hash.slice(0, 10)}, song song ${activeLimit})\n`,
         );
-        await renderMedia({
+        await renderEncoded({
           composition,
           serveUrl,
           codec: "h264",
@@ -740,6 +782,8 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
           logLevel: "error",
         });
         renameSync(tmpOut, seg.clip_path);
+        done += 1;
+        report(`[Scene ${done}/${pending.length} - ${Math.round((done / pending.length) * 100)}%]`);
         const sceneRenderMs = Math.max(0, Date.now() - t0);
         emitTelemetry({
           kind: "ffmpeg",
@@ -779,10 +823,14 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
     return output;
   }
 
+  const preview720 = hasFlag("--preview-quality") && (props.aspect ?? "16:9") === "16:9";
+  rmSync(previewMarker(output), { force: true });
+  if (preview720) writeFileSync(previewMarker(output), "1280x720\n", "utf8");
   const { serveUrl, composition, browserExecutable } = await openComposition(props);
-  let shown = -1;
+  const report = progressReporter(output);
+  let shown = "";
   const fullT0 = Date.now();
-  await renderMedia({
+  await renderEncoded({
     composition,
     serveUrl,
     codec: "h264",
@@ -795,11 +843,15 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
     timeoutInMilliseconds,
     muted: true,
     logLevel: "error",
-    onProgress: ({ progress }) => {
-      const pct = Math.floor(progress * 10) * 10;
-      if (pct !== shown) process.stderr.write(`rendering ${(shown = pct)}%\n`);
+    ...(preview720 ? { scale: PREVIEW_SCALE } : {}),
+    onProgress: ({ renderedFrames }) => {
+      const { scene, label } = sceneProgress(props.segments, renderedFrames, composition.durationInFrames, FPS);
+      const key = `${scene}:${Math.floor((renderedFrames / composition.durationInFrames) * 20)}`;
+      if (key === shown) return;
+      shown = key;
+      report(label);
     },
-  });
+  }, preview720);
   emitTelemetry({
     kind: "ffmpeg",
     stage: "remotion_render",
