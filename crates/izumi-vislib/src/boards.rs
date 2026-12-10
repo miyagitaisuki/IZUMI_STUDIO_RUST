@@ -130,7 +130,15 @@ const SIGNATURES: &[(&str, Params)] = &[
             ("unit", N),
         ],
     ),
-    ("title_card", &[("title", R), ("subtitle", N), ("tone", N)]),
+    (
+        "title_card",
+        &[
+            ("title", R),
+            ("subtitle", N),
+            ("tone", N),
+            ("background", N),
+        ],
+    ),
     ("image_scene", &[("title", R), ("images", R)]),
 ];
 
@@ -197,7 +205,9 @@ pub fn call(name: &str, args: &[PyValue], kwargs: &PyDict) -> Result<PyValue, Vi
         ("chart", [title, items, kind, highlight, unit]) => {
             chart(title, items, kind, highlight, unit)
         }
-        ("title_card", [title, subtitle, tone]) => Ok(title_card(title, subtitle, tone)),
+        ("title_card", [title, subtitle, tone, background]) => {
+            Ok(title_card(title, subtitle, tone, background))
+        }
         ("image_scene", [title, images]) => image_scene(title, images),
         _ => Err(arity()),
     }
@@ -689,8 +699,14 @@ fn chart(
     Ok(PyValue::Dict(scene))
 }
 
-/// `title_card(title, subtitle=None, tone=None)`: thẻ tiêu đề mục.
-fn title_card(title: &PyValue, subtitle: &PyValue, tone: &PyValue) -> PyValue {
+/// `title_card(title, subtitle=None, tone=None, background=None)`: thẻ tiêu đề mục.
+/// `background` giống `grammar()` (bản Python không có).
+fn title_card(
+    title: &PyValue,
+    subtitle: &PyValue,
+    tone: &PyValue,
+    background: &PyValue,
+) -> PyValue {
     let mut scene = dict([
         ("template", PyValue::from("title")),
         ("title", owned(title)),
@@ -700,6 +716,9 @@ fn title_card(title: &PyValue, subtitle: &PyValue, tone: &PyValue) -> PyValue {
     }
     if tone.truthy() {
         scene.insert("tone", owned(tone));
+    }
+    if background.truthy() {
+        scene.insert("background", owned(background));
     }
     PyValue::Dict(scene)
 }

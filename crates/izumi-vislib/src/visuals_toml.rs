@@ -176,6 +176,7 @@ fn izumi_boards_has(name: &str) -> bool {
 /// Khoá được phép trong mỗi `[[scene]]`, theo `call`.
 const VN_KEYS: &[&str] = &[
     "call",
+    "id",
     "board",
     "ink",
     "cue",
@@ -192,6 +193,9 @@ const VN_KEYS: &[&str] = &[
 ];
 const DIALOGUE_KEYS: &[&str] = &[
     "call",
+    "id",
+    "bg",
+    "overlay",
     "cue",
     "until",
     "background",
@@ -201,10 +205,13 @@ const DIALOGUE_KEYS: &[&str] = &[
 ];
 const PRACTICE_KEYS: &[&str] = &[
     "call", "cue", "until", "question", "options", "answer", "explain", "delay", "title", "think",
-    "anchor",
+    "anchor", "id",
 ];
 const CONV_KEYS: &[&str] = &[
     "call",
+    "id",
+    "overlay",
+    "accent",
     "data",
     "cue",
     "until",
@@ -214,6 +221,7 @@ const CONV_KEYS: &[&str] = &[
 ];
 const CUSTOM_KEYS: &[&str] = &[
     "call",
+    "bg",
     "id",
     "component",
     "span",
@@ -221,6 +229,7 @@ const CUSTOM_KEYS: &[&str] = &[
     "caption_safe",
     "allow_static",
     "background",
+    "hide_sprite",
     "overlay",
     "accent",
     "notes",
@@ -519,6 +528,13 @@ impl Ops {
         for (k, v) in t.iter() {
             let (kw, value) = match k {
                 "call" | "cue" | "until" | "data" | "id" | "component" => continue,
+                // `dialogue()` và `custom_scene()` chỉ có `background`; `bg` là tên quen dùng ở các cảnh khác.
+                "bg" if matches!(call, "dialogue" | "custom_scene") => {
+                    if t.get("background").is_some() {
+                        return Err(bad(format!("{ctx}: chỉ dùng một trong bg / background")));
+                    }
+                    ("background", bg_value(v, &ctx)?)
+                }
                 "bg" | "background" => (k, bg_value(v, &ctx)?),
                 "danmaku" => (k, Self::keyed(v, &ctx, true)?),
                 "bubbles" => (k, Self::keyed(v, &ctx, false)?),

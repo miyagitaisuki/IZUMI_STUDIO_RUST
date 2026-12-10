@@ -525,12 +525,9 @@ pub async fn run_whisper_sidecar(
     if !sidecar.is_file() {
         return Err(MediaError::MissingFile(sidecar.display().to_string()));
     }
-    let python = opts
-        .python_exe
-        .as_ref()
-        .map(|p| p.display().to_string())
-        .or_else(|| std::env::var("IZUMI_NLP_PYTHON").ok())
-        .unwrap_or_else(|| "python".to_string());
+    let python = whisper_python(opts.python_exe.as_deref(), sidecar, |key| {
+        std::env::var(key).ok()
+    });
 
     let dll_dirs = nvidia_dll_dirs(Path::new(&python));
     // Biến môi trường là lựa chọn tường minh; không đặt thì thử CUDA khi venv có DLL NVIDIA.
@@ -547,6 +544,39 @@ pub async fn run_whisper_sidecar(
     }
     let choice = (opts.device.as_str(), opts.compute_type.as_str());
     sidecar_once(&python, sidecar, audio_path, opts, choice, &dll_dirs).await
+}
+
+/// Python chạy sidecar: tuỳ chọn tường minh → `IZUMI_NLP_PYTHON` → `OPENCUT_NLP_PYTHON` →
+/// `.venv` của `OpenCut` (cạnh thư mục `scripts/`, như `scripts/python_env.py`) → `python` trên PATH.
+fn whisper_python(
+    explicit: Option<&Path>,
+    sidecar: &Path,
+    env: impl Fn(&str) -> Option<String>,
+) -> String {
+    if let Some(path) = explicit {
+        return path.display().to_string();
+    }
+    if let Some(value) = ["IZUMI_NLP_PYTHON", "OPENCUT_NLP_PYTHON"]
+        .into_iter()
+        .find_map(|key| env(key).filter(|v| !v.trim().is_empty()))
+    {
+        return value;
+    }
+    sidecar
+        .parent()
+        .and_then(Path::parent)
+        .map(venv_python)
+        .filter(|p| p.is_file())
+        .map_or_else(|| "python".to_string(), |p| p.display().to_string())
+}
+
+fn venv_python(root: &Path) -> PathBuf {
+    let (dir, exe) = if cfg!(windows) {
+        ("Scripts", "python.exe")
+    } else {
+        ("bin", "python")
+    };
+    root.join(".venv").join(dir).join(exe)
 }
 
 /// Các thư mục `<venv>/Lib/site-packages/nvidia/*/bin` cạnh `python` (CTranslate2 tìm DLL qua `PATH`).
@@ -1249,5 +1279,27 @@ mod tests {
         assert_eq!(rep.status, QcStatus::Failed);
         assert_eq!(rep.unchecked, vec!["dom_layout".to_string()]);
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn whisper_python_prefers_explicit_then_env_then_venv() {
+        let root = tmp_dir("whisper-python");
+        let sidecar = root.join("scripts").join("whisper_sidecar.py");
+        let no_env = |_: &str| None;
+        assert_eq!(whisper_python(None, &sidecar, no_env), "python");
+
+        let venv = venv_python(&root);
+        std::fs::create_dir_all(venv.parent().expect("thư mục venv")).expect("tạo venv giả");
+        std::fs::write(&venv, b"").expect("ghi python giả");
+        assert_eq!(
+            whisper_python(None, &sidecar, no_env),
+            venv.display().to_string()
+        );
+
+        let env = |key: &str| (key == "OPENCUT_NLP_PYTHON").then(|| "custom-py".to_string());
+        assert_eq!(whisper_python(None, &sidecar, env), "custom-py");
+        let explicit = Path::new("explicit-py");
+        assert_eq!(whisper_python(Some(explicit), &sidecar, env), "explicit-py");
+        let _ = std::fs::remove_dir_all(&root);
     }
 }

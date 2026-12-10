@@ -75,6 +75,27 @@ Mọi agent làm việc trong repo này theo **cùng một bộ luật**, dù ch
       các dấu đỏ sẵn có sang xanh.
     * Pill màu nóng (`EC-03`, `EC-05`) chiếm ≤ 10% vùng an toàn, luôn kèm ký hiệu (`×`, `○`/`✓`, `▲`).
 
+18. **Upload YouTube: dùng lệnh API v3 (resumable), không đăng qua trình duyệt** (từ bài #2). Repo chưa có lệnh `izumi`
+    để đăng (`crates/izumi-sync/src/publish.rs` mới là thư viện). Tạm dùng script cũ ở bản clone
+    `C:\Users\miyag\IZUMI_STUDIO_RUST` (đã gỡ khỏi repo này ở Chặng 8; không chép lại vào repo). Chạy trong thư mục bài:
+    ```powershell
+    python C:\Users\miyag\IZUMI_STUDIO_RUST\apps\opencut\scripts\publish_youtube.py <ten>.final.mp4 --client $HOME\.opencut\client_secret.json --title "<tiêu đề>" --description-file <ten>.description.txt --captions <ten>.srt --thumbnail <ten>.thumb.png --tags "日本語,JLPT" --qc-report <ten>.final.qc-video.json --privacy public
+    ```
+    Short: dùng `<ten>.short.final.mp4`, `<ten>.short.description.txt` và báo cáo QC của Short, thêm `--short`; hẹn giờ bằng `--publish-at <ISO 8601 có múi giờ>`.
+    **Short không đặt thumbnail riêng** (không truyền `--thumbnail`).
+    Thêm `--dry-run` để xem metadata trước. Cần OAuth client "Desktop app" (YouTube Data API v3) ở
+    `C:\Users\miyag\.opencut\client_secret.json` (không commit, không chép nội dung vào repo hay chat);
+    token ở `~/.opencut/youtube_token.json` (đổi sang OAuth client khác mà bị báo lỗi làm mới token thì đổi tên file token rồi chạy lại: trình duyệt mở một lần để cấp quyền).
+    * **Tiêu đề (Option A):** `【Series】Bài X | Nội dung tiếng Việt (mẫu Nhật)`; series `【TRY! N2】`, `【Minna no Nihongo】`,
+      `【Tiếng Nhật thương mại】` (loạt thương mại dùng `Chương <N> ①` thay `Bài X`). Từ khóa tiếng Việt nằm trong ~60 ký
+      tự đầu, không gắn đuôi `| Tiếng Nhật cho người Việt`; script cắt tiêu đề ở 100 ký tự.
+    * **Mô tả:** video dài phải có "Cách học hiệu quả:", "Những việc không nên làm", "Giấy phép và ghi công" (thiếu thì
+      script chặn). Short phải có giới thiệu mẫu câu và ví dụ, dòng
+      `Dự án: dạy tiếng Nhật bằng tiếng Nhật cho người Việt (OpenCut IMEJI).` và "Giấy phép và ghi công".
+    * **Phụ đề:** `<ten>.srt` do `izumi pipeline build` sinh (mỗi mục một dòng Nhật, một dòng Việt), đăng với
+      `--caption-lang ja` (mặc định).
+    Vẫn theo mục 3 và 10: thầy duyệt, sao lưu Drive trước, rồi mới đăng.
+
 <!-- END:CLAUDE-RULES -->
 
 ## Quy tắc viết Rust R1–R13 (áp dụng cho mọi mã Rust mới và mọi câu trả lời về Rust)

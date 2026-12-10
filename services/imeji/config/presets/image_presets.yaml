@@ -68,6 +68,22 @@ concept_mini:
 # Thông số lấy từ notebook train trên Drive: LoRA 0.85, 28 bước, CFG 6.5, 1024x1024.
 # File LoRA đặt trong models/loras/ đúng tên `name` (+ .safetensors); nguồn Drive: README mục "LoRA nhân vật".
 # prompt_prefix chỉ giữ nhận diện (trigger + tóc/mắt); trang phục, hành động, bối cảnh ghi trong prompt của cảnh.
+bg_anime:
+  # Nền cảnh bài giảng 16:9 (anime visual novel). assets2b tự chọn khi prompt chứa "16:9".
+  prompt_prefix: "anime visual novel background, detailed scenery, no humans,"
+  prompt_suffix: "clean lineart, soft daylight, masterpiece, best quality"
+  negative_prompt: "1girl, 1boy, people, text, watermark, lowres, blurry, worst quality, low quality, orange background, warm amber wash"
+  model: "illustrious_xl"
+  default_width: 1024
+  default_height: 576
+  downscale_method: "lanczos"
+  palette_colors: null
+  steps: 26
+  cfg_scale: 6.0
+  transparent_bg: false
+  bg_mode: "none"
+  loras: []
+
 char_izumi:
   prompt_prefix: "izumi_char, 1girl, solo, brown hair, wavy hair, short hair, brown eyes,"
   prompt_suffix: "comic illustration, masterpiece, best quality"

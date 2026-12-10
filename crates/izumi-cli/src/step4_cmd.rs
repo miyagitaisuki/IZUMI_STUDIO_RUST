@@ -664,6 +664,25 @@ fn infer_opencut_repo_dir(lesson_dir: &Path) -> PathBuf {
         .join("opencut")
 }
 
+/// Tổ tiên gần nhất của thư mục bài chứa `packages/izumi_blender`, tức gốc repo Izumi.
+fn find_repo_root(lesson_dir: &Path) -> Option<PathBuf> {
+    let abs = strip_win_verbatim(std::fs::canonicalize(lesson_dir).ok()?);
+    abs.ancestors()
+        .find(|dir| dir.join("packages").join("izumi_blender").is_dir())
+        .map(Path::to_path_buf)
+}
+
+/// Gốc repo cho lệnh nhận thư mục bài: `IZUMI_ROOT` nếu có, rồi suy từ thư mục bài, rồi cwd.
+fn repo_root_for_lesson(lesson_dir: &Path) -> PathBuf {
+    let has_env_root = std::env::var("IZUMI_ROOT").is_ok_and(|v| !v.trim().is_empty());
+    if !has_env_root {
+        if let Some(root) = find_repo_root(lesson_dir) {
+            return root;
+        }
+    }
+    crate::resolve_root(None)
+}
+
 /// Bước 2b native: đọc cấu hình, chạy `izumi_pipeline::assets2b::run`, in đúng dòng kết quả như `2b_gen_assets.py`.
 async fn run_tts(args: TtsArgs) -> ExitCode {
     let root = crate::resolve_root(None);
@@ -734,7 +753,7 @@ async fn run_tts(args: TtsArgs) -> ExitCode {
 }
 
 async fn run_blender_shots(args: BlenderShotsArgs) -> ExitCode {
-    let root = crate::resolve_root(None);
+    let root = repo_root_for_lesson(&args.lesson_dir);
     let hub_url = PipelineConfig::default().hub_url;
     let mut cfg = izumi_pipeline::blender::BlenderShotsConfig::new(&root, hub_url);
     cfg.dry_run = args.dry_run;
@@ -788,7 +807,7 @@ async fn run_assets2b(mut args: Assets2bArgs) -> ExitCode {
     if args.lesson_dir.ends_with("storyboard.json") {
         args.lesson_dir.pop();
     }
-    let root = crate::resolve_root(None);
+    let root = repo_root_for_lesson(&args.lesson_dir);
     let hub_url = PipelineConfig::default().hub_url;
     let mut cfg = izumi_pipeline::assets2b::Assets2bConfig::for_project(
         &root,
@@ -1096,6 +1115,25 @@ mod tests {
         let repo = PathBuf::from("izumi-studio").join("apps").join("opencut");
         let p = repo.join("lessons").join("try-n2-96-99");
         assert_eq!(infer_opencut_repo_dir(&p), repo);
+    }
+
+    #[test]
+    fn find_repo_root_walks_up_from_lesson_dir() {
+        let root = std::env::temp_dir().join(format!("izumi_step4_root_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let lesson = root
+            .join("apps")
+            .join("opencut")
+            .join("lessons")
+            .join("demo");
+        std::fs::create_dir_all(&lesson).expect("mkdir lesson");
+        std::fs::create_dir_all(root.join("packages").join("izumi_blender")).expect("mkdir pkg");
+
+        let expected = strip_win_verbatim(std::fs::canonicalize(&root).expect("canonicalize"));
+        assert_eq!(find_repo_root(&lesson), Some(expected));
+        assert_eq!(find_repo_root(&root.join("missing")), None);
+
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]

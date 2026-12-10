@@ -54,6 +54,8 @@ class CustomSceneErrorBoundary extends React.Component<ErrorBoundaryProps, Error
 export type CustomSceneShellProps = {
   sceneId: string;
   captionSafe?: boolean;
+  /** Lớp tối phía sau thẻ; tắt cho cảnh panel nền trong suốt đặt trên video. */
+  dim?: boolean;
   children: React.ReactNode;
 };
 
@@ -65,6 +67,7 @@ export type CustomSceneShellProps = {
 export const CustomSceneShell: React.FC<CustomSceneShellProps> = ({
   sceneId,
   captionSafe = true,
+  dim = true,
   children,
 }) => {
   const { width, height } = useVideoConfig();
@@ -96,7 +99,7 @@ export const CustomSceneShell: React.FC<CustomSceneShellProps> = ({
 
   return (
     <AbsoluteFill data-custom-scene-shell={sceneId}>
-      <AbsoluteFill
+      {dim ? <AbsoluteFill
         data-audit-role="backdrop"
         style={{
           inset: 0,
@@ -105,7 +108,7 @@ export const CustomSceneShell: React.FC<CustomSceneShellProps> = ({
           background: "rgba(15, 23, 42, 0.54)",
           pointerEvents: "none",
         }}
-      />
+      /> : null}
       <CustomSceneErrorBoundary sceneId={sceneId}>
         <div style={safeStyle}>{children}</div>
       </CustomSceneErrorBoundary>

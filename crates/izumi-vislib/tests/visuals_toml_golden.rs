@@ -229,3 +229,52 @@ board = { fn = \"nope\" }
     .expect_err("tên lạ phải bị từ chối");
     assert!(err.to_string().contains("không có trong boards"), "{err}");
 }
+
+/// `id` là nhãn cảnh ở mọi `call`; `conv` nhận `overlay`/`accent`; `dialogue` nhận `overlay` và `bg`.
+#[test]
+fn scene_id_and_overlay_are_accepted_on_builtin_calls() {
+    let fake = fake_assets();
+    let lesson_dir = vislib_ops_root().join("synth-03-tuple-dict-intro-outro");
+    let text = r#"
+schema = "izumi.visuals.toml/1"
+outfit = "izumi_teacher"
+
+[[scene]]
+id = "s01"
+call = "conv"
+cue = 0
+until = 1
+overlay = { kind = "impact_flash" }
+accent = "badge_exclaim"
+data = { fn = "title_card", args = ["Mở bài"], kwargs = { background = "scenes/background/hook.webp" } }
+
+[[scene]]
+id = "s02"
+call = "dialogue"
+cue = 2
+until = 3
+bg = "CLASS"
+overlay = { kind = "washi_paper" }
+
+[[scene]]
+id = "s03"
+call = "vn"
+cue = 4
+until = 5
+bg = "DESK"
+sprite = "happy.png"
+"#;
+    let report = build(
+        text,
+        &lesson_dir,
+        "synth-03-tuple-dict-intro-outro",
+        &virtual_public(),
+        &fake,
+    )
+    .expect("dịch được");
+    assert_eq!(report.mismatch, None);
+    let output: String = report.files.iter().map(|f| f.text.as_str()).collect();
+    assert!(output.contains("washi_paper"), "dialogue giữ overlay");
+    assert!(output.contains("impact_flash"), "conv giữ overlay");
+    assert!(output.contains("hook.webp"), "title_card giữ background");
+}
