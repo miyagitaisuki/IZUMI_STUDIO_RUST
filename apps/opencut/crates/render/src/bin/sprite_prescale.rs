@@ -19,7 +19,10 @@ const MASTER: &str = "apps/opencut/apps/intro/public/izumi-vn";
 const TIERS: [u32; 3] = [800, 440, 240];
 
 #[derive(Debug, Parser)]
-#[command(name = "sprite-prescale", about = "Pre-scale Izumi VN sprites with premultiplied Lanczos3")]
+#[command(
+    name = "sprite-prescale",
+    about = "Pre-scale Izumi VN sprites with premultiplied Lanczos3"
+)]
 struct Cli {
     /// Project root (defaults to IZUMI_ROOT env or cwd)
     #[arg(long)]
@@ -75,7 +78,10 @@ fn decontaminate_edges(img: &mut RgbaImage) {
                     if xx == x && yy == y {
                         continue;
                     }
-                    let d = ((xx as i32 - x as i32).abs().max((yy as i32 - y as i32).abs()) as u32).max(1);
+                    let d = ((xx as i32 - x as i32)
+                        .abs()
+                        .max((yy as i32 - y as i32).abs()) as u32)
+                        .max(1);
                     let &Rgba([nr, ng, nb, na]) = src.get_pixel(xx, yy);
                     if na >= 245 {
                         // inverse-distance weight: nearer opaque pixels count more.
@@ -135,25 +141,24 @@ fn unpremultiply(img: &RgbaImage) -> RgbaImage {
         for x in 0..w {
             let &Rgba([r, g, b, a]) = img.get_pixel(x, y);
             let a = a as u32;
-            if a == 0 {
-                out.put_pixel(x, y, Rgba([0, 0, 0, 0]));
-            } else {
+            if let Some(a) = std::num::NonZeroU32::new(a) {
                 out.put_pixel(
                     x,
                     y,
                     Rgba([
-                        ((r as u32 * 255) / a).clamp(0, 255) as u8,
-                        ((g as u32 * 255) / a).clamp(0, 255) as u8,
-                        ((b as u32 * 255) / a).clamp(0, 255) as u8,
-                        a as u8,
+                        ((r as u32 * 255) / a.get()).clamp(0, 255) as u8,
+                        ((g as u32 * 255) / a.get()).clamp(0, 255) as u8,
+                        ((b as u32 * 255) / a.get()).clamp(0, 255) as u8,
+                        a.get() as u8,
                     ]),
                 );
+            } else {
+                out.put_pixel(x, y, Rgba([0, 0, 0, 0]));
             }
         }
     }
     out
 }
-
 /// Scale one master PNG to target height preserving aspect ratio, using
 /// Premultiplied → Lanczos3 → Unpremultiplied pipeline.
 fn scale_png(src: &Path, target_height: u32) -> Result<RgbaImage, Box<dyn std::error::Error>> {
@@ -169,7 +174,12 @@ fn scale_png(src: &Path, target_height: u32) -> Result<RgbaImage, Box<dyn std::e
     Ok(final_img)
 }
 
-fn process_one(root: &Path, outfit_dir: &Path, name: &str, force: bool) -> Result<(u64, u32), String> {
+fn process_one(
+    root: &Path,
+    outfit_dir: &Path,
+    name: &str,
+    force: bool,
+) -> Result<(u64, u32), String> {
     let src = outfit_dir.join(name);
     let rel = src
         .strip_prefix(root)
@@ -204,14 +214,8 @@ fn process_one(root: &Path, outfit_dir: &Path, name: &str, force: bool) -> Resul
 
         let skip = !force
             && out.exists()
-            && src
-                .metadata()
-                .and_then(|m| m.modified())
-                .ok()
-                <= out
-                    .metadata()
-                    .and_then(|m| m.modified())
-                    .ok();
+            && src.metadata().and_then(|m| m.modified()).ok()
+                <= out.metadata().and_then(|m| m.modified()).ok();
         if skip {
             continue;
         }
