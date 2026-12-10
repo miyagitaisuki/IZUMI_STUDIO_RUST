@@ -2,6 +2,8 @@
 
 > **Chốt 2026-11-27:** mật độ hiệu ứng, video tả thực, khung thoại sáng, hoa anh đào, chữ đang đọc, người nghe,
 > furigana, dấu công cụ sinh, nhận diện logo, ngôn ngữ chữ trên màn hình.
+> **Chốt 2026-12-10 (1A + 2A):** giữ bảng màu xanh–trắng `C`; điểm ngữ pháp (`[[...]]`) chuyển sang xanh (`EC-01`),
+> đỏ là mực chấm bài (dấu "Đúng!", khoanh) và lỗi sai.
 >
 > Cách đọc: dòng **không có nhãn** là điều đang chạy trong code hoặc đã chốt. **[đề xuất]** là ý mới, chưa có hiệu lực.
 > Việc còn mở ở mục 6.
@@ -57,7 +59,7 @@ Màu mang nghĩa (`C.red`, `C.check`, `C.chalk`; xanh logo khai trong `scripts/b
 
 | Màu | Hex | Nghĩa, không dùng vào việc khác |
 |---|---|---|
-| Đỏ | `#dc2626` | Điểm ngữ pháp (`[[...]]`), lỗi sai, dấu ×, khoanh chữa bài |
+| Đỏ | `#dc2626` | Mực đỏ chấm bài kiểu Nhật: dấu "Đúng!", ○, khoanh chữa bài, chỉ dòng đang giảng; lỗi sai, dấu ×. **Không** dùng cho điểm ngữ pháp |
 | Xanh lá | nền `mint`, viền success-400; dấu ✓ `#1f8a4c` | Đáp án đúng |
 | Bảng đen | `#2b3a33` | Chỉ cho bảng phấn |
 | Xanh logo | `#2e92d6` | Chỉ cho logo IZUMI |
@@ -67,6 +69,30 @@ Quy tắc:
   `rose`.
 - Màu mới đi qua `C`; không viết hex rải rác trong component. Màu minh họa dùng một chỗ (ruy băng, hình vẽ SVG,
   thumbnail) được để tại chỗ.
+
+**Màu theo ngữ cảnh (`EC-01..EC-08`).** Đã tính lại tỉ lệ tương phản (WCAG 2.1). Màu đều là key của `C`
+(`indigoSoft`, `indigoText`, `redSoft`, `redText`, `redBorder`, `checkText`, `sunText`, `sunBorder`, `frostedCream`,
+`nightAccent`, `nightWarning`, `chalkHighlight`). Code hiện áp `EC-01` (component `Jp`); các mã còn lại áp khi làm mới
+hoặc sửa tới component. Component sẵn có dùng đỏ để chấm, khoanh, chỉ dòng đang giảng thì **giữ nguyên**.
+
+| Mã | Ngữ cảnh | Nền / pill | Chữ / icon | Viền / gạch chân | Tương phản | Ký hiệu CUD |
+|---|---|---|---|---|---|---|
+| EC-01 | Điểm ngữ pháp chính, `[[...]]` | `sky` | `navy` | gạch chân `navySoft` 3 px (5,49:1) | 8,49:1 | Gạch chân đậm |
+| EC-02 | Tách trợ từ, chia thể | `indigoSoft` | `indigoText` | `#c7d2fe` 1 px | 8,88:1 | Khung bo tròn |
+| EC-03 | Lỗi sai, cấm dùng | `redSoft` | `redText` | `redBorder` 1,5 px | 5,30:1 | Bắt buộc `×` |
+| EC-04 | Ô đáp án đúng | `mint` | `checkText` | success-400 1,5 px | 6,68:1 | Bắt buộc `○` (hoặc `✓`); dấu chấm "Đúng!" vẫn đỏ |
+| EC-05 | Bẫy đề JLPT, lưu ý | `sun` | `sunText` | `sunBorder` 1,5 px | 6,36:1 | Bắt buộc `▲` |
+| EC-06 | Chữ, furigana đè ảnh hoặc mây sáng | `frostedCream` | `ink` | `pink` 1,5 px | ≥ 14:1 | Thẻ mờ |
+| EC-07 | Cảnh tối, hồi tưởng, ban đêm | `ink` | `cream` / `nightAccent` / `nightWarning` | `#1e3a5f` 1 px | 17,06 / 8,33 / 9,41:1 | Hệ xanh đêm |
+| EC-08 | Bảng phấn | `chalk` | `cream` / `chalkHighlight` / `nightWarning` | — | 11,43 / 10,28 / 6,30:1 | Ngoại lệ phấn |
+
+**Chống lỗi "nền cam chữ đỏ"** (thân video `japanese_lesson_v1`; miễn trừ thumbnail mục 3.5,
+`personal_memory_pet`, `experimental`):
+1. Không dùng cam, vàng đậm, hoàng hôn hoặc đỏ làm nền cảnh hay khung bảng lớn.
+2. Không đặt chữ đỏ trên nền cam hoặc nền ấm (`#dc2626` trên `#f97316` chỉ 1,72:1).
+3. Pill màu nóng (`EC-03`, `EC-05`) chiếm ≤ 10% diện tích vùng an toàn (cả khung 9:16) và luôn kèm ký hiệu
+   (`×`, `○`, `▲`).
+4. Chữ có furigana đặt lên ảnh hoặc gradient đều đi qua `EC-06`.
 
 ### 2.2 Chữ
 
@@ -164,7 +190,9 @@ Lời đọc bằng tiếng Nhật; khung thoại có tiếng Việt ở trên. 
   (`dust_particles`).
 - **Không dùng hiệu ứng blend video/ảnh ánh sáng (bokeh, light leak, sunbeam, sparkle_dust)** trong video (đã gỡ khỏi hệ thống overlay).
 - **Ô sọc kẻ vở (`grid_notebook`)** chỉ dùng trong slide giới thiệu ngữ pháp (`grammar`, bảng phấn giới thiệu mẫu), không dùng ngẫu nhiên trong các cảnh ví dụ (`kaiwa`, `dialogue`).
-- **Highlight màu đỏ (`[[...]]`)** bắt buộc cho mẫu ngữ pháp đang dạy khi xuất hiện trong các đoạn hội thoại/giao tiếp ví dụ (`kaiwa`, `dialogue`).
+- **Highlight ngữ pháp (`[[...]]`)** bắt buộc dùng `EC-01` (`navy` trên `sky`, gạch chân `navySoft`) khi mẫu ngữ
+  pháp đang dạy xuất hiện trong `kaiwa`, `dialogue` và bảng cấu trúc. Điểm ngữ pháp không dùng đỏ: đỏ là mực chấm
+  bài và lỗi sai (mục 2.1).
 - **Tiêu đề hiển thị cho khán giả** không chứa ghi chú hậu trường/kịch bản (ví dụ: không ghi `"3 nhân vật"`, `"2 nhân vật"`).
 - Gate director cảnh báo (không chặn) khi vượt trần overlay hoặc phủ hạt sai chỗ.
 
@@ -189,7 +217,10 @@ Lời đọc bằng tiếng Nhật; khung thoại có tiếng Việt ở trên. 
 ### 3.6 Ảnh sinh
 
 - **[đề xuất]** Đuôi prompt chung cho `image_prompt`:
-  `clean flat anime illustration, pastel colors, warm daylight, no text, no logo, no watermark`.
+  `clean flat anime illustration, pastel colors, crisp bright daylight, cool cerulean blue and clean white palette,
+  airy anime background, no sunset, no orange, no warm amber tint, no text, no logo, no watermark`.
+- Preset ảnh bài giảng của IMEJI v2 (`ui_flat`, `concept_mini`, `char_*`) tự thêm negative prompt
+  `orange background, sunset, warm amber wash, red text on orange`.
 
 ### 3.7 Theo mùa
 

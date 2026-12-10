@@ -35,7 +35,7 @@ rpg_icon:
 ui_flat:
   prompt_prefix: "flat vector style UI illustration, minimal clean shapes,"
   prompt_suffix: "soft lighting, modern app icon aesthetic"
-  negative_prompt: "cluttered, noisy texture, photorealistic, text, watermark"
+  negative_prompt: "cluttered, noisy texture, photorealistic, text, watermark, orange background, sunset, warm amber wash, red text on orange"
   default_width: 256
   default_height: 256
   gen_width: 512
@@ -51,7 +51,7 @@ ui_flat:
 concept_mini:
   prompt_prefix: "clean stylized concept art thumbnail,"
   prompt_suffix: "balanced composition, clear focal point"
-  negative_prompt: "blurry, watermark, signature, text, deformed"
+  negative_prompt: "blurry, watermark, signature, text, deformed, orange background, sunset, warm amber wash, red text on orange"
   default_width: 256
   default_height: 256
   gen_width: 512
@@ -71,7 +71,7 @@ concept_mini:
 char_izumi:
   prompt_prefix: "izumi_char, 1girl, solo, brown hair, wavy hair, short hair, brown eyes,"
   prompt_suffix: "comic illustration, masterpiece, best quality"
-  negative_prompt: "lowres, bad anatomy, bad hands, worst quality, low quality, monochrome, text, watermark, multiple views"
+  negative_prompt: "lowres, bad anatomy, bad hands, worst quality, low quality, monochrome, text, watermark, multiple views, orange background, sunset, warm amber wash, red text on orange"
   model: "illustrious_xl"
   default_width: 1024
   default_height: 1024
@@ -91,7 +91,7 @@ char_nagi:
   # trang phục: `cardigan_outfit` (cardigan kem, thẻ đeo) hoặc `blazer_outfit` (blazer be, váy bút chì xanh đậm)
   prompt_prefix: "nagi_char, 1girl, solo, blonde hair, high ponytail, red bow, blue eyes,"
   prompt_suffix: "masterpiece, best quality"
-  negative_prompt: "lowres, bad anatomy, bad hands, worst quality, low quality, monochrome, text, watermark, multiple views, comic"
+  negative_prompt: "lowres, bad anatomy, bad hands, worst quality, low quality, monochrome, text, watermark, multiple views, comic, orange background, sunset, warm amber wash, red text on orange"
   model: "illustrious_xl"
   default_width: 1024
   default_height: 1024
@@ -111,7 +111,7 @@ char_hana:
   # trang phục: `uniform_outfit` (sơ mi kem, nơ hồng) hoặc `casual_outfit` (áo len be)
   prompt_prefix: "hana_char, 1girl, solo, long dark brown hair, brown eyes, pink flower hair ornament,"
   prompt_suffix: "masterpiece, best quality"
-  negative_prompt: "lowres, bad anatomy, bad hands, worst quality, low quality, monochrome, text, watermark, multiple views, comic"
+  negative_prompt: "lowres, bad anatomy, bad hands, worst quality, low quality, monochrome, text, watermark, multiple views, comic, orange background, sunset, warm amber wash, red text on orange"
   model: "illustrious_xl"
   default_width: 1024
   default_height: 1024

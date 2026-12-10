@@ -20,9 +20,22 @@ export const C = {
   ink: "#0f172a", // slate-900
   muted: "#526177", // slate-500
   // Màu mang nghĩa (DESIGN.md 2.1): không dùng vào việc khác.
-  red: "#dc2626", // điểm ngữ pháp, lỗi sai, khoanh chữa bài
+  red: "#dc2626", // mực chấm bài ("Đúng!", khoanh) và lỗi sai ×; không dùng cho điểm ngữ pháp
   check: "#1f8a4c", // dấu ✓ đúng
   chalk: "#2b3a33", // bảng phấn
+  // Màu ngữ nghĩa EC-02..EC-08 (DESIGN.md 2.1). EC-01 (điểm ngữ pháp) dùng sky + navy + navySoft.
+  indigoSoft: "#eef2ff", // EC-02: tách trợ từ, chia thể
+  indigoText: "#3730a3",
+  redSoft: "#fee2e2", // EC-03: lỗi sai, kèm ×
+  redText: "#b91c1c",
+  redBorder: "#fca5a5",
+  checkText: "#115e59", // EC-04: đáp án đúng, nền mint, kèm ○
+  sunText: "#92400e", // EC-05: bẫy đề, nền sun, kèm ▲
+  sunBorder: "#fcd34d",
+  frostedCream: "rgba(248, 250, 252, 0.90)", // EC-06: thẻ mờ dưới chữ đè ảnh
+  nightAccent: "#38bdf8", // EC-07: cảnh tối
+  nightWarning: "#fca5a5",
+  chalkHighlight: "#fef08a", // EC-08: bảng phấn
 };
 
 /** Tiêu đề dùng serif (IMEJI: Playfair Display; tiếng Nhật dùng Noto Serif JP). */
@@ -122,7 +135,7 @@ function renderRuby(text: string, keyPrefix: string, rtScale: number): ReactNode
 /** Furigana size in dialogue boxes: bigger than on boards, to stay readable on a phone. */
 export const DIALOGUE_RT = 0.42;
 
-/** Japanese text with furigana (`食{た}べる`) and optional red grammar highlights (`[[が欲{ほ}しい]]`). */
+/** Japanese text with furigana (`食{た}べる`) and optional grammar highlights (`[[が欲{ほ}しい]]`, style EC-01). */
 export const Jp: React.FC<{
   text: string;
   style?: CSSProperties;
@@ -130,21 +143,30 @@ export const Jp: React.FC<{
   auditRole?: string;
   /** Furigana size relative to the text; dialogue boxes use `DIALOGUE_RT`. */
   rtScale?: number;
-  /** Set true when rendered on a dark background (e.g. navy chat bubble) so red highlights stay high-contrast. */
+  /** Dark background (e.g. navy chat bubble). Highlights need nothing extra: the EC-01 pill carries its own contrast. */
   onDark?: boolean;
-}> = ({ text, style, auditId, auditRole, rtScale = 0.42, onDark = false }) => {
+}> = ({ text, style, auditId, auditRole, rtScale = 0.42 }) => {
   const hasFuri = RUBY.test(text);
   RUBY.lastIndex = 0;
   const nodes: ReactNode[] = [];
   let last = 0;
-  const hlStyle: CSSProperties = onDark
-    ? { color: "#dc2626", fontWeight: 800, background: "rgba(255, 255, 255, 0.94)", padding: "1px 8px", borderRadius: 10 }
-    : { color: "#dc2626", fontWeight: 800 };
+  // EC-01: navy on sky with a navySoft underline. Red is kept for mistakes only.
+  const hlStyle: CSSProperties = {
+    color: C.navy,
+    backgroundColor: C.sky,
+    borderBottom: `3px solid ${C.navySoft}`,
+    borderRadius: 6,
+    padding: "0 4px",
+    fontWeight: 800,
+    boxDecorationBreak: "clone",
+    WebkitBoxDecorationBreak: "clone",
+  };
   for (const m of text.matchAll(HIGHLIGHT)) {
     const at = m.index ?? 0;
     if (at > last) nodes.push(...renderRuby(text.slice(last, at), `p${at}`, rtScale));
     nodes.push(
-      <span key={`h${at}`} style={hlStyle}>
+      // With furigana the pill must be an inline-block: an inline background stops halfway up the <rt>.
+      <span key={`h${at}`} style={m[1].includes("{") ? { ...hlStyle, display: "inline-block" } : hlStyle}>
         {renderRuby(m[1], `h${at}`, rtScale)}
       </span>,
     );
