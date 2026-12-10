@@ -413,6 +413,8 @@ export type Segment = {
   cues: [number, number];
   /** When each of those cues starts, in seconds from the segment start. */
   beats?: number[];
+  /** When each of those cues ends, in seconds from the segment start. */
+  beatEnds?: number[];
   scene: LessonScene;
   /** `ink` of the scene, laid out in pixels of the 1920×1080 frame (line_cut). Filled by buildProps. */
   inks?: InkLayout[];

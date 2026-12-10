@@ -3,7 +3,7 @@ import { AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame, 
 
 import { DomAuditProbe } from "./DomAudit";
 import { InkBlackboard, type InkLayerProps } from "./InkBlackboard";
-import { practiceTiming } from "./practice";
+import { shortPracticeTiming } from "./practice";
 import { Backdrop, C, EASE_OUT, FONT, Jp, Pop, SHADOW, TONES } from "./theme";
 import { SHORT_BOARD_RECT, SHORTS } from "./shorts";
 import type { Tone } from "./types";
@@ -38,6 +38,8 @@ export type ShortProps = {
     think: number;
     at: number;
     length: number;
+    /** When the question has been read, in seconds from `at`. */
+    questionEndSec?: number;
   };
   /** Visual novel cards after the grammar part: each covers [start, end) on the clip's timeline. */
   vn?: ShortVn[];
@@ -220,7 +222,7 @@ const VnCard: React.FC<{ scene: ShortVn; sec: number }> = ({ scene, sec }) => {
 
 /** The practice question, full screen: choices pop in, a countdown runs, then the right one turns green. */
 const PracticeCard: React.FC<{ practice: NonNullable<ShortProps["practice"]>; t: number }> = ({ practice, t }) => {
-  const { countFrom, reveal } = practiceTiming(practice.length, practice.think, practice.options.length);
+  const { countFrom, reveal } = shortPracticeTiming(practice);
   const shown = t >= reveal;
   const remaining = Math.max(0, Math.ceil(reveal - t));
   // Pop times are on the clip's own timeline; t is measured from the start of this card.

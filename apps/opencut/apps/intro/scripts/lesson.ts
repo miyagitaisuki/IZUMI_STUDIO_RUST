@@ -69,7 +69,7 @@ import { basename, dirname, join, resolve } from "node:path";
 
 import { align, karaoke, type Heard } from "../src/lesson/karaoke.ts";
 import { planScenes } from "../src/lesson/plan.ts";
-import { practiceTiming } from "../src/lesson/practice.ts";
+import { practiceTiming, questionEndOf } from "../src/lesson/practice.ts";
 import {
   DEFAULT_MAX_PREVIEW_FRAMES,
   DEFAULT_PREVIEW_JPEG_QUALITY,
@@ -427,6 +427,7 @@ export function shortProps(visualsPath: string, projectPath: string, grammarCue:
           think: Math.min(pr.think ?? 5, 8),
           at: grammarOffset + cues[pr.cue].start - from,
           length: to - cues[pr.cue].start,
+          questionEndSec: cues[pr.cue].end - cues[pr.cue].start,
         }
       : undefined,
   };
@@ -536,7 +537,7 @@ function writeInkEventsIfAny(visualsPath: string, projectPath: string, videoPath
 
 type TimelineSfxEvent = { startSec: number; kind: "pop" | "click" | "whoosh" | "ting" };
 
-function collectSfxEvents(visualsPath: string, projectPath: string, grammarCue?: number): TimelineSfxEvent[] {
+export function collectSfxEvents(visualsPath: string, projectPath: string, grammarCue?: number): TimelineSfxEvent[] {
   if (grammarCue !== undefined && Number.isInteger(grammarCue)) return [];
   const props = buildProps(visualsPath, projectPath);
   const raw: TimelineSfxEvent[] = [];
@@ -552,7 +553,7 @@ function collectSfxEvents(visualsPath: string, projectPath: string, grammarCue?:
     const sc = seg.scene;
     if (sc.template === "practice") {
       // "ting" when the answer lights up
-      const { reveal } = practiceTiming(seg.end - seg.start, sc.think ?? 5, sc.options.length, sc.delay ?? 0);
+      const { reveal } = practiceTiming(seg.end - seg.start, sc.think ?? 5, sc.options.length, sc.delay ?? 0, questionEndOf(seg.beatEnds));
       raw.push({ startSec: Math.round((seg.start + reveal) * 1000) / 1000, kind: "ting" });
     }
     if (sc.template === "vn" && sc.board && seg.beats) {
@@ -569,6 +570,7 @@ function collectSfxEvents(visualsPath: string, projectPath: string, grammarCue?:
     // Merge Auto-Enrichment SFX cues authored on the scene
     if ("sfx" in sc && Array.isArray(sc.sfx)) {
       for (const ev of sc.sfx) {
+        if (sc.template === "practice" && ev.at_reveal) continue;
         if (ev.kind === "pop" || ev.kind === "click" || ev.kind === "whoosh" || ev.kind === "ting") {
           const startSec = Math.round((seg.start + (ev.at_s ?? 0)) * 1000) / 1000;
           raw.push({ startSec, kind: ev.kind });

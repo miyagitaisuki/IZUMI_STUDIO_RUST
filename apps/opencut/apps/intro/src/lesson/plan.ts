@@ -63,6 +63,7 @@ export function planScenes(cues: Cue[], scenes: AuthoredScene[], bodyStart: numb
       end: 0,
       cues: [c, end],
       beats: cues.slice(c, end + 1).map((q) => q.start),
+      beatEnds: cues.slice(c, end + 1).map((q) => q.end),
       scene: who !== undefined ? sorted[who] : defaultScene(cues[c]),
     });
     c = end + 1;
@@ -72,6 +73,7 @@ export function planScenes(cues: Cue[], scenes: AuthoredScene[], bodyStart: numb
   for (const s of segments) {
     const first = s.beats?.[0] ?? 0;
     s.beats = s.beats?.map((b) => round(Math.max(0, b - first)));
+    s.beatEnds = s.beatEnds?.map((b) => round(Math.max(0, b - first)));
     s.start = round(Math.max(0, s.start));
   }
   segments.forEach((s, i) => {

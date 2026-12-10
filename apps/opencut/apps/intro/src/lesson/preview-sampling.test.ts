@@ -53,8 +53,8 @@ describe("preview-sampling (Phase 3.5)", () => {
     expect(shortSeg[0].timestampSec).toBe(0.5);
   });
 
-  test("practice scene with beats[1] picks questionEndSec + 0.5s and answer reveal + 0.5s", () => {
-    const seg = makeSegment(10, 28, "practice", { beats: [0, 4.0, 12.0] });
+  test("practice scene with beatEnds[0] picks questionEndSec + 0.5s and answer reveal + 0.5s", () => {
+    const seg = makeSegment(10, 28, "practice", { beats: [0, 9.0], beatEnds: [4.0, 12.0] });
     const picks = computeSettledSamplesForSegment(seg, 2);
     expect(picks).toHaveLength(2);
     expect(picks[0].role).toBe("practice_question");
@@ -95,7 +95,7 @@ describe("preview-sampling (Phase 3.5)", () => {
     const long: Segment[] = Array.from({ length: 30 }, (_, i) => {
       if (i === 0) return makeSegment(0, 5, "title");
       if (i === 5) return makeSegment(25, 35, "custom_scene");
-      if (i === 15) return makeSegment(75, 93, "practice", { beats: [0, 4.0] });
+      if (i === 15) return makeSegment(75, 93, "practice", { beats: [0, 9.0], beatEnds: [4.0, 12.0] });
       return makeSegment(i * 5, (i + 1) * 5, "vn");
     });
     const picked = selectAdaptivePreviewSamples(long, { maxFrames: 10 });

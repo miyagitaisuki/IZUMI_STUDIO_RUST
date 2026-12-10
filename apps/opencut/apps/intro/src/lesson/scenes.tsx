@@ -14,7 +14,7 @@ import { LineBadgeOverlay, NextStopHudOverlay } from "../styles/subway_map_3d/ef
 import { fitText, fitTextOnNLines } from "./layout-utils";
 import { SHORTS } from "./shorts";
 import { C, FIRST, FONT, Jp, Pop, SAFE, SHADOW, SHORTS_SAFE, STAGGER, SceneFrame, TONES, useReveal, DIALOGUE_RT } from "./theme";
-import { practiceTiming } from "./practice";
+import { practiceTiming, questionEndOf } from "./practice";
 import type { DocumentSpec, EmailFieldKey, EmailScene, EmailWindowSpec, ExamplesScene, OverlaySpec, PracticeScene, ChartScene, CompareScene, DialogueScene, GrammarScene, ImageScene, KeywordScene, LessonScene, SceneLayoutMeta, TitleScene, Tone, VnScene } from "./types";
 
 type P<T> = { scene: T; duration: number };
@@ -208,10 +208,11 @@ const BoardStage: React.FC<{ scene: LessonScene; hideBoard?: boolean; beats?: nu
   );
 };
 
-const Body: React.FC<{ scene: LessonScene; duration: number; beats?: number[]; length?: number; hideBoard?: boolean; cueOffset?: number }> = ({
+const Body: React.FC<{ scene: LessonScene; duration: number; beats?: number[]; beatEnds?: number[]; length?: number; hideBoard?: boolean; cueOffset?: number }> = ({
   scene,
   duration,
   beats,
+  beatEnds,
   length,
   hideBoard,
   cueOffset,
@@ -235,10 +236,10 @@ const Body: React.FC<{ scene: LessonScene; duration: number; beats?: number[]; l
       return <Examples scene={scene} duration={duration} beats={beats} />;
     case "practice": {
       const realDuration = length ?? duration;
-      const questionEndSec = Array.isArray(beats) && beats.length >= 2 && beats[1] > 0 ? beats[1] : undefined;
+      const questionEndSec = questionEndOf(beatEnds);
       return (
         <>
-          <Practice scene={scene} duration={realDuration} beats={beats} />
+          <Practice scene={scene} duration={realDuration} beatEnds={beatEnds} />
           <Accent kind="check" at={practiceTiming(realDuration, scene.think ?? 5, scene.options.length, scene.delay ?? 0, questionEndSec).reveal} duration={2.2} pos={{ right: 420, top: 140 }} />
         </>
       );
@@ -299,10 +300,11 @@ export const SceneView: React.FC<{
   scene: LessonScene;
   duration: number;
   beats?: number[];
+  beatEnds?: number[];
   length?: number;
   hideBoard?: boolean;
   cueOffset?: number;
-}> = ({ scene, duration, beats, length, hideBoard, cueOffset }) => {
+}> = ({ scene, duration, beats, beatEnds, length, hideBoard, cueOffset }) => {
   const { width, height } = useVideoConfig();
   const isShort = width < height;
   const overlay = "overlay" in scene ? scene.overlay : undefined;
@@ -314,7 +316,7 @@ export const SceneView: React.FC<{
           <SceneOverlay overlay={overlay} isShort={isShort} />
         </div>
       ) : null}
-      <Body scene={scene} duration={duration} beats={beats} length={length} hideBoard={hideBoard} cueOffset={cueOffset} />
+      <Body scene={scene} duration={duration} beats={beats} beatEnds={beatEnds} length={length} hideBoard={hideBoard} cueOffset={cueOffset} />
       {overlay && !isBackgroundOverlay(overlay) ? (
         <SceneOverlay overlay={overlay} isShort={isShort} />
       ) : null}
