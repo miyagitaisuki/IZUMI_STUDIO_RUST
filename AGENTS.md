@@ -66,6 +66,14 @@ Mọi agent làm việc trong repo này theo **cùng một bộ luật**, dù ch
 16. **Viết, sửa hoặc review mã Rust: luôn dùng skill `rust-skills`** (Claude Code: gọi skill trước lần sửa/review
     `.rs` hoặc `Cargo.toml` đầu tiên của việc). Agent không có skill này theo quy tắc Rust R1–R13 trong `AGENTS.md`.
     Repo này là dự án Rust: quy tắc áp dụng cho mọi crate trong `crates/` và `apps/izumi-ui`.
+17. **Màu đồ hoạ video (SSOT, chốt 1A + 2A):** nguồn duy nhất là object `C` trong
+    `apps/opencut/apps/intro/src/lesson/theme.tsx` và `apps/opencut/DESIGN.md` (mục 2.1, 3.3, 3.6); không tạo bảng
+    token HEX thứ hai.
+    * Không viết hex ngoài bảng và không dùng nền cam, ấm toàn khung (gây lỗi "nền cam chữ đỏ").
+    * Điểm ngữ pháp (`[[...]]`, `EC-01`) dùng xanh: ô `navy` đặc chữ trắng (trên nền navy đảo thành ô `sky`). Điểm ngữ pháp không dùng đỏ.
+    * Đỏ là mực chấm bài kiểu Nhật (dấu "Đúng!", ○, khoanh, chỉ dòng đang giảng) và lỗi sai (`×`): không đổi
+      các dấu đỏ sẵn có sang xanh.
+    * Pill màu nóng (`EC-03`, `EC-05`) chiếm ≤ 10% vùng an toàn, luôn kèm ký hiệu (`×`, `○`/`✓`, `▲`).
 
 <!-- END:CLAUDE-RULES -->
 

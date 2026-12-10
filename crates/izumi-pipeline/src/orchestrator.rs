@@ -435,6 +435,11 @@ async fn run_plan_inner(
                     }
                 }
                 total_ms = total_ms.saturating_add(ok_res.duration_ms);
+                tracing::warn!(
+                    step = %step.label,
+                    secs = step_started.elapsed().as_secs(),
+                    "[time] bước xong"
+                );
                 results.push(ok_res);
             }
             Err(err) => {

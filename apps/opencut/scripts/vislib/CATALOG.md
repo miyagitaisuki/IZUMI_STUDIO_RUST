@@ -105,7 +105,7 @@ L.save(scenes, check=True, strict=True)  # Tự chạy Content Guardrail trướ
 | :--- | :--- | :--- | :--- |
 | `cards(title, items)` | `board.style="cards"` | `items=[(jp, vi, icon, at_cue), ...]` | Tối đa **6 thẻ**/khung; JP `<= 23`, VI `<= 30`, cao `<= 750px`. |
 | `doc(kind, lines, marks, stamps=None, decision=None)` | `board.document` | `lines=[(id_or_None, text[, opts])]`, `marks=[(id, label, at_cue)]` | Tối đa ~16 dòng (`boxes + lines*36 <= 690`), dòng `<= 30`, label tiếng Việt `<= 28`. |
-| `chalkboard(title, formula, meaning=None, note=None)` | `board.style="chalkboard"` | Công thức ngữ pháp | Dùng `[[...]]` để highlight đỏ. |
+| `chalkboard(title, formula, meaning=None, note=None)` | `board.style="chalkboard"` | Công thức ngữ pháp | Dùng `[[...]]` để highlight xanh. |
 | `kaiwa(title, turns)` | `board.kaiwa` | `turns=[(who, text, vi[, at_cue]), ...]` | Tối đa 8 lượt. |
 | `drills(title, items, mode="attach")` | `board.drills` | `items=[(prompt, answer[, at_cue]), ...]`, `mode="attach"\|"quiz"` | Luyện từ động / đặt câu nhanh. |
 | `compare(title, left_title, left_items, right_title, right_items, ...)` | `template="compare"` | Mỗi bên list string | Tối đa **3 mục**/cột, tiêu đề cột tiếng Việt; mục tiếng Nhật `<= 7` từ / `<= 36` ký tự, tiếng Việt `<= 48`. |

@@ -60,6 +60,6 @@ Thời lượng dự kiến: __ phút
 ```
 
 Quy ước telop:
-- Mẫu ngữ pháp: tô màu cố định cho toàn kênh (dùng `[[...]]` highlight đỏ).
+- Mẫu ngữ pháp: tô màu cố định cho toàn kênh (dùng `[[...]]` highlight xanh).
 - Furigana đặt trên kanji (ruby) trong phụ đề và telop.
 - Tách riêng 2 cột **lời thoại** và **telop** để mỗi cột thành một track khi dựng (voice và text).

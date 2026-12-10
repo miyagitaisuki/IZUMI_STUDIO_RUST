@@ -11,7 +11,7 @@ use tower::ServiceExt;
 
 use izumi_hub::build_router;
 use izumi_hub::gpu::{VramInfo, VramProbe};
-use izumi_hub::state::{Clock, HubState};
+use izumi_hub::state::{Clock, HubState, PidProbe};
 
 struct MockClock {
     now: Mutex<DateTime<Utc>>,
@@ -386,4 +386,56 @@ async fn force_release_during_acquiring_preempts_stale_commit() {
     let (st_status, status) = send_json(&app, "GET", "/status", None).await;
     assert_eq!(st_status, StatusCode::OK);
     assert_eq!(status["gpu_lease"]["holder"], "Aoi");
+}
+
+const EXITED_PID: u32 = 4242;
+
+struct MockPidProbe;
+
+impl PidProbe for MockPidProbe {
+    fn is_running(&self, pid: u32) -> bool {
+        pid != EXITED_PID
+    }
+}
+
+fn app_with_mock_pids() -> axum::Router {
+    let state = HubState::new(
+        Arc::new(MockClock::new(Utc::now())),
+        Arc::new(MockVramProbe {
+            info: mock_vram(12000),
+        }),
+    )
+    .with_pid_probe(Arc::new(MockPidProbe));
+    build_router(Arc::new(state))
+}
+
+async fn acquire(app: &axum::Router, body: Value) -> StatusCode {
+    send_json(app, "POST", "/gpu/acquire", Some(body)).await.0
+}
+
+#[tokio::test]
+async fn lease_of_an_exited_process_is_freed() {
+    let app = app_with_mock_pids();
+    let dead = json!({ "holder": "cancelled build", "ttl_sec": 3600, "pid": EXITED_PID });
+
+    assert_eq!(acquire(&app, dead.clone()).await, StatusCode::OK);
+    let (_, status) = send_json(&app, "GET", "/status", None).await;
+    assert_eq!(status["gpu_lease"], Value::Null);
+
+    assert_eq!(acquire(&app, dead).await, StatusCode::OK);
+    let next = json!({ "holder": "next build", "pid": 1 });
+    assert_eq!(acquire(&app, next).await, StatusCode::OK);
+}
+
+#[tokio::test]
+async fn lease_of_a_running_process_or_without_a_pid_stays() {
+    for first in [
+        json!({ "holder": "build", "pid": 1 }),
+        json!({ "holder": "hub lease command" }),
+    ] {
+        let app = app_with_mock_pids();
+        assert_eq!(acquire(&app, first).await, StatusCode::OK);
+        let other = json!({ "holder": "other" });
+        assert_eq!(acquire(&app, other).await, StatusCode::CONFLICT);
+    }
 }

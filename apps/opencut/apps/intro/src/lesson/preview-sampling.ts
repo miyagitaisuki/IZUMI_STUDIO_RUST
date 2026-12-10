@@ -1,4 +1,4 @@
-import { practiceTiming } from "./practice.ts";
+import { practiceTiming, questionEndOf } from "./practice.ts";
 import type { Segment } from "./types.ts";
 
 /** Default upper bound on preview frames for long lessons (~2.4 MB at 1280x720 JPEG q80). */
@@ -56,7 +56,7 @@ export function clampSettledTimestamp(sec: number, start: number, end: number): 
  *
  * Rules (Phase 3.5 Adaptive & Settled-Frame Critic Sampling):
  * - Short scenes (`< 1.5s`): single frame at `50%`.
- * - `practice` with `beats[1]` (`questionEndSec`): 2 frames at `questionEndSec + 0.5s`
+ * - `practice` with `beatEnds[0]` (`questionEndSec`): 2 frames at `questionEndSec + 0.5s`
  *   and `reveal + 0.5s` (falls back to `60%` when `questionEndSec` is absent).
  * - `custom` with `duration >= 6s`: 2 frames at `30%` and `75%`.
  * - Default: single frame at `60%`, clamped to `[start + 0.3, end - 0.2]`.
@@ -88,11 +88,7 @@ export function computeSettledSamplesForSegment(
   }
 
   if (segment.scene.template === "practice") {
-    const beats = segment.beats;
-    const questionEndSec =
-      Array.isArray(beats) && beats.length >= 2 && Number.isFinite(beats[1]) && beats[1] > 0
-        ? beats[1]
-        : undefined;
+    const questionEndSec = questionEndOf(segment.beatEnds);
     if (questionEndSec !== undefined) {
       const qSec = clampSettledTimestamp(start + questionEndSec + 0.5, start, end);
       const { reveal } = practiceTiming(

@@ -73,6 +73,7 @@ export const Lesson: React.FC<LessonProps> = ({ segments, captions, aspect, audi
                     scene={s.scene}
                     duration={1e6}
                     beats={s.beats}
+                    beatEnds={s.beatEnds}
                     length={(endFrame[i] - startFrame[i]) / fps}
                     hideBoard={hasInk}
                     cueOffset={s.cues[0]}

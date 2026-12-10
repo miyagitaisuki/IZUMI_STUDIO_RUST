@@ -55,6 +55,95 @@ def ruby_reading(m: "re.Match[str]") -> str:
     return m[2] or m[4] or m[5]
 
 
+# Số đứng ngay trước chú âm: "3問{さんもん}" ghi cả cách đọc của số, "1番{ばん}" chỉ ghi hậu tố.
+_NUMBER_BEFORE = re.compile(r"(第?)([0-9０-９]+(?:[.,．，][0-9０-９]+)*)$")
+_DIGIT_READINGS = {
+    1: ("いち", "いっ", "ひと"),
+    2: ("に", "ふた", "ふつ"),
+    3: ("さん", "み", "みっ"),
+    4: ("よん", "よ", "よっ", "し"),
+    5: ("ご", "いつ"),
+    6: ("ろく", "ろっ", "むっ", "むい"),
+    7: ("なな", "しち", "なの"),
+    8: ("はち", "はっ", "よう", "やっ"),
+    9: ("きゅう", "く", "ここの"),
+}
+_TEN_READINGS = ("じゅう", "じゅっ", "じっ")
+# Cách đọc của từng trợ số từ (theo chữ Hán đầu tiên). Chỉ bỏ số khi cách đọc là "số + trợ số từ",
+# để "2人{にん}" hay "4試合{しあい}" không bị mất số.
+_COUNTERS = {
+    "問": ("もん",), "人": ("り", "にん"), "枚": ("まい",), "時": ("じ",), "課": ("か",), "番": ("ばん",),
+    "日": ("か", "にち"), "文": ("ぶん",), "個": ("こ",), "分": ("ふん", "ぷん"), "年": ("ねん",),
+    "月": ("がつ", "げつ"), "回": ("かい",), "本": ("ほん", "ぼん", "ぽん"), "歳": ("さい",), "才": ("さい",),
+    "円": ("えん",), "冊": ("さつ",), "台": ("だい",), "杯": ("はい", "ばい", "ぱい"),
+    "匹": ("ひき", "びき", "ぴき"), "階": ("かい", "がい"), "秒": ("びょう",), "週": ("しゅう",),
+    "章": ("しょう",), "点": ("てん",), "名": ("めい",), "度": ("ど",), "件": ("けん",),
+}
+_WHOLE = {(1, "日"): "ついたち", (10, "日"): "とおか", (20, "日"): "はつか", (20, "歳"): "はたち", (20, "才"): "はたち"}
+
+
+def _number_readings(n: int) -> tuple[str, ...]:
+    """Các cách viết kana của số 1..99 (kể cả biến âm trước trợ số từ)."""
+    tens, ones = divmod(n, 10)
+    if tens == 0:
+        return _DIGIT_READINGS.get(ones, ())
+    if tens > 9:
+        return ()
+    heads = [""] if tens == 1 else [r for r in _DIGIT_READINGS[tens] if r in ("に", "さん", "よん", "ご", "ろく", "なな", "はち", "きゅう")]
+    if ones == 0:
+        return tuple(h + t for h in heads for t in _TEN_READINGS)
+    return tuple(h + "じゅう" + o for h in heads for o in _DIGIT_READINGS[ones])
+
+
+def _spoken_number(number: str, base: str, reading: str) -> bool:
+    """Cách đọc đã bắt đầu bằng chính con số đó hay chưa."""
+    if not number.isdecimal():
+        return False
+    n = int(number)
+    if reading.startswith(_WHOLE.get((n, base[0]), "\0")):
+        return True
+    counters = _COUNTERS.get(base[0], ())
+    return any(reading.startswith(num + c) for num in _number_readings(n) for c in counters)
+
+
+# "第1{だいいち}会議室": chú âm gắn thẳng sau chữ số, không có chữ Hán làm gốc.
+_NUMBER_RUBY = re.compile(r"(第?)([0-9０-９]+)\{([぀-ヿー]+)\}")
+
+
+def _number_ruby(m: "re.Match[str]", keep: str) -> str:
+    """`keep="reading"` cho chuỗi đọc, `"number"` cho chuỗi hiển thị; chú âm không khớp số thì để nguyên."""
+    ordinal, number, reading = m[1], m[2], m[3]
+    if not number.isdecimal():
+        return m[0]
+    spoken = _number_readings(int(number))
+    if ordinal and reading.startswith("だい") and reading[2:] in spoken:
+        return reading if keep == "reading" else ordinal + number
+    if reading in spoken:
+        return ordinal + reading if keep == "reading" else ordinal + number
+    return m[0]
+
+
+def ruby_to_kana(text: str) -> str:
+    """Thay mỗi chú âm bằng kana; bỏ chữ số (và 第) mà phần kana đã đọc, để engine không đọc hai lần."""
+    text = _NUMBER_RUBY.sub(lambda m: _number_ruby(m, "reading"), text)
+    out: list[str] = []
+    last = 0
+    for m in RUBY_RE.finditer(text):
+        before = text[last:m.start()]
+        reading = ruby_reading(m)
+        if num := _NUMBER_BEFORE.search(before):
+            ordinal, number = num[1], num[2]
+            if ordinal and reading.startswith("だい") and _spoken_number(number, ruby_base(m), reading[2:]):
+                before = before[: num.start()]
+            elif _spoken_number(number, ruby_base(m), reading):
+                before = before[: num.start(2)]
+        out.append(before)
+        out.append(reading)
+        last = m.end()
+    out.append(text[last:])
+    return "".join(out)
+
+
 def normalize_ruby(text: str) -> str:
     """Quy đổi cú pháp {漢字|かな} (QBank) về chuẩn 漢字{かな} của textts."""
     return re.sub(r"\{([一-鿿々]+)\|([぀-ヿー]+)\}", r"\1{\2}", text)
@@ -62,12 +151,12 @@ def normalize_ruby(text: str) -> str:
 
 def to_tts_text(display: str) -> str:
     """Chuỗi gửi engine: thay mỗi chú âm bằng phần kana."""
-    return RUBY_RE.sub(ruby_reading, display)
+    return ruby_to_kana(display)
 
 
 def to_plain(display: str) -> str:
     """Bản không furigana (cho phụ đề): bỏ phần chú âm, giữ chữ Hán."""
-    return RUBY_RE.sub(ruby_base, display)
+    return RUBY_RE.sub(ruby_base, _NUMBER_RUBY.sub(lambda m: _number_ruby(m, "number"), display))
 
 
 class ScriptError(ValueError):

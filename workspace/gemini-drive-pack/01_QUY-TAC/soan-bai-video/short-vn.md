@@ -14,7 +14,7 @@
   - `position`: `"start"` (mở đầu, giây 0) hoặc `"end"` (sau phần ngữ pháp). Không ghi thì mặc định là `"end"`.
   - `cue`, `until_cue`: đoạn cue của project, cũng là đoạn giọng cắt ra.
   - `background` (ví dụ `backgrounds/School/school-yard.webp`, `backgrounds/Beach/<tên_ảnh>.webp`), `sprite` (ví dụ `izumi-vn/izumi_school/O01_E01_G01.png`, `izumi-vn/Izumi_beach/O01_E01_G01.png`).
-  - `lines`: mỗi dòng có `cue` (cue của dòng đó trong project), `who` (`いずみ先生{せんせい}`, `ふみ`, `はな`), `text` (có `{furigana}` và `[[đỏ]]`), `vi`.
+  - `lines`: mỗi dòng có `cue` (cue của dòng đó trong project), `who` (`いずみ先生{せんせい}`, `ふみ`, `はな`), `text` (có `{furigana}` và `[[ngữ pháp]]`), `vi`.
   - Avatar Fumi/Hana tự gắn theo tên dòng.
 
 ## Lệnh

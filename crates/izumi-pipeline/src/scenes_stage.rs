@@ -47,6 +47,8 @@ pub struct ScenesStageConfig {
     pub textts_url: String,
     pub aivis_url: String,
     pub timeout_ms: u64,
+    /// Giai đoạn preview: hình nền bài giảng render 1280x720, encode nhanh.
+    pub preview: bool,
 }
 
 impl ScenesStageConfig {
@@ -69,6 +71,7 @@ impl ScenesStageConfig {
             textts_url: env_url("TEXTTS_URL", "http://127.0.0.1:8000"),
             aivis_url: env_url("AIVIS_URL", "http://127.0.0.1:10101"),
             timeout_ms: DEFAULT_STAGE_TIMEOUT_MS,
+            preview: false,
         }
     }
 }
@@ -351,9 +354,11 @@ async fn apply_visuals_native(
     qc_opts.whisper_sidecar = Some(cfg.repo_dir.join("scripts").join("whisper_sidecar.py"));
     qc_opts.timeout_ms = cfg.timeout_ms.min(600_000);
 
+    let started = std::time::Instant::now();
     let words = run_whisper_sidecar(&audio_path, &qc_opts)
         .await
         .map_err(|e| ScenesStageError::Whisper(e.to_string()))?;
+    tracing::warn!(secs = started.elapsed().as_secs(), "[time] whisper");
     let words_path = cfg.lesson_dir.join(format!("{}.words.json", cfg.name));
     let words_val = serde_json::to_value(&words).map_err(|e| ScenesStageError::Json {
         context: "words.json".to_string(),
@@ -371,14 +376,23 @@ async fn apply_visuals_native(
 
     let abs_visuals = resolve_abs(visuals_path);
     let abs_project = resolve_abs(project_path);
-    let args = vec![
+    let mut args = vec![
         "scripts/lesson.ts".to_string(),
         "build".to_string(),
         abs_visuals.display().to_string(),
         abs_project.display().to_string(),
         "--captions".to_string(),
     ];
-    run_cmd_checked(&cfg.node_bin, &args, Some(&intro_app), cfg.timeout_ms).await
+    if cfg.preview {
+        args.push("--preview-quality".to_string());
+    }
+    let started = std::time::Instant::now();
+    run_cmd_checked(&cfg.node_bin, &args, Some(&intro_app), cfg.timeout_ms).await?;
+    tracing::warn!(
+        secs = started.elapsed().as_secs(),
+        "[time] render bài giảng"
+    );
+    Ok(())
 }
 
 fn parse_chapters_from_state(state: &Value) -> Vec<(String, usize)> {

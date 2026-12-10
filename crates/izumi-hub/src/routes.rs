@@ -31,6 +31,9 @@ pub struct AcquireRequest {
     pub ttl_sec: u64,
     #[serde(default)]
     pub min_vram_mb: u64,
+    /// Process that will use the GPU: its lease is freed once it exits.
+    #[serde(default)]
+    pub pid: Option<u32>,
 }
 
 fn default_ttl_sec() -> u64 {
@@ -65,6 +68,7 @@ pub async fn health(State(state): State<Arc<HubState>>) -> Json<HealthResponse> 
 }
 
 pub async fn status(State(state): State<Arc<HubState>>) -> Json<StatusResponse> {
+    state.release_if_holder_exited().await;
     let gpu_lease = state.current_lease_view();
     let vram = state.vram_probe.probe().await;
 
@@ -88,6 +92,7 @@ pub async fn gpu_acquire(
         return Err(HubError::InvalidTtl);
     }
 
+    state.release_if_holder_exited().await;
     let acquire_guard = state.begin_acquire(holder)?;
 
     if req.min_vram_mb > 0 {
@@ -108,7 +113,7 @@ pub async fn gpu_acquire(
         }
     }
 
-    let view = acquire_guard.commit(req.ttl_sec)?;
+    let view = acquire_guard.commit(req.ttl_sec, req.pid)?;
     Ok(Json(view))
 }
 

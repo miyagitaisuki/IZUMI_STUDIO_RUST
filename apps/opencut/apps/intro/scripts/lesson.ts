@@ -62,14 +62,14 @@ function prepareInkLayers(own: Ink | Ink[] | undefined, width: number, height: n
 }
 import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { cpus, freemem, totalmem } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 
 import { align, karaoke, type Heard } from "../src/lesson/karaoke.ts";
 import { planScenes } from "../src/lesson/plan.ts";
-import { practiceTiming } from "../src/lesson/practice.ts";
+import { practiceTiming, questionEndOf } from "../src/lesson/practice.ts";
 import {
   DEFAULT_MAX_PREVIEW_FRAMES,
   DEFAULT_PREVIEW_JPEG_QUALITY,
@@ -80,6 +80,7 @@ import { buildPrompt } from "../src/lesson/prompt.ts";
 import { parseScript } from "../src/lesson/script.ts";
 import { validate } from "../src/lesson/validate.ts";
 import { runScenePool, sceneLimit } from "../src/lesson/scene-pool.ts";
+import { encoderOptions, PREVIEW_SCALE, sceneProgress } from "../src/lesson/render-options.ts";
 import { bodyRange, roundMs, totalFramesOf } from "../src/lesson/timeline.ts";
 export { bodyRange };
 import type { Cue, LessonProps, VisualsFile } from "../src/lesson/types.ts";
@@ -115,6 +116,32 @@ function parseSceneOverride(): number | undefined {
   sceneLimit({ override: value, totalBytes: 0, freeBytes: 0 }); // ném lỗi sớm nếu không hợp lệ
   return value;
 }
+
+let nvencProbe: boolean | undefined;
+/** Mã hoá thử một khung bằng h264_nvenc; `OPENCUT_NVENC=0` để tắt. */
+function nvencAvailable(): boolean {
+  if (process.env.OPENCUT_NVENC === "0") return false;
+  nvencProbe ??=
+    spawnSync(process.env.OPENCUT_FFMPEG || "ffmpeg", ["-loglevel", "error", "-f", "lavfi", "-i", "color=s=256x256", "-frames:v", "1", "-c:v", "h264_nvenc", "-f", "null", "-"], { stdio: "ignore", timeout: 30_000 }).status === 0;
+  return nvencProbe;
+}
+
+/** `renderMedia` bằng NVENC khi có; NVENC lỗi thì render lại bằng x264. */
+async function renderEncoded(options: Parameters<typeof renderMedia>[0], preview = false): Promise<void> {
+  const nvenc = nvencAvailable();
+  process.stderr.write(`encoder: ${nvenc ? "h264_nvenc" : "libx264"}\n`);
+  try {
+    await renderMedia({ ...options, ...encoderOptions({ nvenc, preview }) });
+  } catch (error) {
+    if (!nvenc) throw error;
+    console.warn(`lesson: NVENC lỗi, render lại bằng libx264: ${error instanceof Error ? error.message : error}`);
+    nvencProbe = false;
+    await renderMedia({ ...options, ...encoderOptions({ nvenc: false, preview }) });
+  }
+}
+
+/** File đánh dấu `<name>.visuals.preview`: hình nền hiện tại là bản 720p, không được dựng bản cuối từ nó. */
+const previewMarker = (video: string) => video.replace(/\.mp4$/i, ".preview");
 
 function readJson<T>(path: string): T {
   // A BOM (PowerShell's Set-Content) would break JSON.parse.
@@ -168,7 +195,7 @@ function words(projectPath: string): string {
   const out: Heard[] = [];
   for (const clip of (project.audio ?? []).filter((a) => a.duration)) {
     const wav = join(whisperDir, "voice.wav");
-    const audioPath = resolve(dirname(resolve(projectPath)), clip.path);
+    const audioPath = projectMedia(projectPath, clip.path);
     const decT0 = Date.now();
     const dec = spawnSync(process.env.OPENCUT_FFMPEG || "ffmpeg", ["-y", "-loglevel", "error", "-i", audioPath, "-ar", "16000", "-ac", "1", wav], { stdio: "inherit" });
     if (dec.status !== 0) throw new Error(`ffmpeg could not read ${clip.path}`);
@@ -375,7 +402,7 @@ export function shortProps(visualsPath: string, projectPath: string, grammarCue:
   spans.push([from, to]);
   total += to - from;
   for (const entry of closing) addVn(entry);
-  const defaultBadge = /biz-|business/i.test(basename(visualsPath)) ? "BIZ" : "N5";
+  const defaultBadge = lessonBadge(visualsPath);
   const props = {
     duration: Math.round(total * 1000) / 1000,
     background: g.background ?? "backgrounds/School/classroom-window.jpg",
@@ -400,6 +427,7 @@ export function shortProps(visualsPath: string, projectPath: string, grammarCue:
           think: Math.min(pr.think ?? 5, 8),
           at: grammarOffset + cues[pr.cue].start - from,
           length: to - cues[pr.cue].start,
+          questionEndSec: cues[pr.cue].end - cues[pr.cue].start,
         }
       : undefined,
   };
@@ -430,7 +458,7 @@ async function shortVideo(visualsPath: string, projectPath: string): Promise<str
   const { serveUrl, composition, browserExecutable } = await openById("Short", props);
   mkdirSync(dirname(out), { recursive: true });
   const shortT0 = Date.now();
-  await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: silent, inputProps: props, browserExecutable, chromiumOptions, concurrency, timeoutInMilliseconds, muted: true, logLevel: "error" });
+  await renderEncoded({ composition, serveUrl, codec: "h264", outputLocation: silent, inputProps: props, browserExecutable, chromiumOptions, concurrency, timeoutInMilliseconds, muted: true, logLevel: "error" });
   emitTelemetry({ kind: "ffmpeg", stage: "remotion_short_render", command: `remotion render Short -> ${basename(silent)}`, codec: "h264", duration_ms: Math.max(0, Date.now() - shortT0), output_bytes: safeFileSize(silent), output_frames: composition.durationInFrames });
   const project = readJson<Project>(projectPath);
   // The voice is the longest clip: a project with an intro/outro lists those first, and they are not the lesson's voice.
@@ -443,7 +471,7 @@ async function shortVideo(visualsPath: string, projectPath: string): Promise<str
   const muxT0 = Date.now();
   const mux = spawnSync(
     process.env.OPENCUT_FFMPEG || "ffmpeg",
-    ["-y", "-loglevel", "error", "-i", silent, "-i", audio.path, "-filter_complex", [...cuts, joined].join(";"), "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", out],
+    ["-y", "-loglevel", "error", "-i", silent, "-i", projectMedia(projectPath, audio.path), "-filter_complex", [...cuts, joined].join(";"), "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", out],
     { stdio: "inherit" },
   );
   rmSync(silent, { force: true });
@@ -507,9 +535,22 @@ function writeInkEventsIfAny(visualsPath: string, projectPath: string, videoPath
   writeFileSync(out, JSON.stringify({ events }, null, 2) + "\n", "utf8");
 }
 
+/** The Short's corner badge: BIZ for business lessons, else `level` from the lesson's `project.yaml` (N5 without one). */
+export function lessonBadge(visualsPath: string): string {
+  if (/biz-|business/i.test(basename(visualsPath))) return "BIZ";
+  const yaml = join(dirname(resolve(visualsPath)), "project.yaml");
+  const level = existsSync(yaml) ? /^level:\s*["']?(N[1-5])\b/m.exec(readFileSync(yaml, "utf8"))?.[1] : undefined;
+  return level ?? "N5";
+}
+
+/** A clip path in `project.json` is relative to the folder holding that file, not to the working directory. */
+export function projectMedia(projectPath: string, clipPath: string): string {
+  return resolve(dirname(resolve(projectPath)), clipPath);
+}
+
 type TimelineSfxEvent = { startSec: number; kind: "pop" | "click" | "whoosh" | "ting" };
 
-function collectSfxEvents(visualsPath: string, projectPath: string, grammarCue?: number): TimelineSfxEvent[] {
+export function collectSfxEvents(visualsPath: string, projectPath: string, grammarCue?: number): TimelineSfxEvent[] {
   if (grammarCue !== undefined && Number.isInteger(grammarCue)) return [];
   const props = buildProps(visualsPath, projectPath);
   const raw: TimelineSfxEvent[] = [];
@@ -525,7 +566,7 @@ function collectSfxEvents(visualsPath: string, projectPath: string, grammarCue?:
     const sc = seg.scene;
     if (sc.template === "practice") {
       // "ting" when the answer lights up
-      const { reveal } = practiceTiming(seg.end - seg.start, sc.think ?? 5, sc.options.length, sc.delay ?? 0);
+      const { reveal } = practiceTiming(seg.end - seg.start, sc.think ?? 5, sc.options.length, sc.delay ?? 0, questionEndOf(seg.beatEnds));
       raw.push({ startSec: Math.round((seg.start + reveal) * 1000) / 1000, kind: "ting" });
     }
     if (sc.template === "vn" && sc.board && seg.beats) {
@@ -542,6 +583,7 @@ function collectSfxEvents(visualsPath: string, projectPath: string, grammarCue?:
     // Merge Auto-Enrichment SFX cues authored on the scene
     if ("sfx" in sc && Array.isArray(sc.sfx)) {
       for (const ev of sc.sfx) {
+        if (sc.template === "practice" && ev.at_reveal) continue;
         if (ev.kind === "pop" || ev.kind === "click" || ev.kind === "whoosh" || ev.kind === "ting") {
           const startSec = Math.round((seg.start + (ev.at_s ?? 0)) * 1000) / 1000;
           raw.push({ startSec, kind: ev.kind });
@@ -680,6 +722,19 @@ async function shortPreview(visualsPath: string, projectPath: string): Promise<s
   return dir;
 }
 
+/** Ghi tiến độ ra stderr và `_logs/render_progress.log` (đọc được trong lúc build đang chạy). */
+function progressReporter(output: string): (label: string) => void {
+  const log = join(dirname(output), "_logs", "render_progress.log");
+  mkdirSync(dirname(log), { recursive: true });
+  const t0 = Date.now();
+  writeFileSync(log, "", "utf8");
+  return (label) => {
+    const line = `${label} ${((Date.now() - t0) / 1000).toFixed(0)}s`;
+    process.stderr.write(`${line}\n`);
+    appendFileSync(log, `${line}\n`, "utf8");
+  };
+}
+
 async function render(visualsPath: string, projectPath: string): Promise<string> {
   const props = buildProps(visualsPath, projectPath);
   const name = basename(projectPath).replace(/\.project\.json$|\.json$/, "");
@@ -708,6 +763,8 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
       // Mục 5.4: tối đa 2 cảnh song song; RAM trống dưới 12 GB thì về 1; `--scene-concurrency N` ghi đè.
       const sceneOverride = parseSceneOverride();
       let activeLimit = 1;
+      let done = 0;
+      const report = progressReporter(output);
       let lastReason = "";
       const currentLimit = (): number => {
         const next = sceneLimit({ override: sceneOverride, totalBytes: totalmem(), freeBytes: freemem() });
@@ -724,7 +781,7 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
         process.stderr.write(
           `[scene-cache] rendering scene ${seg.scene_index + 1}/${plan.scenes.length} (${seg.template}, frames ${seg.start_frame}-${seg.end_frame}, hash ${seg.scene_hash.slice(0, 10)}, song song ${activeLimit})\n`,
         );
-        await renderMedia({
+        await renderEncoded({
           composition,
           serveUrl,
           codec: "h264",
@@ -740,6 +797,8 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
           logLevel: "error",
         });
         renameSync(tmpOut, seg.clip_path);
+        done += 1;
+        report(`[Scene ${done}/${pending.length} - ${Math.round((done / pending.length) * 100)}%]`);
         const sceneRenderMs = Math.max(0, Date.now() - t0);
         emitTelemetry({
           kind: "ffmpeg",
@@ -779,10 +838,14 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
     return output;
   }
 
+  const preview720 = hasFlag("--preview-quality") && (props.aspect ?? "16:9") === "16:9";
+  rmSync(previewMarker(output), { force: true });
+  if (preview720) writeFileSync(previewMarker(output), "1280x720\n", "utf8");
   const { serveUrl, composition, browserExecutable } = await openComposition(props);
-  let shown = -1;
+  const report = progressReporter(output);
+  let shown = "";
   const fullT0 = Date.now();
-  await renderMedia({
+  await renderEncoded({
     composition,
     serveUrl,
     codec: "h264",
@@ -795,11 +858,15 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
     timeoutInMilliseconds,
     muted: true,
     logLevel: "error",
-    onProgress: ({ progress }) => {
-      const pct = Math.floor(progress * 10) * 10;
-      if (pct !== shown) process.stderr.write(`rendering ${(shown = pct)}%\n`);
+    ...(preview720 ? { scale: PREVIEW_SCALE } : {}),
+    onProgress: ({ renderedFrames }) => {
+      const { scene, label } = sceneProgress(props.segments, renderedFrames, composition.durationInFrames, FPS);
+      const key = `${scene}:${Math.floor((renderedFrames / composition.durationInFrames) * 20)}`;
+      if (key === shown) return;
+      shown = key;
+      report(label);
     },
-  });
+  }, preview720);
   emitTelemetry({
     kind: "ffmpeg",
     stage: "remotion_render",

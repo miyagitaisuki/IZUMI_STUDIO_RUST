@@ -3,6 +3,7 @@ use std::time::Instant;
 
 use chrono::{DateTime, Duration, Utc};
 use serde::{Deserialize, Serialize};
+use sysinfo::{Pid, ProcessRefreshKind, ProcessesToUpdate, System};
 use uuid::Uuid;
 
 use crate::error::HubError;
@@ -20,12 +21,37 @@ impl Clock for SystemClock {
     }
 }
 
+/// Tells whether a process is still running.
+pub trait PidProbe: Send + Sync {
+    fn is_running(&self, pid: u32) -> bool;
+}
+
+pub struct SystemPidProbe;
+
+impl PidProbe for SystemPidProbe {
+    fn is_running(&self, pid: u32) -> bool {
+        let pid = Pid::from_u32(pid);
+        let own = Pid::from_u32(std::process::id());
+        let mut system = System::new();
+        system.refresh_processes_specifics(
+            ProcessesToUpdate::Some(&[pid, own]),
+            true,
+            ProcessRefreshKind::nothing(),
+        );
+        // A listing that misses this very process has failed: never free a lease on it.
+        system.process(own).is_none() || system.process(pid).is_some()
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct LeaseRecord {
     pub lease_id: Uuid,
     pub holder: String,
     pub acquired_at: DateTime<Utc>,
     pub expires_at: DateTime<Utc>,
+    /// Process that took the lease, when it told the hub.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub owner_pid: Option<u32>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -72,6 +98,7 @@ pub struct HubState {
     lease: Mutex<GpuLeaseState>,
     pub clock: Arc<dyn Clock>,
     pub vram_probe: Arc<dyn VramProbe>,
+    pid_probe: Arc<dyn PidProbe>,
 }
 
 impl HubState {
@@ -81,7 +108,14 @@ impl HubState {
             lease: Mutex::new(GpuLeaseState::Idle),
             clock,
             vram_probe,
+            pid_probe: Arc::new(SystemPidProbe),
         }
+    }
+
+    #[must_use]
+    pub fn with_pid_probe(mut self, pid_probe: Arc<dyn PidProbe>) -> Self {
+        self.pid_probe = pid_probe;
+        self
     }
 
     pub fn uptime_sec(&self) -> u64 {
@@ -108,6 +142,29 @@ impl HubState {
         Self::expire_if_needed(&mut guard, now);
         match &*guard {
             GpuLeaseState::Held(record) => Some(record.to_status_view(now)),
+            GpuLeaseState::Idle | GpuLeaseState::Acquiring { .. } => None,
+        }
+    }
+
+    /// Frees the lease when the process that took it no longer runs, so that a cancelled
+    /// build does not keep the GPU locked until its TTL ends.
+    pub async fn release_if_holder_exited(&self) {
+        let Some((lease_id, pid)) = self.held_owner() else {
+            return;
+        };
+        let probe = Arc::clone(&self.pid_probe);
+        // The listing runs outside the lock; a probe that fails to finish keeps the lease.
+        let running = tokio::task::spawn_blocking(move || probe.is_running(pid))
+            .await
+            .unwrap_or(true);
+        if !running && self.release(Some(lease_id), false).is_ok() {
+            tracing::warn!(%lease_id, pid, "lease holder process has exited; GPU lease released");
+        }
+    }
+
+    fn held_owner(&self) -> Option<(Uuid, u32)> {
+        match &*self.lock_lease() {
+            GpuLeaseState::Held(record) => record.owner_pid.map(|pid| (record.lease_id, pid)),
             GpuLeaseState::Idle | GpuLeaseState::Acquiring { .. } => None,
         }
     }
@@ -189,7 +246,11 @@ pub struct AcquireGuard {
 }
 
 impl AcquireGuard {
-    pub fn commit(mut self, ttl_sec: u64) -> Result<LeaseStatusView, HubError> {
+    pub fn commit(
+        mut self,
+        ttl_sec: u64,
+        owner_pid: Option<u32>,
+    ) -> Result<LeaseStatusView, HubError> {
         let now = self.state.clock.now();
         let ttl = i64::try_from(ttl_sec).unwrap_or(300);
         let record = LeaseRecord {
@@ -197,6 +258,7 @@ impl AcquireGuard {
             holder: self.holder.clone(), // CLONE_REASON: AcquireGuard implement Drop nên không move được trường ra khỏi self
             acquired_at: now,
             expires_at: now + Duration::seconds(ttl),
+            owner_pid,
         };
         let view = record.to_status_view(now);
 
@@ -226,5 +288,28 @@ impl Drop for AcquireGuard {
                 }
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::process::{Command, Stdio};
+
+    use super::{PidProbe, SystemPidProbe};
+
+    #[test]
+    fn the_system_probe_tells_a_running_process_from_an_exited_one() -> std::io::Result<()> {
+        // `--list` makes the test binary print its tests and exit.
+        let mut child = Command::new(std::env::current_exe()?)
+            .arg("--list")
+            .stdout(Stdio::null())
+            .spawn()?;
+        let pid = child.id();
+        child.wait()?;
+        drop(child);
+
+        assert!(SystemPidProbe.is_running(std::process::id()));
+        assert!(!SystemPidProbe.is_running(pid));
+        Ok(())
     }
 }

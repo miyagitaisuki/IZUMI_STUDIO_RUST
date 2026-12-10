@@ -9,6 +9,7 @@
 
 use std::path::{Path, PathBuf};
 
+use crate::video_encoder::{nvenc_hq_args, probe_nvenc, FINAL_CQ, PREVIEW_CQ};
 use crate::MediaError;
 
 /// Số khung hình mỗi giây của intro và chuẩn hoá (`FPS` trong Python).
@@ -200,6 +201,35 @@ async fn probe(path: &Path, timeout_ms: u64) -> Result<Probe, MediaError> {
     })
 }
 
+/// Phần hình của [`ENC`] (đầu mảng), được thay bằng NVENC khi máy có GPU.
+const ENC_VIDEO_LEN: usize = 8;
+
+/// Đổi phần hình x264 trong `args` sang NVENC HQ `cq`; `None` nếu `args` không chứa phần đó.
+fn with_nvenc(args: &[String], cq: u8) -> Option<Vec<String>> {
+    let video = &ENC[..ENC_VIDEO_LEN];
+    let at = args
+        .windows(video.len())
+        .position(|w| w.iter().zip(video).all(|(a, b)| a == b))?;
+    let mut out = args[..at].to_vec();
+    out.extend(nvenc_hq_args(cq));
+    push_str(&mut out, &["-pix_fmt", "yuv420p"]);
+    out.extend_from_slice(&args[at + video.len()..]);
+    Some(out)
+}
+
+/// Chạy ffmpeg bằng NVENC khi có; không có hoặc lỗi thì chạy đúng `args` gốc (x264).
+async fn run_encode(args: Vec<String>, cq: u8, timeout_ms: u64) -> Result<(), MediaError> {
+    if probe_nvenc("ffmpeg", timeout_ms).await {
+        if let Some(hw) = with_nvenc(&args, cq) {
+            match crate::run_ffmpeg("ffmpeg", hw, timeout_ms).await {
+                Ok(()) => return Ok(()),
+                Err(err) => tracing::warn!(%err, "NVENC lỗi; mã hoá lại bằng libx264"),
+            }
+        }
+    }
+    crate::run_ffmpeg("ffmpeg", args, timeout_ms).await
+}
+
 /// Nối intro logo 16:9 với `clip` (intro của bài) thành `out` 1920x1080.
 ///
 /// # Errors
@@ -221,7 +251,8 @@ pub async fn concat(
         1080,
     );
     crate::create_parent(out).await?;
-    crate::run_ffmpeg("ffmpeg", args, timeout_ms).await
+    // Clip trung gian, còn được mã hoá lại: CQ thấp để không mất chất lượng.
+    run_encode(args, PREVIEW_CQ, timeout_ms).await
 }
 
 /// Gắn nhận diện vào video đã mix: bài dài chỉ đặt logo góc, Short nối thêm intro dọc.
@@ -254,12 +285,22 @@ pub async fn apply(
         apply_long_args(&video_arg, &corner, &out_arg)
     };
     crate::create_parent(out).await?;
-    crate::run_ffmpeg("ffmpeg", args, timeout_ms).await
+    run_encode(args, FINAL_CQ, timeout_ms).await
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn nvenc_replaces_only_the_video_encoder() {
+        let args = apply_long_args("in.mp4", "logo.png", "out.mp4");
+        let hw = with_nvenc(&args, FINAL_CQ).expect("ENC present");
+        assert!(hw.iter().any(|a| a == "h264_nvenc"));
+        assert!(!hw.iter().any(|a| a == "libx264" || a == "-crf"));
+        assert!(hw.windows(2).any(|w| w[0] == "-c:a" && w[1] == "aac"));
+        assert_eq!(hw.last().map(String::as_str), Some("out.mp4"));
+    }
 
     #[test]
     fn missing_brand_asset_is_reported_by_path() {

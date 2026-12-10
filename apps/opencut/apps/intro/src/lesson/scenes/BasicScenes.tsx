@@ -6,7 +6,7 @@ import { Accent } from "../Accent";
 import { fitText, fitTextOnNLines } from "../layout-utils";
 import { SHORTS } from "../shorts";
 import { C, FIRST, FONT, Jp, Pop, SAFE, SHADOW, SHORTS_SAFE, STAGGER, SceneFrame, TONES, useReveal, DIALOGUE_RT } from "../theme";
-import { practiceTiming } from "../practice";
+import { practiceTiming, questionEndOf } from "../practice";
 import type { DocumentSpec, EmailFieldKey, EmailScene, EmailWindowSpec, ExamplesScene, PracticeScene, ChartScene, CompareScene, DialogueScene, GrammarScene, ImageScene, KeywordScene, TitleScene, Tone, VnScene } from "../types";
 import { at, hasFuriLayout, scaleOf, type P } from "./shared";
 
@@ -830,11 +830,11 @@ export const Examples: React.FC<P<ExamplesScene> & { beats?: number[] }> = ({ sc
 const LETTERS = ["1", "2", "3", "4"];
 
 /** Question and choices, a ring counting down, then the right choice lights up. */
-export const Practice: React.FC<P<PracticeScene> & { beats?: number[] }> = ({ scene, duration, beats }) => {
+export const Practice: React.FC<P<PracticeScene> & { beatEnds?: number[] }> = ({ scene, duration, beatEnds }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const sec = frame / fps;
-  const questionEndSec = Array.isArray(beats) && beats.length >= 2 && beats[1] > 0 ? beats[1] : undefined;
+  const questionEndSec = questionEndOf(beatEnds);
   const { countFrom, reveal } = practiceTiming(duration, scene.think ?? 5, scene.options.length, scene.delay ?? 0, questionEndSec);
   const shown = useReveal(reveal);
   const left = Math.max(0, Math.ceil(reveal - sec));
