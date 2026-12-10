@@ -560,6 +560,95 @@ fn extract_from_visuals_toml(lesson_dir: &Path) -> (usize, usize, usize, usize, 
     )
 }
 
+/// Collects every `imeji-images/…` string value (not comments) in `visuals.toml`, as AI image IDs.
+fn visuals_ai_image_refs(lesson_dir: &Path) -> BTreeSet<String> {
+    fn walk_value(value: &toml_edit::Value, out: &mut BTreeSet<String>) {
+        match value {
+            toml_edit::Value::String(s) => {
+                if s.value().starts_with("imeji-images/") {
+                    out.insert(normalize_ai_image_id(s.value()));
+                }
+            }
+            toml_edit::Value::Array(arr) => arr.iter().for_each(|v| walk_value(v, out)),
+            toml_edit::Value::InlineTable(t) => t.iter().for_each(|(_, v)| walk_value(v, out)),
+            _ => {}
+        }
+    }
+    fn walk_item(item: &toml_edit::Item, out: &mut BTreeSet<String>) {
+        match item {
+            toml_edit::Item::Value(v) => walk_value(v, out),
+            toml_edit::Item::Table(t) => t.iter().for_each(|(_, i)| walk_item(i, out)),
+            toml_edit::Item::ArrayOfTables(a) => a
+                .iter()
+                .for_each(|t| t.iter().for_each(|(_, i)| walk_item(i, out))),
+            toml_edit::Item::None => {}
+        }
+    }
+
+    let mut out = BTreeSet::new();
+    if let Ok(raw) = fs::read_to_string(lesson_dir.join("visuals.toml")) {
+        if let Ok(doc) = raw.parse::<DocumentMut>() {
+            doc.iter().for_each(|(_, item)| walk_item(item, &mut out));
+        }
+    }
+    out
+}
+
+/// Maps delivered AI images onto the IDs the Director committed to, one expected ID per image.
+///
+/// The `IMEJI` manifest only knows generated IDs (`img_<hash>`), while `asset_contract.ai_images`
+/// holds human file names, so an expected ID counts as delivered when, in order of preference:
+/// 1. a manifest asset has that file name (with or without extension);
+/// 2. `visuals.toml` renders it and the file physically exists beside the manifest images;
+/// 3. the contract lines up 1-1 with the storyboard's prompted scenes (same count, same order)
+///    and the manifest holds an image for that scene.
+fn match_contract_ai_images(
+    lesson_dir: &Path,
+    contract: &[String],
+    prompted_scenes: &[String],
+    manifest: &Assets2bParsed,
+    min_size: (u32, u32),
+    errors: &mut Vec<String>,
+) -> BTreeSet<String> {
+    let used = visuals_ai_image_refs(lesson_dir);
+    let images_dir = manifest
+        .image_paths
+        .first()
+        .and_then(|(_, _, path)| path.parent());
+    let positional = contract.len() == prompted_scenes.len();
+    let mut delivered = BTreeSet::new();
+
+    for (idx, id) in contract.iter().enumerate() {
+        let file_name = id.strip_prefix("ai_images/").unwrap_or(id);
+        let in_manifest = manifest.image_paths.iter().any(|(_, asset_id, path)| {
+            asset_id == file_name || path.file_name().is_some_and(|n| n == file_name)
+        });
+        if in_manifest {
+            // CLONE_REASON: delivered set owns the matched contract ID
+            delivered.insert(id.clone());
+            continue;
+        }
+        let on_disk = images_dir
+            .map(|dir| dir.join(file_name))
+            .filter(|path| used.contains(id) && path.is_file());
+        if let Some(path) = on_disk {
+            check_image_file_layer2(&path, id, min_size.0, min_size.1, errors);
+            // CLONE_REASON: delivered set owns the matched contract ID
+            delivered.insert(id.clone());
+            continue;
+        }
+        let by_scene = positional
+            && prompted_scenes
+                .get(idx)
+                .is_some_and(|sid| manifest.scenes_with_images.contains(sid));
+        if by_scene {
+            // CLONE_REASON: delivered set owns the matched contract ID
+            delivered.insert(id.clone());
+        }
+    }
+    delivered
+}
+
 /// Auto-extracts `AssetInventory`, `expected_contract`, and `delivered_contract` from
 /// `lesson_dir`, running Layer-2 physical existence and `min-res` checks for `Enforce` lessons.
 ///
@@ -586,7 +675,7 @@ pub fn extract_lesson_assets(
         None => Assets2bParsed::default(),
     };
 
-    layer2_errors.extend(manifest_parsed.missing_entries);
+    layer2_errors.extend_from_slice(&manifest_parsed.missing_entries);
     for (label, _, path) in &manifest_parsed.image_paths {
         check_image_file_layer2(path, label, min_width, min_height, &mut layer2_errors);
     }
@@ -614,6 +703,9 @@ pub fn extract_lesson_assets(
     let mut has_bgm_mood = false;
     let mut storyboard_scenes = 0usize;
     let mut scene_expected_ai_by_id: BTreeMap<String, Vec<String>> = BTreeMap::new();
+
+    let mut contract_ai: Vec<String> = Vec::new();
+    let mut prompted_scenes: Vec<String> = Vec::new();
 
     let sb_path = lesson_dir.join("storyboard.json");
     if sb_path.is_file() {
@@ -644,8 +736,9 @@ pub fn extract_lesson_assets(
             if let Some(arr) = contract.get("ai_images").and_then(Value::as_array) {
                 for item in arr.iter().filter_map(Value::as_str) {
                     let norm = normalize_ai_image_id(item);
-                    if !norm.is_empty() {
-                        exp_ai.insert(norm);
+                    // CLONE_REASON: keep first occurrence in the ordered contract list
+                    if !norm.is_empty() && exp_ai.insert(norm.clone()) {
+                        contract_ai.push(norm);
                     }
                 }
             }
@@ -709,9 +802,13 @@ pub fn extract_lesson_assets(
                     }
                 }
                 if let Some(prompt) = scene.get("image_prompt").and_then(Value::as_str) {
+                    if !prompt.trim().is_empty() && !sid.is_empty() {
+                        // CLONE_REASON: remember prompted scenes in storyboard order
+                        prompted_scenes.push(sid.clone());
+                    }
                     if !prompt.trim().is_empty()
                         && !sid.is_empty()
-                        && exp_ai.is_empty()
+                        && contract_ai.is_empty()
                         && !scene_expected_ai_by_id.contains_key(&sid)
                     {
                         let fallback_id = format!("ai_images/{sid}");
@@ -747,6 +844,14 @@ pub fn extract_lesson_assets(
             }
         }
     }
+    del_ai.extend(match_contract_ai_images(
+        lesson_dir,
+        &contract_ai,
+        &prompted_scenes,
+        &manifest_parsed,
+        (min_width, min_height),
+        &mut layer2_errors,
+    ));
     for (label, asset_id, _) in &manifest_parsed.image_paths {
         let scene_key = label.split('[').next().unwrap_or_default();
         if !matched_scenes.contains(scene_key) {
@@ -1025,5 +1130,68 @@ mod tests {
         let extracted = extract_lesson_assets(lesson, 256, 256).expect("extract");
         assert_eq!(extracted.mode, LessonAssetMode::LegacyExempt);
         assert!(extracted.layer2_errors.is_empty());
+    }
+
+    /// `imeji_assets.json` only knows `img_<hash>` IDs; the contract holds file names.
+    #[test]
+    fn maps_imeji_manifest_images_onto_contract_file_names() {
+        let tmp = TempDir::new("imeji_mapping");
+        let lesson = tmp.path();
+        let images = lesson.join("assets/images");
+        fs::create_dir_all(&images).expect("mkdir images");
+        fs::create_dir_all(lesson.join("build")).expect("mkdir build");
+        for name in ["img_a.png", "img_b.png", "ai_01_hall.png"] {
+            fs::write(images.join(name), minimal_png_bytes(512, 512)).expect("write png");
+        }
+
+        let sb = serde_json::json!({
+            "asset_contract": { "ai_images": ["ai_01_hall.png", "ai_02_bridge.png"] },
+            "scenes": [
+                { "scene_id": "s02", "background": "scenes/a.webp", "image_prompt": "hall" },
+                { "scene_id": "s06", "background": "scenes/b.webp", "image_prompt": "bridge" }
+            ]
+        });
+        fs::write(lesson.join("storyboard.json"), sb.to_string()).expect("write sb");
+        fs::write(
+            lesson.join("visuals.toml"),
+            "[[scene]]\ncall = \"vn\"\nbg = \"imeji-images/ai_01_hall.png\"\n",
+        )
+        .expect("write toml");
+        let entry = |id: &str| {
+            serde_json::json!([{
+                "asset_id": id,
+                "disk_path": images.join(format!("{id}.png")).display().to_string()
+            }])
+        };
+        let manifest = serde_json::json!({
+            "images": { "s02": entry("img_a"), "s06": entry("img_b") }
+        });
+        fs::write(lesson.join("build/imeji_assets.json"), manifest.to_string())
+            .expect("write manifest");
+
+        let extracted = extract_lesson_assets(lesson, 256, 256).expect("extract");
+        let expected = &extracted.expected_contract.ai_images;
+        let delivered = &extracted.delivered_contract.ai_images;
+        assert!(
+            expected.iter().all(|id| delivered.contains(id)),
+            "{delivered:?}"
+        );
+        assert!(crate::scorecard::check_asset_contract(
+            &extracted.expected_contract,
+            &extracted.delivered_contract
+        )
+        .is_empty());
+
+        // A scene the manifest never rendered, with no file on disk, stays dropped.
+        let manifest = serde_json::json!({ "images": { "s02": entry("img_a") } });
+        fs::write(lesson.join("build/imeji_assets.json"), manifest.to_string())
+            .expect("rewrite manifest");
+        let extracted = extract_lesson_assets(lesson, 256, 256).expect("extract");
+        let drops = crate::scorecard::check_asset_contract(
+            &extracted.expected_contract,
+            &extracted.delivered_contract,
+        );
+        assert_eq!(drops.len(), 1);
+        assert_eq!(drops[0].asset_id, "ai_images/ai_02_bridge.png");
     }
 }

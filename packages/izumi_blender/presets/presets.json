@@ -12,7 +12,7 @@
   },
   {
     "name": "cafe_morning_props",
-    "title": "Góc ban mai + đạo cụ 3D cà phê & sách + hoa anh đào",
+    "title": "Góc ban mai + hoa anh đào",
     "safe_zone": "bottom_subtitle_180px",
     "mood_packs": [
       "classroom_warm",
@@ -36,7 +36,7 @@
   },
   {
     "name": "grammar_focus_book",
-    "title": "Nhấn điểm ngữ pháp với sách & đồng hồ 3D (low_angle + sparkle)",
+    "title": "Nhấn điểm ngữ pháp (low_angle + sparkle)",
     "safe_zone": "right_panel_640px",
     "mood_packs": [
       "classroom_warm",
@@ -48,7 +48,7 @@
   },
   {
     "name": "chapter_whip_transition",
-    "title": "Chuyển chương tốc độ cao (whip_pan + bảng 3D + confetti)",
+    "title": "Chuyển chương tốc độ cao (whip_pan + confetti)",
     "safe_zone": "center_title_band",
     "mood_packs": [
       "anime_dynamic",
@@ -72,7 +72,7 @@
   },
   {
     "name": "business_desk_mail",
-    "title": "Bàn làm việc + điện thoại + cốc 3D (business, dolly_in) cho bài email/kinh doanh",
+    "title": "Bàn làm việc (business, dolly_in) cho bài email/kinh doanh",
     "safe_zone": "right_panel_640px",
     "mood_packs": [
       "classroom_warm"
@@ -83,7 +83,7 @@
   },
   {
     "name": "daily_japan_props",
-    "title": "Đạo cụ đời sống Nhật: bento + thẻ IC + torii (morning, low_angle) cho Minna / N2 / Shorts",
+    "title": "Đời sống Nhật (morning, low_angle) cho Minna / N2 / Shorts",
     "safe_zone": "bottom_subtitle_180px",
     "mood_packs": [
       "classroom_warm",

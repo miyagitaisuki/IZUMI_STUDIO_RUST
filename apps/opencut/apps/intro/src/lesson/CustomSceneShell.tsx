@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
 import { SHORTS } from "./shorts";
+import { DOCK_RIGHT } from "./video-bg";
 
 type ErrorBoundaryProps = {
   sceneId: string;
@@ -56,6 +57,8 @@ export type CustomSceneShellProps = {
   captionSafe?: boolean;
   /** Lớp tối phía sau thẻ; tắt cho cảnh panel nền trong suốt đặt trên video. */
   dim?: boolean;
+  /** Nền là shot Blender có nhân vật: ép nội dung 16:9 sang nửa trái. */
+  dockLeft?: boolean;
   children: React.ReactNode;
 };
 
@@ -68,6 +71,7 @@ export const CustomSceneShell: React.FC<CustomSceneShellProps> = ({
   sceneId,
   captionSafe = true,
   dim = true,
+  dockLeft = false,
   children,
 }) => {
   const { width, height } = useVideoConfig();
@@ -94,7 +98,7 @@ export const CustomSceneShell: React.FC<CustomSceneShellProps> = ({
           paddingTop: 36,
           paddingBottom: 265,
           paddingLeft: 60,
-          paddingRight: 60,
+          paddingRight: dockLeft ? width - DOCK_RIGHT : 60,
         };
 
   return (
