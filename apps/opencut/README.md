@@ -53,6 +53,10 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
+### 2026-12-10: Bảng tiêu đề không che nhân vật (`e00527f`)
+
+- Khi nền cảnh tiêu đề là video, bảng dạt trái, rộng tối đa 1040 px, tiêu đề xuống tối đa 2 dòng. DOM audit không thấy nhân vật nằm trong video nên vẫn phải xem ảnh preview.
+
 ### 2026-12-10: Lưới 2×2 cho trắc nghiệm và `REMOTION_BROWSER` (`33d521e`)
 
 - Cảnh practice có 4 đáp án xếp lưới 2×2; đồng hồ đếm ngược luôn giữ chỗ.

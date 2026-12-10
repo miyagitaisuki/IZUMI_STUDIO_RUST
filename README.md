@@ -70,6 +70,7 @@ IZUMI_STUDIO_RUST/
 
 ## 6. Lịch sử thay đổi
 
+* **2026-12-10 (`e00527f`):** Cảnh tiêu đề trên nền video (shot Blender) dạt bảng sang trái để không che mặt nhân vật. Thêm hai bài mẫu director và coder từ `try-n2-9-15` vào `workspace/gemini-drive-pack`.
 * **2026-12-10 (`33d521e`):** Câu trắc nghiệm 4 đáp án xếp lưới 2×2, đồng hồ đếm ngược giữ chỗ để bố cục không nhảy. `REMOTION_BROWSER` được cắt khoảng trắng và dấu ngoặc kép; trình duyệt đầy đủ (Edge/Chrome) chạy với `chrome-for-testing` ở render, preview, DOM audit và PV nhân vật.
 * **2026-12-10 (nghiệm thu #2):** Đã gộp PR #148. Video `try-n2-9-15` đã sao lưu Drive và hẹn công khai trên YouTube lúc 17:00 (giờ VN): video dài 2026-12-12 (`mPnCCdZrU_Y`), Short 2026-12-13 (`uSFJXNiImNk`).
 

@@ -12,6 +12,19 @@ import { at, hasFuriLayout, scaleOf, type P } from "./shared";
 
 export const Title: React.FC<P<TitleScene>> = ({ scene, duration }) => {
   const badge = useReveal(0.2);
+  const { width, height } = useVideoConfig();
+  const background = "background" in scene && typeof scene.background === "string" ? scene.background : "";
+  // Nền video (shot Blender) đặt nhân vật lệch phải giữa khung: bảng dạt trái để không che mặt.
+  const docked = width > height && /\.(mp4|webm|mov)$/i.test(background);
+  const textWidth = docked ? (scene.badge ? 700 : 900) : scene.badge ? 900 : 1140;
+  const titleFit = {
+    text: scene.title,
+    withinWidth: textWidth,
+    fontFamily: FONT,
+    fontWeight: 800,
+    maxFontSize: 96,
+    minFontSize: 52,
+  };
   return (
     <SceneFrame duration={duration}>
       <div
@@ -25,8 +38,10 @@ export const Title: React.FC<P<TitleScene>> = ({ scene, duration }) => {
           borderRadius: 42,
           border: `5px solid ${C.pink}`,
           boxShadow: SHADOW,
-          padding: "56px 76px",
-          minWidth: 1080,
+          padding: docked ? "48px 56px" : "56px 76px",
+          minWidth: docked ? undefined : 1080,
+          maxWidth: docked ? 1040 : undefined,
+          alignSelf: docked ? "flex-start" : undefined,
           justifyContent: "center",
         }}
       >
@@ -58,18 +73,12 @@ export const Title: React.FC<P<TitleScene>> = ({ scene, duration }) => {
               auditRole="text"
               auditId="title-card-title"
               style={{
-                fontSize: fitText({
-                  text: scene.title,
-                  withinWidth: scene.badge ? 900 : 1140,
-                  fontFamily: FONT,
-                  fontWeight: 800,
-                  maxFontSize: 96,
-                  minFontSize: 52,
-                }).fontSize,
+                fontSize: (docked ? fitTextOnNLines({ ...titleFit, maxLines: 2 }) : fitText(titleFit)).fontSize,
                 fontWeight: 800,
                 color: C.navy,
                 lineHeight: 1.25,
-                whiteSpace: "nowrap",
+                whiteSpace: docked ? "normal" : "nowrap",
+                textWrap: docked ? "balance" : undefined,
               }}
             />
           </Pop>
@@ -82,7 +91,7 @@ export const Title: React.FC<P<TitleScene>> = ({ scene, duration }) => {
                 style={{
                   fontSize: fitText({
                     text: scene.subtitle,
-                    withinWidth: scene.badge ? 900 : 1140,
+                    withinWidth: textWidth,
                     fontFamily: FONT,
                     fontWeight: 600,
                     maxFontSize: 44,
