@@ -10,6 +10,7 @@ import { mkdirSync } from "node:fs";
 import { cpus } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { bundleApp } from "./bundle.ts";
+import { resolveBrowserExecutable, resolveChromeMode } from "./dom-audit.ts";
 
 const root = resolve(import.meta.dir, "..");
 
@@ -43,7 +44,12 @@ const args = [
   `--concurrency=${concurrency}`,
   "--log=error",
 ];
-if (process.env.REMOTION_BROWSER) args.push(`--browser-executable=${process.env.REMOTION_BROWSER}`);
+const browserExecutable = resolveBrowserExecutable();
+if (browserExecutable) {
+  args.push(`--browser-executable=${browserExecutable}`);
+  const chromeMode = resolveChromeMode(browserExecutable);
+  if (chromeMode) args.push(`--chrome-mode=${chromeMode}`);
+}
 
 const run = Bun.spawnSync(["bunx", ...args], { cwd: root, stdio: ["inherit", "inherit", "inherit"] });
 if (run.exitCode !== 0) process.exit(run.exitCode ?? 1);

@@ -14,6 +14,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { bundleApp } from "./bundle.ts";
+import { resolveBrowserExecutable, resolveChromeMode } from "./dom-audit.ts";
 import type { CharacterPvProps, CharacterPvThumbProps } from "../src/pv/types.ts";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
@@ -24,7 +25,8 @@ function option(name: string): string | undefined {
   return i === -1 ? undefined : process.argv[i + 1];
 }
 
-const browserExecutable = process.env.REMOTION_BROWSER || undefined;
+const browserExecutable = resolveBrowserExecutable() ?? undefined;
+const chromeMode = resolveChromeMode(browserExecutable);
 const concurrency =
   Number(process.env.REMOTION_CONCURRENCY) || Math.min(6, Math.max(2, Math.floor(cpus().length * 0.4)));
 
@@ -36,6 +38,7 @@ async function renderPvVideo(serveUrl: string, propsPath: string, outMp4: string
     id: "CharacterPV",
     inputProps,
     browserExecutable,
+    chromeMode,
   });
   await renderMedia({
     composition,
@@ -45,6 +48,7 @@ async function renderPvVideo(serveUrl: string, propsPath: string, outMp4: string
     inputProps,
     concurrency,
     browserExecutable,
+    chromeMode,
     chromiumOptions: { gl: "angle" },
   });
   console.log(`rendered video: ${outMp4}`);
@@ -58,6 +62,7 @@ async function renderPvThumb(serveUrl: string, propsPath: string, outPng: string
     id: "CharacterPVThumb",
     inputProps,
     browserExecutable,
+    chromeMode,
   });
   await renderStill({
     composition,
@@ -66,6 +71,7 @@ async function renderPvThumb(serveUrl: string, propsPath: string, outPng: string
     inputProps,
     imageFormat: "png",
     browserExecutable,
+    chromeMode,
     chromiumOptions: { gl: "angle" },
   });
   console.log(`rendered thumb: ${outPng}`);
@@ -79,6 +85,7 @@ async function renderPvStills(serveUrl: string, propsPath: string, outDir: strin
     id: "CharacterPV",
     inputProps,
     browserExecutable,
+    chromeMode,
   });
   const sampleSeconds = [
     { name: "01_opening", sec: 5.5 },
@@ -100,6 +107,7 @@ async function renderPvStills(serveUrl: string, propsPath: string, outDir: strin
       inputProps,
       imageFormat: "png",
       browserExecutable,
+      chromeMode,
       chromiumOptions: { gl: "angle" },
     });
     console.log(`rendered still: ${outPng}`);
