@@ -53,6 +53,11 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
+### 2026-12-10: Lưới 2×2 cho trắc nghiệm và `REMOTION_BROWSER` (`33d521e`)
+
+- Cảnh practice có 4 đáp án xếp lưới 2×2; đồng hồ đếm ngược luôn giữ chỗ.
+- `REMOTION_BROWSER` được chuẩn hoá; Edge/Chrome đầy đủ chạy với `chromeMode = chrome-for-testing` (ghi đè bằng `REMOTION_CHROME_MODE`).
+
 ### 2026-12-10: Sửa lỗi từ nghiệm thu #2 (`try-n2-9-15`) (`122c3b8`)
 
 - `custom_scene` nhận `hide_sprite`; cảnh custom có `transparentBg` và nền là video không còn bị phủ tối 54% đè lên nhân vật.

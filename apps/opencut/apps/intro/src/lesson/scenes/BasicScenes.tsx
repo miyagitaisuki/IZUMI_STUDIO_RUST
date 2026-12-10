@@ -870,41 +870,52 @@ export const Practice: React.FC<P<PracticeScene> & { beatEnds?: number[] }> = ({
         <Pop at={FIRST} from="up" style={{ textAlign: "center" }}>
           <Jp text={scene.question} auditRole="text" auditId="practice-question" style={{ fontSize: qFontSize, fontWeight: 800, color: C.navy }} />
         </Pop>
-        <div style={{ display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
-          {scene.options.map((o, i) => {
-            const right = i === scene.answer;
-            const dim = shown > 0.5 && !right;
-            return (
-              <Pop key={i} at={at(i + 1)} from="scale">
-                <div
-                  data-audit-role="text"
-                  data-audit-id={`practice-option-${i}`}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 16,
-                    background: right && shown > 0.5 ? C.mint : "#fff",
-                    border: `4px solid ${right && shown > 0.5 ? "#6fcaa5" : C.pink}`,
-                    borderRadius: 28,
-                    padding: "16px 32px",
-                    boxShadow: SHADOW,
-                    opacity: dim ? 0.45 : 1,
-                    transform: `scale(${right ? 1 + 0.06 * shown : 1})`,
-                  }}
-                >
-                  <span style={{ fontSize: 48, fontWeight: 800, color: C.navySoft }}>{LETTERS[i] ?? String(i + 1)}</span>
-                  <Jp text={o} style={{ fontSize: 52, fontWeight: 700, color: C.ink }} />
-                </div>
-              </Pop>
-            );
-          })}
-          {sec >= countFrom && sec < reveal ? (
-            <svg width={150} height={150} viewBox="0 0 112 112">
-              <circle cx={56} cy={56} r={R} fill="#fff" stroke={C.pinkSoft} strokeWidth={10} />
-              <circle cx={56} cy={56} r={R} fill="none" stroke={C.rose} strokeWidth={10} strokeLinecap="round" strokeDasharray={L} strokeDashoffset={L * (1 - ring)} transform="rotate(-90 56 56)" />
-              <text x={56} y={72} textAnchor="middle" fontSize={46} fontWeight={800} fill={C.navy} fontFamily={FONT}>{left}</text>
-            </svg>
-          ) : null}
+        <div style={{ display: "flex", gap: 24, alignItems: "center", justifyContent: "center", width: "100%" }}>
+          <div
+            style={
+              scene.options.length === 4
+                ? { display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 24, flex: 1 }
+                : { display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap", justifyContent: "center" }
+            }
+          >
+            {scene.options.map((o, i) => {
+              const right = i === scene.answer;
+              const dim = shown > 0.5 && !right;
+              return (
+                <Pop key={i} at={at(i + 1)} from="scale">
+                  <div
+                    data-audit-role="text"
+                    data-audit-id={`practice-option-${i}`}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 16,
+                      background: right && shown > 0.5 ? C.mint : "#fff",
+                      border: `4px solid ${right && shown > 0.5 ? "#6fcaa5" : C.pink}`,
+                      borderRadius: 28,
+                      padding: "16px 32px",
+                      boxShadow: SHADOW,
+                      opacity: dim ? 0.45 : 1,
+                      transform: `scale(${right ? 1 + 0.06 * shown : 1})`,
+                    }}
+                  >
+                    <span style={{ fontSize: 48, fontWeight: 800, color: C.navySoft }}>{LETTERS[i] ?? String(i + 1)}</span>
+                    <Jp text={o} style={{ fontSize: 52, fontWeight: 700, color: C.ink }} />
+                  </div>
+                </Pop>
+              );
+            })}
+          </div>
+          <svg
+            width={150}
+            height={150}
+            viewBox="0 0 112 112"
+            style={{ flexShrink: 0, visibility: sec >= countFrom && sec < reveal ? "visible" : "hidden" }}
+          >
+            <circle cx={56} cy={56} r={R} fill="#fff" stroke={C.pinkSoft} strokeWidth={10} />
+            <circle cx={56} cy={56} r={R} fill="none" stroke={C.rose} strokeWidth={10} strokeLinecap="round" strokeDasharray={L} strokeDashoffset={L * (1 - ring)} transform="rotate(-90 56 56)" />
+            <text x={56} y={72} textAnchor="middle" fontSize={46} fontWeight={800} fill={C.navy} fontFamily={FONT}>{left}</text>
+          </svg>
         </div>
         {scene.explain && shown > 0.01 ? (
           <div

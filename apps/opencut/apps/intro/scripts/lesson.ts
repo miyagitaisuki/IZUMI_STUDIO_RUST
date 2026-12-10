@@ -22,7 +22,7 @@
 // a Chrome/Chromium binary to use it instead of Remotion's own.
 
 import { bundleApp } from "./bundle.ts";
-import { openAuditBrowser, runDomAudit, type SharedBrowser } from "./dom-audit.ts";
+import { openAuditBrowser, resolveBrowserExecutable, resolveChromeMode, runDomAudit, type SharedBrowser } from "./dom-audit.ts";
 import { concatClipsLossless, writeCacheMeta } from "./scene-cache.ts";
 import { loadScenePlan } from "./scene-plan.ts";
 import { layoutText } from "line_cut/core";
@@ -307,21 +307,30 @@ export function buildProps(visualsPath: string, projectPath: string, forceAspect
 
 async function openComposition(props: LessonProps, puppeteerInstance?: SharedBrowser) {
   const serveUrl = await bundleApp(root);
-  const browserExecutable = process.env.REMOTION_BROWSER || null;
-  const composition = await selectComposition({ serveUrl, id: "Lesson", inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds, puppeteerInstance });
-  return { serveUrl, composition, browserExecutable };
+  const browserExecutable = puppeteerInstance ? null : resolveBrowserExecutable();
+  const chromeMode = puppeteerInstance ? undefined : resolveChromeMode(browserExecutable);
+  const composition = await selectComposition({
+    serveUrl,
+    id: "Lesson",
+    inputProps: props,
+    ...(puppeteerInstance ? { puppeteerInstance } : { browserExecutable, chromeMode }),
+    chromiumOptions,
+    timeoutInMilliseconds,
+  });
+  return { serveUrl, composition, browserExecutable, chromeMode };
 }
 
 
 /** A composition by id, for the commands that are not the lesson body. */
 async function openById(id: string, props: Record<string, unknown>) {
   const serveUrl = await bundleApp(root);
-  const browserExecutable = process.env.REMOTION_BROWSER || null;
+  const browserExecutable = resolveBrowserExecutable();
+  const chromeMode = resolveChromeMode(browserExecutable);
   // `selectComposition` tự mở trình duyệt thì treo "setting up the headless browser"; đưa sẵn trình duyệt thì không.
   const browser = await openAuditBrowser();
   try {
     const composition = await selectComposition({ serveUrl, id, inputProps: props, puppeteerInstance: browser, chromiumOptions, timeoutInMilliseconds });
-    return { serveUrl, composition, browserExecutable };
+    return { serveUrl, composition, browserExecutable, chromeMode };
   } finally {
     await browser.close({ silent: true });
   }
@@ -343,9 +352,9 @@ async function thumbnail(jsonPath: string): Promise<string> {
   const props = readJson<Record<string, unknown>>(jsonPath);
   const out = resolve(option("-o") ?? jsonPath.replace(/\.json$/, "") + ".png");
   const compId = Boolean(props.short) || hasFlag("--short") ? "ShortThumbnail" : "Thumbnail";
-  const { serveUrl, composition, browserExecutable } = await openById(compId, props);
+  const { serveUrl, composition, browserExecutable, chromeMode } = await openById(compId, props);
   mkdirSync(dirname(out), { recursive: true });
-  await renderStill({ composition, serveUrl, output: out, frame: 0, inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds });
+  await renderStill({ composition, serveUrl, output: out, frame: 0, inputProps: props, browserExecutable, chromeMode, chromiumOptions, timeoutInMilliseconds });
   return out;
 }
 
@@ -461,10 +470,10 @@ async function shortVideo(visualsPath: string, projectPath: string): Promise<str
   if ((props.duration as number) >= 60) throw new Error(`the clip is ${(props.duration as number).toFixed(1)} s: a Short must be under 60 s`);
   const out = resolve(option("-o") ?? join(dirname(resolve(projectPath)), `${basename(projectPath).replace(/\.project\.json$|\.json$/, "")}.short-${grammarCue}.mp4`));
   const silent = out.replace(/\.mp4$/, ".silent.mp4");
-  const { serveUrl, composition, browserExecutable } = await openById("Short", props);
+  const { serveUrl, composition, browserExecutable, chromeMode } = await openById("Short", props);
   mkdirSync(dirname(out), { recursive: true });
   const shortT0 = Date.now();
-  await renderEncoded({ composition, serveUrl, codec: "h264", outputLocation: silent, inputProps: props, browserExecutable, chromiumOptions, concurrency, timeoutInMilliseconds, muted: true, logLevel: "error" });
+  await renderEncoded({ composition, serveUrl, codec: "h264", outputLocation: silent, inputProps: props, browserExecutable, chromeMode, chromiumOptions, concurrency, timeoutInMilliseconds, muted: true, logLevel: "error" });
   emitTelemetry({ kind: "ffmpeg", stage: "remotion_short_render", command: `remotion render Short -> ${basename(silent)}`, codec: "h264", duration_ms: Math.max(0, Date.now() - shortT0), output_bytes: safeFileSize(silent), output_frames: composition.durationInFrames });
   const project = readJson<Project>(projectPath);
   // The voice is the longest clip: a project with an intro/outro lists those first, and they are not the lesson's voice.
@@ -617,7 +626,7 @@ async function preview(visualsPath: string, projectPath: string, puppeteerInstan
   const props = buildProps(visualsPath, projectPath);
   const dir = resolve(option("-o") ?? join(root, "out", `${basename(visualsPath).replace(/\.visuals\.json$|\.json$/, "")}-preview`));
   mkdirSync(dir, { recursive: true });
-  const { serveUrl, composition, browserExecutable } = await openComposition(props, puppeteerInstance);
+  const { serveUrl, composition, browserExecutable, chromeMode } = await openComposition(props, puppeteerInstance);
   const sampleOnly = hasFlag("--sample");
   const atRaw = option("--at");
   let atOverride: number | undefined;
@@ -674,10 +683,9 @@ async function preview(visualsPath: string, projectPath: string, puppeteerInstan
       output: file,
       frame,
       inputProps: props,
-      browserExecutable,
+      ...(puppeteerInstance ? { puppeteerInstance } : { browserExecutable, chromeMode }),
       chromiumOptions,
       timeoutInMilliseconds,
-      puppeteerInstance,
       imageFormat: usePng ? "png" : "jpeg",
       ...(usePng ? {} : { jpegQuality: DEFAULT_PREVIEW_JPEG_QUALITY }),
       scale,
@@ -710,7 +718,7 @@ async function shortPreview(visualsPath: string, projectPath: string): Promise<s
   const { props } = shortProps(visualsPath, projectPath, grammarCue);
   const dir = resolve(option("-o") ?? join(root, "out", `${basename(visualsPath).replace(/\.visuals\.json$|\.json$/, "")}-preview`));
   mkdirSync(dir, { recursive: true });
-  const { serveUrl, composition, browserExecutable } = await openById("Short", props);
+  const { serveUrl, composition, browserExecutable, chromeMode } = await openById("Short", props);
   const vn = (props.vn as { start: number; end: number }[] | undefined) ?? [];
   const duration = props.duration as number;
   const picks: { name: string; sec: number }[] = [];
@@ -722,7 +730,7 @@ async function shortPreview(visualsPath: string, projectPath: string): Promise<s
   for (const p of picks) {
     const frame = Math.max(0, Math.min(composition.durationInFrames - 1, Math.round(p.sec * FPS)));
     const file = join(dir, p.name);
-    await renderStill({ composition, serveUrl, output: file, frame, inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds });
+    await renderStill({ composition, serveUrl, output: file, frame, inputProps: props, browserExecutable, chromeMode, chromiumOptions, timeoutInMilliseconds });
     console.log(`${file}  (${p.sec.toFixed(2)} s)`);
   }
   return dir;
@@ -765,8 +773,8 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
     const pending = plan.scenes.filter((s) => !s.cached);
 
     if (pending.length > 0) {
-      const { serveUrl, composition, browserExecutable } = await openComposition(props);
-      // Mục 5.4: tối đa 2 cảnh song song; RAM trống dưới 12 GB thì về 1; `--scene-concurrency N` ghi đè.
+      const { serveUrl, composition, browserExecutable, chromeMode } = await openComposition(props);
+      // Mục 5.4: tối đa 2 cảnh song song; RAM đang dùng từ 12 GB (máy 16 GB: trống dưới 4 GB) thì về 1; `--scene-concurrency N` ghi đè.
       const sceneOverride = parseSceneOverride();
       let activeLimit = 1;
       let done = 0;
@@ -796,6 +804,7 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
           outputLocation: tmpOut,
           inputProps: props,
           browserExecutable,
+          chromeMode,
           chromiumOptions,
           concurrency: Math.max(1, Math.floor(concurrency / activeLimit)),
           timeoutInMilliseconds,
@@ -847,7 +856,7 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
   const preview720 = hasFlag("--preview-quality") && (props.aspect ?? "16:9") === "16:9";
   rmSync(previewMarker(output), { force: true });
   if (preview720) writeFileSync(previewMarker(output), "1280x720\n", "utf8");
-  const { serveUrl, composition, browserExecutable } = await openComposition(props);
+  const { serveUrl, composition, browserExecutable, chromeMode } = await openComposition(props);
   const report = progressReporter(output);
   let shown = "";
   const fullT0 = Date.now();
@@ -859,6 +868,7 @@ async function render(visualsPath: string, projectPath: string): Promise<string>
     outputLocation: output,
     inputProps: props,
     browserExecutable,
+    chromeMode,
     chromiumOptions,
     concurrency,
     timeoutInMilliseconds,

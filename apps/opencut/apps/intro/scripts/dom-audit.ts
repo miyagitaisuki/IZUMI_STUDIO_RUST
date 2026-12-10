@@ -7,7 +7,7 @@
  */
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { basename, dirname, resolve } from "node:path";
 
 import { bundleApp } from "./bundle.ts";
 import {
@@ -50,10 +50,33 @@ export type LayoutReport = {
 
 export type SharedBrowser = Awaited<ReturnType<typeof openBrowser>>;
 
+/** Đọc và chuẩn hoá `REMOTION_BROWSER` (loại bỏ khoảng trắng / dấu ngoặc kép thừa trên Windows). */
+export function resolveBrowserExecutable(): string | null {
+  const raw = process.env.REMOTION_BROWSER?.trim().replace(/^"(.*)"$/, "$1");
+  return raw ? raw : null;
+}
+
+/** Chọn `chromeMode` phù hợp với `REMOTION_BROWSER` (trình duyệt đầy đủ như Edge/Chrome cần `chrome-for-testing`). */
+export function resolveChromeMode(
+  browserExecutable: string | null | undefined,
+): "headless-shell" | "chrome-for-testing" | undefined {
+  const env = process.env.REMOTION_CHROME_MODE?.trim();
+  if (env) {
+    if (env === "headless-shell" || env === "chrome-for-testing") return env;
+    console.warn(`[remotion] REMOTION_CHROME_MODE=${JSON.stringify(env)} không hợp lệ; bỏ qua.`);
+  }
+  if (browserExecutable && !/headless-shell/i.test(basename(browserExecutable))) {
+    return "chrome-for-testing";
+  }
+  return undefined;
+}
+
 /** Mở Chromium với đúng tuỳ chọn của audit; preview dùng chung được. */
 export function openAuditBrowser(): Promise<SharedBrowser> {
+  const browserExecutable = resolveBrowserExecutable();
   return openBrowser("chrome", {
-    browserExecutable: process.env.REMOTION_BROWSER || null,
+    browserExecutable,
+    chromeMode: resolveChromeMode(browserExecutable),
     chromiumOptions: CHROMIUM_OPTIONS,
     logLevel: "error",
   });
