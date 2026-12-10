@@ -53,6 +53,12 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
+### 2026-12-10: Highlight ngữ pháp chuyển sang xanh (chốt 1A + 2A) (`6e0ce35`)
+
+- `[[...]]` dùng `EC-01` (`navy` trên `sky`, gạch chân `navySoft`); đỏ giữ làm mực chấm bài (dấu "Đúng!", khoanh) và lỗi sai, không đổi component sẵn có. Cụm có furigana vẽ bằng `inline-block` để ô xanh bao luôn furigana, đọc được cả trên bong bóng nền navy.
+- Thêm màu `EC-02..EC-08` vào `C`; cập nhật `DESIGN.md` mục 2.1, 3.3, 3.6. Test: `src/lesson/highlight.test.tsx`.
+- Preset ảnh bài giảng của IMEJI v2 thêm negative prompt chống nền cam, hoàng hôn.
+
 ### 2026-12-10: Bản Short không đứng hình (`2eedec2`)
 
 - Thẻ ví dụ chỉ hiện hai thẻ gần nhất; bản dịch hiện sau câu tiếng Nhật 2 giây (`src/lesson/short-cards.ts`). Bài `try-n2-1-8` thêm ví dụ cho câu 9–11.

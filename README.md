@@ -70,6 +70,7 @@ IZUMI_STUDIO_RUST/
 
 ## 6. Lịch sử thay đổi
 
+* **2026-12-10 (`6e0ce35`):** Quy chuẩn màu video (chốt 1A + 2A): giữ bảng `C` xanh–trắng; highlight ngữ pháp `[[...]]` chuyển từ đỏ sang xanh `EC-01` (có furigana thì ô xanh bao luôn furigana), đỏ giữ làm mực chấm bài (dấu "Đúng!", khoanh) và lỗi sai, không đổi component sẵn có; thêm màu `EC-02..EC-08` vào `C`, ghi `DESIGN.md` 2.1/3.3/3.6 và quy tắc 17 trong `CLAUDE.md`; preset ảnh bài giảng của IMEJI v2 thêm negative prompt chống nền cam, hoàng hôn.
 * **2026-12-10 (`6356880`):** Hub nhả khoá GPU khi tiến trình giữ khoá đã thoát, nên hủy build không còn khoá GPU tới hết TTL. `/gpu/acquire` nhận thêm `pid` (không bắt buộc), pipeline tự gửi; `izumi hub lease` không gửi nên giữ nguyên cách cũ.
 * **2026-12-10 (`2eedec2`):** Bản Short chỉ hiện hai thẻ ví dụ gần nhất, bản dịch hiện sau câu tiếng Nhật 2 giây, hết lỗi đứng hình `short qc` của `try-n2-1-8`.
 * **2026-12-10 (`0c89810`, `2eedec2`):** Sửa giọng đọc số hai lần (`3問{さんもん}` từng đọc "san san-mon"): textts bỏ chữ số (và 第) khi furigana đã đọc cả số, giữ số khi chỉ chú âm hậu tố (`1番{ばん}`). Nhãn bản Short lấy `level` trong `project.yaml` thay vì luôn N5. Lưu ý: cache bước `tts` của pipeline không đổi theo code textts, bài cũ phải xóa audio để đọc lại.
