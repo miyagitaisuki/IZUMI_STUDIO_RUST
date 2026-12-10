@@ -1,5 +1,5 @@
 {
-  "_doc": "Preset 5: Chuyển chương năng động — whip_pan + bảng chỉ dẫn 3D + confetti.",
+  "_doc": "Preset 5: Chuyển chương năng động — whip_pan + confetti.",
   "resolution": [
     1920,
     1080
@@ -25,28 +25,7 @@
       "speaking": true
     }
   ],
-  "props": [
-    {
-      "name": "chapter_sign",
-      "kind": "sign",
-      "color": [
-        0.95,
-        0.55,
-        0.22
-      ],
-      "depth": 3.5,
-      "x": 0.36,
-      "y": 0.08,
-      "scale": 0.72,
-      "rotation": [
-        5,
-        -15,
-        0
-      ],
-      "spin": 20,
-      "bob": 0.025
-    }
-  ],
+  "props": [],
   "atmosphere": {
     "preset": "morning",
     "particles": "confetti",

@@ -30,6 +30,10 @@ import time
 from pathlib import Path
 
 import bpy
+from mathutils import Matrix
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import framing  # noqa: E402
 
 MARK = "IZUMI_RESULT "
 
@@ -136,6 +140,37 @@ def unlit_image_material(name, image_path):
     else:
         mat.blend_method = "BLEND"
     return mat, img
+
+
+def clean_cutout(img, erode=2):
+    """Khử viền tách nền bẩn của sprite: co alpha `erode` px rồi làm mềm 1 px (chỉ trong bộ nhớ).
+
+    Trả bbox (trái, đáy, phải, đỉnh) 0..1 của phần có hình.
+    """
+    import numpy as np
+
+    w, h = img.size
+    px = np.empty(w * h * 4, dtype=np.float32)
+    img.pixels.foreach_get(px)
+    px = px.reshape(h, w, 4)
+    alpha = px[:, :, 3]
+    solid = alpha > 0.03
+    if not solid.any() or solid.all():
+        return (0.0, 0.0, 1.0, 1.0)
+
+    def neighbours(a):
+        p = np.pad(a, 1, mode="edge")
+        return [p[1 + dy:h + 1 + dy, 1 + dx:w + 1 + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
+
+    if erode > 0:
+        for _ in range(erode):
+            alpha = np.minimum.reduce(neighbours(alpha))
+        px[:, :, 3] = sum(neighbours(alpha)) / 9.0
+        img.pixels.foreach_set(px.ravel())
+        img.pack()
+    rows = np.flatnonzero(solid.any(axis=1))
+    cols = np.flatnonzero(solid.any(axis=0))
+    return (cols[0] / w, rows[0] / h, (cols[-1] + 1) / w, (rows[-1] + 1) / h)
 
 
 def image_plane(name, image_path, width, height, location):
@@ -504,6 +539,7 @@ def main():
         placed["background"] = image_plane("background", resolve(bg["image"]), w, h, (0, d, eye_z - h / 2))
 
     char_objs = []
+    boxes = []
     for i, layer in enumerate(spec.get("layers") or []):
         d = float(layer.get("depth", 5))
         fw, fh = frustum(cam_data, d, aspect)
@@ -514,6 +550,8 @@ def main():
         x = fw / 2 * float(layer.get("x", 0))
         z = eye_z - fh / 2 + fh * float(layer.get("bottom", 0))
         ob = image_plane(layer.get("name") or f"layer{i}", resolve(layer["image"]), w, h, (x, d - i * 0.001, z))
+        # `image_plane` dùng lại đúng datablock `img` (check_existing), nên sửa pixel ở đây là đủ.
+        boxes.append((ob, layer, w, h, clean_cutout(img, int(layer.get("defringe", 2)))))
         placed[ob.name] = ob
         char_objs.append((ob, layer))
 
@@ -565,6 +603,35 @@ def main():
 
     pose_from = cam_spec.get("from")
     pose_to = cam_spec.get("to") or pose_from
+
+    # Khoá trần kích thước/vị trí nhân vật theo cả hai đầu cú máy; ghi lại vùng nhân vật cho DOM audit.
+    poses = []
+    for pose, lens in ((pose_from, lens_from), (pose_to, lens_to)):
+        cx, cy, cz = cam_pose(pose)
+        poses.append((cx, cy, cz, lens))
+    regions = []
+    for ob, layer, w, h, bbox in boxes:
+        x, y, z = ob.location
+        scale, shift, lift = (1.0, 0.0, 0.0)
+        if layer.get("safe_frame", True):
+            scale, shift, lift = framing.fit_character(x, z, w, h, y, bbox, poses, aspect)
+        if scale != 1.0 or shift or lift:
+            z += lift
+            ob.location.x, ob.location.z = x + shift, z
+            ob.data.transform(Matrix.Scale(scale, 4))
+            print(f"safe_frame {ob.name}: scale {scale:.2f}, dx {shift:.2f}, dz {lift:.2f}", flush=True)
+        left, bottom, right, top = bbox
+        corners = [
+            framing.project(x + shift + (u - 0.5) * w * scale, z + v * h * scale, y, pose, aspect)
+            for pose in poses for u in (left, right) for v in (bottom, top)
+        ]
+        xs = [min(1.0, max(0.0, (cx + 1) / 2)) for cx, _ in corners]
+        ys = [min(1.0, max(0.0, 1 - cy)) for _, cy in corners]
+        regions.append({
+            "name": ob.name,
+            "x": round(min(xs), 4), "y": round(min(ys), 4),
+            "w": round(max(xs) - min(xs), 4), "h": round(max(ys) - min(ys), 4),
+        })
     cam.location = cam_pose(pose_from)
     cam.rotation_euler = cam_rot(pose_from)
     cam_data.lens = lens_from
@@ -630,10 +697,13 @@ def main():
             scene.render.image_settings.file_format = "FFMPEG"
             scene.render.ffmpeg.format = "MPEG4"
             scene.render.ffmpeg.codec = "H264"
-            scene.render.ffmpeg.constant_rate_factor = "HIGH"
+            scene.render.ffmpeg.constant_rate_factor = "PERC_LOSSLESS"
             scene.render.filepath = str(out)
         bpy.ops.render.render(animation=True)
         rendered, outputs = frames, [str(out)]
+        if fmt != "png":
+            # Toạ độ 0..1 từ góc trên trái; Remotion DOM audit đọc để chữ không đè lên nhân vật.
+            out.with_suffix(".layout.json").write_text(json.dumps({"characters": regions}), encoding="utf-8")
     secs = time.time() - t0
     print(MARK + json.dumps({
         "ok": True, "engine": scene.render.engine, "frames": rendered, "fps": fps, "character_step": char_step,

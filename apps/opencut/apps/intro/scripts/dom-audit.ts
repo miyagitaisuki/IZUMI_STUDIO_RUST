@@ -6,17 +6,20 @@
  * across every scene and writes `layout_report.json`.
  */
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, resolve } from "node:path";
 
 import { bundleApp } from "./bundle.ts";
 import {
   DOM_AUDIT_PREFIX,
+  characterOverlapViolations,
   getSafeZoneSpec,
   type DomAuditFramePayload,
   type DomAuditViolation,
+  type CharacterRegion,
 } from "../src/lesson/dom-audit-core.ts";
 import type { Aspect, LessonProps } from "../src/lesson/types.ts";
+import { isCharacterShot } from "../src/lesson/video-bg.ts";
 
 const FPS = 30;
 const CHROMIUM_OPTIONS = { gl: "angle" as const };
@@ -47,6 +50,14 @@ export type LayoutReport = {
     violations: DomAuditViolation[];
   }[];
 };
+
+/** Đọc `<shot>.layout.json` mà `izumi_blender` ghi cạnh video; shot cũ chưa có file thì lấy nửa phải mặc định. */
+export function characterRegions(root: string, background: unknown): CharacterRegion[] {
+  if (typeof background !== "string" || !isCharacterShot(background)) return [];
+  const sidecar = resolve(root, "public", background.replace(/\.[^./]+$/, ".layout.json"));
+  if (!existsSync(sidecar)) return [{ name: "default", x: 0.57, y: 0.12, w: 0.36, h: 0.88 }];
+  return (JSON.parse(readFileSync(sidecar, "utf8")) as { characters: CharacterRegion[] }).characters;
+}
 
 export type SharedBrowser = Awaited<ReturnType<typeof openBrowser>>;
 
@@ -164,7 +175,13 @@ export async function runDomAudit(params: {
           },
         });
 
-        const vList = captured?.violations ?? [];
+        const background = (seg.scene as { background?: unknown }).background;
+        const vList = [
+          ...(captured?.violations ?? []),
+          ...(aspect === "16:9"
+            ? characterOverlapViolations(captured?.elements ?? [], characterRegions(root, background), viewport.width, viewport.height)
+            : []),
+        ];
         mergedViolations.push(...vList);
         lastElements = captured?.elements ?? [];
         lastMetrics = captured?.metrics;
