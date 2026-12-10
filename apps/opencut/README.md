@@ -53,6 +53,12 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
+### 2026-12-10: Highlight ngữ pháp nổi hơn, gọn prompt ảnh (`20b94f0`)
+
+- `[[...]]`: ô navy đặc chữ trắng, viền sky; trên bong bóng navy (`onDark`) đảo thành ô sky. Ô sky cũ chìm trên thẻ nền sky.
+- Preset ảnh chỉ còn `orange background, warm amber wash`; bỏ `no sunset`, `no orange` khỏi đuôi prompt chính.
+- Skill soạn bài và `scripts/vislib/CATALOG.md` ghi "highlight xanh".
+
 ### 2026-12-10: Highlight ngữ pháp chuyển sang xanh (chốt 1A + 2A) (`6e0ce35`)
 
 - `[[...]]` dùng `EC-01` (`navy` trên `sky`, gạch chân `navySoft`); đỏ giữ làm mực chấm bài (dấu "Đúng!", khoanh) và lỗi sai, không đổi component sẵn có. Cụm có furigana vẽ bằng `inline-block` để ô xanh bao luôn furigana, đọc được cả trên bong bóng nền navy.
