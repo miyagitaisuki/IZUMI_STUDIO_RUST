@@ -77,7 +77,7 @@ hoặc sửa tới component. Component sẵn có dùng đỏ để chấm, khoa
 
 | Mã | Ngữ cảnh | Nền / pill | Chữ / icon | Viền / gạch chân | Tương phản | Ký hiệu CUD |
 |---|---|---|---|---|---|---|
-| EC-01 | Điểm ngữ pháp chính, `[[...]]` | `sky` | `navy` | gạch chân `navySoft` 3 px (5,49:1) | 8,49:1 | Gạch chân đậm |
+| EC-01 | Điểm ngữ pháp chính, `[[...]]` | `navy` đặc (trên nền navy: `sky`) | trắng (trên nền navy: `navy`) | viền `sky` 2 px (trên nền navy: gạch chân `navySoft`) | 10,36:1 (đảo: 8,49:1) | Ô đặc |
 | EC-02 | Tách trợ từ, chia thể | `indigoSoft` | `indigoText` | `#c7d2fe` 1 px | 8,88:1 | Khung bo tròn |
 | EC-03 | Lỗi sai, cấm dùng | `redSoft` | `redText` | `redBorder` 1,5 px | 5,30:1 | Bắt buộc `×` |
 | EC-04 | Ô đáp án đúng | `mint` | `checkText` | success-400 1,5 px | 6,68:1 | Bắt buộc `○` (hoặc `✓`); dấu chấm "Đúng!" vẫn đỏ |
@@ -190,7 +190,7 @@ Lời đọc bằng tiếng Nhật; khung thoại có tiếng Việt ở trên. 
   (`dust_particles`).
 - **Không dùng hiệu ứng blend video/ảnh ánh sáng (bokeh, light leak, sunbeam, sparkle_dust)** trong video (đã gỡ khỏi hệ thống overlay).
 - **Ô sọc kẻ vở (`grid_notebook`)** chỉ dùng trong slide giới thiệu ngữ pháp (`grammar`, bảng phấn giới thiệu mẫu), không dùng ngẫu nhiên trong các cảnh ví dụ (`kaiwa`, `dialogue`).
-- **Highlight ngữ pháp (`[[...]]`)** bắt buộc dùng `EC-01` (`navy` trên `sky`, gạch chân `navySoft`) khi mẫu ngữ
+- **Highlight ngữ pháp (`[[...]]`)** bắt buộc dùng `EC-01` (ô `navy` đặc, chữ trắng; trên bong bóng navy đảo thành ô `sky`) khi mẫu ngữ
   pháp đang dạy xuất hiện trong `kaiwa`, `dialogue` và bảng cấu trúc. Điểm ngữ pháp không dùng đỏ: đỏ là mực chấm
   bài và lỗi sai (mục 2.1).
 - **Tiêu đề hiển thị cho khán giả** không chứa ghi chú hậu trường/kịch bản (ví dụ: không ghi `"3 nhân vật"`, `"2 nhân vật"`).
@@ -218,9 +218,10 @@ Lời đọc bằng tiếng Nhật; khung thoại có tiếng Việt ở trên. 
 
 - **[đề xuất]** Đuôi prompt chung cho `image_prompt`:
   `clean flat anime illustration, pastel colors, crisp bright daylight, cool cerulean blue and clean white palette,
-  airy anime background, no sunset, no orange, no warm amber tint, no text, no logo, no watermark`.
+  airy anime background, no text, no logo, no watermark`.
+  Không viết `no sunset`, `no orange` vào prompt chính: model SD không hiểu phủ định và có thể kéo ra đúng màu đó.
 - Preset ảnh bài giảng của IMEJI v2 (`ui_flat`, `concept_mini`, `char_*`) tự thêm negative prompt
-  `orange background, sunset, warm amber wash, red text on orange`.
+  `orange background, warm amber wash`.
 
 ### 3.7 Theo mùa
 

@@ -143,20 +143,21 @@ export const Jp: React.FC<{
   auditRole?: string;
   /** Furigana size relative to the text; dialogue boxes use `DIALOGUE_RT`. */
   rtScale?: number;
-  /** Dark background (e.g. navy chat bubble). Highlights need nothing extra: the EC-01 pill carries its own contrast. */
+  /** Dark background (e.g. navy chat bubble): the highlight inverts to a sky pill so it does not melt into it. */
   onDark?: boolean;
-}> = ({ text, style, auditId, auditRole, rtScale = 0.42 }) => {
+}> = ({ text, style, auditId, auditRole, rtScale = 0.42, onDark = false }) => {
   const hasFuri = RUBY.test(text);
   RUBY.lastIndex = 0;
   const nodes: ReactNode[] = [];
   let last = 0;
-  // EC-01: navy on sky with a navySoft underline. Red is kept for mistakes only.
+  // EC-01: a solid navy pill with a sky ring; on a navy background it inverts to a sky pill.
   const hlStyle: CSSProperties = {
-    color: C.navy,
-    backgroundColor: C.sky,
-    borderBottom: `3px solid ${C.navySoft}`,
+    ...(onDark
+      ? { color: C.navy, backgroundColor: C.sky, borderBottom: `3px solid ${C.navySoft}` }
+      : { color: "#ffffff", backgroundColor: C.navy, boxShadow: `0 0 0 2px ${C.sky}` }),
     borderRadius: 6,
-    padding: "0 4px",
+    padding: "0 6px",
+    margin: "0 0.12em", // keeps a neighbouring word's overhanging furigana off the pill
     fontWeight: 800,
     boxDecorationBreak: "clone",
     WebkitBoxDecorationBreak: "clone",

@@ -27,7 +27,7 @@ Tham khảo chi tiết khung 9 bước và kỹ thuật lời nói trong `refere
 2. **Từ vựng trọng tâm (8–12 từ):** Cảnh `vn` kèm `bubble` / `cards` / `danmaku` (cách xa cô Izumi bên phải, giữ `bubble` tóm tắt ở câu chốt cuối cảnh).
 3. **Ngữ pháp (mỗi mẫu đi theo chu trình phân vai & 4 nhịp — dẫn từ tình huống & bản chất trước công thức):**
    - **Nhịp 1 — Tình huống rắc rối/giao tiếp thực tế, lý do cần dùng & bản chất:** Mở bằng câu hỏi tu từ hoặc thắc mắc thật từ Hana/Fumi (`[3]`/`[2]`) → cô Izumi dẫn theo chuỗi suy nghĩ tự nhiên của người nói, **so sánh với cấu trúc gần nhất đã biết** để học viên hiểu bản chất trước khi nhìn công thức.
-   - **Nhịp 2 — Cầu nối sang công thức cốt lõi trên bảng đen:** Dùng câu tóm tắt + câu cầu nối tự nhiên nối từ tình huống sang bảng đen (`chalkboard` / `compare` / `grammar`), chốt công thức, **highlight đỏ** ngữ pháp bằng `[[...]]`, giữ văn phong lớp học trực tiếp, rồi chốt 1 câu tóm tắt chuyển sang phần luyện tập.
+   - **Nhịp 2 — Cầu nối sang công thức cốt lõi trên bảng đen:** Dùng câu tóm tắt + câu cầu nối tự nhiên nối từ tình huống sang bảng đen (`chalkboard` / `compare` / `grammar`), chốt công thức, **highlight xanh** ngữ pháp bằng `[[...]]`, giữ văn phong lớp học trực tiếp, rồi chốt 1 câu tóm tắt chuyển sang phần luyện tập.
    - **Nhịp 3 — Khai triển từ động + Bình luận dí dỏm:** `board.drills` (`mode: "attach"`) liệt kê 4 từ/cụm thay thế: cô/Fumi/Hana đọc từ gốc → `[pause=3000]` → đọc câu hoàn chỉnh → `[pause=2000]`; kết bằng 1 câu tương tác hài hước giữa Hana/Fumi/cô Izumi và 1 câu chuyển ý sang nhịp sau.
    - **Nhịp 4 — Luyện đặt câu nhanh (2–4 câu):** `board.drills` (`mode: "quiz"`), đọc từ gợi ý → `[pause=5000]` (đồng hồ đếm ngược 5s) → đáp án (có thể để Fumi/Hana đọc hoặc tranh tài trả lời cùng cô), cuối nhịp có câu tóm tắt chuyển sang phần tiếp theo.
 4. **Hội thoại 3 bước (bắt buộc sau khi dạy xong ngữ pháp):**
@@ -83,7 +83,7 @@ Hãy đóng vai một **giáo viên ngoại ngữ giàu kinh nghiệm**. Khi vi�
 - **Furigana cho mọi chữ Hán** theo cú pháp `漢字{かんじ}`, kể cả trong `visuals.json`. Luôn đặt `{...}` ngay sau chữ Hán (ví dụ `お悩{なや}み`, **cấm** viết `お悩み{なや}み` vì sẽ bị sót dấu ngoặc `{なや}` ra màn hình).
 - **Không đưa ghi chú hậu trường vào tiêu đề cho khán giả:** Tuyệt đối không viết nhãn nội bộ như `"3 nhân vật"`, `"2 nhân vật"`, `"Scene 1"` lên `title` của cảnh hay bảng `kaiwa`.
 - **Giải thích ngữ pháp phải rõ ràng (ít nhất 2 câu):** Khi giới thiệu mỗi mẫu ngữ pháp, cô Izumi phải giải thích tối thiểu 2 câu (ý nghĩa cốt lõi + cách chia/sắc thái/ngữ cảnh sử dụng), không chỉ nói 1 câu cụt lủn.
-- **Highlight đỏ mẫu ngữ pháp trong hội thoại ví dụ:** Mọi câu trong `kaiwa` và `dialogue` có chứa mẫu ngữ pháp đang dạy **bắt buộc bọc `[[...]]`** để hiển thị màu đỏ nổi bật (trên bong bóng xanh đậm `<Jp onDark>` tự bọc pill trắng giữ màu đỏ rõ nét).
+- **Highlight xanh mẫu ngữ pháp trong hội thoại ví dụ:** Mọi câu trong `kaiwa` và `dialogue` có chứa mẫu ngữ pháp đang dạy **bắt buộc bọc `[[...]]`** để hiển thị ô xanh navy chữ trắng nổi bật (trên bong bóng xanh đậm `<Jp onDark>` đảo thành ô xanh nhạt chữ navy).
 - **Hiệu ứng bề mặt (`DESIGN.md` 3.3):** Không dùng hiệu ứng blend video/ảnh ánh sáng (bokeh, light leak, sunbeam, sparkle_dust — đã gỡ khỏi overlay). Ô sọc kẻ vở (`grid_notebook`) **chỉ dùng trong slide giới thiệu ngữ pháp**, không dùng ngẫu nhiên trong các cảnh ví dụ.
 - **Vai cố định:** `[1]` **Izumi** (`1431611904`), `[2]` **ふみ** (`606865152`), `[3]` **はな** (`1325133120`).
 - **Tốc độ đọc & Âm thanh (i5-11400F + RTX 5060 Ti 16GB):**

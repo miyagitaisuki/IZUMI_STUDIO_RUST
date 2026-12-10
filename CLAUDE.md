@@ -53,7 +53,7 @@
     `apps/opencut/apps/intro/src/lesson/theme.tsx` và `apps/opencut/DESIGN.md` (mục 2.1, 3.3, 3.6); không tạo bảng
     token HEX thứ hai.
     * Không viết hex ngoài bảng và không dùng nền cam, ấm toàn khung (gây lỗi "nền cam chữ đỏ").
-    * Điểm ngữ pháp (`[[...]]`, `EC-01`) dùng xanh: `navy` trên `sky`, gạch chân `navySoft`. Điểm ngữ pháp không dùng đỏ.
+    * Điểm ngữ pháp (`[[...]]`, `EC-01`) dùng xanh: ô `navy` đặc chữ trắng (trên nền navy đảo thành ô `sky`). Điểm ngữ pháp không dùng đỏ.
     * Đỏ là mực chấm bài kiểu Nhật (dấu "Đúng!", ○, khoanh, chỉ dòng đang giảng) và lỗi sai (`×`): không đổi
       các dấu đỏ sẵn có sang xanh.
     * Pill màu nóng (`EC-03`, `EC-05`) chiếm ≤ 10% vùng an toàn, luôn kèm ký hiệu (`×`, `○`/`✓`, `▲`).
