@@ -36,6 +36,9 @@ pub const HOLDER: &str = "blender_shots";
 pub const DEFAULT_TIMEOUT_SEC: u64 = 2400;
 /// Đệm TTL lease thêm vào tổng thời gian ước tính của lô.
 const LEASE_MARGIN_SEC: u64 = 600;
+/// Khoảng TTL mà hub chấp nhận (`MIN_TTL_SEC`/`MAX_TTL_SEC` của izumi-hub); ngoài khoảng này hub trả 400.
+const LEASE_TTL_MIN_SEC: u64 = 10;
+const LEASE_TTL_MAX_SEC: u64 = 3600;
 /// Phiên bản công thức khóa. Đổi công thức thì đổi chuỗi này (và golden) cùng lúc.
 pub const SHOT_KEY_VERSION: &[u8] = b"izumi-blender-shot-v2\n";
 
@@ -291,9 +294,7 @@ async fn run_batch(
     db: &IzumiDb,
     lease: &mut Option<GpuLeaseGuard>,
 ) -> Result<BlenderShotsOutcome, BlenderShotsError> {
-    let timeout_secs = cfg.timeout.as_secs().max(1);
-    // TTL bao trùm cả lô: mỗi shot tối đa `timeout`, cộng đệm.
-    let ttl = timeout_secs * (specs.len().max(1) as u64) + LEASE_MARGIN_SEC;
+    let ttl = batch_lease_ttl(cfg.timeout, specs.len());
     let mut lease_attempted = false;
     let mut outcome = BlenderShotsOutcome::default();
 
@@ -378,6 +379,17 @@ async fn run_batch(
         });
     }
     Ok(outcome)
+}
+
+/// TTL lease cho cả lô: mỗi shot tối đa `timeout`, cộng đệm, kẹp trong khoảng hub chấp nhận.
+fn batch_lease_ttl(timeout: Duration, shots: usize) -> u64 {
+    let shots = u64::try_from(shots.max(1)).unwrap_or(u64::MAX);
+    timeout
+        .as_secs()
+        .max(1)
+        .saturating_mul(shots)
+        .saturating_add(LEASE_MARGIN_SEC)
+        .clamp(LEASE_TTL_MIN_SEC, LEASE_TTL_MAX_SEC)
 }
 
 async fn render_one(
@@ -499,6 +511,15 @@ async fn kill_tree(pid: Option<u32>, child: &mut Child) {
 #[cfg(test)]
 mod single_shot_tests {
     use super::*;
+
+    #[test]
+    fn batch_lease_ttl_stays_within_hub_limits() {
+        let per_shot = Duration::from_secs(DEFAULT_TIMEOUT_SEC);
+        assert_eq!(batch_lease_ttl(per_shot, 1), 3000);
+        assert_eq!(batch_lease_ttl(per_shot, 2), 3600);
+        assert_eq!(batch_lease_ttl(per_shot, usize::MAX), 3600);
+        assert_eq!(batch_lease_ttl(Duration::ZERO, 0), 601);
+    }
 
     #[tokio::test]
     async fn run_one_shot_hits_cache_without_spawning_python() {

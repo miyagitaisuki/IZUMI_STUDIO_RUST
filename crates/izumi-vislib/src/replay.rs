@@ -1212,7 +1212,7 @@ fn call_lesson<'a>(
                 kw: kwargs,
                 names: NAMES,
             };
-            c.check_all_known(&["anchor"])?;
+            c.check_all_known(&["anchor", "overlay"])?;
             let lesson = ctx.lesson(self_raw)?;
             let layout = ctx.str_or(c.get("layout"), "bubbles")?;
             let title = ctx.opt_str(c.get("title"))?;
@@ -1221,17 +1221,19 @@ fn call_lesson<'a>(
             let background = ctx.opt_val(c.get("background"))?;
             let hide = ctx.bool_or(c.get("hide_sprite"), false)?;
             let anchor = ctx.anchor_arg(kwargs.get("anchor"))?;
-            lesson
-                .dialogue(
-                    cue.as_ref(),
-                    until.as_ref(),
-                    background,
-                    title.as_deref(),
-                    &layout,
-                    hide,
-                    anchor.as_ref(),
-                )
-                .map(Ret::Val)
+            let mut scene = lesson.dialogue(
+                cue.as_ref(),
+                until.as_ref(),
+                background,
+                title.as_deref(),
+                &layout,
+                hide,
+                anchor.as_ref(),
+            )?;
+            if let (Some(v), PyValue::Dict(d)) = (ctx.opt_val(kwargs.get("overlay"))?, &mut scene) {
+                d.insert("overlay", v);
+            }
+            Ok(Ret::Val(scene))
         }
         "conv" => {
             const NAMES: &[&str] = &["d", "cue", "until"];
@@ -1344,6 +1346,7 @@ fn call_lesson<'a>(
                 "caption_safe",
                 "allow_static",
                 "background",
+                "hide_sprite",
                 "overlay",
                 "accent",
                 "notes",
@@ -1377,6 +1380,7 @@ fn call_lesson<'a>(
                 caption_safe: ctx.bool_or(c.get("caption_safe"), true)?,
                 allow_static: ctx.bool_or(c.get("allow_static"), false)?,
                 background: ctx.opt_val(c.get("background"))?,
+                hide_sprite: ctx.bool_or(c.get("hide_sprite"), false)?,
                 overlay: ctx.opt_val(c.get("overlay"))?,
                 accent: ctx.opt_str(c.get("accent"))?,
                 notes: ctx.opt_str(c.get("notes"))?,

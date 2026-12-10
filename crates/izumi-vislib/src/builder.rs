@@ -1116,6 +1116,8 @@ pub struct CustomSceneArgs {
     pub allow_static: bool,
     /// `background`; `None` hoặc rỗng thì lấy nền mặc định của trang phục.
     pub background: Option<PyValue>,
+    /// `hide_sprite`.
+    pub hide_sprite: bool,
     /// `overlay`.
     pub overlay: Option<PyValue>,
     /// `accent`.
@@ -1272,6 +1274,9 @@ impl<'a> Lesson<'a> {
             _ => self.default_bg.clone(),       // CLONE_REASON: như trên.
         };
         d.insert("background", background);
+        if a.hide_sprite {
+            d.insert("hide_sprite", PyValue::Bool(true));
+        }
         if let Some(t) = &anchor {
             d.insert("anchor", PyValue::Dict(t.to_dict()));
         }

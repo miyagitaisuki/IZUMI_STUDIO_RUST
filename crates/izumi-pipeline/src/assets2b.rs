@@ -312,7 +312,17 @@ fn pending_visuals(data: &Value) -> Result<Vec<PendingVisual>, Assets2bError> {
     Ok(pending)
 }
 
-/// `style_preset` lấy của mục, không có thì của cảnh; `seed` của mục, mặc định 42.
+/// Preset khi mục và cảnh không chỉ định. Prompt xin khung 16:9 là nền cảnh: `ui_flat` ra icon
+/// 256×256 không dùng làm nền được, nên dùng `bg_anime` (khác biệt có chủ đích với bản Python).
+fn default_style(prompt: &str) -> &'static str {
+    if prompt.contains("16:9") {
+        "bg_anime"
+    } else {
+        "ui_flat"
+    }
+}
+
+/// `style_preset` lấy của mục, không có thì của cảnh, rồi theo prompt; `seed` của mục, mặc định 42.
 fn visual_spec(
     sid: &str,
     prompt: &Value,
@@ -324,12 +334,14 @@ fn visual_spec(
             .filter(|s| truthy(Some(*s)))
             .map(as_text)
     };
+    let prompt = as_text(prompt);
+    let style_preset = style(item)
+        .or_else(|| scene.and_then(style))
+        .unwrap_or_else(|| default_style(&prompt).to_owned());
     Ok(ImageSpec {
         raw: Value::Null,
-        prompt: as_text(prompt),
-        style_preset: style(item)
-            .or_else(|| scene.and_then(style))
-            .unwrap_or_else(|| "ui_flat".to_owned()),
+        prompt,
+        style_preset,
         width: None,
         height: None,
         negative: String::new(),
@@ -489,7 +501,7 @@ fn image_spec(sid: &str, idx: usize, raw: Value) -> Result<ImageSpec, Assets2bEr
         .get("style_preset")
         .filter(|v| truthy(Some(*v)))
         .map(as_text)
-        .unwrap_or_else(|| "ui_flat".to_owned());
+        .unwrap_or_else(|| default_style(&prompt).to_owned());
     let width = optional_u32(&raw, "width", sid, idx)?;
     let height = optional_u32(&raw, "height", sid, idx)?;
     let negative = raw
@@ -1065,6 +1077,22 @@ mod tests {
         let err = verify_approved(&dir).expect_err("must reject edited storyboard");
         assert!(err.to_string().contains("modified since approval"));
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn widescreen_prompt_defaults_to_background_preset() {
+        let style = |prompt: &str, item: Value| {
+            visual_spec("s1", &json!(prompt), &item, None)
+                .expect("spec")
+                .style_preset
+        };
+        let bg = "office hall, 16:9 visual novel background";
+        assert_eq!(style(bg, json!({})), "bg_anime");
+        assert_eq!(style("red apple icon", json!({})), "ui_flat");
+        assert_eq!(style(bg, json!({ "style_preset": "ui_flat" })), "ui_flat");
+
+        let from_storyboard = image_spec("s1", 0, json!({ "prompt": bg })).expect("spec");
+        assert_eq!(from_storyboard.style_preset, "bg_anime");
     }
 
     #[test]

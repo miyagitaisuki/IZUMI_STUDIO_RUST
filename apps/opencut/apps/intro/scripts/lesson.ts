@@ -317,8 +317,14 @@ async function openComposition(props: LessonProps, puppeteerInstance?: SharedBro
 async function openById(id: string, props: Record<string, unknown>) {
   const serveUrl = await bundleApp(root);
   const browserExecutable = process.env.REMOTION_BROWSER || null;
-  const composition = await selectComposition({ serveUrl, id, inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds });
-  return { serveUrl, composition, browserExecutable };
+  // `selectComposition` tự mở trình duyệt thì treo "setting up the headless browser"; đưa sẵn trình duyệt thì không.
+  const browser = await openAuditBrowser();
+  try {
+    const composition = await selectComposition({ serveUrl, id, inputProps: props, puppeteerInstance: browser, chromiumOptions, timeoutInMilliseconds });
+    return { serveUrl, composition, browserExecutable };
+  } finally {
+    await browser.close({ silent: true });
+  }
 }
 
 /** Copies a picture next to a scene into public/_lesson/ and returns where Remotion finds it. */
@@ -349,7 +355,7 @@ async function thumbnail(jsonPath: string): Promise<string> {
  * Picture only (silent); the voice is cut from the project for the same span.
  */
 /** A visual novel card after the grammar part of a Short: its own voice span, in cue order (`vn` in the visuals file). */
-type ShortVnEntry = { cue: number; until_cue?: number; position?: "start" | "end"; background?: string; sprite: string; lines: { cue: number; who: string; text: string; vi?: string }[] };
+type ShortVnEntry = { cue: number; until_cue?: number; position?: "start" | "end"; background?: string; sprite: string; lines: { cue: number; who: string; text: string; vi?: string; sprite?: string }[] };
 
 export function shortProps(visualsPath: string, projectPath: string, grammarCue: number): { props: Record<string, unknown>; spans: [number, number][]; from: number; to: number } {
   const visuals = readJson<VisualsFile>(visualsPath);
@@ -385,7 +391,7 @@ export function shortProps(visualsPath: string, projectPath: string, grammarCue:
       end: offset + (end - start),
       background: entry.background,
       sprite: entry.sprite,
-      lines: entry.lines.map((ln) => ({ who: ln.who, text: ln.text, vi: ln.vi, at: offset + (cues[ln.cue].start - start) })),
+      lines: entry.lines.map((ln) => ({ who: ln.who, text: ln.text, vi: ln.vi, sprite: ln.sprite, at: offset + (cues[ln.cue].start - start) })),
     });
     spans.push([start, end]);
     total += end - start;

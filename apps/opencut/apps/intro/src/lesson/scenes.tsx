@@ -279,8 +279,10 @@ const Body: React.FC<{ scene: LessonScene; duration: number; beats?: number[]; b
           </CustomSceneShell>
         );
       }
+      // Panel nền trong suốt trên video (nhân vật Blender): phủ tối sẽ làm mờ nhân vật.
+      const dim = !(scene.custom_props?.transparentBg === true && /\.(mp4|webm|mov)$/i.test(scene.background ?? ""));
       return (
-        <CustomSceneShell sceneId={scene.id ?? scene.custom_component} captionSafe={scene.caption_safe ?? true}>
+        <CustomSceneShell sceneId={scene.id ?? scene.custom_component} captionSafe={scene.caption_safe ?? true} dim={dim}>
           <Comp
             {...(scene.custom_props ?? {})}
             width={width}
