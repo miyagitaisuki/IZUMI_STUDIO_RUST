@@ -41,7 +41,7 @@ Mọi agent làm việc trong repo này theo **cùng một bộ luật**, dù ch
 6. `hub/` và `tools/` chỉ dùng thư viện chuẩn của Python.
    Luật ai được gọi ai giữa các tầng (`services` không import hub, `apps` không import code dịch vụ, `apps` chỉ gọi hub
    qua `izumi_client.py`) và bảng core/beta/lab/deprecated: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). CI kiểm
-   bằng `tools/test_architecture.py`.
+   bằng `crates/izumi-gate/tests/repo_arch.rs`.
 7. Thư viện JS/TS cài một lần ở gốc repo (`bun install`, bun workspace: `apps/opencut/apps/intro` +
    `packages/line_cut`, một bản `remotion`/`react`). Không chạy `bun install` hay `npm install` trong thư mục con.
 8. Chạy dịch vụ qua Izumi (`izumi hub dashboard --up` hoặc `izumi hub start`), để mọi dịch vụ nhận đúng biến `*_URL` và đường dẫn dùng chung.
@@ -127,7 +127,7 @@ R13. **Định dạng câu trả lời khi viết mã:** Thiết kế / Cargo.to
   không có nghĩa là được merge.
 - **Trước khi báo xong,** chạy đủ và báo trung thực kết quả (đỏ thì nói đỏ, bước nào bỏ qua thì nói bỏ qua):
   `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`,
-  `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps`; Python: `ruff check .`, `python tools/test_architecture.py`.
+  `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps`; Python: `ruff check .`; luật tầng repo: `cargo test -p izumi-gate --test repo_arch`.
   Trên Windows có thể chạy gọn bằng `tools/review.ps1`.
 - **Sau khi commit,** ghi hash vào "Lịch sử thay đổi" của `README.md` (quy tắc repo 2); không ghi "Chưa commit".
 - **PR:** mở bản nháp (draft), điền mẫu `.github/pull_request_template.md`, merge bằng merge commit (không squash) để hash

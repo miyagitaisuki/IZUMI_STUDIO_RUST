@@ -53,6 +53,10 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
+### 2026-12-11: Sửa gate doc
+
+`sprite_prescale.rs`: bọc `[0,255]` trong backtick để `cargo doc -D warnings` không coi là link. `CLAUDE.md` trỏ sang guard mới `crates/izumi-gate/tests/repo_arch.rs`.
+
 ### 2026-12-10: Bảng tiêu đề không che nhân vật (`e00527f`)
 
 - Khi nền cảnh tiêu đề là video, bảng dạt trái, rộng tối đa 1040 px, tiêu đề xuống tối đa 2 dòng. DOM audit không thấy nhân vật nằm trong video nên vẫn phải xem ảnh preview.

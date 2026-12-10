@@ -24,7 +24,7 @@
 6. `hub/` và `tools/` chỉ dùng thư viện chuẩn của Python.
    Luật ai được gọi ai giữa các tầng (`services` không import hub, `apps` không import code dịch vụ, `apps` chỉ gọi hub
    qua `izumi_client.py`) và bảng core/beta/lab/deprecated: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). CI kiểm
-   bằng `tools/test_architecture.py`.
+   bằng `crates/izumi-gate/tests/repo_arch.rs`.
 7. Thư viện JS/TS cài một lần ở gốc repo (`bun install`, bun workspace: `apps/opencut/apps/intro` +
    `packages/line_cut`, một bản `remotion`/`react`). Không chạy `bun install` hay `npm install` trong thư mục con.
 8. Chạy dịch vụ qua Izumi (`izumi hub dashboard --up` hoặc `izumi hub start`), để mọi dịch vụ nhận đúng biến `*_URL` và đường dẫn dùng chung.

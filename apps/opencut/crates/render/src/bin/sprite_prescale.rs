@@ -133,7 +133,7 @@ fn premultiply(img: &RgbaImage) -> RgbaImage {
     out
 }
 
-/// Unpremultiply RGBA8: rgb = rgb * 255 / alpha (alpha>0), else (0,0,0,0). Clamp RGB [0,255].
+/// Unpremultiply RGBA8: rgb = rgb * 255 / alpha (alpha>0), else (0,0,0,0). Clamp RGB `[0,255]`.
 fn unpremultiply(img: &RgbaImage) -> RgbaImage {
     let (w, h) = img.dimensions();
     let mut out = RgbaImage::new(w, h);

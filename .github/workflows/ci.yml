@@ -68,6 +68,18 @@ jobs:
         if: needs.changes.outputs.sync_rules == 'true'
         run: bash .github/scripts/sync_agent_rules.sh --check
 
+  # Chạy cho mọi PR, kể cả PR chỉ đổi tài liệu hay Python: gói Drive và import Python
+  # nằm ngoài bộ lọc `rust` của job core-guardrails.
+  repo-arch:
+    name: Luật tầng repo (import Python, client HTTP, gói Drive)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.98.1
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test -p izumi-gate --test repo_arch
+
   core-guardrails:
     needs: changes
     if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.rust == 'true'
