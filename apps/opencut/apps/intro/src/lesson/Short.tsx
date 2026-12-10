@@ -1,3 +1,4 @@
+import { cardWindow, translationShown } from "./short-cards.ts";
 import type { CSSProperties } from "react";
 import { AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
@@ -145,7 +146,9 @@ export const Short: React.FC<ShortProps> = ({ duration, background, title, badge
             </Pop>
           ) : null}
           <div style={{ display: "flex", flexDirection: "column", gap: 28, marginTop: "auto" }}>
-            {items.map((it, i) => (
+            {cardWindow(items.map((it) => it.at), sec).map((i) => {
+              const it = items[i];
+              return (
               <div key={i} style={{ visibility: sec >= it.at - 0.05 ? "visible" : "hidden" }}>
                 <Pop at={it.at} from="right">
                   <div
@@ -164,12 +167,13 @@ export const Short: React.FC<ShortProps> = ({ duration, background, title, badge
                     {it.picture ? <Img src={staticFile(it.picture)} style={{ width: 320, minHeight: 300, objectFit: "cover", flexShrink: 0 }} /> : null}
                     <div style={{ padding: "24px 30px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 12, minWidth: 0 }}>
                       <Jp text={it.text} style={{ fontSize: 50, fontWeight: 800, color: C.navy, lineHeight: 1.55 }} />
-                      {it.translation ? <span style={{ fontSize: 38, fontWeight: 700, color: C.navySoft }}>{it.translation}</span> : null}
+                      {it.translation ? <span style={{ fontSize: 38, fontWeight: 700, color: C.navySoft, visibility: translationShown(it.at, sec) ? "visible" : "hidden" }}>{it.translation}</span> : null}
                     </div>
                   </div>
                 </Pop>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}

@@ -195,7 +195,7 @@ function words(projectPath: string): string {
   const out: Heard[] = [];
   for (const clip of (project.audio ?? []).filter((a) => a.duration)) {
     const wav = join(whisperDir, "voice.wav");
-    const audioPath = resolve(dirname(resolve(projectPath)), clip.path);
+    const audioPath = projectMedia(projectPath, clip.path);
     const decT0 = Date.now();
     const dec = spawnSync(process.env.OPENCUT_FFMPEG || "ffmpeg", ["-y", "-loglevel", "error", "-i", audioPath, "-ar", "16000", "-ac", "1", wav], { stdio: "inherit" });
     if (dec.status !== 0) throw new Error(`ffmpeg could not read ${clip.path}`);
@@ -402,7 +402,7 @@ export function shortProps(visualsPath: string, projectPath: string, grammarCue:
   spans.push([from, to]);
   total += to - from;
   for (const entry of closing) addVn(entry);
-  const defaultBadge = /biz-|business/i.test(basename(visualsPath)) ? "BIZ" : "N5";
+  const defaultBadge = lessonBadge(visualsPath);
   const props = {
     duration: Math.round(total * 1000) / 1000,
     background: g.background ?? "backgrounds/School/classroom-window.jpg",
@@ -471,7 +471,7 @@ async function shortVideo(visualsPath: string, projectPath: string): Promise<str
   const muxT0 = Date.now();
   const mux = spawnSync(
     process.env.OPENCUT_FFMPEG || "ffmpeg",
-    ["-y", "-loglevel", "error", "-i", silent, "-i", audio.path, "-filter_complex", [...cuts, joined].join(";"), "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", out],
+    ["-y", "-loglevel", "error", "-i", silent, "-i", projectMedia(projectPath, audio.path), "-filter_complex", [...cuts, joined].join(";"), "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", out],
     { stdio: "inherit" },
   );
   rmSync(silent, { force: true });
@@ -533,6 +533,19 @@ function writeInkEventsIfAny(visualsPath: string, projectPath: string, videoPath
   if (!events.length) return;
   const out = videoPath.replace(/\.visuals\.mp4$|\.mp4$/i, "") + ".ink-events.json";
   writeFileSync(out, JSON.stringify({ events }, null, 2) + "\n", "utf8");
+}
+
+/** The Short's corner badge: BIZ for business lessons, else `level` from the lesson's `project.yaml` (N5 without one). */
+export function lessonBadge(visualsPath: string): string {
+  if (/biz-|business/i.test(basename(visualsPath))) return "BIZ";
+  const yaml = join(dirname(resolve(visualsPath)), "project.yaml");
+  const level = existsSync(yaml) ? /^level:\s*["']?(N[1-5])\b/m.exec(readFileSync(yaml, "utf8"))?.[1] : undefined;
+  return level ?? "N5";
+}
+
+/** A clip path in `project.json` is relative to the folder holding that file, not to the working directory. */
+export function projectMedia(projectPath: string, clipPath: string): string {
+  return resolve(dirname(resolve(projectPath)), clipPath);
 }
 
 type TimelineSfxEvent = { startSec: number; kind: "pop" | "click" | "whoosh" | "ting" };
