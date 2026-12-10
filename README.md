@@ -70,6 +70,9 @@ IZUMI_STUDIO_RUST/
 
 ## 6. Lịch sử thay đổi
 
+* **2026-12-10 (`33d521e`):** Câu trắc nghiệm 4 đáp án xếp lưới 2×2, đồng hồ đếm ngược giữ chỗ để bố cục không nhảy. `REMOTION_BROWSER` được cắt khoảng trắng và dấu ngoặc kép; trình duyệt đầy đủ (Edge/Chrome) chạy với `chrome-for-testing` ở render, preview, DOM audit và PV nhân vật.
+* **2026-12-10 (nghiệm thu #2):** Đã gộp PR #148. Video `try-n2-9-15` đã sao lưu Drive và hẹn công khai trên YouTube lúc 17:00 (giờ VN): video dài 2026-12-12 (`mPnCCdZrU_Y`), Short 2026-12-13 (`uSFJXNiImNk`).
+
 * **2026-12-10 (`122c3b8`, nghiệm thu #2 `try-n2-9-15`):** `visuals.toml` nhận `id` ở mọi `call` có sẵn, `overlay`/`accent` ở `conv`, `bg`/`overlay` ở `dialogue`, `bg` và `hide_sprite` ở `custom_scene`; `title_card` nhận `background`. `blender-shots` giữ `ttl` khoá GPU trong 10–3600 giây; `blender-shots` và `assets2b` tìm đúng gốc repo (hết đường dẫn lặp). `assets2b` chọn preset mới `bg_anime` cho prompt 16:9. QC Whisper tự dùng `.venv`. Cảnh custom có video nền trong suốt bỏ lớp phủ tối; `openById` dùng chung một trình duyệt nên hết treo `selectComposition`; bản Short giữ đúng sprite từng câu thoại.
 * **2026-12-10 (`7b4fedd`):** Ghi quy trình đăng YouTube qua Data API v3 vào `CLAUDE.md` mục 18, thay cho đăng qua trình duyệt: đường dẫn OAuth client, chuẩn tiêu đề (Option A), mô tả, phụ đề `.srt`, và Short không đặt thumbnail riêng. Script đăng còn ở bản clone ngoài repo.
 * **2026-12-10 (`20b94f0`):** Highlight ngữ pháp đổi thành ô navy đặc chữ trắng (trên bong bóng navy đảo thành ô sky), vì ô sky cũ chìm trên thẻ nền sky. Negative prompt ảnh bỏ `sunset`, `red text on orange`; đuôi prompt trong `DESIGN.md` 3.6 bỏ các cụm `no …` về màu. Skill soạn bài, `CATALOG` và tài liệu đạo diễn ghi "highlight xanh".
