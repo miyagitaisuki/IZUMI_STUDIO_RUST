@@ -5,7 +5,9 @@ use std::time::Instant;
 
 use serde::Deserialize;
 
+use crate::asset_extract::{normalize_illustration_id, normalize_sfx_id};
 use crate::hash::strip_bom;
+use crate::lane::is_factory_lane;
 use crate::report::{GateMetrics, GateReport, GateViolation};
 use crate::storyboard::{
     load_accent_names, looks_like_storyboard, validate_storyboard_text_with_defaults,
@@ -271,6 +273,265 @@ fn storyboard_schema_text(lesson_dir: &Path) -> Option<String> {
     looks_like_storyboard(&value).then_some(raw)
 }
 
+const CONTRACT_IMAGE_EXTS: [&str; 4] = ["png", "jpg", "jpeg", "webp"];
+
+/// Lấy định danh từ một phần tử `asset_contract`: chấp nhận chuỗi phẳng (contract kiểu cũ) và
+/// object (`{ "id" | "name" | "component" | "shot": ... }`, contract kiểu TRY! N2 1-8).
+fn contract_entry_id(item: &serde_json::Value) -> Option<&str> {
+    if let Some(raw) = item.as_str() {
+        return Some(raw);
+    }
+    ["id", "name", "component", "shot"]
+        .iter()
+        .find_map(|key| item.get(*key).and_then(serde_json::Value::as_str))
+}
+
+fn contract_image_on_disk(dir: &Path, name: &str) -> bool {
+    CONTRACT_IMAGE_EXTS
+        .iter()
+        .any(|ext| dir.join(format!("{name}.{ext}")).is_file())
+}
+
+/// Định danh illustration hợp lệ phải là tên phẳng (không `..`, không phân cách thư mục) và tồn tại
+/// thật dưới `custom_scenes/<name>.tsx` hoặc `illustrations/<name>.<ext>`.
+fn illustration_target_exists(lesson_dir: &Path, name: &str) -> bool {
+    if name.is_empty()
+        || name.contains("..")
+        || name.contains('/')
+        || name.contains('\\')
+        || name.contains('{')
+        || name.contains('}')
+    {
+        return false;
+    }
+    lesson_dir
+        .join("custom_scenes")
+        .join(format!("{name}.tsx"))
+        .is_file()
+        || contract_image_on_disk(&lesson_dir.join("illustrations"), name)
+}
+
+/// Tập component thực sự được dùng: `scenes[].main_component|custom_component|component` (bỏ qua
+/// tên template như `custom_scene`) cộng với `component = "..."` khai báo trong `visuals.toml`.
+/// Lesson thật dùng `main_component` cho template và đặt tên component ở `visuals.toml`, nên phải
+/// gộp cả hai nguồn thì mới không báo oan.
+fn referenced_components(lesson_dir: &Path, storyboard: &serde_json::Value) -> HashSet<String> {
+    let mut set = HashSet::new();
+    if let Some(scenes) = storyboard
+        .get("scenes")
+        .and_then(serde_json::Value::as_array)
+    {
+        for scene in scenes {
+            for key in ["main_component", "custom_component", "component"] {
+                if let Some(raw) = scene.get(key).and_then(serde_json::Value::as_str) {
+                    let norm = normalize_illustration_id(raw);
+                    if !norm.is_empty() {
+                        set.insert(norm);
+                    }
+                }
+            }
+        }
+    }
+    let path = lesson_dir.join("visuals.toml");
+    if let Ok(raw) = fs::read_to_string(&path) {
+        if let Ok(doc) = strip_bom(&raw).parse::<toml_edit::DocumentMut>() {
+            if let Some(toml_edit::Item::ArrayOfTables(scenes)) = doc.get("scene") {
+                for tbl in scenes.iter() {
+                    if let Some(comp) = tbl.get("component").and_then(toml_edit::Item::as_str) {
+                        let norm = normalize_illustration_id(comp);
+                        if !norm.is_empty() {
+                            set.insert(norm);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    set
+}
+
+/// Chặn sớm lỗi lệch `asset_contract` ngay tại Gate 2 (Director), thay vì build + render xong mới
+/// vỡ `gate score` 0/100:
+/// - `illustrations`: định danh phải hợp lệ và trỏ tới file/component có thật, đồng thời phải được
+///   ít nhất một cảnh dùng (`scenes[].main_component`/`custom_component` hoặc `visuals.toml`).
+/// - `sfx_cues` phải nhất quán hai chiều với `scenes[].sfx_prompts`.
+///
+/// Chỉ chạy ở enforce mode: storyboard có `asset_contract` dạng object, không phải lane factory
+/// (lane factory cấm custom_scene nên có bộ luật riêng ở Gate 3).
+fn check_asset_contract_consistency(lesson_dir: &Path) -> Vec<GateViolation> {
+    const FILE: &str = "storyboard.json";
+    const FIX_ILLUS: &str = "Sửa asset_contract.illustrations thành tên component/file có thật, \
+                            ví dụ `TyphoonPatternMap` cho custom_scenes/TyphoonPatternMap.tsx";
+    const FIX_SFX: &str = "Chép nguyên văn prompt SFX trong scenes[].sfx_prompts vào \
+                           asset_contract.sfx_cues (không dùng mã rút gọn như sfx_01_...)";
+
+    let mut violations = Vec::new();
+    let path = lesson_dir.join(FILE);
+    let Ok(raw) = fs::read_to_string(&path) else {
+        return violations;
+    };
+    let Ok(storyboard) = serde_json::from_str::<serde_json::Value>(strip_bom(&raw)) else {
+        return violations;
+    };
+    let Some(contract) = storyboard
+        .get("asset_contract")
+        .and_then(serde_json::Value::as_object)
+    else {
+        return violations;
+    };
+    if is_factory_lane(lesson_dir).unwrap_or(false) {
+        return violations;
+    }
+
+    let mut declared_illustrations: Vec<(usize, String)> = Vec::new();
+    if let Some(arr) = contract
+        .get("illustrations")
+        .and_then(serde_json::Value::as_array)
+    {
+        for (idx, item) in arr.iter().enumerate() {
+            let Some(raw_id) = contract_entry_id(item) else {
+                violations.push(GateViolation::error(
+                    "DIR_ASSET_CONTRACT_INVALID",
+                    Some(FILE.to_string()),
+                    None,
+                    None,
+                    format!(
+                        "asset_contract.illustrations[{idx}] không có định danh chuỗi \
+                         (hợp lệ: chuỗi phẳng hoặc object có `id`/`name`/`component`)"
+                    ),
+                    Some(FIX_ILLUS),
+                ));
+                continue;
+            };
+            let norm = normalize_illustration_id(raw_id);
+            let name = norm
+                .strip_prefix("illustrations/")
+                .unwrap_or(norm.as_str())
+                .to_string();
+            if !illustration_target_exists(lesson_dir, &name) {
+                violations.push(GateViolation::error(
+                    "DIR_ASSET_CONTRACT_INVALID",
+                    Some(FILE.to_string()),
+                    None,
+                    None,
+                    format!(
+                        "asset_contract.illustrations[{idx}] = '{raw_id}' không trỏ tới tài sản có \
+                         thật (thiếu custom_scenes/{name}.tsx và illustrations/{name}.png|jpg|webp)"
+                    ),
+                    Some(FIX_ILLUS),
+                ));
+                continue;
+            }
+            declared_illustrations.push((idx, norm));
+        }
+    }
+
+    if !declared_illustrations.is_empty() {
+        let referenced = referenced_components(lesson_dir, &storyboard);
+        for (idx, norm) in declared_illustrations {
+            if !referenced.contains(&norm) {
+                let name = norm.strip_prefix("illustrations/").unwrap_or(&norm);
+                violations.push(GateViolation::error(
+                    "DIR_ASSET_CONTRACT_MISMATCH",
+                    Some(FILE.to_string()),
+                    None,
+                    None,
+                    format!(
+                        "asset_contract.illustrations[{idx}] = '{name}' nhưng không cảnh nào dùng \
+                         (scenes[].main_component hoặc component trong visuals.toml)"
+                    ),
+                    Some(
+                        "Gắn component vào cảnh dùng nó, hoặc bỏ khai báo thừa khỏi asset_contract",
+                    ),
+                ));
+            }
+        }
+    }
+
+    let mut scene_sfx: HashSet<String> = HashSet::new();
+    if let Some(scenes) = storyboard
+        .get("scenes")
+        .and_then(serde_json::Value::as_array)
+    {
+        for scene in scenes {
+            if let Some(arr) = scene
+                .get("sfx_prompts")
+                .and_then(serde_json::Value::as_array)
+            {
+                for item in arr.iter().filter_map(serde_json::Value::as_str) {
+                    let norm = normalize_sfx_id(item);
+                    if !norm.is_empty() {
+                        scene_sfx.insert(norm);
+                    }
+                }
+            }
+        }
+    }
+    let mut declared_sfx: HashSet<String> = HashSet::new();
+    if let Some(arr) = contract
+        .get("sfx_cues")
+        .and_then(serde_json::Value::as_array)
+    {
+        for item in arr.iter() {
+            let Some(raw_id) = contract_entry_id(item) else {
+                continue;
+            };
+            let norm = normalize_sfx_id(raw_id);
+            if !norm.is_empty() {
+                declared_sfx.insert(norm);
+            }
+        }
+    }
+
+    if declared_sfx.is_empty() && !scene_sfx.is_empty() {
+        violations.push(GateViolation::error(
+            "DIR_ASSET_CONTRACT_MISMATCH",
+            Some(FILE.to_string()),
+            None,
+            None,
+            format!(
+                "scenes[].sfx_prompts có {} cue nhưng asset_contract.sfx_cues rỗng",
+                scene_sfx.len()
+            ),
+            Some(FIX_SFX),
+        ));
+    } else {
+        for cue in &declared_sfx {
+            if !scene_sfx.contains(cue) {
+                let name = cue.strip_prefix("sfx/").unwrap_or(cue);
+                violations.push(GateViolation::error(
+                    "DIR_ASSET_CONTRACT_MISMATCH",
+                    Some(FILE.to_string()),
+                    None,
+                    None,
+                    format!(
+                        "asset_contract.sfx_cues khai báo '{name}' nhưng không cảnh nào dùng cue này \
+                         trong scenes[].sfx_prompts"
+                    ),
+                    Some(FIX_SFX),
+                ));
+            }
+        }
+        for cue in &scene_sfx {
+            if !declared_sfx.contains(cue) {
+                let name = cue.strip_prefix("sfx/").unwrap_or(cue);
+                violations.push(GateViolation::error(
+                    "DIR_ASSET_CONTRACT_MISMATCH",
+                    Some(FILE.to_string()),
+                    None,
+                    None,
+                    format!(
+                        "cảnh dùng SFX '{name}' nhưng không khai báo trong asset_contract.sfx_cues"
+                    ),
+                    Some(FIX_SFX),
+                ));
+            }
+        }
+    }
+
+    violations
+}
+
 pub fn run_director_gate(lesson_dir: &Path, strict: bool) -> GateReport {
     let started = Instant::now();
     let mut violations = Vec::new();
@@ -290,6 +551,8 @@ pub fn run_director_gate(lesson_dir: &Path, strict: bool) -> GateReport {
         );
         metrics.total_scenes = scene_count;
         violations.extend(found);
+        // Chặn sớm lệch asset_contract ngay tại Gate 2 (thay vì build/render xong mới vỡ gate score).
+        violations.extend(check_asset_contract_consistency(lesson_dir));
         storyboard_checked = true;
     }
     // Chỉ khi không có file kế hoạch riêng thì storyboard là nguồn duy nhất; ngược lại luật kế hoạch
