@@ -249,8 +249,7 @@ fn run(root: &Path, force: bool) -> Result<(usize, usize, u64), String> {
         if !path.is_dir() {
             continue;
         }
-        let dir_name = path.file_name().unwrap().to_string_lossy().to_string();
-        if dir_name == "_scaled" {
+        if path.file_name().is_some_and(|n| n == "_scaled") {
             continue;
         }
 
@@ -266,7 +265,9 @@ fn run(root: &Path, force: bool) -> Result<(usize, usize, u64), String> {
                 continue;
             }
             master_count += 1;
-            let name = p.file_name().unwrap().to_string_lossy().into_owned();
+            let Some(name) = p.file_name().map(|n| n.to_string_lossy().into_owned()) else {
+                continue;
+            };
             match process_one(root, &path, &name, force) {
                 Ok((bytes, n_produced)) => {
                     produced += n_produced as usize;
