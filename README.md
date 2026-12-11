@@ -70,6 +70,8 @@ IZUMI_STUDIO_RUST/
 
 ## 6. Lịch sử thay đổi
 
+* **2026-12-11 (`0d43989`, chuẩn vidIQ + gộp code):** Khung 20s mở đầu video dài, tiêu đề benefit-first giữ tên giáo trình (thay Option A cũ), lịch đăng Short-trước-dài + gắn Video liên quan + chống đăng dồn, chip `nowrap`, phụ đề không ngắt trong `「」`, nền lặp mục tiêu ≤30% (gate chặn >35%, bài ≥240s). Gộp VnScene.tsx (sprite `_scaled`, tsc sạch) + readings.yaml (973 mục, không trùng). Cứng hóa `upload_pack.ps1` (FlatFiles/DriveMap, mkdir retry).
+
 * **2026-12-11 (`422bb55`, skill Nagi và gói Drive):** Chốt `skills/director`, `skills/coder` thay `SKILL-*.md`, gộp luật 10/12 của Nagi; QUY-TRINH bước 5–6 chuyển sang `gdrive` thủ công; backup dùng `izumi sync backup` (quy tắc 10); `upload_pack.ps1` tạo được thư mục mới trên Drive.
 * **2026-12-11 (`7ba2ad0`, CI PR #153):** Bỏ hai `unwrap()` trong `sprite_prescale.rs` làm đỏ bước strict guardrail của job OpenCut Rust.
 * **2026-12-11 (`189cfff`, gate audit):** Hai test `promote_anchor` trong `izumi-cli` dùng DB tạm thay vì đọc `workspace/opencut.db` thật (trước đó đỏ khi lần chấm gần nhất có override), và khẳng định đúng thông báo từ chối. Sửa link rustdoc hỏng ở `sprite_prescale.rs`.
