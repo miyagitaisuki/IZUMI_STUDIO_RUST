@@ -1,9 +1,10 @@
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, createContext, useContext } from "react";
 import type { CSSProperties, ReactNode } from "react";
 
 import { fitText } from "./layout-utils";
 import { SHORTS } from "./shorts";
+import { DOCK_RIGHT } from "./video-bg";
 import type { Tone } from "./types";
 
 /** Bảng màu IMEJI (tokens.css của hệ thống thiết kế IMEJI). Xem DESIGN.md. */
@@ -268,6 +269,9 @@ export const Fit: React.FC<{ width: number; height: number; children: ReactNode 
 };
 
 /** The scene's frame: slides in, fades out before the next one. Adapts to 16:9 (`SAFE`) and 9:16 (`SHORTS_SAFE`). */
+/** True khi nền cảnh là shot Blender có nhân vật: `SceneFrame` thu về nửa trái. */
+export const DockContext = createContext(false);
+
 export const SceneFrame: React.FC<{
   duration: number;
   title?: string;
@@ -285,7 +289,9 @@ export const SceneFrame: React.FC<{
   const { fps, width, height } = useVideoConfig();
   const isShort = width < height;
   const baseZone = isShort ? SHORTS_SAFE : SAFE;
-  const zone = !isShort && fullWidth ? { ...baseZone, left: 90, width: 1740 } : baseZone;
+  const docked = useContext(DockContext) && !isShort;
+  const wide = !isShort && fullWidth ? { ...baseZone, left: 90, width: 1740 } : baseZone;
+  const zone = docked ? { ...wide, width: DOCK_RIGHT - wide.left } : wide;
   const seconds = frame / fps;
   const enter = spring({ frame, fps, config: { damping: 18, stiffness: 110 } });
   const out = interpolate(seconds, [duration - 0.3, duration], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });

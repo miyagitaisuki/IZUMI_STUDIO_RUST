@@ -14,6 +14,8 @@ import { LineBadgeOverlay, NextStopHudOverlay } from "../styles/subway_map_3d/ef
 import { fitText, fitTextOnNLines } from "./layout-utils";
 import { SHORTS } from "./shorts";
 import { C, FIRST, FONT, Jp, Pop, SAFE, SHADOW, SHORTS_SAFE, STAGGER, SceneFrame, TONES, useReveal, DIALOGUE_RT } from "./theme";
+import { DockContext } from "./theme";
+import { DOCK_RIGHT, isCharacterShot } from "./video-bg";
 import { practiceTiming, questionEndOf } from "./practice";
 import type { DocumentSpec, EmailFieldKey, EmailScene, EmailWindowSpec, ExamplesScene, OverlaySpec, PracticeScene, ChartScene, CompareScene, DialogueScene, GrammarScene, ImageScene, KeywordScene, LessonScene, SceneLayoutMeta, TitleScene, Tone, VnScene } from "./types";
 
@@ -279,13 +281,14 @@ const Body: React.FC<{ scene: LessonScene; duration: number; beats?: number[]; b
           </CustomSceneShell>
         );
       }
+      const dockLeft = !isShort && isCharacterShot(scene.background);
       // Panel nền trong suốt trên video (nhân vật Blender): phủ tối sẽ làm mờ nhân vật.
       const dim = !(scene.custom_props?.transparentBg === true && /\.(mp4|webm|mov)$/i.test(scene.background ?? ""));
       return (
-        <CustomSceneShell sceneId={scene.id ?? scene.custom_component} captionSafe={scene.caption_safe ?? true} dim={dim}>
+        <CustomSceneShell sceneId={scene.id ?? scene.custom_component} captionSafe={scene.caption_safe ?? true} dim={dim && !dockLeft} dockLeft={dockLeft}>
           <Comp
             {...(scene.custom_props ?? {})}
-            width={width}
+            width={dockLeft ? DOCK_RIGHT - 60 : width}
             height={height}
             fps={fps}
             durationInFrames={durationInFrames}
@@ -318,7 +321,9 @@ export const SceneView: React.FC<{
           <SceneOverlay overlay={overlay} isShort={isShort} />
         </div>
       ) : null}
-      <Body scene={scene} duration={duration} beats={beats} beatEnds={beatEnds} length={length} hideBoard={hideBoard} cueOffset={cueOffset} />
+      <DockContext.Provider value={isCharacterShot("background" in scene ? scene.background : undefined)}>
+        <Body scene={scene} duration={duration} beats={beats} beatEnds={beatEnds} length={length} hideBoard={hideBoard} cueOffset={cueOffset} />
+      </DockContext.Provider>
       {overlay && !isBackgroundOverlay(overlay) ? (
         <SceneOverlay overlay={overlay} isShort={isShort} />
       ) : null}

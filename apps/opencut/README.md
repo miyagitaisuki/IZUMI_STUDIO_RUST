@@ -61,6 +61,11 @@ Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. 
 
 `sprite_prescale.rs`: bọc `[0,255]` trong backtick để `cargo doc -D warnings` không coi là link. `CLAUDE.md` trỏ sang guard mới `crates/izumi-gate/tests/repo_arch.rs`.
 
+### 2026-12-10: Nội dung không đè lên nhân vật trong shot Blender (`3689195`)
+
+- Nền `blender-shots/*.mp4` ở 16:9: `SceneFrame` và `CustomSceneShell` thu nội dung về mép phải tối đa 1060 px.
+- DOM audit đọc `<shot>.layout.json` cạnh video (shot cũ chưa có file thì lấy nửa phải mặc định) và báo `OVERLAP_COLLISION` khi chữ hay bảng đè lên nhân vật.
+
 ### 2026-12-10: Bảng tiêu đề không che nhân vật (`e00527f`)
 
 - Khi nền cảnh tiêu đề là video, bảng dạt trái, rộng tối đa 1040 px, tiêu đề xuống tối đa 2 dòng. DOM audit không thấy nhân vật nằm trong video nên vẫn phải xem ảnh preview.

@@ -1,5 +1,5 @@
 {
-  "_doc": "Preset 4: Nhấn điểm ngữ pháp với sách & đồng hồ 3D — góc thấp low_angle + hạt sáng sparkle.",
+  "_doc": "Preset 4: Nhấn điểm ngữ pháp  — góc thấp low_angle + hạt sáng sparkle.",
   "resolution": [
     1920,
     1080
@@ -25,48 +25,7 @@
       "speaking": true
     }
   ],
-  "props": [
-    {
-      "name": "grammar_book",
-      "kind": "book",
-      "color": [
-        0.18,
-        0.48,
-        0.85
-      ],
-      "depth": 3.4,
-      "x": 0.32,
-      "y": 0.05,
-      "scale": 0.8,
-      "rotation": [
-        10,
-        12,
-        18
-      ],
-      "spin": 25,
-      "bob": 0.02
-    },
-    {
-      "name": "study_clock",
-      "kind": "clock",
-      "color": [
-        0.96,
-        0.72,
-        0.25
-      ],
-      "depth": 3.9,
-      "x": 0.52,
-      "y": 0.24,
-      "scale": 0.55,
-      "rotation": [
-        8,
-        -10,
-        0
-      ],
-      "spin": 0,
-      "bob": 0.015
-    }
-  ],
+  "props": [],
   "atmosphere": {
     "preset": "morning",
     "particles": "sparkle",

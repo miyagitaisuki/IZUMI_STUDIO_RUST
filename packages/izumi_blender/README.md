@@ -12,6 +12,17 @@ qua danh mục lệnh (`izumi call blender.check`, `izumi call blender.shot`).
 - **Presets góc quay (`camera.preset`):** `dolly_in`, `low_angle`, `top_down`, `dutch_tilt`, `whip_pan`, `dolly_zoom` (Hitchcock), kèm `camera.motion_blur` (hoặc shutter `0.1..1.0`).
 - **Đồ vật 3D & Môi trường (`props`, `atmosphere`):** hỗ trợ hình khối cơ bản (`mug`, `book`, `clock`, `sign`, `box`), preset `.glb` trong `assets/props/` (`bento`/`bento_box`, `ic_card`, `lantern`/`lantern_chochin`, `ramen`/`ramen_bowl`, `phone`/`smartphone`, `desk`/`study_desk`, `torii`/`torii_mini`), hoặc đường dẫn file `.glb`/`.obj`; preset ánh sáng `morning`, `sunset`, `night`, `warm_studio`, `dramatic`, `cheerful`, `melancholy`, `business`, `winter`; hạt `sakura`, `dust`, `rain`, `snow`, `sparkle`, `confetti`; và phím tắt `atmosphere.mood` (`fresh_morning`, `nostalgic`, `sad_rain`, `winter_calm`, `celebration`, `eureka`, `corporate`, `cyber_night`, `hook_drama`).
 
+## Khung an toàn của nhân vật
+
+- `shot.py` tự thu nhỏ/dời mỗi lớp nhân vật để phần có hình cao tối đa 0,85 khung, đỉnh đầu không quá 0,84 và mép
+  cách biên, tính ở cả hai đầu cú máy (`blender/framing.py`). Tắt cho một lớp bằng `"safe_frame": false`.
+- Viền tách nền của sprite được co 2 px lúc nạp (`"defringe": 0` để tắt); file sprite gốc không đổi.
+- Cạnh `<shot>.mp4` có `<shot>.layout.json` (vùng nhân vật 0..1): Remotion dạt thẻ nội dung sang trái và DOM audit
+  báo `OVERLAP_COLLISION` khi chữ đè lên nhân vật.
+- Preset trên nền 2D không còn prop 3D (lệch phối cảnh, sáng và không có bóng đổ). Engine `props` vẫn còn cho cảnh
+  dựng 3D thật.
+- Kiểm toán khung: `python packages/izumi_blender/test_framing.py`.
+
 ## Cài (một lần)
 
 Blender 4.5 LTS bản portable (zip, khoảng 380 MB) từ download.blender.org và VRM Add-on (bản Extension) từ

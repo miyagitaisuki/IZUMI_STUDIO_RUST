@@ -1,5 +1,5 @@
 {
-  "_doc": "Preset 2: Bối cảnh ban mai + đạo cụ 3D tách cà phê & sách + cánh hoa anh đào.",
+  "_doc": "Preset 2: Bối cảnh ban mai + cánh hoa anh đào.",
   "resolution": [
     1920,
     1080
@@ -25,48 +25,7 @@
       "speaking": true
     }
   ],
-  "props": [
-    {
-      "name": "coffee_mug",
-      "kind": "mug",
-      "color": [
-        0.95,
-        0.45,
-        0.58
-      ],
-      "depth": 3.2,
-      "x": 0.45,
-      "y": -0.18,
-      "scale": 0.75,
-      "rotation": [
-        15,
-        -8,
-        -30
-      ],
-      "spin": 45,
-      "bob": 0.03
-    },
-    {
-      "name": "textbook",
-      "kind": "book",
-      "color": [
-        0.22,
-        0.52,
-        0.88
-      ],
-      "depth": 3.8,
-      "x": 0.22,
-      "y": 0.12,
-      "scale": 0.65,
-      "rotation": [
-        12,
-        10,
-        20
-      ],
-      "spin": -35,
-      "bob": 0.025
-    }
-  ],
+  "props": [],
   "atmosphere": {
     "preset": "morning",
     "particles": "sakura",

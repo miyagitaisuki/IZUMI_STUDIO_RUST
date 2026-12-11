@@ -126,6 +126,45 @@ function intersection(a: DomAuditRect, b: DomAuditRect): { w: number; h: number;
 }
 
 /** Pure bounding-box analyzer (testable outside the browser). */
+/** Vùng nhân vật trong video nền, toạ độ 0..1 từ góc trên trái (`<shot>.layout.json`). */
+export type CharacterRegion = { name: string; x: number; y: number; w: number; h: number };
+
+/** Chữ/bảng đè lên nhân vật nằm *bên trong* video nền: DOM không thấy được nên phải nhận vùng từ ngoài. */
+export function characterOverlapViolations(
+  elements: DomAuditElement[],
+  regions: CharacterRegion[],
+  width: number,
+  height: number,
+): DomAuditViolation[] {
+  const violations: DomAuditViolation[] = [];
+  for (const region of regions) {
+    // Chỉ chặn phần đầu và thân (55% trên), bỏ 8% mép tóc/tay áo mỗi bên.
+    const core: DomAuditRect = {
+      x: (region.x + region.w * 0.08) * width,
+      y: region.y * height,
+      w: region.w * 0.84 * width,
+      h: region.h * 0.55 * height,
+    };
+    for (const el of elements) {
+      const readable = el.role === "text" || el.role === "ruby" || (el.role === "board" && el.id !== "scene-frame");
+      if (!readable) continue;
+      const hit = intersection(el.rect, core);
+      if (hit.w <= 18 || hit.h <= 18) continue;
+      violations.push({
+        code: "OVERLAP_COLLISION",
+        severity: "error",
+        element_id: el.id,
+        other_element_id: `video-character-${region.name}`,
+        role: el.role,
+        overflow_px: { overlap_w: round1(hit.w), overlap_h: round1(hit.h) },
+        rect: el.rect,
+        message: `${el.id} covers character ${region.name} inside the background video (${round1(hit.w)}x${round1(hit.h)}px)`,
+      });
+    }
+  }
+  return violations;
+}
+
 export function analyzeDomSnapshot(params: {
   frame: number;
   aspect: Aspect;
