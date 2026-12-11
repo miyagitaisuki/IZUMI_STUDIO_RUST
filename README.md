@@ -70,6 +70,8 @@ IZUMI_STUDIO_RUST/
 
 ## 6. Lịch sử thay đổi
 
+* **2026-12-11 (`b556d01`, chặn sớm lệch asset_contract):** `gate director` kiểm `asset_contract.illustrations` (định danh phải là tên component/file có thật và được cảnh dùng qua `main_component`/`custom_component` hoặc `component` trong `visuals.toml`) và `sfx_cues` ⇄ `scenes[].sfx_prompts` hai chiều → `DIR_ASSET_CONTRACT_INVALID`/`DIR_ASSET_CONTRACT_MISMATCH`. `gate coder` đối chiếu sớm qua `extract_lesson_assets` + `check_asset_contract` (blender + illustrations luôn; ai_images/sfx chỉ khi manifest 2B đã tồn tại), bỏ qua legacy. `asset_extract` nhận `key` SFX khi `disk_path` là file thật (giữ fail-closed); `check_asset_contract` nêu danh sách delivered kèm nhắc đối chiếu expected/delivered. 13 test mới. Quét 20 lesson thật: chỉ 2 bài lệch thật bị bắt (`try-n2-1-8`, `try-n2-gr-ni-kakawari`).
+
 * **2026-12-11 (`f8b2ac5`, QC fix tsc + ngưỡng Drive):** `tsconfig.json` app intro thêm `paths custom-kit` → `bunx tsc --noEmit` exit 0 (hết 21 lỗi TS2307 từ `_custom_scenes` do registry generated import). Drive `01_QUY-TAC/soan-bai-video/SKILL.md`: gate chặn khi vượt `max_image_reuse_ratio = 35%` (bài ≥240s), 30% chỉ là mục tiêu. Audit `-c` 7/7 xanh (test 91s gồm `repo_arch` spawn git OK sau khi runner nối Git/cmd vào PATH gốc).
 * **2026-12-11 (`0d43989`, chuẩn vidIQ + gộp code):** Khung 20s mở đầu video dài, tiêu đề benefit-first giữ tên giáo trình (thay Option A cũ), lịch đăng Short-trước-dài + gắn Video liên quan + chống đăng dồn, chip `nowrap`, phụ đề không ngắt trong `「」`, nền lặp mục tiêu ≤30% (gate chặn >35%, bài ≥240s). Gộp VnScene.tsx (sprite `_scaled`, tsc sạch) + readings.yaml (973 mục, không trùng). Cứng hóa `upload_pack.ps1` (FlatFiles/DriveMap, mkdir retry).
 

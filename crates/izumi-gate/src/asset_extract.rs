@@ -341,16 +341,31 @@ fn parse_assets2b_manifest(path: &Path) -> Result<Assets2bParsed, String> {
                         continue;
                     };
                     parsed.sfx_count += 1;
+                    let disk = PathBuf::from(disk_path);
+                    // File thật tồn tại → cho phép fallback sang `key` để không drop oan tài sản.
+                    let on_disk = fs::metadata(&disk)
+                        .map(|m| m.is_file() && m.len() > 0)
+                        .unwrap_or(false);
+                    let mut recorded = false;
                     if let Some(prompt) = item.get("prompt").and_then(Value::as_str) {
                         let norm = normalize_sfx_id(prompt);
                         if !norm.is_empty() {
                             parsed.sfx_prompts.insert(norm);
+                            recorded = true;
                         }
                     }
-                    parsed.sfx_paths.push((
-                        format!("{scene_id}[{idx}] ({key})"),
-                        PathBuf::from(disk_path),
-                    ));
+                    // Manifest có thể ghi định danh bằng `key` (hoặc `prompt` rỗng). Chỉ nhận `key`
+                    // khi disk_path trỏ tới file thật: nếu file không tồn tại thì giữ fail-closed,
+                    // không được che giấu tài sản đã cam kết bị cắt.
+                    if !recorded && on_disk {
+                        let norm = normalize_sfx_id(key);
+                        if !norm.is_empty() {
+                            parsed.sfx_prompts.insert(norm);
+                        }
+                    }
+                    parsed
+                        .sfx_paths
+                        .push((format!("{scene_id}[{idx}] ({key})"), disk));
                 }
             }
         }

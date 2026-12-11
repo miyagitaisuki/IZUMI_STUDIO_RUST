@@ -250,7 +250,10 @@ pub fn check_asset_contract(
                     // CLONE_REASON: record dropped asset identifier in contract violation
                     asset_id: id.clone(),
                     detail: format!(
-                        "Coder cắt bỏ tài sản '{id}' ({kind}) đã duyệt trong storyboard"
+                        "Coder cắt bỏ tài sản '{id}' ({kind}) đã duyệt trong storyboard. \
+                         Delivered {kind}: [{}]. Đối chiếu build/expected_contract.json với \
+                         build/delivered_contract.json trước khi kết luận thiếu tài sản.",
+                        del_list.join(", ")
                     ),
                 });
             }

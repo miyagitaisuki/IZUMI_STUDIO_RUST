@@ -7,10 +7,15 @@ use serde::Deserialize;
 use walkdir::WalkDir;
 
 use crate::approval::{approval_violation, APPROVAL_FILE};
+use crate::asset_extract::{
+    detect_lesson_asset_mode, extract_lesson_assets, LessonAssetMode, DEFAULT_MIN_IMAGE_HEIGHT,
+    DEFAULT_MIN_IMAGE_WIDTH,
+};
 use crate::hash::{sha256_normalized, strip_bom};
 use crate::lane::{is_factory_lane, lane_violations};
 use crate::presets::load_overlay_presets;
 use crate::report::{GateMetrics, GateReport, GateViolation, Severity};
+use crate::scorecard::check_asset_contract;
 use crate::tsc::custom_scenes_tsc_error;
 use crate::tsx_approval::{tsx_approval_violation, TSX_APPROVAL_FILE};
 use crate::tsx_ast::{check_tsx_gate_extras, check_tsx_source};
@@ -283,6 +288,61 @@ fn inspect_visuals_toml(
     metrics.vislib_scenes = total.saturating_sub(custom);
 }
 
+/// Đối chiếu sớm hợp đồng tài sản ngay tại Gate 3 để chặn lỗi "build + render xong mới vỡ
+/// `gate score` 0/100":
+/// - Luôn kiểm `blender_shots` và `illustrations` (dữ liệu có thật trên đĩa ngay từ lúc code).
+/// - Chỉ kiểm `ai_images`/`sfx_cues` khi manifest 2B đã tồn tại — trước bước sinh ảnh thì chưa có
+///   gì để đối chiếu, kiểm sớm sẽ báo oan.
+/// - Bỏ qua hoàn toàn lesson `LegacyExempt`/`Incomplete` (chưa có storyboard + visuals.toml).
+fn early_contract_violations(lesson_dir: &Path) -> Vec<GateViolation> {
+    if detect_lesson_asset_mode(lesson_dir) != LessonAssetMode::Enforce {
+        return Vec::new();
+    }
+    let build_dir = lesson_dir.join("build");
+    let manifest_present = build_dir.join("imeji_assets.json").is_file()
+        || build_dir.join("assets2b_manifest.json").is_file();
+
+    let extracted = match extract_lesson_assets(
+        lesson_dir,
+        DEFAULT_MIN_IMAGE_WIDTH,
+        DEFAULT_MIN_IMAGE_HEIGHT,
+    ) {
+        Ok(value) => value,
+        Err(msg) => {
+            return vec![GateViolation::error(
+                "CODER_ASSET_CONTRACT_EXTRACT",
+                Some("storyboard.json".to_string()),
+                None,
+                None,
+                format!("Không trích được hợp đồng tài sản để đối chiếu sớm: {msg}"),
+                Some("Kiểm tra storyboard.json và build/imeji_assets.json hợp lệ"),
+            )];
+        }
+    };
+
+    check_asset_contract(&extracted.expected_contract, &extracted.delivered_contract)
+        .into_iter()
+        .filter(|drop| match drop.kind.as_str() {
+            "blender_3d" | "illustration" => true,
+            "ai_image" | "audio_sfx" => manifest_present,
+            _ => false,
+        })
+        .map(|drop| {
+            GateViolation::error(
+                "CODER_ASSET_CONTRACT_EARLY",
+                Some(format!("build/delivered_contract.json ({})", drop.kind)),
+                None,
+                None,
+                format!("{} (asset: {})", drop.detail, drop.asset_id),
+                Some(
+                    "Bổ sung tài sản vào đúng lớp trước khi render; đối chiếu \
+                     build/expected_contract.json với build/delivered_contract.json",
+                ),
+            )
+        })
+        .collect()
+}
+
 pub fn run_coder_gate(lesson_dir: &Path, strict: bool, presets_file: Option<&Path>) -> GateReport {
     let started = Instant::now();
     let mut violations = Vec::new();
@@ -312,6 +372,9 @@ pub fn run_coder_gate(lesson_dir: &Path, strict: bool, presets_file: Option<&Pat
     };
 
     inspect_manifest_or_toml(lesson_dir, &allowed_overlays, &mut metrics, &mut violations);
+
+    // Đối chiếu sớm asset_contract (Blender + illustrations, thêm AI/SFX khi đã có manifest 2B).
+    violations.extend(early_contract_violations(lesson_dir));
 
     // Luật hash duyệt: chỉ kiểm khi có storyboard.json.
     if let Some(msg) = approval_violation(lesson_dir) {
