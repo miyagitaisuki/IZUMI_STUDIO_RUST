@@ -53,7 +53,7 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
-### 2026-12-11: Sửa CI job OpenCut Rust
+### 2026-12-11: Sửa CI job OpenCut Rust (`7ba2ad0`)
 
 `sprite_prescale.rs`: bỏ hai `unwrap()` bị `-D clippy::unwrap_used` chặn.
 
