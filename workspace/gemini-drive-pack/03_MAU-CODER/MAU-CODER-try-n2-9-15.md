@@ -1,6 +1,6 @@
 # Mẫu Coder: TRY! N2 Bài 2 (9〜15), `izumi.visuals.toml/1`
 
-Trích từ bài đã dựng và qua QC. Đường dựng duy nhất: `izumi pipeline build`.
+Trích từ bài đã dựng và qua QC. Đường dựng duy nhất: `izumi pipeline build` (thuần Rust, không `make_visuals.py`).
 
 ## 1. Cảnh tiêu đề trên shot Blender
 
@@ -10,13 +10,13 @@ id = "s01_hook_blender"
 call = "conv"
 cue = 0
 until = 1
-hide_sprite = true   # shot đã có cô Izumi, không chồng thêm sprite
+hide_sprite = true # shot đã có cô Izumi, không chồng thêm sprite
 overlay = { kind = "impact_flash" }
 accent = "badge_exclaim"
 data = { fn = "title_card", args = ["Bài 2 (9〜15): Lời chào chuyển công tác"], kwargs = { subtitle = "7 mẫu ngữ pháp N2 cho bài phát biểu", background = "blender-shots/try-n2-9-15/shot_01_office_farewell.mp4" } }
 ```
 
-Nền là video thì bảng tiêu đề tự dạt trái, rộng tối đa 1040 px, tiêu đề được xuống 2 dòng. Nhân vật trong shot phải ở nửa phải. **Mở ảnh preview `01-title` và nhìn mặt nhân vật**: DOM audit không thấy nhân vật nằm trong video.
+Nền là video thì bảng tiêu đề tự dạt trái, rộng tối đa `1040 px`, tiêu đề được xuống 2 dòng. Nhân vật trong shot phải ở nửa phải (`x >= 0.42`). **Mở ảnh preview `01-title` và nhìn mặt nhân vật**: DOM audit không thấy nhân vật nằm trong video.
 
 ## 2. Shot Blender (đúng schema engine đọc)
 
@@ -44,6 +44,7 @@ id = "s02_custom_speech_overview"
 call = "custom_scene"
 component = "SpeechSpotlightCard"
 span = [2, 5]
+# TODO(Izumi/imeji_v2): imeji-images/ai_01_office_farewell_stage.png (trên Cloud giữ tạm nền stock hợp lệ trong assets.md; ở Local thay đồng bộ cả bg và props.bgImage)
 bg = "imeji-images/ai_01_office_farewell_stage.png"
 caption_safe = true
 overlay = { kind = "shutter_flash" }
@@ -55,10 +56,10 @@ bgImage = "imeji-images/ai_01_office_farewell_stage.png"
 ```
 
 - Năm component TSX dùng lại cho 12 cảnh, khác nhau ở `variant` và `props`.
-- `bg` và `props.bgImage` phải trùng nhau.
-- Component dựng trên `CustomSceneShell` (`custom-kit`), màu lấy từ `C`, **không viết hex**.
+- `bg` và `props.bgImage` phải trùng nhau. Khi làm `custom_scene` dùng layout `right_panel_640px` trên video Blender (như `s10`), gắn `hide_sprite = true` và truyền `transparentBg` cho `CustomSceneShell`.
+- Component dựng trên `CustomSceneShell` (`custom-kit`), màu lấy hoàn toàn từ `C` trong `theme.tsx` (`C.navy`, `C.sky`, `C.redSoft`, `C.redBorder`, `C.redText`, `C.checkText`, `C.sunText`...), **không viết tay mã hex** kể cả trong chuỗi CSS `border`.
 
-## 4. Short: đổi khung hình ít nhất mỗi 8 giây
+## 4. Short: đổi khung hình ít nhất mỗi `<= 8` giây
 
 ```toml
 examples = [
@@ -69,11 +70,9 @@ examples = [
 ]
 ```
 
-## 5. Kiểm trước khi `--stage all`
+## 5. Kiểm tra trên máy Local trước khi `--stage all`
 
 1. `izumi gate director <bài>` và `izumi gate coder <bài>`
 2. `bunx tsc --noEmit` trong `apps/intro`
 3. `izumi pipeline build <bài> --visuals toml --stage preview`, rồi **xem từng ảnh** trong `_preview/`
 4. `izumi gate score <bài>` (sửa `visuals.toml` thì preview và chấm lại)
-
-Đã biết còn thiếu: SFX trong `scenes[]` chưa được mix vào audio; DOM audit 9:16 chưa chạy trong `--stage all` và chưa đo đúng composition `Short`.

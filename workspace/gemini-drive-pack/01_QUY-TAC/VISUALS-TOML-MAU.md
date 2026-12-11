@@ -1,6 +1,6 @@
 # Mẫu `visuals.toml` (dữ liệu thuần, Chặng 4 · 4.5)
 
-Dùng để viết tay `visuals.json` thay cho `make_visuals.py`. Dịch bằng `izumi-vislib::visuals_toml`; mẫu đầy đủ là
+Dùng để viết tay `visuals.json` (nguồn duy nhất để dựng cảnh). Dịch bằng `izumi-vislib::visuals_toml`; mẫu đầy đủ là
 `tests/golden_lessons/fixtures/visuals_toml/biz-mail-ch4-2/visuals.toml`.
 
 ## Quy tắc
@@ -57,7 +57,6 @@ check = true
 
 ## Dựng bài
 
-- `izumi build lessons/<ten>` dựng từ `visuals.toml` qua bước `vislib_toml` (không cần `make_visuals.py`).
-- Bài có cả `visuals.toml` và `make_visuals.py` thì dừng báo lỗi; chọn bằng `--visuals toml` hoặc `--visuals make`.
+- `izumi pipeline build lessons/<ten> --visuals toml` dựng từ `visuals.toml` qua bước `vislib_toml`.
 - Log: `lessons/<ten>/_logs/vislib_toml.log` (JSON lines, dòng cuối là tóm tắt). Lỗi gate ghi kèm chỉ số cảnh và nhãn (`id` hoặc `template`).
 

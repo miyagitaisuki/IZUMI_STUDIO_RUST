@@ -1,10 +1,10 @@
 ---
-description: Luật repo cho vai Coder khi viết cảnh Remotion (custom_scenes, make_visuals). Ghi đè các hướng dẫn render/studio của skill Remotion. Áp dụng cùng video-pipeline.md.
+description: Luật repo cho vai Coder khi viết cảnh Remotion (custom_scenes, visuals.toml). Ghi đè các hướng dẫn render/studio của skill Remotion. Áp dụng cùng video-pipeline.md.
 ---
 
 # Remotion cho vai Coder
 
-Áp dụng khi viết `lessons/<ten>/custom_scenes/<Component>.tsx` (lane `creative`) hoặc khi cần đọc API Remotion để hiểu `scripts/vislib/` và `apps/intro/src/lesson/`. Quy trình gốc vẫn là `video-pipeline.md`. Director không cần đọc file này.
+Áp dụng khi viết `lessons/<ten>/custom_scenes/<Component>.tsx` (lane `creative`) hoặc khi cần đọc API Remotion để hiểu `apps/intro/src/lesson/`. Quy trình gốc vẫn là `video-pipeline.md`. Director không cần đọc file này.
 
 ## Đọc gì
 
@@ -26,4 +26,4 @@ Không đọc các skill `remotion-render`, `remotion-studio`, `remotion-create`
 5. **Không viết `.visuals.json` bằng tay.**
 6. **Không đọc** `y-tuong.md`, `doi-chieu.md`, `docs/KICH-BAN-Y-TUONG-VIDEO.md` và mục lịch sử README, như quy định hiện có của vai Coder.
 7. **Chỗ không chắc:** ghi vào `build/cau-hoi-coder.md`, không tự đoán.
-8. **Thành phần mới** phải đủ "Định nghĩa xong" trong `video-pipeline.md`: đấu vào lesson, có trong `scripts/vislib/CATALOG.md`, và `python scripts/test_assets.py` đạt. Thử nghiệm làm trong `workspace/style_clones/`.
+8. **Thành phần mới** phải đủ "Định nghĩa xong" trong `video-pipeline.md`: đấu vào lesson (`visuals.toml`/`custom_scenes/*.tsx`), có trong `CATALOG.md`, và `izumi gate coder lessons/<ten>` exit 0. Thử nghiệm làm trong `workspace/style_clones/`.

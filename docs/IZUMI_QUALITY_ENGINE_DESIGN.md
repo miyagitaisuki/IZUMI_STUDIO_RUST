@@ -21,9 +21,9 @@ Tài liệu chuẩn dùng chung cho cả 3 trợ lý (**Claude Code**, **Izumi /
      4. Ghi `Scorecard` vào `izumi-db` (`quality_scores`) và so sánh với baseline lịch sử.
      5. Fail-closed về `QualityGateStatus::PendingHumanReview` khi lỗi mạng/API.
 
-3. **Q3 — CLI & CI Rubric Guard (`crates/izumi-cli`, `.github/scripts/check_rubric_guard.py`):**
+3. **Q3 — CLI & CI Rubric Guard (`crates/izumi-cli`, `.github/scripts/check_rubric_guard.sh`):**
    - Lệnh CLI trong `izumi gate` (`crates/izumi-cli/src/gate_cmd.rs`, `quality_cmd.rs`).
-   - CI guard `.github/scripts/check_rubric_guard.py`: chặn PR trộn sửa `crates/izumi-gate/rubrics/` hoặc `tests/golden_lessons/` chung với code tính năng trừ khi có nhãn `rubric-approved` (và chặn sửa đồng thời script CI guard cùng rubric).
+   - CI guard `.github/scripts/check_rubric_guard.sh`: chặn PR trộn sửa `crates/izumi-gate/rubrics/` hoặc `tests/golden_lessons/` chung với code tính năng trừ khi có nhãn `rubric-approved` (và chặn sửa đồng thời script CI guard cùng rubric).
 
 ---
 
