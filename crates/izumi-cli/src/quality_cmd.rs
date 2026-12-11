@@ -961,6 +961,8 @@ mod tests {
     fn promote_anchor_enforces_size_limit_count_limit_and_writes_sha256() {
         let tmp = TempDir::new("anchor");
         let anchors_root = tmp.path.join("anchors");
+        // Explicit temp DB: `db: None` would read the real workspace/opencut.db.
+        let db_path = tmp.path.join("quality.db");
         let small = tmp.path.join("a1.webp");
         fs::write(&small, vec![1u8; 1024]).expect("write a1");
 
@@ -973,11 +975,12 @@ mod tests {
             anchors_root: anchors_root.clone(),
             max_kb: 150,
             yes: true,
-            db: None,
+            db: Some(db_path.clone()),
             lesson_id: None,
             force_human_approved: None,
         };
-        assert!(promote_anchor_impl(&big_args).is_err());
+        let err = promote_anchor_impl(&big_args).expect_err("must reject");
+        assert!(err.contains("KiB limit"), "{err}");
 
         // Dry-run does not copy
         let dry = PromoteAnchorArgs {
@@ -986,7 +989,7 @@ mod tests {
             anchors_root: anchors_root.clone(),
             max_kb: 150,
             yes: false,
-            db: None,
+            db: Some(db_path.clone()),
             lesson_id: None,
             force_human_approved: None,
         };
@@ -1004,7 +1007,7 @@ mod tests {
                 anchors_root: anchors_root.clone(),
                 max_kb: 150,
                 yes: true,
-                db: None,
+                db: Some(db_path.clone()),
                 lesson_id: None,
                 force_human_approved: None,
             };
@@ -1025,11 +1028,12 @@ mod tests {
             anchors_root,
             max_kb: 150,
             yes: true,
-            db: None,
+            db: Some(db_path.clone()),
             lesson_id: None,
             force_human_approved: None,
         };
-        assert!(promote_anchor_impl(&fourth_args).is_err());
+        let err = promote_anchor_impl(&fourth_args).expect_err("must reject");
+        assert!(err.contains("already has 3 anchors"), "{err}");
     }
 
     #[test]
@@ -1083,6 +1087,8 @@ mod tests {
     fn promote_anchor_rejects_zero_max_kb_and_handles_same_target_safely() {
         let tmp = TempDir::new("anchor_edge");
         let anchors_root = tmp.path.join("anchors");
+        // Explicit temp DB: `db: None` would read the real workspace/opencut.db.
+        let db_path = tmp.path.join("quality.db");
         let src = tmp.path.join("a1.webp");
         fs::write(&src, vec![7u8; 256]).expect("write a1");
 
@@ -1092,11 +1098,12 @@ mod tests {
             anchors_root: anchors_root.clone(),
             max_kb: 0,
             yes: true,
-            db: None,
+            db: Some(db_path.clone()),
             lesson_id: None,
             force_human_approved: None,
         };
-        assert!(promote_anchor_impl(&zero_kb).is_err());
+        let err = promote_anchor_impl(&zero_kb).expect_err("must reject");
+        assert!(err.contains("max_kb must be >= 1"), "{err}");
 
         // Promote once, then promote directly from target path -> must NOT truncate to 0 bytes
         let first = PromoteAnchorArgs {
@@ -1105,7 +1112,7 @@ mod tests {
             anchors_root: anchors_root.clone(),
             max_kb: 150,
             yes: true,
-            db: None,
+            db: Some(db_path.clone()),
             lesson_id: None,
             force_human_approved: None,
         };
@@ -1117,7 +1124,7 @@ mod tests {
             anchors_root,
             max_kb: 150,
             yes: true,
-            db: None,
+            db: Some(db_path.clone()),
             lesson_id: None,
             force_human_approved: None,
         };

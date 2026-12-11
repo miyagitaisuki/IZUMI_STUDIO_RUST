@@ -53,6 +53,14 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
+### 2026-12-11: Sửa CI job OpenCut Rust (`7ba2ad0`)
+
+`sprite_prescale.rs`: bỏ hai `unwrap()` bị `-D clippy::unwrap_used` chặn.
+
+### 2026-12-11: Sửa gate doc (`189cfff`)
+
+`sprite_prescale.rs`: bọc `[0,255]` trong backtick để `cargo doc -D warnings` không coi là link. `CLAUDE.md` trỏ sang guard mới `crates/izumi-gate/tests/repo_arch.rs`.
+
 ### 2026-12-10: Nội dung không đè lên nhân vật trong shot Blender (`3689195`)
 
 - Nền `blender-shots/*.mp4` ở 16:9: `SceneFrame` và `CustomSceneShell` thu nội dung về mép phải tối đa 1060 px.

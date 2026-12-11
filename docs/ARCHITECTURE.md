@@ -2,7 +2,7 @@
 
 > Một trang để trả lời: repo này là gì, gồm những tầng nào, video đi qua những bước nào, **ai được gọi ai**, và
 > thành phần nào là lõi hay thử nghiệm. Luật phụ thuộc ở mục 4 được CI kiểm tự động
-> (`tools/test_architecture.py`): vi phạm thì CI đỏ, không cần nhớ.
+> (`crates/izumi-gate/tests/repo_arch.rs`; phân tầng crate: `crates/izumi-cli/tests/arch_guard.rs`): vi phạm thì CI đỏ, không cần nhớ.
 
 ## 1. Mục tiêu
 
@@ -22,7 +22,7 @@ hình minh họa, rồi đăng YouTube/Facebook **sau khi người duyệt**.
 | | `services/imeji/` | Ảnh và SFX: **v2** (8002, sinh local trên GPU); v1 (8001) đã ngừng | 8002 |
 | **Thư viện** | `packages/line_cut/` | Nét vẽ tay cho Remotion (JS). Đồng bộ từ repo cũ: **không sửa ở đây** | Trong bun workspace |
 | | `packages/izumi_blender/` | Blender headless (`cli.py` stdlib; `blender/` chạy trong Blender) | Lệnh qua danh mục |
-| **Công cụ repo** | `tools/` | Việc bảo trì repo: nhập lịch sử repo cũ, MCP trợ lý cục bộ Aoi, test kiến trúc | Tay / CI |
+| **Công cụ repo** | `tools/` | Việc bảo trì repo: nhập lịch sử repo cũ, MCP trợ lý cục bộ Aoi | Tay / CI |
 | **Gói cho Nagi** | `workspace/gemini-drive-pack/` | Bản chép rule/preset/mẫu bài đưa lên Drive cho Nagi (Gemini). **Sinh bằng `build_pack.ps1`, không sửa tay** | Drive |
 
 Ngoài repo (gọi qua HTTP, không thuộc Izumi): **QBank** (8765, ngân hàng câu hỏi), **AivisSpeech** (10101).
@@ -74,14 +74,14 @@ doi-chieu.md (lệch = lỗ hổng kịch bản) ──► backup Drive ──(t
 | Luật | Vì sao | Kiểm |
 |---|---|---|
 | `hub/` chỉ dùng thư viện chuẩn | Chạy được trên máy mới trước khi cài gì; hub hỏng là mọi thứ dừng | CI |
-| `tools/` chỉ dùng thư viện chuẩn. **Ngoại lệ:** `tools/qwen_mcp_server.py` cần gói `mcp`; các bộ sinh golden `tools/gen_vislib_core_golden.py`, `tools/gen_vislib_layout_golden.py`,  `tools/gen_vislib_enrichment_golden.py` và `tools/gen_vislib_builder_golden.py`, `tools/gen_scene_cache_golden.py` import gói `scripts` (code Python cần đối chiếu, trong repo, chỉ dùng stdlib) | Công cụ bảo trì phải chạy được ở mọi nơi | CI (ngoại lệ có tên; hết dùng thì CI nhắc xóa) |
+| `tools/` chỉ dùng thư viện chuẩn | Công cụ bảo trì phải chạy được ở mọi nơi | CI (ngoại lệ có tên; hết dùng thì CI nhắc xóa) |
 | `packages/izumi_blender/cli.py` chỉ dùng thư viện chuẩn | Hub gọi nó bằng python của hub | CI |
 | `apps/opencut/scripts/`: **không** import thư viện ngoài ở đầu file; thư viện nặng (PIL, numpy, librosa, faster_whisper...) import **trong hàm** và khai báo trong extras của `apps/opencut/pyproject.toml` | Lõi chạy bằng python trơn (job CI `hub-tests` chạy các bộ test lõi không cài thư viện nào); tính năng nặng chỉ cần khi dùng | CI |
 | `services` **không** import `hub` | Dịch vụ chạy độc lập được (có GUI, có test riêng); hub gọi chúng qua HTTP | CI |
 | `apps` **không** import code của `services` (`imeji`, `textts`, `ai_tools`) | Mỗi dịch vụ có môi trường Python riêng (textts cần `numpy<2`) | CI |
 | `apps` chỉ chạm tới `hub` qua `apps/opencut/scripts/izumi_client.py` | Một cửa: đổi hub không phải sửa khắp nơi. Không có hub thì client tự đi HTTP thẳng (`IZUMI_CLIENT=off` để ép) | CI |
 | Hub không import code của `apps`/`services` | Hệ quả của luật stdlib-only | CI |
-| `apps` không có client HTTP lẻ: file tự gọi HTTP phải có tên trong `HTTP_CLIENTS` (`tools/test_architecture.py`) kèm lý do; gọi textts/IMEJI v2 phải qua `izumi_client.call`/`call_or` (HTTP thẳng chỉ là đường dự phòng) | Danh mục lệnh là cửa duy nhất tới dịch vụ; API ngoài (YouTube, Facebook, Gemini, QBank, AivisSpeech) được liệt kê có tên | CI |
+| `apps` không có client HTTP lẻ: file tự gọi HTTP phải có tên trong `HTTP_CLIENTS` (`crates/izumi-gate/tests/repo_arch.rs`) kèm lý do; gọi textts/IMEJI v2 phải qua `izumi_client.call`/`call_or` (HTTP thẳng chỉ là đường dự phòng) | Danh mục lệnh là cửa duy nhất tới dịch vụ; API ngoài (YouTube, Facebook, Gemini, QBank, AivisSpeech) được liệt kê có tên | CI |
 | Gói Drive khớp bản gốc | Bản chép được commit nên dễ lệch (đã xảy ra ở PR #25) | CI |
 
 **Môi trường Python tách theo dịch vụ** (hub: python hệ thống; OpenCut: `apps/opencut/.venv`; textts, imeji: `uv`

@@ -34,7 +34,7 @@ pub struct AssetGroup {
     pub extensions: &'static [&'static str],
     /// Cách dùng trong `make_visuals.py`/storyboard.
     pub usage: &'static str,
-    /// Tên thư mục con bỏ qua ở mọi tầng (Python: chỉ khi `folder == PUBLIC / "illustrations"`).
+    /// Tên thư mục con bỏ qua ở mọi tầng: `illustrations` (như Python) và cache `_scaled` của `izumi-vn`.
     pub prune: &'static [&'static str],
 }
 
@@ -85,12 +85,16 @@ pub const GROUPS: &[AssetGroup] = &[
         &[".mp4"],
         "video_bg=\"scenes/outro/<file>\"",
     ),
-    group(
-        "Nhân vật Izumi (trang phục/pose)",
-        "apps/opencut/apps/intro/public/izumi-vn",
-        IMAGES,
-        "outfit=\"<thư mục>\", sprite=\"<pose>.png\" (bỏ tiền tố O01_)",
-    ),
+    // `_scaled/` là cache của `sprite_prescale`, không phải pose để chọn.
+    AssetGroup {
+        prune: &["_scaled"],
+        ..group(
+            "Nhân vật Izumi (trang phục/pose)",
+            "apps/opencut/apps/intro/public/izumi-vn",
+            IMAGES,
+            "outfit=\"<thư mục>\", sprite=\"<pose>.png\" (bỏ tiền tố O01_)",
+        )
+    },
     group(
         "Nhân vật phụ",
         "apps/opencut/apps/intro/public/cast",
@@ -410,10 +414,34 @@ mod tests {
     }
 
     #[test]
-    fn only_illustrations_group_prunes() {
+    fn only_listed_groups_prune() {
         for g in GROUPS {
-            let expect = g.folder == format!("{PUBLIC}/illustrations");
-            assert_eq!(!g.prune.is_empty(), expect, "{}", g.title);
+            let expect: &[&str] = if g.folder == format!("{PUBLIC}/illustrations") {
+                LISTED_ELSEWHERE
+            } else if g.folder == format!("{PUBLIC}/izumi-vn") {
+                &["_scaled"]
+            } else {
+                &[]
+            };
+            assert_eq!(g.prune, expect, "{}", g.title);
         }
+    }
+
+    #[test]
+    fn scan_skips_the_prescaled_sprite_cache() {
+        let root = std::env::temp_dir().join(format!("izumi_vislib_scaled_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let sprites = root.join(PUBLIC).join("izumi-vn");
+        for dir in ["izumi_winter", "_scaled/240/izumi_winter"] {
+            std::fs::create_dir_all(sprites.join(dir)).unwrap();
+            std::fs::write(sprites.join(dir).join("O01_smile.png"), b"png").unwrap();
+        }
+        let groups = scan(&root).unwrap();
+        std::fs::remove_dir_all(&root).unwrap();
+        let files: Vec<&str> = groups
+            .iter()
+            .flat_map(|g| g.files.iter().map(|f| f.rel.as_str()))
+            .collect();
+        assert_eq!(files, ["izumi_winter/O01_smile.png"]);
     }
 }

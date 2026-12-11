@@ -70,6 +70,10 @@ IZUMI_STUDIO_RUST/
 
 ## 6. Lịch sử thay đổi
 
+* **2026-12-11 (`7ba2ad0`, CI PR #153):** Bỏ hai `unwrap()` trong `sprite_prescale.rs` làm đỏ bước strict guardrail của job OpenCut Rust.
+* **2026-12-11 (`189cfff`, gate audit):** Hai test `promote_anchor` trong `izumi-cli` dùng DB tạm thay vì đọc `workspace/opencut.db` thật (trước đó đỏ khi lần chấm gần nhất có override), và khẳng định đúng thông báo từ chối. Sửa link rustdoc hỏng ở `sprite_prescale.rs`.
+* **2026-12-11 (`189cfff`, guard tầng repo):** Port các luật của `tools/test_architecture.py` (bị xoá ở `0f421cf`) sang `crates/izumi-gate/tests/repo_arch.rs`: thư viện chuẩn cho `hub/`/`tools/`, import lười trong `apps/opencut/scripts`, chiều phụ thuộc `apps`/`services`, client HTTP lẻ, gói Drive khớp bản gốc. Thêm job CI `repo-arch` chạy cho mọi PR. Bỏ các ngoại lệ và `HTTP_CLIENTS` trỏ tới file đã xoá; `assets.md` nay kiểm lệnh `izumi vislib assets` (trước là `python -m scripts.vislib assets`).
+* **2026-12-11 (`189cfff`, vislib `_scaled`):** `izumi vislib assets` bỏ qua cache `izumi-vn/_scaled/` của `sprite_prescale` (trước đó 474 ảnh cache lẫn vào danh sách pose cho Nagi). Lệch có chủ đích với bộ quét Python (chưa biết cache này); test `only_illustrations_group_prunes` đổi thành `only_listed_groups_prune`. Đồng bộ lại gói Drive bằng `build_pack.ps1`.
 * **2026-12-10 (`3689195`):** Cảnh Blender: nhân vật bị khoá trong khung an toàn ở cả hai đầu cú máy, viền tách nền bẩn của sprite được co khi nạp texture, preset trên nền 2D bỏ prop 3D. Thẻ nội dung 16:9 dạt trái trên nền shot Blender và DOM audit kiểm cả vùng nhân vật nằm trong video (đọc `<shot>.layout.json`).
 * **2026-12-10 (`73920e4`):** `gate score` ghép ảnh trong `build/imeji_assets.json` (`img_<hash>`) với tên file trong `asset_contract.ai_images`, hết báo `CODER_ASSET_CONTRACT_DROPPED` sai.
 * **2026-12-10 (`e00527f`):** Cảnh tiêu đề trên nền video (shot Blender) dạt bảng sang trái để không che mặt nhân vật. Thêm hai bài mẫu director và coder từ `try-n2-9-15` vào `workspace/gemini-drive-pack`.
