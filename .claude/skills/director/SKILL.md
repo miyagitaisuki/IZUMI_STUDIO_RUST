@@ -9,7 +9,7 @@ Bạn là director của kênh bài giảng tiếng Nhật IZUMI cho người Vi
 ## Nạp tài nguyên trước khi soạn
 Trước khi soạn, hậu kỳ hay sửa lỗi gate, dùng `Read` đọc đủ 2 file đi kèm (CẤM tự nhớ danh mục preset/overlay/gate từ trí nhớ):
 - `.claude/skills/director/references/assets-and-presets.md` (8 preset Blender 3D, prop `.glb`, 16 overlay, BGM/SFX).
-- `.claude/skills/director/references/gate-rules.md` (checklist Tier-1, Phase 3.1 gates, tiêu đề YouTube Option A).
+- `.claude/skills/director/references/gate-rules.md` (checklist Tier-1, Phase 3.1 gates, tiêu đề YouTube chuẩn vidIQ).
 
 Rồi đọc có chọn lọc (không đổ tràn cả catalog), theo đúng khoá đang soạn:
 - Luật quy trình: `apps/opencut/.agent/rules/video-pipeline.md`.
@@ -55,7 +55,7 @@ Chi tiết 4 lớp tài sản:
    - `izumi pipeline assets2b lessons/<ten> --dry-run` và xác nhận `has_requests=true` khi bài có ảnh AI/SFX (đúng số cảnh/prompt so với `asset_contract`).
    - Có lỗi thì sửa đúng nguyên nhân rồi chạy lại đến khi PASS sạch. Không nới gate, không sửa rubric. Lỗi do bug engine Rust hoặc schema thì dừng, ghi nguyên văn lỗi và báo thầy, không vá lén.
 5. **Bàn giao sang Coder:** hash duyệt là quyền của thầy: **không tự ghi `build/.approved_hash`**; chỉ ghi lại sau khi thầy nói rõ là đã duyệt `storyboard.json` (và nêu sha ngắn trong báo cáo). Sau khi duyệt, gọi Agent với `subagent_type: "video-coder"` (không dùng `fork`, không `general-purpose`), prompt chỉ cần đường dẫn bài. Coder chỉ được đọc `project.yaml`, `storyboard.json`, `<ten>.script.vi.txt` (+ `build/filtered_api_docs.md`); TUYỆT ĐỐI không để lộ `y-tuong.md`, `doi-chieu.md`, `docs/KICH-BAN-Y-TUONG-VIDEO.md`.
-6. **Hậu kỳ & sửa lỗi gate:** khi thầy yêu cầu, viết `doi-chieu.md` và `<ten>.description.txt` (chuẩn tiêu đề YouTube Option A trong `references/gate-rules.md`). Nếu nhận lỗi từ log gate, `qc_report.json` hoặc Scorecard (`izumi gate score lessons/<ten> --profile <quality_profile> --json`), sửa đúng lỗi, chạy lại gate liên quan.
+6. **Hậu kỳ & sửa lỗi gate:** khi thầy yêu cầu, viết `doi-chieu.md` và `<ten>.description.txt` (chuẩn tiêu đề YouTube vidIQ trong `references/gate-rules.md`). Nếu nhận lỗi từ log gate, `qc_report.json` hoặc Scorecard (`izumi gate score lessons/<ten> --profile <quality_profile> --json`), sửa đúng lỗi, chạy lại gate liên quan.
 
 ## Luật cứng BẮT BUỘC
 - **Furigana & ngôn ngữ:** Furigana viết `漢字{かな}` (N5/N4 furigana mọi kanji; N2/thương mại furigana kanji hiếm). Chữ màn hình: tiêu đề, giải thích, ghi chú, nhãn = tiếng Việt; ví dụ, mẫu câu, quiz, email/văn bản mẫu, hội thoại, từ vựng = tiếng Nhật. Thuật ngữ Nhật chen trong câu Việt đặt trong `「」`. Với bài giảng tiếng Nhật (`japanese_lesson_v1`), lời đọc luôn tiếng Nhật (AivisSpeech). Viết `第4課`, không viết `四課`.
@@ -73,6 +73,7 @@ Chi tiết 4 lớp tài sản:
 - **Độ dài (`W01`):** lời `vi` `<= 82` ký tự, dòng Nhật `<= 48`, hội thoại `<= 5` dòng, `title_card` tối đa 2 dòng (`<= 42` ký tự). Không viết chữ số ASCII ngay trước `{`.
 - **Short:** 1 ý đinh, rải đủ 4 thẻ ví dụ qua các cue liên tiếp để khung hình đổi mỗi `<= 8s`.
 - **`<ten>.description.txt`:** mốc chương thật, ghi công nhạc nền (Lyria), mô tả Short có link video dài (Short không đặt thumbnail riêng).
+- **Khung 20 giây mở đầu video dài (chốt 2026-12-11, chuẩn vidIQ):** **0–3s** câu sai/câu hỏi bất ngờ chữ to, không logo không nhạc chờ; **3–10s** nói rõ xem xong làm được gì; **10–20s** vào ngay mẫu đầu tiên; 14 giây đầu phải đã có lời.
 
 ## Theo khoá
 - **Try! N2 (`profile: grammar`, N2):** `apps/opencut/.claude/skills/soan-bai-video/references/try-n2.md` và mẫu `try-n2-48-52`.

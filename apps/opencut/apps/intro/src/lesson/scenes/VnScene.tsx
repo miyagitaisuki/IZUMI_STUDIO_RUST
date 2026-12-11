@@ -224,6 +224,13 @@ const CardsBoard: React.FC<{
   );
 };
 
+/** Rewrite izumi-vn/<rest>.png -> izumi-vn/_scaled/<tier>/<rest>.png; pass through non-matching paths. */
+const resolveScaledSprite = (spritePath: string, tier: 800 | 440 | 240): string => {
+  const m = /^izumi-vn\/(.+)\.png$/.exec(spritePath);
+  if (!m) return spritePath;
+  return `izumi-vn/_scaled/${tier}/${m[1]}.png`;
+};
+
 export const VnAvatar: React.FC<{
   sprite: string;
   frame: number;
@@ -260,27 +267,32 @@ export const VnAvatar: React.FC<{
         </div>
       );
     }
-    return <Img data-audit-role="sprite" data-audit-id="vn-sprite-short" src={staticFile(sprite)} style={{ height: h, width: "auto", ...shortStyle }} />;
+    return (
+      <div
+        style={{ position: "absolute", right: SHORTS.coveredRight + 10, bottom: SHORTS.coveredBottom + 275, opacity, zIndex: 3, filter: "drop-shadow(0 12px 20px rgba(15, 23, 42, 0.22))" }}
+      >
+        <Img
+          data-audit-role="sprite"
+          data-audit-id="vn-sprite-short"
+          src={staticFile(resolveScaledSprite(sprite, h === 440 ? 440 : 240))}
+          style={{ height: h, width: "auto", transformOrigin: "50% 100%", transform: `translateY(${lift}px) scaleY(${breath})` }}
+        />
+      </div>
+    );
   }
   if (sprite.includes("chibi-dialogue")) {
     // Fumi/Hana: waist-up, legs hidden behind the dialogue box (box is drawn later, on top)
     return (
-      <Img
-        data-audit-role="sprite"
-        data-audit-id="vn-sprite-chibi"
-        src={staticFile(sprite)}
-        style={{
-          position: "absolute",
-          right: 70,
-          top: 470,
-          height: 640,
-          width: "auto",
-          opacity,
-          transformOrigin: "50% 0%",
-          transform: `scaleY(${breath})`,
-          filter: "drop-shadow(0 18px 30px rgba(15, 23, 42, 0.22))",
-        }}
-      />
+      <div
+        style={{ position: "absolute", right: 70, top: 470, opacity, filter: "drop-shadow(0 18px 30px rgba(15, 23, 42, 0.22))" }}
+      >
+        <Img
+          data-audit-role="sprite"
+          data-audit-id="vn-sprite-chibi"
+          src={staticFile(resolveScaledSprite(sprite, 800))}
+          style={{ height: 640, width: "auto", transformOrigin: "50% 0%", transform: `scaleY(${breath})` }}
+        />
+      </div>
     );
   }
   const layered = parseIzumiSpec(sprite);
@@ -318,7 +330,18 @@ export const VnAvatar: React.FC<{
       </div>
     );
   }
-  return <Img data-audit-role="sprite" data-audit-id={listener ? "vn-sprite-left" : "vn-sprite-right"} src={staticFile(sprite)} style={{ height: 760, width: "auto", ...commonStyle }} />;
+  return (
+    <div
+      style={{ position: "absolute", ...posStyle, bottom: sprite.includes("Izumi_beach") ? 80 : 185, zIndex: listener ? 1 : 2, opacity, filter: listener ? "brightness(0.86) saturate(0.88) drop-shadow(0 14px 24px rgba(15, 23, 42, 0.18))" : "drop-shadow(0 18px 30px rgba(15, 23, 42, 0.22))" }}
+    >
+      <Img
+        data-audit-role="sprite"
+        data-audit-id={listener ? "vn-sprite-left" : "vn-sprite-right"}
+        src={staticFile(resolveScaledSprite(sprite, 800))}
+        style={{ height: 760, width: "auto", transformOrigin: "50% 100%", transform: `translateY(${lift}px) scaleY(${breath})${scaleTransform}` }}
+      />
+    </div>
+  );
 };
 
 /**

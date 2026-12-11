@@ -35,8 +35,9 @@ Rồi đọc có chọn lọc theo khoá (không đổ tràn cả catalog):
 - **`title_card` trên video Blender:** truyền `background = "blender-shots/<ten>/<shot>.mp4"` trong `data.kwargs` (bảng tự dạt trái, tiêu đề tối đa 2 dòng); mở ảnh preview `01-title` để nhìn mặt nhân vật (ghi vào `[CHƯA XÁC MINH]` nếu không chạy được).
 - **Short (`[short].examples`):** rải qua các cue liên tiếp để khung hình đổi mỗi `<= 8s`.
 - Thay ảnh TODO ở Local phải thay đồng bộ cả `bg` và `props.bgImage`. Tái dùng ảnh nền `<= 35%`. Không viết chữ số ASCII ngay trước `{furigana}`.
-- **Safe zone trong TSX:** chữ Nhật dùng `lineBreak: "strict"`. 16:9 có sprite 2D: `paddingLeft: 60, paddingRight: 540, paddingTop: 36, paddingBottom: 292` (header thụt trái `>= 230px`); `hide_sprite = true` vẫn giữ `paddingBottom: 292`. 9:16: `paddingTop >= 204, paddingBottom >= 644, paddingRight >= 204, paddingLeft >= 40`.
+- **Safe zone trong TSX:** chữ Nhật dùng `lineBreak: "strict"`. Chip/từ khóa luôn `nowrap` (không để từ khóa gãy dòng — chốt 2026-12-11). 16:9 có sprite 2D: `paddingLeft: 60, paddingRight: 540, paddingTop: 36, paddingBottom: 292` (header thụt trái `>= 230px`); `hide_sprite = true` vẫn giữ `paddingBottom: 292`. 9:16: `paddingTop >= 204, paddingBottom >= 644, paddingRight >= 204, paddingLeft >= 40`.
 - **Màu:** chỉ lấy từ `C` trong `theme.tsx`, không viết tay mã hex (kể cả trong chuỗi CSS như `border`). Highlight ngữ pháp: ô `C.navy` chữ trắng viền `C.sky` (trên bong bóng navy đảo thành ô `C.sky`); đỏ chỉ cho lỗi sai.
+- **Phụ đề (chốt 2026-12-11, critic trừ điểm kỹ thuật mọi bài):** không ngắt dòng bên trong `「…」`, không để dấu `「。」` nằm một mình ở cuối dòng — kiểm tra `.srt` trước khi báo xong.
 
 ## Luật cứng khi dựng cảnh
 - **Không bịa API hoặc đường dẫn asset:** chỉ dùng hàm/tham số có trong `apps/opencut/scripts/vislib/CATALOG.md`, `docs/VISUALS-TOML-MAU.md` và tài sản có trong `assets.md`.

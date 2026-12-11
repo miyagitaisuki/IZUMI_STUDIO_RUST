@@ -71,9 +71,9 @@
     Thêm `--dry-run` để xem metadata trước. Cần OAuth client "Desktop app" (YouTube Data API v3) ở
     `C:\Users\miyag\.opencut\client_secret.json` (không commit, không chép nội dung vào repo hay chat);
     token ở `~/.opencut/youtube_token.json` (đổi sang OAuth client khác mà bị báo lỗi làm mới token thì đổi tên file token rồi chạy lại: trình duyệt mở một lần để cấp quyền).
-    * **Tiêu đề (Option A):** `【Series】Bài X | Nội dung tiếng Việt (mẫu Nhật)`; series `【TRY! N2】`, `【Minna no Nihongo】`,
+    * **Tiêu đề (chuẩn vidIQ, chốt 2026-12-11, thay Option A cũ):** đưa điều người xem học được lên đầu bằng tiếng Việt, sau đó mới tên giáo trình + số bài (ví dụ `Thể て trong 11 phút: 〜てください・〜ています | Minna no Nihongo Bài 14`); series `【TRY! N2】`, `【Minna no Nihongo】`,
       `【Tiếng Nhật thương mại】` (loạt thương mại dùng `Chương <N> ①` thay `Bài X`). Từ khóa tiếng Việt nằm trong ~60 ký
-      tự đầu, không gắn đuôi `| Tiếng Nhật cho người Việt`; script cắt tiêu đề ở 100 ký tự.
+      tự đầu (ưu tiên từ khóa có lượt tìm: `Minna no Nihongo`, `học tiếng Nhật`, `JLPT N2`), không gắn đuôi `| Tiếng Nhật cho người Việt`; script cắt tiêu đề ở 100 ký tự.
     * **Mô tả:** video dài phải có "Cách học hiệu quả:", "Những việc không nên làm", "Giấy phép và ghi công" (thiếu thì
       script chặn). Short phải có giới thiệu mẫu câu và ví dụ, dòng
       `Dự án: dạy tiếng Nhật bằng tiếng Nhật cho người Việt (OpenCut IMEJI).` và "Giấy phép và ghi công".

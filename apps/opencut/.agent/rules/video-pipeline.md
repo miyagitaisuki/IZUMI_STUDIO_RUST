@@ -28,7 +28,7 @@ Hai vai, không gộp: **director** (bước 0–2, 5) và **coder** (bước 3�
 | 2 | director | `storyboard.json` + `<ten>.script.vi.txt`; `izumi gate director lessons/<ten>` | exit 0, rồi người dùng duyệt kịch bản |
 | 2b | director | `izumi pipeline assets2b lessons/<ten>` (nếu `storyboard.json` có `image_prompt`/`image_prompts`/`sfx_prompts`) | `build/imeji_assets.json`, **nhắc sang hội thoại mới (High) cho coder** |
 | 3 | coder | Bài mới: `visuals.toml` (mục «Nguồn dựng cảnh» bên dưới). Tùy chọn `blender_shots/*.json` (2.5D/3D) | `izumi pipeline build lessons/<ten> --visuals toml` (bước `vislib_toml`: gate, ghi `.visuals.json`) + `izumi gate coder lessons/<ten>`. **Nhắc có thể hạ Medium** cho bước 4 |
-| 4 | coder | `izumi pipeline build lessons/<ten> --stage preview`, xem ảnh; đạt thì `izumi pipeline build lessons/<ten>` | DOM audit 0 lỗi, QC đạt |
+| 4 | coder | `izumi pipeline build lessons/<ten> --stage preview`, xem ảnh; đạt thì `izumi pipeline build lessons/<ten>` | DOM audit 0 lỗi, QC đạt. Sau mỗi preview: báo `gate score` (Tier-1 + Tier-2) và soi khung thật các cảnh dùng shot Blender (ảnh preview tự chụp có thể bỏ sót) |
 | 5 | director | `doi-chieu.md`, ghi "Lịch sử thay đổi" trong README | |
 
 ## Điểm dừng đổi model (tránh chạy một mạch)
@@ -45,6 +45,7 @@ thay cho nó; thiếu bước thì sửa `izumi-pipeline`.
 Khi cần chạy nối tiếp từ bước lỗi, dùng `--list-steps` và `--from <bước>` (bước `vislib_toml` + `izumi gate coder` luôn chạy đầu tiên).
 `scripts/lesson_jobs.py` chỉ là máy chủ hàng đợi cho Dashboard (QBank, lịch đăng), không dùng để dựng bài mới.
 Publish chỉ qua bước duyệt của người.
+**Lịch đăng chuẩn vidIQ (chốt 2026-12-11):** Short của bài đăng **trước** video dài 1–2 ngày để làm cửa vào; ngay khi video dài lên, gắn "Video liên quan" cho Short trong YouTube Studio. Không đăng dồn nhiều video dài trong cùng một giờ (YouTube chia nhỏ nhóm thử nghiệm, các video tự cạnh tranh nhau). Giãn cách: video dài cách nhau 1 ngày, Short cách nhau 1 ngày.
 
 ## Nguồn dựng cảnh: `visuals.toml` (nguồn duy nhất)
 
