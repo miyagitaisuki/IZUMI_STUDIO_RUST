@@ -1,0 +1,8 @@
+GATE: 02-clippy
+CMD: /c/Users/miyag/.cargo/bin/cargo clippy --workspace --all-targets -- -D warnings
+START_UTC: 2026-12-11T08:49:20Z
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.86s
+END_UTC: 2026-12-11T08:49:21Z
+EXIT: 0
+ELAPSED_MS: 1143
+STATUS: PASS

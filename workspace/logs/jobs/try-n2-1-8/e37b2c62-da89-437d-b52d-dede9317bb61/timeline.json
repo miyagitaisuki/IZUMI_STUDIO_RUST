@@ -1,0 +1,122 @@
+{
+  "job_id": "e37b2c62-da89-437d-b52d-dede9317bb61",
+  "lesson": "try-n2-1-8",
+  "status": "failed",
+  "total_duration_ms": 944056,
+  "corrupt_lines": 0,
+  "phases": [
+    {
+      "phase": "job_start",
+      "status": "started",
+      "elapsed_ms": 0,
+      "ts_ms": 1796833023902
+    },
+    {
+      "phase": "failed",
+      "status": "failed",
+      "elapsed_ms": 944096,
+      "ts_ms": 1796833967998
+    }
+  ],
+  "stages": [
+    {
+      "stage": "imeji assets",
+      "phase": "image",
+      "start_ts_ms": 1796833023903,
+      "finish_ts_ms": 1796833023913,
+      "duration_ms": 9,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "blender shot_01_hook_recruitment",
+      "phase": "video",
+      "start_ts_ms": 1796833023914,
+      "finish_ts_ms": 1796833023920,
+      "duration_ms": 3,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "blender shot_02_grammar_focus",
+      "phase": "video",
+      "start_ts_ms": 1796833023921,
+      "finish_ts_ms": 1796833023926,
+      "duration_ms": 3,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "vislib_toml",
+      "phase": "script",
+      "start_ts_ms": 1796833023927,
+      "finish_ts_ms": 1796833023958,
+      "duration_ms": 29,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "tts",
+      "phase": "voice",
+      "start_ts_ms": 1796833023959,
+      "finish_ts_ms": 1796833027404,
+      "duration_ms": 3444,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "intro voice",
+      "phase": "voice",
+      "start_ts_ms": 1796833027405,
+      "finish_ts_ms": 1796833029787,
+      "duration_ms": 2380,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "intro render",
+      "phase": "render",
+      "start_ts_ms": 1796833029788,
+      "finish_ts_ms": 1796833045592,
+      "duration_ms": 15801,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "outro voice",
+      "phase": "voice",
+      "start_ts_ms": 1796833045592,
+      "finish_ts_ms": 1796833047862,
+      "duration_ms": 2269,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "outro render",
+      "phase": "render",
+      "start_ts_ms": 1796833047863,
+      "finish_ts_ms": 1796833063645,
+      "duration_ms": 15779,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "brand intro",
+      "phase": "export",
+      "start_ts_ms": 1796833063646,
+      "finish_ts_ms": 1796833067971,
+      "duration_ms": 4323,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "scenes",
+      "phase": "timeline",
+      "start_ts_ms": 1796833067972,
+      "finish_ts_ms": 1796833967988,
+      "duration_ms": 900016,
+      "status": "failed",
+      "exit_code": null
+    }
+  ]
+}

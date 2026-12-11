@@ -1,0 +1,26 @@
+{
+  "job_id": "504b22a4-9abe-46e8-9623-5562ddfd41a1",
+  "total_duration_ms": 7630,
+  "ranked_stages": [
+    {
+      "stage": "tts",
+      "phase": "voice",
+      "duration_ms": 7630,
+      "share_pct": 100.0,
+      "status": "failed",
+      "is_bottleneck": true
+    }
+  ],
+  "queue_wait_ms": 0,
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "cache_saved_ms": 0,
+  "ffmpeg_total_ms": 0,
+  "ffmpeg_output_bytes": 0,
+  "gpu_peak_mb": 1537,
+  "ram_peak_mb": 11473,
+  "waste_ratio_pct": 0.0,
+  "recommendations": [
+    "Uu tien toi uu buoc 'tts' (chiem 100.0% tong thoi gian, 7.6s)."
+  ]
+}

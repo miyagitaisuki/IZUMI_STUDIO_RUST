@@ -1,0 +1,32 @@
+{
+  "job_id": "c995ce92-03f3-42f8-8e43-ea992031f52d",
+  "lesson": "try-n2-1-8",
+  "status": "failed",
+  "total_duration_ms": 16,
+  "corrupt_lines": 0,
+  "phases": [
+    {
+      "phase": "job_start",
+      "status": "started",
+      "elapsed_ms": 0,
+      "ts_ms": 1796860869092
+    },
+    {
+      "phase": "failed",
+      "status": "failed",
+      "elapsed_ms": 210,
+      "ts_ms": 1796860869303
+    }
+  ],
+  "stages": [
+    {
+      "stage": "vislib_toml",
+      "phase": "script",
+      "start_ts_ms": 1796860869093,
+      "finish_ts_ms": 1796860869110,
+      "duration_ms": 16,
+      "status": "failed",
+      "exit_code": 1
+    }
+  ]
+}

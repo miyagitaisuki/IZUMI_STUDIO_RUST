@@ -1,0 +1,8 @@
+GATE: 06-ruff
+CMD: /c/Python315/python -m ruff check .
+START_UTC: 2026-12-10T18:44:07Z
+env: ‘-u’: No such file or directory
+END_UTC: 2026-12-10T18:44:07Z
+EXIT: 127
+ELAPSED_MS: 105
+STATUS: FAIL

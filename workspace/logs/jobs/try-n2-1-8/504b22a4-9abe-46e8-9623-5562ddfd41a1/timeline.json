@@ -1,0 +1,32 @@
+{
+  "job_id": "504b22a4-9abe-46e8-9623-5562ddfd41a1",
+  "lesson": "try-n2-1-8",
+  "status": "failed",
+  "total_duration_ms": 7630,
+  "corrupt_lines": 0,
+  "phases": [
+    {
+      "phase": "job_start",
+      "status": "started",
+      "elapsed_ms": 0,
+      "ts_ms": 1796832328627
+    },
+    {
+      "phase": "failed",
+      "status": "failed",
+      "elapsed_ms": 7636,
+      "ts_ms": 1796832336264
+    }
+  ],
+  "stages": [
+    {
+      "stage": "tts",
+      "phase": "voice",
+      "start_ts_ms": 1796832328628,
+      "finish_ts_ms": 1796832336259,
+      "duration_ms": 7630,
+      "status": "failed",
+      "exit_code": null
+    }
+  ]
+}

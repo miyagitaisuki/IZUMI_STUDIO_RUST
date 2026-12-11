@@ -1,0 +1,106 @@
+{
+  "job_id": "29978326-735a-4c85-bc8c-4350875fd33d",
+  "total_duration_ms": 989343,
+  "ranked_stages": [
+    {
+      "stage": "scenes",
+      "phase": "timeline",
+      "duration_ms": 900021,
+      "share_pct": 91.0,
+      "status": "failed",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "intro render",
+      "phase": "render",
+      "duration_ms": 36989,
+      "share_pct": 3.7,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "outro render",
+      "phase": "render",
+      "duration_ms": 34753,
+      "share_pct": 3.5,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "intro voice",
+      "phase": "voice",
+      "duration_ms": 6006,
+      "share_pct": 0.6,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "brand intro",
+      "phase": "export",
+      "duration_ms": 5394,
+      "share_pct": 0.5,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "tts",
+      "phase": "voice",
+      "duration_ms": 3674,
+      "share_pct": 0.4,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "outro voice",
+      "phase": "voice",
+      "duration_ms": 2456,
+      "share_pct": 0.2,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "vislib_toml",
+      "phase": "script",
+      "duration_ms": 32,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "imeji assets",
+      "phase": "image",
+      "duration_ms": 10,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "blender shot_01_hook_recruitment",
+      "phase": "video",
+      "duration_ms": 4,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "blender shot_02_grammar_focus",
+      "phase": "video",
+      "duration_ms": 4,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    }
+  ],
+  "queue_wait_ms": 0,
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "cache_saved_ms": 0,
+  "ffmpeg_total_ms": 0,
+  "ffmpeg_output_bytes": 0,
+  "gpu_peak_mb": 1921,
+  "ram_peak_mb": 14024,
+  "waste_ratio_pct": 0.0,
+  "recommendations": [
+    "Uu tien toi uu buoc 'scenes' (chiem 91.0% tong thoi gian, 900.0s)."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "job_id": "65d005f7-5584-4383-acaf-363b45aa447d",
+  "lesson": "try-n2-1-8",
+  "status": "done",
+  "total_duration_ms": 51420,
+  "corrupt_lines": 0,
+  "phases": [
+    {
+      "phase": "job_start",
+      "status": "started",
+      "elapsed_ms": 0,
+      "ts_ms": 1796861365466
+    },
+    {
+      "phase": "completed",
+      "status": "done",
+      "elapsed_ms": 53458,
+      "ts_ms": 1796861418924
+    }
+  ],
+  "stages": [
+    {
+      "stage": "preview",
+      "phase": "qc",
+      "start_ts_ms": 1796861365467,
+      "finish_ts_ms": 1796861418919,
+      "duration_ms": 51420,
+      "status": "done",
+      "exit_code": 0
+    }
+  ]
+}

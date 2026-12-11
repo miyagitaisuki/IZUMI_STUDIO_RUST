@@ -1,0 +1,2220 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "biz-letter-ch1-bai4",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "_render.log",
+   "sha256": "bc7b5cf2992c39f94151ce18643cfa91453bbaf4a599da513784f01ae2246f11"
+  },
+  {
+   "path": "_scenes.log",
+   "sha256": "f4a6b50d738cf3d503e13f45315e249217e7f0d590ade9f4016b02090425c09b"
+  },
+  {
+   "path": "_short.log",
+   "sha256": "b5696ae4380a7f4848c150d0b2d78097baf5e2c55c956a8b738710ddd6b550e6"
+  },
+  {
+   "path": "_tts.log",
+   "sha256": "cf02c01829424760ea3016d37ba818011da09b38a432d6bfddd134ea183bc123"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.description.txt",
+   "sha256": "788b56304a887d84f738b9d46a5663df583a08ca07275f912eab802156077200"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.import.txt",
+   "sha256": "688cc68752cb29cb809412b2bf4663a77020b44b7885f764984d6758a7bb3e57"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.ink-events.json",
+   "sha256": "ea7ff5b726990f5862ba873e744b309fa9cbca9f67b7bb168723a985fc493d64"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.intro.json",
+   "sha256": "85dfa68c680e4d3c5da037de555f8d55c4338b41178c48ea0dd3a8bfa3aca951"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.markers.json",
+   "sha256": "293fb17c2b24442a0e7029f9aa707d5ad38af1512fdc1d0d8f2b9ed0bcf8c136"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.outro.json",
+   "sha256": "955e711516be4494bd4b274dced4fa62ed1dd2affe0701079f3dc4caaaa10b72"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.project.json",
+   "sha256": "07a54850e4d5d4c61264c7cf077f1e4a8293dd76690032cee92c7999375147a8"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.qc-lines.json",
+   "sha256": "2cd75dae75ffd3b422bbb9b05435a8b44d0deb69173e856f92998caa1c4be4d3"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.qc.json",
+   "sha256": "a20e809a4769b8f7d5bc3bc33ef433ba14c187a494d966f2a4e6ede7ef1151a2"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.script.before-fumi.vi.txt",
+   "sha256": "040bba19ea1fbb995c94870c43288f18028f01a6a08710c5910645c7268aa0bf"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.script.before-split.vi.txt",
+   "sha256": "e858831b4ef7f2b664da61699cad3f1dd6fd7a3f931f85721c9f4672d80138e5"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.script.txt",
+   "sha256": "6b98c45f9b380d5fba9b2a1e81593a868c8f702ca190d744278896686fccd8be"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.script.vi.txt",
+   "sha256": "cfc7354ff2a0e39e4c2dfe849cfe903c9de494ab8df665258fbcd4f475373f59"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.sfx-events.json",
+   "sha256": "4686fa007370d71e91fd1a4895fdcb2b66297bc6bed9c904896309ef1e14aa7f"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.short.description.txt",
+   "sha256": "41988579cf854dae44854c4348fd073055653960a85a8c98bc151475aeb61f39"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.short.thumb.json",
+   "sha256": "14a45ff5df8b1013d6b89184994dcd5e97eff7794fca3b5188bed87a1694ebd9"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.short.thumb.json.izumi-old",
+   "sha256": "8a954153d5f72c48dfcf24260497893b41cd81ae02a5653fd82b083fda4ef187"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.short.thumb.png",
+   "sha256": "ced82c1ef3d68d80b087a7e292d1af895201167f6775c329d3185074f3b7a275"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.short.thumb.png.izumi-old",
+   "sha256": "ff16ededa5c6b690e74591563e91a3bc154d9803ec94e5000898f1d916695d9a"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.short.visuals.json",
+   "sha256": "06ab14a02f6ec9a73da8677a3eb3bf882940b4c0141517a171bee4c58d4159f0"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.thumb.json",
+   "sha256": "60ab684eacc271173db2450568df4b845e39f89a6a6cccdd8612ca06b7e4d92e"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.thumb.json.izumi-old",
+   "sha256": "8a954153d5f72c48dfcf24260497893b41cd81ae02a5653fd82b083fda4ef187"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.thumb.png",
+   "sha256": "147e562b273449c846c32f09a8f16601e30bec15cd3a4215a65aff3b357a03ca"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.thumb.png.izumi-old",
+   "sha256": "93fcdac2d42ac7f10c4aee8d1d6e37b6e61cf81e4b1d413b15fb9d7576bb7903"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.tts.json",
+   "sha256": "8d4946ca9e1390e238a02e245466c3c220533d28519bb2b72a90407237b627ac"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.visuals.json",
+   "sha256": "3c06df68671bc6dff7e28369a775a39a3606a2f8cff806b3214128b4dd7aa28d"
+  },
+  {
+   "path": "biz-letter-ch1-bai4.words.json",
+   "sha256": "93d76c4ef0b4f7879a52c6615df088ec1ce1151680ffe9aeb4f0f2196b1d616d"
+  },
+  {
+   "path": "make_visuals.old.py",
+   "sha256": "3330df159e4328869ad7b54f4153fcd6b64dc3b08d7eeb2de1dece6f6b772225"
+  },
+  {
+   "path": "make_visuals.py",
+   "sha256": "f34cb52c6d6cce52914a0dcbce1ad169559199ebd73d4772065c7b6d405bd408"
+  },
+  {
+   "path": "splits.json",
+   "sha256": "55af737633658d983dd77adf27de03c4e09b17fe98825d597865a6b8ca38825a"
+  },
+  {
+   "path": "thumbnail.json",
+   "sha256": "9be8f8ef432f8f580a9a2006e8bdf548460bcb86de16dda393ba3679e7af74a1"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "biz-letter-ch1-bai4",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "今日の三つのポイント",
+    [
+     {
+      "$tuple": [
+       "簡潔{かんけつ}に書{か}く",
+       "ngắn gọn",
+       "✂️",
+       5
+      ]
+     },
+     {
+      "$tuple": [
+       "正確{せいかく}に書{か}く",
+       "chính xác",
+       "🎯",
+       5
+      ]
+     },
+     {
+      "$tuple": [
+       "正{ただ}しい敬語{けいご}で書{か}く",
+       "đúng kính ngữ",
+       "🙇",
+       5
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "今日の三つのポイント",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "簡潔{かんけつ}に書{か}く",
+      "vi": "ngắn gọn",
+      "at": 5,
+      "icon": "✂️"
+     },
+     {
+      "jp": "正確{せいかく}に書{か}く",
+      "vi": "chính xác",
+      "at": 5,
+      "icon": "🎯"
+     },
+     {
+      "jp": "正{ただ}しい敬語{けいご}で書{か}く",
+      "vi": "đúng kính ngữ",
+      "at": 5,
+      "icon": "🙇"
+     }
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    0,
+    5,
+    "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 2
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 0,
+    "until_cue": 7,
+    "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "みなさん、こんにちは！いずみ先生{せんせい}です。今日{きょう}は、文書{ぶんしょ}を書{か}くときの「注意点{ちゅういてん}」を勉強{べんきょう}します。",
+      "vi": "Xin chào các bạn! Cô là Izumi. Hôm nay chúng ta học các \"lưu ý\" khi viết văn bản.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "先生！形{かたち}は覚{おぼ}えましたけど、文章{ぶんしょう}の書{か}き方{かた}も、何{なに}か決{き}まりがありますか？",
+      "vi": "Cô ơi! Em đã nhớ hình thức rồi, nhưng cách viết nội dung có quy tắc gì không ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "いい質問{しつもん}ですね。",
+      "vi": "Câu hỏi hay đấy.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "ビジネス文書{ぶんしょ}で一番{いちばん}大切{たいせつ}なのは、分{わ}かりやすく、正確{せいかく}に書{か}くことです。",
+      "vi": "Điều quan trọng nhất trong văn bản thương mại là viết dễ hiểu và chính xác.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "読{よ}む人{ひと}は、忙{いそが}しい上司{じょうし}や取引先{とりひきさき}の担当者{たんとうしゃ}だよ。",
+      "vi": "Người đọc là sếp bận rộn hoặc người phụ trách bên đối tác.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "時間{じかん}がない中{なか}で読{よ}むから、すぐに分{わ}からないと困{こま}るんだ。",
+      "vi": "Họ đọc khi không có nhiều thời gian, nếu không hiểu ngay là rất phiền.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "忙{いそが}しい人{ひと}が読{よ}むんですね…。じゃあ、短{みじか}い方{ほう}がいいですか？",
+      "vi": "Vậy là người bận đọc nhỉ... Thế thì ngắn hơn là tốt đúng không ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "短{みじか}くて、なおかつ正{ただ}しいことが大事{だいじ}です。今日{きょう}は、三{みっ}つの大{おお}きなポイントで説明{せつめい}します。",
+      "vi": "Vừa ngắn, vừa đúng mới quan trọng. Hôm nay cô giải thích qua ba điểm chính.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "今日の三つのポイント",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "簡潔{かんけつ}に書{か}く",
+       "vi": "ngắn gọn",
+       "icon": "✂️",
+       "atLine": 7
+      },
+      {
+       "jp": "正確{せいかく}に書{か}く",
+       "vi": "chính xác",
+       "icon": "🎯",
+       "atLine": 7
+      },
+      {
+       "jp": "正{ただ}しい敬語{けいご}で書{か}く",
+       "vi": "đúng kính ngữ",
+       "icon": "🙇",
+       "atLine": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 4,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "① 簡潔に書く",
+    [
+     {
+      "$tuple": [
+       "一文{いちぶん}に一{ひと}つのこと",
+       "mỗi câu một ý",
+       "✂️",
+       7
+      ]
+     },
+     {
+      "$tuple": [
+       "「○○をご確認{かくにん}ください」",
+       "nói thẳng, gọn",
+       "💬",
+       9
+      ]
+     },
+     {
+      "$tuple": [
+       "箇条書{かじょうが}きで並{なら}べる",
+       "gạch đầu dòng",
+       "📋",
+       11
+      ]
+     },
+     {
+      "$tuple": [
+       "グラフ・図表{ずひょう}を使{つか}う",
+       "biểu đồ, bảng",
+       "📊",
+       13
+      ]
+     },
+     {
+      "$tuple": [
+       "難{むずか}しい言葉{ことば}・カタカナ語{ご}を減{へ}らす",
+       "bớt từ khó",
+       "🔤",
+       15
+      ]
+     },
+     {
+      "$tuple": [
+       "二重否定{にじゅうひてい}を避{さ}ける",
+       "tránh phủ định kép",
+       "🚫",
+       17
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "① 簡潔に書く",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "一文{いちぶん}に一{ひと}つのこと",
+      "vi": "mỗi câu một ý",
+      "at": 7,
+      "icon": "✂️"
+     },
+     {
+      "jp": "「○○をご確認{かくにん}ください」",
+      "vi": "nói thẳng, gọn",
+      "at": 9,
+      "icon": "💬"
+     },
+     {
+      "jp": "箇条書{かじょうが}きで並{なら}べる",
+      "vi": "gạch đầu dòng",
+      "at": 11,
+      "icon": "📋"
+     },
+     {
+      "jp": "グラフ・図表{ずひょう}を使{つか}う",
+      "vi": "biểu đồ, bảng",
+      "at": 13,
+      "icon": "📊"
+     },
+     {
+      "jp": "難{むずか}しい言葉{ことば}・カタカナ語{ご}を減{へ}らす",
+      "vi": "bớt từ khó",
+      "at": 15,
+      "icon": "🔤"
+     },
+     {
+      "jp": "二重否定{にじゅうひてい}を避{さ}ける",
+      "vi": "tránh phủ định kép",
+      "at": 17,
+      "icon": "🚫"
+     }
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    6,
+    17,
+    "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 4
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 8,
+    "until_cue": 21,
+    "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "一{ひと}つ目は「簡潔{かんけつ}に書{か}く」です。",
+      "vi": "Điểm thứ nhất là \"viết ngắn gọn\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "一文{いちぶん}は、なるべく短{みじか}くします。一{ひと}つの文{ぶん}に、言{い}いたいことを一{ひと}つだけ入{い}れるのがコツです。",
+      "vi": "Mỗi câu nên ngắn nhất có thể. Mẹo là mỗi câu chỉ chứa một ý.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "長{なが}い文章{ぶんしょう}を、どうやって短{みじか}くするんですか？",
+      "vi": "Làm sao để rút ngắn một đoạn văn dài ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "例{たと}えば、「○○について、ご確認{かくにん}いただきたく、ご連絡{れんらく}しました」は、「○○をご確認{かくにん}ください」と言{い}えば、すっきりするよ。",
+      "vi": "Ví dụ: \"Về ○○, tôi xin liên lạc để nhờ anh xác nhận\" có thể rút gọn thành \"Xin anh xác nhận ○○\" cho gọn gàng.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "あ、短{みじか}いと、すぐ伝{つた}わりますね！",
+      "vi": "À, ngắn thì truyền đạt nhanh hơn nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "もう一{ひと}つのコツは、箇条書{かじょうが}きです。「一、二、三」と並{なら}べると、読{よ}む人{ひと}の目{め}が止{と}まりやすくなります。",
+      "vi": "Một mẹo nữa là gạch đầu dòng. Liệt kê \"1, 2, 3\" giúp người đọc dễ nắm bắt.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "例{たと}えば、会議{かいぎ}の案内{あんない}なら、日時{にちじ}、場所{ばしょ}、議題{ぎだい}を、一{ひと}つずつ分{わ}けて書{か}きます。",
+      "vi": "Ví dụ thông báo cuộc họp: ngày giờ, địa điểm, chủ đề, viết riêng từng mục.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "それから、グラフや図表{ずひょう}も、うまく使{つか}うと効果的{こうかてき}だよ。",
+      "vi": "Ngoài ra, biểu đồ và bảng cũng rất hiệu quả nếu dùng đúng.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "数字{すうじ}の変化{へんか}が、一目{ひとめ}で分{わ}かるよ。",
+      "vi": "Nhìn một cái là thấy số liệu thay đổi thế nào.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "文字{もじ}だけより、見{み}やすいですね！",
+      "vi": "Dễ nhìn hơn chỉ có chữ nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "ただし、難{むずか}しい言葉{ことば}、カタカナ語{ご}、二重否定{にじゅうひてい}は、できるだけ減{へ}らしましょう。",
+      "vi": "Tuy nhiên, hãy giảm tối đa từ khó, từ katakana, và phủ định kép.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "二重否定{にじゅうひてい}って、何{なん}ですか？",
+      "vi": "Phủ định kép là gì ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「○○ないわけではない」のように、「ない」が二{ふた}つ重{かさ}なる言{い}い方{かた}です。",
+      "vi": "Là kiểu nói có hai chữ \"nai\" đi liền nhau, như \"không phải là không ○○\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "意味{いみ}が分{わ}かりにくくなります。「○○できます」と、はっきり書{か}きましょう。",
+      "vi": "Nghĩa rất khó hiểu. Hãy viết rõ ràng \"○○ được\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "title": "① 簡潔に書く",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "一文{いちぶん}に一{ひと}つのこと",
+       "vi": "mỗi câu một ý",
+       "icon": "✂️",
+       "atLine": 1
+      },
+      {
+       "jp": "「○○をご確認{かくにん}ください」",
+       "vi": "nói thẳng, gọn",
+       "icon": "💬",
+       "atLine": 3
+      },
+      {
+       "jp": "箇条書{かじょうが}きで並{なら}べる",
+       "vi": "gạch đầu dòng",
+       "icon": "📋",
+       "atLine": 5
+      },
+      {
+       "jp": "グラフ・図表{ずひょう}を使{つか}う",
+       "vi": "biểu đồ, bảng",
+       "icon": "📊",
+       "atLine": 7
+      },
+      {
+       "jp": "難{むずか}しい言葉{ことば}・カタカナ語{ご}を減{へ}らす",
+       "vi": "bớt từ khó",
+       "icon": "🔤",
+       "atLine": 10
+      },
+      {
+       "jp": "二重否定{にじゅうひてい}を避{さ}ける",
+       "vi": "tránh phủ định kép",
+       "icon": "🚫",
+       "atLine": 12
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 6,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "② 正確に書く：5W2H",
+    [
+     {
+      "$tuple": [
+       "いつ・どこ・誰{だれ}・何{なに}・なぜ・どう・いくら",
+       "5W2H",
+       "🧭",
+       20
+      ]
+     },
+     {
+      "$tuple": [
+       "「至急{しきゅう}」→「○月{がつ}○日{にち}までに」",
+       "ghi rõ hạn",
+       "📅",
+       21
+      ]
+     },
+     {
+      "$tuple": [
+       "「すぐに」→「○月{がつ}○日{にち}に」",
+       "ghi rõ ngày",
+       "🗓️",
+       23
+      ]
+     },
+     {
+      "$tuple": [
+       "「若干名{じゃっかんめい}」→「一{いち}〜二名{にめい}」",
+       "ghi rõ số người",
+       "👥",
+       24
+      ]
+     },
+     {
+      "$tuple": [
+       "「大{おお}きな費用{ひよう}」→「○○万円{まんえん}」",
+       "ghi rõ số tiền",
+       "💴",
+       24
+      ]
+     },
+     {
+      "$tuple": [
+       "「長期間{ちょうきかん}」→「○カ月{げつ}」",
+       "ghi rõ thời gian",
+       "⏳",
+       25
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "② 正確に書く：5W2H",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "いつ・どこ・誰{だれ}・何{なに}・なぜ・どう・いくら",
+      "vi": "5W2H",
+      "at": 20,
+      "icon": "🧭"
+     },
+     {
+      "jp": "「至急{しきゅう}」→「○月{がつ}○日{にち}までに」",
+      "vi": "ghi rõ hạn",
+      "at": 21,
+      "icon": "📅"
+     },
+     {
+      "jp": "「すぐに」→「○月{がつ}○日{にち}に」",
+      "vi": "ghi rõ ngày",
+      "at": 23,
+      "icon": "🗓️"
+     },
+     {
+      "jp": "「若干名{じゃっかんめい}」→「一{いち}〜二名{にめい}」",
+      "vi": "ghi rõ số người",
+      "at": 24,
+      "icon": "👥"
+     },
+     {
+      "jp": "「大{おお}きな費用{ひよう}」→「○○万円{まんえん}」",
+      "vi": "ghi rõ số tiền",
+      "at": 24,
+      "icon": "💴"
+     },
+     {
+      "jp": "「長期間{ちょうきかん}」→「○カ月{げつ}」",
+      "vi": "ghi rõ thời gian",
+      "at": 25,
+      "icon": "⏳"
+     }
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    18,
+    26,
+    "scenes/background/japanese_office_desk_workstation_f19018e5.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 6
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 22,
+    "until_cue": 32,
+    "background": "scenes/background/japanese_office_desk_workstation_f19018e5.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "二{ふた}つ目は「正確{せいかく}に書{か}く」です。ビジネス文書{ぶんしょ}は、内容{ないよう}が正{ただ}しくなければいけません。",
+      "vi": "Điểm thứ hai là \"viết chính xác\". Văn bản thương mại thì nội dung phải đúng.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "でも、毎回{まいかい}、正確{せいかく}に書{か}くのは大変{たいへん}そうです…。",
+      "vi": "Nhưng lúc nào cũng viết chính xác thì vất vả quá...",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "そのためのコツが「5W2H」だよ。いつ、どこで、誰{だれ}が、何{なに}を、なぜ、どのように、いくらで。",
+      "vi": "Đó là mẹo \"5W2H\": khi nào, ở đâu, ai, cái gì, tại sao, như thế nào, bao nhiêu tiền.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "例{たと}えば、「至急{しきゅう}ご回答{かいとう}ください」と書{か}くより、「○月{がつ}○日{にち}までにご回答{かいとう}ください」と書{か}く方{ほう}が、ずっと正確{せいかく}です。",
+      "vi": "Ví dụ: thay vì \"Xin trả lời gấp\", hãy viết \"Xin trả lời trước ngày ○ tháng ○\". Như thế chính xác hơn nhiều.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "「至急{しきゅう}」だと、いつまでか分{わ}からないんですね！",
+      "vi": "\"Gấp\" thì không biết là đến khi nào nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "その通{とお}り。「すぐに実施{じっし}します」も同{おな}じです。",
+      "vi": "Đúng vậy. \"Sugu ni jisshi shimasu\" cũng vậy.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「○月○日に実施します」と、日{ひ}にちをはっきり書{か}きましょう。",
+      "vi": "Hãy viết ngày cụ thể: \"Sẽ thực hiện vào ngày ○ tháng ○\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "期間{きかん}や数字{すうじ}も、できるだけ具体的{ぐたいてき}に書{か}きます。",
+      "vi": "Thời gian và con số cũng phải cụ thể.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「若干名{じゃっかんめい}」より「一〜二名{いちにめい}」。「大{おお}きな費用{ひよう}」より「○○万円{まんえん}」です。",
+      "vi": "\"Một vài người\" thì ghi \"1–2 người\". \"Chi phí lớn\" thì ghi \"○○ vạn yên\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「長期間{ちょうきかん}」は、「○カ月{かげつ}」と書{か}くんだ。読{よ}む人{ひと}が、すぐに計画{けいかく}を立{た}てられるでしょう？",
+      "vi": "\"Thời gian dài\" thì ghi \"○ tháng\". Như vậy người đọc mới lên kế hoạch ngay được.",
+      "sprite": "cast/fumi/fumi_office/O01_thinking.png"
+     },
+     {
+      "who": "はな",
+      "text": "数字{すうじ}で書{か}くと、読{よ}みやすさが全然違{ぜんぜんちが}いますね！",
+      "vi": "Viết bằng số thì dễ đọc hẳn lên ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "② 正確に書く：5W2H",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "いつ・どこ・誰{だれ}・何{なに}・なぜ・どう・いくら",
+       "vi": "5W2H",
+       "icon": "🧭",
+       "atLine": 2
+      },
+      {
+       "jp": "「至急{しきゅう}」→「○月{がつ}○日{にち}までに」",
+       "vi": "ghi rõ hạn",
+       "icon": "📅",
+       "atLine": 3
+      },
+      {
+       "jp": "「すぐに」→「○月{がつ}○日{にち}に」",
+       "vi": "ghi rõ ngày",
+       "icon": "🗓️",
+       "atLine": 5
+      },
+      {
+       "jp": "「若干名{じゃっかんめい}」→「一{いち}〜二名{にめい}」",
+       "vi": "ghi rõ số người",
+       "icon": "👥",
+       "atLine": 7
+      },
+      {
+       "jp": "「大{おお}きな費用{ひよう}」→「○○万円{まんえん}」",
+       "vi": "ghi rõ số tiền",
+       "icon": "💴",
+       "atLine": 7
+      },
+      {
+       "jp": "「長期間{ちょうきかん}」→「○カ月{げつ}」",
+       "vi": "ghi rõ thời gian",
+       "icon": "⏳",
+       "atLine": 9
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 8,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "template": "compare",
+     "title": "あいまいな表現は言い切る",
+     "left": {
+      "title": "あいまい",
+      "items": [
+       "❌〜と考{かんが}えられます",
+       "❌〜と思{おも}われます",
+       "❌〜かもしれません"
+      ],
+      "tone": "sun"
+     },
+     "right": {
+      "title": "はっきり",
+      "items": [
+       "✅〜です",
+       "✅ 確認中{かくにんちゅう}です",
+       "✅ 分{わ}からないことは正直{しょうじき}に"
+      ],
+      "tone": "mint"
+     }
+    },
+    27,
+    34
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "compare",
+    "title": "あいまいな表現は言い切る",
+    "left": {
+     "title": "あいまい",
+     "items": [
+      "❌〜と考{かんが}えられます",
+      "❌〜と思{おも}われます",
+      "❌〜かもしれません"
+     ],
+     "tone": "sun"
+    },
+    "right": {
+     "title": "はっきり",
+     "items": [
+      "✅〜です",
+      "✅ 確認中{かくにんちゅう}です",
+      "✅ 分{わ}からないことは正直{しょうじき}に"
+     ],
+     "tone": "mint"
+    },
+    "cue": 33,
+    "until_cue": 43,
+    "lineSprites": [
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "cast/hana/hana_office/O01_thinking.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "cast/hana/hana_office/O01_thinking.png",
+     "cast/fumi/fumi_office/O01_thinking.png",
+     "cast/fumi/fumi_office/O01_neutral.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "cast/hana/hana_office/O01_happy.png"
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "③ 正しい敬語",
+    [
+     {
+      "$tuple": [
+       "敬語{けいご}の間違{まちが}い → 常識{じょうしき}を疑{うたが}われる",
+       "sai kính ngữ là mất uy tín",
+       "⚠️",
+       36
+      ]
+     },
+     {
+      "$tuple": [
+       "自分{じぶん}の会社{かいしゃ}：弊社{へいしゃ}・当社{とうしゃ}",
+       "công ty mình",
+       "🙇",
+       39
+      ]
+     },
+     {
+      "$tuple": [
+       "相手{あいて}の会社{かいしゃ}：貴社{きしゃ}",
+       "công ty đối tác",
+       "🏢",
+       39
+      ]
+     },
+     {
+      "$tuple": [
+       "会社名{かいしゃめい}＋御中{おんちゅう}",
+       "gửi công ty",
+       "✉️",
+       41
+      ]
+     },
+     {
+      "$tuple": [
+       "個人名{こじんめい}＋様{さま}（役職{やくしょく}と一緒{いっしょ}にしない）",
+       "gửi cá nhân",
+       "👤",
+       42
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "③ 正しい敬語",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "敬語{けいご}の間違{まちが}い → 常識{じょうしき}を疑{うたが}われる",
+      "vi": "sai kính ngữ là mất uy tín",
+      "at": 36,
+      "icon": "⚠️"
+     },
+     {
+      "jp": "自分{じぶん}の会社{かいしゃ}：弊社{へいしゃ}・当社{とうしゃ}",
+      "vi": "công ty mình",
+      "at": 39,
+      "icon": "🙇"
+     },
+     {
+      "jp": "相手{あいて}の会社{かいしゃ}：貴社{きしゃ}",
+      "vi": "công ty đối tác",
+      "at": 39,
+      "icon": "🏢"
+     },
+     {
+      "jp": "会社名{かいしゃめい}＋御中{おんちゅう}",
+      "vi": "gửi công ty",
+      "at": 41,
+      "icon": "✉️"
+     },
+     {
+      "jp": "個人名{こじんめい}＋様{さま}（役職{やくしょく}と一緒{いっしょ}にしない）",
+      "vi": "gửi cá nhân",
+      "at": 42,
+      "icon": "👤"
+     }
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    35,
+    44,
+    "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 9
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 44,
+    "until_cue": 57,
+    "background": "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "三{みっ}つ目は「正{ただ}しい敬語{けいご}を使{つか}う」です。",
+      "vi": "Điểm thứ ba là \"dùng đúng kính ngữ\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "ビジネス文書{ぶんしょ}には、敬語{けいご}が多{おお}く使{つか}われます。",
+      "vi": "Văn bản thương mại dùng nhiều kính ngữ.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "敬語{けいご}の使{つか}い方{かた}が間違{まちが}っていると、内容{ないよう}がどんなに良{よ}くても、作成者{さくせいしゃ}の常識{じょうしき}が疑{うたが}われてしまいます。",
+      "vi": "Nếu dùng sai kính ngữ, dù nội dung hay đến đâu, người viết vẫn bị nghi ngờ về hiểu biết xã giao.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "えっ、敬語{けいご}の間違{まちが}いだけで、そんなに…！",
+      "vi": "Hả, chỉ vì sai kính ngữ mà nghiêm trọng vậy ạ...!",
+      "sprite": "cast/hana/hana_office/O01_surprised.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "だから、ビジネスでは、敬語{けいご}の基本{きほん}を必{かなら}ず確認{かくにん}するんだ。",
+      "vi": "Vì vậy trong kinh doanh nhất định phải kiểm tra lại kính ngữ cơ bản.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "例{たと}えば、社外{しゃがい}の人{ひと}に、自分{じぶん}の会社{かいしゃ}のことを言{い}うときは、「弊社{へいしゃ}」や「当社{とうしゃ}」を使{つか}います。",
+      "vi": "Ví dụ, khi nói với người ngoài về công ty mình, dùng \"heisha\" hoặc \"tōsha\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "相手{あいて}の会社{かいしゃ}には「貴社{きしゃ}」です。",
+      "vi": "Công ty đối tác thì dùng \"kisha\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "自分{じぶん}の会社{かいしゃ}は「弊社{へいしゃ}」、相手{あいて}は「貴社{きしゃ}」ですね！",
+      "vi": "Công ty mình là \"heisha\", đối tác là \"kisha\"!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "そのとおりです。さらに、相手{あいて}の会社{かいしゃ}の名前{なまえ}には、「御中{おんちゅう}」を付{つ}けます。",
+      "vi": "Đúng vậy. Và tên công ty đối tác thì thêm \"onchū\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "個人{こじん}の名前には「様{さま}」。部長{ぶちょう}などの役職{やくしょく}と一緒{いっしょ}には使{つか}わないんだ。",
+      "vi": "Với tên cá nhân thì dùng \"sama\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "ここは、何度{なんど}も練習{れんしゅう}しましょう。",
+      "vi": "Không dùng cùng chức vụ như Trưởng phòng. Phần này cần luyện thật nhiều.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "間違{まちが}えやすいところですね…。",
+      "vi": "Đúng là chỗ dễ nhầm...",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "次{つぎ}の授業{じゅぎょう}では、敬語{けいご}の使{つか}い方{かた}を、もっと詳{くわ}しく勉強{べんきょう}します。",
+      "vi": "Buổi sau chúng ta sẽ học kỹ hơn về cách dùng kính ngữ.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}は、基本{きほん}の三{みっ}つを覚{おぼ}えるだけで十分{じゅうぶん}です。",
+      "vi": "Hôm nay chỉ cần nhớ ba điều cơ bản là đủ.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "③ 正しい敬語",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "敬語{けいご}の間違{まちが}い → 常識{じょうしき}を疑{うたが}われる",
+       "vi": "sai kính ngữ là mất uy tín",
+       "icon": "⚠️",
+       "atLine": 1
+      },
+      {
+       "jp": "自分{じぶん}の会社{かいしゃ}：弊社{へいしゃ}・当社{とうしゃ}",
+       "vi": "công ty mình",
+       "icon": "🙇",
+       "atLine": 5
+      },
+      {
+       "jp": "相手{あいて}の会社{かいしゃ}：貴社{きしゃ}",
+       "vi": "công ty đối tác",
+       "icon": "🏢",
+       "atLine": 5
+      },
+      {
+       "jp": "会社名{かいしゃめい}＋御中{おんちゅう}",
+       "vi": "gửi công ty",
+       "icon": "✉️",
+       "atLine": 8
+      },
+      {
+       "jp": "個人名{こじんめい}＋様{さま}（役職{やくしょく}と一緒{いっしょ}にしない）",
+       "vi": "gửi cá nhân",
+       "icon": "👤",
+       "atLine": 9
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 11,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "template": "email",
+     "title": "はなちゃんの文書（直す前）",
+     "windowTitle": "新規メール",
+     "to": "yamamoto@example.jp",
+     "subject": "確認のお願い",
+     "body": [
+      {
+       "tag": "A",
+       "text": "来週くらいに、ちょっと確認していただけると助かります。",
+       "tone": "pink"
+      },
+      {
+       "tag": "B",
+       "text": "たぶん大丈夫だと思います。",
+       "tone": "pink"
+      }
+     ],
+     "focus": "body",
+     "callout": {
+      "badge": "❌",
+      "bad": "来週くらい・たぶん・思います",
+      "note": "期限も数字もなく、あいまい",
+      "tone": "pink"
+     }
+    },
+    45,
+    48
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "email",
+    "title": "はなちゃんの文書（直す前）",
+    "windowTitle": "新規メール",
+    "to": "yamamoto@example.jp",
+    "subject": "確認のお願い",
+    "body": [
+     {
+      "tag": "A",
+      "text": "来週くらいに、ちょっと確認していただけると助かります。",
+      "tone": "pink"
+     },
+     {
+      "tag": "B",
+      "text": "たぶん大丈夫だと思います。",
+      "tone": "pink"
+     }
+    ],
+    "focus": "body",
+    "callout": {
+     "badge": "❌",
+     "bad": "来週くらい・たぶん・思います",
+     "note": "期限も数字もなく、あいまい",
+     "tone": "pink"
+    },
+    "cue": 58,
+    "until_cue": 62,
+    "lineSprites": [
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "cast/hana/hana_office/O01_surprised.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "cast/fumi/fumi_office/O01_neutral.png"
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "template": "email",
+     "title": "直した文書（良い例）",
+     "windowTitle": "新規メール",
+     "to": "yamamoto@example.jp",
+     "subject": "資料ご確認のお願い",
+     "body": [
+      {
+       "tag": "A",
+       "text": "○月○日（金）までに、ご確認いただけますでしょうか。",
+       "tone": "mint"
+      },
+      {
+       "tag": "B",
+       "text": "ご不明点がございましたら、ご連絡ください。",
+       "tone": "sun"
+      }
+     ],
+     "focus": "body",
+     "callout": {
+      "badge": "⭕",
+      "good": "期限をはっきり・あいまい語なし",
+      "tone": "mint"
+     }
+    },
+    49,
+    51
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "email",
+    "title": "直した文書（良い例）",
+    "windowTitle": "新規メール",
+    "to": "yamamoto@example.jp",
+    "subject": "資料ご確認のお願い",
+    "body": [
+     {
+      "tag": "A",
+      "text": "○月○日（金）までに、ご確認いただけますでしょうか。",
+      "tone": "mint"
+     },
+     {
+      "tag": "B",
+      "text": "ご不明点がございましたら、ご連絡ください。",
+      "tone": "sun"
+     }
+    ],
+    "focus": "body",
+    "callout": {
+     "badge": "⭕",
+     "good": "期限をはっきり・あいまい語なし",
+     "tone": "mint"
+    },
+    "cue": 63,
+    "until_cue": 66,
+    "lineSprites": [
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "cast/hana/hana_office/O01_happy.png",
+     "cast/fumi/fumi_office/O01_neutral.png"
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalk",
+   "args": [
+    {
+     "$tuple": [
+      "write",
+      "正確？ 不正確？",
+      0.4
+     ]
+    },
+    {
+     "$tuple": [
+      "write",
+      "いつ・何を・どうした",
+      2.0
+     ]
+    }
+   ],
+   "kwargs": {},
+   "result": [
+    {
+     "type": "write",
+     "text": "正確？ 不正確？",
+     "x": 0.24,
+     "y": 0.2,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 0.4
+    },
+    {
+     "type": "write",
+     "text": "いつ・何を・どうした",
+     "x": 0.24,
+     "y": 0.37,
+     "size": 0.06,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 2.0
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    52,
+    53,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "proud.png"
+   ],
+   "kwargs": {
+    "ink": {
+     "$ref": 13
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 67,
+    "until_cue": 68,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "では、ここで、ちょっとした練習{れんしゅう}をしましょう。文{ぶん}を聞{き}いて、正確{せいかく}かどうかを判断{はんだん}してください。",
+      "vi": "Bây giờ là luyện tập nhỏ. Nghe câu và xem có chính xác không nhé.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "はな",
+      "text": "はい！やります！",
+      "vi": "Dạ, em làm ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+    "ink": [
+     {
+      "type": "write",
+      "text": "正確？ 不正確？",
+      "x": 0.24,
+      "y": 0.2,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 0.4
+     },
+     {
+      "type": "write",
+      "text": "いつ・何を・どうした",
+      "x": 0.24,
+      "y": 0.37,
+      "size": 0.06,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 2.0
+     }
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    54,
+    56,
+    "「明日までに、なるべく早く返事をください」は正確？",
+    [
+     "正確",
+     "不正確"
+    ],
+    1,
+    "「○月○日の午後五時までに」と、時間まで書きます。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 69,
+    "until_cue": 72,
+    "title": "Trắc nghiệm",
+    "question": "「明日までに、なるべく早く返事をください」は正確？",
+    "options": [
+     "正確",
+     "不正確"
+    ],
+    "answer": 1,
+    "think": 5,
+    "delay": 1,
+    "explain": "「○月○日の午後五時までに」と、時間まで書きます。"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    57,
+    59,
+    "「○○の件について、ご確認いただけると思います」は正確？",
+    [
+     "正確",
+     "不正確"
+    ],
+    1,
+    "「と思います」はあいまいです。「ご確認ください」と書きます。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 73,
+    "until_cue": 75,
+    "title": "Trắc nghiệm",
+    "question": "「○○の件について、ご確認いただけると思います」は正確？",
+    "options": [
+     "正確",
+     "不正確"
+    ],
+    "answer": 1,
+    "think": 5,
+    "delay": 1,
+    "explain": "「と思います」はあいまいです。「ご確認ください」と書きます。"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    60,
+    63,
+    "「大きな問題があったので、対応しました」は正確？",
+    [
+     "正確",
+     "不正確"
+    ],
+    1,
+    "何が・いつ・どうしたかを具体的に書きます。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 76,
+    "until_cue": 80,
+    "title": "Trắc nghiệm",
+    "question": "「大きな問題があったので、対応しました」は正確？",
+    "options": [
+     "正確",
+     "不正確"
+    ],
+    "answer": 1,
+    "think": 5,
+    "delay": 1,
+    "explain": "何が・いつ・どうしたかを具体的に書きます。"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:doc",
+   "args": [
+    "社内のお知らせ",
+    [
+     {
+      "$tuple": [
+       null,
+       "令和{れいわ}〇年{ねん}〇月{がつ}〇日{にち}",
+       {
+        "align": "right",
+        "size": "small"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "社員{しゃいん}各位{かくい}"
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "総務部{そうむぶ}　山本{やまもと}",
+       {
+        "align": "right"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "title",
+       "新{あたら}しい備品{びひん}の説明会{せつめいかい}のご案内{あんない}",
+       {
+        "size": "title"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "下記{かき}のとおり、説明会{せつめいかい}を行{おこな}います。"
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "記{き}",
+       {
+        "align": "center"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "when",
+       "1．日時{にちじ}　来週{らいしゅう}火曜日{かようび}　14:00",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "where",
+       "2．場所{ばしょ}　3階{かい}　会議室{かいぎしつ}",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "what",
+       "3．内容{ないよう}　新{あたら}しい備品{びひん}の使{つか}い方{かた}",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "sub",
+       "なお、参加{さんか}できない方{かた}は、",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "sub2",
+       "3日前{みっかまえ}までに山本{やまもと}まで連絡{れんらく}してください。",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "以上{いじょう}",
+       {
+        "align": "right"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "tanto",
+       "担当{たんとう}：総務部{そうむぶ}　山本{やまもと}（内線{ないせん}123）",
+       {
+        "align": "right",
+        "size": "small"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "$tuple": [
+       "when",
+       "いつ",
+       67
+      ]
+     },
+     {
+      "$tuple": [
+       "where",
+       "どこで",
+       67
+      ]
+     },
+     {
+      "$tuple": [
+       "what",
+       "何{なに}を",
+       67
+      ]
+     },
+     {
+      "$tuple": [
+       "title",
+       "件名{けんめい}",
+       69
+      ]
+     },
+     {
+      "$tuple": [
+       "sub",
+       "なお、〜（補足{ほそく}）",
+       70
+      ]
+     },
+     {
+      "$tuple": [
+       "tanto",
+       "担当者{たんとうしゃ}・連絡先{れんらくさき}",
+       71
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "document": {
+     "kind": "社内のお知らせ",
+     "lines": [
+      {
+       "text": "令和{れいわ}〇年{ねん}〇月{がつ}〇日{にち}",
+       "align": "right",
+       "size": "small"
+      },
+      {
+       "text": "社員{しゃいん}各位{かくい}"
+      },
+      {
+       "text": "総務部{そうむぶ}　山本{やまもと}",
+       "align": "right"
+      },
+      {
+       "text": "新{あたら}しい備品{びひん}の説明会{せつめいかい}のご案内{あんない}",
+       "id": "title",
+       "size": "title"
+      },
+      {
+       "text": "下記{かき}のとおり、説明会{せつめいかい}を行{おこな}います。"
+      },
+      {
+       "text": "記{き}",
+       "align": "center"
+      },
+      {
+       "text": "1．日時{にちじ}　来週{らいしゅう}火曜日{かようび}　14:00",
+       "id": "when",
+       "indent": 1
+      },
+      {
+       "text": "2．場所{ばしょ}　3階{かい}　会議室{かいぎしつ}",
+       "id": "where",
+       "indent": 1
+      },
+      {
+       "text": "3．内容{ないよう}　新{あたら}しい備品{びひん}の使{つか}い方{かた}",
+       "id": "what",
+       "indent": 1
+      },
+      {
+       "text": "なお、参加{さんか}できない方{かた}は、",
+       "id": "sub",
+       "indent": 1
+      },
+      {
+       "text": "3日前{みっかまえ}までに山本{やまもと}まで連絡{れんらく}してください。",
+       "id": "sub2",
+       "indent": 1
+      },
+      {
+       "text": "以上{いじょう}",
+       "align": "right"
+      },
+      {
+       "text": "担当{たんとう}：総務部{そうむぶ}　山本{やまもと}（内線{ないせん}123）",
+       "id": "tanto",
+       "align": "right",
+       "size": "small"
+      }
+     ],
+     "marks": [
+      {
+       "target": "when",
+       "label": "いつ",
+       "at": 67
+      },
+      {
+       "target": "where",
+       "label": "どこで",
+       "at": 67
+      },
+      {
+       "target": "what",
+       "label": "何{なに}を",
+       "at": 67
+      },
+      {
+       "target": "title",
+       "label": "件名{けんめい}",
+       "at": 69
+      },
+      {
+       "target": "sub",
+       "label": "なお、〜（補足{ほそく}）",
+       "at": 70
+      },
+      {
+       "target": "tanto",
+       "label": "担当者{たんとうしゃ}・連絡先{れんらくさき}",
+       "at": 71
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 19,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    64,
+    72,
+    "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 18
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 81,
+    "until_cue": 91,
+    "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "最後{さいご}に、総合{そうごう}的{てき}な練習{れんしゅう}です。社内{しゃない}向{む}けの、短{みじか}いお知{し}らせを書いてみましょう。",
+      "vi": "Cuối cùng là bài luyện tổng hợp: viết một thông báo ngắn gửi nội bộ.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "えっ、ひとりで書{か}くんですか？",
+      "vi": "Hả, em tự viết ạ?",
+      "sprite": "cast/hana/hana_office/O01_surprised.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "一緒{いっしょ}に考{かんが}えましょう。まず、いつ、どこで、何{なに}をするかを決{き}めます。",
+      "vi": "Cùng nghĩ nhé. Trước tiên, quyết định khi nào, ở đâu, làm gì.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "例{たと}えば、「来週{らいしゅう}の火曜日{かようび}、午後二時{ごごにじ}、三階{さんがい}の会議室{かいぎしつ}で、新{あたら}しい備品{びひん}の使{つか}い方{かた}を説明{せつめい}する」。",
+      "vi": "Ví dụ: \"Thứ ba tuần sau, 14 giờ, phòng họp tầng 3, giải thích cách dùng thiết bị mới\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "これなら、5W2Hがそろっているよ。",
+      "vi": "Đủ 5W2H rồi.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "次{つぎ}に、件名{けんめい}と、「記{き}」の部分{ぶぶん}ですね！",
+      "vi": "Tiếp theo là tiêu đề và phần \"ki\" đúng không ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "そうです。件名{けんめい}は「新{あたら}しい備品{びひん}の説明会{せつめいかい}のご案内{あんない}」。",
+      "vi": "Đúng vậy. Tiêu đề: \"Thông báo buổi giải thích thiết bị mới\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「記{き}」の中{なか}に、日時{にちじ}、場所{ばしょ}、内容{ないよう}を一{ひと}つずつ書{か}きます。",
+      "vi": "Trong phần \"ki\", viết riêng từng mục: ngày giờ, địa điểm, nội dung.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "最後{さいご}に、「なお、参加{さんか}できない方{かた}は、三日前{みっかまえ}までに、担当{たんとう}の山本{やまもと}まで連絡{れんらく}してください」を付{つ}けます。",
+      "vi": "Cuối cùng thêm: \"Ngoài ra, ai không tham gia được thì liên lạc anh Yamamoto trước ba ngày\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "担当者{たんとうしゃ}の連絡先{れんらくさき}も入{い}れるんですね！",
+      "vi": "Cũng ghi người phụ trách để liên lạc nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "そのとおり。これで、読{よ}む人{ひと}が迷{まよ}わない文書{ぶんしょ}の完成{かんせい}です。",
+      "vi": "Đúng vậy. Vậy là có văn bản mà người đọc không lo lạc hướng.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "document": {
+      "kind": "社内のお知らせ",
+      "lines": [
+       {
+        "text": "令和{れいわ}〇年{ねん}〇月{がつ}〇日{にち}",
+        "align": "right",
+        "size": "small"
+       },
+       {
+        "text": "社員{しゃいん}各位{かくい}"
+       },
+       {
+        "text": "総務部{そうむぶ}　山本{やまもと}",
+        "align": "right"
+       },
+       {
+        "text": "新{あたら}しい備品{びひん}の説明会{せつめいかい}のご案内{あんない}",
+        "id": "title",
+        "size": "title"
+       },
+       {
+        "text": "下記{かき}のとおり、説明会{せつめいかい}を行{おこな}います。"
+       },
+       {
+        "text": "記{き}",
+        "align": "center"
+       },
+       {
+        "text": "1．日時{にちじ}　来週{らいしゅう}火曜日{かようび}　14:00",
+        "id": "when",
+        "indent": 1
+       },
+       {
+        "text": "2．場所{ばしょ}　3階{かい}　会議室{かいぎしつ}",
+        "id": "where",
+        "indent": 1
+       },
+       {
+        "text": "3．内容{ないよう}　新{あたら}しい備品{びひん}の使{つか}い方{かた}",
+        "id": "what",
+        "indent": 1
+       },
+       {
+        "text": "なお、参加{さんか}できない方{かた}は、",
+        "id": "sub",
+        "indent": 1
+       },
+       {
+        "text": "3日前{みっかまえ}までに山本{やまもと}まで連絡{れんらく}してください。",
+        "id": "sub2",
+        "indent": 1
+       },
+       {
+        "text": "以上{いじょう}",
+        "align": "right"
+       },
+       {
+        "text": "担当{たんとう}：総務部{そうむぶ}　山本{やまもと}（内線{ないせん}123）",
+        "id": "tanto",
+        "align": "right",
+        "size": "small"
+       }
+      ],
+      "marks": [
+       {
+        "target": "when",
+        "label": "いつ",
+        "atLine": 3
+       },
+       {
+        "target": "where",
+        "label": "どこで",
+        "atLine": 3
+       },
+       {
+        "target": "what",
+        "label": "何{なに}を",
+        "atLine": 3
+       },
+       {
+        "target": "title",
+        "label": "件名{けんめい}",
+        "atLine": 6
+       },
+       {
+        "target": "sub",
+        "label": "なお、〜（補足{ほそく}）",
+        "atLine": 8
+       },
+       {
+        "target": "tanto",
+        "label": "担当者{たんとうしゃ}・連絡先{れんらくさき}",
+        "atLine": 9
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 20,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    73,
+    74,
+    "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "wink.png"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "vn",
+    "cue": 92,
+    "until_cue": 93,
+    "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "では、クイズで確認{かくにん}しましょう！",
+      "vi": "Bây giờ, kiểm tra bằng câu đố nhé!",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "はな",
+      "text": "やった！がんばります！",
+      "vi": "Yay! Em sẽ cố gắng!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    75,
+    76,
+    "「至急ご回答ください」より正確な書き方は？",
+    [
+     "○月○日までにご回答ください",
+     "なるべく早くご回答ください"
+    ],
+    0,
+    "期限を日にちで書きます。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 94,
+    "until_cue": 95,
+    "title": "Trắc nghiệm",
+    "question": "「至急ご回答ください」より正確な書き方は？",
+    "options": [
+     "○月○日までにご回答ください",
+     "なるべく早くご回答ください"
+    ],
+    "answer": 0,
+    "think": 5,
+    "delay": 1,
+    "explain": "期限を日にちで書きます。"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    77,
+    79,
+    "「〜と考えられます」は、どう直すといいでしょうか？",
+    [
+     "「〜です」と言い切る",
+     "「〜かもしれません」にする"
+    ],
+    0,
+    "「〜です」とはっきり言い切ります。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 96,
+    "until_cue": 98,
+    "title": "Trắc nghiệm",
+    "question": "「〜と考えられます」は、どう直すといいでしょうか？",
+    "options": [
+     "「〜です」と言い切る",
+     "「〜かもしれません」にする"
+    ],
+    "answer": 0,
+    "think": 5,
+    "delay": 1,
+    "explain": "「〜です」とはっきり言い切ります。"
+   }
+  },
+  {
+   "id": 23,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    80,
+    83,
+    "自分の会社は「貴社」と書きますか？",
+    [
+     "書く",
+     "書かない（弊社）"
+    ],
+    1,
+    "自分の会社は「弊社」、相手の会社は「貴社」です。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 99,
+    "until_cue": 102,
+    "title": "Trắc nghiệm",
+    "question": "自分の会社は「貴社」と書きますか？",
+    "options": [
+     "書く",
+     "書かない（弊社）"
+    ],
+    "answer": 1,
+    "think": 5,
+    "delay": 1,
+    "explain": "自分の会社は「弊社」、相手の会社は「貴社」です。"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    84,
+    87,
+    "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "wink.png"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "vn",
+    "cue": 103,
+    "until_cue": 107,
+    "background": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}のまとめです。「簡潔{かんけつ}に、正確{せいかく}に、正{ただ}しい敬語{けいご}で」。",
+      "vi": "Tóm tắt hôm nay: \"Ngắn gọn, chính xác, đúng kính ngữ\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "この三{みっ}つを、いつも意識{いしき}して書{か}きましょう。",
+      "vi": "Hãy luôn nhớ ba điều này khi viết.",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "次{つぎ}の回{かい}は、敬語{けいご}を詳{くわ}しく勉強{べんきょう}しましょう。楽{たの}しみにしていてね。",
+      "vi": "Buổi sau chúng ta học kỹ về kính ngữ. Hẹn gặp lại nhé.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "ありがとうございました！また来週{らいしゅう}！",
+      "vi": "Cảm ơn cô và anh Fumi! Hẹn gặp lại tuần sau!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "それでは、またね。ばいばい！",
+      "vi": "Vậy nhé, hẹn gặp lại. Tạm biệt!",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.save",
+   "args": [
+    {
+     "$ref": 1
+    },
+    [
+     {
+      "$ref": 3
+     },
+     {
+      "$ref": 5
+     },
+     {
+      "$ref": 7
+     },
+     {
+      "$ref": 8
+     },
+     {
+      "$ref": 10
+     },
+     {
+      "$ref": 11
+     },
+     {
+      "$ref": 12
+     },
+     {
+      "$ref": 14
+     },
+     {
+      "$ref": 15
+     },
+     {
+      "$ref": 16
+     },
+     {
+      "$ref": 17
+     },
+     {
+      "$ref": 19
+     },
+     {
+      "$ref": 20
+     },
+     {
+      "$ref": 21
+     },
+     {
+      "$ref": 22
+     },
+     {
+      "$ref": 23
+     },
+     {
+      "$ref": 24
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "$lesson_path": "biz-letter-ch1-bai4.visuals.json"
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "path": "biz-letter-ch1-bai4.visuals.json",
+   "sha256": "dc5f0d392cad08eb1cf43959903244e7f12814fde5a6b2cbdb0801db27561f15",
+   "op": 25
+  }
+ ],
+ "raised": null,
+ "complete": true,
+ "issues": []
+}

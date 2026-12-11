@@ -1,0 +1,42 @@
+{
+  "job_id": "7f35e0cc-e848-41aa-b3d8-faac7385302f",
+  "total_duration_ms": 280338,
+  "ranked_stages": [
+    {
+      "stage": "scenes",
+      "phase": "timeline",
+      "duration_ms": 213389,
+      "share_pct": 76.1,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "preview",
+      "phase": "qc",
+      "duration_ms": 34974,
+      "share_pct": 12.5,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "dom audit",
+      "phase": "qc",
+      "duration_ms": 31975,
+      "share_pct": 11.4,
+      "status": "done",
+      "is_bottleneck": false
+    }
+  ],
+  "queue_wait_ms": 0,
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "cache_saved_ms": 0,
+  "ffmpeg_total_ms": 0,
+  "ffmpeg_output_bytes": 0,
+  "gpu_peak_mb": 3485,
+  "ram_peak_mb": 12800,
+  "waste_ratio_pct": 0.0,
+  "recommendations": [
+    "Uu tien toi uu buoc 'scenes' (chiem 76.1% tong thoi gian, 213.4s)."
+  ]
+}

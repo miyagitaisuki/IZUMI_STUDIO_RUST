@@ -1,0 +1,50 @@
+{
+  "job_id": "2eeec07f-3fd0-42a6-89e6-73208dc8ebe8",
+  "total_duration_ms": 67,
+  "ranked_stages": [
+    {
+      "stage": "vislib_toml",
+      "phase": "script",
+      "duration_ms": 31,
+      "share_pct": 46.3,
+      "status": "failed",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "imeji assets",
+      "phase": "image",
+      "duration_ms": 22,
+      "share_pct": 32.8,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "blender shot_01_hook_recruitment",
+      "phase": "video",
+      "duration_ms": 8,
+      "share_pct": 11.9,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "blender shot_02_grammar_focus",
+      "phase": "video",
+      "duration_ms": 6,
+      "share_pct": 9.0,
+      "status": "done",
+      "is_bottleneck": false
+    }
+  ],
+  "queue_wait_ms": 0,
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "cache_saved_ms": 0,
+  "ffmpeg_total_ms": 0,
+  "ffmpeg_output_bytes": 0,
+  "gpu_peak_mb": null,
+  "ram_peak_mb": null,
+  "waste_ratio_pct": 0.0,
+  "recommendations": [
+    "Uu tien toi uu buoc 'vislib_toml' (chiem 46.3% tong thoi gian, 0.0s)."
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "job_id": "d75d86ed-cb2e-4050-b10e-046ef996a33d",
+  "lesson": "try-n2-16-21",
+  "status": "done",
+  "total_duration_ms": 1540766,
+  "corrupt_lines": 0,
+  "phases": [
+    {
+      "phase": "job_start",
+      "status": "started",
+      "elapsed_ms": 0,
+      "ts_ms": 1796925932959
+    },
+    {
+      "phase": "completed",
+      "status": "done",
+      "elapsed_ms": 1540815,
+      "ts_ms": 1796927473781
+    }
+  ],
+  "stages": [
+    {
+      "stage": "scenes",
+      "phase": "timeline",
+      "start_ts_ms": 1796925932959,
+      "finish_ts_ms": 1796926777807,
+      "duration_ms": 844843,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "dom audit",
+      "phase": "qc",
+      "start_ts_ms": 1796926777809,
+      "finish_ts_ms": 1796926810595,
+      "duration_ms": 32784,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "preview",
+      "phase": "qc",
+      "start_ts_ms": 1796926810596,
+      "finish_ts_ms": 1796926848083,
+      "duration_ms": 37473,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "render",
+      "phase": "render",
+      "start_ts_ms": 1796926848084,
+      "finish_ts_ms": 1796927222475,
+      "duration_ms": 374389,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "mix",
+      "phase": "export",
+      "start_ts_ms": 1796927222477,
+      "finish_ts_ms": 1796927298842,
+      "duration_ms": 76364,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "corner logo",
+      "phase": "export",
+      "start_ts_ms": 1796927298843,
+      "finish_ts_ms": 1796927385486,
+      "duration_ms": 86641,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "qc video",
+      "phase": "qc",
+      "start_ts_ms": 1796927385487,
+      "finish_ts_ms": 1796927434568,
+      "duration_ms": 49079,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "thumbnail",
+      "phase": "image",
+      "start_ts_ms": 1796927434568,
+      "finish_ts_ms": 1796927438160,
+      "duration_ms": 3591,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "short render",
+      "phase": "render",
+      "start_ts_ms": 1796927438161,
+      "finish_ts_ms": 1796927465180,
+      "duration_ms": 27015,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "short mix",
+      "phase": "export",
+      "start_ts_ms": 1796927465181,
+      "finish_ts_ms": 1796927467279,
+      "duration_ms": 2097,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "short logo",
+      "phase": "export",
+      "start_ts_ms": 1796927467280,
+      "finish_ts_ms": 1796927471754,
+      "duration_ms": 4472,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "short qc",
+      "phase": "qc",
+      "start_ts_ms": 1796927471755,
+      "finish_ts_ms": 1796927473774,
+      "duration_ms": 2018,
+      "status": "done",
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+src/lesson/_custom_scenes/try-n2-1-8/GrammarFormulaDeck.tsx(12,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-1-8/InterviewTimelineCard.tsx(12,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-1-8/NoticeRuleBoard.tsx(12,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-1-8/NuanceCompareMatrix.tsx(12,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-1-8/PosterSpotlightCard.tsx(12,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-1-8/SummaryCheatSheet.tsx(12,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-16-21/GrammarFormulaDeck.tsx(3,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-16-21/NuanceCompareMatrix.tsx(3,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-16-21/SpeechSpotlightCard.tsx(3,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-16-21/SummaryCheatSheet.tsx(3,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-16-21/TimelineNuanceCard.tsx(3,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-22-29/GrammarFormulaDeck.tsx(12,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-22-29/NuanceCompareMatrix.tsx(12,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-22-29/SpeechSpotlightCard.tsx(12,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-22-29/SummaryCheatSheet.tsx(12,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-22-29/TimelineNuanceCard.tsx(12,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-9-15/GrammarFormulaDeck.tsx(12,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-9-15/NuanceCompareMatrix.tsx(12,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-9-15/SpeechSpotlightCard.tsx(12,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-9-15/SummaryCheatSheet.tsx(12,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+src/lesson/_custom_scenes/try-n2-9-15/TimelineNuanceCard.tsx(12,42): error TS2307: Cannot find module 'custom-kit' or its corresponding type declarations.
+TSC_EXIT:2

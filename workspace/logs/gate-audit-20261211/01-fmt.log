@@ -1,0 +1,7 @@
+GATE: 01-fmt
+CMD: /c/Users/miyag/.cargo/bin/cargo fmt --all -- --check
+START_UTC: 2026-12-10T18:44:30Z
+END_UTC: 2026-12-10T18:44:32Z
+EXIT: 0
+ELAPSED_MS: 1461
+STATUS: PASS

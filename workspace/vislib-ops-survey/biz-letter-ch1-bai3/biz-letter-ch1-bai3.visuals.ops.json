@@ -1,0 +1,1896 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "biz-letter-ch1-bai3",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "_render.log",
+   "sha256": "e5229a8057d8f75fe881bc08eab51cbd71f9472b2184a93d6ddd72731c518e90"
+  },
+  {
+   "path": "_scenes.log",
+   "sha256": "7260496e1808f7f83a21afd5f54e003b0eeefb032bdf1a64fa0518d7ba9695ec"
+  },
+  {
+   "path": "_short.log",
+   "sha256": "f73dce8bec31645d10dd68191f0ca58360819492deeee44bac6f82a0190d8e06"
+  },
+  {
+   "path": "_tts.log",
+   "sha256": "b326c68b6341283b60665c0bb44139c939e93ffbb81481783415a70e2dac269d"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.description.txt",
+   "sha256": "7aa450ad88e9c14dfc5d53955fa0aa8e45ec7198fd4c6f1df8d8e0a3bf51c373"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.import.txt",
+   "sha256": "c8800f9620e27b3fb0d92f5c3dea032427d77e926d914f6d3e5fa24a857e360f"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.ink-events.json",
+   "sha256": "e868d43a07be489a64112ee07d7f825e4f433c000b439af0096f31bd92b33589"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.intro.json",
+   "sha256": "b3c008740ad69574c44dd55104712b94e90d9f166d98d289881dc8c2b3840e52"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.markers.json",
+   "sha256": "c3a50a7550efe53927296c155ad96e7ee396adcca616682b7222a79dd8483515"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.outro.json",
+   "sha256": "4b3fd6c171df2fb488c1ed69101a66501ad30e2c77099779aa0c17b44c66ad21"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.project.json",
+   "sha256": "8416024f1555630386fbc88a2f68597d6f8100fffbe932fe6cdbba78de22d1e7"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.qc-lines.json",
+   "sha256": "6a745067003444bb21ad6e0e70b7994c29e6b8e0f7c5ede6001c71db88affc52"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.qc.json",
+   "sha256": "10df1caaeae3b2815d796c92d4a61b5f76fc9b00b195d429e0e23fc622fb3efc"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.script.before-fumi.vi.txt",
+   "sha256": "a680bf390a14fd7eb2a2e621a4b200ace8b79794e63e52ae3acc7ebfedee2186"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.script.before-split.vi.txt",
+   "sha256": "0d8ee1b1970d0ec17daa5953e1daf72afef0fd0d44d9ab45cab79bec3025b552"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.script.txt",
+   "sha256": "3adb97575590faf55b8ca7e1abbffbe4250a49a4d91e313350581663badcda69"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.script.vi.txt",
+   "sha256": "75266545be5c9bf1be2bea45cfa99bedfae6b1a9ea5f3bc454a1c446cc0ceb7f"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.sfx-events.json",
+   "sha256": "ae7fe65e26c502c86031ede3a91b415af70b4ce16ea3da12180517a00fcc2ec1"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.short.description.txt",
+   "sha256": "1d3022e513a293428aa3b77d8c53717d332359cb0feacf2037639eea2ea2362f"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.short.thumb.json",
+   "sha256": "4d8ec24905bd8c787d93d7139056f8a256f6fee3b1015bf25f000243eb1c19dc"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.short.thumb.json.izumi-old",
+   "sha256": "f8d62e5f35bd11c5b22a0651fa1c7559c07ac59793a61df826ec7b99832b96b7"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.short.thumb.png",
+   "sha256": "e38d608993bd85208f8f1fdecdcb4a7af6f5dd767fa61cebf9ed0f8a8f98a0a5"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.short.thumb.png.izumi-old",
+   "sha256": "d5321d12c183fdbc6031c7393d8be02d602e5a53d232d4cdd1f45470f38a8ba2"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.short.visuals.json",
+   "sha256": "0421dd6278c78b3f0d09f794062f1e9f05feffb56d3f616880f5e1c2623ed8fc"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.thumb.json",
+   "sha256": "cd669e0bbd92ac703bc629e8792827e39339f8b61b183f911da24d5a3594b3ff"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.thumb.json.izumi-old",
+   "sha256": "f8d62e5f35bd11c5b22a0651fa1c7559c07ac59793a61df826ec7b99832b96b7"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.thumb.png",
+   "sha256": "fed552dae2fc56482a53c1ec7e565aebf2b37c1f7580abc6a60bf98e9c9419e1"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.thumb.png.izumi-old",
+   "sha256": "6bad2e3ab15fd3f7a15457f5c598c4d8d376ab3206a32c5a432441b87394d63a"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.tts.json",
+   "sha256": "febe004f4833a78b24420fe5f206d33dc1f3df07470a75169d0a8ab90d62c7d5"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.visuals.json",
+   "sha256": "826bb449049219929fc51964e280e7496ea94ccb84c5e83d5b9d1a1413ce7e15"
+  },
+  {
+   "path": "biz-letter-ch1-bai3.words.json",
+   "sha256": "68717592c7a774a0996a897fcd1396cbfdc0c613750834e5ee3f9e8ed2f46ba6"
+  },
+  {
+   "path": "make_visuals.old.py",
+   "sha256": "f864ab65a4f2a784514a76b0fb9e670aa53799563cfc800ad235aa155e6a1129"
+  },
+  {
+   "path": "make_visuals.py",
+   "sha256": "52dd76b957658864abbd9a03656e36994da8377464c2b8cbd26c86166d58b093"
+  },
+  {
+   "path": "splits.json",
+   "sha256": "e722bc79414717d3003932ff88f2170a7473b71d46c81fcd441416bc13b45ae9"
+  },
+  {
+   "path": "thumbnail.json",
+   "sha256": "70556e43a9c0c8f85ba11895349d9219a84e8417e7026c2f601cc688d099d683"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "biz-letter-ch1-bai3",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    0,
+    5,
+    "scenes/background/japanese_corporate_reception_lob__15d3f439.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "danmaku": {
+     "$dict": [
+      [
+       2,
+       {
+        "$tuple": [
+         "印象{いんしょう}",
+         "ấn tượng"
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 0,
+    "until_cue": 7,
+    "background": "scenes/background/japanese_corporate_reception_lob__15d3f439.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "みなさん、こんにちは！いずみ先生{せんせい}です。今日{きょう}は「封筒{ふうとう}の書{か}き方{かた}」を勉強{べんきょう}します。",
+      "vi": "Xin chào các bạn! Cô là Izumi. Hôm nay chúng ta học cách viết trên phong bì.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "先生！封筒{ふうとう}って、手紙{てがみ}を入{い}れる袋{ふくろ}ですよね？",
+      "vi": "Cô ơi! Phong bì là cái túi để bỏ thư vào đúng không ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "そのとおり。でも、取引先{とりひきさき}に届{とど}く最初{さいしょ}の一枚{いちまい}なんです。",
+      "vi": "Đúng vậy. Nhưng đó là tờ đầu tiên đến tay đối tác.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "danmaku": [
+       {
+        "word": "印象{いんしょう}",
+        "meaning": "ấn tượng",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "いずみ先生",
+      "text": "相手{あいて}は、封筒{ふうとう}を見{み}て、会社{かいしゃ}の印象{いんしょう}を決{き}めることもあるんですよ。",
+      "vi": "Người nhận đôi khi đánh giá công ty ngay từ cái phong bì.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "そうなんだ、はなちゃん。",
+      "vi": "Đúng vậy Hana.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "封筒{ふうとう}の字{じ}が曲{ま}がっていたり、住所{じゅうしょ}がずれていたりすると、「慌{あわ}てて書{か}いたのかな」と思{おも}われるよ。",
+      "vi": "Chữ xiêu vẹo hay địa chỉ lệch lạc, người nhận sẽ nghĩ \"chắc viết vội quá\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "手紙{てがみ}の中身{なかみ}より先{さき}に見{み}られるんですね…！緊張{きんちょう}します！",
+      "vi": "Được xem trước cả nội dung thư nữa... em hồi hộp quá!",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "大丈夫{だいじょうぶ}。今日{きょう}は、封筒{ふうとう}の種類{しゅるい}ごとに、ポイントを三{みっ}つずつ覚{おぼ}えましょう。",
+      "vi": "Đừng lo. Hôm nay mỗi loại phong bì, chúng ta nhớ ba điểm chính.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "和封筒（縦書き）のコツ",
+    [
+     {
+      "$tuple": [
+       "縦書{たてが}きで書{か}く",
+       "viết dọc, trên xuống",
+       "✉️",
+       7
+      ]
+     },
+     {
+      "$tuple": [
+       "右端{みぎはし}から1cmほど空{あ}ける",
+       "chừa 1 cm mép phải",
+       "📏",
+       9
+      ]
+     },
+     {
+      "$tuple": [
+       "下{した}から2〜3cmほど空{あ}ける",
+       "chừa 2–3 cm mép dưới",
+       "📐",
+       10
+      ]
+     },
+     {
+      "$tuple": [
+       "住所{じゅうしょ}は2行{ぎょう}・2行目{ぎょうめ}を下{さ}げる",
+       "địa chỉ dài: 2 dòng",
+       "↘️",
+       11
+      ]
+     },
+     {
+      "$tuple": [
+       "名前{なまえ}は真{ま}ん中{なか}に大{おお}きく",
+       "tên ở giữa, viết to",
+       "🎯",
+       13
+      ]
+     },
+     {
+      "$tuple": [
+       "「様{さま}」も下{した}を2〜3cm空{あ}ける",
+       "chữ 様 chừa mép dưới",
+       "🖋️",
+       16
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "和封筒（縦書き）のコツ",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "縦書{たてが}きで書{か}く",
+      "vi": "viết dọc, trên xuống",
+      "at": 7,
+      "icon": "✉️"
+     },
+     {
+      "jp": "右端{みぎはし}から1cmほど空{あ}ける",
+      "vi": "chừa 1 cm mép phải",
+      "at": 9,
+      "icon": "📏"
+     },
+     {
+      "jp": "下{した}から2〜3cmほど空{あ}ける",
+      "vi": "chừa 2–3 cm mép dưới",
+      "at": 10,
+      "icon": "📐"
+     },
+     {
+      "jp": "住所{じゅうしょ}は2行{ぎょう}・2行目{ぎょうめ}を下{さ}げる",
+      "vi": "địa chỉ dài: 2 dòng",
+      "at": 11,
+      "icon": "↘️"
+     },
+     {
+      "jp": "名前{なまえ}は真{ま}ん中{なか}に大{おお}きく",
+      "vi": "tên ở giữa, viết to",
+      "at": 13,
+      "icon": "🎯"
+     },
+     {
+      "jp": "「様{さま}」も下{した}を2〜3cm空{あ}ける",
+      "vi": "chữ 様 chừa mép dưới",
+      "at": 16,
+      "icon": "🖋️"
+     }
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    6,
+    16,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "danmaku": {
+     "$dict": [
+      [
+       7,
+       {
+        "$tuple": [
+         "縦書{たてが}き",
+         "viết dọc"
+        ]
+       }
+      ]
+     ]
+    },
+    "board": {
+     "$ref": 3
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 8,
+    "until_cue": 20,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "まずは、和封筒{わふうとう}、つまり日本式{にほんしき}の封筒{ふうとう}です。",
+      "vi": "Trước hết là phong bì kiểu Nhật, wafūtō.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "和封筒{わふうとう}は、縦書{たてが}きです。住所{じゅうしょ}も名前{なまえ}も、上{うえ}から下{した}へ書{か}きます。",
+      "vi": "Phong bì kiểu Nhật viết dọc. Địa chỉ và tên đều viết từ trên xuống dưới.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "danmaku": [
+       {
+        "word": "縦書{たてが}き",
+        "meaning": "viết dọc",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "はな",
+      "text": "縦書{たてが}き！新聞{しんぶん}みたいで、ちょっと難{むずか}しそうです…。",
+      "vi": "Viết dọc! Giống báo quá, nghe khó quá...",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "コツは三{みっ}つだよ。一つ目、右端{みぎはし}から一センチほど空{あ}けること。",
+      "vi": "Có ba mẹo. Thứ nhất: chừa khoảng một cm từ mép phải.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "二{ふた}つ目、下{した}から二から三センチほど空けること。",
+      "vi": "Thứ hai: chừa khoảng hai đến ba cm từ mép dưới.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "三{みっ}つ目、住所{じゅうしょ}が長{なが}くて、名前{なまえ}より長くなるときは、二行{にぎょう}に分{わ}けるんだ。",
+      "vi": "Thứ ba: nếu địa chỉ dài hơn tên người nhận, chia thành hai dòng.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "二行目{にぎょうめ}は、少{すこ}し下{さ}げて書{か}くんだ。",
+      "vi": "Dòng thứ hai viết thụt xuống một chút.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "二行目{にぎょうめ}を下{さ}げる、覚{おぼ}えました！",
+      "vi": "Dòng thứ hai thụt xuống, em nhớ rồi!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "受取人{うけとりにん}の名前{なまえ}は、封筒{ふうとう}の真{ま}ん中{なか}に、大{おお}きく書{か}きます。",
+      "vi": "Tên người nhận viết to ở chính giữa phong bì.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "会社名{かいしゃめい}や役職{やくしょく}は、名前{なまえ}より少{すこ}し小{ちい}さく書{か}きます。",
+      "vi": "Tên công ty và chức vụ viết nhỏ hơn tên người nhận một chút.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "「様{さま}」の位置{いち}も決{き}まっているんですか？",
+      "vi": "Vị trí chữ \"sama\" cũng có quy định ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "そう！「様」は、封筒{ふうとう}の下{した}から二{に}から三{さん}センチほど空{あ}けて書{か}くんだ。",
+      "vi": "Đúng vậy! Chữ \"sama\" viết cách mép dưới khoảng hai đến ba cm.",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "下{した}に少{すこ}し余白{よはく}を残{のこ}すイメージだよ。",
+      "vi": "Hình dung là lơ lửng một chút.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "title": "和封筒（縦書き）のコツ",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "縦書{たてが}きで書{か}く",
+       "vi": "viết dọc, trên xuống",
+       "icon": "✉️",
+       "atLine": 1
+      },
+      {
+       "jp": "右端{みぎはし}から1cmほど空{あ}ける",
+       "vi": "chừa 1 cm mép phải",
+       "icon": "📏",
+       "atLine": 3
+      },
+      {
+       "jp": "下{した}から2〜3cmほど空{あ}ける",
+       "vi": "chừa 2–3 cm mép dưới",
+       "icon": "📐",
+       "atLine": 4
+      },
+      {
+       "jp": "住所{じゅうしょ}は2行{ぎょう}・2行目{ぎょうめ}を下{さ}げる",
+       "vi": "địa chỉ dài: 2 dòng",
+       "icon": "↘️",
+       "atLine": 5
+      },
+      {
+       "jp": "名前{なまえ}は真{ま}ん中{なか}に大{おお}きく",
+       "vi": "tên ở giữa, viết to",
+       "icon": "🎯",
+       "atLine": 8
+      },
+      {
+       "jp": "「様{さま}」も下{した}を2〜3cm空{あ}ける",
+       "vi": "chữ 様 chừa mép dưới",
+       "icon": "🖋️",
+       "atLine": 11
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 5,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "封筒の裏と封じ目",
+    [
+     {
+      "$tuple": [
+       "差出人{さしだしにん}の情報{じょうほう}は裏{うら}",
+       "người gửi ghi mặt sau",
+       "📤",
+       17
+      ]
+     },
+     {
+      "$tuple": [
+       "封{ふう}の下{した}・中央{ちゅうおう}より少{すこ}し左{ひだり}",
+       "dưới nắp, hơi lệch trái",
+       "↙️",
+       19
+      ]
+     },
+     {
+      "$tuple": [
+       "表{おもて}より小{ちい}さく書{か}く",
+       "nhỏ hơn mặt trước",
+       "🔡",
+       20
+      ]
+     },
+     {
+      "$tuple": [
+       "「封{ふう}」「緘{かん}」「〆{しめ}」",
+       "dấu niêm phong",
+       "🔒",
+       21
+      ]
+     },
+     {
+      "$tuple": [
+       "横書{よこが}きの手紙{てがみ}は「封{ふう}」なし",
+       "thư viết ngang: không ghi",
+       "🚫",
+       23
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "封筒の裏と封じ目",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "差出人{さしだしにん}の情報{じょうほう}は裏{うら}",
+      "vi": "người gửi ghi mặt sau",
+      "at": 17,
+      "icon": "📤"
+     },
+     {
+      "jp": "封{ふう}の下{した}・中央{ちゅうおう}より少{すこ}し左{ひだり}",
+      "vi": "dưới nắp, hơi lệch trái",
+      "at": 19,
+      "icon": "↙️"
+     },
+     {
+      "jp": "表{おもて}より小{ちい}さく書{か}く",
+      "vi": "nhỏ hơn mặt trước",
+      "at": 20,
+      "icon": "🔡"
+     },
+     {
+      "jp": "「封{ふう}」「緘{かん}」「〆{しめ}」",
+      "vi": "dấu niêm phong",
+      "at": 21,
+      "icon": "🔒"
+     },
+     {
+      "jp": "横書{よこが}きの手紙{てがみ}は「封{ふう}」なし",
+      "vi": "thư viết ngang: không ghi",
+      "at": 23,
+      "icon": "🚫"
+     }
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    17,
+    25,
+    "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 5
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 21,
+    "until_cue": 29,
+    "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "封筒{ふうとう}の裏{うら}には、送{おく}る側{がわ}の情報{じょうほう}を書{か}きます。",
+      "vi": "Mặt sau phong bì ghi thông tin của bên gửi.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "差出人{さしだしにん}の住所{じゅうしょ}ですね！どこに書けばいいんですか？",
+      "vi": "Địa chỉ người gửi đúng không ạ! Viết ở đâu ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "封{ふう}を閉{と}じるところ、「封{ふう}の下{した}」あたりに、中央{ちゅうおう}より少{すこ}し左{ひだり}から書{か}き始{はじ}めます。",
+      "vi": "Viết ở phía dưới nắp dán, hơi lệch về bên trái so với giữa.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "表{おもて}より小{ちい}さく書{か}くのがマナーだよ。",
+      "vi": "Viết nhỏ hơn mặt trước là phép lịch sự.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "封筒{ふうとう}を閉{と}じたら、封{ふう}の字{じ}を書{か}きます。「封」「緘」「〆」などです。",
+      "vi": "Dán kín xong, viết chữ \"封\" hoặc \"緘\" hoặc \"〆\" để báo đã niêm phong.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "「〆」！かわいい印{しるし}みたいです。",
+      "vi": "Chữ \"〆\"! Trông như cái dấu dễ thương.",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "注意{ちゅうい}してね。横書{よこが}きの手紙{てがみ}のときは、「封」を書{か}かないんだ。",
+      "vi": "Chú ý nhé. Với thư viết ngang thì không ghi chữ \"封\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "えっ！縦{たて}と横{よこ}で、違{ちが}うんですね！",
+      "vi": "Hả! Dọc và ngang khác nhau à!",
+      "sprite": "cast/hana/hana_office/O01_surprised.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "そうです。だから、どちらの書{か}き方{かた}で書{か}くかを、先{さき}に決{き}めておきましょう。",
+      "vi": "Đúng vậy. Vì vậy hãy quyết định trước sẽ viết dọc hay ngang.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "封筒の裏と封じ目",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "差出人{さしだしにん}の情報{じょうほう}は裏{うら}",
+       "vi": "người gửi ghi mặt sau",
+       "icon": "📤",
+       "atLine": 0
+      },
+      {
+       "jp": "封{ふう}の下{した}・中央{ちゅうおう}より少{すこ}し左{ひだり}",
+       "vi": "dưới nắp, hơi lệch trái",
+       "icon": "↙️",
+       "atLine": 2
+      },
+      {
+       "jp": "表{おもて}より小{ちい}さく書{か}く",
+       "vi": "nhỏ hơn mặt trước",
+       "icon": "🔡",
+       "atLine": 3
+      },
+      {
+       "jp": "「封{ふう}」「緘{かん}」「〆{しめ}」",
+       "vi": "dấu niêm phong",
+       "icon": "🔒",
+       "atLine": 4
+      },
+      {
+       "jp": "横書{よこが}きの手紙{てがみ}は「封{ふう}」なし",
+       "vi": "thư viết ngang: không ghi",
+       "icon": "🚫",
+       "atLine": 6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 7,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "洋封筒（横書き）のコツ",
+    [
+     {
+      "$tuple": [
+       "横書{よこが}きで書{か}く",
+       "viết ngang",
+       "↔️",
+       27
+      ]
+     },
+     {
+      "$tuple": [
+       "宛名{あてな}は真{ま}ん中{なか}に大{おお}きく",
+       "tên người nhận ở giữa",
+       "🎯",
+       27
+      ]
+     },
+     {
+      "$tuple": [
+       "切手{きって}の横{よこ}は空{あ}けておく",
+       "chừa chỗ cho dấu bưu điện",
+       "📮",
+       29
+      ]
+     },
+     {
+      "$tuple": [
+       "字{じ}を切手{きって}にかけない",
+       "chữ không đè lên tem",
+       "⚠️",
+       30
+      ]
+     },
+     {
+      "$tuple": [
+       "裏{うら}：ふたの下{した}、少{すこ}し左{ひだり}から",
+       "mặt sau: dưới nắp, lệch trái",
+       "↙️",
+       32
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "洋封筒（横書き）のコツ",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "横書{よこが}きで書{か}く",
+      "vi": "viết ngang",
+      "at": 27,
+      "icon": "↔️"
+     },
+     {
+      "jp": "宛名{あてな}は真{ま}ん中{なか}に大{おお}きく",
+      "vi": "tên người nhận ở giữa",
+      "at": 27,
+      "icon": "🎯"
+     },
+     {
+      "jp": "切手{きって}の横{よこ}は空{あ}けておく",
+      "vi": "chừa chỗ cho dấu bưu điện",
+      "at": 29,
+      "icon": "📮"
+     },
+     {
+      "jp": "字{じ}を切手{きって}にかけない",
+      "vi": "chữ không đè lên tem",
+      "at": 30,
+      "icon": "⚠️"
+     },
+     {
+      "jp": "裏{うら}：ふたの下{した}、少{すこ}し左{ひだり}から",
+      "vi": "mặt sau: dưới nắp, lệch trái",
+      "at": 32,
+      "icon": "↙️"
+     }
+    ]
+   }
+  },
+  {
+   "id": 8,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    26,
+    35,
+    "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 7
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 30,
+    "until_cue": 40,
+    "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "次{つぎ}は、洋封筒{ようふうとう}、つまり西洋式{せいようしき}の封筒{ふうとう}です。",
+      "vi": "Tiếp theo là phong bì kiểu Âu, yōfūtō.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "洋封筒{ようふうとう}は、横書{よこが}きです。宛名{あてな}は、封筒{ふうとう}の真{ま}ん中{なか}に、大{おお}きく書{か}きます。",
+      "vi": "Phong bì kiểu Âu viết ngang. Tên người nhận viết to ở giữa phong bì.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "縦書{たてが}きより、読{よ}みやすそうです！",
+      "vi": "Trông dễ đọc hơn viết dọc ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "切手{きって}の横{よこ}は、消印{けしいん}のために、少{すこ}し空{あ}けておきます。",
+      "vi": "Chừa khoảng trống bên cạnh tem để đóng dấu bưu điện.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "大事{だいじ}なのは、切手{きって}のところに字{じ}がかかってしまわないこと。",
+      "vi": "Điều quan trọng là chữ không được đè lên tem.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "消印{けしいん}と字{じ}が重{かさ}なると、読{よ}みにくくなるよ。",
+      "vi": "Dấu bưu điện chồng lên chữ thì khó đọc.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "なるほど！",
+      "vi": "Ra vậy!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "裏{うら}は、住所{じゅうしょ}を、ふたの下、中央{ちゅうおう}より少{すこ}し左{ひだり}から書{か}きます。",
+      "vi": "Mặt sau: địa chỉ viết dưới nắp dán, hơi lệch trái so với giữa.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "縦書き{たてがき}で使{つか}うときは、ふたが右側{みぎがわ}に来{く}るように置{お}きます。",
+      "vi": "Khi dùng viết dọc, nắp dán đặt ở bên phải.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "洋封筒{ようふうとう}の裏{うら}は、横書{よこが}きの時{とき}は封{ふう}をしないんですね。",
+      "vi": "Mặt sau phong bì kiểu Âu, khi viết ngang thì không niêm phong đúng không ạ?",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "そう。覚{おぼ}えておくと安心{あんしん}だよ。",
+      "vi": "Đúng vậy. Nhớ được điều này là yên tâm rồi.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "title": "洋封筒（横書き）のコツ",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "横書{よこが}きで書{か}く",
+       "vi": "viết ngang",
+       "icon": "↔️",
+       "atLine": 1
+      },
+      {
+       "jp": "宛名{あてな}は真{ま}ん中{なか}に大{おお}きく",
+       "vi": "tên người nhận ở giữa",
+       "icon": "🎯",
+       "atLine": 1
+      },
+      {
+       "jp": "切手{きって}の横{よこ}は空{あ}けておく",
+       "vi": "chừa chỗ cho dấu bưu điện",
+       "icon": "📮",
+       "atLine": 3
+      },
+      {
+       "jp": "字{じ}を切手{きって}にかけない",
+       "vi": "chữ không đè lên tem",
+       "icon": "⚠️",
+       "atLine": 4
+      },
+      {
+       "jp": "裏{うら}：ふたの下{した}、少{すこ}し左{ひだり}から",
+       "vi": "mặt sau: dưới nắp, lệch trái",
+       "icon": "↙️",
+       "atLine": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 9,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "はがきの書き方",
+    [
+     {
+      "$tuple": [
+       "小{ちい}さなズレも目立{めだ}つ",
+       "lệch nhỏ cũng lộ",
+       "👀",
+       38
+      ]
+     },
+     {
+      "$tuple": [
+       "住所{じゅうしょ}は郵便番号{ゆうびんばんごう}の枠{わく}の右端{みぎはし}に",
+       "căn mép phải khung mã",
+       "📐",
+       39
+      ]
+     },
+     {
+      "$tuple": [
+       "2行目{ぎょうめ}は少{すこ}し下{さ}げる",
+       "dòng 2 thụt xuống",
+       "↘️",
+       40
+      ]
+     },
+     {
+      "$tuple": [
+       "名前{なまえ}は真{ま}ん中{なか}に大{おお}きく",
+       "tên ở giữa, viết to",
+       "🎯",
+       41
+      ]
+     },
+     {
+      "$tuple": [
+       "「様{さま}」は下{した}から1〜2cm上{うえ}",
+       "様 cách mép dưới 1–2 cm",
+       "🖋️",
+       42
+      ]
+     },
+     {
+      "$tuple": [
+       "差出人{さしだしにん}は切手{きって}の右端{みぎはし}に",
+       "người gửi căn mép phải tem",
+       "📤",
+       43
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "はがきの書き方",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "小{ちい}さなズレも目立{めだ}つ",
+      "vi": "lệch nhỏ cũng lộ",
+      "at": 38,
+      "icon": "👀"
+     },
+     {
+      "jp": "住所{じゅうしょ}は郵便番号{ゆうびんばんごう}の枠{わく}の右端{みぎはし}に",
+      "vi": "căn mép phải khung mã",
+      "at": 39,
+      "icon": "📐"
+     },
+     {
+      "jp": "2行目{ぎょうめ}は少{すこ}し下{さ}げる",
+      "vi": "dòng 2 thụt xuống",
+      "at": 40,
+      "icon": "↘️"
+     },
+     {
+      "jp": "名前{なまえ}は真{ま}ん中{なか}に大{おお}きく",
+      "vi": "tên ở giữa, viết to",
+      "at": 41,
+      "icon": "🎯"
+     },
+     {
+      "jp": "「様{さま}」は下{した}から1〜2cm上{うえ}",
+      "vi": "様 cách mép dưới 1–2 cm",
+      "at": 42,
+      "icon": "🖋️"
+     },
+     {
+      "jp": "差出人{さしだしにん}は切手{きって}の右端{みぎはし}に",
+      "vi": "người gửi căn mép phải tem",
+      "at": 43,
+      "icon": "📤"
+     }
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    36,
+    44,
+    "scenes/background/japanese_office_desk_workstation_f19018e5.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 9
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 41,
+    "until_cue": 50,
+    "background": "scenes/background/japanese_office_desk_workstation_f19018e5.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "最後{さいご}に、はがき、つまり郵便{ゆうびん}はがきです。",
+      "vi": "Cuối cùng là bưu thiếp, tức bưu thiếp bưu điện.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "はがきは、小{ちい}さいからラクそうです！",
+      "vi": "Bưu thiếp nhỏ nên dễ nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "油断{ゆだん}は禁物{きんもつ}だよ、はなちゃん。",
+      "vi": "Đừng chủ quan Hana.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "はがきは、一目{ひとめ}で全部{ぜんぶ}が見{み}えるから、ちょっとしたズレが目立{めだ}つんだ。",
+      "vi": "Bưu thiếp nhìn một cái là thấy hết, nên lệch một chút cũng rất rõ.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "住所{じゅうしょ}は、郵便番号{ゆうびんばんごう}の枠{わく}の右端{みぎはし}に、そろえて書{か}きます。",
+      "vi": "Địa chỉ căn thẳng với mép phải của khung mã bưu chính.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "住所{じゅうしょ}が二行{にぎょう}になるときは、二行目{にぎょうめ}を少{すこ}し下{さ}げます。",
+      "vi": "Khi địa chỉ là hai dòng, dòng thứ hai thụt xuống một chút.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "名前{なまえ}は真{ま}ん中{なか}で、大{おお}きく…ですよね！",
+      "vi": "Tên thì ở giữa và viết to đúng không ạ!",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "そのとおり。そして、「様{さま}」が下{した}から一{いち}から二{に}センチ上{うえ}に来{く}るように書{か}きます。",
+      "vi": "Đúng vậy. Và chữ \"sama\" phải nằm cách mép dưới khoảng một đến hai cm.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "差出人{さしだしにん}の住所{じゅうしょ}は、切手{きって}の右端{みぎはし}にそろえます。",
+      "vi": "Địa chỉ người gửi căn thẳng với mép phải của tem.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "はがきは、表も裏も、きれいに整{ととの}えるのがポイントだよ。",
+      "vi": "Với bưu thiếp, điểm chính là mặt trước và mặt sau đều phải ngăn nắp.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "はがきの書き方",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "小{ちい}さなズレも目立{めだ}つ",
+       "vi": "lệch nhỏ cũng lộ",
+       "icon": "👀",
+       "atLine": 2
+      },
+      {
+       "jp": "住所{じゅうしょ}は郵便番号{ゆうびんばんごう}の枠{わく}の右端{みぎはし}に",
+       "vi": "căn mép phải khung mã",
+       "icon": "📐",
+       "atLine": 4
+      },
+      {
+       "jp": "2行目{ぎょうめ}は少{すこ}し下{さ}げる",
+       "vi": "dòng 2 thụt xuống",
+       "icon": "↘️",
+       "atLine": 5
+      },
+      {
+       "jp": "名前{なまえ}は真{ま}ん中{なか}に大{おお}きく",
+       "vi": "tên ở giữa, viết to",
+       "icon": "🎯",
+       "atLine": 6
+      },
+      {
+       "jp": "「様{さま}」は下{した}から1〜2cm上{うえ}",
+       "vi": "様 cách mép dưới 1–2 cm",
+       "icon": "🖋️",
+       "atLine": 7
+      },
+      {
+       "jp": "差出人{さしだしにん}は切手{きって}の右端{みぎはし}に",
+       "vi": "người gửi căn mép phải tem",
+       "icon": "📤",
+       "atLine": 8
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 11,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "template": "compare",
+     "title": "封筒のよくある間違い",
+     "left": {
+      "title": "よくある間違い",
+      "items": [
+       "❌「部長様{ぶちょうさま}」",
+       "❌ 宛名{あてな}が端{はし}にくっつく",
+       "❌ 横書{よこが}きなのに「封{ふう}」"
+      ],
+      "tone": "sun"
+     },
+     "right": {
+      "title": "正しい書き方",
+      "items": [
+       "✅「営業部長{えいぎょうぶちょう} 田中様{たなかさま}」",
+       "✅ 端{はし}から余白{よはく}をとる",
+       "✅ 横書{よこが}きは「封{ふう}」なし"
+      ],
+      "tone": "mint"
+     }
+    },
+    45,
+    51
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "compare",
+    "title": "封筒のよくある間違い",
+    "left": {
+     "title": "よくある間違い",
+     "items": [
+      "❌「部長様{ぶちょうさま}」",
+      "❌ 宛名{あてな}が端{はし}にくっつく",
+      "❌ 横書{よこが}きなのに「封{ふう}」"
+     ],
+     "tone": "sun"
+    },
+    "right": {
+     "title": "正しい書き方",
+     "items": [
+      "✅「営業部長{えいぎょうぶちょう} 田中様{たなかさま}」",
+      "✅ 端{はし}から余白{よはく}をとる",
+      "✅ 横書{よこが}きは「封{ふう}」なし"
+     ],
+     "tone": "mint"
+    },
+    "cue": 51,
+    "until_cue": 58,
+    "lineSprites": [
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "cast/hana/hana_office/O01_surprised.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "cast/fumi/fumi_office/O01_neutral.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "cast/hana/hana_office/O01_thinking.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png"
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "はなちゃんの封筒チェック",
+    [
+     {
+      "$tuple": [
+       "右端{みぎはし}から1cm空{あ}いている？",
+       "❌ sát mép → sửa",
+       "",
+       55
+      ]
+     },
+     {
+      "$tuple": [
+       "名前{なまえ}は真{ま}ん中{なか}？",
+       "✅ ở giữa, viết to",
+       "",
+       58
+      ]
+     },
+     {
+      "$tuple": [
+       "「様{さま}」は下{した}から2〜3cm？",
+       "❌ quá thấp → sửa",
+       "",
+       61
+      ]
+     },
+     {
+      "$tuple": [
+       "裏{うら}に「封{ふう}」がある？",
+       "✅ đã ghi",
+       "",
+       64
+      ]
+     },
+     {
+      "$tuple": [
+       "切手{きって}の横{よこ}に空{あ}きがある？",
+       "✅ có chỗ trống",
+       "",
+       66
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "はなちゃんの封筒チェック",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "右端{みぎはし}から1cm空{あ}いている？",
+      "vi": "❌ sát mép → sửa",
+      "at": 55
+     },
+     {
+      "jp": "名前{なまえ}は真{ま}ん中{なか}？",
+      "vi": "✅ ở giữa, viết to",
+      "at": 58
+     },
+     {
+      "jp": "「様{さま}」は下{した}から2〜3cm？",
+      "vi": "❌ quá thấp → sửa",
+      "at": 61
+     },
+     {
+      "jp": "裏{うら}に「封{ふう}」がある？",
+      "vi": "✅ đã ghi",
+      "at": 64
+     },
+     {
+      "jp": "切手{きって}の横{よこ}に空{あ}きがある？",
+      "vi": "✅ có chỗ trống",
+      "at": 66
+     }
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    52,
+    67,
+    "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+    "proud.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 12
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 59,
+    "until_cue": 74,
+    "background": "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "では、はなちゃんが書{か}いた封筒{ふうとう}を、チェックリストで確認{かくにん}しましょう。",
+      "vi": "Bây giờ, dùng bảng kiểm tra để xem phong bì Hana viết nhé.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "はな",
+      "text": "えっ、ドキドキします…！",
+      "vi": "Hả, em hồi hộp quá...!",
+      "sprite": "cast/hana/hana_office/O01_surprised.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "一{ひと}つ目{め}。住所{じゅうしょ}は、右端{みぎはし}から一{いち}センチほど空{あ}いていますか？",
+      "vi": "Mục 1: địa chỉ có cách mép phải khoảng 1 cm không?",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "はな",
+      "text": "あ、ぴったりくっついていました…！",
+      "vi": "A, em viết sát mép mất rồi...!",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "そうですね。ここは直{なお}しましょう。",
+      "vi": "Đúng vậy, chỗ này phải sửa.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "二{ふた}つ目{め}。受取人{うけとりにん}の名前{なまえ}は、真{ま}ん中{なか}にありますか？",
+      "vi": "Mục 2: tên người nhận có ở chính giữa không?",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "はな",
+      "text": "はい、真{ま}ん中{なか}にあります！",
+      "vi": "Dạ, có ở giữa ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "よくできたね。名前を大{おお}きく書{か}けているのも、いいところだよ。",
+      "vi": "Làm tốt lắm. Viết tên to cũng là điểm cộng.",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "三{みっ}つ目{め}。「様{さま}」は、下{した}から二{に}から三{さん}センチ空{あ}いていますか？",
+      "vi": "Mục 3: chữ \"sama\" có cách mép dưới khoảng 2–3 cm không?",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "はな",
+      "text": "うーん、もっと下{した}でした…。",
+      "vi": "Ừm, em viết thấp quá...",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "大丈夫{だいじょうぶ}、直{なお}せばいいんだ。",
+      "vi": "Không sao, sửa là được.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "四{よっ}つ目{め}。裏{うら}に「封{ふう}」と書{か}いてありますか？",
+      "vi": "Mục 4: mặt sau có chữ \"封\" chưa?",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "はな",
+      "text": "はい、ちゃんと書{か}きました！",
+      "vi": "Dạ, em viết đủ rồi ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "五{いつ}つ目{め}。切手{きって}の横{よこ}に、消印{けしいん}のための空{あ}きがありますか？",
+      "vi": "Mục 5: bên cạnh tem có khoảng trống cho dấu bưu điện không?",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "はな",
+      "text": "あ、ありました！",
+      "vi": "A, có ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "全部そろっていたら、もう大丈夫{だいじょうぶ}ですね。",
+      "vi": "Đủ cả năm mục là ổn rồi.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+    "board": {
+     "title": "はなちゃんの封筒チェック",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "右端{みぎはし}から1cm空{あ}いている？",
+       "vi": "❌ sát mép → sửa",
+       "atLine": 3
+      },
+      {
+       "jp": "名前{なまえ}は真{ま}ん中{なか}？",
+       "vi": "✅ ở giữa, viết to",
+       "atLine": 6
+      },
+      {
+       "jp": "「様{さま}」は下{した}から2〜3cm？",
+       "vi": "❌ quá thấp → sửa",
+       "atLine": 9
+      },
+      {
+       "jp": "裏{うら}に「封{ふう}」がある？",
+       "vi": "✅ đã ghi",
+       "atLine": 12
+      },
+      {
+       "jp": "切手{きって}の横{よこ}に空{あ}きがある？",
+       "vi": "✅ có chỗ trống",
+       "atLine": 14
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 14,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "template": "compare",
+     "title": "宛先：会社と個人",
+     "left": {
+      "title": "会社{かいしゃ}・団体{だんたい}へ",
+      "items": [
+       "会社名{かいしゃめい}＋「御中{おんちゅう}」",
+       "株式会社{かぶしきがいしゃ}フジマツ 御中{おんちゅう}"
+      ],
+      "tone": "sky"
+     },
+     "right": {
+      "title": "個人{こじん}へ",
+      "items": [
+       "名前{なまえ}＋「様{さま}」",
+       "株式会社{かぶしきがいしゃ}フジマツ 営業部{えいぎょうぶ} 田中様{たなかさま}"
+      ],
+      "tone": "sun"
+     }
+    },
+    68,
+    74
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "compare",
+    "title": "宛先：会社と個人",
+    "left": {
+     "title": "会社{かいしゃ}・団体{だんたい}へ",
+     "items": [
+      "会社名{かいしゃめい}＋「御中{おんちゅう}」",
+      "株式会社{かぶしきがいしゃ}フジマツ 御中{おんちゅう}"
+     ],
+     "tone": "sky"
+    },
+    "right": {
+     "title": "個人{こじん}へ",
+     "items": [
+      "名前{なまえ}＋「様{さま}」",
+      "株式会社{かぶしきがいしゃ}フジマツ 営業部{えいぎょうぶ} 田中様{たなかさま}"
+     ],
+     "tone": "sun"
+    },
+    "cue": 75,
+    "until_cue": 82,
+    "lineSprites": [
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "cast/hana/hana_office/O01_happy.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "cast/fumi/fumi_office/O01_neutral.png",
+     "cast/fumi/fumi_office/O01_neutral.png",
+     "cast/hana/hana_office/O01_happy.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png"
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalk",
+   "args": [
+    {
+     "$tuple": [
+      "write",
+      "和封筒：縦書き",
+      0.4
+     ]
+    },
+    {
+     "$tuple": [
+      "write",
+      "洋封筒：横書き",
+      1.8
+     ]
+    }
+   ],
+   "kwargs": {},
+   "result": [
+    {
+     "type": "write",
+     "text": "和封筒：縦書き",
+     "x": 0.24,
+     "y": 0.2,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 0.4
+    },
+    {
+     "type": "write",
+     "text": "洋封筒：横書き",
+     "x": 0.24,
+     "y": 0.37,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 1.8
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    75,
+    76,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "wink.png"
+   ],
+   "kwargs": {
+    "ink": {
+     "$ref": 15
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 83,
+    "until_cue": 84,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "では、クイズです！",
+      "vi": "Bây giờ là câu đố!",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "はな",
+      "text": "やった！がんばります！",
+      "vi": "Yay! Em sẽ cố gắng!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+    "ink": [
+     {
+      "type": "write",
+      "text": "和封筒：縦書き",
+      "x": 0.24,
+      "y": 0.2,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 0.4
+     },
+     {
+      "type": "write",
+      "text": "洋封筒：横書き",
+      "x": 0.24,
+      "y": 0.37,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 1.8
+     }
+    ]
+   }
+  },
+  {
+   "id": 17,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    77,
+    78,
+    "和封筒で、住所は縦と横のどちらで書きますか？",
+    [
+     "縦書き",
+     "横書き"
+    ],
+    0,
+    "和封筒は縦書きです。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 85,
+    "until_cue": 86,
+    "title": "Trắc nghiệm",
+    "question": "和封筒で、住所は縦と横のどちらで書きますか？",
+    "options": [
+     "縦書き",
+     "横書き"
+    ],
+    "answer": 0,
+    "think": 5,
+    "delay": 1,
+    "explain": "和封筒は縦書きです。"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    79,
+    80,
+    "「封」の字は、どんなときに書きますか？",
+    [
+     "封筒を閉じた後（縦書きの手紙）",
+     "横書きの手紙のとき",
+     "封筒を開ける前"
+    ],
+    0,
+    "封筒を閉じた後、特に縦書きの手紙のときに書きます。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 87,
+    "until_cue": 88,
+    "title": "Trắc nghiệm",
+    "question": "「封」の字は、どんなときに書きますか？",
+    "options": [
+     "封筒を閉じた後（縦書きの手紙）",
+     "横書きの手紙のとき",
+     "封筒を開ける前"
+    ],
+    "answer": 0,
+    "think": 5,
+    "delay": 1,
+    "explain": "封筒を閉じた後、特に縦書きの手紙のときに書きます。"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    81,
+    83,
+    "はがきの住所は、どこにそろえますか？",
+    [
+     "郵便番号の枠の右端",
+     "はがきの真ん中",
+     "切手の左端"
+    ],
+    0,
+    "郵便番号の枠の右端にそろえます。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 89,
+    "until_cue": 91,
+    "title": "Trắc nghiệm",
+    "question": "はがきの住所は、どこにそろえますか？",
+    "options": [
+     "郵便番号の枠の右端",
+     "はがきの真ん中",
+     "切手の左端"
+    ],
+    "answer": 0,
+    "think": 5,
+    "delay": 1,
+    "explain": "郵便番号の枠の右端にそろえます。"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    84,
+    87,
+    "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "wink.png"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "vn",
+    "cue": 92,
+    "until_cue": 96,
+    "background": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}のまとめです。和封筒{わふうとう}は縦{たて}、洋封筒{ようふうとう}は横。",
+      "vi": "Tóm tắt: phong bì kiểu Nhật viết dọc, kiểu Âu viết ngang.",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "そして、どちらも「様」の位置{いち}と、住所{じゅうしょ}のそろえ方{かた}に気{き}をつけましょう。",
+      "vi": "Cả hai đều chú ý vị trí chữ \"sama\" và cách căn chỉnh địa chỉ.",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "次{つぎ}は、文書{ぶんしょ}を書{か}くときの注意点{ちゅういてん}を勉強{べんきょう}するよ。",
+      "vi": "Buổi sau chúng ta học các lưu ý khi viết văn bản.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "ありがとうございました！また来週{らいしゅう}！",
+      "vi": "Cảm ơn cô và anh Fumi! Hẹn gặp lại tuần sau!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "それでは、またね。ばいばい！",
+      "vi": "Vậy nhé, hẹn gặp lại. Tạm biệt!",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.save",
+   "args": [
+    {
+     "$ref": 1
+    },
+    [
+     {
+      "$ref": 2
+     },
+     {
+      "$ref": 4
+     },
+     {
+      "$ref": 6
+     },
+     {
+      "$ref": 8
+     },
+     {
+      "$ref": 10
+     },
+     {
+      "$ref": 11
+     },
+     {
+      "$ref": 13
+     },
+     {
+      "$ref": 14
+     },
+     {
+      "$ref": 16
+     },
+     {
+      "$ref": 17
+     },
+     {
+      "$ref": 18
+     },
+     {
+      "$ref": 19
+     },
+     {
+      "$ref": 20
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "$lesson_path": "biz-letter-ch1-bai3.visuals.json"
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "path": "biz-letter-ch1-bai3.visuals.json",
+   "sha256": "cb0b9cc6555f19a22aa3bcca425213174ed8c2cd49440971f661090c2eab33b6",
+   "op": 21
+  }
+ ],
+ "raised": null,
+ "complete": true,
+ "issues": []
+}

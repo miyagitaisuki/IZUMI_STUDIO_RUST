@@ -1,0 +1,6164 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "try-n2-43-47",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "doi-chieu.md",
+   "sha256": "f76dfc5ef61aafce7994ed1c7ab9835d80fcb7ede61184e00f0cebdebe5e075b"
+  },
+  {
+   "path": "layout_report.json",
+   "sha256": "c4e3b8e6907e0094c311b9dd16ff15684f17b5c9325c536633e982510768cfbd"
+  },
+  {
+   "path": "make_visuals.py",
+   "sha256": "d9df34b32f4957ab9bfa2575931c3b61cf5b9e943ee036d420e45cdd659d16e2"
+  },
+  {
+   "path": "project.yaml",
+   "sha256": "05ed66652123826127340cc7e914d375625fa6bee6acb537cc2d9ae39a86d55b"
+  },
+  {
+   "path": "storyboard.json",
+   "sha256": "773879b0bfb67edacb549e3f54d29d4c2e27af502cfb508bcb45046e25a4c130"
+  },
+  {
+   "path": "try-n2-43-47.audio_manifest.json",
+   "sha256": "87faba1c2be0ca6df9eddc1bb0d7def7c6657d088822ccef29b5829c6ef24875"
+  },
+  {
+   "path": "try-n2-43-47.audio_queries.json",
+   "sha256": "45ed8bf26e762ab065936e4bdb534056b6fdcb869c98925ae0f27460f2b62bf4"
+  },
+  {
+   "path": "try-n2-43-47.description.txt",
+   "sha256": "8cbe63b3fe745e123bcdc2700fe50d7b2446bf958f7c67c57dbdee1044d993e6"
+  },
+  {
+   "path": "try-n2-43-47.import.txt",
+   "sha256": "13c0486a8d0dba51fde49532633098bfcd480e6edf8f9ca370d23f7e5cb7a236"
+  },
+  {
+   "path": "try-n2-43-47.ink-events.json",
+   "sha256": "bf6ceff6e60dc6c35b36e7140a02cbec1fda8c77771d8dafe75c62a534ba308d"
+  },
+  {
+   "path": "try-n2-43-47.intro.json",
+   "sha256": "8e01fe42a8b5f179dc40b067a7ab29626950b5c8f9cd30af9e58f7ccd404868b"
+  },
+  {
+   "path": "try-n2-43-47.markers.json",
+   "sha256": "599c5e1bf9c9987a725c5ebc2cc913d1fcdc1046d7aed8a58144f4ee7cc595ec"
+  },
+  {
+   "path": "try-n2-43-47.outro.json",
+   "sha256": "b933a242f74a929250bb793b53b555c54943b340fe46abed3d3b3c98a9eb6833"
+  },
+  {
+   "path": "try-n2-43-47.project.json",
+   "sha256": "1493e0452dd73cf6788d48174ed50f2ba941f2c063839191e385da89ce054552"
+  },
+  {
+   "path": "try-n2-43-47.qc-lines.json",
+   "sha256": "01f7c2ade8a1ec9590819d29475d8cc5dc97e48c0e5a3fb9d424f07415eb65ab"
+  },
+  {
+   "path": "try-n2-43-47.qc.json",
+   "sha256": "f9e6124807584d2eb8d43b267f70cc9c8468b06a5a7c0f109873ef50b62ca77e"
+  },
+  {
+   "path": "try-n2-43-47.render-cache.json",
+   "sha256": "2b375344db160137a03c0a9efadb0d66fcb37a15e32988439b552529f49f960e"
+  },
+  {
+   "path": "try-n2-43-47.script.txt",
+   "sha256": "92eaa9f5d1399cdfd04ec0eff76e89264ed5f08c9a9a7647ac3bb68851cb9d96"
+  },
+  {
+   "path": "try-n2-43-47.script.vi.txt",
+   "sha256": "0abdb6126c65b7e99c33459edb2a5e2cddf5555d0bd9a99f0ba49986487376c6"
+  },
+  {
+   "path": "try-n2-43-47.sfx-events.json",
+   "sha256": "839947c32222b8a49109f8c8c89341e8c37135dfad2811a9cfe8c8643e8cd996"
+  },
+  {
+   "path": "try-n2-43-47.short.description.txt",
+   "sha256": "e5d3360577852d9e2d9f9a2e258adddaf4eb284db01d4c7a8258dbe35c2af96b"
+  },
+  {
+   "path": "try-n2-43-47.short.visuals.json",
+   "sha256": "b0d82890843e2ad272620eb37425f51ade791fe6069942f371bfbc36f6cf3f4f"
+  },
+  {
+   "path": "try-n2-43-47.thumb.json",
+   "sha256": "d137913edcfea4a03b516e5f6130d18135df4954b4390441203ca210e47ccda7"
+  },
+  {
+   "path": "try-n2-43-47.thumb.png",
+   "sha256": "5131cadff2d9f2275b31b1313894334e116600e9264a9c93e169ef3a4ae506d1"
+  },
+  {
+   "path": "try-n2-43-47.tts.json",
+   "sha256": "dafe7a9ab03931e819e523eba650245e5049bb5bc2fe1dd300654a308adc3658"
+  },
+  {
+   "path": "try-n2-43-47.visuals.json",
+   "sha256": "8cb3edad58ae22941d3d8987bc193af23bd11bd5164f18ebc4eb054841bf8c20"
+  },
+  {
+   "path": "try-n2-43-47.words.json",
+   "sha256": "ab2babd205614c3f1cbcb234bb480e60ffa4103990c1bce3254abe9d39588428"
+  },
+  {
+   "path": "y-tuong.md",
+   "sha256": "d38826fc83f3530814aebb91efef7761850322402bbdb5f0e74a7e328b78d78a"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "global_patch",
+   "module": "scripts.vislib.presets",
+   "name": "CAST",
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/ふみ",
+     "value": "cast/fumi/fumi_casual/O01_"
+    },
+    {
+     "op": "replace",
+     "path": "/はな",
+     "value": "cast/hana/hana_casual/O01_"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "try-n2-43-47",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {
+    "outfit": "izumi_library",
+    "warn_script": true
+   },
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.intro",
+   "args": [
+    {
+     "$ref": 2
+    }
+   ],
+   "kwargs": {
+    "title": "TRY! N2 第{だい}5課{か}（43〜47）",
+    "subtitle": "就職活動{しゅうしょくかつどう} (2)｜Ngữ pháp & Hội thoại N2",
+    "text": "徹夜{てつや}で直{なお}したあげく落{お}ちた…そんな時{とき}、日本語{にほんご}でどう励{はげ}ましますか？",
+    "translation": "'Thức trắng sửa hồ sơ rồi rốt cuộc vẫn trượt...' — Lúc này bạn sẽ than thở và động viên bạn bè bằng tiếng Nhật thế nào?",
+    "sprite": "surprised.png",
+    "video_bg": "scenes/intro/camera_moving_across_study_desk_b0533230.mp4",
+    "save": true
+   },
+   "result": {
+    "scene_type": "intro",
+    "avatar": "izumi-vn",
+    "sprite": "izumi-vn/izumi_library/O01_surprised.png",
+    "video_bg": "scenes/intro/camera_moving_across_study_desk_b0533230.mp4",
+    "subtitle": "就職活動{しゅうしょくかつどう} (2)｜Ngữ pháp & Hội thoại N2",
+    "title": "TRY! N2 第{だい}5課{か}（43〜47）",
+    "text": "徹夜{てつや}で直{なお}したあげく落{お}ちた…そんな時{とき}、日本語{にほんご}でどう励{はげ}ましますか？",
+    "translation": "'Thức trắng sửa hồ sơ rồi rốt cuộc vẫn trượt...' — Lúc này bạn sẽ than thở và động viên bạn bè bằng tiếng Nhật thế nào?",
+    "speaker": 1431611904
+   }
+  },
+  {
+   "id": 4,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.outro",
+   "args": [
+    {
+     "$ref": 2
+    }
+   ],
+   "kwargs": {
+    "title": "Ôn tập nối tiếp 48〜52 nhé!",
+    "subtitle": "TRY! N2 Bài 5 phần (2) hoàn tất",
+    "text": "今日{きょう}の43番{ばん}から47番{ばん}、ぜひ会話{かいわ}で声{こえ}に出{だ}して使{つか}ってみてくださいね！",
+    "translation": "Hãy thử nói to và áp dụng ngay 5 mẫu ngữ pháp 43 đến 47 hôm nay vào hội thoại nhé!",
+    "sprite": "happy.png",
+    "save": true
+   },
+   "result": {
+    "scene_type": "outro",
+    "avatar": "izumi-vn",
+    "sprite": "izumi-vn/izumi_library/O01_happy.png",
+    "video_bg": "scenes/background/bg_residential_street_sunset.webp",
+    "subtitle": "TRY! N2 Bài 5 phần (2) hoàn tất",
+    "title": "Ôn tập nối tiếp 48〜52 nhé!",
+    "text": "今日{きょう}の43番{ばん}から47番{ばん}、ぜひ会話{かいわ}で声{こえ}に出{だ}して使{つか}ってみてくださいね！",
+    "translation": "Hãy thử nói to và áp dụng ngay 5 mẫu ngữ pháp 43 đến 47 hôm nay vào hội thoại nhé!",
+    "speaker": 1431611904
+   }
+  },
+  {
+   "id": 5,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:title_card",
+   "args": [
+    "Bài 5 (2): 43〜47"
+   ],
+   "kwargs": {
+    "subtitle": "Khó khăn xin việc & động viên bạn bè"
+   },
+   "result": {
+    "template": "title",
+    "title": "Bài 5 (2): 43〜47",
+    "subtitle": "Khó khăn xin việc & động viên bạn bè"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "patch",
+   "target": {
+    "$ref": 5
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "title",
+      "title": "Bài 5 (2): 43〜47",
+      "subtitle": "Khó khăn xin việc & động viên bạn bè",
+      "background": "scenes/background/school_library_background_illust__32b81220.webp"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_library",
+    "surprised.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_library/O01_surprised.png"
+  },
+  {
+   "id": 8,
+   "kind": "patch",
+   "target": {
+    "$ref": 5
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "title",
+      "title": "Bài 5 (2): 43〜47",
+      "subtitle": "Khó khăn xin việc & động viên bạn bè",
+      "background": "scenes/background/school_library_background_illust__32b81220.webp",
+      "sprite": "izumi-vn/izumi_library/O01_surprised.png",
+      "badge": "N2"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "kind": "prop",
+   "fn": "scripts.vislib.builder:Lesson.audio",
+   "args": [
+    {
+     "$ref": 2
+    }
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "AudioManifest"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    0
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 2
+    },
+    {
+     "$ref": 5
+    },
+    0,
+    1
+   ],
+   "kwargs": {
+    "overlay": {
+     "kind": "impact_flash",
+     "color": "#FDE047"
+    },
+    "sfx": [
+     {
+      "kind": "impact_flash_hit"
+     }
+    ],
+    "accent": "badge_sigh",
+    "accent_at": {
+     "$ref": 10
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "$ref": 5
+   }
+  },
+  {
+   "id": 12,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Tình huống mở bài: Gỡ rối nộp hồ sơ",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "どこを直{なお}せばいいか見当{けんとう}もつかなくて、[[がんばりようがない]]んです！",
+       "Chẳng biết sửa từ đâu, không còn cách nào cố nổi!",
+       2
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "[[やる気{き}さえあれば]]大丈夫{だいじょうぶ}！次{つぎ}の会社{かいしゃ}、[[出{だ}すだけ出{だ}してみなよ]]。",
+       "Chỉ cần quyết tâm là ổn! Cứ nộp thử xem sao.",
+       3
+      ]
+     },
+     {
+      "$tuple": [
+       "いずみ先生",
+       "今{いま}のやり取{と}りに、第{だい}5課{か}の文法{ぶんぽう}がぜんぶ入{はい}っていましたね！",
+       "Mấy câu vừa rồi chứa trọn bộ ngữ pháp Bài 5!",
+       4
+      ]
+     },
+     {
+      "$tuple": [
+       "いずみ先生",
+       "43番{ばん}から47番{ばん}まで、各{かく}3つの場面{ばめん}で学{まな}びましょう。",
+       "Cùng học mẫu 43〜47 qua 3 tình huống nhé!",
+       5
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Tình huống mở bài: Gỡ rối nộp hồ sơ",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "どこを直{なお}せばいいか見当{けんとう}もつかなくて、[[がんばりようがない]]んです！",
+      "vi": "Chẳng biết sửa từ đâu, không còn cách nào cố nổi!",
+      "at": 2
+     },
+     {
+      "who": "ふみ",
+      "text": "[[やる気{き}さえあれば]]大丈夫{だいじょうぶ}！次{つぎ}の会社{かいしゃ}、[[出{だ}すだけ出{だ}してみなよ]]。",
+      "vi": "Chỉ cần quyết tâm là ổn! Cứ nộp thử xem sao.",
+      "at": 3
+     },
+     {
+      "who": "いずみ先生",
+      "text": "今{いま}のやり取{と}りに、第{だい}5課{か}の文法{ぶんぽう}がぜんぶ入{はい}っていましたね！",
+      "vi": "Mấy câu vừa rồi chứa trọn bộ ngữ pháp Bài 5!",
+      "at": 4
+     },
+     {
+      "who": "いずみ先生",
+      "text": "43番{ばん}から47番{ばん}まで、各{かく}3つの場面{ばめん}で学{まな}びましょう。",
+      "vi": "Cùng học mẫu 43〜47 qua 3 tình huống nhé!",
+      "at": 5
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 13,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    4
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    2,
+    5
+   ],
+   "kwargs": {
+    "bg": "scenes/background/school_library_illustration_3735c31f.webp",
+    "sprite": "happy.png",
+    "board": {
+     "$ref": 12
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent": "badge_aha",
+    "accent_at": {
+     "$ref": 13
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "template": "vn",
+    "cue": 2,
+    "until_cue": 5,
+    "background": "scenes/background/school_library_illustration_3735c31f.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "でも、どこを直{なお}せばいいか見当{けんとう}もつかなくて、がんばりようがないんです！",
+      "vi": "Nhưng em chẳng biết sửa từ đâu nữa, không còn cách nào cố nổi luôn!",
+      "sprite": "cast/hana/hana_casual/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "やる気{き}さえあれば大丈夫{だいじょうぶ}！次{つぎ}の会社{かいしゃ}、出{だ}すだけ出{だ}してみなよ。",
+      "vi": "Chỉ cần có quyết tâm là ổn! Công ty tiếp theo cứ nộp thử một phen xem sao.",
+      "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "ふふ、今{いま}のやり取{と}りに、第{だい}5課{か}の文法{ぶんぽう}がぜんぶ入{はい}っていましたね！",
+      "vi": "Hihi, mấy câu vừa rồi chứa trọn bộ ngữ pháp Bài 5 luôn đấy nhé!",
+      "sprite": "izumi-vn/izumi_library/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}は43番{ばん}から47番{ばん}まで、各{かく}3つの場面{ばめん}で一緒{いっしょ}に学{まな}びましょう。",
+      "vi": "Hôm nay ta cùng học từ mẫu 43 đến 47, mỗi mẫu qua 3 tình huống nhé!",
+      "sprite": "izumi-vn/izumi_library/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_library/O01_happy.png",
+    "board": {
+     "title": "Tình huống mở bài: Gỡ rối nộp hồ sơ",
+     "kaiwa": [
+      {
+       "who": "はな",
+       "text": "どこを直{なお}せばいいか見当{けんとう}もつかなくて、[[がんばりようがない]]んです！",
+       "vi": "Chẳng biết sửa từ đâu, không còn cách nào cố nổi!",
+       "atLine": 0
+      },
+      {
+       "who": "ふみ",
+       "text": "[[やる気{き}さえあれば]]大丈夫{だいじょうぶ}！次{つぎ}の会社{かいしゃ}、[[出{だ}すだけ出{だ}してみなよ]]。",
+       "vi": "Chỉ cần quyết tâm là ổn! Cứ nộp thử xem sao.",
+       "atLine": 1
+      },
+      {
+       "who": "いずみ先生",
+       "text": "今{いま}のやり取{と}りに、第{だい}5課{か}の文法{ぶんぽう}がぜんぶ入{はい}っていましたね！",
+       "vi": "Mấy câu vừa rồi chứa trọn bộ ngữ pháp Bài 5!",
+       "atLine": 2
+      },
+      {
+       "who": "いずみ先生",
+       "text": "43番{ばん}から47番{ばん}まで、各{かく}3つの場面{ばめん}で学{まな}びましょう。",
+       "vi": "Cùng học mẫu 43〜47 qua 3 tình huống nhé!",
+       "atLine": 3
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_aha",
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent_at": 13.581,
+    "accent_duration": 2.4
+   }
+  },
+  {
+   "id": 15,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:grammar",
+   "args": [
+    "Mẫu 43: Chỉ cần ~ (điều kiện tối thiểu)"
+   ],
+   "kwargs": {
+    "parts": [
+     {
+      "$tuple": [
+       "N + さえ",
+       "Danh từ",
+       "pink"
+      ]
+     },
+     {
+      "$tuple": [
+       "Vます + さえ",
+       "Động từ",
+       "sky"
+      ]
+     },
+     {
+      "$tuple": [
+       "…ば／すれば",
+       "Chỉ cần...",
+       "sun"
+      ]
+     }
+    ],
+    "join": "+",
+    "result": {
+     "$tuple": [
+      "十分{じゅうぶん}・安心{あんしん}",
+      "Đủ điều kiện"
+     ]
+    },
+    "note": "Nhấn mạnh điều kiện duy nhất cần có.",
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp"
+   },
+   "result": {
+    "template": "grammar",
+    "title": "Mẫu 43: Chỉ cần ~ (điều kiện tối thiểu)",
+    "parts": [
+     {
+      "text": "N + さえ",
+      "label": "Danh từ",
+      "tone": "pink"
+     },
+     {
+      "text": "Vます + さえ",
+      "label": "Động từ",
+      "tone": "sky"
+     },
+     {
+      "text": "…ば／すれば",
+      "label": "Chỉ cần...",
+      "tone": "sun"
+     }
+    ],
+    "join": "+",
+    "result": {
+     "text": "十分{じゅうぶん}・安心{あんしん}",
+     "label": "Đủ điều kiện"
+    },
+    "note": "Nhấn mạnh điều kiện duy nhất cần có.",
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_library",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_library/O01_pointing.png"
+  },
+  {
+   "id": 17,
+   "kind": "patch",
+   "target": {
+    "$ref": 15
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "grammar",
+      "title": "Mẫu 43: Chỉ cần ~ (điều kiện tối thiểu)",
+      "parts": [
+       {
+        "text": "N + さえ",
+        "label": "Danh từ",
+        "tone": "pink"
+       },
+       {
+        "text": "Vます + さえ",
+        "label": "Động từ",
+        "tone": "sky"
+       },
+       {
+        "text": "…ば／すれば",
+        "label": "Chỉ cần...",
+        "tone": "sun"
+       }
+      ],
+      "join": "+",
+      "result": {
+       "text": "十分{じゅうぶん}・安心{あんしん}",
+       "label": "Đủ điều kiện"
+      },
+      "note": "Nhấn mạnh điều kiện duy nhất cần có.",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    7
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 2
+    },
+    {
+     "$ref": 15
+    },
+    6,
+    7
+   ],
+   "kwargs": {
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_sparkle",
+    "accent_at": {
+     "$ref": 18
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "$ref": 15
+   }
+  },
+  {
+   "id": 20,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Tình huống 1: Tiêu chí tìm phòng trọ",
+    [
+     {
+      "$tuple": [
+       "ふみ",
+       "引{ひ}っ越{こ}し先{さき}の部屋{へや}、どんな条件{じょうけん}で探{さが}してるの？",
+       "Em tìm phòng chuyển tới theo tiêu chí nào thế?",
+       9
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "駅{えき}から少{すこ}し遠{とお}くても、[[ネット環境{かんきょう}さえよければ]]十分{じゅうぶん}です！",
+       "Xa ga chút cũng được, chỉ cần mạng ổn là đủ ạ!",
+       10
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "オンライン面接{めんせつ}が多{おお}いもんね。[[回線{かいせん}さえ安定{あんてい}していれば]]安心{あんしん}だ。",
+       "Phỏng vấn online nhiều mà. Mạng ổn định là yên tâm.",
+       11
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "近所{きんじょ}に[[コンビニさえあれば]]毎日{まいにち}乗{の}り切{き}れます！",
+       "Chỉ cần gần nhà có cửa hàng tiện lợi là sống khỏe!",
+       12
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "シンプルでいいね。さっそく不動産屋{ふどうさんや}に相談{そうだん}しよう。",
+       "Đơn giản thế tốt đấy. Hỏi văn phòng nhà đất ngay thôi.",
+       13
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Tình huống 1: Tiêu chí tìm phòng trọ",
+    "kaiwa": [
+     {
+      "who": "ふみ",
+      "text": "引{ひ}っ越{こ}し先{さき}の部屋{へや}、どんな条件{じょうけん}で探{さが}してるの？",
+      "vi": "Em tìm phòng chuyển tới theo tiêu chí nào thế?",
+      "at": 9
+     },
+     {
+      "who": "はな",
+      "text": "駅{えき}から少{すこ}し遠{とお}くても、[[ネット環境{かんきょう}さえよければ]]十分{じゅうぶん}です！",
+      "vi": "Xa ga chút cũng được, chỉ cần mạng ổn là đủ ạ!",
+      "at": 10
+     },
+     {
+      "who": "ふみ",
+      "text": "オンライン面接{めんせつ}が多{おお}いもんね。[[回線{かいせん}さえ安定{あんてい}していれば]]安心{あんしん}だ。",
+      "vi": "Phỏng vấn online nhiều mà. Mạng ổn định là yên tâm.",
+      "at": 11
+     },
+     {
+      "who": "はな",
+      "text": "近所{きんじょ}に[[コンビニさえあれば]]毎日{まいにち}乗{の}り切{き}れます！",
+      "vi": "Chỉ cần gần nhà có cửa hàng tiện lợi là sống khỏe!",
+      "at": 12
+     },
+     {
+      "who": "ふみ",
+      "text": "シンプルでいいね。さっそく不動産屋{ふどうさんや}に相談{そうだん}しよう。",
+      "vi": "Đơn giản thế tốt đấy. Hỏi văn phòng nhà đất ngay thôi.",
+      "at": 13
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 21,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    10
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    8,
+    14
+   ],
+   "kwargs": {
+    "bg": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+    "sprite": "smile.png",
+    "board": {
+     "$ref": 20
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       11,
+       {
+        "$tuple": [
+         "回線{かいせん}",
+         "Đường truyền mạng"
+        ]
+       }
+      ],
+      [
+       13,
+       {
+        "$tuple": [
+         "不動産屋{ふどうさんや}",
+         "Văn phòng nhà đất"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_exclaim",
+    "accent_at": {
+     "$ref": 21
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 8,
+    "until_cue": 14,
+    "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "場面{ばめん}1、新{あたら}しい部屋{へや}を探{さが}しているはなさんとふみ先輩{せんぱい}の会話{かいわ}です。",
+      "vi": "Tình huống 1: Hội thoại giữa Hana và anh Fumi khi đi tìm phòng trọ mới.",
+      "sprite": "izumi-vn/izumi_library/O01_smile.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "はな、引{ひ}っ越{こ}し先{さき}の部屋{へや}、どんな条件{じょうけん}で探{さが}してるの？",
+      "vi": "Hana, em đang tìm phòng chuyển tới theo tiêu chí nào thế?",
+      "sprite": "cast/fumi/fumi_casual/O01_thinking.png"
+     },
+     {
+      "who": "はな",
+      "text": "駅{えき}から少{すこ}し遠{とお}くても、ネット環境{かんきょう}さえよければ十分{じゅうぶん}です！",
+      "vi": "Xa ga một chút cũng được, chỉ cần mạng Internet ổn là đủ rồi ạ!",
+      "sprite": "cast/hana/hana_casual/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "オンライン面接{めんせつ}が多{おお}いもんね。回線{かいせん}さえ安定{あんてい}していれば安心{あんしん}だ。",
+      "vi": "Em phỏng vấn trực tuyến nhiều mà. Chỉ cần đường truyền ổn định là yên tâm.",
+      "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+      "danmaku": [
+       {
+        "word": "回線{かいせん}",
+        "meaning": "Đường truyền mạng",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "はな",
+      "text": "はい！あと、近所{きんじょ}にコンビニさえあれば毎日{まいにち}乗{の}り切{き}れます！",
+      "vi": "Vâng! Thêm nữa chỉ cần gần nhà có cửa hàng tiện lợi là em sống khỏe!",
+      "sprite": "cast/hana/hana_casual/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "はは、シンプルでいいね。さっそく不動産屋{ふどうさんや}に相談{そうだん}しよう。",
+      "vi": "Haha, đơn giản thế tốt đấy. Mình đi hỏi văn phòng nhà đất ngay thôi.",
+      "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+      "danmaku": [
+       {
+        "word": "不動産屋{ふどうさんや}",
+        "meaning": "Văn phòng nhà đất",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「名詞{めいし}＋さえ＋ば形{けい}」で、ほかの条件{じょうけん}は問{と}わない気持{きも}ちが出{で}ますよ。",
+      "vi": "Dùng 「Danh từ + さえ + thể ば」 sẽ bật lên sắc thái không màng điều kiện khác.",
+      "sprite": "izumi-vn/izumi_library/O01_smile.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_library/O01_smile.png",
+    "board": {
+     "title": "Tình huống 1: Tiêu chí tìm phòng trọ",
+     "kaiwa": [
+      {
+       "who": "ふみ",
+       "text": "引{ひ}っ越{こ}し先{さき}の部屋{へや}、どんな条件{じょうけん}で探{さが}してるの？",
+       "vi": "Em tìm phòng chuyển tới theo tiêu chí nào thế?",
+       "atLine": 1
+      },
+      {
+       "who": "はな",
+       "text": "駅{えき}から少{すこ}し遠{とお}くても、[[ネット環境{かんきょう}さえよければ]]十分{じゅうぶん}です！",
+       "vi": "Xa ga chút cũng được, chỉ cần mạng ổn là đủ ạ!",
+       "atLine": 2
+      },
+      {
+       "who": "ふみ",
+       "text": "オンライン面接{めんせつ}が多{おお}いもんね。[[回線{かいせん}さえ安定{あんてい}していれば]]安心{あんしん}だ。",
+       "vi": "Phỏng vấn online nhiều mà. Mạng ổn định là yên tâm.",
+       "atLine": 3
+      },
+      {
+       "who": "はな",
+       "text": "近所{きんじょ}に[[コンビニさえあれば]]毎日{まいにち}乗{の}り切{き}れます！",
+       "vi": "Chỉ cần gần nhà có cửa hàng tiện lợi là sống khỏe!",
+       "atLine": 4
+      },
+      {
+       "who": "ふみ",
+       "text": "シンプルでいいね。さっそく不動産屋{ふどうさんや}に相談{そうだん}しよう。",
+       "vi": "Đơn giản thế tốt đấy. Hỏi văn phòng nhà đất ngay thôi.",
+       "atLine": 5
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_exclaim",
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 13.096,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 23,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Tình huống 2: Luyện phỏng vấn thử",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "先輩{せんぱい}、私{わたし}、緊張{きんちょう}するとすぐ早口{はやくち}になっちゃうんです。",
+       "Anh ơi, cứ hễ hồi hộp là em lại nói nhanh quá.",
+       16
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "内容{ないよう}はいいんだから、ゆっくり[[話{はな}しさえすれば]]絶対{ぜったい}伝{つた}わるよ。",
+       "Nội dung tốt rồi, chỉ cần nói chậm là truyền đạt được.",
+       17
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "早口{はやくち}に[[なりさえしなければ]]大丈夫{だいじょうぶ}かな…。",
+       "Chỉ cần đừng nói nhanh quá là ổn phải không anh...",
+       18
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "一息{ひといき}おいて[[答{こた}えさえすれば]]、落{お}ち着{つ}いた印象{いんしょう}になるさ。",
+       "Chỉ cần dừng một nhịp rồi đáp là tạo ấn tượng điềm tĩnh.",
+       19
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "よし、深呼吸{しんこきゅう}して、もう一回{いっかい}練習{れんしゅう}してみます！",
+       "Rồi, em hít thở sâu rồi tập lại lần nữa đây!",
+       20
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Tình huống 2: Luyện phỏng vấn thử",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "先輩{せんぱい}、私{わたし}、緊張{きんちょう}するとすぐ早口{はやくち}になっちゃうんです。",
+      "vi": "Anh ơi, cứ hễ hồi hộp là em lại nói nhanh quá.",
+      "at": 16
+     },
+     {
+      "who": "ふみ",
+      "text": "内容{ないよう}はいいんだから、ゆっくり[[話{はな}しさえすれば]]絶対{ぜったい}伝{つた}わるよ。",
+      "vi": "Nội dung tốt rồi, chỉ cần nói chậm là truyền đạt được.",
+      "at": 17
+     },
+     {
+      "who": "はな",
+      "text": "早口{はやくち}に[[なりさえしなければ]]大丈夫{だいじょうぶ}かな…。",
+      "vi": "Chỉ cần đừng nói nhanh quá là ổn phải không anh...",
+      "at": 18
+     },
+     {
+      "who": "ふみ",
+      "text": "一息{ひといき}おいて[[答{こた}えさえすれば]]、落{お}ち着{つ}いた印象{いんしょう}になるさ。",
+      "vi": "Chỉ cần dừng một nhịp rồi đáp là tạo ấn tượng điềm tĩnh.",
+      "at": 19
+     },
+     {
+      "who": "はな",
+      "text": "よし、深呼吸{しんこきゅう}して、もう一回{いっかい}練習{れんしゅう}してみます！",
+      "vi": "Rồi, em hít thở sâu rồi tập lại lần nữa đây!",
+      "at": 20
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 24,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    16
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    15,
+    21
+   ],
+   "kwargs": {
+    "bg": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 23
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       15,
+       {
+        "$tuple": [
+         "模擬{もぎ}面接{めんせつ}",
+         "Phỏng vấn thử"
+        ]
+       }
+      ],
+      [
+       19,
+       {
+        "$tuple": [
+         "一息{ひといき}おく",
+         "Dừng một nhịp"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent": "badge_sweat",
+    "accent_at": {
+     "$ref": 24
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 15,
+    "until_cue": 21,
+    "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "場面{ばめん}2、模擬{もぎ}面接{めんせつ}の前{まえ}に練習{れんしゅう}する二人{ふたり}を見{み}てみましょう。",
+      "vi": "Tình huống 2: Xem hai bạn luyện tập trước buổi phỏng vấn thử nhé.",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png",
+      "danmaku": [
+       {
+        "word": "模擬{もぎ}面接{めんせつ}",
+        "meaning": "Phỏng vấn thử",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "はな",
+      "text": "先輩{せんぱい}、私{わたし}、緊張{きんちょう}するとすぐ早口{はやくち}になっちゃうんです。",
+      "vi": "Anh ơi, cứ hễ hồi hộp là em lại bị nói nhanh quá mất.",
+      "sprite": "cast/hana/hana_casual/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "内容{ないよう}はいいんだから、ゆっくり話{はな}しさえすれば絶対{ぜったい}伝{つた}わるよ。",
+      "vi": "Nội dung tốt rồi, chỉ cần em nói chậm lại là chắc chắn truyền đạt được.",
+      "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "本当{ほんとう}ですか？早口{はやくち}になりさえしなければ大丈夫{だいじょうぶ}かな…。",
+      "vi": "Thật không ạ? Chỉ cần đừng nói nhanh quá là ổn phải không anh...",
+      "sprite": "cast/hana/hana_casual/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "うん、一息{ひといき}おいて答{こた}えさえすれば、落{お}ち着{つ}いた印象{いんしょう}になるさ。",
+      "vi": "Ừ, chỉ cần dừng một nhịp rồi đáp là tạo được ấn tượng điềm tĩnh ngay.",
+      "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+      "danmaku": [
+       {
+        "word": "一息{ひといき}おく",
+        "meaning": "Dừng một nhịp",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "はな",
+      "text": "よし、深呼吸{しんこきゅう}して、もう一回{いっかい}練習{れんしゅう}してみます！",
+      "vi": "Rồi, em hít thở sâu rồi tập lại thêm một lần nữa đây!",
+      "sprite": "cast/hana/hana_casual/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "動詞{どうし}はます形{けい}に「さえすれば・さえしなければ」をつけます。",
+      "vi": "Với động từ, ta lấy thể bỏ 「ます」 rồi gắn 「さえすれば／さえしなければ」.",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_library/O01_pointing.png",
+    "board": {
+     "title": "Tình huống 2: Luyện phỏng vấn thử",
+     "kaiwa": [
+      {
+       "who": "はな",
+       "text": "先輩{せんぱい}、私{わたし}、緊張{きんちょう}するとすぐ早口{はやくち}になっちゃうんです。",
+       "vi": "Anh ơi, cứ hễ hồi hộp là em lại nói nhanh quá.",
+       "atLine": 1
+      },
+      {
+       "who": "ふみ",
+       "text": "内容{ないよう}はいいんだから、ゆっくり[[話{はな}しさえすれば]]絶対{ぜったい}伝{つた}わるよ。",
+       "vi": "Nội dung tốt rồi, chỉ cần nói chậm là truyền đạt được.",
+       "atLine": 2
+      },
+      {
+       "who": "はな",
+       "text": "早口{はやくち}に[[なりさえしなければ]]大丈夫{だいじょうぶ}かな…。",
+       "vi": "Chỉ cần đừng nói nhanh quá là ổn phải không anh...",
+       "atLine": 3
+      },
+      {
+       "who": "ふみ",
+       "text": "一息{ひといき}おいて[[答{こた}えさえすれば]]、落{お}ち着{つ}いた印象{いんしょう}になるさ。",
+       "vi": "Chỉ cần dừng một nhịp rồi đáp là tạo ấn tượng điềm tĩnh.",
+       "atLine": 4
+      },
+      {
+       "who": "はな",
+       "text": "よし、深呼吸{しんこきゅう}して、もう一回{いっかい}練習{れんしゅう}してみます！",
+       "vi": "Rồi, em hít thở sâu rồi tập lại lần nữa đây!",
+       "atLine": 5
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_sweat",
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent_at": 6.195,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 26,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalkboard",
+   "args": [
+    "Mẫu 43: Dạng 「でさえあれば」 & Lưu ý",
+    "家族{かぞく}が元気{げんき}[[でさえあれば]]十分{じゅうぶん}だ。"
+   ],
+   "kwargs": {
+    "meaning": "Chỉ cần gia đình khỏe mạnh là đủ rồi.",
+    "note": "Gom gọn 1 điều kiện tối thiểu, mạnh hơn 「～ば」 thường."
+   },
+   "result": {
+    "style": "chalkboard",
+    "title": "Mẫu 43: Dạng 「でさえあれば」 & Lưu ý",
+    "formula": "家族{かぞく}が元気{げんき}[[でさえあれば]]十分{じゅうぶん}だ。",
+    "meaning": "Chỉ cần gia đình khỏe mạnh là đủ rồi.",
+    "note": "Gom gọn 1 điều kiện tối thiểu, mạnh hơn 「～ば」 thường."
+   }
+  },
+  {
+   "id": 27,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    26
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 28,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    22,
+    28
+   ],
+   "kwargs": {
+    "bg": "scenes/background/bg_residential_street_sunset.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 26
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       24,
+       {
+        "$tuple": [
+         "贅沢{ぜいたく}",
+         "Xa xỉ, sang giàu"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_question",
+    "accent_at": {
+     "$ref": 27
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "template": "vn",
+    "cue": 22,
+    "until_cue": 28,
+    "background": "scenes/background/bg_residential_street_sunset.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "場面{ばめん}3、一人暮{ひとりぐ}らしを始{はじ}めた学生{がくせい}の気持{きも}ちを聞{き}いてみましょう。",
+      "vi": "Tình huống 3: Nghe tâm sự của một sinh viên mới bắt đầu sống tự lập nhé.",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "離{はな}れて暮{く}らすと、実家{じっか}の家族{かぞく}のことがふと気{き}になることがある。",
+      "vi": "Sống xa nhà rồi, thi thoảng tôi lại chạnh lòng lo cho gia đình ở quê.",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "贅沢{ぜいたく}は望{のぞ}まない。家族{かぞく}が元気{げんき}でさえあれば、それで十分{じゅうぶん}だ。",
+      "vi": "Tôi chẳng mong sang giàu. Chỉ cần gia đình khỏe mạnh là đủ lắm rồi.",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png",
+      "danmaku": [
+       {
+        "word": "贅沢{ぜいたく}",
+        "meaning": "Xa xỉ, sang giàu",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "いずみ先生",
+      "text": "自分{じぶん}も健康{けんこう}でさえあれば、どんな壁{かべ}も越{こ}えていけると信{しん}じている。",
+      "vi": "Bản thân chỉ cần có sức khỏe, tôi tin khó khăn nào rồi cũng vượt qua được.",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "先生{せんせい}、ふつうの「～ば」と「～さえ～ば」はどう違{ちが}うんですか？",
+      "vi": "Cô ơi, 「～ば」 bình thường với 「～さえ～ば」 khác nhau ở đâu ạ?",
+      "sprite": "cast/hana/hana_casual/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「～さえ～ば」は「これ1つだけでOK」と条件{じょうけん}をしぼる力{ちから}が強{つよ}いんです。",
+      "vi": "「～さえ～ば」 nhấn mạnh gom gọn lại \"chỉ cần đúng 1 điều này là đủ\".",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "な形容詞{けいようし}と名詞{めいし}は「でさえあれば」になる点{てん}も覚{おぼ}えて、次{つぎ}へ進{すす}みましょう！",
+      "vi": "Nhớ dạng 「でさえあれば」 cho tính từ 「な」 và danh từ, rồi sang mẫu tiếp nhé!",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_library/O01_pointing.png",
+    "board": {
+     "style": "chalkboard",
+     "title": "Mẫu 43: Dạng 「でさえあれば」 & Lưu ý",
+     "formula": "家族{かぞく}が元気{げんき}[[でさえあれば]]十分{じゅうぶん}だ。",
+     "meaning": "Chỉ cần gia đình khỏe mạnh là đủ rồi.",
+     "note": "Gom gọn 1 điều kiện tối thiểu, mạnh hơn 「～ば」 thường."
+    },
+    "accent": "badge_question",
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 25.454,
+    "accent_duration": 2.4
+   }
+  },
+  {
+   "id": 29,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalkboard",
+   "args": [
+    "Mẫu 44: Không có cách nào 「～ようがない」",
+    "Vます ＋ [[ようがない]]"
+   ],
+   "kwargs": {
+    "meaning": "Không có cách nào để ~ (vì lý do khách quan)",
+    "note": "Gắn sau động từ bỏ 「ます」, diễn tả tình trạng bó tay."
+   },
+   "result": {
+    "style": "chalkboard",
+    "title": "Mẫu 44: Không có cách nào 「～ようがない」",
+    "formula": "Vます ＋ [[ようがない]]",
+    "meaning": "Không có cách nào để ~ (vì lý do khách quan)",
+    "note": "Gắn sau động từ bỏ 「ます」, diễn tả tình trạng bó tay."
+   }
+  },
+  {
+   "id": 30,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    29
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 31,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    29,
+    31
+   ],
+   "kwargs": {
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "thinking.png",
+    "board": {
+     "$ref": 29
+    },
+    "overlay": {
+     "kind": "white_flash"
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent": "badge_thinking",
+    "accent_at": {
+     "$ref": 30
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 29,
+    "until_cue": 31,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "さて、やる気{き}はあっても「手段{しゅだん}がなくてどうしても無理{むり}」なとき、どう言{い}いますか？",
+      "vi": "Nào, có quyết tâm đấy nhưng \"không còn cách nào làm nổi\" thì nói sao nhỉ?",
+      "sprite": "izumi-vn/izumi_library/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "44番{ばん}は「方法{ほうほう}がない」と表{あらわ}す「～ようがない」です。",
+      "vi": "Mẫu 44 là 「～ようがない」, diễn đạt ý \"không có cách nào để ~\".",
+      "sprite": "izumi-vn/izumi_library/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "動詞{どうし}のます形{けい}につけて、理由{りゆう}があってできない状態{じょうたい}を伝{つた}えます。",
+      "vi": "Gắn sau động từ bỏ 「ます」, diễn tả tình trạng không làm được vì lý do cụ thể.",
+      "sprite": "izumi-vn/izumi_library/O01_thinking.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_library/O01_thinking.png",
+    "board": {
+     "style": "chalkboard",
+     "title": "Mẫu 44: Không có cách nào 「～ようがない」",
+     "formula": "Vます ＋ [[ようがない]]",
+     "meaning": "Không có cách nào để ~ (vì lý do khách quan)",
+     "note": "Gắn sau động từ bỏ 「ます」, diễn tả tình trạng bó tay."
+    },
+    "accent": "badge_thinking",
+    "overlay": {
+     "kind": "white_flash"
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent_at": 0.0,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 32,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Tình huống 1: Mất file thuyết trình",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "大変{たいへん}です！昨日{きのう}作{つく}ったスライドが開{ひら}かなくなりました！",
+       "Nguy rồi! File slide hôm qua không mở ra được nữa!",
+       33
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "バックアップは取{と}ってあるの？クラウドには残{のこ}ってない？",
+       "Em có sao lưu không? Trên đám mây cũng không còn sao?",
+       34
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "保存{ほぞん}し忘{わす}れちゃって…元{もと}のデータがないから[[復元{ふくげん}しようがない]]んです！",
+       "Quên lưu mất rồi... không có file gốc sao khôi phục nổi!",
+       35
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "それはつらいね。時間{じかん}があるうちに要点{ようてん}だけ作{つく}り直{なお}そう。",
+       "Căng thật đấy. Còn thời gian mình làm lại ý chính đi.",
+       36
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "ありがとうございます！先輩{せんぱい}がいてくれて助{たす}かりました！",
+       "Cảm ơn anh nhiều! May mà có anh ở đây giúp em!",
+       37
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Tình huống 1: Mất file thuyết trình",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "大変{たいへん}です！昨日{きのう}作{つく}ったスライドが開{ひら}かなくなりました！",
+      "vi": "Nguy rồi! File slide hôm qua không mở ra được nữa!",
+      "at": 33
+     },
+     {
+      "who": "ふみ",
+      "text": "バックアップは取{と}ってあるの？クラウドには残{のこ}ってない？",
+      "vi": "Em có sao lưu không? Trên đám mây cũng không còn sao?",
+      "at": 34
+     },
+     {
+      "who": "はな",
+      "text": "保存{ほぞん}し忘{わす}れちゃって…元{もと}のデータがないから[[復元{ふくげん}しようがない]]んです！",
+      "vi": "Quên lưu mất rồi... không có file gốc sao khôi phục nổi!",
+      "at": 35
+     },
+     {
+      "who": "ふみ",
+      "text": "それはつらいね。時間{じかん}があるうちに要点{ようてん}だけ作{つく}り直{なお}そう。",
+      "vi": "Căng thật đấy. Còn thời gian mình làm lại ý chính đi.",
+      "at": 36
+     },
+     {
+      "who": "はな",
+      "text": "ありがとうございます！先輩{せんぱい}がいてくれて助{たす}かりました！",
+      "vi": "Cảm ơn anh nhiều! May mà có anh ở đây giúp em!",
+      "at": 37
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 33,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    33
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 34,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    32,
+    38
+   ],
+   "kwargs": {
+    "bg": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "sprite": "surprised.png",
+    "board": {
+     "$ref": 32
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       35,
+       {
+        "$tuple": [
+         "復元{ふくげん}",
+         "Khôi phục dữ liệu"
+        ]
+       }
+      ],
+      [
+       36,
+       {
+        "$tuple": [
+         "要点{ようてん}",
+         "Ý chính, điểm cốt lõi"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_sweat",
+    "accent_at": {
+     "$ref": 33
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 32,
+    "until_cue": 38,
+    "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "場面{ばめん}1、発表{はっぴょう}資料{しりょう}が消{き}えてしまったトラブルの会話{かいわ}です。",
+      "vi": "Tình huống 1: Hội thoại gặp sự cố khi file tài liệu thuyết trình bị mất.",
+      "sprite": "izumi-vn/izumi_library/O01_surprised.png"
+     },
+     {
+      "who": "はな",
+      "text": "大変{たいへん}です！昨日{きのう}作{つく}ったスライドのデータが開{ひら}かなくなりました！",
+      "vi": "Nguy rồi anh ơi! File slide em làm hôm qua không mở ra được nữa!",
+      "sprite": "cast/hana/hana_casual/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "えっ、バックアップは取{と}ってあるの？クラウドには残{のこ}ってない？",
+      "vi": "Hả, em có sao lưu lại không? Trên đám mây cũng không còn sao?",
+      "sprite": "cast/fumi/fumi_casual/O01_surprised.png"
+     },
+     {
+      "who": "はな",
+      "text": "保存{ほぞん}し忘{わす}れちゃって…元{もと}のデータがないから復元{ふくげん}しようがないんです！",
+      "vi": "Em quên lưu mất rồi... không có file gốc nên chẳng cách nào khôi phục nổi!",
+      "sprite": "cast/hana/hana_casual/O01_thinking.png",
+      "danmaku": [
+       {
+        "word": "復元{ふくげん}",
+        "meaning": "Khôi phục dữ liệu",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "ふみ",
+      "text": "うわ、それはつらいね。でも時間{じかん}があるうちに要点{ようてん}だけ作{つく}り直{なお}そう。",
+      "vi": "Ôi, căng thật đấy. Nhưng tranh thủ còn thời gian mình làm lại ý chính đi.",
+      "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+      "danmaku": [
+       {
+        "word": "要点{ようてん}",
+        "meaning": "Ý chính, điểm cốt lõi",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "はな",
+      "text": "ありがとうございます！先輩{せんぱい}がいてくれて助{たす}かりました！",
+      "vi": "Em cảm ơn anh nhiều! May mà có anh ở đây giúp em!",
+      "sprite": "cast/hana/hana_casual/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "このように「材料{ざいりょう}や手段{しゅだん}がないから無理{むり}」という場面{ばめん}にぴったりです。",
+      "vi": "Mẫu này rất hợp với cảnh \"thiếu phương tiện, dữ liệu nên đành bó tay\".",
+      "sprite": "izumi-vn/izumi_library/O01_surprised.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_library/O01_surprised.png",
+    "board": {
+     "title": "Tình huống 1: Mất file thuyết trình",
+     "kaiwa": [
+      {
+       "who": "はな",
+       "text": "大変{たいへん}です！昨日{きのう}作{つく}ったスライドが開{ひら}かなくなりました！",
+       "vi": "Nguy rồi! File slide hôm qua không mở ra được nữa!",
+       "atLine": 1
+      },
+      {
+       "who": "ふみ",
+       "text": "バックアップは取{と}ってあるの？クラウドには残{のこ}ってない？",
+       "vi": "Em có sao lưu không? Trên đám mây cũng không còn sao?",
+       "atLine": 2
+      },
+      {
+       "who": "はな",
+       "text": "保存{ほぞん}し忘{わす}れちゃって…元{もと}のデータがないから[[復元{ふくげん}しようがない]]んです！",
+       "vi": "Quên lưu mất rồi... không có file gốc sao khôi phục nổi!",
+       "atLine": 3
+      },
+      {
+       "who": "ふみ",
+       "text": "それはつらいね。時間{じかん}があるうちに要点{ようてん}だけ作{つく}り直{なお}そう。",
+       "vi": "Căng thật đấy. Còn thời gian mình làm lại ý chính đi.",
+       "atLine": 4
+      },
+      {
+       "who": "はな",
+       "text": "ありがとうございます！先輩{せんぱい}がいてくれて助{たす}かりました！",
+       "vi": "Cảm ơn anh nhiều! May mà có anh ở đây giúp em!",
+       "atLine": 5
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_sweat",
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 6.132,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 35,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Tình huống 2: Nhòe địa chỉ quán hẹn",
+    [
+     {
+      "$tuple": [
+       "ふみ",
+       "雨{あめ}でメモがにじんじゃって、店{みせ}の番地{ばんち}が読{よ}めないんだよ。",
+       "Nước mưa làm nhòe giấy, anh không đọc được số nhà quán.",
+       40
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "店{みせ}の名前{なまえ}も忘{わす}れちゃったんですか？それじゃ[[調{しら}べようがない]]ですよ！",
+       "Anh quên cả tên quán à? Thế thì chẳng có cách nào tra nổi!",
+       41
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "ごめん！角{かど}に赤{あか}い看板{かんばん}がある喫茶店{きっさてん}だった気{き}がする。",
+       "Xin lỗi! Hình như quán cà phê có biển đỏ ngay góc phố.",
+       42
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "記憶{きおく}だけじゃ[[探{さが}しようがない]]から、友達{ともだち}に電話{でんわ}して！",
+       "Chỉ dựa trí nhớ sao tìm nổi, anh gọi hỏi bạn ngay đi!",
+       43
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "はいはい、今{いま}すぐ連絡{れんらく}するから怒{おこ}らないで〜。",
+       "Rồi rồi, anh gọi liền đây, đừng giận mà~",
+       44
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Tình huống 2: Nhòe địa chỉ quán hẹn",
+    "kaiwa": [
+     {
+      "who": "ふみ",
+      "text": "雨{あめ}でメモがにじんじゃって、店{みせ}の番地{ばんち}が読{よ}めないんだよ。",
+      "vi": "Nước mưa làm nhòe giấy, anh không đọc được số nhà quán.",
+      "at": 40
+     },
+     {
+      "who": "はな",
+      "text": "店{みせ}の名前{なまえ}も忘{わす}れちゃったんですか？それじゃ[[調{しら}べようがない]]ですよ！",
+      "vi": "Anh quên cả tên quán à? Thế thì chẳng có cách nào tra nổi!",
+      "at": 41
+     },
+     {
+      "who": "ふみ",
+      "text": "ごめん！角{かど}に赤{あか}い看板{かんばん}がある喫茶店{きっさてん}だった気{き}がする。",
+      "vi": "Xin lỗi! Hình như quán cà phê có biển đỏ ngay góc phố.",
+      "at": 42
+     },
+     {
+      "who": "はな",
+      "text": "記憶{きおく}だけじゃ[[探{さが}しようがない]]から、友達{ともだち}に電話{でんわ}して！",
+      "vi": "Chỉ dựa trí nhớ sao tìm nổi, anh gọi hỏi bạn ngay đi!",
+      "at": 43
+     },
+     {
+      "who": "ふみ",
+      "text": "はいはい、今{いま}すぐ連絡{れんらく}するから怒{おこ}らないで〜。",
+      "vi": "Rồi rồi, anh gọi liền đây, đừng giận mà~",
+      "at": 44
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 36,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    41
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 37,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    39,
+    45
+   ],
+   "kwargs": {
+    "bg": "scenes/background/rainy_japanese_street_illustration_45b6d544.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 35
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       40,
+       {
+        "$tuple": [
+         "番地{ばんち}",
+         "Số nhà, địa chỉ"
+        ]
+       }
+      ],
+      [
+       43,
+       {
+        "$tuple": [
+         "記憶{きおく}",
+         "Trí nhớ"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_exclaim",
+    "accent_at": {
+     "$ref": 36
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 39,
+    "until_cue": 45,
+    "background": "scenes/background/rainy_japanese_street_illustration_45b6d544.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "場面{ばめん}2、待{ま}ち合{あ}わせの場所{ばしょ}がわからない二人{ふたり}の会話{かいわ}です。",
+      "vi": "Tình huống 2: Hội thoại khi hai bạn không tìm thấy địa điểm hẹn.",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "はな、雨{あめ}でメモがにじんじゃって、店{みせ}の番地{ばんち}が読{よ}めないんだよ。",
+      "vi": "Hana, nước mưa làm nhòe giấy ghi chú, anh không đọc được số nhà quán rồi.",
+      "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+      "danmaku": [
+       {
+        "word": "番地{ばんち}",
+        "meaning": "Số nhà, địa chỉ",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "はな",
+      "text": "店{みせ}の名前{なまえ}も忘{わす}れちゃったんですか？それじゃ調{しら}べようがないですよ！",
+      "vi": "Anh quên luôn cả tên quán rồi ạ? Thế thì chẳng có cách nào tra ra nổi!",
+      "sprite": "cast/hana/hana_casual/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "ごめん！たしか角{かど}に赤{あか}い看板{かんばん}がある喫茶店{きっさてん}だった気{き}がする。",
+      "vi": "Xin lỗi! Hình như là quán cà phê có biển hiệu đỏ ngay góc phố.",
+      "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+     },
+     {
+      "who": "はな",
+      "text": "もう、記憶{きおく}だけじゃ探{さが}しようがないから、先輩{せんぱい}、友達{ともだち}に電話{でんわ}して！",
+      "vi": "Trời ạ, chỉ dựa trí nhớ sao tìm nổi, anh gọi hỏi bạn ngay đi!",
+      "sprite": "cast/hana/hana_casual/O01_happy.png",
+      "danmaku": [
+       {
+        "word": "記憶{きおく}",
+        "meaning": "Trí nhớ",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "ふみ",
+      "text": "はいはい、今{いま}すぐ連絡{れんらく}するから怒{おこ}らないで〜。",
+      "vi": "Rồi rồi, anh gọi liền đây, đừng giận mà~",
+      "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「探{さが}しようがない」「調{しら}べようがない」は日常{にちじょう}でもよく使{つか}う定番{ていばん}です。",
+      "vi": "「探し／調べようがない」 là những cụm rất hay gặp trong đời sống hằng ngày.",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_library/O01_pointing.png",
+    "board": {
+     "title": "Tình huống 2: Nhòe địa chỉ quán hẹn",
+     "kaiwa": [
+      {
+       "who": "ふみ",
+       "text": "雨{あめ}でメモがにじんじゃって、店{みせ}の番地{ばんち}が読{よ}めないんだよ。",
+       "vi": "Nước mưa làm nhòe giấy, anh không đọc được số nhà quán.",
+       "atLine": 1
+      },
+      {
+       "who": "はな",
+       "text": "店{みせ}の名前{なまえ}も忘{わす}れちゃったんですか？それじゃ[[調{しら}べようがない]]ですよ！",
+       "vi": "Anh quên cả tên quán à? Thế thì chẳng có cách nào tra nổi!",
+       "atLine": 2
+      },
+      {
+       "who": "ふみ",
+       "text": "ごめん！角{かど}に赤{あか}い看板{かんばん}がある喫茶店{きっさてん}だった気{き}がする。",
+       "vi": "Xin lỗi! Hình như quán cà phê có biển đỏ ngay góc phố.",
+       "atLine": 3
+      },
+      {
+       "who": "はな",
+       "text": "記憶{きおく}だけじゃ[[探{さが}しようがない]]から、友達{ともだち}に電話{でんわ}して！",
+       "vi": "Chỉ dựa trí nhớ sao tìm nổi, anh gọi hỏi bạn ngay đi!",
+       "atLine": 4
+      },
+      {
+       "who": "ふみ",
+       "text": "はいはい、今{いま}すぐ連絡{れんらく}するから怒{おこ}らないで〜。",
+       "vi": "Rồi rồi, anh gọi liền đây, đừng giận mà~",
+       "atLine": 5
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_exclaim",
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 12.018,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 38,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:compare",
+   "args": [
+    "Phân biệt 「ようがない」 vs 「きれない」",
+    "「～ようがない」",
+    [
+     "Thiếu phương tiện, cách làm",
+     "Bó tay không thực hiện được",
+     "VD: 調{しら}べようがない"
+    ],
+    "「～きれない」",
+    [
+     "Số lượng quá nhiều, quá sức",
+     "Không thể làm hết nổi",
+     "VD: 調{しら}べきれない"
+    ]
+   ],
+   "kwargs": {
+    "left_tone": "sky",
+    "right_tone": "sun"
+   },
+   "result": {
+    "template": "compare",
+    "title": "Phân biệt 「ようがない」 vs 「きれない」",
+    "left": {
+     "title": "「～ようがない」",
+     "items": [
+      "Thiếu phương tiện, cách làm",
+      "Bó tay không thực hiện được",
+      "VD: 調{しら}べようがない"
+     ],
+     "tone": "sky"
+    },
+    "right": {
+     "title": "「～きれない」",
+     "items": [
+      "Số lượng quá nhiều, quá sức",
+      "Không thể làm hết nổi",
+      "VD: 調{しら}べきれない"
+     ],
+     "tone": "sun"
+    }
+   }
+  },
+  {
+   "id": 39,
+   "kind": "patch",
+   "target": {
+    "$ref": 38
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "compare",
+      "title": "Phân biệt 「ようがない」 vs 「きれない」",
+      "left": {
+       "title": "「～ようがない」",
+       "items": [
+        "Thiếu phương tiện, cách làm",
+        "Bó tay không thực hiện được",
+        "VD: 調{しら}べようがない"
+       ],
+       "tone": "sky"
+      },
+      "right": {
+       "title": "「～きれない」",
+       "items": [
+        "Số lượng quá nhiều, quá sức",
+        "Không thể làm hết nổi",
+        "VD: 調{しら}べきれない"
+       ],
+       "tone": "sun"
+      },
+      "background": "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp"
+     }
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_library",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_library/O01_pointing.png"
+  },
+  {
+   "id": 41,
+   "kind": "patch",
+   "target": {
+    "$ref": 38
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "compare",
+      "title": "Phân biệt 「ようがない」 vs 「きれない」",
+      "left": {
+       "title": "「～ようがない」",
+       "items": [
+        "Thiếu phương tiện, cách làm",
+        "Bó tay không thực hiện được",
+        "VD: 調{しら}べようがない"
+       ],
+       "tone": "sky"
+      },
+      "right": {
+       "title": "「～きれない」",
+       "items": [
+        "Số lượng quá nhiều, quá sức",
+        "Không thể làm hết nổi",
+        "VD: 調{しら}べきれない"
+       ],
+       "tone": "sun"
+      },
+      "background": "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    50
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 43,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 2
+    },
+    {
+     "$ref": 38
+    },
+    46,
+    51
+   ],
+   "kwargs": {
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent": "swap_arrows",
+    "accent_at": {
+     "$ref": 42
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "$ref": 38
+   }
+  },
+  {
+   "id": 44,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:grammar",
+   "args": [
+    "Mẫu 45: Sau hồi vất vả, rốt cuộc lại ~"
+   ],
+   "kwargs": {
+    "parts": [
+     {
+      "$tuple": [
+       "Vた形{けい}",
+       "Quá trình dài",
+       "pink"
+      ]
+     },
+     {
+      "$tuple": [
+       "あげく（に）",
+       "Rốt cuộc lại...",
+       "sun"
+      ]
+     }
+    ],
+    "join": "+",
+    "result": {
+     "$tuple": [
+      "残念{ざんねん}な結果{けっか}",
+      "Kết quả xấu"
+     ]
+    },
+    "note": "Thường nối tới kết quả không như mong đợi.",
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp"
+   },
+   "result": {
+    "template": "grammar",
+    "title": "Mẫu 45: Sau hồi vất vả, rốt cuộc lại ~",
+    "parts": [
+     {
+      "text": "Vた形{けい}",
+      "label": "Quá trình dài",
+      "tone": "pink"
+     },
+     {
+      "text": "あげく（に）",
+      "label": "Rốt cuộc lại...",
+      "tone": "sun"
+     }
+    ],
+    "join": "+",
+    "result": {
+     "text": "残念{ざんねん}な結果{けっか}",
+     "label": "Kết quả xấu"
+    },
+    "note": "Thường nối tới kết quả không như mong đợi.",
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp"
+   }
+  },
+  {
+   "id": 45,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_library",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_library/O01_pointing.png"
+  },
+  {
+   "id": 46,
+   "kind": "patch",
+   "target": {
+    "$ref": 44
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "grammar",
+      "title": "Mẫu 45: Sau hồi vất vả, rốt cuộc lại ~",
+      "parts": [
+       {
+        "text": "Vた形{けい}",
+        "label": "Quá trình dài",
+        "tone": "pink"
+       },
+       {
+        "text": "あげく（に）",
+        "label": "Rốt cuộc lại...",
+        "tone": "sun"
+       }
+      ],
+      "join": "+",
+      "result": {
+       "text": "残念{ざんねん}な結果{けっか}",
+       "label": "Kết quả xấu"
+      },
+      "note": "Thường nối tới kết quả không như mong đợi.",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 47,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    52
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 48,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 2
+    },
+    {
+     "$ref": 44
+    },
+    52,
+    54
+   ],
+   "kwargs": {
+    "overlay": {
+     "kind": "god_ray",
+     "opacity": 0.28
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_question",
+    "accent_at": {
+     "$ref": 47
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "$ref": 44
+   }
+  },
+  {
+   "id": 49,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Tình huống 1: Thức trắng rồi ngủ quên",
+    [
+     {
+      "$tuple": [
+       "ふみ",
+       "さっきの発表{はっぴょう}ギリギリだったね！何{なに}かあったの？",
+       "Hồi nãy em tới sát giờ thuyết trình luôn! Có chuyện gì à?",
+       56
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "徹夜{てつや}でスライドを[[凝{こ}りすぎたあげく]]、朝{あさ}寝坊{ねぼう}しちゃったんです…。",
+       "Thức trắng chăm slide kỹ quá, rốt cuộc sáng ngủ quên mất...",
+       57
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "それで走{はし}って来{き}たのか！本番{ほんばん}で頭{あたま}が回{まわ}った？",
+       "Thảo nào chạy hộc tốc tới! Lúc lên nói còn tỉnh không?",
+       58
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "眠{ねむ}すぎて、肝心{かんじん}の結論{けつろん}を飛{と}ばしかけましたよ。",
+       "Buồn ngủ quá suýt quên luôn phần kết luận đấy ạ.",
+       59
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "準備{じゅんび}も大切{たいせつ}だけど、前日{ぜんじつ}はしっかり寝{ね}るのが一番{いちばん}だね。",
+       "Chuẩn bị cũng quan trọng, nhưng ngủ đủ giấc là nhất.",
+       60
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Tình huống 1: Thức trắng rồi ngủ quên",
+    "kaiwa": [
+     {
+      "who": "ふみ",
+      "text": "さっきの発表{はっぴょう}ギリギリだったね！何{なに}かあったの？",
+      "vi": "Hồi nãy em tới sát giờ thuyết trình luôn! Có chuyện gì à?",
+      "at": 56
+     },
+     {
+      "who": "はな",
+      "text": "徹夜{てつや}でスライドを[[凝{こ}りすぎたあげく]]、朝{あさ}寝坊{ねぼう}しちゃったんです…。",
+      "vi": "Thức trắng chăm slide kỹ quá, rốt cuộc sáng ngủ quên mất...",
+      "at": 57
+     },
+     {
+      "who": "ふみ",
+      "text": "それで走{はし}って来{き}たのか！本番{ほんばん}で頭{あたま}が回{まわ}った？",
+      "vi": "Thảo nào chạy hộc tốc tới! Lúc lên nói còn tỉnh không?",
+      "at": 58
+     },
+     {
+      "who": "はな",
+      "text": "眠{ねむ}すぎて、肝心{かんじん}の結論{けつろん}を飛{と}ばしかけましたよ。",
+      "vi": "Buồn ngủ quá suýt quên luôn phần kết luận đấy ạ.",
+      "at": 59
+     },
+     {
+      "who": "ふみ",
+      "text": "準備{じゅんび}も大切{たいせつ}だけど、前日{ぜんじつ}はしっかり寝{ね}るのが一番{いちばん}だね。",
+      "vi": "Chuẩn bị cũng quan trọng, nhưng ngủ đủ giấc là nhất.",
+      "at": 60
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 50,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    57
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 51,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    55,
+    61
+   ],
+   "kwargs": {
+    "bg": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "sprite": "surprised.png",
+    "board": {
+     "$ref": 49
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       57,
+       {
+        "$tuple": [
+         "徹夜{てつや}",
+         "Thức trắng đêm"
+        ]
+       }
+      ],
+      [
+       59,
+       {
+        "$tuple": [
+         "肝心{かんじん}",
+         "Quan trọng nhất"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_sigh",
+    "accent_at": {
+     "$ref": 50
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 55,
+    "until_cue": 61,
+    "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "場面{ばめん}1、発表{はっぴょう}前夜{ぜんや}に無理{むり}をしすぎたはなさんの会話{かいわ}です。",
+      "vi": "Tình huống 1: Hội thoại khi Hana cố quá sức vào đêm trước buổi thuyết trình.",
+      "sprite": "izumi-vn/izumi_library/O01_surprised.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "はな、さっきの発表{はっぴょう}ギリギリだったね！何{なに}かあったの？",
+      "vi": "Hana, hồi nãy em tới sát giờ thuyết trình luôn đấy! Có chuyện gì à?",
+      "sprite": "cast/fumi/fumi_casual/O01_thinking.png"
+     },
+     {
+      "who": "はな",
+      "text": "徹夜{てつや}でスライドを凝{こ}りすぎたあげく、朝{あさ}寝坊{ねぼう}しちゃったんです…。",
+      "vi": "Thức trắng chăm chút slide kỹ quá, rốt cuộc sáng nay em ngủ quên mất...",
+      "sprite": "cast/hana/hana_casual/O01_thinking.png",
+      "danmaku": [
+       {
+        "word": "徹夜{てつや}",
+        "meaning": "Thức trắng đêm",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "ふみ",
+      "text": "それで走{はし}って来{き}たのか！本番{ほんばん}で頭{あたま}が回{まわ}った？",
+      "vi": "Thảo nào em chạy hộc tốc tới! Lúc lên nói đầu óc còn tỉnh không thế?",
+      "sprite": "cast/fumi/fumi_casual/O01_thinking.png"
+     },
+     {
+      "who": "はな",
+      "text": "眠{ねむ}すぎて、肝心{かんじん}の結論{けつろん}を飛{と}ばしかけましたよ。もう徹夜{てつや}はやめます。",
+      "vi": "Buồn ngủ quá làm em suýt quên luôn phần kết luận. Em chừa thức đêm rồi!",
+      "sprite": "cast/hana/hana_casual/O01_neutral.png",
+      "danmaku": [
+       {
+        "word": "肝心{かんじん}",
+        "meaning": "Quan trọng nhất",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "ふみ",
+      "text": "準備{じゅんび}も大切{たいせつ}だけど、前日{ぜんじつ}はしっかり寝{ね}るのが一番{いちばん}だね。",
+      "vi": "Chuẩn bị cũng quan trọng, nhưng hôm trước cứ ngủ đủ giấc là tốt nhất.",
+      "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「徹夜{てつや}したあげく寝坊{ねぼう}した」のように、苦労{くろう}と残念{ざんねん}な結果{けっか}をつなぎます。",
+      "vi": "Giống \"thức trắng xong lại ngủ quên\", nối quá trình vất vả với kết quả đáng tiếc.",
+      "sprite": "izumi-vn/izumi_library/O01_surprised.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_library/O01_surprised.png",
+    "board": {
+     "title": "Tình huống 1: Thức trắng rồi ngủ quên",
+     "kaiwa": [
+      {
+       "who": "ふみ",
+       "text": "さっきの発表{はっぴょう}ギリギリだったね！何{なに}かあったの？",
+       "vi": "Hồi nãy em tới sát giờ thuyết trình luôn! Có chuyện gì à?",
+       "atLine": 1
+      },
+      {
+       "who": "はな",
+       "text": "徹夜{てつや}でスライドを[[凝{こ}りすぎたあげく]]、朝{あさ}寝坊{ねぼう}しちゃったんです…。",
+       "vi": "Thức trắng chăm slide kỹ quá, rốt cuộc sáng ngủ quên mất...",
+       "atLine": 2
+      },
+      {
+       "who": "ふみ",
+       "text": "それで走{はし}って来{き}たのか！本番{ほんばん}で頭{あたま}が回{まわ}った？",
+       "vi": "Thảo nào chạy hộc tốc tới! Lúc lên nói còn tỉnh không?",
+       "atLine": 3
+      },
+      {
+       "who": "はな",
+       "text": "眠{ねむ}すぎて、肝心{かんじん}の結論{けつろん}を飛{と}ばしかけましたよ。",
+       "vi": "Buồn ngủ quá suýt quên luôn phần kết luận đấy ạ.",
+       "atLine": 4
+      },
+      {
+       "who": "ふみ",
+       "text": "準備{じゅんび}も大切{たいせつ}だけど、前日{ぜんじつ}はしっかり寝{ね}るのが一番{いちばん}だね。",
+       "vi": "Chuẩn bị cũng quan trọng, nhưng ngủ đủ giấc là nhất.",
+       "atLine": 5
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_sigh",
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 12.008,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 52,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Tình huống 2: Phân vân mãi hết quán ăn",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "せっかくの休{やす}みなのに、結局{けっきょく}コンビニのおにぎりですね。",
+       "Mất công ngày nghỉ mà rốt cuộc lại ăn cơm nắm tiện lợi.",
+       63
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "1時間{いちじかん}もどこで食{た}べるか[[迷{まよ}ったあげく]]、どこも満席{まんせき}だったからね。",
+       "Phân vân tận 1 tiếng ăn ở đâu, cuối cùng quán nào cũng kín.",
+       64
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "ラーメンかパスタか、もっと早{はや}く決{き}めればよかったです！",
+       "Biết thế hồi nãy chốt nhanh mì ramen hay mì Ý cho xong!",
+       65
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "公園{こうえん}のベンチで食{た}べるおにぎりも悪{わる}くないよ。",
+       "Ngồi ghế công viên ăn cơm nắm thế này cũng chẳng tệ đâu.",
+       66
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "天気{てんき}もいいし、ピクニック気分{きぶん}でいただきましょう！",
+       "Trời cũng đẹp, coi như đi dã ngoại rồi ăn thôi anh!",
+       67
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Tình huống 2: Phân vân mãi hết quán ăn",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "せっかくの休{やす}みなのに、結局{けっきょく}コンビニのおにぎりですね。",
+      "vi": "Mất công ngày nghỉ mà rốt cuộc lại ăn cơm nắm tiện lợi.",
+      "at": 63
+     },
+     {
+      "who": "ふみ",
+      "text": "1時間{いちじかん}もどこで食{た}べるか[[迷{まよ}ったあげく]]、どこも満席{まんせき}だったからね。",
+      "vi": "Phân vân tận 1 tiếng ăn ở đâu, cuối cùng quán nào cũng kín.",
+      "at": 64
+     },
+     {
+      "who": "はな",
+      "text": "ラーメンかパスタか、もっと早{はや}く決{き}めればよかったです！",
+      "vi": "Biết thế hồi nãy chốt nhanh mì ramen hay mì Ý cho xong!",
+      "at": 65
+     },
+     {
+      "who": "ふみ",
+      "text": "公園{こうえん}のベンチで食{た}べるおにぎりも悪{わる}くないよ。",
+      "vi": "Ngồi ghế công viên ăn cơm nắm thế này cũng chẳng tệ đâu.",
+      "at": 66
+     },
+     {
+      "who": "はな",
+      "text": "天気{てんき}もいいし、ピクニック気分{きぶん}でいただきましょう！",
+      "vi": "Trời cũng đẹp, coi như đi dã ngoại rồi ăn thôi anh!",
+      "at": 67
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 53,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    64
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 54,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    62,
+    68
+   ],
+   "kwargs": {
+    "bg": "scenes/background/bg_park_sunny.webp",
+    "sprite": "smile.png",
+    "board": {
+     "$ref": 52
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       64,
+       {
+        "$tuple": [
+         "満席{まんせき}",
+         "Kín chỗ, hết bàn"
+        ]
+       }
+      ]
+     ]
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent": "badge_sweat",
+    "accent_at": {
+     "$ref": 53
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 62,
+    "until_cue": 68,
+    "background": "scenes/background/bg_park_sunny.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "場面{ばめん}2、昼{ひる}ごはんのお店{みせ}を決{き}められない二人{ふたり}の会話{かいわ}です。",
+      "vi": "Tình huống 2: Hội thoại khi hai bạn mãi không chốt được quán ăn trưa.",
+      "sprite": "izumi-vn/izumi_library/O01_smile.png"
+     },
+     {
+      "who": "はな",
+      "text": "あーあ、せっかくの休{やす}みなのに、結局{けっきょく}コンビニのおにぎりですね。",
+      "vi": "Haizz, mất công ngày nghỉ mà rốt cuộc lại ăn cơm nắm cửa hàng tiện lợi.",
+      "sprite": "cast/hana/hana_casual/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "1時間{いちじかん}もどこで食{た}べるか迷{まよ}ったあげく、どこも満席{まんせき}だったからね。",
+      "vi": "Thì tại phân vân tận 1 tiếng xem ăn ở đâu, cuối cùng quán nào cũng kín chỗ.",
+      "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+      "danmaku": [
+       {
+        "word": "満席{まんせき}",
+        "meaning": "Kín chỗ, hết bàn",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "はな",
+      "text": "ラーメンかパスタか、もっと早{はや}く決{き}めればよかったです！",
+      "vi": "Biết thế hồi nãy chốt nhanh mì ramen hay mì Ý cho xong!",
+      "sprite": "cast/hana/hana_casual/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "まあ、公園{こうえん}のベンチで食{た}べるおにぎりも悪{わる}くないよ。",
+      "vi": "Thôi nào, ngồi ghế công viên ăn cơm nắm thế này cũng chẳng tệ đâu.",
+      "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "うん、天気{てんき}もいいし、ピクニック気分{きぶん}でいただきましょう！",
+      "vi": "Dạ, trời cũng đẹp, coi như đi dã ngoại rồi ăn thôi anh!",
+      "sprite": "cast/hana/hana_casual/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「迷{まよ}ったあげく」「考{かんが}え抜{ぬ}いたあげく」は会話{かいわ}でもとてもよく使{つか}います。",
+      "vi": "「迷ったあげく」「考え抜いたあげく」 rất thường xuyên xuất hiện trong hội thoại.",
+      "sprite": "izumi-vn/izumi_library/O01_smile.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_library/O01_smile.png",
+    "board": {
+     "title": "Tình huống 2: Phân vân mãi hết quán ăn",
+     "kaiwa": [
+      {
+       "who": "はな",
+       "text": "せっかくの休{やす}みなのに、結局{けっきょく}コンビニのおにぎりですね。",
+       "vi": "Mất công ngày nghỉ mà rốt cuộc lại ăn cơm nắm tiện lợi.",
+       "atLine": 1
+      },
+      {
+       "who": "ふみ",
+       "text": "1時間{いちじかん}もどこで食{た}べるか[[迷{まよ}ったあげく]]、どこも満席{まんせき}だったからね。",
+       "vi": "Phân vân tận 1 tiếng ăn ở đâu, cuối cùng quán nào cũng kín.",
+       "atLine": 2
+      },
+      {
+       "who": "はな",
+       "text": "ラーメンかパスタか、もっと早{はや}く決{き}めればよかったです！",
+       "vi": "Biết thế hồi nãy chốt nhanh mì ramen hay mì Ý cho xong!",
+       "atLine": 3
+      },
+      {
+       "who": "ふみ",
+       "text": "公園{こうえん}のベンチで食{た}べるおにぎりも悪{わる}くないよ。",
+       "vi": "Ngồi ghế công viên ăn cơm nắm thế này cũng chẳng tệ đâu.",
+       "atLine": 4
+      },
+      {
+       "who": "はな",
+       "text": "天気{てんき}もいいし、ピクニック気分{きぶん}でいただきましょう！",
+       "vi": "Trời cũng đẹp, coi như đi dã ngoại rồi ăn thôi anh!",
+       "atLine": 5
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_sweat",
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent_at": 13.143,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 55,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:compare",
+   "args": [
+    "Phân biệt 「あげく」 vs 「ものの」",
+    "「～あげく」",
+    [
+     "Nhấn kết quả sau hồi vất vả",
+     "Thường là kết quả đáng tiếc",
+     "Gắn sau Vた"
+    ],
+    "「～ものの」",
+    [
+     "Nghĩa đối lập (tuy... nhưng)",
+     "Diễn tả thực tế khác kỳ vọng",
+     "Gắn sau thể thường"
+    ]
+   ],
+   "kwargs": {
+    "left_tone": "sky",
+    "right_tone": "sun"
+   },
+   "result": {
+    "template": "compare",
+    "title": "Phân biệt 「あげく」 vs 「ものの」",
+    "left": {
+     "title": "「～あげく」",
+     "items": [
+      "Nhấn kết quả sau hồi vất vả",
+      "Thường là kết quả đáng tiếc",
+      "Gắn sau Vた"
+     ],
+     "tone": "sky"
+    },
+    "right": {
+     "title": "「～ものの」",
+     "items": [
+      "Nghĩa đối lập (tuy... nhưng)",
+      "Diễn tả thực tế khác kỳ vọng",
+      "Gắn sau thể thường"
+     ],
+     "tone": "sun"
+    }
+   }
+  },
+  {
+   "id": 56,
+   "kind": "patch",
+   "target": {
+    "$ref": 55
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "compare",
+      "title": "Phân biệt 「あげく」 vs 「ものの」",
+      "left": {
+       "title": "「～あげく」",
+       "items": [
+        "Nhấn kết quả sau hồi vất vả",
+        "Thường là kết quả đáng tiếc",
+        "Gắn sau Vた"
+       ],
+       "tone": "sky"
+      },
+      "right": {
+       "title": "「～ものの」",
+       "items": [
+        "Nghĩa đối lập (tuy... nhưng)",
+        "Diễn tả thực tế khác kỳ vọng",
+        "Gắn sau thể thường"
+       ],
+       "tone": "sun"
+      },
+      "background": "scenes/background/school_library_background_illust__32b81220.webp"
+     }
+    }
+   ]
+  },
+  {
+   "id": 57,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_library",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_library/O01_pointing.png"
+  },
+  {
+   "id": 58,
+   "kind": "patch",
+   "target": {
+    "$ref": 55
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "compare",
+      "title": "Phân biệt 「あげく」 vs 「ものの」",
+      "left": {
+       "title": "「～あげく」",
+       "items": [
+        "Nhấn kết quả sau hồi vất vả",
+        "Thường là kết quả đáng tiếc",
+        "Gắn sau Vた"
+       ],
+       "tone": "sky"
+      },
+      "right": {
+       "title": "「～ものの」",
+       "items": [
+        "Nghĩa đối lập (tuy... nhưng)",
+        "Diễn tả thực tế khác kỳ vọng",
+        "Gắn sau thể thường"
+       ],
+       "tone": "sun"
+      },
+      "background": "scenes/background/school_library_background_illust__32b81220.webp",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 59,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    73
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 60,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 2
+    },
+    {
+     "$ref": 55
+    },
+    69,
+    74
+   ],
+   "kwargs": {
+    "overlay": {
+     "kind": "next_stop_hud",
+     "label": "Next lesson",
+     "opacity": 0.96
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "swap_arrows",
+    "accent_at": {
+     "$ref": 59
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "$ref": 55
+   }
+  },
+  {
+   "id": 61,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:grammar",
+   "args": [
+    "Mẫu 46: Không nên ~ (theo lẽ thường)"
+   ],
+   "kwargs": {
+    "parts": [
+     {
+      "$tuple": [
+       "V辞書形{じしょけい}",
+       "Thể từ điển",
+       "pink"
+      ]
+     },
+     {
+      "$tuple": [
+       "ものではない",
+       "Văn chuẩn",
+       "sky"
+      ]
+     },
+     {
+      "$tuple": [
+       "もんじゃない",
+       "Văn nói",
+       "sun"
+      ]
+     }
+    ],
+    "join": "+",
+    "result": {
+     "$tuple": [
+      "常識{じょうしき}の忠告{ちゅうこく}",
+      "Khuyên răn nhẹ"
+     ]
+    },
+    "note": "Dùng nhắc nhở theo đạo đức, phép lịch sự.",
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp"
+   },
+   "result": {
+    "template": "grammar",
+    "title": "Mẫu 46: Không nên ~ (theo lẽ thường)",
+    "parts": [
+     {
+      "text": "V辞書形{じしょけい}",
+      "label": "Thể từ điển",
+      "tone": "pink"
+     },
+     {
+      "text": "ものではない",
+      "label": "Văn chuẩn",
+      "tone": "sky"
+     },
+     {
+      "text": "もんじゃない",
+      "label": "Văn nói",
+      "tone": "sun"
+     }
+    ],
+    "join": "+",
+    "result": {
+     "text": "常識{じょうしき}の忠告{ちゅうこく}",
+     "label": "Khuyên răn nhẹ"
+    },
+    "note": "Dùng nhắc nhở theo đạo đức, phép lịch sự.",
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp"
+   }
+  },
+  {
+   "id": 62,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_library",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_library/O01_pointing.png"
+  },
+  {
+   "id": 63,
+   "kind": "patch",
+   "target": {
+    "$ref": 61
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "grammar",
+      "title": "Mẫu 46: Không nên ~ (theo lẽ thường)",
+      "parts": [
+       {
+        "text": "V辞書形{じしょけい}",
+        "label": "Thể từ điển",
+        "tone": "pink"
+       },
+       {
+        "text": "ものではない",
+        "label": "Văn chuẩn",
+        "tone": "sky"
+       },
+       {
+        "text": "もんじゃない",
+        "label": "Văn nói",
+        "tone": "sun"
+       }
+      ],
+      "join": "+",
+      "result": {
+       "text": "常識{じょうしき}の忠告{ちゅうこく}",
+       "label": "Khuyên răn nhẹ"
+      },
+      "note": "Dùng nhắc nhở theo đạo đức, phép lịch sự.",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 64,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    76
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 65,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 2
+    },
+    {
+     "$ref": 61
+    },
+    75,
+    77
+   ],
+   "kwargs": {
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_exclaim",
+    "accent_at": {
+     "$ref": 64
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "$ref": 61
+   }
+  },
+  {
+   "id": 66,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Tình huống 1: Không phóng đại trong CV",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "経験{けいけん}が少{すく}ないから、少{すこ}し大{おお}げさに書{か}いてもバレないかな？",
+       "Ít kinh nghiệm quá, viết phóng đại xíu chắc không lộ đâu nhỉ?",
+       79
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "だめだよ、履歴書{りれきしょ}に事実{じじつ}と違{ちが}うことを[[書{か}くものではない]]よ。",
+       "Không được đâu, tuyệt đối không nên viết sai sự thật vào CV.",
+       80
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "面接{めんせつ}で深掘{ふかぼ}りされたら答{こた}えられなくなりますもんね。",
+       "Vào phỏng vấn bị hỏi sâu là em cứng họng ngay mất.",
+       81
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "等身大{とうしんだい}の自分{じぶん}を誠実{せいじつ}に伝{つた}えるのが一番{いちばん}だよ。",
+       "Truyền đạt trung thực đúng con người mình là tốt nhất.",
+       82
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "ごまかさずに自分{じぶん}の強{つよ}みをていねいに書{か}き直{なお}します！",
+       "Em sẽ không làm ẩu mà viết lại điểm mạnh thật cẩn thận!",
+       83
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Tình huống 1: Không phóng đại trong CV",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "経験{けいけん}が少{すく}ないから、少{すこ}し大{おお}げさに書{か}いてもバレないかな？",
+      "vi": "Ít kinh nghiệm quá, viết phóng đại xíu chắc không lộ đâu nhỉ?",
+      "at": 79
+     },
+     {
+      "who": "ふみ",
+      "text": "だめだよ、履歴書{りれきしょ}に事実{じじつ}と違{ちが}うことを[[書{か}くものではない]]よ。",
+      "vi": "Không được đâu, tuyệt đối không nên viết sai sự thật vào CV.",
+      "at": 80
+     },
+     {
+      "who": "はな",
+      "text": "面接{めんせつ}で深掘{ふかぼ}りされたら答{こた}えられなくなりますもんね。",
+      "vi": "Vào phỏng vấn bị hỏi sâu là em cứng họng ngay mất.",
+      "at": 81
+     },
+     {
+      "who": "ふみ",
+      "text": "等身大{とうしんだい}の自分{じぶん}を誠実{せいじつ}に伝{つた}えるのが一番{いちばん}だよ。",
+      "vi": "Truyền đạt trung thực đúng con người mình là tốt nhất.",
+      "at": 82
+     },
+     {
+      "who": "はな",
+      "text": "ごまかさずに自分{じぶん}の強{つよ}みをていねいに書{か}き直{なお}します！",
+      "vi": "Em sẽ không làm ẩu mà viết lại điểm mạnh thật cẩn thận!",
+      "at": 83
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 67,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    80
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 68,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    78,
+    84
+   ],
+   "kwargs": {
+    "bg": "scenes/background/school_library_illustration_3735c31f.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 66
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       82,
+       {
+        "$tuple": [
+         "等身大{とうしんだい}",
+         "Đúng con người thật"
+        ]
+       }
+      ],
+      [
+       83,
+       {
+        "$tuple": [
+         "誠実{せいじつ}",
+         "Chân thành, trung thực"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "stamp_ng",
+    "accent_at": {
+     "$ref": 67
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "template": "vn",
+    "cue": 78,
+    "until_cue": 84,
+    "background": "scenes/background/school_library_illustration_3735c31f.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "場面{ばめん}1、履歴書{りれきしょ}の書{か}き方{かた}で悩{なや}むはなさんとふみ先輩{せんぱい}です。",
+      "vi": "Tình huống 1: Hana và anh Fumi trao đổi lúc viết hồ sơ xin việc.",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "先輩{せんぱい}、経験{けいけん}が少{すく}ないから、少{すこ}し大{おお}げさに書{か}いてもバレないかな？",
+      "vi": "Anh ơi, em ít kinh nghiệm quá, viết phóng đại lên xíu chắc không bị lộ đâu nhỉ?",
+      "sprite": "cast/hana/hana_casual/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "だめだよ、履歴書{りれきしょ}に事実{じじつ}と違{ちが}うことを書{か}くものではないよ。",
+      "vi": "Không được đâu, tuyệt đối không nên viết điều sai sự thật vào hồ sơ nhé.",
+      "sprite": "cast/fumi/fumi_casual/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "ですよね…面接{めんせつ}で深掘{ふかぼ}りされたら答{こた}えられなくなりますもんね。",
+      "vi": "Đúng rồi nhỉ... vào phỏng vấn bị hỏi sâu là em cứng họng ngay mất.",
+      "sprite": "cast/hana/hana_casual/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "そうそう。等身大{とうしんだい}の自分{じぶん}を誠実{せいじつ}に伝{つた}えるのが一番{いちばん}だよ。",
+      "vi": "Chuẩn rồi. Truyền đạt trung thực đúng con người mình mới là cách tốt nhất.",
+      "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+      "danmaku": [
+       {
+        "word": "等身大{とうしんだい}",
+        "meaning": "Đúng con người thật",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "はな",
+      "text": "はい、ごまかさずに自分{じぶん}の強{つよ}みをていねいに書{か}き直{なお}します！",
+      "vi": "Vâng, em sẽ không làm ẩu mà viết lại điểm mạnh của mình thật cẩn thận!",
+      "sprite": "cast/hana/hana_casual/O01_happy.png",
+      "danmaku": [
+       {
+        "word": "誠実{せいじつ}",
+        "meaning": "Chân thành, trung thực",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "いずみ先生",
+      "text": "法律{ほうりつ}というより「人{ひと}としてそうすべきでない」という諭{さと}す響{ひび}きがあります。",
+      "vi": "Không hẳn là luật lệ, mà mang sắc thái khuyên răn \"làm người không nên như thế\".",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_library/O01_pointing.png",
+    "board": {
+     "title": "Tình huống 1: Không phóng đại trong CV",
+     "kaiwa": [
+      {
+       "who": "はな",
+       "text": "経験{けいけん}が少{すく}ないから、少{すこ}し大{おお}げさに書{か}いてもバレないかな？",
+       "vi": "Ít kinh nghiệm quá, viết phóng đại xíu chắc không lộ đâu nhỉ?",
+       "atLine": 1
+      },
+      {
+       "who": "ふみ",
+       "text": "だめだよ、履歴書{りれきしょ}に事実{じじつ}と違{ちが}うことを[[書{か}くものではない]]よ。",
+       "vi": "Không được đâu, tuyệt đối không nên viết sai sự thật vào CV.",
+       "atLine": 2
+      },
+      {
+       "who": "はな",
+       "text": "面接{めんせつ}で深掘{ふかぼ}りされたら答{こた}えられなくなりますもんね。",
+       "vi": "Vào phỏng vấn bị hỏi sâu là em cứng họng ngay mất.",
+       "atLine": 3
+      },
+      {
+       "who": "ふみ",
+       "text": "等身大{とうしんだい}の自分{じぶん}を誠実{せいじつ}に伝{つた}えるのが一番{いちばん}だよ。",
+       "vi": "Truyền đạt trung thực đúng con người mình là tốt nhất.",
+       "atLine": 4
+      },
+      {
+       "who": "はな",
+       "text": "ごまかさずに自分{じぶん}の強{つよ}みをていねいに書{か}き直{なお}します！",
+       "vi": "Em sẽ không làm ẩu mà viết lại điểm mạnh thật cẩn thận!",
+       "atLine": 5
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "stamp_ng",
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 14.585,
+    "accent_duration": 2.4
+   }
+  },
+  {
+   "id": 69,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Tình huống 2: Không để người khác chờ",
+    [
+     {
+      "$tuple": [
+       "ふみ",
+       "今日{きょう}の打{う}ち合{あ}わせ、連絡{れんらく}せずにちょっと遅{おく}れてもいいかな？",
+       "Họp nhóm hôm nay anh đến trễ chút khỏi báo trước được không?",
+       86
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "先輩{せんぱい}！理由{りゆう}も言{い}わずに人{ひと}を[[待{ま}たせるもんじゃない]]ですよ！",
+       "Anh Fumi! Không được để người khác chờ mà chẳng nhắn lý do!",
+       87
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "うっ、正論{せいろん}だ…。一言{ひとこと}連絡{れんらく}するのがマナーだね。",
+       "Ực, nói chí lý quá... nhắn trước một tiếng mới là phép lịch sự.",
+       88
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "そうですよ！今{いま}すぐグループチャットに連絡{れんらく}しましょう！",
+       "Đúng rồi đấy! Anh nhắn ngay vào nhóm chat đi nào!",
+       89
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "はい、すみませんでした！すぐメッセージを送{おく}ります！",
+       "Dạ, anh xin lỗi! Anh gửi tin nhắn ngay đây!",
+       90
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Tình huống 2: Không để người khác chờ",
+    "kaiwa": [
+     {
+      "who": "ふみ",
+      "text": "今日{きょう}の打{う}ち合{あ}わせ、連絡{れんらく}せずにちょっと遅{おく}れてもいいかな？",
+      "vi": "Họp nhóm hôm nay anh đến trễ chút khỏi báo trước được không?",
+      "at": 86
+     },
+     {
+      "who": "はな",
+      "text": "先輩{せんぱい}！理由{りゆう}も言{い}わずに人{ひと}を[[待{ま}たせるもんじゃない]]ですよ！",
+      "vi": "Anh Fumi! Không được để người khác chờ mà chẳng nhắn lý do!",
+      "at": 87
+     },
+     {
+      "who": "ふみ",
+      "text": "うっ、正論{せいろん}だ…。一言{ひとこと}連絡{れんらく}するのがマナーだね。",
+      "vi": "Ực, nói chí lý quá... nhắn trước một tiếng mới là phép lịch sự.",
+      "at": 88
+     },
+     {
+      "who": "はな",
+      "text": "そうですよ！今{いま}すぐグループチャットに連絡{れんらく}しましょう！",
+      "vi": "Đúng rồi đấy! Anh nhắn ngay vào nhóm chat đi nào!",
+      "at": 89
+     },
+     {
+      "who": "ふみ",
+      "text": "はい、すみませんでした！すぐメッセージを送{おく}ります！",
+      "vi": "Dạ, anh xin lỗi! Anh gửi tin nhắn ngay đây!",
+      "at": 90
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 70,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    87
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 71,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    85,
+    91
+   ],
+   "kwargs": {
+    "bg": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "sprite": "surprised.png",
+    "board": {
+     "$ref": 69
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       86,
+       {
+        "$tuple": [
+         "打{う}ち合{あ}わせ",
+         "Buổi họp bàn, trao đổi"
+        ]
+       }
+      ],
+      [
+       88,
+       {
+        "$tuple": [
+         "正論{せいろん}",
+         "Lời chí lý"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent": "badge_angry",
+    "accent_at": {
+     "$ref": 70
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 85,
+    "until_cue": 91,
+    "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "場面{ばめん}2、グループ作業{さぎょう}で約束{やくそく}を破{やぶ}りそうなときの会話{かいわ}です。",
+      "vi": "Tình huống 2: Hội thoại nhắc nhở khi có người định thất hứa trong làm việc nhóm.",
+      "sprite": "izumi-vn/izumi_library/O01_surprised.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "ごめん、今日{きょう}の打{う}ち合{あ}わせ、連絡{れんらく}せずにちょっと遅{おく}れてもいいかな？",
+      "vi": "Xin lỗi, buổi họp nhóm hôm nay anh đến trễ chút mà khỏi báo trước được không?",
+      "sprite": "cast/fumi/fumi_casual/O01_thinking.png",
+      "danmaku": [
+       {
+        "word": "打{う}ち合{あ}わせ",
+        "meaning": "Buổi họp bàn, trao đổi",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "はな",
+      "text": "先輩{せんぱい}！理由{りゆう}も言{い}わずに人{ひと}を待{ま}たせるもんじゃないですよ！",
+      "vi": "Anh Fumi! Không được để người khác chờ mà chẳng nhắn lý do thế đâu nhé!",
+      "sprite": "cast/hana/hana_casual/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "うっ、正論{せいろん}だ…。たしかに一言{ひとこと}連絡{れんらく}するのがマナーだね。",
+      "vi": "Ực, em nói chí lý quá... đúng là nhắn trước một tiếng mới là phép lịch sự.",
+      "sprite": "cast/fumi/fumi_casual/O01_thinking.png",
+      "danmaku": [
+       {
+        "word": "正論{せいろん}",
+        "meaning": "Lời chí lý",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "はな",
+      "text": "そうですよ！今{いま}すぐグループチャットに連絡{れんらく}しましょう！",
+      "vi": "Đúng rồi đấy! Anh nhắn ngay vào nhóm chat đi nào!",
+      "sprite": "cast/hana/hana_casual/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "はい、すみませんでした！すぐメッセージを送{おく}ります！",
+      "vi": "Dạ, anh xin lỗi! Anh gửi tin nhắn ngay đây!",
+      "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "親{した}しい間柄{あいだがら}の会話{かいわ}では「～もんじゃない」と縮{ちぢ}めてよく使{つか}われます。",
+      "vi": "Trong hội thoại thân mật, mẫu này rất hay rút gọn thành 「～もんじゃない」.",
+      "sprite": "izumi-vn/izumi_library/O01_surprised.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_library/O01_surprised.png",
+    "board": {
+     "title": "Tình huống 2: Không để người khác chờ",
+     "kaiwa": [
+      {
+       "who": "ふみ",
+       "text": "今日{きょう}の打{う}ち合{あ}わせ、連絡{れんらく}せずにちょっと遅{おく}れてもいいかな？",
+       "vi": "Họp nhóm hôm nay anh đến trễ chút khỏi báo trước được không?",
+       "atLine": 1
+      },
+      {
+       "who": "はな",
+       "text": "先輩{せんぱい}！理由{りゆう}も言{い}わずに人{ひと}を[[待{ま}たせるもんじゃない]]ですよ！",
+       "vi": "Anh Fumi! Không được để người khác chờ mà chẳng nhắn lý do!",
+       "atLine": 2
+      },
+      {
+       "who": "ふみ",
+       "text": "うっ、正論{せいろん}だ…。一言{ひとこと}連絡{れんらく}するのがマナーだね。",
+       "vi": "Ực, nói chí lý quá... nhắn trước một tiếng mới là phép lịch sự.",
+       "atLine": 3
+      },
+      {
+       "who": "はな",
+       "text": "そうですよ！今{いま}すぐグループチャットに連絡{れんらく}しましょう！",
+       "vi": "Đúng rồi đấy! Anh nhắn ngay vào nhóm chat đi nào!",
+       "atLine": 4
+      },
+      {
+       "who": "ふみ",
+       "text": "はい、すみませんでした！すぐメッセージを送{おく}ります！",
+       "vi": "Dạ, anh xin lỗi! Anh gửi tin nhắn ngay đây!",
+       "atLine": 5
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_angry",
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent_at": 12.885,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 72,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:compare",
+   "args": [
+    "Phân biệt 「ものではない」 vs 「てはいけない」",
+    "「～ものではない」",
+    [
+     "Khuyên răn theo lẽ thường",
+     "Sắc thái nhắc từ trên xuống",
+     "Tránh dùng trực tiếp với sếp"
+    ],
+    "「～てはいけない」",
+    [
+     "Cấm đoán theo luật, nội quy",
+     "Áp dụng cho tình huống cụ thể",
+     "Nêu rõ điều không được phép"
+    ]
+   ],
+   "kwargs": {
+    "left_tone": "sky",
+    "right_tone": "sun"
+   },
+   "result": {
+    "template": "compare",
+    "title": "Phân biệt 「ものではない」 vs 「てはいけない」",
+    "left": {
+     "title": "「～ものではない」",
+     "items": [
+      "Khuyên răn theo lẽ thường",
+      "Sắc thái nhắc từ trên xuống",
+      "Tránh dùng trực tiếp với sếp"
+     ],
+     "tone": "sky"
+    },
+    "right": {
+     "title": "「～てはいけない」",
+     "items": [
+      "Cấm đoán theo luật, nội quy",
+      "Áp dụng cho tình huống cụ thể",
+      "Nêu rõ điều không được phép"
+     ],
+     "tone": "sun"
+    }
+   }
+  },
+  {
+   "id": 73,
+   "kind": "patch",
+   "target": {
+    "$ref": 72
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "compare",
+      "title": "Phân biệt 「ものではない」 vs 「てはいけない」",
+      "left": {
+       "title": "「～ものではない」",
+       "items": [
+        "Khuyên răn theo lẽ thường",
+        "Sắc thái nhắc từ trên xuống",
+        "Tránh dùng trực tiếp với sếp"
+       ],
+       "tone": "sky"
+      },
+      "right": {
+       "title": "「～てはいけない」",
+       "items": [
+        "Cấm đoán theo luật, nội quy",
+        "Áp dụng cho tình huống cụ thể",
+        "Nêu rõ điều không được phép"
+       ],
+       "tone": "sun"
+      },
+      "background": "scenes/background/modern_japanese_office_interior___072c8801.webp"
+     }
+    }
+   ]
+  },
+  {
+   "id": 74,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_library",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_library/O01_pointing.png"
+  },
+  {
+   "id": 75,
+   "kind": "patch",
+   "target": {
+    "$ref": 72
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "compare",
+      "title": "Phân biệt 「ものではない」 vs 「てはいけない」",
+      "left": {
+       "title": "「～ものではない」",
+       "items": [
+        "Khuyên răn theo lẽ thường",
+        "Sắc thái nhắc từ trên xuống",
+        "Tránh dùng trực tiếp với sếp"
+       ],
+       "tone": "sky"
+      },
+      "right": {
+       "title": "「～てはいけない」",
+       "items": [
+        "Cấm đoán theo luật, nội quy",
+        "Áp dụng cho tình huống cụ thể",
+        "Nêu rõ điều không được phép"
+       ],
+       "tone": "sun"
+      },
+      "background": "scenes/background/modern_japanese_office_interior___072c8801.webp",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 76,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    96
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 77,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 2
+    },
+    {
+     "$ref": 72
+    },
+    92,
+    97
+   ],
+   "kwargs": {
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_aha",
+    "accent_at": {
+     "$ref": 76
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "$ref": 72
+   }
+  },
+  {
+   "id": 78,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:grammar",
+   "args": [
+    "Mẫu 47: Cứ thử làm ~ xem sao"
+   ],
+   "kwargs": {
+    "parts": [
+     {
+      "$tuple": [
+       "V辞書形{じしょけい}",
+       "Động từ 1",
+       "pink"
+      ]
+     },
+     {
+      "$tuple": [
+       "だけ",
+       "Kẹp giữa",
+       "sun"
+      ]
+     },
+     {
+      "$tuple": [
+       "同{おな}じVてみる",
+       "Lặp lại V",
+       "sky"
+      ]
+     }
+    ],
+    "join": "+",
+    "result": {
+     "$tuple": [
+      "ダメ元{もと}で挑戦{ちょうせん}",
+      "Cứ thử xem sao"
+     ]
+    },
+    "note": "Lặp đúng cùng một động từ ở hai vế.",
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp"
+   },
+   "result": {
+    "template": "grammar",
+    "title": "Mẫu 47: Cứ thử làm ~ xem sao",
+    "parts": [
+     {
+      "text": "V辞書形{じしょけい}",
+      "label": "Động từ 1",
+      "tone": "pink"
+     },
+     {
+      "text": "だけ",
+      "label": "Kẹp giữa",
+      "tone": "sun"
+     },
+     {
+      "text": "同{おな}じVてみる",
+      "label": "Lặp lại V",
+      "tone": "sky"
+     }
+    ],
+    "join": "+",
+    "result": {
+     "text": "ダメ元{もと}で挑戦{ちょうせん}",
+     "label": "Cứ thử xem sao"
+    },
+    "note": "Lặp đúng cùng một động từ ở hai vế.",
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp"
+   }
+  },
+  {
+   "id": 79,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_library",
+    "happy.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_library/O01_happy.png"
+  },
+  {
+   "id": 80,
+   "kind": "patch",
+   "target": {
+    "$ref": 78
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "grammar",
+      "title": "Mẫu 47: Cứ thử làm ~ xem sao",
+      "parts": [
+       {
+        "text": "V辞書形{じしょけい}",
+        "label": "Động từ 1",
+        "tone": "pink"
+       },
+       {
+        "text": "だけ",
+        "label": "Kẹp giữa",
+        "tone": "sun"
+       },
+       {
+        "text": "同{おな}じVてみる",
+        "label": "Lặp lại V",
+        "tone": "sky"
+       }
+      ],
+      "join": "+",
+      "result": {
+       "text": "ダメ元{もと}で挑戦{ちょうせん}",
+       "label": "Cứ thử xem sao"
+      },
+      "note": "Lặp đúng cùng một động từ ở hai vế.",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_library/O01_happy.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 81,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    99
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 82,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 2
+    },
+    {
+     "$ref": 78
+    },
+    98,
+    100
+   ],
+   "kwargs": {
+    "overlay": {
+     "kind": "god_ray",
+     "opacity": 0.28
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent": "badge_sparkle",
+    "accent_at": {
+     "$ref": 81
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "$ref": 78
+   }
+  },
+  {
+   "id": 83,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Tình huống 1: Đăng ký chờ hội thảo",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "参加{さんか}したかったセミナー、満席{まんせき}でキャンセル待{ま}ちだって…。",
+       "Buổi hội thảo em muốn đi kín chỗ rồi, chỉ còn danh sách chờ...",
+       102
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "空{あ}くかわからないけど、[[申{もう}し込{こ}むだけ申{もう}し込{こ}んでみたら]]？",
+       "Chưa biết có trống không, nhưng cứ đăng ký thử xem sao?",
+       103
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "前日{ぜんじつ}にキャンセルなんて本当{ほんとう}に出{で}ますかね？",
+       "Liệu sát ngày có ai hủy thật không anh nhỉ?",
+       104
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "無料{むりょう}なんだから[[登録{とうろく}するだけ登録{とうろく}しておこう]]よ。",
+       "Miễn phí mà nên cứ điền tên đăng ký trước đi.",
+       105
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "たしかに！後悔{こうかい}したくないから、今{いま}すぐ送{おく}ってみます！",
+       "Công nhận! Không muốn hối hận nên em gửi ngay đây!",
+       106
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Tình huống 1: Đăng ký chờ hội thảo",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "参加{さんか}したかったセミナー、満席{まんせき}でキャンセル待{ま}ちだって…。",
+      "vi": "Buổi hội thảo em muốn đi kín chỗ rồi, chỉ còn danh sách chờ...",
+      "at": 102
+     },
+     {
+      "who": "ふみ",
+      "text": "空{あ}くかわからないけど、[[申{もう}し込{こ}むだけ申{もう}し込{こ}んでみたら]]？",
+      "vi": "Chưa biết có trống không, nhưng cứ đăng ký thử xem sao?",
+      "at": 103
+     },
+     {
+      "who": "はな",
+      "text": "前日{ぜんじつ}にキャンセルなんて本当{ほんとう}に出{で}ますかね？",
+      "vi": "Liệu sát ngày có ai hủy thật không anh nhỉ?",
+      "at": 104
+     },
+     {
+      "who": "ふみ",
+      "text": "無料{むりょう}なんだから[[登録{とうろく}するだけ登録{とうろく}しておこう]]よ。",
+      "vi": "Miễn phí mà nên cứ điền tên đăng ký trước đi.",
+      "at": 105
+     },
+     {
+      "who": "はな",
+      "text": "たしかに！後悔{こうかい}したくないから、今{いま}すぐ送{おく}ってみます！",
+      "vi": "Công nhận! Không muốn hối hận nên em gửi ngay đây!",
+      "at": 106
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 84,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    106
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 85,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    101,
+    107
+   ],
+   "kwargs": {
+    "bg": "scenes/background/japanese_corporate_reception_lob__15d3f439.webp",
+    "sprite": "smile.png",
+    "board": {
+     "$ref": 83
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       102,
+       {
+        "$tuple": [
+         "キャンセル待{ま}ち",
+         "Danh sách chờ hủy vé"
+        ]
+       }
+      ],
+      [
+       105,
+       {
+        "$tuple": [
+         "登録{とうろく}",
+         "Đăng ký ghi danh"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_heart",
+    "accent_at": {
+     "$ref": 84
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 101,
+    "until_cue": 107,
+    "background": "scenes/background/japanese_corporate_reception_lob__15d3f439.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "場面{ばめん}1、人気{にんき}の就活{しゅうかつ}セミナーに申{もう}し込{こ}む二人{ふたり}の会話{かいわ}です。",
+      "vi": "Tình huống 1: Hai bạn đăng ký buổi hội thảo hướng nghiệp đang rất đông.",
+      "sprite": "izumi-vn/izumi_library/O01_smile.png"
+     },
+     {
+      "who": "はな",
+      "text": "あっ、参加{さんか}したかったセミナー、もう満席{まんせき}でキャンセル待{ま}ちだって…。",
+      "vi": "Ôi, buổi hội thảo em muốn đi kín chỗ mất rồi, chỉ còn danh sách chờ...",
+      "sprite": "cast/hana/hana_casual/O01_thinking.png",
+      "danmaku": [
+       {
+        "word": "キャンセル待{ま}ち",
+        "meaning": "Danh sách chờ hủy vé",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "ふみ",
+      "text": "席{せき}が空{あ}くかわからないけど、申{もう}し込{こ}むだけ申{もう}し込{こ}んでみたら？",
+      "vi": "Chưa biết có trống chỗ không, nhưng em cứ đăng ký thử xem sao?",
+      "sprite": "cast/fumi/fumi_casual/O01_thinking.png"
+     },
+     {
+      "who": "はな",
+      "text": "でも、前日{ぜんじつ}にキャンセルなんて本当{ほんとう}に出{で}ますかね？",
+      "vi": "Nhưng liệu sát ngày có ai hủy thật không anh nhỉ?",
+      "sprite": "cast/hana/hana_casual/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "出{で}たらラッキーだし、無料{むりょう}なんだから登録{とうろく}するだけ登録{とうろく}しておこうよ。",
+      "vi": "Có người hủy thì may, miễn phí mà nên cứ điền tên đăng ký trước đi.",
+      "sprite": "cast/fumi/fumi_casual/O01_neutral.png",
+      "danmaku": [
+       {
+        "word": "登録{とうろく}",
+        "meaning": "Đăng ký ghi danh",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "はな",
+      "text": "たしかに！後悔{こうかい}したくないから、今{いま}すぐ送{おく}ってみます！",
+      "vi": "Công nhận! Không muốn hối hận nên em gửi đăng ký ngay đây!",
+      "sprite": "cast/hana/hana_casual/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「申{もう}し込{こ}むだけ申{もう}し込{こ}んでみる」のように、同{おな}じ動詞{どうし}を挟{はさ}むのがポイントです。",
+      "vi": "Điểm cốt lõi là kẹp chữ 「だけ」 ở giữa đúng cùng một động từ lặp lại.",
+      "sprite": "izumi-vn/izumi_library/O01_smile.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_library/O01_smile.png",
+    "board": {
+     "title": "Tình huống 1: Đăng ký chờ hội thảo",
+     "kaiwa": [
+      {
+       "who": "はな",
+       "text": "参加{さんか}したかったセミナー、満席{まんせき}でキャンセル待{ま}ちだって…。",
+       "vi": "Buổi hội thảo em muốn đi kín chỗ rồi, chỉ còn danh sách chờ...",
+       "atLine": 1
+      },
+      {
+       "who": "ふみ",
+       "text": "空{あ}くかわからないけど、[[申{もう}し込{こ}むだけ申{もう}し込{こ}んでみたら]]？",
+       "vi": "Chưa biết có trống không, nhưng cứ đăng ký thử xem sao?",
+       "atLine": 2
+      },
+      {
+       "who": "はな",
+       "text": "前日{ぜんじつ}にキャンセルなんて本当{ほんとう}に出{で}ますかね？",
+       "vi": "Liệu sát ngày có ai hủy thật không anh nhỉ?",
+       "atLine": 3
+      },
+      {
+       "who": "ふみ",
+       "text": "無料{むりょう}なんだから[[登録{とうろく}するだけ登録{とうろく}しておこう]]よ。",
+       "vi": "Miễn phí mà nên cứ điền tên đăng ký trước đi.",
+       "atLine": 4
+      },
+      {
+       "who": "はな",
+       "text": "たしかに！後悔{こうかい}したくないから、今{いま}すぐ送{おく}ってみます！",
+       "vi": "Công nhận! Không muốn hối hận nên em gửi ngay đây!",
+       "atLine": 5
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_heart",
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 31.707,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 86,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Tình huống 2: Ứng tuyển công ty mơ ước",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "このデザイン会社{がいしゃ}、倍率{ばいりつ}が高{たか}すぎて私{わたし}には無理{むり}かなあ…。",
+       "Công ty thiết kế này tỷ lệ chọi cao quá, chắc em không với nổi...",
+       109
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "出{だ}してみないとわからないよ。[[応募{おうぼ}するだけ応募{おうぼ}してみなよ]]！",
+       "Phải nộp mới biết được chứ. Cứ ứng tuyển thử một phen đi!",
+       110
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "落{お}ちたらショックだけど、挑戦{ちょうせん}しないともっと悔{くや}しいですね。",
+       "Trượt thì hơi buồn, nhưng không thử chắc còn tiếc hơn nữa.",
+       111
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "[[受{う}けるだけ受{う}けてみれば]]、面接{めんせつ}の経験{けいけん}にもなるさ！",
+       "Cứ thử ứng tuyển đi, ít nhất cũng tích thêm kinh nghiệm phỏng vấn!",
+       112
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "背中{せなか}を押{お}してくれてありがとうございます！今日{きょう}中{じゅう}に送{おく}ります！",
+       "Cảm ơn anh đã tiếp thêm động lực! Em sẽ gửi trong hôm nay!",
+       113
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Tình huống 2: Ứng tuyển công ty mơ ước",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "このデザイン会社{がいしゃ}、倍率{ばいりつ}が高{たか}すぎて私{わたし}には無理{むり}かなあ…。",
+      "vi": "Công ty thiết kế này tỷ lệ chọi cao quá, chắc em không với nổi...",
+      "at": 109
+     },
+     {
+      "who": "ふみ",
+      "text": "出{だ}してみないとわからないよ。[[応募{おうぼ}するだけ応募{おうぼ}してみなよ]]！",
+      "vi": "Phải nộp mới biết được chứ. Cứ ứng tuyển thử một phen đi!",
+      "at": 110
+     },
+     {
+      "who": "はな",
+      "text": "落{お}ちたらショックだけど、挑戦{ちょうせん}しないともっと悔{くや}しいですね。",
+      "vi": "Trượt thì hơi buồn, nhưng không thử chắc còn tiếc hơn nữa.",
+      "at": 111
+     },
+     {
+      "who": "ふみ",
+      "text": "[[受{う}けるだけ受{う}けてみれば]]、面接{めんせつ}の経験{けいけん}にもなるさ！",
+      "vi": "Cứ thử ứng tuyển đi, ít nhất cũng tích thêm kinh nghiệm phỏng vấn!",
+      "at": 112
+     },
+     {
+      "who": "はな",
+      "text": "背中{せなか}を押{お}してくれてありがとうございます！今日{きょう}中{じゅう}に送{おく}ります！",
+      "vi": "Cảm ơn anh đã tiếp thêm động lực! Em sẽ gửi trong hôm nay!",
+      "at": 113
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 87,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    113
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 88,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    108,
+    114
+   ],
+   "kwargs": {
+    "bg": "scenes/background/cozy_japanese_cafe_interior_illu__66a2b50f.webp",
+    "sprite": "happy.png",
+    "board": {
+     "$ref": 86
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       109,
+       {
+        "$tuple": [
+         "倍率{ばいりつ}",
+         "Tỷ lệ chọi"
+        ]
+       }
+      ],
+      [
+       113,
+       {
+        "$tuple": [
+         "背中{せなか}を押{お}す",
+         "Tiếp thêm động lực"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "white_flash"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "star",
+    "accent_at": {
+     "$ref": 87
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "template": "vn",
+    "cue": 108,
+    "until_cue": 114,
+    "background": "scenes/background/cozy_japanese_cafe_interior_illu__66a2b50f.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "場面{ばめん}2、憧{あこが}れの会社{かいしゃ}へ応募{おうぼ}するか迷{まよ}う会話{かいわ}です。",
+      "vi": "Tình huống 2: Hội thoại khi phân vân có nên ứng tuyển vào công ty mơ ước không.",
+      "sprite": "izumi-vn/izumi_library/O01_happy.png"
+     },
+     {
+      "who": "はな",
+      "text": "このデザイン会社{がいしゃ}、倍率{ばいりつ}が高{たか}すぎて私{わたし}には無理{むり}かなあ…。",
+      "vi": "Công ty thiết kế này tỷ lệ chọi cao quá, chắc em không với tới nổi...",
+      "sprite": "cast/hana/hana_casual/O01_thinking.png",
+      "danmaku": [
+       {
+        "word": "倍率{ばいりつ}",
+        "meaning": "Tỷ lệ chọi",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "ふみ",
+      "text": "受{う}かるかどうかは出{だ}してみないとわからないよ。応募{おうぼ}するだけ応募{おうぼ}してみなよ！",
+      "vi": "Đỗ hay không phải nộp mới biết được chứ. Em cứ ứng tuyển thử một phen đi!",
+      "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+     },
+     {
+      "who": "はな",
+      "text": "もし書類{しょるい}で落{お}ちたらショックだけど、挑戦{ちょうせん}しないともっと悔{くや}しいですね。",
+      "vi": "Trượt vòng hồ sơ thì hơi buồn, nhưng không thử chắc còn tiếc hơn nữa.",
+      "sprite": "cast/hana/hana_casual/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "そうそう、受{う}けるだけ受{う}けてみれば、面接{めんせつ}の経験{けいけん}にもなるさ！",
+      "vi": "Chuẩn rồi, cứ thử ứng tuyển đi, ít nhất cũng tích thêm kinh nghiệm phỏng vấn mà!",
+      "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+     },
+     {
+      "who": "はな",
+      "text": "背中{せなか}を押{お}してくれてありがとうございます！今日{きょう}中{じゅう}に送{おく}ります！",
+      "vi": "Cảm ơn anh đã tiếp thêm động lực cho em! Em sẽ gửi trong hôm nay!",
+      "sprite": "cast/hana/hana_casual/O01_happy.png",
+      "danmaku": [
+       {
+        "word": "背中{せなか}を押{お}す",
+        "meaning": "Tiếp thêm động lực",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "いずみ先生",
+      "text": "迷{まよ}っている相手{あいて}の背中{せなか}をポンと押{お}すときにも大活躍{だいかつやく}する表現{ひょうげん}です。",
+      "vi": "Cách nói này cũng cực kỳ hữu ích khi muốn động viên người đang do dự.",
+      "sprite": "izumi-vn/izumi_library/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_library/O01_happy.png",
+    "board": {
+     "title": "Tình huống 2: Ứng tuyển công ty mơ ước",
+     "kaiwa": [
+      {
+       "who": "はな",
+       "text": "このデザイン会社{がいしゃ}、倍率{ばいりつ}が高{たか}すぎて私{わたし}には無理{むり}かなあ…。",
+       "vi": "Công ty thiết kế này tỷ lệ chọi cao quá, chắc em không với nổi...",
+       "atLine": 1
+      },
+      {
+       "who": "ふみ",
+       "text": "出{だ}してみないとわからないよ。[[応募{おうぼ}するだけ応募{おうぼ}してみなよ]]！",
+       "vi": "Phải nộp mới biết được chứ. Cứ ứng tuyển thử một phen đi!",
+       "atLine": 2
+      },
+      {
+       "who": "はな",
+       "text": "落{お}ちたらショックだけど、挑戦{ちょうせん}しないともっと悔{くや}しいですね。",
+       "vi": "Trượt thì hơi buồn, nhưng không thử chắc còn tiếc hơn nữa.",
+       "atLine": 3
+      },
+      {
+       "who": "ふみ",
+       "text": "[[受{う}けるだけ受{う}けてみれば]]、面接{めんせつ}の経験{けいけん}にもなるさ！",
+       "vi": "Cứ thử ứng tuyển đi, ít nhất cũng tích thêm kinh nghiệm phỏng vấn!",
+       "atLine": 4
+      },
+      {
+       "who": "はな",
+       "text": "背中{せなか}を押{お}してくれてありがとうございます！今日{きょう}中{じゅう}に送{おく}ります！",
+       "vi": "Cảm ơn anh đã tiếp thêm động lực! Em sẽ gửi trong hôm nay!",
+       "atLine": 5
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "star",
+    "overlay": {
+     "kind": "white_flash"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 32.212,
+    "accent_duration": 2.4
+   }
+  },
+  {
+   "id": 89,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:compare",
+   "args": [
+    "Phân biệt 「VるだけVてみる」 vs 「～てみる」",
+    "「VるだけVてみる」",
+    [
+     "Biết khó thành nhưng cứ thử",
+     "Tâm lý thử vận may đỡ tiếc",
+     "Lặp cùng một động từ"
+    ],
+    "「～てみる」",
+    [
+     "Thử làm một việc bình thường",
+     "Không hàm ý xác suất thấp",
+     "Dùng rộng rãi mọi tình huống"
+    ]
+   ],
+   "kwargs": {
+    "left_tone": "sky",
+    "right_tone": "sun"
+   },
+   "result": {
+    "template": "compare",
+    "title": "Phân biệt 「VるだけVてみる」 vs 「～てみる」",
+    "left": {
+     "title": "「VるだけVてみる」",
+     "items": [
+      "Biết khó thành nhưng cứ thử",
+      "Tâm lý thử vận may đỡ tiếc",
+      "Lặp cùng một động từ"
+     ],
+     "tone": "sky"
+    },
+    "right": {
+     "title": "「～てみる」",
+     "items": [
+      "Thử làm một việc bình thường",
+      "Không hàm ý xác suất thấp",
+      "Dùng rộng rãi mọi tình huống"
+     ],
+     "tone": "sun"
+    }
+   }
+  },
+  {
+   "id": 90,
+   "kind": "patch",
+   "target": {
+    "$ref": 89
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "compare",
+      "title": "Phân biệt 「VるだけVてみる」 vs 「～てみる」",
+      "left": {
+       "title": "「VるだけVてみる」",
+       "items": [
+        "Biết khó thành nhưng cứ thử",
+        "Tâm lý thử vận may đỡ tiếc",
+        "Lặp cùng một động từ"
+       ],
+       "tone": "sky"
+      },
+      "right": {
+       "title": "「～てみる」",
+       "items": [
+        "Thử làm một việc bình thường",
+        "Không hàm ý xác suất thấp",
+        "Dùng rộng rãi mọi tình huống"
+       ],
+       "tone": "sun"
+      },
+      "background": "scenes/background/clean_pastel_anime_home_kitchen_071a3224.webp"
+     }
+    }
+   ]
+  },
+  {
+   "id": 91,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_library",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_library/O01_pointing.png"
+  },
+  {
+   "id": 92,
+   "kind": "patch",
+   "target": {
+    "$ref": 89
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "compare",
+      "title": "Phân biệt 「VるだけVてみる」 vs 「～てみる」",
+      "left": {
+       "title": "「VるだけVてみる」",
+       "items": [
+        "Biết khó thành nhưng cứ thử",
+        "Tâm lý thử vận may đỡ tiếc",
+        "Lặp cùng một động từ"
+       ],
+       "tone": "sky"
+      },
+      "right": {
+       "title": "「～てみる」",
+       "items": [
+        "Thử làm một việc bình thường",
+        "Không hàm ý xác suất thấp",
+        "Dùng rộng rãi mọi tình huống"
+       ],
+       "tone": "sun"
+      },
+      "background": "scenes/background/clean_pastel_anime_home_kitchen_071a3224.webp",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 93,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    118
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 94,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 2
+    },
+    {
+     "$ref": 89
+    },
+    115,
+    119
+   ],
+   "kwargs": {
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent": "badge_aha",
+    "accent_at": {
+     "$ref": 93
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "$ref": 89
+   }
+  },
+  {
+   "id": 95,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    120,
+    120
+   ],
+   "kwargs": {
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "happy.png",
+    "bubbles": {
+     "$dict": [
+      [
+       120,
+       {
+        "$tuple": [
+         "総{そう}まとめ会話{かいわ}",
+         "Hội thoại tổng hợp: Đêm trước hạn nộp"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ]
+   },
+   "result": {
+    "template": "vn",
+    "cue": 120,
+    "until_cue": 120,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "では、5つの文法{ぶんぽう}がぜんぶ入{はい}ったまとめの会話{かいわ}を聞{き}きましょう！",
+      "vi": "Bây giờ cùng nghe đoạn hội thoại tổng hợp đủ cả 5 mẫu ngữ pháp nhé!",
+      "sprite": "izumi-vn/izumi_library/O01_happy.png",
+      "bubble": {
+       "word": "総{そう}まとめ会話{かいわ}",
+       "meaning": "Hội thoại tổng hợp: Đêm trước hạn nộp"
+      }
+     }
+    ],
+    "sprite": "izumi-vn/izumi_library/O01_happy.png",
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ]
+   }
+  },
+  {
+   "id": 96,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.dialogue",
+   "args": [
+    {
+     "$ref": 2
+    },
+    121,
+    128
+   ],
+   "kwargs": {
+    "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+    "title": "Hội thoại: Hoàn thành bài tự luận",
+    "hide_sprite": true
+   },
+   "result": {
+    "template": "dialogue",
+    "cue": 121,
+    "until_cue": 128,
+    "lines": [
+     {
+      "who": "はな",
+      "text": "ふみ先輩{せんぱい}、昨日{きのう}はエントリーシートを夜中{よなか}まで悩{なや}んだあげく、白紙{はくし}のままなんです…。",
+      "vi": "Anh Fumi, tối qua em vắt óc viết tự luận tới khuya, rốt cuộc vẫn trắng trang...",
+      "cue": 121
+     },
+     {
+      "who": "ふみ",
+      "text": "はは、そこまで考{かんが}え込{こ}むもんじゃないよ。まず箇条書{かじょうが}きにしてみなよ。",
+      "vi": "Haha, không nên nghĩ quẩn tới mức đó đâu. Em cứ gạch đầu dòng ý chính trước đi.",
+      "cue": 122
+     },
+     {
+      "who": "はな",
+      "text": "でも、締{し}め切{き}りが明日{あした}の朝{あさ}じゃ、もう直{なお}しようがない気{き}がして…。",
+      "vi": "Nhưng hạn nộp là sáng mai rồi, em thấy chẳng còn cách nào sửa kịp nữa...",
+      "cue": 123
+     },
+     {
+      "who": "ふみ",
+      "text": "まだ時間{じかん}はあるよ！要点{ようてん}さえまとまれば、文章{ぶんしょう}はすぐ仕上{しあ}がるさ。",
+      "vi": "Vẫn còn thời gian mà! Chỉ cần gom được ý chính thì bài viết sẽ xong ngay thôi.",
+      "cue": 124
+     },
+     {
+      "who": "はな",
+      "text": "本当{ほんとう}ですか？うまく書{か}けるか不安{ふあん}だけど、書{か}くだけ書{か}いてみます！",
+      "vi": "Thật không ạ? Em hơi lo viết chưa hay, nhưng cứ thử viết hết sức xem sao!",
+      "cue": 125
+     },
+     {
+      "who": "ふみ",
+      "text": "その意気{いき}！最初{さいしょ}の1行{いちぎょう}さえ書{か}けば、あとは勢{いきお}いで進{すす}むもんだよ。",
+      "vi": "Đúng khí thế đó! Chỉ cần viết xong dòng đầu tiên là mấy dòng sau tự trôi thôi.",
+      "cue": 126
+     },
+     {
+      "who": "はな",
+      "text": "ありがとうございます！じゃあ、コーヒーを飲{の}んで今{いま}から一気{いっき}に書{か}きます！",
+      "vi": "Em cảm ơn anh! Vậy em uống ngụm cà phê rồi viết một lèo ngay đây ạ!",
+      "cue": 127
+     },
+     {
+      "who": "ふみ",
+      "text": "よし、書{か}き終{お}わったら見{み}てあげるから、がんばって！",
+      "vi": "Được rồi, viết xong đưa anh xem giúp cho, cố lên nhé!",
+      "cue": 128
+     }
+    ],
+    "layout": "bubbles",
+    "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+    "title": "Hội thoại: Hoàn thành bài tự luận",
+    "hide_sprite": true
+   }
+  },
+  {
+   "id": 97,
+   "kind": "patch",
+   "target": {
+    "$ref": 96
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/0/text",
+     "value": "ふみ先輩{せんぱい}、昨日{きのう}はエントリーシートを夜中{よなか}まで[[悩{なや}んだあげく]]、白紙{はくし}のままなんです…。"
+    },
+    {
+     "op": "replace",
+     "path": "/lines/1/text",
+     "value": "はは、そこまで[[考{かんが}え込{こ}むもんじゃない]]よ。まず箇条書{かじょうが}きにしてみなよ。"
+    },
+    {
+     "op": "replace",
+     "path": "/lines/2/text",
+     "value": "でも、締{し}め切{き}りが明日{あした}の朝{あさ}じゃ、もう[[直{なお}しようがない]]気{き}がして…。"
+    },
+    {
+     "op": "replace",
+     "path": "/lines/3/text",
+     "value": "まだ時間{じかん}はあるよ！[[要点{ようてん}さえまとまれば]]、文章{ぶんしょう}はすぐ仕上{しあ}がるさ。"
+    },
+    {
+     "op": "replace",
+     "path": "/lines/4/text",
+     "value": "本当{ほんとう}ですか？うまく書{か}けるか不安{ふあん}だけど、[[書{か}くだけ書{か}いてみます]]！"
+    },
+    {
+     "op": "replace",
+     "path": "/lines/5/text",
+     "value": "その意気{いき}！最初{さいしょ}の[[1行{いちぎょう}さえ書{か}けば]]、あとは勢{いきお}いで進{すす}むもんだよ。"
+    }
+   ]
+  },
+  {
+   "id": 98,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 2
+    },
+    {
+     "$ref": 96
+    },
+    121,
+    128
+   ],
+   "kwargs": {
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "hide_sprite": true
+   },
+   "result": {
+    "$ref": 96
+   }
+  },
+  {
+   "id": 99,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    129,
+    129
+   ],
+   "kwargs": {
+    "bg": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "sprite": "pointing.png",
+    "bubbles": {
+     "$dict": [
+      [
+       129,
+       {
+        "$tuple": [
+         "実力{じつりょく}チェック！",
+         "Kiểm tra nhanh trình độ N2"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "next_stop_hud",
+     "label": "Next lesson",
+     "opacity": 0.96
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ]
+   },
+   "result": {
+    "template": "vn",
+    "cue": 129,
+    "until_cue": 129,
+    "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ここからはエヌツーレベルの確認{かくにん}テストを3問{さんもん}やりましょう！",
+      "vi": "Giờ ta cùng làm 3 câu trắc nghiệm kiểm tra trình độ N2 nhé!",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png",
+      "bubble": {
+       "word": "実力{じつりょく}チェック！",
+       "meaning": "Kiểm tra nhanh trình độ N2"
+      }
+     }
+    ],
+    "sprite": "izumi-vn/izumi_library/O01_pointing.png",
+    "overlay": {
+     "kind": "next_stop_hud",
+     "label": "Next lesson",
+     "opacity": 0.96
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ]
+   }
+  },
+  {
+   "id": 100,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.utterance",
+   "args": [
+    {
+     "$ref": 9
+    },
+    130
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "Utterance"
+   }
+  },
+  {
+   "id": 101,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 2
+    },
+    130,
+    131
+   ],
+   "kwargs": {
+    "question": "あきらめずに続{つづ}け（　）、きっといつか道{みち}は開{ひら}けます。",
+    "options": [
+     "ようがなく",
+     "さえすれば",
+     "あげくに",
+     "ものではない"
+    ],
+    "answer": 1,
+    "explain": "Nêu điều kiện tối thiểu sau thể 「ます」: dùng 「さえすれば」.",
+    "delay": 5.0,
+    "title": "Trắc nghiệm 1/3: JLPT N2",
+    "think": 5
+   },
+   "result": {
+    "template": "practice",
+    "cue": 130,
+    "until_cue": 131,
+    "title": "Trắc nghiệm 1/3: JLPT N2",
+    "question": "あきらめずに続{つづ}け（　）、きっといつか道{みち}は開{ひら}けます。",
+    "options": [
+     "ようがなく",
+     "さえすれば",
+     "あげくに",
+     "ものではない"
+    ],
+    "answer": 1,
+    "think": 5,
+    "delay": 5.0,
+    "explain": "Nêu điều kiện tối thiểu sau thể 「ます」: dùng 「さえすれば」."
+   }
+  },
+  {
+   "id": 102,
+   "kind": "patch",
+   "target": {
+    "$ref": 101
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "practice",
+      "cue": 130,
+      "until_cue": 131,
+      "title": "Trắc nghiệm 1/3: JLPT N2",
+      "question": "あきらめずに続{つづ}け（　）、きっといつか道{みち}は開{ひら}けます。",
+      "options": [
+       "ようがなく",
+       "さえすれば",
+       "あげくに",
+       "ものではない"
+      ],
+      "answer": 1,
+      "think": 5,
+      "delay": 5.0,
+      "explain": "Nêu điều kiện tối thiểu sau thể 「ます」: dùng 「さえすれば」.",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp"
+     }
+    }
+   ]
+  },
+  {
+   "id": 103,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_library",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_library/O01_pointing.png"
+  },
+  {
+   "id": 104,
+   "kind": "patch",
+   "target": {
+    "$ref": 101
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "practice",
+      "cue": 130,
+      "until_cue": 131,
+      "title": "Trắc nghiệm 1/3: JLPT N2",
+      "question": "あきらめずに続{つづ}け（　）、きっといつか道{みち}は開{ひら}けます。",
+      "options": [
+       "ようがなく",
+       "さえすれば",
+       "あげくに",
+       "ものではない"
+      ],
+      "answer": 1,
+      "think": 5,
+      "delay": 5.0,
+      "explain": "Nêu điều kiện tối thiểu sau thể 「ます」: dùng 「さえすれば」.",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 105,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 2
+    },
+    {
+     "$ref": 101
+    },
+    130,
+    131
+   ],
+   "kwargs": {
+    "sfx": [
+     {
+      "kind": "ting"
+     }
+    ]
+   },
+   "result": {
+    "$ref": 101
+   }
+  },
+  {
+   "id": 106,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.utterance",
+   "args": [
+    {
+     "$ref": 9
+    },
+    132
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "Utterance"
+   }
+  },
+  {
+   "id": 107,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 2
+    },
+    132,
+    133
+   ],
+   "kwargs": {
+    "question": "鍵{かぎ}も暗証{あんしょう}番号{ばんごう}も忘{わす}れたので、ロッカーの開{あ}け（　）。",
+    "options": [
+     "ようがない",
+     "きれない",
+     "もんじゃない",
+     "だけ開{あ}けてみる"
+    ],
+    "answer": 0,
+    "explain": "Không có phương tiện/cách nào mở được: dùng 「ようがない」.",
+    "delay": 5.1,
+    "title": "Trắc nghiệm 2/3: JLPT N2",
+    "think": 5
+   },
+   "result": {
+    "template": "practice",
+    "cue": 132,
+    "until_cue": 133,
+    "title": "Trắc nghiệm 2/3: JLPT N2",
+    "question": "鍵{かぎ}も暗証{あんしょう}番号{ばんごう}も忘{わす}れたので、ロッカーの開{あ}け（　）。",
+    "options": [
+     "ようがない",
+     "きれない",
+     "もんじゃない",
+     "だけ開{あ}けてみる"
+    ],
+    "answer": 0,
+    "think": 5,
+    "delay": 5.1,
+    "explain": "Không có phương tiện/cách nào mở được: dùng 「ようがない」."
+   }
+  },
+  {
+   "id": 108,
+   "kind": "patch",
+   "target": {
+    "$ref": 107
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "practice",
+      "cue": 132,
+      "until_cue": 133,
+      "title": "Trắc nghiệm 2/3: JLPT N2",
+      "question": "鍵{かぎ}も暗証{あんしょう}番号{ばんごう}も忘{わす}れたので、ロッカーの開{あ}け（　）。",
+      "options": [
+       "ようがない",
+       "きれない",
+       "もんじゃない",
+       "だけ開{あ}けてみる"
+      ],
+      "answer": 0,
+      "think": 5,
+      "delay": 5.1,
+      "explain": "Không có phương tiện/cách nào mở được: dùng 「ようがない」.",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp"
+     }
+    }
+   ]
+  },
+  {
+   "id": 109,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_library",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_library/O01_pointing.png"
+  },
+  {
+   "id": 110,
+   "kind": "patch",
+   "target": {
+    "$ref": 107
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "practice",
+      "cue": 132,
+      "until_cue": 133,
+      "title": "Trắc nghiệm 2/3: JLPT N2",
+      "question": "鍵{かぎ}も暗証{あんしょう}番号{ばんごう}も忘{わす}れたので、ロッカーの開{あ}け（　）。",
+      "options": [
+       "ようがない",
+       "きれない",
+       "もんじゃない",
+       "だけ開{あ}けてみる"
+      ],
+      "answer": 0,
+      "think": 5,
+      "delay": 5.1,
+      "explain": "Không có phương tiện/cách nào mở được: dùng 「ようがない」.",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 111,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 2
+    },
+    {
+     "$ref": 107
+    },
+    132,
+    133
+   ],
+   "kwargs": {
+    "sfx": [
+     {
+      "kind": "ting"
+     }
+    ]
+   },
+   "result": {
+    "$ref": 107
+   }
+  },
+  {
+   "id": 112,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.utterance",
+   "args": [
+    {
+     "$ref": 9
+    },
+    134
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "Utterance"
+   }
+  },
+  {
+   "id": 113,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 2
+    },
+    134,
+    135
+   ],
+   "kwargs": {
+    "question": "さんざん議論{ぎろん}した（　）、結論{けつろん}が出{で}ずに会議{かいぎ}は終{お}わった。",
+    "options": [
+     "ものの",
+     "ばかりに",
+     "あげく",
+     "だけ"
+    ],
+    "answer": 2,
+    "explain": "Sau quá trình dài dẫn đến kết quả đáng tiếc: dùng 「あげく」.",
+    "delay": 5.2,
+    "title": "Trắc nghiệm 3/3: JLPT N2",
+    "think": 5
+   },
+   "result": {
+    "template": "practice",
+    "cue": 134,
+    "until_cue": 135,
+    "title": "Trắc nghiệm 3/3: JLPT N2",
+    "question": "さんざん議論{ぎろん}した（　）、結論{けつろん}が出{で}ずに会議{かいぎ}は終{お}わった。",
+    "options": [
+     "ものの",
+     "ばかりに",
+     "あげく",
+     "だけ"
+    ],
+    "answer": 2,
+    "think": 5,
+    "delay": 5.2,
+    "explain": "Sau quá trình dài dẫn đến kết quả đáng tiếc: dùng 「あげく」."
+   }
+  },
+  {
+   "id": 114,
+   "kind": "patch",
+   "target": {
+    "$ref": 113
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "practice",
+      "cue": 134,
+      "until_cue": 135,
+      "title": "Trắc nghiệm 3/3: JLPT N2",
+      "question": "さんざん議論{ぎろん}した（　）、結論{けつろん}が出{で}ずに会議{かいぎ}は終{お}わった。",
+      "options": [
+       "ものの",
+       "ばかりに",
+       "あげく",
+       "だけ"
+      ],
+      "answer": 2,
+      "think": 5,
+      "delay": 5.2,
+      "explain": "Sau quá trình dài dẫn đến kết quả đáng tiếc: dùng 「あげく」.",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp"
+     }
+    }
+   ]
+  },
+  {
+   "id": 115,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_library",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_library/O01_pointing.png"
+  },
+  {
+   "id": 116,
+   "kind": "patch",
+   "target": {
+    "$ref": 113
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "practice",
+      "cue": 134,
+      "until_cue": 135,
+      "title": "Trắc nghiệm 3/3: JLPT N2",
+      "question": "さんざん議論{ぎろん}した（　）、結論{けつろん}が出{で}ずに会議{かいぎ}は終{お}わった。",
+      "options": [
+       "ものの",
+       "ばかりに",
+       "あげく",
+       "だけ"
+      ],
+      "answer": 2,
+      "think": 5,
+      "delay": 5.2,
+      "explain": "Sau quá trình dài dẫn đến kết quả đáng tiếc: dùng 「あげく」.",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 117,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 2
+    },
+    {
+     "$ref": 113
+    },
+    134,
+    135
+   ],
+   "kwargs": {
+    "sfx": [
+     {
+      "kind": "ting"
+     }
+    ]
+   },
+   "result": {
+    "$ref": 113
+   }
+  },
+  {
+   "id": 118,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "Lưu ý sắc thái N2 (43〜47)",
+    [
+     {
+      "$tuple": [
+       "「～ものではない」",
+       "Không dùng răn dạy cấp trên",
+       "🚫",
+       137
+      ]
+     },
+     {
+      "$tuple": [
+       "「～あげく」",
+       "Kết quả xấu, khác 「ものの」",
+       "⚠️",
+       139
+      ]
+     },
+     {
+      "$tuple": [
+       "「～ようがない」",
+       "Thiếu cách, khác 「きれない」",
+       "📌",
+       139
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "Lưu ý sắc thái N2 (43〜47)",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "「～ものではない」",
+      "vi": "Không dùng răn dạy cấp trên",
+      "at": 137,
+      "icon": "🚫"
+     },
+     {
+      "jp": "「～あげく」",
+      "vi": "Kết quả xấu, khác 「ものの」",
+      "at": 139,
+      "icon": "⚠️"
+     },
+     {
+      "jp": "「～ようがない」",
+      "vi": "Thiếu cách, khác 「きれない」",
+      "at": 139,
+      "icon": "📌"
+     }
+    ]
+   }
+  },
+  {
+   "id": 119,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    137
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 120,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    136,
+    139
+   ],
+   "kwargs": {
+    "bg": "scenes/background/school_library_background_illust__32b81220.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 118
+    },
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "stamp_ng",
+    "accent_at": {
+     "$ref": 119
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "template": "vn",
+    "cue": 136,
+    "until_cue": 139,
+    "background": "scenes/background/school_library_background_illust__32b81220.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "先生{せんせい}、部長{ぶちょう}に「そんなこと言{い}うもんじゃないですよ」って言{い}ってもいいですか？",
+      "vi": "Cô ơi, em dùng 「もんじゃない」 khuyên trưởng phòng \"không nên nói thế\" được không ạ?",
+      "sprite": "cast/hana/hana_casual/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "ストップ、はな！上司{じょうし}にそれ言{い}ったらめちゃくちゃ失礼{しつれい}だよ！",
+      "vi": "Dừng lại Hana! Nói câu đó với cấp trên là cực kỳ thất lễ đấy nhé!",
+      "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「ものではない」は上{うえ}から諭{さと}す表現{ひょうげん}なので、目上{めうえ}の人{ひと}には使{つか}いません。",
+      "vi": "「ものではない」 mang sắc thái khuyên răn từ trên xuống nên không dùng với người trên.",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "また、「あげく」は悪{わる}い結果{けっか}、「ものの」は逆接{ぎゃくせつ}としっかり区別{くべつ}しましょう。",
+      "vi": "Ngoài ra, nhớ phân biệt rõ 「あげく」 (kết quả xấu) và 「ものの」 (đối lập) nhé.",
+      "sprite": "izumi-vn/izumi_library/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_library/O01_pointing.png",
+    "board": {
+     "title": "Lưu ý sắc thái N2 (43〜47)",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "「～ものではない」",
+       "vi": "Không dùng răn dạy cấp trên",
+       "icon": "🚫",
+       "atLine": 1
+      },
+      {
+       "jp": "「～あげく」",
+       "vi": "Kết quả xấu, khác 「ものの」",
+       "icon": "⚠️",
+       "atLine": 3
+      },
+      {
+       "jp": "「～ようがない」",
+       "vi": "Thiếu cách, khác 「きれない」",
+       "icon": "📌",
+       "atLine": 3
+      }
+     ]
+    },
+    "accent": "stamp_ng",
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 7.199,
+    "accent_duration": 2.4
+   }
+  },
+  {
+   "id": 121,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    145
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 122,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 2
+    },
+    140,
+    146
+   ],
+   "kwargs": {
+    "bg": "scenes/background/bg_riverside_sunset.webp",
+    "sprite": "happy.png",
+    "bubbles": {
+     "$dict": [
+      [
+       140,
+       {
+        "$tuple": [
+         "会話{かいわ}チャレンジ！",
+         "Thử thách đặt câu của riêng bạn!"
+        ]
+       }
+      ],
+      [
+       141,
+       {
+        "$tuple": [
+         "問{とい}1：「～さえ～ば」",
+         "Nói điều kiện giúp bạn có động lực mỗi ngày!"
+        ]
+       }
+      ],
+      [
+       143,
+       {
+        "$tuple": [
+         "問{とい}2：「VるだけVてみる」",
+         "Nói 1 điều năm nay bạn muốn thử thách!"
+        ]
+       }
+      ],
+      [
+       145,
+       {
+        "$tuple": [
+         "43〜47 クリア！",
+         "Nhớ ôn nối tiếp phần 48〜52 nhé!"
+        ]
+       }
+      ]
+     ]
+    },
+    "sfx": [
+     {
+      "kind": "ting"
+     }
+    ],
+    "accent": "confetti_burst",
+    "accent_at": {
+     "$ref": 121
+    },
+    "accent_duration": 2.6
+   },
+   "result": {
+    "template": "vn",
+    "cue": 140,
+    "until_cue": 146,
+    "background": "scenes/background/bg_riverside_sunset.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "最後{さいご}に、自分{じぶん}の言葉{ことば}で答{こた}える会話{かいわ}チャレンジです！",
+      "vi": "Cuối cùng là thử thách tự đặt câu bằng chính lời của các bạn!",
+      "sprite": "izumi-vn/izumi_library/O01_happy.png",
+      "bubble": {
+       "word": "会話{かいわ}チャレンジ！",
+       "meaning": "Thử thách đặt câu của riêng bạn!"
+      }
+     },
+     {
+      "who": "いずみ先生",
+      "text": "問{とい}1。「～さえ～ば」を使{つか}って、あなたが毎日{まいにち}がんばれる条件{じょうけん}を言{い}ってみて！",
+      "vi": "Câu 1: Hãy dùng 「～さえ～ば」 nói điều kiện giúp bạn có động lực mỗi ngày xem!",
+      "sprite": "izumi-vn/izumi_library/O01_happy.png",
+      "bubble": {
+       "word": "問{とい}1：「～さえ～ば」",
+       "meaning": "Nói điều kiện giúp bạn có động lực mỗi ngày!"
+      }
+     },
+     {
+      "who": "ふみ",
+      "text": "僕{ぼく}なら「おいしいコーヒーさえあれば、午前中{ごぜんちゅう}はがんばれる」かな！",
+      "vi": "Nếu là mình thì \"Chỉ cần có cà phê ngon là buổi sáng cố gắng được ngay\"!",
+      "sprite": "cast/fumi/fumi_casual/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "問{とい}2。「VるだけVてみる」で、今年{ことし}挑戦{ちょうせん}したいことを言{い}ってみましょう！",
+      "vi": "Câu 2: Dùng 「VるだけVてみる」 nói một điều năm nay bạn muốn thử thách xem!",
+      "sprite": "izumi-vn/izumi_library/O01_happy.png",
+      "bubble": {
+       "word": "問{とい}2：「VるだけVてみる」",
+       "meaning": "Nói 1 điều năm nay bạn muốn thử thách!"
+      }
+     },
+     {
+      "who": "はな",
+      "text": "「エヌツー合格{ごうかく}、受{う}けるだけ受{う}けてみます！」…バッチリですね！",
+      "vi": "\"Kỳ thi N2, em cứ đăng ký thi thử một phen xem sao!\"... chuẩn luôn rồi!",
+      "sprite": "cast/hana/hana_casual/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}の43番{ばん}から47番{ばん}、ぜひ次{つぎ}の48番{ばん}から52番{ばん}へつなげて復習{ふくしゅう}してね。",
+      "vi": "5 mẫu 43 đến 47 hôm nay, nhớ ôn nối tiếp sang phần 48 đến 52 nhé!",
+      "sprite": "izumi-vn/izumi_library/O01_happy.png",
+      "bubble": {
+       "word": "43〜47 クリア！",
+       "meaning": "Nhớ ôn nối tiếp phần 48〜52 nhé!"
+      }
+     },
+     {
+      "who": "いずみ先生",
+      "text": "チャンスさえあれば一歩{いっぽ}踏{ふ}み出{だ}してみましょう。お疲{つか}れ様{さま}でした！",
+      "vi": "Chỉ cần có cơ hội hãy mạnh dạn bước tới nhé. Vất vả cho mọi người rồi!",
+      "sprite": "izumi-vn/izumi_library/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_library/O01_happy.png",
+    "accent": "confetti_burst",
+    "sfx": [
+     {
+      "kind": "ting"
+     }
+    ],
+    "accent_at": 38.699,
+    "accent_duration": 2.6
+   }
+  },
+  {
+   "id": 123,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.save",
+   "args": [
+    {
+     "$ref": 2
+    },
+    [
+     {
+      "$ref": 5
+     },
+     {
+      "$ref": 14
+     },
+     {
+      "$ref": 15
+     },
+     {
+      "$ref": 22
+     },
+     {
+      "$ref": 25
+     },
+     {
+      "$ref": 28
+     },
+     {
+      "$ref": 31
+     },
+     {
+      "$ref": 34
+     },
+     {
+      "$ref": 37
+     },
+     {
+      "$ref": 38
+     },
+     {
+      "$ref": 44
+     },
+     {
+      "$ref": 51
+     },
+     {
+      "$ref": 54
+     },
+     {
+      "$ref": 55
+     },
+     {
+      "$ref": 61
+     },
+     {
+      "$ref": 68
+     },
+     {
+      "$ref": 71
+     },
+     {
+      "$ref": 72
+     },
+     {
+      "$ref": 78
+     },
+     {
+      "$ref": 85
+     },
+     {
+      "$ref": 88
+     },
+     {
+      "$ref": 89
+     },
+     {
+      "$ref": 95
+     },
+     {
+      "$ref": 96
+     },
+     {
+      "$ref": 99
+     },
+     {
+      "$ref": 101
+     },
+     {
+      "$ref": 107
+     },
+     {
+      "$ref": 113
+     },
+     {
+      "$ref": 120
+     },
+     {
+      "$ref": 122
+     }
+    ]
+   ],
+   "kwargs": {
+    "check": true,
+    "strict": true
+   },
+   "result": {
+    "$lesson_path": "try-n2-43-47.visuals.json"
+   }
+  },
+  {
+   "id": 124,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:short",
+   "args": [
+    {
+     "$ref": 2
+    }
+   ],
+   "kwargs": {
+    "start": {
+     "$tuple": [
+      3,
+      3
+     ]
+    },
+    "grammar": {
+     "cue": 6,
+     "title": "Mẫu 43: 「～さえ～ば」",
+     "parts": [
+      {
+       "$tuple": [
+        "N + さえ",
+        "Danh từ",
+        "pink"
+       ]
+      },
+      {
+       "$tuple": [
+        "Vます + さえ",
+        "Động từ",
+        "sky"
+       ]
+      },
+      {
+       "$tuple": [
+        "…ば／すれば",
+        "Chỉ cần...",
+        "sun"
+       ]
+      }
+     ],
+     "join": "+",
+     "result": {
+      "$tuple": [
+       "十分{じゅうぶん}・安心{あんしん}",
+       "Đủ điều kiện"
+      ]
+     },
+     "note": "Nhấn mạnh điều kiện tối thiểu duy nhất."
+    },
+    "examples": [
+     {
+      "$tuple": [
+       "[[ネット環境{かんきょう}さえよければ]]十分{じゅうぶん}です！",
+       "Chỉ cần mạng Internet ổn là đủ!",
+       6
+      ]
+     },
+     {
+      "$tuple": [
+       "ゆっくり[[話{はな}しさえすれば]]絶対{ぜったい}伝{つた}わるよ。",
+       "Chỉ cần nói chậm là chắc chắn hiểu.",
+       7
+      ]
+     }
+    ],
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "pointing.png",
+    "examples_title": "Ví dụ cốt lõi: 「～さえ～ば」"
+   },
+   "result": 6
+  }
+ ],
+ "outputs": [],
+ "raised": null,
+ "complete": true,
+ "issues": []
+}

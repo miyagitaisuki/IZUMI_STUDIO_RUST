@@ -1,0 +1,9 @@
+GATE: 04-doc
+CMD: env RUSTDOCFLAGS=-D warnings /c/Users/miyag/.cargo/bin/cargo doc --workspace --no-deps
+START_UTC: 2026-12-11T08:50:53Z
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.56s
+   Generated D:\AI\izumi-studio-rust\target\doc\izumi\index.html and 13 other files
+END_UTC: 2026-12-11T08:50:54Z
+EXIT: 0
+ELAPSED_MS: 766
+STATUS: PASS

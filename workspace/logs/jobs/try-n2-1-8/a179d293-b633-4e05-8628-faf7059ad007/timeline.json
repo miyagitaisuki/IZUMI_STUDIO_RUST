@@ -1,0 +1,59 @@
+{
+  "job_id": "a179d293-b633-4e05-8628-faf7059ad007",
+  "lesson": "try-n2-1-8",
+  "status": "failed",
+  "total_duration_ms": 37,
+  "corrupt_lines": 0,
+  "phases": [
+    {
+      "phase": "job_start",
+      "status": "started",
+      "elapsed_ms": 0,
+      "ts_ms": 1796832265381
+    },
+    {
+      "phase": "failed",
+      "status": "failed",
+      "elapsed_ms": 247,
+      "ts_ms": 1796832265629
+    }
+  ],
+  "stages": [
+    {
+      "stage": "imeji assets",
+      "phase": "image",
+      "start_ts_ms": 1796832265382,
+      "finish_ts_ms": 1796832265392,
+      "duration_ms": 9,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "blender shot_01_hook_recruitment",
+      "phase": "video",
+      "start_ts_ms": 1796832265394,
+      "finish_ts_ms": 1796832265399,
+      "duration_ms": 4,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "blender shot_02_grammar_focus",
+      "phase": "video",
+      "start_ts_ms": 1796832265401,
+      "finish_ts_ms": 1796832265406,
+      "duration_ms": 4,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "vislib_toml",
+      "phase": "script",
+      "start_ts_ms": 1796832265407,
+      "finish_ts_ms": 1796832265428,
+      "duration_ms": 20,
+      "status": "failed",
+      "exit_code": 1
+    }
+  ]
+}

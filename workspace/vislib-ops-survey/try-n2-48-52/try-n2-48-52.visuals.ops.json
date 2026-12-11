@@ -1,0 +1,437 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "try-n2-48-52",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "doi-chieu.md",
+   "sha256": "72bf5795c72f413b9c20caba1421e33b626a2c9ed0b1529c1ea4206376645ecb"
+  },
+  {
+   "path": "layout_report.json",
+   "sha256": "a18751347e5293b680e3261a58dc4acfd348b1affc7eccfe8aa5a9fe6277cabb"
+  },
+  {
+   "path": "make_visuals.py",
+   "sha256": "58dcdbf5715afd0e5188268c7da5b4627c50c73e7d65ec47703fc3514c9f4d1a"
+  },
+  {
+   "path": "project.yaml",
+   "sha256": "4f12153e1c44846e01119b941f2d12338ec9b6305a0ee2ea8a3b8f1a9957abcc"
+  },
+  {
+   "path": "storyboard.json",
+   "sha256": "5b9987a27e70b2503d6935efd1046ea8421cd44ad15f9cfa71c911086207bee5"
+  },
+  {
+   "path": "try-n2-48-52.audio_manifest.json",
+   "sha256": "b102a54a7a7af9888f25a558b3538d5bac52204591ef050b37403282c94cdcb0"
+  },
+  {
+   "path": "try-n2-48-52.audio_queries.json",
+   "sha256": "6ae023af71124fdbc7d6077491c8a22b183b18343bf9ee1984518533a8a90927"
+  },
+  {
+   "path": "try-n2-48-52.description.txt",
+   "sha256": "9c8fa9c23fa76a6ce77a0a964ef3c36fe1e721c123d60f1c2c27a718b149951d"
+  },
+  {
+   "path": "try-n2-48-52.import.txt",
+   "sha256": "4e005bd654496ee4ef23ba33ad5b2089aab8bb5688474e11ccbfd58e5fbebd17"
+  },
+  {
+   "path": "try-n2-48-52.ink-events.json",
+   "sha256": "ff6edeb13d70a86f3733decf888c54ef4e421d10ebf51d4b1346aef280ba8b30"
+  },
+  {
+   "path": "try-n2-48-52.intro.json",
+   "sha256": "b5cd12c75581c859ece9e067f0bd600b1de3dde205a8f33f06fb434c3bce830b"
+  },
+  {
+   "path": "try-n2-48-52.markers.json",
+   "sha256": "c6f1b0a42b17f97550274ac1e91823df54e3d7554295e9475d9a8aae231e8594"
+  },
+  {
+   "path": "try-n2-48-52.outro.json",
+   "sha256": "41fc86700c8bbb4941215b9e4305f4f05898fde48766738c3299bbbb7f2cb8c9"
+  },
+  {
+   "path": "try-n2-48-52.project.json",
+   "sha256": "91205c56a62f5d7ecc143490f8317ce5a46aaa204af1a5c9a770353394ac7ea4"
+  },
+  {
+   "path": "try-n2-48-52.qc-lines.json",
+   "sha256": "7420ab74e4f18f1c9aa97007b46ecfafcf3405d98e9a1e873fa3b785fd8ebb39"
+  },
+  {
+   "path": "try-n2-48-52.qc.json",
+   "sha256": "df1aab781e994dd1f1f459fdeb4a6ddca9703072c5584f85136f569e98ee7ec4"
+  },
+  {
+   "path": "try-n2-48-52.render-cache.json",
+   "sha256": "dd2de47726800744e9c7c929f0ff38cf5c28a11dab2721113185984ffd58a952"
+  },
+  {
+   "path": "try-n2-48-52.script.txt",
+   "sha256": "e33d1b834dbfd85ce69f39e138be50325e8aa396de31ffc8cde7cff7447549ec"
+  },
+  {
+   "path": "try-n2-48-52.script.vi.txt",
+   "sha256": "ac933817f21df0c5fa83ed7c960dfd02f52083579e4fe2bc2978ede8d570510c"
+  },
+  {
+   "path": "try-n2-48-52.sfx-events.json",
+   "sha256": "dc710a339d174ba23e8985f1a0be59b38673fc3c65af20e8ed4646921558a98b"
+  },
+  {
+   "path": "try-n2-48-52.short.description.txt",
+   "sha256": "b6685960e1fde54d7e2ba232484be845b0effb65e6a715050b7c65ea21e6a344"
+  },
+  {
+   "path": "try-n2-48-52.short.visuals.json",
+   "sha256": "85c4a8602044a2fa221cb2fd7156b0e4aa5c570ce4a77f2ab29f4bad6df75a70"
+  },
+  {
+   "path": "try-n2-48-52.thumb.json",
+   "sha256": "e245f726b93f12f9c7b9b2ccc2bec0eb1a7218a71367fe9916913e45e076ec2b"
+  },
+  {
+   "path": "try-n2-48-52.thumb.png",
+   "sha256": "1b07a7b7261bbfb418f680ee60acada71e6e601c6675a1fa55783618da86ab71"
+  },
+  {
+   "path": "try-n2-48-52.tts.json",
+   "sha256": "468bc2eebd9f7cb8748cde8acb2ac4d093443d96d5a02581c1f03168b3b240d4"
+  },
+  {
+   "path": "try-n2-48-52.visuals.json",
+   "sha256": "43fda6521a466451c744849f173321fc4b0fb534f5f274fbfe8c3428d7c38aeb"
+  },
+  {
+   "path": "try-n2-48-52.words.json",
+   "sha256": "bc3d6ae69c4c373757a85cf422abc5c3c8c733567fcb1972c0bd841303c2a042"
+  },
+  {
+   "path": "y-tuong.md",
+   "sha256": "8036d7f14224449aad18899afc5b8b4b8b797e29c30ea692eb98a506a3a51c24"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "global_patch",
+   "module": "scripts.vislib.presets",
+   "name": "CAST",
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/ふみ",
+     "value": "cast/fumi/fumi_casual/O01_"
+    },
+    {
+     "op": "replace",
+     "path": "/はな",
+     "value": "cast/hana/hana_casual/O01_"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "try-n2-48-52",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {
+    "outfit": "izumi_casual",
+    "warn_script": true
+   },
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.intro",
+   "args": [
+    {
+     "$ref": 2
+    }
+   ],
+   "kwargs": {
+    "title": "TRY! N2 第{だい}6課{か}（48〜52）",
+    "subtitle": "苦労{くろう}した5年間{ごねんかん} (1)｜Ngữ pháp & Hội thoại N2",
+    "text": "急{いそ}いで送{おく}ったばかりに…こんな後悔{こうかい}、日本語{にほんご}でどう言{い}うでしょうか？",
+    "translation": "'Chỉ tại vội vàng gửi đi mà...' — Nỗi hối tiếc và cách động viên bạn bè trong tiếng Nhật nói thế nào nhỉ?",
+    "sprite": "surprised.png",
+    "video_bg": "scenes/intro/camera_moving_across_study_desk_b0533230.mp4",
+    "save": true
+   },
+   "result": {
+    "scene_type": "intro",
+    "avatar": "izumi-vn",
+    "sprite": "izumi-vn/izumi_casual/O01_surprised.png",
+    "video_bg": "scenes/intro/camera_moving_across_study_desk_b0533230.mp4",
+    "subtitle": "苦労{くろう}した5年間{ごねんかん} (1)｜Ngữ pháp & Hội thoại N2",
+    "title": "TRY! N2 第{だい}6課{か}（48〜52）",
+    "text": "急{いそ}いで送{おく}ったばかりに…こんな後悔{こうかい}、日本語{にほんご}でどう言{い}うでしょうか？",
+    "translation": "'Chỉ tại vội vàng gửi đi mà...' — Nỗi hối tiếc và cách động viên bạn bè trong tiếng Nhật nói thế nào nhỉ?",
+    "speaker": 1431611904
+   }
+  },
+  {
+   "id": 4,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.outro",
+   "args": [
+    {
+     "$ref": 2
+    }
+   ],
+   "kwargs": {
+    "title": "Ôn tập nối tiếp 53〜59 nhé!",
+    "subtitle": "TRY! N2 Bài 6 phần (1) hoàn tất",
+    "text": "今日{きょう}の48番{ばん}から52番{ばん}、ぜひ会話{かいわ}で声{こえ}に出{だ}して使{つか}ってみてくださいね！",
+    "translation": "Hãy thử nói to và áp dụng ngay 5 mẫu ngữ pháp 48 đến 52 hôm nay vào hội thoại nhé!",
+    "sprite": "cheer.png",
+    "save": true
+   },
+   "result": {
+    "scene_type": "outro",
+    "avatar": "izumi-vn",
+    "sprite": "izumi-vn/izumi_casual/O01_cheer.png",
+    "video_bg": "scenes/background/bg_residential_street_sunset.webp",
+    "subtitle": "TRY! N2 Bài 6 phần (1) hoàn tất",
+    "title": "Ôn tập nối tiếp 53〜59 nhé!",
+    "text": "今日{きょう}の48番{ばん}から52番{ばん}、ぜひ会話{かいわ}で声{こえ}に出{だ}して使{つか}ってみてくださいね！",
+    "translation": "Hãy thử nói to và áp dụng ngay 5 mẫu ngữ pháp 48 đến 52 hôm nay vào hội thoại nhé!",
+    "speaker": 1431611904
+   }
+  },
+  {
+   "id": 5,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:title_card",
+   "args": [
+    "Bài 6 (1): 48〜52"
+   ],
+   "kwargs": {
+    "subtitle": "Kể chuyện khó khăn & động viên bạn bè"
+   },
+   "result": {
+    "template": "title",
+    "title": "Bài 6 (1): 48〜52",
+    "subtitle": "Kể chuyện khó khăn & động viên bạn bè"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "patch",
+   "target": {
+    "$ref": 5
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "title",
+      "title": "Bài 6 (1): 48〜52",
+      "subtitle": "Kể chuyện khó khăn & động viên bạn bè",
+      "background": "scenes/background/modern_japanese_office_interior___072c8801.webp"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_casual",
+    "surprised.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_casual/O01_surprised.png"
+  },
+  {
+   "id": 8,
+   "kind": "patch",
+   "target": {
+    "$ref": 5
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "title",
+      "title": "Bài 6 (1): 48〜52",
+      "subtitle": "Kể chuyện khó khăn & động viên bạn bè",
+      "background": "scenes/background/modern_japanese_office_interior___072c8801.webp",
+      "sprite": "izumi-vn/izumi_casual/O01_surprised.png",
+      "badge": "TRY! N2"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "kind": "prop",
+   "fn": "scripts.vislib.builder:Lesson.audio",
+   "args": [
+    {
+     "$ref": 2
+    }
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "AudioManifest"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 9
+    },
+    0
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 2
+    },
+    {
+     "$ref": 5
+    },
+    0,
+    1
+   ],
+   "kwargs": {
+    "overlay": {
+     "kind": "impact_flash",
+     "color": "#FDE047"
+    },
+    "sfx": [
+     {
+      "kind": "impact_flash_hit"
+     }
+    ],
+    "accent": "badge_sweat",
+    "accent_at": {
+     "$ref": 10
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "$ref": 5
+   }
+  },
+  {
+   "id": 12,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Tình huống mở bài",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "急{いそ}いで送{おく}った[[ばかりに]]…もう二度{にど}と急{いそ}ぐ[[もんか]]！",
+       "Chỉ tại vội vàng gửi đi… quyết không vội nữa!",
+       2
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "今{いま}さら悩{なや}む[[ことはない]]よ。取{と}り消{け}しできたんでしょ？",
+       "Giờ không cần lo đâu. Thu hồi kịp rồi mà?",
+       3
+      ]
+     },
+     {
+      "$tuple": [
+       "いずみ先生",
+       "今{いま}の会話{かいわ}、もう第{だい}6課{か}の文法{ぶんぽう}だらけですね！",
+       "Mới mấy câu đã toàn ngữ pháp Bài 6 rồi!",
+       4
+      ]
+     },
+     {
+      "$tuple": [
+       "いずみ先生",
+       "48番{ばん}〜52番{ばん}、各{かく}3つの場面{ばめん}で学{まな}びましょう。",
+       "Học mẫu 48〜52 qua 3 tình huống nhé!",
+       5
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Tình huống mở bài",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "急{いそ}いで送{おく}った[[ばかりに]]…もう二度{にど}と急{いそ}ぐ[[もんか]]！",
+      "vi": "Chỉ tại vội vàng gửi đi… quyết không vội nữa!",
+      "at": 2
+     },
+     {
+      "who": "ふみ",
+      "text": "今{いま}さら悩{なや}む[[ことはない]]よ。取{と}り消{け}しできたんでしょ？",
+      "vi": "Giờ không cần lo đâu. Thu hồi kịp rồi mà?",
+      "at": 3
+     },
+     {
+      "who": "いずみ先生",
+      "text": "今{いま}の会話{かいわ}、もう第{だい}6課{か}の文法{ぶんぽう}だらけですね！",
+      "vi": "Mới mấy câu đã toàn ngữ pháp Bài 6 rồi!",
+      "at": 4
+     },
+     {
+      "who": "いずみ先生",
+      "text": "48番{ばん}〜52番{ばん}、各{かく}3つの場面{ばめん}で学{まな}びましょう。",
+      "vi": "Học mẫu 48〜52 qua 3 tình huống nhé!",
+      "at": 5
+     }
+    ],
+    "reveal": true
+   }
+  }
+ ],
+ "outputs": [],
+ "raised": "AttributeError",
+ "complete": true,
+ "issues": []
+}

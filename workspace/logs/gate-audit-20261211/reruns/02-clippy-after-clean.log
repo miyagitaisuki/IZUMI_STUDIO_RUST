@@ -1,0 +1,9 @@
+    Checking izumi-db v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-db)
+    Checking opencut-media v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\crates\media)
+    Checking izumi-pipeline v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-pipeline)
+    Checking izumi-mcp v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-mcp)
+    Checking opencut-render v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\crates\render)
+    Checking opencut-cli v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\apps\cli)
+    Checking izumi-cli v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.10s
+CLIPPY_AFTER_CLEAN_EXIT:0 ELAPSED_MS:6340

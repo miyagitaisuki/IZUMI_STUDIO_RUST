@@ -1,0 +1,104 @@
+{
+  "job_id": "2dcd786b-d951-45e1-bb5f-6b31e41c6c0e",
+  "lesson": "try-n2-30-36",
+  "status": "failed",
+  "total_duration_ms": 290010,
+  "corrupt_lines": 0,
+  "phases": [
+    {
+      "phase": "job_start",
+      "status": "started",
+      "elapsed_ms": 0,
+      "ts_ms": 1796998476800
+    },
+    {
+      "phase": "failed",
+      "status": "failed",
+      "elapsed_ms": 294125,
+      "ts_ms": 1796998770926
+    }
+  ],
+  "stages": [
+    {
+      "stage": "vislib_toml",
+      "phase": "script",
+      "start_ts_ms": 1796998476803,
+      "finish_ts_ms": 1796998476883,
+      "duration_ms": 78,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "tts",
+      "phase": "voice",
+      "start_ts_ms": 1796998476884,
+      "finish_ts_ms": 1796998479204,
+      "duration_ms": 2319,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "intro voice",
+      "phase": "voice",
+      "start_ts_ms": 1796998479206,
+      "finish_ts_ms": 1796998481233,
+      "duration_ms": 2026,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "intro render",
+      "phase": "render",
+      "start_ts_ms": 1796998481234,
+      "finish_ts_ms": 1796998502087,
+      "duration_ms": 18813,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "outro voice",
+      "phase": "voice",
+      "start_ts_ms": 1796998502090,
+      "finish_ts_ms": 1796998504142,
+      "duration_ms": 2051,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "outro render",
+      "phase": "render",
+      "start_ts_ms": 1796998504143,
+      "finish_ts_ms": 1796998520629,
+      "duration_ms": 14446,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "brand intro",
+      "phase": "export",
+      "start_ts_ms": 1796998520630,
+      "finish_ts_ms": 1796998523172,
+      "duration_ms": 2541,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "scenes",
+      "phase": "timeline",
+      "start_ts_ms": 1796998523174,
+      "finish_ts_ms": 1796998739176,
+      "duration_ms": 215999,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "dom audit",
+      "phase": "qc",
+      "start_ts_ms": 1796998739183,
+      "finish_ts_ms": 1796998770920,
+      "duration_ms": 31737,
+      "status": "failed",
+      "exit_code": 1
+    }
+  ]
+}

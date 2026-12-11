@@ -1,0 +1,58 @@
+{
+  "job_id": "72872344-26c5-4b89-9dd7-54489f1b4fbd",
+  "total_duration_ms": 8093,
+  "ranked_stages": [
+    {
+      "stage": "tts",
+      "phase": "voice",
+      "duration_ms": 8020,
+      "share_pct": 99.1,
+      "status": "failed",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "vislib_toml",
+      "phase": "script",
+      "duration_ms": 36,
+      "share_pct": 0.4,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "imeji assets",
+      "phase": "image",
+      "duration_ms": 23,
+      "share_pct": 0.3,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "blender shot_01_hook_recruitment",
+      "phase": "video",
+      "duration_ms": 8,
+      "share_pct": 0.1,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "blender shot_02_grammar_focus",
+      "phase": "video",
+      "duration_ms": 6,
+      "share_pct": 0.1,
+      "status": "done",
+      "is_bottleneck": false
+    }
+  ],
+  "queue_wait_ms": 0,
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "cache_saved_ms": 0,
+  "ffmpeg_total_ms": 0,
+  "ffmpeg_output_bytes": 0,
+  "gpu_peak_mb": 1484,
+  "ram_peak_mb": 10226,
+  "waste_ratio_pct": 0.0,
+  "recommendations": [
+    "Uu tien toi uu buoc 'tts' (chiem 99.1% tong thoi gian, 8.0s)."
+  ]
+}

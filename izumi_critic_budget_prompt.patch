@@ -1,0 +1,86 @@
+diff --git a/crates/izumi-pipeline/src/quality_gate.rs b/crates/izumi-pipeline/src/quality_gate.rs
+index 9cd27ae..035d75b 100644
+--- a/crates/izumi-pipeline/src/quality_gate.rs
++++ b/crates/izumi-pipeline/src/quality_gate.rs
+@@ -15,7 +15,7 @@ use std::path::{Path, PathBuf};
+ use std::time::Duration;
+ 
+ use izumi_db::{DbError, IzumiDb, QualityBaseline, QualityScoreInput};
+-use izumi_gate::rubric::{load_rubric, CriticSettings, PillarRule, RubricMode};
++use izumi_gate::rubric::{load_rubric, CriticSettings, MediaRichnessBudget, PillarRule, RubricMode};
+ use izumi_gate::scorecard::{
+     check_asset_contract, evaluate_media_budget, evaluate_scorecard, render_scorecard_markdown,
+     validate_critic_scores, AssetContract, AssetInventory, ScoreVerdict, Scorecard,
+@@ -140,6 +140,8 @@ pub struct BlindCriticRequest {
+     pub profile: String,
+     pub rubric_version: String,
+     pub pillars: BTreeMap<String, PillarRule>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub media_richness_budget: Option<MediaRichnessBudget>,
+     pub critic_settings: CriticSettings,
+     pub inventory: AssetInventory,
+     pub preview_frames: Vec<String>,
+@@ -408,6 +410,11 @@ fn extract_gemini_text(resp_json: &serde_json::Value) -> Option<String> {
+ fn build_gemini_prompt(payload: &BlindCriticRequest) -> Result<String, String> {
+     let pillars_json = serde_json::to_string_pretty(&payload.pillars)
+         .map_err(|e| format!("failed to serialize pillars: {e}"))?;
++    let budget_json = match &payload.media_richness_budget {
++        Some(budget) => serde_json::to_string_pretty(budget)
++            .map_err(|e| format!("failed to serialize media richness budget: {e}"))?,
++        None => "{}".to_string(),
++    };
+     let settings_json = serde_json::to_string_pretty(&payload.critic_settings)
+         .map_err(|e| format!("failed to serialize critic settings: {e}"))?;
+     let inventory_json = serde_json::to_string_pretty(&payload.inventory)
+@@ -421,6 +428,11 @@ fn build_gemini_prompt(payload: &BlindCriticRequest) -> Result<String, String> {
+             "Target: {} '{}'\n",
+             "Profile: {} v{}\n\n",
+             "Rubric Pillars (integer score MUST be 0..=weight; NEVER use 0..100 scale):\n{}\n\n",
++            "Rubric Media Richness Budget (channel thresholds):\n{}\n",
++            "Budget Rule: Compare Observed Asset Inventory against the thresholds above. ",
++            "Do NOT deduct points for a metric that already meets or exceeds its rubric threshold ",
++            "(for example, do not demand 100% illustrated_scenes ",
++            "when min_illustrated_scene_ratio is 0.50).\n\n",
+             "Scoring Calibration Bands (apply per pillar relative to its weight):\n",
+             "- 90%..=100% of weight: Broadcast-ready, zero visible defects in this pillar.\n",
+             "- 80%..=89% of weight: Solid quality meeting channel standard, only minor nitpicks.\n",
+@@ -439,6 +451,7 @@ fn build_gemini_prompt(payload: &BlindCriticRequest) -> Result<String, String> {
+         payload.profile,
+         payload.rubric_version,
+         pillars_json,
++        budget_json,
+         settings_json,
+         inventory_json,
+     ))
+@@ -706,6 +719,8 @@ pub async fn run_hidden_quality_gate(
+         rubric_version: rubric.version.clone(),
+         // CLONE_REASON: serialize rubric pillars in blind critic payload
+         pillars: rubric.pillars.clone(),
++        // CLONE_REASON: serialize rubric media richness budget in blind critic payload
++        media_richness_budget: Some(rubric.media_richness_budget.clone()),
+         // CLONE_REASON: serialize critic settings in blind critic payload
+         critic_settings: rubric.critic.clone(),
+         // CLONE_REASON: serialize asset inventory in blind critic payload
+diff --git a/crates/izumi-pipeline/tests/quality_gate.rs b/crates/izumi-pipeline/tests/quality_gate.rs
+index d866a93..337dcaf 100644
+--- a/crates/izumi-pipeline/tests/quality_gate.rs
++++ b/crates/izumi-pipeline/tests/quality_gate.rs
+@@ -281,10 +281,17 @@ async fn built_in_gemini_hydrogen_critic_sends_key_and_parses_scorecard() {
+                         .as_array()
+                         .map(|parts| parts.iter().any(|p| p.get("inlineData").is_some()))
+                         .unwrap_or(false);
++                    let prompt_has_budget = body["contents"][0]["parts"][0]["text"]
++                        .as_str()
++                        .is_some_and(|s| {
++                            s.contains("Rubric Media Richness Budget")
++                                && s.contains("\"min_illustrated_scene_ratio\": 0.5")
++                                && s.contains("\"min_blender_shots\": 1")
++                        });
+                     let cfg_ok = body["generationConfig"]["responseMimeType"] == "application/json"
+                         && body["generationConfig"]["temperature"] == 0.0
+                         && body["generationConfig"]["thinkingConfig"]["thinkingLevel"] == "MEDIUM";
+-                    img_flag.store(has_inline && cfg_ok, Ordering::SeqCst);
++                    img_flag.store(has_inline && cfg_ok && prompt_has_budget, Ordering::SeqCst);
+ 
+                     let payload_text = serde_json::json!({
+                         "pillars": {

@@ -1,0 +1,41 @@
+{
+  "job_id": "231b54aa-f9de-465f-bd0b-7e71dc031ef2",
+  "lesson": "try-n2-30-36",
+  "status": "failed",
+  "total_duration_ms": 230750,
+  "corrupt_lines": 0,
+  "phases": [
+    {
+      "phase": "job_start",
+      "status": "started",
+      "elapsed_ms": 0,
+      "ts_ms": 1796998084705
+    },
+    {
+      "phase": "failed",
+      "status": "failed",
+      "elapsed_ms": 230772,
+      "ts_ms": 1796998315478
+    }
+  ],
+  "stages": [
+    {
+      "stage": "tts",
+      "phase": "voice",
+      "start_ts_ms": 1796998084717,
+      "finish_ts_ms": 1796998315118,
+      "duration_ms": 230397,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "intro voice",
+      "phase": "voice",
+      "start_ts_ms": 1796998315119,
+      "finish_ts_ms": 1796998315473,
+      "duration_ms": 353,
+      "status": "failed",
+      "exit_code": 1
+    }
+  ]
+}

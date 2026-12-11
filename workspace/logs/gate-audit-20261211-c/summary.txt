@@ -1,0 +1,10 @@
+GATE AUDIT END: 2026-12-11T08:50:58Z
+--- summary.tsv ---
+gate	command	exit	elapsed_ms	status
+01-fmt	/c/Users/miyag/.cargo/bin/cargo fmt --all -- --check	0	1334	PASS
+02-clippy	/c/Users/miyag/.cargo/bin/cargo clippy --workspace --all-targets -- -D warnings	0	1143	PASS
+03-test	/c/Users/miyag/.cargo/bin/cargo test --workspace	0	91382	PASS
+04-doc	env RUSTDOCFLAGS=-D warnings /c/Users/miyag/.cargo/bin/cargo doc --workspace --no-deps	0	766	PASS
+05-deny	/c/Users/miyag/.cargo/bin/cargo deny check	0	1930	PASS
+06-ruff	/c/Python315/python -m ruff check .	0	220	PASS
+07-guardrails	powershell -NoProfile -ExecutionPolicy Bypass -File .github/scripts/check_rust_guardrails.ps1	0	1479	PASS

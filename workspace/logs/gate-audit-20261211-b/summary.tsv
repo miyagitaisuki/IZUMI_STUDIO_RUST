@@ -1,0 +1,8 @@
+gate	command	exit	elapsed_ms	status
+01-fmt	/c/Users/miyag/.cargo/bin/cargo fmt --all -- --check	0	1388	PASS
+02-clippy	/c/Users/miyag/.cargo/bin/cargo clippy --workspace --all-targets -- -D warnings	0	10181	PASS
+03-test	/c/Users/miyag/.cargo/bin/cargo test --workspace	101	328886	FAIL
+04-doc	env RUSTDOCFLAGS=-D warnings /c/Users/miyag/.cargo/bin/cargo doc --workspace --no-deps	0	17894	PASS
+05-deny	/c/Users/miyag/.cargo/bin/cargo deny check	0	2738	PASS
+06-ruff	/c/Python315/python -m ruff check .	0	463	PASS
+07-arch	/c/Python315/python tools/test_architecture.py	2	135	FAIL

@@ -1,0 +1,50 @@
+{
+  "job_id": "33ec736e-a5ac-4fdd-b571-d4a5dcb3cd56",
+  "total_duration_ms": 51704,
+  "ranked_stages": [
+    {
+      "stage": "short render",
+      "phase": "render",
+      "duration_ms": 39443,
+      "share_pct": 76.3,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "short logo",
+      "phase": "export",
+      "duration_ms": 6435,
+      "share_pct": 12.4,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "short mix",
+      "phase": "export",
+      "duration_ms": 3102,
+      "share_pct": 6.0,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "short qc",
+      "phase": "qc",
+      "duration_ms": 2724,
+      "share_pct": 5.3,
+      "status": "done",
+      "is_bottleneck": false
+    }
+  ],
+  "queue_wait_ms": 0,
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "cache_saved_ms": 0,
+  "ffmpeg_total_ms": 36782,
+  "ffmpeg_output_bytes": 30899572,
+  "gpu_peak_mb": 2078,
+  "ram_peak_mb": 12292,
+  "waste_ratio_pct": 0.0,
+  "recommendations": [
+    "Uu tien toi uu buoc 'short render' (chiem 76.3% tong thoi gian, 39.4s)."
+  ]
+}

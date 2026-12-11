@@ -1,0 +1,8 @@
+GATE: 04-doc
+CMD: env RUSTDOCFLAGS=-D warnings cargo doc --workspace --no-deps
+START_UTC: 2026-12-10T18:43:14Z
+env: ‘-u’: No such file or directory
+END_UTC: 2026-12-10T18:43:14Z
+EXIT: 127
+ELAPSED_MS: 103
+STATUS: FAIL

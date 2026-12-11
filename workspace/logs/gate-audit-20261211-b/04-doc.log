@@ -1,0 +1,25 @@
+GATE: 04-doc
+CMD: env RUSTDOCFLAGS=-D warnings /c/Users/miyag/.cargo/bin/cargo doc --workspace --no-deps
+START_UTC: 2026-12-11T08:33:43Z
+    Checking izumi-gate v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-gate)
+    Checking izumi-db v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-db)
+    Checking opencut-media v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\crates\media)
+    Checking izumi-vislib v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-vislib)
+ Documenting izumi-vislib v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-vislib)
+ Documenting opencut-media v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\crates\media)
+ Documenting izumi-gate v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-gate)
+ Documenting izumi-db v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-db)
+    Checking opencut-render v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\crates\render)
+ Documenting opencut-render v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\crates\render)
+    Checking izumi-mcp v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-mcp)
+ Documenting izumi-mcp v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-mcp)
+ Documenting opencut-cli v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\apps\cli)
+    Checking izumi-pipeline v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-pipeline)
+ Documenting izumi-pipeline v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-pipeline)
+ Documenting izumi-cli v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 17.66s
+   Generated D:\AI\izumi-studio-rust\target\doc\izumi\index.html and 13 other files
+END_UTC: 2026-12-11T08:34:01Z
+EXIT: 0
+ELAPSED_MS: 17894
+STATUS: PASS

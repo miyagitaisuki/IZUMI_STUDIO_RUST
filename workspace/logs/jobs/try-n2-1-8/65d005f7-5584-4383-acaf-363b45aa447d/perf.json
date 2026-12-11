@@ -1,0 +1,26 @@
+{
+  "job_id": "65d005f7-5584-4383-acaf-363b45aa447d",
+  "total_duration_ms": 51420,
+  "ranked_stages": [
+    {
+      "stage": "preview",
+      "phase": "qc",
+      "duration_ms": 51420,
+      "share_pct": 100.0,
+      "status": "done",
+      "is_bottleneck": true
+    }
+  ],
+  "queue_wait_ms": 0,
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "cache_saved_ms": 0,
+  "ffmpeg_total_ms": 0,
+  "ffmpeg_output_bytes": 0,
+  "gpu_peak_mb": 1376,
+  "ram_peak_mb": 9249,
+  "waste_ratio_pct": 0.0,
+  "recommendations": [
+    "Uu tien toi uu buoc 'preview' (chiem 100.0% tong thoi gian, 51.4s)."
+  ]
+}

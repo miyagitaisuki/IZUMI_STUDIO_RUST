@@ -1,0 +1,13 @@
+{"elapsed_ms":0,"job_id":"258765dc-612c-4b39-8c09-49f3a574da46","kind":"job_timeline","lesson":"try-n2-1-8","phase":"job_start","status":"started","ts_ms":1796860924487}
+{"cpu_pct":21.700958251953125,"disk_written_mb":0,"gpu_util_pct":0,"job_id":"258765dc-612c-4b39-8c09-49f3a574da46","kind":"resource","ram_used_mb":9189,"stage":"dom audit","ts_ms":1796860929708,"vram_used_mb":1422}
+{"cpu_pct":13.592063903808594,"disk_written_mb":0,"gpu_util_pct":2,"job_id":"258765dc-612c-4b39-8c09-49f3a574da46","kind":"resource","ram_used_mb":8890,"stage":"dom audit","ts_ms":1796860934725,"vram_used_mb":1476}
+{"cpu_pct":17.489334106445312,"disk_written_mb":0,"gpu_util_pct":2,"job_id":"258765dc-612c-4b39-8c09-49f3a574da46","kind":"resource","ram_used_mb":8828,"stage":"dom audit","ts_ms":1796860939727,"vram_used_mb":1613}
+{"cpu_pct":5.235374450683594,"disk_written_mb":0,"gpu_util_pct":0,"job_id":"258765dc-612c-4b39-8c09-49f3a574da46","kind":"resource","ram_used_mb":8795,"stage":"dom audit","ts_ms":1796860944728,"vram_used_mb":1492}
+{"cpu_pct":4.7368316650390625,"disk_written_mb":0,"gpu_util_pct":1,"job_id":"258765dc-612c-4b39-8c09-49f3a574da46","kind":"resource","ram_used_mb":8858,"stage":"dom audit","ts_ms":1796860949730,"vram_used_mb":1520}
+{"cpu_pct":11.443901062011719,"disk_written_mb":0,"gpu_util_pct":2,"job_id":"258765dc-612c-4b39-8c09-49f3a574da46","kind":"resource","ram_used_mb":8677,"stage":"dom audit","ts_ms":1796860954732,"vram_used_mb":1500}
+{"cpu_pct":18.80310821533203,"disk_written_mb":0,"gpu_util_pct":7,"job_id":"258765dc-612c-4b39-8c09-49f3a574da46","kind":"resource","ram_used_mb":8704,"stage":"dom audit","ts_ms":1796860959736,"vram_used_mb":1539}
+{"cpu_pct":22.733421325683594,"disk_written_mb":0,"gpu_util_pct":2,"job_id":"258765dc-612c-4b39-8c09-49f3a574da46","kind":"resource","ram_used_mb":8698,"stage":"dom audit","ts_ms":1796860964738,"vram_used_mb":1546}
+{"cpu_pct":26.767669677734375,"disk_written_mb":0,"gpu_util_pct":2,"job_id":"258765dc-612c-4b39-8c09-49f3a574da46","kind":"resource","ram_used_mb":8739,"stage":"dom audit","ts_ms":1796860969745,"vram_used_mb":1554}
+{"cpu_pct":21.796058654785156,"disk_written_mb":0,"gpu_util_pct":3,"job_id":"258765dc-612c-4b39-8c09-49f3a574da46","kind":"resource","ram_used_mb":8633,"stage":"dom audit","ts_ms":1796860974758,"vram_used_mb":1559}
+{"duration_ms":52220,"exit_code":1,"finish_ts_ms":1796860976708,"job_id":"258765dc-612c-4b39-8c09-49f3a574da46","kind":"stage_perf","phase":"qc","stage":"dom audit","start_ts_ms":1796860924487,"status":"failed","ts_ms":1796860976708}
+{"elapsed_ms":52226,"job_id":"258765dc-612c-4b39-8c09-49f3a574da46","kind":"job_timeline","lesson":"try-n2-1-8","phase":"failed","status":"failed","ts_ms":1796860976713}

@@ -1,0 +1,60 @@
+GATE AUDIT START: 2026-12-10T18:43:12Z
+REPO: /d/AI/izumi-studio-rust
+PWD: /d/AI/izumi-studio-rust
+--- git rev-parse HEAD ---
+f131a6d1daa5dae807dcd07764a374b65589a27d
+--- git log -1 ---
+f131a6d style: format and fix clippy in sprite_prescale.rs
+--- git status --short ---
+ M .claude/agents/video-coder.md
+ M AGENTS.md
+ M CLAUDE.md
+ M apps/opencut/.agent/rules/remotion-coder.md
+ M apps/opencut/.agent/rules/video-pipeline.md
+ M apps/opencut/.claude/skills/soan-bai-video/SKILL.md
+ M apps/opencut/.claude/skills/soan-bai-video/references/tach-vai-video.md
+ M apps/opencut/CLAUDE.md
+ M apps/opencut/apps/intro/src/lesson/scenes/VnScene.tsx
+ M crates/izumi-gate/src/asset_extract.rs
+ M docs/IZUMI_QUALITY_ENGINE_DESIGN.md
+ M docs/VISUALS-TOML-MAU.md
+ M services/textts/readings.yaml
+ M workspace/gemini-drive-pack/00_BAT-DAU/QUY-TRINH-TU-DAU-DEN-CUOI.md
+ M workspace/gemini-drive-pack/00_BAT-DAU/README.md
+D  workspace/gemini-drive-pack/00_BAT-DAU/SKILL-CODER.md
+D  workspace/gemini-drive-pack/00_BAT-DAU/SKILL-DIRECTOR.md
+ M workspace/gemini-drive-pack/01_QUY-TAC/IZUMI_QUALITY_ENGINE_DESIGN.md
+ M workspace/gemini-drive-pack/01_QUY-TAC/VISUALS-TOML-MAU.md
+ M workspace/gemini-drive-pack/01_QUY-TAC/assets.md
+ M workspace/gemini-drive-pack/01_QUY-TAC/remotion-coder.md
+ M workspace/gemini-drive-pack/01_QUY-TAC/soan-bai-video/SKILL.md
+ M workspace/gemini-drive-pack/01_QUY-TAC/soan-bai-video/tach-vai-video.md
+ M workspace/gemini-drive-pack/01_QUY-TAC/video-pipeline.md
+?? .claude/skills/
+?? IDEA.md
+?? fix_services_ci_speed.patch
+?? izumi_critic_budget_prompt.patch
+?? pr116_brand_golden_and_native_thumbnail.patch
+?? pr118a_video_qc_freeze_and_whisper_sidecar.patch
+?? workspace/backups/
+?? workspace/gemini-drive-pack/00_BAT-DAU/skills/
+?? workspace/hub-up.err.log
+?? workspace/hub-up.log
+?? workspace/logs/
+?? workspace/opencut.db
+?? workspace/scenes-direct.err
+?? workspace/scenes-direct.out
+?? workspace/textts-server.err
+?? workspace/textts-server.log
+?? workspace/trash-plan-2026-12-01.json
+?? workspace/trash-plan-diff6.json
+?? workspace/vislib-ops-survey/
+--- versions ---
+cargo 1.98.1 (797e8a9bc 2026-08-05)
+rustc 1.98.1 (48a229cea 2026-09-01)
+Python 3.15.2
+ruff 0.17.6
+/usr/bin/timeout
+--- env ---
+PYTHONPATH=C:\Program Files\WindowsApps\NousResearchInc.HermesAgent_2026.8192.2543.0_x64__sznbd6dv1j3v4\app\resources\agent-payload\venv\Lib\site-packages
+PYTHONHOME=<unset>

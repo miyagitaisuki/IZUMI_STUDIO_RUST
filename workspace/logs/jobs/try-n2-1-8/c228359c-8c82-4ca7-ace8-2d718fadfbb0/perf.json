@@ -1,0 +1,106 @@
+{
+  "job_id": "c228359c-8c82-4ca7-ace8-2d718fadfbb0",
+  "total_duration_ms": 49096,
+  "ranked_stages": [
+    {
+      "stage": "intro render",
+      "phase": "render",
+      "duration_ms": 20101,
+      "share_pct": 40.9,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "outro render",
+      "phase": "render",
+      "duration_ms": 15620,
+      "share_pct": 31.8,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "brand intro",
+      "phase": "export",
+      "duration_ms": 4469,
+      "share_pct": 9.1,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "tts",
+      "phase": "voice",
+      "duration_ms": 3578,
+      "share_pct": 7.3,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "outro voice",
+      "phase": "voice",
+      "duration_ms": 2421,
+      "share_pct": 4.9,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "intro voice",
+      "phase": "voice",
+      "duration_ms": 2390,
+      "share_pct": 4.9,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "scenes",
+      "phase": "timeline",
+      "duration_ms": 471,
+      "share_pct": 1.0,
+      "status": "failed",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "vislib_toml",
+      "phase": "script",
+      "duration_ms": 31,
+      "share_pct": 0.1,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "imeji assets",
+      "phase": "image",
+      "duration_ms": 8,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "blender shot_01_hook_recruitment",
+      "phase": "video",
+      "duration_ms": 4,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "blender shot_02_grammar_focus",
+      "phase": "video",
+      "duration_ms": 3,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    }
+  ],
+  "queue_wait_ms": 0,
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "cache_saved_ms": 0,
+  "ffmpeg_total_ms": 0,
+  "ffmpeg_output_bytes": 0,
+  "gpu_peak_mb": 2022,
+  "ram_peak_mb": 14406,
+  "waste_ratio_pct": 0.0,
+  "recommendations": [
+    "Uu tien toi uu buoc 'intro render' (chiem 40.9% tong thoi gian, 20.1s)."
+  ]
+}

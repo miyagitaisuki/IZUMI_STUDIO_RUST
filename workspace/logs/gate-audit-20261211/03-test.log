@@ -1,0 +1,18 @@
+GATE: 03-test
+CMD: /c/Users/miyag/.cargo/bin/cargo test --workspace
+START_UTC: 2026-12-10T18:44:40Z
+   Compiling izumi-gate v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-gate)
+   Compiling opencut-render v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\crates\render)
+   Compiling opencut-cli v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\apps\cli)
+   Compiling izumi-pipeline v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-pipeline)
+   Compiling izumi-mcp v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-mcp)
+   Compiling izumi-cli v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-cli)
+error: failed to remove file `D:\AI\izumi-studio-rust\target\debug\izumi.exe`
+
+Caused by:
+  Access is denied. (os error 5)
+warning: build failed, waiting for other jobs to finish...
+END_UTC: 2026-12-10T18:49:37Z
+EXIT: 101
+ELAPSED_MS: 296795
+STATUS: FAIL

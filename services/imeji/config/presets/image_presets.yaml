@@ -84,6 +84,46 @@ bg_anime:
   bg_mode: "none"
   loras: []
 
+bg_storm:
+  # Nền bão đêm 16:9 (thử nghiệm LoRA nền cho try-n2-30-36 s14, 2026-12-11).
+  prompt_prefix: "anime visual novel background, detailed scenery, no humans,"
+  prompt_suffix: "clean lineart, soft daylight, masterpiece, best quality"
+  negative_prompt: "1girl, 1boy, people, text, watermark, lowres, blurry, worst quality, low quality, orange background, warm amber wash"
+  model: "illustrious_xl"
+  default_width: 1024
+  default_height: 576
+  downscale_method: "lanczos"
+  palette_colors: null
+  steps: 26
+  cfg_scale: 6.0
+  transparent_bg: false
+  bg_mode: "none"
+  loras:
+    - name: "anime_sky_illustrious"
+      weight: 0.7
+    - name: "anibgdet_xl"
+      weight: 0.65
+
+bg_studio:
+  # Nền studio TV 16:9 (LoRA nền cho try-n2-30-36 s02/s10, áp sau khi bg_storm đạt).
+  prompt_prefix: "anime visual novel background, detailed scenery, no humans,"
+  prompt_suffix: "clean lineart, soft daylight, masterpiece, best quality"
+  negative_prompt: "1girl, 1boy, people, text, watermark, lowres, blurry, worst quality, low quality, orange background, warm amber wash"
+  model: "illustrious_xl"
+  default_width: 1024
+  default_height: 576
+  downscale_method: "lanczos"
+  palette_colors: null
+  steps: 26
+  cfg_scale: 6.0
+  transparent_bg: false
+  bg_mode: "none"
+  loras:
+    - name: "beautiful_anime_bg"
+      weight: 0.7
+    - name: "anibgdet_xl"
+      weight: 0.65
+
 char_izumi:
   prompt_prefix: "izumi_char, 1girl, solo, brown hair, wavy hair, short hair, brown eyes,"
   prompt_suffix: "comic illustration, masterpiece, best quality"

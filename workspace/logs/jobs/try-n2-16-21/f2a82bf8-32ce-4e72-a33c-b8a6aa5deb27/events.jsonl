@@ -1,0 +1,3 @@
+{"elapsed_ms":0,"job_id":"f2a82bf8-32ce-4e72-a33c-b8a6aa5deb27","kind":"job_timeline","lesson":"try-n2-16-21","phase":"job_start","status":"started","ts_ms":1796912282889}
+{"duration_ms":7,"exit_code":null,"finish_ts_ms":1796912282901,"job_id":"f2a82bf8-32ce-4e72-a33c-b8a6aa5deb27","kind":"stage_perf","phase":"voice","stage":"tts","start_ts_ms":1796912282893,"status":"failed","ts_ms":1796912282901}
+{"elapsed_ms":290,"job_id":"f2a82bf8-32ce-4e72-a33c-b8a6aa5deb27","kind":"job_timeline","lesson":"try-n2-16-21","phase":"failed","status":"failed","ts_ms":1796912283179}

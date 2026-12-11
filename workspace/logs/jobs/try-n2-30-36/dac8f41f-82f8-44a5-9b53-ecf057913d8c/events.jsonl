@@ -1,0 +1,5 @@
+{"elapsed_ms":0,"job_id":"dac8f41f-82f8-44a5-9b53-ecf057913d8c","kind":"job_timeline","lesson":"try-n2-30-36","phase":"job_start","status":"started","ts_ms":1796998329735}
+{"duration_ms":2049,"exit_code":0,"finish_ts_ms":1796998331788,"job_id":"dac8f41f-82f8-44a5-9b53-ecf057913d8c","kind":"stage_perf","phase":"image","stage":"imeji assets","start_ts_ms":1796998329738,"status":"done","ts_ms":1796998331788}
+{"cpu_pct":6.204429626464844,"disk_written_mb":0,"gpu_util_pct":0,"job_id":"dac8f41f-82f8-44a5-9b53-ecf057913d8c","kind":"resource","ram_used_mb":9727,"stage":"blender shot_01_typhoon_hook","ts_ms":1796998334938,"vram_used_mb":885}
+{"duration_ms":7113,"exit_code":null,"finish_ts_ms":1796998338903,"job_id":"dac8f41f-82f8-44a5-9b53-ecf057913d8c","kind":"stage_perf","phase":"video","stage":"blender shot_01_typhoon_hook","start_ts_ms":1796998331789,"status":"failed","ts_ms":1796998338903}
+{"elapsed_ms":9173,"job_id":"dac8f41f-82f8-44a5-9b53-ecf057913d8c","kind":"job_timeline","lesson":"try-n2-30-36","phase":"failed","status":"failed","ts_ms":1796998338909}

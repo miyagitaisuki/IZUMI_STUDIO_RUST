@@ -1,0 +1,122 @@
+{
+  "job_id": "409b97ef-d487-40c8-b9f9-defb9becc401",
+  "total_duration_ms": 778553,
+  "ranked_stages": [
+    {
+      "stage": "scenes",
+      "phase": "timeline",
+      "duration_ms": 643332,
+      "share_pct": 82.6,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "preview",
+      "phase": "qc",
+      "duration_ms": 40473,
+      "share_pct": 5.2,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "dom audit",
+      "phase": "qc",
+      "duration_ms": 35357,
+      "share_pct": 4.5,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "intro render",
+      "phase": "render",
+      "duration_ms": 19837,
+      "share_pct": 2.5,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "outro render",
+      "phase": "render",
+      "duration_ms": 18831,
+      "share_pct": 2.4,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "imeji assets",
+      "phase": "image",
+      "duration_ms": 9714,
+      "share_pct": 1.2,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "tts",
+      "phase": "voice",
+      "duration_ms": 3036,
+      "share_pct": 0.4,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "outro voice",
+      "phase": "voice",
+      "duration_ms": 2883,
+      "share_pct": 0.4,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "intro voice",
+      "phase": "voice",
+      "duration_ms": 2618,
+      "share_pct": 0.3,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "brand intro",
+      "phase": "export",
+      "duration_ms": 2277,
+      "share_pct": 0.3,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "vislib_toml",
+      "phase": "script",
+      "duration_ms": 151,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "blender shot_01_farewell_stage",
+      "phase": "video",
+      "duration_ms": 23,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "blender shot_02_farewell_toast",
+      "phase": "video",
+      "duration_ms": 21,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    }
+  ],
+  "queue_wait_ms": 0,
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "cache_saved_ms": 0,
+  "ffmpeg_total_ms": 0,
+  "ffmpeg_output_bytes": 0,
+  "gpu_peak_mb": 6534,
+  "ram_peak_mb": 15268,
+  "waste_ratio_pct": 0.0,
+  "recommendations": [
+    "Uu tien toi uu buoc 'scenes' (chiem 82.6% tong thoi gian, 643.3s)."
+  ]
+}

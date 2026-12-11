@@ -1,0 +1,113 @@
+diff --git a/.github/scripts/ci_changes.sh b/.github/scripts/ci_changes.sh
+index d7885d7..11b1c2c 100644
+--- a/.github/scripts/ci_changes.sh
++++ b/.github/scripts/ci_changes.sh
+@@ -10,6 +10,7 @@
+ #   tauri        true khi cần job Tauri (tauri-ui-check)
+ #   opencut_rust true khi cần job OpenCut Rust trên Linux (opencut-rust)
+ #   assets       true khi cần job assets-wired
++#   services     true khi cần job textts & IMEJI service tests (uv.lock)
+ #   sync_rules   true khi chạm CLAUDE.md hoặc AGENTS.md (cần kiểm đồng bộ luật agent)
+ #
+ # Push (không phải PR): mọi cờ đều true, trừ docs_only=false, nên luôn chạy đầy đủ như cũ.
+@@ -34,6 +35,7 @@ emit_all() {
+   emit tauri "$1"
+   emit opencut_rust "$1"
+   emit assets "$1"
++  emit services "$1"
+   emit sync_rules "$1"
+ }
+ 
+@@ -51,6 +53,7 @@ RUST_RE='(^crates/|^apps/opencut/crates/|^apps/opencut/apps/cli/|^apps/opencut/a
+ TAURI_RE='(^apps/izumi-ui/|^crates/)'
+ OPENCUT_RUST_RE='(^apps/opencut/crates/|^apps/opencut/apps/cli/|^crates/izumi-pipeline/|^crates/izumi-media/)'
+ ASSETS_RE='(^apps/opencut/assets/|^apps/opencut/scripts/|^apps/opencut/apps/intro/)'
++SERVICES_RE='^services/'
+ SYNC_RE='(^|/)(CLAUDE|AGENTS)\.md$'
+ # Preset Blender và bản .md sinh từ chúng: không coi là tài liệu, luôn chạy job Python (kiểm đồng bộ).
+ BLENDER_RE='^packages/izumi_blender/|^workspace/gemini-drive-pack/01_QUY-TAC/blender-presets\.md$'
+@@ -73,6 +76,7 @@ if [ -z "$FILES" ]; then
+   emit tauri false
+   emit opencut_rust false
+   emit assets false
++  emit services false
+   emit sync_rules false
+   exit 0
+ fi
+@@ -83,6 +87,7 @@ rust=false
+ tauri=false
+ opencut_rust=false
+ assets=false
++services=false
+ sync_rules=false
+ 
+ while IFS= read -r f; do
+@@ -94,6 +99,7 @@ while IFS= read -r f; do
+   if [[ "$f" =~ $TAURI_RE ]]; then tauri=true; fi
+   if [[ "$f" =~ $OPENCUT_RUST_RE ]]; then opencut_rust=true; fi
+   if [[ "$f" =~ $ASSETS_RE ]]; then assets=true; fi
++  if [[ "$f" =~ $SERVICES_RE ]]; then services=true; fi
+   if [[ "$f" =~ $SYNC_RE ]]; then sync_rules=true; fi
+ done <<< "$FILES"
+ 
+@@ -103,6 +109,7 @@ if [ "$spine" = true ]; then
+   tauri=true
+   opencut_rust=true
+   assets=true
++  services=true
+ fi
+ 
+ # Có file chạy code thì không còn là docs_only.
+@@ -112,4 +119,5 @@ emit rust "$rust"
+ emit tauri "$tauri"
+ emit opencut_rust "$opencut_rust"
+ emit assets "$assets"
++emit services "$services"
+ emit sync_rules "$sync_rules"
+diff --git a/.github/workflows/python-js.yml b/.github/workflows/python-js.yml
+index cc37835..fd10778 100644
+--- a/.github/workflows/python-js.yml
++++ b/.github/workflows/python-js.yml
+@@ -23,6 +23,7 @@ jobs:
+       tauri: ${{ steps.classify.outputs.tauri }}
+       opencut_rust: ${{ steps.classify.outputs.opencut_rust }}
+       assets: ${{ steps.classify.outputs.assets }}
++      services: ${{ steps.classify.outputs.services }}
+       sync_rules: ${{ steps.classify.outputs.sync_rules }}
+     steps:
+       - uses: actions/checkout@v4
+@@ -237,15 +238,32 @@ jobs:
+   services:
+     name: textts & IMEJI service tests (uv.lock)
+     needs: changes
+-    if: needs.changes.outputs.docs_only != 'true'
++    if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.services == 'true'
+     runs-on: ubuntu-latest
++    timeout-minutes: 15
+     steps:
+       - uses: actions/checkout@v4
+         with:
+           fetch-depth: 1
+       - uses: astral-sh/setup-uv@v6
++        with:
++          enable-cache: true
++          cache-dependency-glob: "services/*/uv.lock"
+       - name: Install ffmpeg
+-        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
++        timeout-minutes: 3
++        run: |
++          if ! command -v ffmpeg >/dev/null 2>&1; then
++            sudo DEBIAN_FRONTEND=noninteractive apt-get \
++              -o Acquire::http::Timeout=15 \
++              -o Acquire::https::Timeout=15 \
++              -o Acquire::Retries=3 \
++              update -qq
++            sudo DEBIAN_FRONTEND=noninteractive apt-get \
++              -o Acquire::http::Timeout=15 \
++              -o Acquire::https::Timeout=15 \
++              -o Acquire::Retries=3 \
++              install -y -qq --no-install-recommends ffmpeg
++          fi
+       - name: textts tests
+         working-directory: services/textts
+         env:

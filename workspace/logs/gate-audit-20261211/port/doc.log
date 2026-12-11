@@ -1,0 +1,8 @@
+    Checking izumi-vislib v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-vislib)
+ Documenting izumi-vislib v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-vislib)
+ Documenting izumi-gate v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-gate)
+    Checking izumi-pipeline v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-pipeline)
+ Documenting izumi-pipeline v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-pipeline)
+ Documenting izumi-cli v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.80s
+   Generated D:\AI\izumi-studio-rust\target/audit-gate\doc\izumi\index.html and 13 other files

@@ -1,0 +1,2045 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "biz-letter-ch1-bai5",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "_render.log",
+   "sha256": "743018e736e27b6bd089583f0cfcb00f96327983f33db1c22d63718112ae3680"
+  },
+  {
+   "path": "_scenes.log",
+   "sha256": "5219a5d1a14e53e24afddc4ddc1d30660a560920329c4261fb3d2b9e066602d6"
+  },
+  {
+   "path": "_sheet.png",
+   "sha256": "62b5b4329eeb5459dc392e0806af9849a554aa3516904ba1e2853e0f8412bf08"
+  },
+  {
+   "path": "_short.log",
+   "sha256": "a923fad052403ff90753d7a3942f68b8f5421fe85b8754ab1c0780e1eede0e56"
+  },
+  {
+   "path": "_tts.log",
+   "sha256": "2ad54c8d0a91632a7e42a6d9901e676196e123e68dc6cbcf012a7ebae49200e6"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.description.txt",
+   "sha256": "6c554d34293451a9f9bce17e9660036a0f309a8d9d7d2bea7edd65c481d1ec3b"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.import.txt",
+   "sha256": "840f1c21f3db407e755d7c056311368d08dd75328a9fe765e92ea9ab04beeebf"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.ink-events.json",
+   "sha256": "035b4ab555e1724361bea6a2514ecece4df1f806ee73d146ec0596f6132d0157"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.intro.json",
+   "sha256": "fa683990b16400dcad01d85be611e90c951fbc77ff6c84d360df787fbaedb479"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.markers.json",
+   "sha256": "3003998170c0d9c2942553cf22aa0e9af06d8ce4e0d536a7d0bd91162ea18846"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.outro.json",
+   "sha256": "83d16e89a0a1de940791b4625c9fcdb03e99ead95682477feb1db6f065b51922"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.project.json",
+   "sha256": "dc27bf1cb1d98ae91e8ba4e99c455006fadc636ecc269dd1e65a883eaa7c5755"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.qc-lines.json",
+   "sha256": "216a345d3974f72b4bdce61763638dad5c2cbe24b0832c5cd524a59014a0c482"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.qc.json",
+   "sha256": "eb399665ce68175af7722a81fb25a5e17531b4edf8a586f91356abb923179722"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.script.before-split.vi.txt",
+   "sha256": "0510f80092e540d723d950c855fc60b27762c7a888a350561da7abd2d13ca592"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.script.txt",
+   "sha256": "95a058f9aa50f4d09341838798eaf8de8f9e2fec34513bf087d8f989fb330703"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.script.vi.txt",
+   "sha256": "091325e1de78678c3001111da0f484e99e789d95837f1fec1070f91a0d87eadd"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.sfx-events.json",
+   "sha256": "ba67ad2e19fa513462e64496ab1e37739cf647e6fec46708a2ebb901dd0506d7"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.short.description.txt",
+   "sha256": "800bdf0b8c6b0142e40f7979d088d43dc9c1faaeaf77bf4ccc0430ad2c9a0037"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.short.thumb.json",
+   "sha256": "0002893757b3ea0c4b03fa429537c69be7bf6654f94c65869c88180d4c79e0b1"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.short.thumb.json.izumi-old",
+   "sha256": "2e5f5b614accc318a6d379c61022b7f92d2ccd529c850584226f0b54846246b0"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.short.thumb.png",
+   "sha256": "6b26949da7adb17b3bd5e54a475b9c81917c4b4f35373b01dc60b9e020f3d3f9"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.short.thumb.png.izumi-old",
+   "sha256": "2094b29ca25def89c4e7409141ca329e0dd57a4111ba1a64f07deaeada17f528"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.short.visuals.json",
+   "sha256": "7122948adf1248c480f505fa9211d5af70175419fec4505a36a1e676858ab59f"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.thumb.json",
+   "sha256": "4e345b2bbb8d2207dd6673df99841b65c8a74064f483052c59cc1e555da80875"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.thumb.json.izumi-old",
+   "sha256": "2e5f5b614accc318a6d379c61022b7f92d2ccd529c850584226f0b54846246b0"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.thumb.png",
+   "sha256": "402a3c8d1a66548e4a6f597f8919e69d7ad0cf254f650a891aae57593bd4093e"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.thumb.png.izumi-old",
+   "sha256": "1b53480c7f13d1973493072f268e96ff281de969b017013ad49934a50ceaa626"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.tts.json",
+   "sha256": "617be147ac3c4f12db7174ef5cec2cdee4ecd33c77af0ba5e6814443acc57ebc"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.visuals.json",
+   "sha256": "b652c310a62ef94c3d45f41ba5853b15814a290650ec36061a0c15a9c8012762"
+  },
+  {
+   "path": "biz-letter-ch1-bai5.words.json",
+   "sha256": "55058b4401f185652d82cb294a5a24ca64540ab098db225f9cad5427368e6265"
+  },
+  {
+   "path": "make_visuals.old.py",
+   "sha256": "3ab68c7d6f20a626f040add21d50cd54845a572f2d2cfdd0e9a6d6d01b74cb1d"
+  },
+  {
+   "path": "make_visuals.py",
+   "sha256": "99722cd9f208bae19184d4d56d9d138b194912b41d075d865135065e9fee973e"
+  },
+  {
+   "path": "splits.json",
+   "sha256": "23b199acaa0340d2cf07497f3d23bc5e8bafa8c6c028759080e0958507e348d0"
+  },
+  {
+   "path": "thumbnail.json",
+   "sha256": "0b433b57ad22ae6e28aee2f25997480c10de3d8c5952667e9906336735f97b5e"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "biz-letter-ch1-bai5",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "今日の五つのポイント",
+    [
+     {
+      "$tuple": [
+       "改{あらた}まった言{い}い方{かた}",
+       "từ ngữ trang trọng",
+       "🎩",
+       7
+      ]
+     },
+     {
+      "$tuple": [
+       "自称{じしょう}と他称{たしょう}",
+       "gọi mình / gọi đối phương",
+       "🙇",
+       7
+      ]
+     },
+     {
+      "$tuple": [
+       "「お」と「ご」",
+       "tiền tố kính ngữ",
+       "🌸",
+       7
+      ]
+     },
+     {
+      "$tuple": [
+       "敬語動詞{けいごどうし}",
+       "động từ kính ngữ",
+       "🔁",
+       7
+      ]
+     },
+     {
+      "$tuple": [
+       "誰{だれ}がするのか",
+       "ai là người làm?",
+       "🎯",
+       7
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "今日の五つのポイント",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "改{あらた}まった言{い}い方{かた}",
+      "vi": "từ ngữ trang trọng",
+      "at": 7,
+      "icon": "🎩"
+     },
+     {
+      "jp": "自称{じしょう}と他称{たしょう}",
+      "vi": "gọi mình / gọi đối phương",
+      "at": 7,
+      "icon": "🙇"
+     },
+     {
+      "jp": "「お」と「ご」",
+      "vi": "tiền tố kính ngữ",
+      "at": 7,
+      "icon": "🌸"
+     },
+     {
+      "jp": "敬語動詞{けいごどうし}",
+      "vi": "động từ kính ngữ",
+      "at": 7,
+      "icon": "🔁"
+     },
+     {
+      "jp": "誰{だれ}がするのか",
+      "vi": "ai là người làm?",
+      "at": 7,
+      "icon": "🎯"
+     }
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    0,
+    7,
+    "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 2
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 0,
+    "until_cue": 7,
+    "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "みなさん、こんにちは！いずみ先生{せんせい}です。今日{きょう}は「敬語{けいご}」を勉強{べんきょう}します。",
+      "vi": "Xin chào các bạn! Cô là Izumi. Hôm nay chúng ta học \"kính ngữ\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "先生{せんせい}、敬語{けいご}って、話{はな}すときだけじゃないんですか？",
+      "vi": "Cô ơi, kính ngữ không phải chỉ dùng khi nói thôi ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "いいえ。文書{ぶんしょ}を書{か}くときにも、もちろん必要{ひつよう}です。",
+      "vi": "Không đâu. Khi viết văn bản cũng nhất định cần kính ngữ.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "話{はな}すときは、顔{かお}や声{こえ}で気持{きも}ちが伝{つた}わるよね。",
+      "vi": "Khi nói thì nét mặt và giọng nói truyền được cảm xúc nhỉ.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "そうです。でも、文書{ぶんしょ}では相手{あいて}に顔{かお}が見{み}えません。",
+      "vi": "Đúng vậy. Nhưng trong văn bản, đối phương không nhìn thấy mặt mình.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "だから、言葉{ことば}で気持{きも}ちを表{あらわ}さなければなりません。",
+      "vi": "Vì vậy phải thể hiện cảm xúc bằng lời.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "言葉{ことば}だけで、丁寧{ていねい}さを伝{つた}えるんですね…。",
+      "vi": "Chỉ bằng lời mà truyền được sự lịch sự nhỉ...",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "大丈夫{だいじょうぶ}。今日{きょう}は五{いつ}つのポイントで、一{ひと}つずつ見{み}ていきましょう。",
+      "vi": "Không sao. Hôm nay mình xem lần lượt qua năm điểm nhé.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "今日の五つのポイント",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "改{あらた}まった言{い}い方{かた}",
+       "vi": "từ ngữ trang trọng",
+       "icon": "🎩",
+       "atLine": 7
+      },
+      {
+       "jp": "自称{じしょう}と他称{たしょう}",
+       "vi": "gọi mình / gọi đối phương",
+       "icon": "🙇",
+       "atLine": 7
+      },
+      {
+       "jp": "「お」と「ご」",
+       "vi": "tiền tố kính ngữ",
+       "icon": "🌸",
+       "atLine": 7
+      },
+      {
+       "jp": "敬語動詞{けいごどうし}",
+       "vi": "động từ kính ngữ",
+       "icon": "🔁",
+       "atLine": 7
+      },
+      {
+       "jp": "誰{だれ}がするのか",
+       "vi": "ai là người làm?",
+       "icon": "🎯",
+       "atLine": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 4,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "改まった言い方",
+    [
+     {
+      "$tuple": [
+       "今日{きょう} → 本日{ほんじつ}",
+       "hôm nay",
+       "📅",
+       9
+      ]
+     },
+     {
+      "$tuple": [
+       "あした → 明日{みょうにち}",
+       "ngày mai",
+       "🌅",
+       9
+      ]
+     },
+     {
+      "$tuple": [
+       "きのう → 昨日{さくじつ}",
+       "hôm qua",
+       "🌙",
+       10
+      ]
+     },
+     {
+      "$tuple": [
+       "後{あと}で → 後{のち}ほど",
+       "lát nữa",
+       "⏳",
+       12
+      ]
+     },
+     {
+      "$tuple": [
+       "ちょっと → 少々{しょうしょう}",
+       "một chút",
+       "🤏",
+       13
+      ]
+     },
+     {
+      "$tuple": [
+       "できません → いたしかねます",
+       "từ chối mềm mại",
+       "🙅",
+       15
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "改まった言い方",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "今日{きょう} → 本日{ほんじつ}",
+      "vi": "hôm nay",
+      "at": 9,
+      "icon": "📅"
+     },
+     {
+      "jp": "あした → 明日{みょうにち}",
+      "vi": "ngày mai",
+      "at": 9,
+      "icon": "🌅"
+     },
+     {
+      "jp": "きのう → 昨日{さくじつ}",
+      "vi": "hôm qua",
+      "at": 10,
+      "icon": "🌙"
+     },
+     {
+      "jp": "後{あと}で → 後{のち}ほど",
+      "vi": "lát nữa",
+      "at": 12,
+      "icon": "⏳"
+     },
+     {
+      "jp": "ちょっと → 少々{しょうしょう}",
+      "vi": "một chút",
+      "at": 13,
+      "icon": "🤏"
+     },
+     {
+      "jp": "できません → いたしかねます",
+      "vi": "từ chối mềm mại",
+      "at": 15,
+      "icon": "🙅"
+     }
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    8,
+    19,
+    "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 4
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 8,
+    "until_cue": 19,
+    "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ポイント一{いち}。同{おな}じ意味{いみ}でも、丁寧{ていねい}に言{い}うと、言葉{ことば}が変{か}わります。",
+      "vi": "Điểm 1. Cùng một nghĩa, nhưng nói lịch sự thì từ ngữ thay đổi.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "例{たと}えば、「今日{きょう}」は「本日{ほんじつ}」。「あした」は「みょうにち」です。",
+      "vi": "Ví dụ: \"kyō\" thành \"honjitsu\", \"ashita\" thành \"myōnichi\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「きのう」は「昨日{さくじつ}」。「今{いま}」は「ただいま」になります。",
+      "vi": "\"Kinō\" thành \"sakujitsu\", \"ima\" thành \"tadaima\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "「後{あと}で」は、どうなりますか？",
+      "vi": "\"Ato de\" thì thành gì ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「後{のち}ほど」だよ。「後{のち}ほどご連絡{れんらく}します」って、よく使{つか}うね。",
+      "vi": "Là \"nochihodo\". Câu \"Nochihodo go-renraku shimasu\" rất hay dùng.",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「ちょっと」は「少々{しょうしょう}」。「どう」は「いかが」です。",
+      "vi": "\"Chotto\" thành \"shōshō\", \"dō\" thành \"ikaga\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「あります」は「ございます」。「すみません」は「申{もう}し訳{わけ}ありません」。",
+      "vi": "\"Arimasu\" thành \"gozaimasu\", \"sumimasen\" thành \"mōshiwake arimasen\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "それから、「できません」は「いたしかねます」。断{ことわ}るときに便利{べんり}だよ。",
+      "vi": "Còn \"dekimasen\" thành \"itashikanemasu\". Rất tiện khi từ chối.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "「できません」より、ずっと柔{やわ}らかいですね！",
+      "vi": "Nghe mềm mại hơn \"dekimasen\" nhiều nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "では、ミニゲームです。「すぐ」を丁寧{ていねい}に言{い}うと？",
+      "vi": "Giờ là mini-game. \"Sugu\" nói lịch sự thì thành gì?",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "答{こた}えは「早速{さっそく}」、または「早急{さっきゅう}に」です。",
+      "vi": "Đáp án: \"sassoku\" hoặc \"sakkyū ni\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "「早急{さっきゅう}にご対応{たいおう}いたします」、かっこいいです！",
+      "vi": "\"Sakkyū ni go-taiō itashimasu\", nghe ngầu quá!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "title": "改まった言い方",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "今日{きょう} → 本日{ほんじつ}",
+       "vi": "hôm nay",
+       "icon": "📅",
+       "atLine": 1
+      },
+      {
+       "jp": "あした → 明日{みょうにち}",
+       "vi": "ngày mai",
+       "icon": "🌅",
+       "atLine": 1
+      },
+      {
+       "jp": "きのう → 昨日{さくじつ}",
+       "vi": "hôm qua",
+       "icon": "🌙",
+       "atLine": 2
+      },
+      {
+       "jp": "後{あと}で → 後{のち}ほど",
+       "vi": "lát nữa",
+       "icon": "⏳",
+       "atLine": 4
+      },
+      {
+       "jp": "ちょっと → 少々{しょうしょう}",
+       "vi": "một chút",
+       "icon": "🤏",
+       "atLine": 5
+      },
+      {
+       "jp": "できません → いたしかねます",
+       "vi": "từ chối mềm mại",
+       "icon": "🙅",
+       "atLine": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 6,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "自称と他称（自分 ⇔ 相手）",
+    [
+     {
+      "$tuple": [
+       "弊社{へいしゃ} ⇔ 貴社{きしゃ}",
+       "công ty",
+       "🏢",
+       22
+      ]
+     },
+     {
+      "$tuple": [
+       "書中{しょちゅう}・書面{しょめん} ⇔ 貴信{きしん}",
+       "thư",
+       "✉️",
+       25
+      ]
+     },
+     {
+      "$tuple": [
+       "私見{しけん} ⇔ ご高見{こうけん}",
+       "ý kiến",
+       "💭",
+       26
+      ]
+     },
+     {
+      "$tuple": [
+       "拝受{はいじゅ} ⇔ ご査収{さしゅう}",
+       "nhận",
+       "📥",
+       27
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "自称と他称（自分 ⇔ 相手）",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "弊社{へいしゃ} ⇔ 貴社{きしゃ}",
+      "vi": "công ty",
+      "at": 22,
+      "icon": "🏢"
+     },
+     {
+      "jp": "書中{しょちゅう}・書面{しょめん} ⇔ 貴信{きしん}",
+      "vi": "thư",
+      "at": 25,
+      "icon": "✉️"
+     },
+     {
+      "jp": "私見{しけん} ⇔ ご高見{こうけん}",
+      "vi": "ý kiến",
+      "at": 26,
+      "icon": "💭"
+     },
+     {
+      "jp": "拝受{はいじゅ} ⇔ ご査収{さしゅう}",
+      "vi": "nhận",
+      "at": 27,
+      "icon": "📥"
+     }
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    20,
+    29,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 6
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 20,
+    "until_cue": 29,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ポイント二{に}。自分{じぶん}のことは低{ひく}く、相手{あいて}のことは高{たか}く言{い}います。",
+      "vi": "Điểm 2. Nói về mình thì hạ thấp, nói về đối phương thì nâng cao.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "これを「自称{じしょう}」と「他称{たしょう}」と言{い}います。",
+      "vi": "Gọi là \"jishō\" (tự xưng) và \"tashō\" (gọi người khác).",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "会社{かいしゃ}なら、自分{じぶん}の会社{かいしゃ}は「弊社{へいしゃ}」、相手{あいて}の会社{かいしゃ}は「貴社{きしゃ}」だね。",
+      "vi": "Với công ty: công ty mình là \"heisha\", công ty đối phương là \"kisha\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "それは前{まえ}の授業{じゅぎょう}で習{なら}いました！",
+      "vi": "Cái đó em học ở buổi trước rồi!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "よく覚{おぼ}えていますね。手紙{てがみ}にもあります。",
+      "vi": "Em nhớ tốt lắm. Thư từ cũng vậy.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "自分{じぶん}の手紙{てがみ}は「書中{しょちゅう}」や「書面{しょめん}」。相手{あいて}の手紙{てがみ}は「貴信{きしん}」です。",
+      "vi": "Thư của mình là \"shochū\", \"shomen\". Thư của đối phương là \"kishin\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "意見{いけん}なら、自分{じぶん}は「私見{しけん}」。相手{あいて}は「ご高見{こうけん}」です。",
+      "vi": "Ý kiến: của mình là \"shiken\", của đối phương là \"go-kōken\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "受{う}け取{と}るときも違{ちが}うよ。自分{じぶん}は「拝受{はいじゅ}」、相手{あいて}には「ご査収{さしゅう}ください」。",
+      "vi": "Nhận cũng khác. Mình nhận là \"haiju\", nhờ đối phương nhận là \"go-sashū kudasai\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "「ご査収{さしゅう}ください」、メールでよく見{み}ます！",
+      "vi": "\"Go-sashū kudasai\", em hay thấy trong email lắm!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "そうですね。資料{しりょう}を送{おく}るとき、最後{さいご}によく書{か}きます。",
+      "vi": "Đúng vậy. Khi gửi tài liệu, người ta hay viết ở cuối.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "自称と他称（自分 ⇔ 相手）",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "弊社{へいしゃ} ⇔ 貴社{きしゃ}",
+       "vi": "công ty",
+       "icon": "🏢",
+       "atLine": 2
+      },
+      {
+       "jp": "書中{しょちゅう}・書面{しょめん} ⇔ 貴信{きしん}",
+       "vi": "thư",
+       "icon": "✉️",
+       "atLine": 5
+      },
+      {
+       "jp": "私見{しけん} ⇔ ご高見{こうけん}",
+       "vi": "ý kiến",
+       "icon": "💭",
+       "atLine": 6
+      },
+      {
+       "jp": "拝受{はいじゅ} ⇔ ご査収{さしゅう}",
+       "vi": "nhận",
+       "icon": "📥",
+       "atLine": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 8,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "「お」と「ご」",
+    [
+     {
+      "$tuple": [
+       "お＋訓読{くんよ}み：お考{かんが}え・お知{し}らせ",
+       "từ âm kun",
+       "🌸",
+       31
+      ]
+     },
+     {
+      "$tuple": [
+       "ご＋音読{おんよ}み：ご住所{じゅうしょ}・ご意見{いけん}",
+       "từ âm on",
+       "🏯",
+       32
+      ]
+     },
+     {
+      "$tuple": [
+       "例外{れいがい}：お電話{でんわ}・お時間{じかん}",
+       "từ hay dùng",
+       "📞",
+       34
+      ]
+     },
+     {
+      "$tuple": [
+       "例外{れいがい}：ごゆっくり",
+       "ngoại lệ",
+       "☕",
+       35
+      ]
+     },
+     {
+      "$tuple": [
+       "お返事{へんじ}／ご返事{へんじ}",
+       "dùng được cả hai",
+       "✉️",
+       35
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "「お」と「ご」",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "お＋訓読{くんよ}み：お考{かんが}え・お知{し}らせ",
+      "vi": "từ âm kun",
+      "at": 31,
+      "icon": "🌸"
+     },
+     {
+      "jp": "ご＋音読{おんよ}み：ご住所{じゅうしょ}・ご意見{いけん}",
+      "vi": "từ âm on",
+      "at": 32,
+      "icon": "🏯"
+     },
+     {
+      "jp": "例外{れいがい}：お電話{でんわ}・お時間{じかん}",
+      "vi": "từ hay dùng",
+      "at": 34,
+      "icon": "📞"
+     },
+     {
+      "jp": "例外{れいがい}：ごゆっくり",
+      "vi": "ngoại lệ",
+      "at": 35,
+      "icon": "☕"
+     },
+     {
+      "jp": "お返事{へんじ}／ご返事{へんじ}",
+      "vi": "dùng được cả hai",
+      "at": 35,
+      "icon": "✉️"
+     }
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    30,
+    36,
+    "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 8
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 30,
+    "until_cue": 36,
+    "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ポイント三{さん}。言葉{ことば}の前{まえ}に「お」や「ご」を付{つ}けます。",
+      "vi": "Điểm 3. Thêm \"o\" hoặc \"go\" vào trước từ.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "訓読{くんよ}みの言葉{ことば}には、ふつう「お」です。「お考{かんが}え」「お知{し}らせ」など。",
+      "vi": "Từ đọc âm kun thường thêm \"o\": \"o-kangae\", \"o-shirase\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "音読{おんよ}みの言葉{ことば}には、ふつう「ご」です。「ご住所{じゅうしょ}」「ご意見{いけん}」など。",
+      "vi": "Từ đọc âm on thường thêm \"go\": \"go-jūsho\", \"go-iken\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "じゃあ、「電話{でんわ}」は音読{おんよ}みだから、「ご電話{でんわ}」ですか？",
+      "vi": "Vậy \"denwa\" là âm on, nên là \"go-denwa\" ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "それが例外{れいがい}なんだ。「お電話{でんわ}」「お時間{じかん}」のように、よく使{つか}う言葉{ことば}は「お」になるよ。",
+      "vi": "Đó là ngoại lệ. Từ hay dùng như \"o-denwa\", \"o-jikan\" thì dùng \"o\".",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「ごゆっくり」も例外{れいがい}です。「お返事{へんじ}」と「ご返事{へんじ}」は、どちらも使{つか}えます。",
+      "vi": "\"Goyukkuri\" cũng là ngoại lệ. \"O-henji\" và \"go-henji\" đều dùng được.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "例外{れいがい}は、一{ひと}つずつ覚{おぼ}えます！",
+      "vi": "Ngoại lệ thì em nhớ từng cái một ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "「お」と「ご」",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "お＋訓読{くんよ}み：お考{かんが}え・お知{し}らせ",
+       "vi": "từ âm kun",
+       "icon": "🌸",
+       "atLine": 1
+      },
+      {
+       "jp": "ご＋音読{おんよ}み：ご住所{じゅうしょ}・ご意見{いけん}",
+       "vi": "từ âm on",
+       "icon": "🏯",
+       "atLine": 2
+      },
+      {
+       "jp": "例外{れいがい}：お電話{でんわ}・お時間{じかん}",
+       "vi": "từ hay dùng",
+       "icon": "📞",
+       "atLine": 4
+      },
+      {
+       "jp": "例外{れいがい}：ごゆっくり",
+       "vi": "ngoại lệ",
+       "icon": "☕",
+       "atLine": 5
+      },
+      {
+       "jp": "お返事{へんじ}／ご返事{へんじ}",
+       "vi": "dùng được cả hai",
+       "icon": "✉️",
+       "atLine": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 10,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "template": "compare",
+     "title": "お〜になる／お〜いたします",
+     "left": {
+      "title": "相手{あいて}がする",
+      "items": [
+       "お＋ます形{けい}＋になる",
+       "お戻{もど}りになりました"
+      ],
+      "tone": "sky"
+     },
+     "right": {
+      "title": "自分{じぶん}がする",
+      "items": [
+       "お＋ます形{けい}＋いたします",
+       "お電話{でんわ}いたします",
+       "ご案内{あんない}いたします"
+      ],
+      "tone": "mint"
+     }
+    },
+    37,
+    43
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "compare",
+    "title": "お〜になる／お〜いたします",
+    "left": {
+     "title": "相手{あいて}がする",
+     "items": [
+      "お＋ます形{けい}＋になる",
+      "お戻{もど}りになりました"
+     ],
+     "tone": "sky"
+    },
+    "right": {
+     "title": "自分{じぶん}がする",
+     "items": [
+      "お＋ます形{けい}＋いたします",
+      "お電話{でんわ}いたします",
+      "ご案内{あんない}いたします"
+     ],
+     "tone": "mint"
+    },
+    "cue": 37,
+    "until_cue": 43,
+    "lineSprites": [
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png",
+     "cast/fumi/fumi_office/O01_neutral.png",
+     "cast/hana/hana_office/O01_thinking.png",
+     "izumi-vn/izumi_teacher/O01_explaining.png"
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "敬語動詞",
+    [
+     {
+      "$tuple": [
+       "行{い}く：いらっしゃる／参{まい}る・伺{うかが}う",
+       "đi",
+       "🚶",
+       45
+      ]
+     },
+     {
+      "$tuple": [
+       "言{い}う：おっしゃる／申{もう}す",
+       "nói",
+       "💬",
+       46
+      ]
+     },
+     {
+      "$tuple": [
+       "見{み}る：ご覧{らん}になる／拝見{はいけん}する",
+       "xem",
+       "👀",
+       47
+      ]
+     },
+     {
+      "$tuple": [
+       "する：なさる／いたす",
+       "làm",
+       "🛠️",
+       48
+      ]
+     },
+     {
+      "$tuple": [
+       "会{あ}う：お目{め}にかかる",
+       "gặp (khiêm nhường)",
+       "🤝",
+       50
+      ]
+     },
+     {
+      "$tuple": [
+       "もらう：いただく",
+       "nhận",
+       "🎁",
+       51
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "敬語動詞",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "行{い}く：いらっしゃる／参{まい}る・伺{うかが}う",
+      "vi": "đi",
+      "at": 45,
+      "icon": "🚶"
+     },
+     {
+      "jp": "言{い}う：おっしゃる／申{もう}す",
+      "vi": "nói",
+      "at": 46,
+      "icon": "💬"
+     },
+     {
+      "jp": "見{み}る：ご覧{らん}になる／拝見{はいけん}する",
+      "vi": "xem",
+      "at": 47,
+      "icon": "👀"
+     },
+     {
+      "jp": "する：なさる／いたす",
+      "vi": "làm",
+      "at": 48,
+      "icon": "🛠️"
+     },
+     {
+      "jp": "会{あ}う：お目{め}にかかる",
+      "vi": "gặp (khiêm nhường)",
+      "at": 50,
+      "icon": "🤝"
+     },
+     {
+      "jp": "もらう：いただく",
+      "vi": "nhận",
+      "at": 51,
+      "icon": "🎁"
+     }
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    44,
+    52,
+    "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 11
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 44,
+    "until_cue": 53,
+    "background": "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ポイント四{よん}。形{かたち}が全部{ぜんぶ}変{か}わる、特別{とくべつ}な敬語{けいご}の動詞{どうし}があります。",
+      "vi": "Điểm 4. Có những động từ kính ngữ đặc biệt, đổi hẳn hình thức.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「行{い}きます」は、相手{あいて}なら「いらっしゃいます」。自分{じぶん}なら「参{まい}ります」「伺{うかが}います」。",
+      "vi": "\"Ikimasu\": đối phương là \"irasshaimasu\", mình là \"mairimasu\", \"ukagaimasu\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「言{い}います」は、相手{あいて}なら「おっしゃいます」。自分{じぶん}なら「申{もう}します」。",
+      "vi": "\"Iimasu\": đối phương là \"osshaimasu\", mình là \"mōshimasu\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「見{み}ます」は、相手{あいて}なら「ご覧{らん}になります」、自分{じぶん}なら「拝見{はいけん}します」だね。",
+      "vi": "\"Mimasu\": đối phương là \"goran ni narimasu\", mình là \"haiken shimasu\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「します」は「なさいます」と「いたします」。",
+      "vi": "\"Shimasu\": \"nasaimasu\" và \"itashimasu\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「知{し}っています」は「ご存{ぞん}じです」と「存{ぞん}じております」。",
+      "vi": "\"Shitte imasu\": \"gozonji desu\" và \"zonjite orimasu\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "「会{あ}います」は、どうなりますか？",
+      "vi": "\"Aimasu\" thì thành gì ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "自分{じぶん}が会{あ}うときは「お目{め}にかかります」です。",
+      "vi": "Khi mình gặp thì là \"o-me ni kakarimasu\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「もらいます」は「いただきます」。これは毎日{まいにち}使{つか}うよ。",
+      "vi": "\"Moraimasu\" thành \"itadakimasu\". Câu này dùng hằng ngày.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "表{ひょう}にして、毎日{まいにち}見{み}て覚{おぼ}えます！",
+      "vi": "Em sẽ làm bảng và xem mỗi ngày để nhớ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "title": "敬語動詞",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "行{い}く：いらっしゃる／参{まい}る・伺{うかが}う",
+       "vi": "đi",
+       "icon": "🚶",
+       "atLine": 1
+      },
+      {
+       "jp": "言{い}う：おっしゃる／申{もう}す",
+       "vi": "nói",
+       "icon": "💬",
+       "atLine": 2
+      },
+      {
+       "jp": "見{み}る：ご覧{らん}になる／拝見{はいけん}する",
+       "vi": "xem",
+       "icon": "👀",
+       "atLine": 3
+      },
+      {
+       "jp": "する：なさる／いたす",
+       "vi": "làm",
+       "icon": "🛠️",
+       "atLine": 4
+      },
+      {
+       "jp": "会{あ}う：お目{め}にかかる",
+       "vi": "gặp (khiêm nhường)",
+       "icon": "🤝",
+       "atLine": 7
+      },
+      {
+       "jp": "もらう：いただく",
+       "vi": "nhận",
+       "icon": "🎁",
+       "atLine": 8
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 13,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "誰がするのか",
+    [
+     {
+      "$tuple": [
+       "相手{あいて}：ご検討{けんとう}ください",
+       "nhờ đối phương",
+       "🙏",
+       56
+      ]
+     },
+     {
+      "$tuple": [
+       "相手{あいて}：〜いただけますでしょうか",
+       "lịch sự hơn",
+       "🙏",
+       56
+      ]
+     },
+     {
+      "$tuple": [
+       "自分{じぶん}：〜いたします",
+       "mình làm",
+       "🙋",
+       57
+      ]
+     },
+     {
+      "$tuple": [
+       "自分{じぶん}：〜させていただきます",
+       "khiêm nhường",
+       "🙋",
+       57
+      ]
+     },
+     {
+      "$tuple": [
+       "許可{きょか}：〜させていただけますでしょうか",
+       "xin phép",
+       "🔑",
+       60
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "誰がするのか",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "相手{あいて}：ご検討{けんとう}ください",
+      "vi": "nhờ đối phương",
+      "at": 56,
+      "icon": "🙏"
+     },
+     {
+      "jp": "相手{あいて}：〜いただけますでしょうか",
+      "vi": "lịch sự hơn",
+      "at": 56,
+      "icon": "🙏"
+     },
+     {
+      "jp": "自分{じぶん}：〜いたします",
+      "vi": "mình làm",
+      "at": 57,
+      "icon": "🙋"
+     },
+     {
+      "jp": "自分{じぶん}：〜させていただきます",
+      "vi": "khiêm nhường",
+      "at": 57,
+      "icon": "🙋"
+     },
+     {
+      "jp": "許可{きょか}：〜させていただけますでしょうか",
+      "vi": "xin phép",
+      "at": 60,
+      "icon": "🔑"
+     }
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    53,
+    62,
+    "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "danmaku": {
+     "$dict": [
+      [
+       58,
+       {
+        "$tuple": [
+         "納品{のうひん}",
+         "giao hàng"
+        ]
+       }
+      ],
+      [
+       61,
+       {
+        "$tuple": [
+         "後日{ごじつ}",
+         "hôm khác"
+        ]
+       }
+      ]
+     ]
+    },
+    "board": {
+     "$ref": 13
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 54,
+    "until_cue": 63,
+    "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ポイント五{ご}。「くださる」「いただく」「させていただく」。難{むずか}しそうですね。",
+      "vi": "Điểm 5. \"Kudasaru\", \"itadaku\", \"sasete itadaku\". Nghe có vẻ khó nhỉ.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "はい、いつも混{ま}ぜてしまいます…。",
+      "vi": "Dạ, em lúc nào cũng lẫn lộn...",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "大丈夫{だいじょうぶ}。コツは「誰{だれ}がするのか」を考{かんが}えることです。",
+      "vi": "Không sao. Mẹo là nghĩ xem \"ai là người làm\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "相手{あいて}がするなら、お願{ねが}いします。「ご検討{けんとう}ください」「ご検討{けんとう}いただけますでしょうか」。",
+      "vi": "Đối phương làm thì nhờ: \"Go-kentō kudasai\", \"Go-kentō itadakemasu deshō ka\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "自分{じぶん}がするなら、「いたします」か「させていただきます」です。",
+      "vi": "Mình làm thì dùng \"itashimasu\" hoặc \"sasete itadakimasu\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "例{たと}えば、「六月{ろくがつ}三日{みっか}に納品{のうひん}いたしました」。",
+      "vi": "Ví dụ: \"Rokugatsu mikka ni nōhin itashimashita\" (Đã giao hàng ngày 3/6).",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png",
+      "danmaku": [
+       {
+        "word": "納品{のうひん}",
+        "meaning": "giao hàng",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "いずみ先生",
+      "text": "自分{じぶん}がしたいけれど、相手{あいて}の許可{きょか}がほしいときもあります。",
+      "vi": "Cũng có lúc mình muốn làm nhưng cần sự cho phép của đối phương.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "そのときは「させていただけますでしょうか」です。",
+      "vi": "Khi đó dùng \"sasete itadakemasu deshō ka\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「後日{ごじつ}、お伺{うかが}いさせていただけますでしょうか」。訪問{ほうもん}の前{まえ}によく使{つか}うね。",
+      "vi": "\"Gojitsu, o-ukagai sasete itadakemasu deshō ka\". Hay dùng trước khi đến thăm.",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png",
+      "danmaku": [
+       {
+        "word": "後日{ごじつ}",
+        "meaning": "hôm khác",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "はな",
+      "text": "誰{だれ}がするかを考{かんが}えれば、迷{まよ}わないですね！",
+      "vi": "Nghĩ xem ai làm thì không còn lúng túng nữa!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "誰がするのか",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "相手{あいて}：ご検討{けんとう}ください",
+       "vi": "nhờ đối phương",
+       "icon": "🙏",
+       "atLine": 3
+      },
+      {
+       "jp": "相手{あいて}：〜いただけますでしょうか",
+       "vi": "lịch sự hơn",
+       "icon": "🙏",
+       "atLine": 3
+      },
+      {
+       "jp": "自分{じぶん}：〜いたします",
+       "vi": "mình làm",
+       "icon": "🙋",
+       "atLine": 4
+      },
+      {
+       "jp": "自分{じぶん}：〜させていただきます",
+       "vi": "khiêm nhường",
+       "icon": "🙋",
+       "atLine": 4
+      },
+      {
+       "jp": "許可{きょか}：〜させていただけますでしょうか",
+       "vi": "xin phép",
+       "icon": "🔑",
+       "atLine": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 15,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalk",
+   "args": [
+    {
+     "$tuple": [
+      "write",
+      "誰がするのか？",
+      0.3
+     ]
+    },
+    {
+     "$tuple": [
+      "write",
+      "相手：ご覧になる",
+      1.6
+     ]
+    },
+    {
+     "$tuple": [
+      "write",
+      "自分：拝見する",
+      2.8
+     ]
+    }
+   ],
+   "kwargs": {},
+   "result": [
+    {
+     "type": "write",
+     "text": "誰がするのか？",
+     "x": 0.24,
+     "y": 0.2,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 0.3
+    },
+    {
+     "type": "write",
+     "text": "相手：ご覧になる",
+     "x": 0.24,
+     "y": 0.37,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 1.6
+    },
+    {
+     "type": "write",
+     "text": "自分：拝見する",
+     "x": 0.24,
+     "y": 0.54,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 2.8
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    63,
+    63,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "proud.png"
+   ],
+   "kwargs": {
+    "ink": {
+     "$ref": 15
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 64,
+    "until_cue": 64,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "では、練習{れんしゅう}です。正{ただ}しいかどうか、考{かんが}えてください。",
+      "vi": "Bây giờ luyện tập. Hãy nghĩ xem câu có đúng không.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+    "ink": [
+     {
+      "type": "write",
+      "text": "誰がするのか？",
+      "x": 0.24,
+      "y": 0.2,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 0.3
+     },
+     {
+      "type": "write",
+      "text": "相手：ご覧になる",
+      "x": 0.24,
+      "y": 0.37,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 1.6
+     },
+     {
+      "type": "write",
+      "text": "自分：拝見する",
+      "x": 0.24,
+      "y": 0.54,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": 17,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    64,
+    66,
+    "「部長は、もう資料を拝見しましたか」は正しい？",
+    [
+     "正しい",
+     "間違い"
+    ],
+    1,
+    "部長が見るので「ご覧になりましたか」です。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 65,
+    "until_cue": 67,
+    "title": "Trắc nghiệm",
+    "question": "「部長は、もう資料を拝見しましたか」は正しい？",
+    "options": [
+     "正しい",
+     "間違い"
+    ],
+    "answer": 1,
+    "think": 5,
+    "delay": 1,
+    "explain": "部長が見るので「ご覧になりましたか」です。"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    67,
+    69,
+    "取引先に「弊社の田中様がご説明します」は正しい？",
+    [
+     "正しい",
+     "間違い"
+    ],
+    1,
+    "「弊社の田中がご説明いたします」が正しいです。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 68,
+    "until_cue": 70,
+    "title": "Trắc nghiệm",
+    "question": "取引先に「弊社の田中様がご説明します」は正しい？",
+    "options": [
+     "正しい",
+     "間違い"
+    ],
+    "answer": 1,
+    "think": 5,
+    "delay": 1,
+    "explain": "「弊社の田中がご説明いたします」が正しいです。"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    70,
+    73,
+    "「明日、十時に伺います」は正しい？",
+    [
+     "正しい",
+     "間違い"
+    ],
+    0,
+    "自分が行くので「伺います」で正しいです。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 71,
+    "until_cue": 74,
+    "title": "Trắc nghiệm",
+    "question": "「明日、十時に伺います」は正しい？",
+    "options": [
+     "正しい",
+     "間違い"
+    ],
+    "answer": 0,
+    "think": 5,
+    "delay": 1,
+    "explain": "自分が行くので「伺います」で正しいです。"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    74,
+    75,
+    "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "wink.png"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "vn",
+    "cue": 75,
+    "until_cue": 76,
+    "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "では、クイズです！",
+      "vi": "Bây giờ là câu đố!",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "はな",
+      "text": "やった！がんばります！",
+      "vi": "Yay! Em sẽ cố gắng!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    76,
+    77,
+    "「きのう」を丁寧に言うと？",
+    [
+     "昨日（さくじつ）",
+     "先日",
+     "後日"
+    ],
+    0,
+    "「昨日（さくじつ）」です。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 77,
+    "until_cue": 78,
+    "title": "Trắc nghiệm",
+    "question": "「きのう」を丁寧に言うと？",
+    "options": [
+     "昨日（さくじつ）",
+     "先日",
+     "後日"
+    ],
+    "answer": 0,
+    "think": 5,
+    "delay": 1,
+    "explain": "「昨日（さくじつ）」です。"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    78,
+    79,
+    "相手の意見は、何と言いますか？",
+    [
+     "ご高見",
+     "私見",
+     "拝見"
+    ],
+    0,
+    "相手の意見は「ご高見」です。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 79,
+    "until_cue": 80,
+    "title": "Trắc nghiệm",
+    "question": "相手の意見は、何と言いますか？",
+    "options": [
+     "ご高見",
+     "私見",
+     "拝見"
+    ],
+    "answer": 0,
+    "think": 5,
+    "delay": 1,
+    "explain": "相手の意見は「ご高見」です。"
+   }
+  },
+  {
+   "id": 23,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    80,
+    82,
+    "自分が見るとき、謙譲語は？",
+    [
+     "拝見します",
+     "ご覧になります"
+    ],
+    0,
+    "自分が見るときは「拝見します」です。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 81,
+    "until_cue": 83,
+    "title": "Trắc nghiệm",
+    "question": "自分が見るとき、謙譲語は？",
+    "options": [
+     "拝見します",
+     "ご覧になります"
+    ],
+    "answer": 0,
+    "think": 5,
+    "delay": 1,
+    "explain": "自分が見るときは「拝見します」です。"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    83,
+    86,
+    "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "wink.png"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "vn",
+    "cue": 84,
+    "until_cue": 87,
+    "background": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}のまとめです。敬語{けいご}は「誰{だれ}がするのか」を考{かんが}えれば、怖{こわ}くありません。",
+      "vi": "Tóm tắt: với kính ngữ, chỉ cần nghĩ \"ai là người làm\" thì không còn sợ.",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "次{つぎ}は、社内文書{しゃないぶんしょ}の「稟議書{りんぎしょ}」を勉強{べんきょう}するよ。",
+      "vi": "Buổi sau chúng ta học \"ringisho\", tờ trình xin duyệt trong công ty.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "ありがとうございました！また来週{らいしゅう}！",
+      "vi": "Cảm ơn cô và anh Fumi! Hẹn gặp lại tuần sau!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "それでは、またね。ばいばい！",
+      "vi": "Vậy nhé, hẹn gặp lại. Tạm biệt!",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.save",
+   "args": [
+    {
+     "$ref": 1
+    },
+    [
+     {
+      "$ref": 3
+     },
+     {
+      "$ref": 5
+     },
+     {
+      "$ref": 7
+     },
+     {
+      "$ref": 9
+     },
+     {
+      "$ref": 10
+     },
+     {
+      "$ref": 12
+     },
+     {
+      "$ref": 14
+     },
+     {
+      "$ref": 16
+     },
+     {
+      "$ref": 17
+     },
+     {
+      "$ref": 18
+     },
+     {
+      "$ref": 19
+     },
+     {
+      "$ref": 20
+     },
+     {
+      "$ref": 21
+     },
+     {
+      "$ref": 22
+     },
+     {
+      "$ref": 23
+     },
+     {
+      "$ref": 24
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "$lesson_path": "biz-letter-ch1-bai5.visuals.json"
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "path": "biz-letter-ch1-bai5.visuals.json",
+   "sha256": "995f3fcfd5985e1793436bf3f1d69cc7a1ecf4a5014f24baed13d92ee74a3f2d",
+   "op": 25
+  }
+ ],
+ "raised": null,
+ "complete": true,
+ "issues": []
+}

@@ -1,0 +1,122 @@
+{
+  "job_id": "19b4e317-166c-4759-ba8f-df3ae62c0532",
+  "total_duration_ms": 319002,
+  "ranked_stages": [
+    {
+      "stage": "scenes",
+      "phase": "timeline",
+      "duration_ms": 212240,
+      "share_pct": 66.5,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "preview",
+      "phase": "qc",
+      "duration_ms": 33059,
+      "share_pct": 10.4,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "dom audit",
+      "phase": "qc",
+      "duration_ms": 31757,
+      "share_pct": 10.0,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "intro render",
+      "phase": "render",
+      "duration_ms": 16156,
+      "share_pct": 5.1,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "outro render",
+      "phase": "render",
+      "duration_ms": 14909,
+      "share_pct": 4.7,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "brand intro",
+      "phase": "export",
+      "duration_ms": 2750,
+      "share_pct": 0.9,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "intro voice",
+      "phase": "voice",
+      "duration_ms": 2266,
+      "share_pct": 0.7,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "imeji assets",
+      "phase": "image",
+      "duration_ms": 2059,
+      "share_pct": 0.6,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "tts",
+      "phase": "voice",
+      "duration_ms": 1982,
+      "share_pct": 0.6,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "outro voice",
+      "phase": "voice",
+      "duration_ms": 1728,
+      "share_pct": 0.5,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "vislib_toml",
+      "phase": "script",
+      "duration_ms": 66,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "blender shot_01_typhoon_hook",
+      "phase": "video",
+      "duration_ms": 16,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "blender shot_02_news_desk",
+      "phase": "video",
+      "duration_ms": 14,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    }
+  ],
+  "queue_wait_ms": 0,
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "cache_saved_ms": 0,
+  "ffmpeg_total_ms": 0,
+  "ffmpeg_output_bytes": 0,
+  "gpu_peak_mb": 3434,
+  "ram_peak_mb": 13353,
+  "waste_ratio_pct": 0.0,
+  "recommendations": [
+    "Uu tien toi uu buoc 'scenes' (chiem 66.5% tong thoi gian, 212.2s)."
+  ]
+}

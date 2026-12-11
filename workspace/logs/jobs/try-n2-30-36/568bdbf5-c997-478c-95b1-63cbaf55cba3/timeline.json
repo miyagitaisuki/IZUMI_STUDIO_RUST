@@ -1,0 +1,41 @@
+{
+  "job_id": "568bdbf5-c997-478c-95b1-63cbaf55cba3",
+  "lesson": "try-n2-30-36",
+  "status": "failed",
+  "total_duration_ms": 240931,
+  "corrupt_lines": 0,
+  "phases": [
+    {
+      "phase": "job_start",
+      "status": "started",
+      "elapsed_ms": 0,
+      "ts_ms": 1796998830754
+    },
+    {
+      "phase": "failed",
+      "status": "failed",
+      "elapsed_ms": 240943,
+      "ts_ms": 1796999071697
+    }
+  ],
+  "stages": [
+    {
+      "stage": "scenes",
+      "phase": "timeline",
+      "start_ts_ms": 1796998830757,
+      "finish_ts_ms": 1796999040378,
+      "duration_ms": 209620,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "dom audit",
+      "phase": "qc",
+      "start_ts_ms": 1796999040380,
+      "finish_ts_ms": 1796999071692,
+      "duration_ms": 31311,
+      "status": "failed",
+      "exit_code": 1
+    }
+  ]
+}

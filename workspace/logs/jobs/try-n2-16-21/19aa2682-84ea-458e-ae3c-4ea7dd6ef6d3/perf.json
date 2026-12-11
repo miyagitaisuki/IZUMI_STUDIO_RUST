@@ -1,0 +1,50 @@
+{
+  "job_id": "19aa2682-84ea-458e-ae3c-4ea7dd6ef6d3",
+  "total_duration_ms": 142743,
+  "ranked_stages": [
+    {
+      "stage": "imeji assets",
+      "phase": "image",
+      "duration_ms": 142656,
+      "share_pct": 99.9,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "blender shot_01_farewell_stage",
+      "phase": "video",
+      "duration_ms": 46,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "vislib_toml",
+      "phase": "script",
+      "duration_ms": 21,
+      "share_pct": 0.0,
+      "status": "failed",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "blender shot_02_farewell_toast",
+      "phase": "video",
+      "duration_ms": 20,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    }
+  ],
+  "queue_wait_ms": 0,
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "cache_saved_ms": 0,
+  "ffmpeg_total_ms": 0,
+  "ffmpeg_output_bytes": 0,
+  "gpu_peak_mb": 6353,
+  "ram_peak_mb": 13038,
+  "waste_ratio_pct": 0.0,
+  "recommendations": [
+    "Uu tien toi uu buoc 'imeji assets' (chiem 99.9% tong thoi gian, 142.7s)."
+  ]
+}

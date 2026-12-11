@@ -1,0 +1,41 @@
+GATE AUDIT START: 2026-12-11T08:49:18Z
+REPO: /d/AI/izumi-studio-rust
+PWD: /d/AI/izumi-studio-rust
+--- git rev-parse HEAD ---
+0fb639e417c4332b5ed61db874b53c803dff71dd
+--- git log -1 ---
+0fb639e docs: ghi 0d43989 vao Lich su thay doi
+--- git status --short ---
+ M apps/opencut/apps/intro/tsconfig.json
+ M workspace/gemini-drive-pack/01_QUY-TAC/assets.md
+ M workspace/gemini-drive-pack/01_QUY-TAC/soan-bai-video/SKILL.md
+ M workspace/gemini-drive-pack/02_MAU-DIRECTOR/MINNA-minna-20/storyboard.json
+ M workspace/gemini-drive-pack/02_MAU-DIRECTOR/MINNA-minna-20/y-tuong.md
+ M workspace/gemini-drive-pack/03_MAU-CODER/MINNA-minna-20/storyboard.json
+?? IDEA.md
+?? fix_services_ci_speed.patch
+?? izumi_critic_budget_prompt.patch
+?? pr116_brand_golden_and_native_thumbnail.patch
+?? pr118a_video_qc_freeze_and_whisper_sidecar.patch
+?? workspace/backups/
+?? workspace/hub-up.err.log
+?? workspace/hub-up.log
+?? workspace/logs/
+?? workspace/opencut.db
+?? workspace/pulse/
+?? workspace/scenes-direct.err
+?? workspace/scenes-direct.out
+?? workspace/textts-server.err
+?? workspace/textts-server.log
+?? workspace/trash-plan-2026-12-01.json
+?? workspace/trash-plan-diff6.json
+?? workspace/vislib-ops-survey/
+--- versions ---
+cargo 1.98.1 (797e8a9bc 2026-08-05)
+rustc 1.98.1 (48a229cea 2026-09-01)
+Python 3.15.2
+ruff 0.17.6
+/usr/bin/timeout
+--- env ---
+PYTHONPATH=C:\Program Files\WindowsApps\NousResearchInc.HermesAgent_2026.8254.3210.0_x64__sznbd6dv1j3v4\app\resources\agent-payload\venv\Lib\site-packages
+PYTHONHOME=<unset>

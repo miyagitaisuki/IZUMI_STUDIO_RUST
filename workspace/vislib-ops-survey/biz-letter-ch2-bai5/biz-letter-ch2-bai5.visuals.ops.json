@@ -1,0 +1,2735 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "biz-letter-ch2-bai5",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "_mix.log",
+   "sha256": "dfecc0c608b649d2a42a1349dc9ab8fea1c2fd043dbed787791d7af79e69f056"
+  },
+  {
+   "path": "_qc_video.log",
+   "sha256": "55587e4126bac762a03c14618d43b376bafc20ecf89c2334fede5411a7b6ded9"
+  },
+  {
+   "path": "_render_full.log",
+   "sha256": "4f1b89d031826cb97607828000a2cdccc82cd864ed49c9ead5a583444cfa80b9"
+  },
+  {
+   "path": "_render_intro.log",
+   "sha256": "4ba308739a05b35146add543f16fb6a788921161efda2733c7d19041adb72cb7"
+  },
+  {
+   "path": "_render_outro.log",
+   "sha256": "aa415d4b16d742f83bb5b871e36896526ec799cdbf64c8fb59881272ab3370a0"
+  },
+  {
+   "path": "_speak_intro.log",
+   "sha256": "d05da9eb9f9d0ae6a0b2cf7e7035609b1d94e5de38879749b309d1d5be008a0d"
+  },
+  {
+   "path": "_speak_outro.log",
+   "sha256": "c2ae14cf4ce55601450d1d8d05ce2777e19016ff6d41bd99ba07565463a0be10"
+  },
+  {
+   "path": "_thumb.log",
+   "sha256": "96e108cca4ec84a73ecff3f1e1ec244a48ef44c8600b93d1d5e578165724f46b"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.audio_manifest.json",
+   "sha256": "73ee0ff757ea982de39fb17d7a202bdd5c361ef298ad6a434ecb46b9a5fffd43"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.audio_queries.json",
+   "sha256": "5d9b22900a096903d5b76a8f75738328702ccef6d132070d65b6663c43846bfb"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.description.txt",
+   "sha256": "7356e4b3feb8c3cf304f144bd144d6dda629f96ba9554a85b32b15f47a2dfc1e"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.import.txt",
+   "sha256": "5ab5ca6231ec515de026e3ab4a9a8ef7adb20afadf507fafdfb416eb4d29685f"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.ink-events.json",
+   "sha256": "5c4d71c37b19eae27cd89ce7fc224a8d7383210dacf0bcdb76131f9f1630f131"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.intro.json",
+   "sha256": "860c993c7145a8ef90c4da11c540151645eaa8eb8d4334c8dfbc83b2321f371a"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.markers.json",
+   "sha256": "eff83ebe15e2c5f8a1e420c1faa0de2eac54c9cc47b910f8b22ae37627aea361"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.outro.json",
+   "sha256": "2dae58ab70285cf6b1f0d0123e247bf3d80795508dedc32adbf759cf17398dd5"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.project.json",
+   "sha256": "f29728eaed2259180b504e0fcc8ec10c346e213934640d6654189c17aba6145b"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.qc-lines.json",
+   "sha256": "48fcafc8ff3729d69ca1845fa40e94e2d05899103184ac7b2736545ec3edc779"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.qc.json",
+   "sha256": "4636847370b87b344e8b9b30aa3638d0cf8a8c022ba7aff34c3bc558d6b44130"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.render-cache.json",
+   "sha256": "785dd0efa7a08c36deb8d3380eb1d1aa956132c8f8cfd8baddeed83ba306c70d"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.script.txt",
+   "sha256": "d4f827a3fc4067859058b7f7229dbb68576ac01deddffad068d1cfa9b22eb569"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.script.vi.txt",
+   "sha256": "3c31336ad3407fa6453501f38fb8cc15116c73d471602807d5e56b6c86dada72"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.sfx-events.json",
+   "sha256": "538736f13608f529b23a9ee17a040581cf821b54823bd4ce371b4af3fbe46988"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.short.description.txt",
+   "sha256": "0697013071ca351bba6ab05262ed76e74d498bd8486273b6355365c774bb53f0"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.short.thumb.json",
+   "sha256": "b0c8ef03a81c48e5c49f21ff5c29d82c8c8e3919a49944161b1deee205b5f8a0"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.thumb.json",
+   "sha256": "aa3c8403ce22267946f54a91fa2ab0cffaee030a1bf888daab425b2e11722253"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.thumb.json.izumi-old",
+   "sha256": "c75bd9d6bd6a8eaf51572c0e648c0605813392a6eea9ce8e211597641ee4956f"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.thumb.png",
+   "sha256": "9444f4aa3d0ab02d2d37afe7e526697268e7c384720c2654679f0f73722be1c9"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.thumb.png.izumi-old",
+   "sha256": "bf6496e6f14043170e8220b6a127938fb31fc567a9c1a87b63dfa2f1f47bdc03"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.tts.json",
+   "sha256": "5cf878187ca85a09177154c09d3248dbd3a77e6e497467c1887ad7b342fd6f1c"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.visuals.json",
+   "sha256": "e80b1839bbbd99616ab81b61d1757fe3ed657d990a600bf1f6ae2464430cc412"
+  },
+  {
+   "path": "biz-letter-ch2-bai5.words.json",
+   "sha256": "de90d6a4ccc06700965596fb93ae27f0db8e92cbe0a61a5f96bf093b14d6ff95"
+  },
+  {
+   "path": "layout_report.json",
+   "sha256": "e3aafc12adaedbb53888aeee9b2fb16e1a2953afa2cee9d2e4c99516c03fd6ee"
+  },
+  {
+   "path": "make_visuals.py",
+   "sha256": "1f0b5988ef5297dfa6aef312023e6a49d0292821d26b576988295df8785aaff0"
+  },
+  {
+   "path": "project.yaml",
+   "sha256": "564a64a27452965ed1fecc660fbcc7ba733366e86cf59d2df49a77250557e0d5"
+  },
+  {
+   "path": "storyboard.json",
+   "sha256": "f39acfcce74e8523e4510f284e1895b51bb6c13e86f3a51cce83c4999498acaf"
+  },
+  {
+   "path": "thumbnail.json",
+   "sha256": "4719214157b3ec5e248e7c4eb4ab6fc31818506f33e2d65a94fd7cbff54ecdd8"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "biz-letter-ch2-bai5",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {
+    "outfit": "izumi_teacher",
+    "warn_script": true
+   },
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "prop",
+   "fn": "scripts.vislib.builder:Lesson.audio",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "AudioManifest"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 2
+    },
+    "u01",
+    "u05"
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "anchor": {
+     "$ref": 3
+    },
+    "bg": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "sprite": "worried.png",
+    "danmaku": {
+     "$dict": [
+      [
+       2,
+       {
+        "$tuple": [
+         "始末書{しまつしょ}",
+         "văn bản giải trình"
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 0,
+    "until_cue": 4,
+    "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "みなさん、こんにちは！いずみ先生{せんせい}です。今日{きょう}は第{だい}二章{にしょう}の最後{さいご}、「始末書{しまつしょ}」を勉強{べんきょう}します。",
+      "vi": "Xin chào! Cô là Izumi. Hôm nay học bài cuối chương 2: \"văn bản giải trình\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+     },
+     {
+      "who": "はな",
+      "text": "先生{せんせい}…仕事{しごと}で大{おお}きなミスをしたら、口{くち}で謝{あやま}るだけじゃだめですか？",
+      "vi": "Cô ơi... nếu gây lỗi lớn ở công ty, chỉ xin lỗi miệng là không đủ ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "会社{かいしゃ}に損害{そんがい}を与{あた}えたときは、上司{じょうし}から「始末書{しまつしょ}」を求{もと}められるよ。",
+      "vi": "Khi gây tổn hại cho công ty, cấp trên có thể yêu cầu nộp \"shimatsusho\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png",
+      "danmaku": [
+       {
+        "word": "始末書{しまつしょ}",
+        "meaning": "văn bản giải trình",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "はな",
+      "text": "始末書{しまつしょ}…！少{すこ}し怖{こわ}いですが、いざというときのために知{し}っておきたいです！",
+      "vi": "Shimatsusho...! Hơi sợ một chút, nhưng em muốn biết trước phòng khi cần!",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "大切{たいせつ}な心{こころ}がけですね。今日{きょう}は誠意{せいい}が伝{つた}わる始末書{しまつしょ}の書{か}き方{かた}を見{み}ましょう。",
+      "vi": "Tinh thần rất tốt. Hôm nay ta học cách viết văn bản giải trình chân thành nhé.",
+      "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_worried.png",
+    "anchor": {
+     "start_utterance": "u01",
+     "end_utterance": "u05",
+     "cue": 0,
+     "until_cue": 4,
+     "start_s": 2.0,
+     "end_s": 34.296,
+     "duration_s": 32.296,
+     "beats": [
+      0.0,
+      8.316,
+      14.845,
+      20.078,
+      26.514
+     ]
+    }
+   }
+  },
+  {
+   "id": 5,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 2
+    },
+    "u06",
+    "u11"
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "始末書{しまつしょ}とは（4つの構成{こうせい}）",
+    [
+     {
+      "$tuple": [
+       "上司{じょうし}に命{めい}じられて書{か}く文書{ぶんしょ}",
+       "viết theo lệnh cấp trên",
+       "📌",
+       6
+      ]
+     },
+     {
+      "$tuple": [
+       "① 事実関係{じじつかんけい}の説明{せつめい}",
+       "giải thích sự việc thực tế",
+       "📄",
+       7
+      ]
+     },
+     {
+      "$tuple": [
+       "② なぜそうなったか（原因{げんいん}）",
+       "nguyên nhân xảy ra sự cố",
+       "🔍",
+       7
+      ]
+     },
+     {
+      "$tuple": [
+       "③ お詫{わ}び・反省{はんせい}",
+       "lời xin lỗi và kiểm điểm",
+       "🙇",
+       8
+      ]
+     },
+     {
+      "$tuple": [
+       "④ 二度{にど}としない決意表明{けついひょうめい}",
+       "cam kết không tái phạm",
+       "✊",
+       8
+      ]
+     },
+     {
+      "$tuple": [
+       "言{い}い訳{わけ}・正当化{せいとうか}は逆効果{ぎゃくこうか}",
+       "biện minh sẽ phản tác dụng",
+       "⚠️",
+       9
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "始末書{しまつしょ}とは（4つの構成{こうせい}）",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "上司{じょうし}に命{めい}じられて書{か}く文書{ぶんしょ}",
+      "vi": "viết theo lệnh cấp trên",
+      "at": 6,
+      "icon": "📌"
+     },
+     {
+      "jp": "① 事実関係{じじつかんけい}の説明{せつめい}",
+      "vi": "giải thích sự việc thực tế",
+      "at": 7,
+      "icon": "📄"
+     },
+     {
+      "jp": "② なぜそうなったか（原因{げんいん}）",
+      "vi": "nguyên nhân xảy ra sự cố",
+      "at": 7,
+      "icon": "🔍"
+     },
+     {
+      "jp": "③ お詫{わ}び・反省{はんせい}",
+      "vi": "lời xin lỗi và kiểm điểm",
+      "at": 8,
+      "icon": "🙇"
+     },
+     {
+      "jp": "④ 二度{にど}としない決意表明{けついひょうめい}",
+      "vi": "cam kết không tái phạm",
+      "at": 8,
+      "icon": "✊"
+     },
+     {
+      "jp": "言{い}い訳{わけ}・正当化{せいとうか}は逆効果{ぎゃくこうか}",
+      "vi": "biện minh sẽ phản tác dụng",
+      "at": 9,
+      "icon": "⚠️"
+     }
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "anchor": {
+     "$ref": 5
+    },
+    "bg": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 6
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 5,
+    "until_cue": 10,
+    "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "始末書{しまつしょ}は、業務規則{ぎょうむきそく}に違反{いはん}したり、事故{じこ}で会社{かいしゃ}に損害{そんがい}を与{あた}えたときの文書{ぶんしょ}です。",
+      "vi": "Là văn bản nộp khi vi phạm quy định hoặc gây sự cố làm tổn hại công ty.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "自分{じぶん}から進{すす}んで書{か}くのではなく、上司{じょうし}に命{めい}じられて書{か}くのが特徴{とくちょう}だよ。",
+      "vi": "Đặc trưng là không tự ý viết mà viết khi có lệnh từ cấp trên.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "書{か}く内容{ないよう}は四{よっ}つ。一{ひと}つ目{め}は事実関係{じじつかんけい}の説明{せつめい}、二{ふた}つ目{め}は原因{げんいん}です。",
+      "vi": "Gồm 4 nội dung: một là giải thích sự việc thực tế, hai là nguyên nhân.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "三{みっ}つ目{め}はお詫{わ}びと反省{はんせい}、四{よっ}つ目{め}は二度{にど}と繰{く}り返{かえ}さないという決意表明{けついひょうめい}です。",
+      "vi": "Ba là xin lỗi và kiểm điểm, bốn là cam kết không tái phạm.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "言{い}い訳{わけ}や自己{じこ}正当化{せいとうか}は逆効果{ぎゃくこうか}。素直{すなお}に非{ひ}を認{みと}めて反省{はんせい}を述{の}べます。",
+      "vi": "Biện minh hay tự bào chữa sẽ phản tác dụng. Hãy thẳng thắn nhận lỗi.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "ただ謝{あやま}るだけでなく、今後{こんご}は十分{じゅうぶん}気{き}をつける決意{けつい}もしっかり書{か}きます。",
+      "vi": "Không chỉ xin lỗi suông, phải nêu rõ quyết tâm cẩn trọng về sau.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "anchor": {
+     "start_utterance": "u06",
+     "end_utterance": "u11",
+     "cue": 5,
+     "until_cue": 10,
+     "start_s": 37.296,
+     "end_s": 73.909,
+     "duration_s": 36.613,
+     "beats": [
+      0.0,
+      6.926,
+      12.403,
+      19.148,
+      25.208,
+      31.211
+     ]
+    },
+    "board": {
+     "title": "始末書{しまつしょ}とは（4つの構成{こうせい}）",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "上司{じょうし}に命{めい}じられて書{か}く文書{ぶんしょ}",
+       "vi": "viết theo lệnh cấp trên",
+       "icon": "📌",
+       "atLine": 1
+      },
+      {
+       "jp": "① 事実関係{じじつかんけい}の説明{せつめい}",
+       "vi": "giải thích sự việc thực tế",
+       "icon": "📄",
+       "atLine": 2
+      },
+      {
+       "jp": "② なぜそうなったか（原因{げんいん}）",
+       "vi": "nguyên nhân xảy ra sự cố",
+       "icon": "🔍",
+       "atLine": 2
+      },
+      {
+       "jp": "③ お詫{わ}び・反省{はんせい}",
+       "vi": "lời xin lỗi và kiểm điểm",
+       "icon": "🙇",
+       "atLine": 3
+      },
+      {
+       "jp": "④ 二度{にど}としない決意表明{けついひょうめい}",
+       "vi": "cam kết không tái phạm",
+       "icon": "✊",
+       "atLine": 3
+      },
+      {
+       "jp": "言{い}い訳{わけ}・正当化{せいとうか}は逆効果{ぎゃくこうか}",
+       "vi": "biện minh sẽ phản tác dụng",
+       "icon": "⚠️",
+       "atLine": 4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 8,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:compare",
+   "args": [
+    "始末書{しまつしょ}の書{か}き方{かた}ルール",
+    "× NGな書{か}き方{かた}",
+    [
+     "言{い}い訳{わけ}・自己{じこ}正当化{せいとうか}をする",
+     "「だ・である」調{ちょう}で書{か}く",
+     "自分{じぶん}から勝手{かって}に提出{ていしゅつ}する"
+    ],
+    "○ 正{ただ}しい始末書{しまつしょ}",
+    [
+     "素直{すなお}に非{ひ}を認{みと}めて反省{はんせい}",
+     "通常{つうじょう}手書{てが}き・「です・ます」調{ちょう}",
+     "上司{じょうし}の指示{しじ}で誠意{せいい}を込{こ}める"
+    ]
+   ],
+   "kwargs": {
+    "left_tone": "pink",
+    "right_tone": "mint"
+   },
+   "result": {
+    "template": "compare",
+    "title": "始末書{しまつしょ}の書{か}き方{かた}ルール",
+    "left": {
+     "title": "× NGな書{か}き方{かた}",
+     "items": [
+      "言{い}い訳{わけ}・自己{じこ}正当化{せいとうか}をする",
+      "「だ・である」調{ちょう}で書{か}く",
+      "自分{じぶん}から勝手{かって}に提出{ていしゅつ}する"
+     ],
+     "tone": "pink"
+    },
+    "right": {
+     "title": "○ 正{ただ}しい始末書{しまつしょ}",
+     "items": [
+      "素直{すなお}に非{ひ}を認{みと}めて反省{はんせい}",
+      "通常{つうじょう}手書{てが}き・「です・ます」調{ちょう}",
+      "上司{じょうし}の指示{しじ}で誠意{せいい}を込{こ}める"
+     ],
+     "tone": "mint"
+    }
+   }
+  },
+  {
+   "id": 9,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 2
+    },
+    "u12",
+    "u13"
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 8
+    }
+   ],
+   "kwargs": {
+    "anchor": {
+     "$ref": 9
+    }
+   },
+   "result": {
+    "$ref": 8
+   }
+  },
+  {
+   "id": 11,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 2
+    },
+    "u14",
+    "u25"
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:doc",
+   "args": [
+    "始末書{しまつしょ}（見積書{みつもりしょ}の送付{そうふ}ミス）",
+    [
+     {
+      "$tuple": [
+       null,
+       "20××年{ねん}〇月{がつ}〇日{にち}",
+       {
+        "align": "right",
+        "size": "small"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "to",
+       "営業部長{えいぎょうぶちょう}　渡辺{わたなべ}誠{まこと}殿{どの}"
+      ]
+     },
+     {
+      "$tuple": [
+       "from",
+       "営業部{えいぎょうぶ}　中村{なかむら}健{けん}",
+       {
+        "align": "right"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "始末書{しまつしょ}",
+       {
+        "size": "title"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "c1",
+       "この度{たび}、青葉{あおば}電機様{でんきさま}へ見積書{みつもりしょ}を送付{そうふ}する際{さい}、"
+      ]
+     },
+     {
+      "$tuple": [
+       "c2",
+       "誤{あやま}って別{べつ}の製品{せいひん}（B204）を送{おく}ってしまいました。",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "c3",
+       "結果{けっか}、会社{かいしゃ}に多大{ただい}な損害{そんがい}を与{あた}えてしまいましたことは"
+      ]
+     },
+     {
+      "$tuple": [
+       "c4",
+       "大変{たいへん}申{もう}し訳{わけ}なく、心{こころ}よりお詫{わ}び申{もう}し上{あ}げます。",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "c5",
+       "今後{こんご}は発送前{はっそうまえ}に再度{さいど}確認{かくにん}し、二度{にど}とミスを犯{おか}さぬよう"
+      ]
+     },
+     {
+      "$tuple": [
+       "c6",
+       "注意{ちゅうい}を徹底{てってい}してまいることを固{かた}く誓{ちか}い申{もう}し上{あ}げます。",
+       {
+        "indent": 1
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "$tuple": [
+       "to",
+       "宛先{あてさき}・日付{ひづけ}・名前{なまえ}",
+       14
+      ]
+     },
+     {
+      "$tuple": [
+       "c1",
+       "取引先{とりひきさき}には「様{さま}」",
+       16
+      ]
+     },
+     {
+      "$tuple": [
+       "c2",
+       "際{さい}＝硬{かた}い「時{とき}」",
+       17
+      ]
+     },
+     {
+      "$tuple": [
+       "c3",
+       "しまいましたことは",
+       20
+      ]
+     },
+     {
+      "$tuple": [
+       "c4",
+       "丁寧{ていねい}なお詫{わ}び表現{ひょうげん}",
+       19
+      ]
+     },
+     {
+      "$tuple": [
+       "c5",
+       "ミスを「犯{おか}す」",
+       23
+      ]
+     },
+     {
+      "$tuple": [
+       "c6",
+       "まいる＝いくの謙譲語{けんじょうご}",
+       24
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "document": {
+     "kind": "始末書{しまつしょ}（見積書{みつもりしょ}の送付{そうふ}ミス）",
+     "lines": [
+      {
+       "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+       "align": "right",
+       "size": "small"
+      },
+      {
+       "text": "営業部長{えいぎょうぶちょう}　渡辺{わたなべ}誠{まこと}殿{どの}",
+       "id": "to"
+      },
+      {
+       "text": "営業部{えいぎょうぶ}　中村{なかむら}健{けん}",
+       "id": "from",
+       "align": "right"
+      },
+      {
+       "text": "始末書{しまつしょ}",
+       "size": "title"
+      },
+      {
+       "text": "この度{たび}、青葉{あおば}電機様{でんきさま}へ見積書{みつもりしょ}を送付{そうふ}する際{さい}、",
+       "id": "c1"
+      },
+      {
+       "text": "誤{あやま}って別{べつ}の製品{せいひん}（B204）を送{おく}ってしまいました。",
+       "id": "c2",
+       "indent": 1
+      },
+      {
+       "text": "結果{けっか}、会社{かいしゃ}に多大{ただい}な損害{そんがい}を与{あた}えてしまいましたことは",
+       "id": "c3"
+      },
+      {
+       "text": "大変{たいへん}申{もう}し訳{わけ}なく、心{こころ}よりお詫{わ}び申{もう}し上{あ}げます。",
+       "id": "c4",
+       "indent": 1
+      },
+      {
+       "text": "今後{こんご}は発送前{はっそうまえ}に再度{さいど}確認{かくにん}し、二度{にど}とミスを犯{おか}さぬよう",
+       "id": "c5"
+      },
+      {
+       "text": "注意{ちゅうい}を徹底{てってい}してまいることを固{かた}く誓{ちか}い申{もう}し上{あ}げます。",
+       "id": "c6",
+       "indent": 1
+      }
+     ],
+     "marks": [
+      {
+       "target": "to",
+       "label": "宛先{あてさき}・日付{ひづけ}・名前{なまえ}",
+       "at": 14
+      },
+      {
+       "target": "c1",
+       "label": "取引先{とりひきさき}には「様{さま}」",
+       "at": 16
+      },
+      {
+       "target": "c2",
+       "label": "際{さい}＝硬{かた}い「時{とき}」",
+       "at": 17
+      },
+      {
+       "target": "c3",
+       "label": "しまいましたことは",
+       "at": 20
+      },
+      {
+       "target": "c4",
+       "label": "丁寧{ていねい}なお詫{わ}び表現{ひょうげん}",
+       "at": 19
+      },
+      {
+       "target": "c5",
+       "label": "ミスを「犯{おか}す」",
+       "at": 23
+      },
+      {
+       "target": "c6",
+       "label": "まいる＝いくの謙譲語{けんじょうご}",
+       "at": 24
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 13,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "anchor": {
+     "$ref": 11
+    },
+    "bg": "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+    "sprite": "pointing.png",
+    "danmaku": {
+     "$dict": [
+      [
+       23,
+       {
+        "$tuple": [
+         "ミスを犯{おか}す",
+         "phạm lỗi (trang trọng)"
+        ]
+       }
+      ]
+     ]
+    },
+    "board": {
+     "$ref": 12
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 13,
+    "until_cue": 24,
+    "background": "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ケース一{いち}は、取引先{とりひきさき}への見積書{みつもりしょ}の送付{そうふ}ミスについての始末書{しまつしょ}です。",
+      "vi": "Ví dụ 1 là văn bản giải trình về việc gửi nhầm bảng báo giá cho đối tác.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "宛先{あてさき}は「営業部長{えいぎょうぶちょう} 渡辺{わたなべ}誠{まこと}殿{どの}」。右{みぎ}に日付{ひづけ}と名前{なまえ}、中央{ちゅうおう}に「始末書{しまつしょ}」です。",
+      "vi": "Gửi Trưởng phòng kinh doanh Watanabe. Bên phải là ngày tên, giữa ghi \"始末書\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「この度{たび}、青葉{あおば}電機様{でんきさま}へ見積書{みつもりしょ}を送付{そうふ}する際{さい}、別{べつ}の製品{せいひん}を送{おく}ってしまいました」。",
+      "vi": "\"Khi gửi báo giá cho Công ty Aoba Denki, tôi đã gửi nhầm sản phẩm khác\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「青葉{あおば}電機様{でんきさま}」に注目{ちゅうもく}！取引先{とりひきさき}の会社名{かいしゃめい}は呼{よ}び捨{す}てにしないよ。",
+      "vi": "Chú ý \"Aoba Denki-sama\"! Không gọi trống không tên công ty đối tác nhé.",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「際{さい}」は「時{とき}」より硬{かた}い表現{ひょうげん}。自分{じぶん}の失敗{しっぱい}なので「〜てしまいました」です。",
+      "vi": "\"Sai\" trang trọng hơn \"toki\". Vì là lỗi của mình nên dùng \"~te shimaimashita\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「結果{けっか}、会社{かいしゃ}に多大{ただい}な損害{そんがい}を与{あた}えてしまいましたことは大変{たいへん}申{もう}し訳{わけ}なく…」。",
+      "vi": "\"Kết quả là đã gây tổn hại lớn cho công ty, tôi vô cùng xin lỗi...\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「心{こころ}よりお詫{わ}び申{もう}し上{あ}げます」。丁寧{ていねい}なお詫{わ}びの決{き}まり文句{もんく}です。",
+      "vi": "\"Thành thật cúi đầu xin lỗi\". Đây là câu xin lỗi trang trọng hay dùng.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "「与{あた}えてしまったことは」ではなく、「与{あた}えてしまいましたことは」なんですね！",
+      "vi": "Không viết \"ataete shimatta koto wa\" mà là \"ataete shimaimashita koto wa\" nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "はい。「しまったことは」だと丁寧{ていねい}さに欠{か}けるので、「しまいましたこと」にします。",
+      "vi": "Đúng rồi. \"Shimatta koto wa\" thiếu trang trọng nên nối bằng \"shimaimashita koto\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "決意{けつい}は「二度{にど}とミスを犯{おか}さぬよう注意{ちゅうい}を徹底{てってい}してまいることを固{かた}く誓{ちか}い申{もう}し上{あ}げます」。",
+      "vi": "Cam kết: \"Xin thề sẽ triệt để cẩn trọng, không bao giờ phạm lỗi này nữa\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "ミスや失敗{しっぱい}には「する」より「犯{おか}す」を使{つか}うよ。",
+      "vi": "Với lỗi lầm thì hay dùng động từ \"okasu\" hơn là \"suru\" nhé.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png",
+      "danmaku": [
+       {
+        "word": "ミスを犯{おか}す",
+        "meaning": "phạm lỗi (trang trọng)",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "ふみ",
+      "text": "「まいる」は「いく」の謙譲語{けんじょうご}で、より丁寧{ていねい}な決意{けつい}になるね。",
+      "vi": "Còn \"mairu\" là khiêm nhường ngữ của \"iku\", thể hiện quyết tâm trang trọng hơn.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "anchor": {
+     "start_utterance": "u14",
+     "end_utterance": "u25",
+     "cue": 13,
+     "until_cue": 24,
+     "start_s": 88.226,
+     "end_s": 158.689,
+     "duration_s": 70.463,
+     "beats": [
+      0.0,
+      5.679,
+      13.488,
+      20.59,
+      25.938,
+      32.097,
+      38.172,
+      43.546,
+      49.647,
+      56.051,
+      62.589,
+      66.331
+     ]
+    },
+    "board": {
+     "document": {
+      "kind": "始末書{しまつしょ}（見積書{みつもりしょ}の送付{そうふ}ミス）",
+      "lines": [
+       {
+        "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+        "align": "right",
+        "size": "small"
+       },
+       {
+        "text": "営業部長{えいぎょうぶちょう}　渡辺{わたなべ}誠{まこと}殿{どの}",
+        "id": "to"
+       },
+       {
+        "text": "営業部{えいぎょうぶ}　中村{なかむら}健{けん}",
+        "id": "from",
+        "align": "right"
+       },
+       {
+        "text": "始末書{しまつしょ}",
+        "size": "title"
+       },
+       {
+        "text": "この度{たび}、青葉{あおば}電機様{でんきさま}へ見積書{みつもりしょ}を送付{そうふ}する際{さい}、",
+        "id": "c1"
+       },
+       {
+        "text": "誤{あやま}って別{べつ}の製品{せいひん}（B204）を送{おく}ってしまいました。",
+        "id": "c2",
+        "indent": 1
+       },
+       {
+        "text": "結果{けっか}、会社{かいしゃ}に多大{ただい}な損害{そんがい}を与{あた}えてしまいましたことは",
+        "id": "c3"
+       },
+       {
+        "text": "大変{たいへん}申{もう}し訳{わけ}なく、心{こころ}よりお詫{わ}び申{もう}し上{あ}げます。",
+        "id": "c4",
+        "indent": 1
+       },
+       {
+        "text": "今後{こんご}は発送前{はっそうまえ}に再度{さいど}確認{かくにん}し、二度{にど}とミスを犯{おか}さぬよう",
+        "id": "c5"
+       },
+       {
+        "text": "注意{ちゅうい}を徹底{てってい}してまいることを固{かた}く誓{ちか}い申{もう}し上{あ}げます。",
+        "id": "c6",
+        "indent": 1
+       }
+      ],
+      "marks": [
+       {
+        "target": "to",
+        "label": "宛先{あてさき}・日付{ひづけ}・名前{なまえ}",
+        "atLine": 1
+       },
+       {
+        "target": "c1",
+        "label": "取引先{とりひきさき}には「様{さま}」",
+        "atLine": 3
+       },
+       {
+        "target": "c2",
+        "label": "際{さい}＝硬{かた}い「時{とき}」",
+        "atLine": 4
+       },
+       {
+        "target": "c3",
+        "label": "しまいましたことは",
+        "atLine": 7
+       },
+       {
+        "target": "c4",
+        "label": "丁寧{ていねい}なお詫{わ}び表現{ひょうげん}",
+        "atLine": 6
+       },
+       {
+        "target": "c5",
+        "label": "ミスを「犯{おか}す」",
+        "atLine": 10
+       },
+       {
+        "target": "c6",
+        "label": "まいる＝いくの謙譲語{けんじょうご}",
+        "atLine": 11
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 14,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 2
+    },
+    "u26",
+    "u29"
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalkboard",
+   "args": [
+    "ケース2の重要表現{じゅうようひょうげん}",
+    "業務{ぎょうむ}[[上{じょう}]]ご迷惑{めいわく}をおかけしました\n大変{たいへん}[[深{ふか}く]]反省{はんせい}しております"
+   ],
+   "kwargs": {
+    "meaning": "Gây phiền phức về mặt công việc / Vô cùng hối lỗi sâu sắc",
+    "note": "「〜上{じょう}」＝〜の面{めん}で（例：一身{いっしん}上{じょう}の都合{つごう}・取引先{とりひきさき}との関係{かんけい}上{じょう}）"
+   },
+   "result": {
+    "style": "chalkboard",
+    "title": "ケース2の重要表現{じゅうようひょうげん}",
+    "formula": "業務{ぎょうむ}[[上{じょう}]]ご迷惑{めいわく}をおかけしました\n大変{たいへん}[[深{ふか}く]]反省{はんせい}しております",
+    "meaning": "Gây phiền phức về mặt công việc / Vô cùng hối lỗi sâu sắc",
+    "note": "「〜上{じょう}」＝〜の面{めん}で（例：一身{いっしん}上{じょう}の都合{つごう}・取引先{とりひきさき}との関係{かんけい}上{じょう}）"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "anchor": {
+     "$ref": 14
+    },
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 15
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 25,
+    "until_cue": 28,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ケース二{に}は、家族{かぞく}の急病{きゅうびょう}で連絡{れんらく}を忘{わす}れた無断欠勤{むだんけっきん}の始末書{しまつしょ}です。",
+      "vi": "Ví dụ 2 là giải trình nghỉ không phép vì quên báo khi người nhà ốm đột xuất.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「私{わたくし}の不注意{ふちゅうい}から無断欠勤{むだんけっきん}をし、業務上{ぎょうむじょう}ご迷惑{めいわく}をおかけしました」。",
+      "vi": "\"Do bất cẩn mà tôi đã nghỉ không phép, gây phiền hà trong công việc\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「大変{たいへん}深{ふか}く反省{はんせい}しております」。とても反省{はんせい}するときは「深{ふか}く」を使{つか}います。",
+      "vi": "\"Tôi vô cùng hối lỗi sâu sắc\". Khi hối lỗi sâu sắc luôn dùng phó từ \"fukaku\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「業務上{ぎょうむじょう}」の「じょう」は「〜の面{めん}で」の意味{いみ}。「一身{いっしん}上{じょう}の都合{つごう}」でも使{つか}うよ。",
+      "vi": "Hậu tố \"jō\" nghĩa là \"về mặt ~\", như trong \"lý do cá nhân\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "anchor": {
+     "start_utterance": "u26",
+     "end_utterance": "u29",
+     "cue": 25,
+     "until_cue": 28,
+     "start_s": 161.689,
+     "end_s": 185.511,
+     "duration_s": 23.822,
+     "beats": [
+      0.0,
+      5.822,
+      11.531,
+      18.167
+     ]
+    },
+    "board": {
+     "style": "chalkboard",
+     "title": "ケース2の重要表現{じゅうようひょうげん}",
+     "formula": "業務{ぎょうむ}[[上{じょう}]]ご迷惑{めいわく}をおかけしました\n大変{たいへん}[[深{ふか}く]]反省{はんせい}しております",
+     "meaning": "Gây phiền phức về mặt công việc / Vô cùng hối lỗi sâu sắc",
+     "note": "「〜上{じょう}」＝〜の面{めん}で（例：一身{いっしん}上{じょう}の都合{つごう}・取引先{とりひきさき}との関係{かんけい}上{じょう}）"
+    }
+   }
+  },
+  {
+   "id": 17,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 2
+    },
+    "u30",
+    "u36"
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:doc",
+   "args": [
+    "始末書{しまつしょ}（無断欠勤{むだんけっきん}）",
+    [
+     {
+      "$tuple": [
+       null,
+       "20××年{ねん}〇月{がつ}〇日{にち}",
+       {
+        "align": "right",
+        "size": "small"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "代表取締役社長{だいひょうとりしまりやくしゃちょう}　斉藤{さいとう}浩二{こうじ}殿{どの}"
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "総務部{そうむぶ}　藤田{ふじた}沙織{さおり}",
+       {
+        "align": "right"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "始末書{しまつしょ}",
+       {
+        "size": "title"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "d1",
+       "前日{ぜんじつ}の晩{ばん}より母{はは}が急{きゅう}に体調{たいちょう}を崩{くず}し、"
+      ]
+     },
+     {
+      "$tuple": [
+       "d2",
+       "そのまま病院{びょういん}へ付{つ}き添{そ}っておりました。",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "d3",
+       "気{き}が動転{どうてん}しておりましたので、つい会社{かいしゃ}への"
+      ]
+     },
+     {
+      "$tuple": [
+       "d4",
+       "連絡{れんらく}を怠{おこた}ってしまいました。",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "d5",
+       "同部{どうぶ}の皆様{みなさま}に多大{ただい}なご迷惑{めいわく}をおかけし、"
+      ]
+     },
+     {
+      "$tuple": [
+       "d6",
+       "誠{まこと}に申{もう}し訳{わけ}ございませんでした。",
+       {
+        "indent": 1
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "$tuple": [
+       "d1",
+       "「昨夜{さくや}」NG・より＝硬{かた}い",
+       30
+      ]
+     },
+     {
+      "$tuple": [
+       "d3",
+       "つい＝故意{こい}ではない",
+       33
+      ]
+     },
+     {
+      "$tuple": [
+       "d5",
+       "同部{どうぶ}＝同{おな}じ部署{ぶしょ}",
+       35
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "document": {
+     "kind": "始末書{しまつしょ}（無断欠勤{むだんけっきん}）",
+     "lines": [
+      {
+       "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+       "align": "right",
+       "size": "small"
+      },
+      {
+       "text": "代表取締役社長{だいひょうとりしまりやくしゃちょう}　斉藤{さいとう}浩二{こうじ}殿{どの}"
+      },
+      {
+       "text": "総務部{そうむぶ}　藤田{ふじた}沙織{さおり}",
+       "align": "right"
+      },
+      {
+       "text": "始末書{しまつしょ}",
+       "size": "title"
+      },
+      {
+       "text": "前日{ぜんじつ}の晩{ばん}より母{はは}が急{きゅう}に体調{たいちょう}を崩{くず}し、",
+       "id": "d1"
+      },
+      {
+       "text": "そのまま病院{びょういん}へ付{つ}き添{そ}っておりました。",
+       "id": "d2",
+       "indent": 1
+      },
+      {
+       "text": "気{き}が動転{どうてん}しておりましたので、つい会社{かいしゃ}への",
+       "id": "d3"
+      },
+      {
+       "text": "連絡{れんらく}を怠{おこた}ってしまいました。",
+       "id": "d4",
+       "indent": 1
+      },
+      {
+       "text": "同部{どうぶ}の皆様{みなさま}に多大{ただい}なご迷惑{めいわく}をおかけし、",
+       "id": "d5"
+      },
+      {
+       "text": "誠{まこと}に申{もう}し訳{わけ}ございませんでした。",
+       "id": "d6",
+       "indent": 1
+      }
+     ],
+     "marks": [
+      {
+       "target": "d1",
+       "label": "「昨夜{さくや}」NG・より＝硬{かた}い",
+       "at": 30
+      },
+      {
+       "target": "d3",
+       "label": "つい＝故意{こい}ではない",
+       "at": 33
+      },
+      {
+       "target": "d5",
+       "label": "同部{どうぶ}＝同{おな}じ部署{ぶしょ}",
+       "at": 35
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 19,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "anchor": {
+     "$ref": 17
+    },
+    "bg": "scenes/background/modern_japanese_company_meeting___a688a78f.webp",
+    "sprite": "pointing.png",
+    "danmaku": {
+     "$dict": [
+      [
+       35,
+       {
+        "$tuple": [
+         "同部{どうぶ}",
+         "cùng phòng ban"
+        ]
+       }
+      ]
+     ]
+    },
+    "board": {
+     "$ref": 18
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 29,
+    "until_cue": 35,
+    "background": "scenes/background/modern_japanese_company_meeting___a688a78f.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "経緯{けいい}の説明{せつめい}。「前日{ぜんじつ}の晩{ばん}より母{はは}が急{きゅう}に体調{たいちょう}を崩{くず}し、病院{びょういん}へ付{つ}き添{そ}いました」。",
+      "vi": "Diễn biến: \"Từ tối hôm trước mẹ tôi đột ngột ốm nên tôi phải ở viện chăm sóc\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "「昨夜{さくや}」ではなく「前日{ぜんじつ}の晩{ばん}」と書{か}くんですね！",
+      "vi": "Không viết \"sakuya\" mà viết \"zenjitsu no ban\" nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "はい、「昨夜{さくや}」は使{つか}えません。また「から」より「より」のほうが硬{かた}い表現{ひょうげん}です。",
+      "vi": "Đúng rồi, không dùng \"sakuya\". Dùng \"yori\" cũng trang trọng hơn \"kara\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「気{き}が動転{どうてん}しておりましたので、つい会社{かいしゃ}への連絡{れんらく}を怠{おこた}ってしまいました」。",
+      "vi": "\"Vì quá bấn loạn nên tôi đã vô ý bỏ quên việc liên lạc cho công ty\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「つい」を入{い}れると、故意{こい}にしたのではないことが伝{つた}わるよ。",
+      "vi": "Thêm từ \"tsui\" giúp thể hiện đó là do vô ý chứ không cố tình.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "最後{さいご}に「同部{どうぶ}の皆様{みなさま}に多大{ただい}なご迷惑{めいわく}をおかけしました。誠{まこと}に申{もう}し訳{わけ}ございません」。",
+      "vi": "Cuối cùng: \"Gây phiền hà lớn cho mọi người cùng phòng, thực sự vô cùng xin lỗi\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「同部{どうぶ}」は「同{おな}じ部署{ぶしょ}の」の意味{いみ}。事情{じじょう}があっても言{い}い訳{わけ}せず謝{あやま}ります。",
+      "vi": "\"Dōbu\" là \"cùng phòng ban\". Dù bất khả kháng vẫn không biện minh mà nhận lỗi.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+      "danmaku": [
+       {
+        "word": "同部{どうぶ}",
+        "meaning": "cùng phòng ban",
+        "lane": 0
+       }
+      ]
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "anchor": {
+     "start_utterance": "u30",
+     "end_utterance": "u36",
+     "cue": 29,
+     "until_cue": 35,
+     "start_s": 186.111,
+     "end_s": 227.777,
+     "duration_s": 41.666,
+     "beats": [
+      0.0,
+      7.412,
+      11.724,
+      18.526,
+      24.407,
+      28.479,
+      36.25
+     ]
+    },
+    "board": {
+     "document": {
+      "kind": "始末書{しまつしょ}（無断欠勤{むだんけっきん}）",
+      "lines": [
+       {
+        "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+        "align": "right",
+        "size": "small"
+       },
+       {
+        "text": "代表取締役社長{だいひょうとりしまりやくしゃちょう}　斉藤{さいとう}浩二{こうじ}殿{どの}"
+       },
+       {
+        "text": "総務部{そうむぶ}　藤田{ふじた}沙織{さおり}",
+        "align": "right"
+       },
+       {
+        "text": "始末書{しまつしょ}",
+        "size": "title"
+       },
+       {
+        "text": "前日{ぜんじつ}の晩{ばん}より母{はは}が急{きゅう}に体調{たいちょう}を崩{くず}し、",
+        "id": "d1"
+       },
+       {
+        "text": "そのまま病院{びょういん}へ付{つ}き添{そ}っておりました。",
+        "id": "d2",
+        "indent": 1
+       },
+       {
+        "text": "気{き}が動転{どうてん}しておりましたので、つい会社{かいしゃ}への",
+        "id": "d3"
+       },
+       {
+        "text": "連絡{れんらく}を怠{おこた}ってしまいました。",
+        "id": "d4",
+        "indent": 1
+       },
+       {
+        "text": "同部{どうぶ}の皆様{みなさま}に多大{ただい}なご迷惑{めいわく}をおかけし、",
+        "id": "d5"
+       },
+       {
+        "text": "誠{まこと}に申{もう}し訳{わけ}ございませんでした。",
+        "id": "d6",
+        "indent": 1
+       }
+      ],
+      "marks": [
+       {
+        "target": "d1",
+        "label": "「昨夜{さくや}」NG・より＝硬{かた}い",
+        "atLine": 1
+       },
+       {
+        "target": "d3",
+        "label": "つい＝故意{こい}ではない",
+        "atLine": 4
+       },
+       {
+        "target": "d5",
+        "label": "同部{どうぶ}＝同{おな}じ部署{ぶしょ}",
+        "atLine": 6
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 20,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 2
+    },
+    "u37",
+    "u39"
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "作成{さくせい}のポイント（2点{てん}）",
+    [
+     {
+      "$tuple": [
+       "敬語{けいご}を多{おお}く使{つか}う",
+       "dùng nhiều kính ngữ",
+       "🎩",
+       37
+      ]
+     },
+     {
+      "$tuple": [
+       "硬{かた}い表現{ひょうげん}で反省{はんせい}と決意{けつい}",
+       "văn phong trang trọng",
+       "✒️",
+       37
+      ]
+     },
+     {
+      "$tuple": [
+       "やむを得{え}ない事情{じじょう}があっても",
+       "dù có lý do bất khả kháng",
+       "🌧️",
+       38
+      ]
+     },
+     {
+      "$tuple": [
+       "言{い}い訳{わけ}せず素直{すなお}に謝{あやま}る",
+       "không biện minh, nhận lỗi ngay",
+       "🙇",
+       38
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "作成{さくせい}のポイント（2点{てん}）",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "敬語{けいご}を多{おお}く使{つか}う",
+      "vi": "dùng nhiều kính ngữ",
+      "at": 37,
+      "icon": "🎩"
+     },
+     {
+      "jp": "硬{かた}い表現{ひょうげん}で反省{はんせい}と決意{けつい}",
+      "vi": "văn phong trang trọng",
+      "at": 37,
+      "icon": "✒️"
+     },
+     {
+      "jp": "やむを得{え}ない事情{じじょう}があっても",
+      "vi": "dù có lý do bất khả kháng",
+      "at": 38,
+      "icon": "🌧️"
+     },
+     {
+      "jp": "言{い}い訳{わけ}せず素直{すなお}に謝{あやま}る",
+      "vi": "không biện minh, nhận lỗi ngay",
+      "at": 38,
+      "icon": "🙇"
+     }
+    ]
+   }
+  },
+  {
+   "id": 22,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "anchor": {
+     "$ref": 20
+    },
+    "bg": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "sprite": "proud.png",
+    "board": {
+     "$ref": 21
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 36,
+    "until_cue": 38,
+    "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "作成{さくせい}のポイントは二{ふた}つです。",
+      "vi": "Có hai điểm cốt lõi khi soạn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "一{ひと}つ目{め}。反省{はんせい}と決意{けつい}を示{しめ}すため、敬語{けいご}を多{おお}く使{つか}い、硬{かた}い表現{ひょうげん}にします。",
+      "vi": "Một: dùng nhiều kính ngữ và văn phong trang trọng để tỏ rõ hối lỗi, quyết tâm.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "二{ふた}つ目{め}。やむを得{え}ない事情{じじょう}でも、言{い}い訳{わけ}せず素直{すなお}に謝{あやま}るほうが好印象{こういんしょう}です。",
+      "vi": "Hai: dù bất khả kháng, không biện minh mà thẳng thắn xin lỗi sẽ tốt hơn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+    "anchor": {
+     "start_utterance": "u37",
+     "end_utterance": "u39",
+     "cue": 36,
+     "until_cue": 38,
+     "start_s": 230.777,
+     "end_s": 246.262,
+     "duration_s": 15.485,
+     "beats": [
+      0.0,
+      2.694,
+      9.514
+     ]
+    },
+    "board": {
+     "title": "作成{さくせい}のポイント（2点{てん}）",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "敬語{けいご}を多{おお}く使{つか}う",
+       "vi": "dùng nhiều kính ngữ",
+       "icon": "🎩",
+       "atLine": 1
+      },
+      {
+       "jp": "硬{かた}い表現{ひょうげん}で反省{はんせい}と決意{けつい}",
+       "vi": "văn phong trang trọng",
+       "icon": "✒️",
+       "atLine": 1
+      },
+      {
+       "jp": "やむを得{え}ない事情{じじょう}があっても",
+       "vi": "dù có lý do bất khả kháng",
+       "icon": "🌧️",
+       "atLine": 2
+      },
+      {
+       "jp": "言{い}い訳{わけ}せず素直{すなお}に謝{あやま}る",
+       "vi": "không biện minh, nhận lỗi ngay",
+       "icon": "🙇",
+       "atLine": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 23,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 2
+    },
+    "u40",
+    "u44"
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalkboard",
+   "args": [
+    "お詫{わ}び・決意{けつい}のバリエーション",
+    "[[弁解{べんかい}のしようも]]ございません\n[[申{もう}し開{ひら}きようもなく]]猛省{もうせい}しております\nお詫{わ}びの[[言葉{ことば}も]]ございません"
+   ],
+   "kwargs": {
+    "meaning": "Không thể biện bạch / Vô cùng ăn năn / Không có lời nào để xin lỗi",
+    "note": "決意：「過{あやま}ちを繰{く}り返{かえ}さぬよう、職務{しょくむ}に励{はげ}むことを[[お誓{ちか}い申{もう}し上{あ}げます]]」"
+   },
+   "result": {
+    "style": "chalkboard",
+    "title": "お詫{わ}び・決意{けつい}のバリエーション",
+    "formula": "[[弁解{べんかい}のしようも]]ございません\n[[申{もう}し開{ひら}きようもなく]]猛省{もうせい}しております\nお詫{わ}びの[[言葉{ことば}も]]ございません",
+    "meaning": "Không thể biện bạch / Vô cùng ăn năn / Không có lời nào để xin lỗi",
+    "note": "決意：「過{あやま}ちを繰{く}り返{かえ}さぬよう、職務{しょくむ}に励{はげ}むことを[[お誓{ちか}い申{もう}し上{あ}げます]]」"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "anchor": {
+     "$ref": 23
+    },
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 24
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 39,
+    "until_cue": 43,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "お詫{わ}びと決意{けつい}のバリエーションも覚{おぼ}えましょう。",
+      "vi": "Hãy nhớ thêm các mẫu câu xin lỗi và cam kết nhé.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「私{わたくし}の不注意{ふちゅうい}が原因{げんいん}で、弁解{べんかい}のしようもございません」。言{い}い訳{わけ}できないという意味{いみ}です。",
+      "vi": "\"Do sự bất cẩn của tôi, không thể nào biện bạch được\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「申{もう}し開{ひら}きようもなく猛省{もうせい}しております」は、とても強{つよ}い反省{はんせい}の表現{ひょうげん}だよ。",
+      "vi": "\"Không biết giãi bày sao, tôi vô cùng ăn năn\" là cách hối lỗi rất sâu sắc.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「お詫{わ}びの言葉{ことば}もございません」もよく使{つか}われるよ。",
+      "vi": "\"Không có lời nào để xin lỗi\" cũng rất thường được dùng.",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "決意{けつい}には「過{あやま}ちを繰{く}り返{かえ}さぬよう、職務{しょくむ}に励{はげ}むことをお誓{ちか}い申{もう}し上{あ}げます」。",
+      "vi": "Cam kết: \"Xin thề sẽ chăm chỉ làm việc, không bao giờ lặp lại sai lầm này\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "anchor": {
+     "start_utterance": "u40",
+     "end_utterance": "u44",
+     "cue": 39,
+     "until_cue": 43,
+     "start_s": 246.662,
+     "end_s": 271.483,
+     "duration_s": 24.821,
+     "beats": [
+      0.0,
+      3.017,
+      10.229,
+      15.55,
+      19.121
+     ]
+    },
+    "board": {
+     "style": "chalkboard",
+     "title": "お詫{わ}び・決意{けつい}のバリエーション",
+     "formula": "[[弁解{べんかい}のしようも]]ございません\n[[申{もう}し開{ひら}きようもなく]]猛省{もうせい}しております\nお詫{わ}びの[[言葉{ことば}も]]ございません",
+     "meaning": "Không thể biện bạch / Vô cùng ăn năn / Không có lời nào để xin lỗi",
+     "note": "決意：「過{あやま}ちを繰{く}り返{かえ}さぬよう、職務{しょくむ}に励{はげ}むことを[[お誓{ちか}い申{もう}し上{あ}げます]]」"
+    }
+   }
+  },
+  {
+   "id": 26,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 2
+    },
+    "u45",
+    "u52"
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 27,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "練習{れんしゅう}：契約書{けいやくしょ}データ誤削除{ごさくじょ}",
+    [
+     {
+      "$tuple": [
+       "ふみ",
+       "さくら物産様{ぶっさんさま}の契約書{けいやくしょ}を誤削除{ごさくじょ}した！",
+       "Lỡ xóa hợp đồng của Sakura Bussan!",
+       45
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "事実{じじつ}・原因{げんいん}：確認{かくにん}を怠{おこた}り削除{さくじょ}しました",
+       "Sự việc & nguyên nhân: thiếu kiểm tra",
+       48
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "お詫{わ}び：心{こころ}よりお詫{わ}び申{もう}し上{あ}げます",
+       "Xin lỗi: thành thật cúi đầu xin lỗi",
+       49
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "決意{けつい}：二度{にど}とミスを犯{おか}さぬよう徹底{てってい}！",
+       "Cam kết: triệt để không phạm lỗi nữa!",
+       50
+      ]
+     },
+     {
+      "$tuple": [
+       "いずみ",
+       "「様{さま}」「しましたこと」「犯{おか}さぬよう」完璧{かんぺき}！",
+       "Kính ngữ chuẩn hoàn hảo!",
+       51
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "練習{れんしゅう}：契約書{けいやくしょ}データ誤削除{ごさくじょ}",
+    "kaiwa": [
+     {
+      "who": "ふみ",
+      "text": "さくら物産様{ぶっさんさま}の契約書{けいやくしょ}を誤削除{ごさくじょ}した！",
+      "vi": "Lỡ xóa hợp đồng của Sakura Bussan!",
+      "at": 45
+     },
+     {
+      "who": "はな",
+      "text": "事実{じじつ}・原因{げんいん}：確認{かくにん}を怠{おこた}り削除{さくじょ}しました",
+      "vi": "Sự việc & nguyên nhân: thiếu kiểm tra",
+      "at": 48
+     },
+     {
+      "who": "はな",
+      "text": "お詫{わ}び：心{こころ}よりお詫{わ}び申{もう}し上{あ}げます",
+      "vi": "Xin lỗi: thành thật cúi đầu xin lỗi",
+      "at": 49
+     },
+     {
+      "who": "はな",
+      "text": "決意{けつい}：二度{にど}とミスを犯{おか}さぬよう徹底{てってい}！",
+      "vi": "Cam kết: triệt để không phạm lỗi nữa!",
+      "at": 50
+     },
+     {
+      "who": "いずみ",
+      "text": "「様{さま}」「しましたこと」「犯{おか}さぬよう」完璧{かんぺき}！",
+      "vi": "Kính ngữ chuẩn hoàn hảo!",
+      "at": 51
+     }
+    ]
+   }
+  },
+  {
+   "id": 28,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "anchor": {
+     "$ref": 26
+    },
+    "bg": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 27
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 44,
+    "until_cue": 51,
+    "background": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "では、練習{れんしゅう}です。こんなトラブルを起{お}こしたら、どう始末書{しまつしょ}を書{か}くでしょうか？",
+      "vi": "Bây giờ luyện tập. Nếu gây ra sự cố sau, các bạn sẽ viết shimatsusho thế nào?",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "共有{きょうゆう}フォルダ整理中{せいりちゅう}に、さくら物産様{ぶっさんさま}の契約書{けいやくしょ}を誤{あやま}って削除{さくじょ}してしまったんだ。",
+      "vi": "Khi dọn thư mục chung, tôi đã lỡ xóa nhầm file hợp đồng của Sakura Bussan.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "それで、先方{せんぽう}に再度{さいど}送{おく}り直{なお}してもらうことになったよ。",
+      "vi": "Thế là phải nhờ phía đối tác gửi lại một lần nữa.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "はなちゃん、始末書{しまつしょ}の四{よっ}つの構成{こうせい}に当{あ}てはめて言{い}ってみましょう。",
+      "vi": "Hana, em hãy áp dụng đúng 4 phần của shimatsusho để thử nói xem.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "事実{じじつ}と原因{げんいん}。整理中{せいりちゅう}に確認{かくにん}を怠{おこた}り、さくら物産様{ぶっさんさま}の契約書{けいやくしょ}を削除{さくじょ}してしまいました。",
+      "vi": "Sự việc & nguyên nhân: thiếu kiểm tra nên đã lỡ xóa hợp đồng của Sakura Bussan.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "お詫{わ}びです。多大{ただい}なご迷惑{めいわく}をおかけしましたことを心{こころ}よりお詫{わ}び申{もう}し上{あ}げます。",
+      "vi": "Xin lỗi: tôi thành thật xin lỗi vì đã gây phiền hà lớn.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "決意{けつい}です。二度{にど}とミスを犯{おか}さぬよう注意{ちゅうい}を徹底{てってい}してまいります！",
+      "vi": "Cam kết: tôi xin triệt để cẩn trọng, không phạm lỗi lần nữa!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "完璧{かんぺき}です！「〜様{さま}」「おかけしましたこと」「ミスを犯{おか}さぬよう」と、敬語{けいご}もばっちりです。",
+      "vi": "Hoàn hảo! Các kính ngữ \"-sama\", \"okake shimashita koto\", \"okasanu yō\" đều chuẩn!",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "anchor": {
+     "start_utterance": "u45",
+     "end_utterance": "u52",
+     "cue": 44,
+     "until_cue": 51,
+     "start_s": 274.483,
+     "end_s": 322.945,
+     "duration_s": 48.462,
+     "beats": [
+      0.0,
+      6.599,
+      12.617,
+      16.654,
+      21.667,
+      29.631,
+      35.814,
+      41.097
+     ]
+    },
+    "board": {
+     "title": "練習{れんしゅう}：契約書{けいやくしょ}データ誤削除{ごさくじょ}",
+     "kaiwa": [
+      {
+       "who": "ふみ",
+       "text": "さくら物産様{ぶっさんさま}の契約書{けいやくしょ}を誤削除{ごさくじょ}した！",
+       "vi": "Lỡ xóa hợp đồng của Sakura Bussan!",
+       "atLine": 1
+      },
+      {
+       "who": "はな",
+       "text": "事実{じじつ}・原因{げんいん}：確認{かくにん}を怠{おこた}り削除{さくじょ}しました",
+       "vi": "Sự việc & nguyên nhân: thiếu kiểm tra",
+       "atLine": 4
+      },
+      {
+       "who": "はな",
+       "text": "お詫{わ}び：心{こころ}よりお詫{わ}び申{もう}し上{あ}げます",
+       "vi": "Xin lỗi: thành thật cúi đầu xin lỗi",
+       "atLine": 5
+      },
+      {
+       "who": "はな",
+       "text": "決意{けつい}：二度{にど}とミスを犯{おか}さぬよう徹底{てってい}！",
+       "vi": "Cam kết: triệt để không phạm lỗi nữa!",
+       "atLine": 6
+      },
+      {
+       "who": "いずみ",
+       "text": "「様{さま}」「しましたこと」「犯{おか}さぬよう」完璧{かんぺき}！",
+       "vi": "Kính ngữ chuẩn hoàn hảo!",
+       "atLine": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 29,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 2
+    },
+    "u53",
+    "u54"
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 30,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalk",
+   "args": [
+    {
+     "$tuple": [
+      "write",
+      "始末書 ＝ 素直な反省",
+      0.3
+     ]
+    },
+    {
+     "$tuple": [
+      "write",
+      "手書き・ですます調",
+      1.8
+     ]
+    }
+   ],
+   "kwargs": {},
+   "result": [
+    {
+     "type": "write",
+     "text": "始末書 ＝ 素直な反省",
+     "x": 0.24,
+     "y": 0.2,
+     "size": 0.055,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 0.3
+    },
+    {
+     "type": "write",
+     "text": "手書き・ですます調",
+     "x": 0.24,
+     "y": 0.37,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 1.8
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "anchor": {
+     "$ref": 29
+    },
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "wink.png",
+    "ink": {
+     "$ref": 30
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 52,
+    "until_cue": 53,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "では、クイズです！",
+      "vi": "Bây giờ là câu đố!",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "はな",
+      "text": "最後{さいご}まで気合{きあい}を入{い}れてがんばります！",
+      "vi": "Em sẽ dốc hết sức đến cuối cùng!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+    "anchor": {
+     "start_utterance": "u53",
+     "end_utterance": "u54",
+     "cue": 52,
+     "until_cue": 53,
+     "start_s": 325.945,
+     "end_s": 330.275,
+     "duration_s": 4.33,
+     "beats": [
+      0.0,
+      2.031
+     ]
+    },
+    "ink": [
+     {
+      "type": "write",
+      "text": "始末書 ＝ 素直な反省",
+      "x": 0.24,
+      "y": 0.2,
+      "size": 0.055,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 0.3
+     },
+     {
+      "type": "write",
+      "text": "手書き・ですます調",
+      "x": 0.24,
+      "y": 0.37,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 1.8
+     }
+    ]
+   }
+  },
+  {
+   "id": 32,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 2
+    },
+    "u55",
+    "u56"
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 33,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "anchor": {
+     "$ref": 32
+    },
+    "question": "始末書は、どんなときに書きますか？",
+    "options": [
+     "自分で思いついたときにすぐ書く",
+     "会社に損害を与え、上司に命じられたとき",
+     "毎月一回かならず書く"
+    ],
+    "answer": 1,
+    "explain": "始末書は自分から進んで書かず、上司に命じられて提出します。",
+    "think": 5
+   },
+   "result": {
+    "template": "practice",
+    "cue": 54,
+    "until_cue": 55,
+    "title": "Trắc nghiệm",
+    "question": "始末書は、どんなときに書きますか？",
+    "options": [
+     "自分で思いついたときにすぐ書く",
+     "会社に損害を与え、上司に命じられたとき",
+     "毎月一回かならず書く"
+    ],
+    "answer": 1,
+    "think": 5,
+    "delay": 1,
+    "explain": "始末書は自分から進んで書かず、上司に命じられて提出します。",
+    "anchor": {
+     "start_utterance": "u55",
+     "end_utterance": "u56",
+     "cue": 54,
+     "until_cue": 55,
+     "start_s": 330.875,
+     "end_s": 344.928,
+     "duration_s": 14.053,
+     "beats": [
+      0.0,
+      9.235
+     ]
+    }
+   }
+  },
+  {
+   "id": 34,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 2
+    },
+    "u57",
+    "u58"
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 35,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:drills",
+   "args": [
+    "クイズ ② 始末書の形式と文体",
+    [
+     {
+      "$tuple": [
+       "形式{けいしき}と文体{ぶんたい}は？",
+       "通常{つうじょう}手書{てが}き・「です・ます」調{ちょう}",
+       57
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "mode": "quiz"
+   },
+   "result": {
+    "title": "クイズ ② 始末書の形式と文体",
+    "drills": [
+     {
+      "prompt": "形式{けいしき}と文体{ぶんたい}は？",
+      "answer": "通常{つうじょう}手書{てが}き・「です・ます」調{ちょう}",
+      "word": "形式{けいしき}と文体{ぶんたい}は？",
+      "tail": "通常{つうじょう}手書{てが}き・「です・ます」調{ちょう}",
+      "mode": "quiz",
+      "at": 57
+     }
+    ],
+    "mode": "quiz"
+   }
+  },
+  {
+   "id": 36,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "anchor": {
+     "$ref": 34
+    },
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 35
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 56,
+    "until_cue": 57,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "第二問{だいにもん}。始末書{しまつしょ}の書{か}き方{かた}で正{ただ}しいのはどれでしょう？",
+      "vi": "Câu 2. Cách trình bày nào đúng với shimatsusho?",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "答{こた}えは、通常{つうじょう}手書{てが}きで、「です・ます」調{ちょう}で書{か}きます。",
+      "vi": "Đáp án: thường viết tay và viết theo thể lịch sự \"desu/masu\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "anchor": {
+     "start_utterance": "u57",
+     "end_utterance": "u58",
+     "cue": 56,
+     "until_cue": 57,
+     "start_s": 345.328,
+     "end_s": 358.906,
+     "duration_s": 13.578,
+     "beats": [
+      0.0,
+      9.385
+     ]
+    },
+    "board": {
+     "title": "クイズ ② 始末書の形式と文体",
+     "drills": [
+      {
+       "prompt": "形式{けいしき}と文体{ぶんたい}は？",
+       "answer": "通常{つうじょう}手書{てが}き・「です・ます」調{ちょう}",
+       "word": "形式{けいしき}と文体{ぶんたい}は？",
+       "tail": "通常{つうじょう}手書{てが}き・「です・ます」調{ちょう}",
+       "mode": "quiz",
+       "atLine": 1
+      }
+     ],
+     "mode": "quiz"
+    }
+   }
+  },
+  {
+   "id": 37,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 2
+    },
+    "u59",
+    "u61"
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 38,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "anchor": {
+     "$ref": 37
+    },
+    "question": "「ミスをする」を始末書らしく硬く言うと？",
+    "options": [
+     "ミスを犯す",
+     "ミスを作る",
+     "ミスを借りる"
+    ],
+    "answer": 0,
+    "explain": "始末書では「ミス・失敗」に動詞「犯す」を使うのが一般的です。",
+    "think": 5
+   },
+   "result": {
+    "template": "practice",
+    "cue": 58,
+    "until_cue": 60,
+    "title": "Trắc nghiệm",
+    "question": "「ミスをする」を始末書らしく硬く言うと？",
+    "options": [
+     "ミスを犯す",
+     "ミスを作る",
+     "ミスを借りる"
+    ],
+    "answer": 0,
+    "think": 5,
+    "delay": 1,
+    "explain": "始末書では「ミス・失敗」に動詞「犯す」を使うのが一般的です。",
+    "anchor": {
+     "start_utterance": "u59",
+     "end_utterance": "u61",
+     "cue": 58,
+     "until_cue": 60,
+     "start_s": 359.306,
+     "end_s": 374.092,
+     "duration_s": 14.786,
+     "beats": [
+      0.0,
+      10.445,
+      12.303
+     ]
+    }
+   }
+  },
+  {
+   "id": 39,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:title_card",
+   "args": [
+    "第2章 社内文書 コンプリート！"
+   ],
+   "kwargs": {
+    "subtitle": "稟議書・報告書・議事録・企画提案書・始末書 → 次は第3章 社外文書",
+    "tone": "mint"
+   },
+   "result": {
+    "template": "title",
+    "title": "第2章 社内文書 コンプリート！",
+    "subtitle": "稟議書・報告書・議事録・企画提案書・始末書 → 次は第3章 社外文書",
+    "tone": "mint"
+   }
+  },
+  {
+   "id": 40,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 2
+    },
+    "u62",
+    "u63"
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 41,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 39
+    }
+   ],
+   "kwargs": {
+    "anchor": {
+     "$ref": 40
+    }
+   },
+   "result": {
+    "$ref": 39
+   }
+  },
+  {
+   "id": 42,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 2
+    },
+    "u64",
+    "u65"
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 43,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "anchor": {
+     "$ref": 42
+    },
+    "bg": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "sprite": "clap.png",
+    "danmaku": {
+     "$dict": [
+      [
+       63,
+       {
+        "$tuple": [
+         "社外文書{しゃがいぶんしょ}",
+         "văn bản đối ngoại"
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 63,
+    "until_cue": 64,
+    "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "ありがとうございました！第{だい}三章{さんしょう}も楽{たの}しみです！",
+      "vi": "Cảm ơn cô và anh Fumi! Em rất mong chờ Chương 3 ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png",
+      "danmaku": [
+       {
+        "word": "社外文書{しゃがいぶんしょ}",
+        "meaning": "văn bản đối ngoại",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "いずみ先生",
+      "text": "それでは、また次{つぎ}の動画{どうが}でお会{あ}いしましょう。ばいばい！",
+      "vi": "Vậy hẹn gặp lại các bạn ở video tiếp theo nhé. Tạm biệt!",
+      "sprite": "izumi-vn/izumi_teacher/O01_clap.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_clap.png",
+    "anchor": {
+     "start_utterance": "u64",
+     "end_utterance": "u65",
+     "cue": 63,
+     "until_cue": 64,
+     "start_s": 388.355,
+     "end_s": 396.595,
+     "duration_s": 8.24,
+     "beats": [
+      0.0,
+      4.283
+     ]
+    }
+   }
+  },
+  {
+   "id": 44,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.save",
+   "args": [
+    {
+     "$ref": 1
+    },
+    [
+     {
+      "$ref": 4
+     },
+     {
+      "$ref": 7
+     },
+     {
+      "$ref": 8
+     },
+     {
+      "$ref": 13
+     },
+     {
+      "$ref": 16
+     },
+     {
+      "$ref": 19
+     },
+     {
+      "$ref": 22
+     },
+     {
+      "$ref": 25
+     },
+     {
+      "$ref": 28
+     },
+     {
+      "$ref": 31
+     },
+     {
+      "$ref": 33
+     },
+     {
+      "$ref": 36
+     },
+     {
+      "$ref": 38
+     },
+     {
+      "$ref": 39
+     },
+     {
+      "$ref": 43
+     }
+    ]
+   ],
+   "kwargs": {
+    "check": true,
+    "strict": true
+   },
+   "result": {
+    "$lesson_path": "biz-letter-ch2-bai5.visuals.json"
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "path": "biz-letter-ch2-bai5.visuals.json",
+   "sha256": "05e9c2a5d46e27e1681ad4029e631ca8d02a72ac2880afe71f12e05729c0e879",
+   "op": 44
+  }
+ ],
+ "raised": null,
+ "complete": true,
+ "issues": []
+}

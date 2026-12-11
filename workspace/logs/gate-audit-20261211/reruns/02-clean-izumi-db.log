@@ -1,0 +1,3 @@
+cargo clean -p izumi-db 2026-12-10T18:52:25Z
+     Removed 3291 files, 583.4MiB total
+CLEAN_EXIT:0

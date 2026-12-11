@@ -1,0 +1,34 @@
+{
+  "job_id": "568bdbf5-c997-478c-95b1-63cbaf55cba3",
+  "total_duration_ms": 240931,
+  "ranked_stages": [
+    {
+      "stage": "scenes",
+      "phase": "timeline",
+      "duration_ms": 209620,
+      "share_pct": 87.0,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "dom audit",
+      "phase": "qc",
+      "duration_ms": 31311,
+      "share_pct": 13.0,
+      "status": "failed",
+      "is_bottleneck": false
+    }
+  ],
+  "queue_wait_ms": 0,
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "cache_saved_ms": 0,
+  "ffmpeg_total_ms": 0,
+  "ffmpeg_output_bytes": 0,
+  "gpu_peak_mb": 3284,
+  "ram_peak_mb": 11808,
+  "waste_ratio_pct": 0.0,
+  "recommendations": [
+    "Uu tien toi uu buoc 'scenes' (chiem 87.0% tong thoi gian, 209.6s)."
+  ]
+}

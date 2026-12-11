@@ -1,0 +1,10 @@
+GATE AUDIT END: 2026-12-10T18:43:14Z
+--- summary.tsv ---
+gate	command	exit	elapsed_ms	status
+01-fmt	cargo fmt --all -- --check	127	109	FAIL
+02-clippy	cargo clippy --workspace --all-targets -- -D warnings	127	108	FAIL
+03-test	cargo test --workspace	127	149	FAIL
+04-doc	env RUSTDOCFLAGS=-D warnings cargo doc --workspace --no-deps	127	103	FAIL
+05-deny	cargo deny check	127	102	FAIL
+06-ruff	python -m ruff check .	127	103	FAIL
+07-arch	python tools/test_architecture.py	127	103	FAIL

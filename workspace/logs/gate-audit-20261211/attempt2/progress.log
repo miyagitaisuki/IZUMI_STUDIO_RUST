@@ -1,0 +1,7 @@
+[18:44:06] 01-fmt -> FAIL (107 ms, exit 127)
+[18:44:07] 02-clippy -> FAIL (103 ms, exit 127)
+[18:44:07] 03-test -> FAIL (148 ms, exit 127)
+[18:44:07] 04-doc -> FAIL (103 ms, exit 127)
+[18:44:07] 05-deny -> FAIL (118 ms, exit 127)
+[18:44:07] 06-ruff -> FAIL (105 ms, exit 127)
+[18:44:08] 07-arch -> FAIL (103 ms, exit 127)

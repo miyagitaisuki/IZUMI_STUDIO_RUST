@@ -1,0 +1,56 @@
+{
+  "job_id": "4e795109-e268-4ba2-866c-bed9be03d981",
+  "total_duration_ms": 51493,
+  "ranked_stages": [
+    {
+      "stage": "blender shot_01_hotel_lobby",
+      "phase": "video",
+      "duration_ms": 18738,
+      "share_pct": 36.4,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "blender shot_02_front_desk",
+      "phase": "video",
+      "duration_ms": 13701,
+      "share_pct": 26.6,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "imeji assets",
+      "phase": "image",
+      "duration_ms": 10711,
+      "share_pct": 20.8,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "tts",
+      "phase": "voice",
+      "duration_ms": 8275,
+      "share_pct": 16.1,
+      "status": "failed",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "vislib_toml",
+      "phase": "script",
+      "duration_ms": 68,
+      "share_pct": 0.1,
+      "status": "done",
+      "is_bottleneck": false
+    }
+  ],
+  "queue_wait_ms": 0,
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "cache_saved_ms": 0,
+  "ffmpeg_total_ms": 0,
+  "ffmpeg_output_bytes": 0,
+  "gpu_peak_mb": 4132,
+  "ram_peak_mb": 9758,
+  "waste_ratio_pct": 0.0,
+  "recommendations": []
+}

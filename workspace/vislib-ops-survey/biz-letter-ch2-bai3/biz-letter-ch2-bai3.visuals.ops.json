@@ -1,0 +1,2254 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "biz-letter-ch2-bai3",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "_render.log",
+   "sha256": "cc5988556469ad627f0c3bf8a4e9fbfadfbc5a230fc0a727635217fc03f599e4"
+  },
+  {
+   "path": "_scenes.log",
+   "sha256": "0f3381f58f20afbf344aabb29c9c31cd87396174ea0a679366b526b3a3eb21f8"
+  },
+  {
+   "path": "_short.log",
+   "sha256": "9df024b096468b9565f3a7c39fc4ee386d594c16dd4038d76adefc3a649a09e8"
+  },
+  {
+   "path": "_tts.log",
+   "sha256": "775e5135284cebbf62b1b244ca6ef4dba890c79f6df394196ae61fce0ca49f08"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.description.txt",
+   "sha256": "aec1516ee7dbcf03730c8721a703661e2ff279cb1273e3234d777c3a8905c053"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.import.txt",
+   "sha256": "d552595f2cae8786fdc63f4cfe5ee7346e72d752e5133356771b3a37a0aca8a4"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.ink-events.json",
+   "sha256": "4fdb37d68c99e38be3dace60cd5846e78fe7e19b5348a2165459f6d1735842e2"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.intro.json",
+   "sha256": "c486aff171fba66714cca787d6a58f6a1a94c2e4c9da86078e7f18112b27ef8e"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.markers.json",
+   "sha256": "d552f8f8fff1709ff91d37f277fc7c1ebf4e95cbfdda583bd782b7bace4b68aa"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.outro.json",
+   "sha256": "fad2a22f07db08a4aa8f77f77b722cd33bf8712ed76ad1f6c0cbc3157fec5bc3"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.project.json",
+   "sha256": "21a564a4a7ad0b64dd378f1506ac22d61c3b0938b7d3698a592451b145691468"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.qc-lines.json",
+   "sha256": "eac24d3dcb25f547c4352cdf23696e0470e9d93e3455168afb22cd298bafd8ad"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.qc.json",
+   "sha256": "119bd85da53ff01f4ad89ae8eb3fd2871c3cb2b878fa9c1f809d66ea66f10b67"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.script.before-split.vi.txt",
+   "sha256": "101a3142df960fff8fcf8c960a2848a75c2129f1d4cc6350130943266437dd9a"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.script.txt",
+   "sha256": "415fe81e0d66bf2e999ce834010e87fea3b61adfaae9fb908c459e18ba22ae84"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.script.vi.txt",
+   "sha256": "1f4666103d45d3297a0b1ef81ebf2e874eae25b89a056753decd7197356c7822"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.sfx-events.json",
+   "sha256": "d069c05db2737eb5f574e9553451c0a566a3caeded38fbe58649354bc1f02b4d"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.short.description.txt",
+   "sha256": "5a6ec44985627676eb97c3e99930160efde4a455d96b2896a3e482733fc0875d"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.short.thumb.json",
+   "sha256": "f893c815e472da5304d66700f437c5281dc59a3f3828e13718e49f46e0798b60"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.short.thumb.json.izumi-old",
+   "sha256": "f2b24a062763f98ecbefd37dd6aeaf3b3e0bc1b2d43fae09701c943a4d3a3136"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.short.thumb.png",
+   "sha256": "e93c50abf744435f1ddebbe88f72b38ee17110a6342680ba7c14e87561aeea69"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.short.thumb.png.izumi-old",
+   "sha256": "787bd631efd770eae9240b61bb82302be10388a757a3a1308d4aa27d48d070b6"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.short.visuals.json",
+   "sha256": "9879f177cd465c6152938e49a51e0506a0b6c6036233693d1f1f9ea32bfa3b62"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.thumb.json",
+   "sha256": "c5d9cee0d8110121a67b4ba9357dbe263bc64cdf768607fbbffb7a46043f7b17"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.thumb.json.izumi-old",
+   "sha256": "f2b24a062763f98ecbefd37dd6aeaf3b3e0bc1b2d43fae09701c943a4d3a3136"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.thumb.png",
+   "sha256": "b644f51983381cae3b2f41219e556d4395e0372853e546aeaaea568a429b5d66"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.thumb.png.izumi-old",
+   "sha256": "7d2ae52ef753d11238c2d6b8e8421165506d3e15d9bce2ef1870a1d0b54c4d71"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.tts.json",
+   "sha256": "7973833ba3fc55c194361603547be0b6f044c4820b41519ef6c01d1a7c0cb774"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.visuals.json",
+   "sha256": "b7b72ad64fae1e587059a5bacfaa279b372e513fd51953dc30eea507ecd5a30c"
+  },
+  {
+   "path": "biz-letter-ch2-bai3.words.json",
+   "sha256": "40cee69a2e840690d69da4416f3b3eff1d6341971cbec591642c89077f5e9789"
+  },
+  {
+   "path": "make_visuals.old.py",
+   "sha256": "e5495bdfbb06970a07f9d37229b2b2f67e771266e3a5ffa018bc778c74229299"
+  },
+  {
+   "path": "make_visuals.py",
+   "sha256": "fefcf82a9fa9377ac35d7772d3bb20e0b4be7d094b1a99495538411aefb20569"
+  },
+  {
+   "path": "splits.json",
+   "sha256": "1e09564a18e5f4ed709fb8ba55ed10322ee46eb3e3a7ba6cd913b00b49980c4c"
+  },
+  {
+   "path": "thumbnail.json",
+   "sha256": "879d8c47e9565a7715412543b32e4fc8a3be9d95dcdc848e47c7072a5e3c5ef2"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "biz-letter-ch2-bai3",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    0,
+    4,
+    "scenes/background/modern_japanese_company_meeting___a688a78f.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "danmaku": {
+     "$dict": [
+      [
+       3,
+       {
+        "$tuple": [
+         "要点{ようてん}",
+         "ý chính"
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 0,
+    "until_cue": 4,
+    "background": "scenes/background/modern_japanese_company_meeting___a688a78f.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "みなさん、こんにちは！いずみ先生{せんせい}です。今日{きょう}は「議事録{ぎじろく}」を勉強{べんきょう}します。",
+      "vi": "Xin chào các bạn! Cô là Izumi. Hôm nay chúng ta học \"biên bản cuộc họp\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "はなちゃん、さっきの会議{かいぎ}の議事録{ぎじろく}、お願{ねが}いできる？",
+      "vi": "Hana, em viết biên bản cuộc họp lúc nãy giúp anh được không?",
+      "sprite": "cast/fumi/fumi_office/O01_thinking.png"
+     },
+     {
+      "who": "はな",
+      "text": "はい！…でも、全部{ぜんぶ}の話{はなし}を書{か}くんですか？一時間{いちじかん}もありましたよ…。",
+      "vi": "Dạ! ...Nhưng phải viết hết mọi câu nói ạ? Họp những một tiếng đấy...",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "全部{ぜんぶ}は書{か}きません。大切{たいせつ}なのは、要点{ようてん}を押{お}さえて、簡潔{かんけつ}にまとめることです。",
+      "vi": "Không viết hết đâu. Quan trọng là nắm ý chính và tóm tắt ngắn gọn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "danmaku": [
+       {
+        "word": "要点{ようてん}",
+        "meaning": "ý chính",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}は、読{よ}みやすい議事録{ぎじろく}の書{か}き方{かた}を見{み}ていきましょう。",
+      "vi": "Hôm nay mình xem cách viết biên bản dễ đọc nhé.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "議事録とは",
+    [
+     {
+      "$tuple": [
+       "話{はな}し合{あ}ったこと・決{き}まったことの記録{きろく}",
+       "ghi lại cuộc họp",
+       "📝",
+       5
+      ]
+     },
+     {
+      "$tuple": [
+       "日時{にちじ}・場所{ばしょ}・出席者{しゅっせきしゃ}・議題{ぎだい}・決定事項{けっていじこう}",
+       "các mục cần ghi",
+       "📑",
+       6
+      ]
+     },
+     {
+      "$tuple": [
+       "会議{かいぎ}の後{あと}、できるだけ早{はや}く",
+       "viết càng sớm càng tốt",
+       "⏰",
+       7
+      ]
+     },
+     {
+      "$tuple": [
+       "時間{じかん}の順{じゅん}にまとめる",
+       "theo trình tự thời gian",
+       "🕒",
+       9
+      ]
+     },
+     {
+      "$tuple": [
+       "重要{じゅうよう}な発言{はつげん}は発言者{はつげんしゃ}の名前{なまえ}も",
+       "ghi tên người nói",
+       "🗣️",
+       10
+      ]
+     },
+     {
+      "$tuple": [
+       "客観的{きゃっかんてき}に、感想{かんそう}は書{か}かない",
+       "khách quan",
+       "⚖️",
+       11
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "議事録とは",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "話{はな}し合{あ}ったこと・決{き}まったことの記録{きろく}",
+      "vi": "ghi lại cuộc họp",
+      "at": 5,
+      "icon": "📝"
+     },
+     {
+      "jp": "日時{にちじ}・場所{ばしょ}・出席者{しゅっせきしゃ}・議題{ぎだい}・決定事項{けっていじこう}",
+      "vi": "các mục cần ghi",
+      "at": 6,
+      "icon": "📑"
+     },
+     {
+      "jp": "会議{かいぎ}の後{あと}、できるだけ早{はや}く",
+      "vi": "viết càng sớm càng tốt",
+      "at": 7,
+      "icon": "⏰"
+     },
+     {
+      "jp": "時間{じかん}の順{じゅん}にまとめる",
+      "vi": "theo trình tự thời gian",
+      "at": 9,
+      "icon": "🕒"
+     },
+     {
+      "jp": "重要{じゅうよう}な発言{はつげん}は発言者{はつげんしゃ}の名前{なまえ}も",
+      "vi": "ghi tên người nói",
+      "at": 10,
+      "icon": "🗣️"
+     },
+     {
+      "jp": "客観的{きゃっかんてき}に、感想{かんそう}は書{か}かない",
+      "vi": "khách quan",
+      "at": 11,
+      "icon": "⚖️"
+     }
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    5,
+    13,
+    "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 3
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 5,
+    "until_cue": 13,
+    "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "議事録{ぎじろく}は、会議{かいぎ}で話{はな}し合{あ}ったことや、決{き}まったことを記録{きろく}する文書{ぶんしょ}です。",
+      "vi": "Biên bản là văn bản ghi lại những gì đã bàn và đã quyết trong cuộc họp.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "日時{にちじ}、場所{ばしょ}、出席者{しゅっせきしゃ}、議題{ぎだい}、議事{ぎじ}、決定事項{けっていじこう}などを書{か}きます。",
+      "vi": "Ghi thời gian, địa điểm, người tham dự, chủ đề, nội dung thảo luận, các điều đã quyết.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "それから、会議{かいぎ}が終{お}わったら、できるだけ早{はや}く作{つく}ることが大事{だいじ}だよ。",
+      "vi": "Và họp xong thì phải viết càng sớm càng tốt.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "時間{じかん}がたつと、忘{わす}れてしまいますもんね。",
+      "vi": "Để lâu là quên mất nhỉ.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "議事{ぎじ}は、話{はな}し合{あ}いの流{なが}れを、時間{じかん}の順{じゅん}にまとめます。",
+      "vi": "Phần nội dung thảo luận tóm theo trình tự thời gian.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "重要{じゅうよう}な内容{ないよう}は、誰{だれ}が言{い}ったかも書{か}きます。",
+      "vi": "Nội dung quan trọng thì ghi cả ai đã phát biểu.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "そして、客観的{きゃっかんてき}に書{か}きます。自分{じぶん}の感想{かんそう}は書{か}きません。",
+      "vi": "Và viết khách quan, không ghi cảm tưởng của mình.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "報告書{ほうこくしょ}の「所感{しょかん}」とは違{ちが}うんですね！",
+      "vi": "Khác với phần \"cảm nghĩ\" trong báo cáo nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "分{わ}からないところは、関係者{かんけいしゃ}に確認{かくにん}してから書{か}こう。間違{まちが}いを書{か}かないようにね。",
+      "vi": "Chỗ nào chưa rõ thì hỏi người liên quan rồi mới viết, để không ghi sai.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "議事録とは",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "話{はな}し合{あ}ったこと・決{き}まったことの記録{きろく}",
+       "vi": "ghi lại cuộc họp",
+       "icon": "📝",
+       "atLine": 0
+      },
+      {
+       "jp": "日時{にちじ}・場所{ばしょ}・出席者{しゅっせきしゃ}・議題{ぎだい}・決定事項{けっていじこう}",
+       "vi": "các mục cần ghi",
+       "icon": "📑",
+       "atLine": 1
+      },
+      {
+       "jp": "会議{かいぎ}の後{あと}、できるだけ早{はや}く",
+       "vi": "viết càng sớm càng tốt",
+       "icon": "⏰",
+       "atLine": 2
+      },
+      {
+       "jp": "時間{じかん}の順{じゅん}にまとめる",
+       "vi": "theo trình tự thời gian",
+       "icon": "🕒",
+       "atLine": 4
+      },
+      {
+       "jp": "重要{じゅうよう}な発言{はつげん}は発言者{はつげんしゃ}の名前{なまえ}も",
+       "vi": "ghi tên người nói",
+       "icon": "🗣️",
+       "atLine": 5
+      },
+      {
+       "jp": "客観的{きゃっかんてき}に、感想{かんそう}は書{か}かない",
+       "vi": "khách quan",
+       "icon": "⚖️",
+       "atLine": 6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 5,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:doc",
+   "args": [
+    "議事録{ぎじろく}（定例{ていれい}企画会議{きかくかいぎ}）",
+    [
+     {
+      "$tuple": [
+       null,
+       "20××年{ねん}9月{がつ}7日{なのか}",
+       {
+        "align": "right",
+        "size": "small"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "to",
+       "企画部{きかくぶ}各位{かくい}"
+      ]
+     },
+     {
+      "$tuple": [
+       "from",
+       "作成者{さくせいしゃ}　森{もり}あかり",
+       {
+        "align": "right"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "定例{ていれい}企画会議{きかくかいぎ}　議事録{ぎじろく}",
+       {
+        "size": "title"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "info",
+       "日時{にちじ}　9月{がつ}5日{いつか}10時{じ}〜11時{じ}　場所{ばしょ}　第2会議室{かいぎしつ}"
+      ]
+     },
+     {
+      "$tuple": [
+       "att",
+       "出席者{しゅっせきしゃ}　中村{なかむら}部長{ぶちょう}、田中{たなか}課長{かちょう}、森{もり}、山本{やまもと}"
+      ]
+     },
+     {
+      "$tuple": [
+       "abs",
+       "欠席者{けっせきしゃ}　小林{こばやし}（大阪{おおさか}出張{しゅっちょう}のため）"
+      ]
+     },
+     {
+      "$tuple": [
+       "kyo",
+       "《協議内容{きょうぎないよう}》"
+      ]
+     },
+     {
+      "$tuple": [
+       "k1",
+       "1．8月{がつ}のアンケート結果{けっか}報告{ほうこく}（中村{なかむら}部長{ぶちょう}より）",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "k1b",
+       "・満足度{まんぞくど}は前月比{ぜんげつひ}5%増{ぞう}。新{しん}サービスは好調{こうちょう}。",
+       {
+        "indent": 2
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "dec",
+       "《決定事項{けっていじこう}》"
+      ]
+     },
+     {
+      "$tuple": [
+       "d2",
+       "・アンケート結果{けっか}の資料化{しりょうか}（田中{たなか}、9月{がつ}12日{にち}までに）",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "d1",
+       "・広告{こうこく}予算{よさん}は追{お}って連絡{れんらく}",
+       {
+        "indent": 1
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "$tuple": [
+       "to",
+       "宛先{あてさき}：各位{かくい}",
+       15
+      ]
+     },
+     {
+      "$tuple": [
+       "from",
+       "作成者{さくせいしゃ}",
+       15
+      ]
+     },
+     {
+      "$tuple": [
+       "info",
+       "日時{にちじ}・場所{ばしょ}",
+       16
+      ]
+     },
+     {
+      "$tuple": [
+       "abs",
+       "欠席者{けっせきしゃ}と理由{りゆう}",
+       19
+      ]
+     },
+     {
+      "$tuple": [
+       "att",
+       "役職{やくしょく}の高{たか}い順{じゅん}",
+       20
+      ]
+     },
+     {
+      "$tuple": [
+       "kyo",
+       "議題{ぎだい}ごとに",
+       21
+      ]
+     },
+     {
+      "$tuple": [
+       "k1",
+       "発言者{はつげんしゃ}の名前{なまえ}",
+       22
+      ]
+     },
+     {
+      "$tuple": [
+       "k1b",
+       "名詞{めいし}で終{お}わる",
+       25
+      ]
+     },
+     {
+      "$tuple": [
+       "dec",
+       "決定事項{けっていじこう}",
+       26
+      ]
+     },
+     {
+      "$tuple": [
+       "d2",
+       "担当者{たんとうしゃ}と期限{きげん}",
+       27
+      ]
+     },
+     {
+      "$tuple": [
+       "d1",
+       "追{お}って＝後日{ごじつ}",
+       29
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "document": {
+     "kind": "議事録{ぎじろく}（定例{ていれい}企画会議{きかくかいぎ}）",
+     "lines": [
+      {
+       "text": "20××年{ねん}9月{がつ}7日{なのか}",
+       "align": "right",
+       "size": "small"
+      },
+      {
+       "text": "企画部{きかくぶ}各位{かくい}",
+       "id": "to"
+      },
+      {
+       "text": "作成者{さくせいしゃ}　森{もり}あかり",
+       "id": "from",
+       "align": "right"
+      },
+      {
+       "text": "定例{ていれい}企画会議{きかくかいぎ}　議事録{ぎじろく}",
+       "size": "title"
+      },
+      {
+       "text": "日時{にちじ}　9月{がつ}5日{いつか}10時{じ}〜11時{じ}　場所{ばしょ}　第2会議室{かいぎしつ}",
+       "id": "info"
+      },
+      {
+       "text": "出席者{しゅっせきしゃ}　中村{なかむら}部長{ぶちょう}、田中{たなか}課長{かちょう}、森{もり}、山本{やまもと}",
+       "id": "att"
+      },
+      {
+       "text": "欠席者{けっせきしゃ}　小林{こばやし}（大阪{おおさか}出張{しゅっちょう}のため）",
+       "id": "abs"
+      },
+      {
+       "text": "《協議内容{きょうぎないよう}》",
+       "id": "kyo"
+      },
+      {
+       "text": "1．8月{がつ}のアンケート結果{けっか}報告{ほうこく}（中村{なかむら}部長{ぶちょう}より）",
+       "id": "k1",
+       "indent": 1
+      },
+      {
+       "text": "・満足度{まんぞくど}は前月比{ぜんげつひ}5%増{ぞう}。新{しん}サービスは好調{こうちょう}。",
+       "id": "k1b",
+       "indent": 2
+      },
+      {
+       "text": "《決定事項{けっていじこう}》",
+       "id": "dec"
+      },
+      {
+       "text": "・アンケート結果{けっか}の資料化{しりょうか}（田中{たなか}、9月{がつ}12日{にち}までに）",
+       "id": "d2",
+       "indent": 1
+      },
+      {
+       "text": "・広告{こうこく}予算{よさん}は追{お}って連絡{れんらく}",
+       "id": "d1",
+       "indent": 1
+      }
+     ],
+     "marks": [
+      {
+       "target": "to",
+       "label": "宛先{あてさき}：各位{かくい}",
+       "at": 15
+      },
+      {
+       "target": "from",
+       "label": "作成者{さくせいしゃ}",
+       "at": 15
+      },
+      {
+       "target": "info",
+       "label": "日時{にちじ}・場所{ばしょ}",
+       "at": 16
+      },
+      {
+       "target": "abs",
+       "label": "欠席者{けっせきしゃ}と理由{りゆう}",
+       "at": 19
+      },
+      {
+       "target": "att",
+       "label": "役職{やくしょく}の高{たか}い順{じゅん}",
+       "at": 20
+      },
+      {
+       "target": "kyo",
+       "label": "議題{ぎだい}ごとに",
+       "at": 21
+      },
+      {
+       "target": "k1",
+       "label": "発言者{はつげんしゃ}の名前{なまえ}",
+       "at": 22
+      },
+      {
+       "target": "k1b",
+       "label": "名詞{めいし}で終{お}わる",
+       "at": 25
+      },
+      {
+       "target": "dec",
+       "label": "決定事項{けっていじこう}",
+       "at": 26
+      },
+      {
+       "target": "d2",
+       "label": "担当者{たんとうしゃ}と期限{きげん}",
+       "at": 27
+      },
+      {
+       "target": "d1",
+       "label": "追{お}って＝後日{ごじつ}",
+       "at": 29
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 6,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    14,
+    29,
+    "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 5
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 14,
+    "until_cue": 30,
+    "background": "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ケース一{いち}は、「定例{ていれい}企画会議{きかくかいぎ}」の議事録{ぎじろく}です。",
+      "vi": "Ví dụ 1 là biên bản \"họp kế hoạch định kỳ\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "宛先{あてさき}は「営業部{えいぎょうぶ}各位{かくい}」。右{みぎ}に日付{ひづけ}と作成者{さくせいしゃ}の名前{なまえ}。",
+      "vi": "Gửi \"các anh chị phòng kinh doanh\". Bên phải là ngày và tên người lập.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "次{つぎ}に、日時{にちじ}、場所{ばしょ}、出席者{しゅっせきしゃ}、欠席者{けっせきしゃ}、議題{ぎだい}を並{なら}べます。",
+      "vi": "Tiếp theo liệt kê thời gian, địa điểm, người dự, người vắng, chủ đề.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "欠席者{けっせきしゃ}も書{か}くんですか？",
+      "vi": "Người vắng cũng ghi ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "定例会議{ていれいかいぎ}のように、出{で}る人{ひと}が決{き}まっている会議{かいぎ}では書{か}きます。",
+      "vi": "Với cuộc họp có thành phần cố định như họp định kỳ thì có ghi.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「小林{こばやし}（大阪{おおさか}出張{しゅっちょう}のため）」みたいに、理由{りゆう}も書{か}くよ。",
+      "vi": "Ghi cả lý do, như \"Kobayashi (đi công tác Osaka)\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "出席者{しゅっせきしゃ}は、役職{やくしょく}の高{たか}い順{じゅん}に書{か}きます。順番{じゅんばん}を間違{まちが}えると失礼{しつれい}になります。",
+      "vi": "Người dự ghi theo thứ tự chức vụ từ cao xuống. Sai thứ tự là thất lễ.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「協議内容{きょうぎないよう}」には、議題{ぎだい}ごとに話{はな}し合{あ}ったことを書{か}きます。",
+      "vi": "Phần \"nội dung thảo luận\" ghi những gì đã bàn theo từng chủ đề.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「八月{はちがつ}のアンケート結果{けっか}報告{ほうこく}（中村{なかむら}部長{ぶちょう}より）」。発言者{はつげんしゃ}の名前{なまえ}を入{い}れます。",
+      "vi": "\"Báo cáo kết quả khảo sát tháng 8 (từ trưởng phòng Nakamura)\". Ghi tên người phát biểu.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "発言者{はつげんしゃ}の名前{なまえ}を入{い}れます。",
+      "vi": "Ghi tên người phát biểu.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「満足度{まんぞくど}は前月比{ぜんげつひ}五{ご}パーセント増{ぞう}。新{しん}サービスの評判{ひょうばん}は好調{こうちょう}」。",
+      "vi": "\"Mức hài lòng tăng 5% so với tháng trước. Dịch vụ mới được đánh giá tốt\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "文{ぶん}が「増{ぞう}」や「好調{こうちょう}」で終{お}わっていますね。",
+      "vi": "Câu kết thúc bằng \"zō\" và \"kōchō\" nhỉ.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "箇条書{かじょうが}きでは、名詞{めいし}で終{お}わる形{かたち}をよく使{つか}うんだ。短{みじか}くて読{よ}みやすいよ。",
+      "vi": "Khi gạch đầu dòng, hay kết thúc bằng danh từ. Ngắn và dễ đọc.",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "最後{さいご}に「決定事項{けっていじこう}」。決{き}まったことを、はっきり書{か}きます。",
+      "vi": "Cuối cùng là \"các điều đã quyết\": ghi rõ những gì đã quyết.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「アンケート結果{けっか}の資料化{しりょうか}（田中{たなか}、九月{くがつ}十二日{じゅうににち}までに）」。",
+      "vi": "\"Lập tài liệu từ kết quả khảo sát (Tanaka, trước ngày 12/9)\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "担当者{たんとうしゃ}と期限{きげん}があると、すぐに動{うご}けるね。",
+      "vi": "Có người phụ trách và hạn chót thì làm được ngay.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「広告{こうこく}予算{よさん}は追{お}って連絡{れんらく}」。「追{お}って」は「後日{ごじつ}改{あらた}めて」という意味{いみ}です。",
+      "vi": "\"Ngân sách quảng cáo sẽ báo sau\". \"Otte\" nghĩa là \"để hôm khác báo lại\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "document": {
+      "kind": "議事録{ぎじろく}（定例{ていれい}企画会議{きかくかいぎ}）",
+      "lines": [
+       {
+        "text": "20××年{ねん}9月{がつ}7日{なのか}",
+        "align": "right",
+        "size": "small"
+       },
+       {
+        "text": "企画部{きかくぶ}各位{かくい}",
+        "id": "to"
+       },
+       {
+        "text": "作成者{さくせいしゃ}　森{もり}あかり",
+        "id": "from",
+        "align": "right"
+       },
+       {
+        "text": "定例{ていれい}企画会議{きかくかいぎ}　議事録{ぎじろく}",
+        "size": "title"
+       },
+       {
+        "text": "日時{にちじ}　9月{がつ}5日{いつか}10時{じ}〜11時{じ}　場所{ばしょ}　第2会議室{かいぎしつ}",
+        "id": "info"
+       },
+       {
+        "text": "出席者{しゅっせきしゃ}　中村{なかむら}部長{ぶちょう}、田中{たなか}課長{かちょう}、森{もり}、山本{やまもと}",
+        "id": "att"
+       },
+       {
+        "text": "欠席者{けっせきしゃ}　小林{こばやし}（大阪{おおさか}出張{しゅっちょう}のため）",
+        "id": "abs"
+       },
+       {
+        "text": "《協議内容{きょうぎないよう}》",
+        "id": "kyo"
+       },
+       {
+        "text": "1．8月{がつ}のアンケート結果{けっか}報告{ほうこく}（中村{なかむら}部長{ぶちょう}より）",
+        "id": "k1",
+        "indent": 1
+       },
+       {
+        "text": "・満足度{まんぞくど}は前月比{ぜんげつひ}5%増{ぞう}。新{しん}サービスは好調{こうちょう}。",
+        "id": "k1b",
+        "indent": 2
+       },
+       {
+        "text": "《決定事項{けっていじこう}》",
+        "id": "dec"
+       },
+       {
+        "text": "・アンケート結果{けっか}の資料化{しりょうか}（田中{たなか}、9月{がつ}12日{にち}までに）",
+        "id": "d2",
+        "indent": 1
+       },
+       {
+        "text": "・広告{こうこく}予算{よさん}は追{お}って連絡{れんらく}",
+        "id": "d1",
+        "indent": 1
+       }
+      ],
+      "marks": [
+       {
+        "target": "to",
+        "label": "宛先{あてさき}：各位{かくい}",
+        "atLine": 1
+       },
+       {
+        "target": "from",
+        "label": "作成者{さくせいしゃ}",
+        "atLine": 1
+       },
+       {
+        "target": "info",
+        "label": "日時{にちじ}・場所{ばしょ}",
+        "atLine": 2
+       },
+       {
+        "target": "abs",
+        "label": "欠席者{けっせきしゃ}と理由{りゆう}",
+        "atLine": 5
+       },
+       {
+        "target": "att",
+        "label": "役職{やくしょく}の高{たか}い順{じゅん}",
+        "atLine": 6
+       },
+       {
+        "target": "kyo",
+        "label": "議題{ぎだい}ごとに",
+        "atLine": 7
+       },
+       {
+        "target": "k1",
+        "label": "発言者{はつげんしゃ}の名前{なまえ}",
+        "atLine": 8
+       },
+       {
+        "target": "k1b",
+        "label": "名詞{めいし}で終{お}わる",
+        "atLine": 12
+       },
+       {
+        "target": "dec",
+        "label": "決定事項{けっていじこう}",
+        "atLine": 13
+       },
+       {
+        "target": "d2",
+        "label": "担当者{たんとうしゃ}と期限{きげん}",
+        "atLine": 14
+       },
+       {
+        "target": "d1",
+        "label": "追{お}って＝後日{ごじつ}",
+        "atLine": 16
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 7,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:doc",
+   "args": [
+    "議事録{ぎじろく}（カタログ）",
+    [
+     {
+      "$tuple": [
+       null,
+       "20××年{ねん}〇月{がつ}〇日{にち}",
+       {
+        "align": "right",
+        "size": "small"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "to",
+       "関係者{かんけいしゃ}各位{かくい}"
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "作成者{さくせいしゃ}　山本{やまもと}　翔{しょう}",
+       {
+        "align": "right"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "新商品{しんしょうひん}カタログ作成会議{さくせいかいぎ}　議事録{ぎじろく}",
+       {
+        "size": "title"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "att",
+       "出席者{しゅっせきしゃ}　総務部{そうむぶ}：佐藤{さとう}　経理部{けいりぶ}：伊藤{いとう}"
+      ]
+     },
+     {
+      "$tuple": [
+       "att",
+       "　　　　営業部{えいぎょうぶ}：田中{たなか}、森{もり}、山本{やまもと}"
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "決定事項{けっていじこう}"
+      ]
+     },
+     {
+      "$tuple": [
+       "bud",
+       "・予算{よさん}：40万{まん}",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "bu",
+       "・作成部数{さくせいぶすう}：5千部{せんぶ}",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "lay",
+       "・デザイン：印刷会社{いんさつがいしゃ}と相談{そうだん}の上{うえ}決定{けってい}",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "・納期{のうき}：〇月{がつ}〇日{にち}",
+       {
+        "indent": 1
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "$tuple": [
+       "to",
+       "関係者{かんけいしゃ}各位{かくい}",
+       31
+      ]
+     },
+     {
+      "$tuple": [
+       "att",
+       "部署{ぶしょ}ごと",
+       32
+      ]
+     },
+     {
+      "$tuple": [
+       "bud",
+       "予算{よさん}",
+       33
+      ]
+     },
+     {
+      "$tuple": [
+       "bu",
+       "「部{ぶ}」で数{かぞ}える",
+       34
+      ]
+     },
+     {
+      "$tuple": [
+       "lay",
+       "相談{そうだん}の上{うえ}＝相談{そうだん}してから",
+       36
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "document": {
+     "kind": "議事録{ぎじろく}（カタログ）",
+     "lines": [
+      {
+       "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+       "align": "right",
+       "size": "small"
+      },
+      {
+       "text": "関係者{かんけいしゃ}各位{かくい}",
+       "id": "to"
+      },
+      {
+       "text": "作成者{さくせいしゃ}　山本{やまもと}　翔{しょう}",
+       "align": "right"
+      },
+      {
+       "text": "新商品{しんしょうひん}カタログ作成会議{さくせいかいぎ}　議事録{ぎじろく}",
+       "size": "title"
+      },
+      {
+       "text": "出席者{しゅっせきしゃ}　総務部{そうむぶ}：佐藤{さとう}　経理部{けいりぶ}：伊藤{いとう}",
+       "id": "att"
+      },
+      {
+       "text": "　　　　営業部{えいぎょうぶ}：田中{たなか}、森{もり}、山本{やまもと}",
+       "id": "att"
+      },
+      {
+       "text": "決定事項{けっていじこう}"
+      },
+      {
+       "text": "・予算{よさん}：40万{まん}",
+       "id": "bud",
+       "indent": 1
+      },
+      {
+       "text": "・作成部数{さくせいぶすう}：5千部{せんぶ}",
+       "id": "bu",
+       "indent": 1
+      },
+      {
+       "text": "・デザイン：印刷会社{いんさつがいしゃ}と相談{そうだん}の上{うえ}決定{けってい}",
+       "id": "lay",
+       "indent": 1
+      },
+      {
+       "text": "・納期{のうき}：〇月{がつ}〇日{にち}",
+       "indent": 1
+      }
+     ],
+     "marks": [
+      {
+       "target": "to",
+       "label": "関係者{かんけいしゃ}各位{かくい}",
+       "at": 31
+      },
+      {
+       "target": "att",
+       "label": "部署{ぶしょ}ごと",
+       "at": 32
+      },
+      {
+       "target": "bud",
+       "label": "予算{よさん}",
+       "at": 33
+      },
+      {
+       "target": "bu",
+       "label": "「部{ぶ}」で数{かぞ}える",
+       "at": 34
+      },
+      {
+       "target": "lay",
+       "label": "相談{そうだん}の上{うえ}＝相談{そうだん}してから",
+       "at": 36
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 8,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    30,
+    36,
+    "scenes/background/modern_japanese_company_meeting___a688a78f.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 7
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 31,
+    "until_cue": 38,
+    "background": "scenes/background/modern_japanese_company_meeting___a688a78f.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ケース二{に}は、新商品{しんしょうひん}のカタログ作成{さくせい}会議{かいぎ}の議事録{ぎじろく}です。",
+      "vi": "Ví dụ 2 là biên bản họp làm catalogue sản phẩm mới.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "宛先{あてさき}は「関係者{かんけいしゃ}各位{かくい}」。部署{ぶしょ}をこえて会議{かいぎ}をしたときによく使{つか}います。",
+      "vi": "Gửi \"các bên liên quan\". Hay dùng khi họp liên phòng ban.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "出席者{しゅっせきしゃ}は、部署{ぶしょ}ごとに名前{なまえ}を書{か}いています。総務部{そうむぶ}、経理部{けいりぶ}、営業部{えいぎょうぶ}などです。",
+      "vi": "Người dự được ghi theo từng phòng: tổng vụ, kế toán, kinh doanh...",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "決定事項{けっていじこう}を見{み}てみよう。「予算{よさん}、四十万{よんじゅうまん}」「作成{さくせい}部数{ぶすう}、五千部{ごせんぶ}」。",
+      "vi": "Xem phần đã quyết: \"ngân sách 400.000\", \"số lượng in 5.000 bản\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "カタログは「冊{さつ}」じゃなくて、「部{ぶ}」で数{かぞ}えるんですね！",
+      "vi": "Catalogue không đếm bằng \"satsu\" mà bằng \"bu\" nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "そうです。書類{しょるい}やカタログは「部{ぶ}」を使{つか}います。",
+      "vi": "Đúng vậy. Giấy tờ và catalogue dùng \"bu\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「デザインは印刷会社{いんさつがいしゃ}と相談{そうだん}の上{うえ}、決定{けってい}」。",
+      "vi": "\"Thiết kế sẽ quyết định sau khi bàn với công ty in\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「相談{そうだん}の上{うえ}」は「相談{そうだん}してから」という意味{いみ}です。",
+      "vi": "\"Sōdan no ue\" nghĩa là \"sau khi bàn bạc\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "document": {
+      "kind": "議事録{ぎじろく}（カタログ）",
+      "lines": [
+       {
+        "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+        "align": "right",
+        "size": "small"
+       },
+       {
+        "text": "関係者{かんけいしゃ}各位{かくい}",
+        "id": "to"
+       },
+       {
+        "text": "作成者{さくせいしゃ}　山本{やまもと}　翔{しょう}",
+        "align": "right"
+       },
+       {
+        "text": "新商品{しんしょうひん}カタログ作成会議{さくせいかいぎ}　議事録{ぎじろく}",
+        "size": "title"
+       },
+       {
+        "text": "出席者{しゅっせきしゃ}　総務部{そうむぶ}：佐藤{さとう}　経理部{けいりぶ}：伊藤{いとう}",
+        "id": "att"
+       },
+       {
+        "text": "　　　　営業部{えいぎょうぶ}：田中{たなか}、森{もり}、山本{やまもと}",
+        "id": "att"
+       },
+       {
+        "text": "決定事項{けっていじこう}"
+       },
+       {
+        "text": "・予算{よさん}：40万{まん}",
+        "id": "bud",
+        "indent": 1
+       },
+       {
+        "text": "・作成部数{さくせいぶすう}：5千部{せんぶ}",
+        "id": "bu",
+        "indent": 1
+       },
+       {
+        "text": "・デザイン：印刷会社{いんさつがいしゃ}と相談{そうだん}の上{うえ}決定{けってい}",
+        "id": "lay",
+        "indent": 1
+       },
+       {
+        "text": "・納期{のうき}：〇月{がつ}〇日{にち}",
+        "indent": 1
+       }
+      ],
+      "marks": [
+       {
+        "target": "to",
+        "label": "関係者{かんけいしゃ}各位{かくい}",
+        "atLine": 1
+       },
+       {
+        "target": "att",
+        "label": "部署{ぶしょ}ごと",
+        "atLine": 2
+       },
+       {
+        "target": "bud",
+        "label": "予算{よさん}",
+        "atLine": 3
+       },
+       {
+        "target": "bu",
+        "label": "「部{ぶ}」で数{かぞ}える",
+        "atLine": 4
+       },
+       {
+        "target": "lay",
+        "label": "相談{そうだん}の上{うえ}＝相談{そうだん}してから",
+        "atLine": 6
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 9,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "作成のポイント",
+    [
+     {
+      "$tuple": [
+       "会議{かいぎ}の後{あと}、早{はや}く作{つく}って配{くば}る",
+       "lập và gửi sớm",
+       "⏰",
+       38
+      ]
+     },
+     {
+      "$tuple": [
+       "出席者{しゅっせきしゃ}の順番{じゅんばん}に注意{ちゅうい}",
+       "chú ý thứ tự",
+       "📶",
+       39
+      ]
+     },
+     {
+      "$tuple": [
+       "定例会議{ていれいかいぎ}は欠席者{けっせきしゃ}も",
+       "ghi cả người vắng",
+       "🚪",
+       40
+      ]
+     },
+     {
+      "$tuple": [
+       "担当者{たんとうしゃ}と期限{きげん}を書{か}く",
+       "ai làm, hạn khi nào",
+       "✅",
+       41
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "作成のポイント",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "会議{かいぎ}の後{あと}、早{はや}く作{つく}って配{くば}る",
+      "vi": "lập và gửi sớm",
+      "at": 38,
+      "icon": "⏰"
+     },
+     {
+      "jp": "出席者{しゅっせきしゃ}の順番{じゅんばん}に注意{ちゅうい}",
+      "vi": "chú ý thứ tự",
+      "at": 39,
+      "icon": "📶"
+     },
+     {
+      "jp": "定例会議{ていれいかいぎ}は欠席者{けっせきしゃ}も",
+      "vi": "ghi cả người vắng",
+      "at": 40,
+      "icon": "🚪"
+     },
+     {
+      "jp": "担当者{たんとうしゃ}と期限{きげん}を書{か}く",
+      "vi": "ai làm, hạn khi nào",
+      "at": 41,
+      "icon": "✅"
+     }
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    37,
+    42,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "proud.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 9
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 39,
+    "until_cue": 44,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "作成{さくせい}のポイントは四{よっ}つです。",
+      "vi": "Có bốn điểm khi soạn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "一{ひと}つ目{め}。会議{かいぎ}の後{あと}、できるだけ早{はや}く作{つく}って、配{くば}ります。",
+      "vi": "Một: sau họp, lập càng sớm càng tốt và gửi đi.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "二{ふた}つ目{め}。出席者{しゅっせきしゃ}を書{か}くときは、順番{じゅんばん}に気{き}をつけます。",
+      "vi": "Hai: khi ghi người dự, chú ý thứ tự.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "三{みっ}つ目{め}。定例会議{ていれいかいぎ}なら、欠席者{けっせきしゃ}も書{か}いておく。",
+      "vi": "Ba: nếu là họp định kỳ thì ghi cả người vắng.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "四{よっ}つ目{め}。担当者{たんとうしゃ}と、いつまでにするかを書{か}くと、実行{じっこう}しやすくなります。",
+      "vi": "Bốn: ghi người phụ trách và hạn chót thì dễ thực hiện.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "はな",
+      "text": "「誰{だれ}が、いつまでに」。これが一番{いちばん}役{やく}に立{た}ちそうです！",
+      "vi": "\"Ai làm, hạn khi nào\". Cái này có vẻ hữu ích nhất!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+    "board": {
+     "title": "作成のポイント",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "会議{かいぎ}の後{あと}、早{はや}く作{つく}って配{くば}る",
+       "vi": "lập và gửi sớm",
+       "icon": "⏰",
+       "atLine": 1
+      },
+      {
+       "jp": "出席者{しゅっせきしゃ}の順番{じゅんばん}に注意{ちゅうい}",
+       "vi": "chú ý thứ tự",
+       "icon": "📶",
+       "atLine": 2
+      },
+      {
+       "jp": "定例会議{ていれいかいぎ}は欠席者{けっせきしゃ}も",
+       "vi": "ghi cả người vắng",
+       "icon": "🚪",
+       "atLine": 3
+      },
+      {
+       "jp": "担当者{たんとうしゃ}と期限{きげん}を書{か}く",
+       "vi": "ai làm, hạn khi nào",
+       "icon": "✅",
+       "atLine": 4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 11,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "よく使う表現",
+    [
+     {
+      "$tuple": [
+       "全員{ぜんいん}異議{いぎ}なく承認{しょうにん}可決{かけつ}した",
+       "mọi người thông qua",
+       "🙌",
+       44
+      ]
+     },
+     {
+      "$tuple": [
+       "〜について意見{いけん}交換{こうかん}を行{おこな}った",
+       "mới trao đổi, chưa quyết",
+       "💬",
+       45
+      ]
+     },
+     {
+      "$tuple": [
+       "〜については次回{じかい}検討{けんとう}",
+       "bàn tiếp lần sau",
+       "🔁",
+       46
+      ]
+     },
+     {
+      "$tuple": [
+       "〜べく（＝〜するために）",
+       "để ~",
+       "🎯",
+       47
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "よく使う表現",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "全員{ぜんいん}異議{いぎ}なく承認{しょうにん}可決{かけつ}した",
+      "vi": "mọi người thông qua",
+      "at": 44,
+      "icon": "🙌"
+     },
+     {
+      "jp": "〜について意見{いけん}交換{こうかん}を行{おこな}った",
+      "vi": "mới trao đổi, chưa quyết",
+      "at": 45,
+      "icon": "💬"
+     },
+     {
+      "jp": "〜については次回{じかい}検討{けんとう}",
+      "vi": "bàn tiếp lần sau",
+      "at": 46,
+      "icon": "🔁"
+     },
+     {
+      "jp": "〜べく（＝〜するために）",
+      "vi": "để ~",
+      "at": 47,
+      "icon": "🎯"
+     }
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    43,
+    47,
+    "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 11
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 45,
+    "until_cue": 50,
+    "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "議事録{ぎじろく}でよく使{つか}う表現{ひょうげん}を見{み}てみましょう。",
+      "vi": "Cùng xem các mẫu câu hay dùng trong biên bản.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「全員{ぜんいん}異議{いぎ}なく、これを承認{しょうにん}可決{かけつ}した」。みんなが賛成{さんせい}したときです。",
+      "vi": "\"Toàn thể không phản đối, đã thông qua\". Dùng khi mọi người đều đồng ý.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「〜について意見{いけん}交換{こうかん}を行{おこな}った」。話{はな}し合{あ}っただけで、まだ決{き}まっていないときです。",
+      "vi": "\"Đã trao đổi ý kiến về ~\". Dùng khi mới bàn, chưa quyết.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「〜については次回{じかい}検討{けんとう}」。次{つぎ}の会議{かいぎ}で考{かんが}える、ということだね。",
+      "vi": "\"Về ~ sẽ xem xét lần sau\". Nghĩa là để cuộc họp tới bàn tiếp.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「売{う}り上{あ}げを伸{の}ばすべく、新{あたら}しい広告{こうこく}を始{はじ}める」。「〜べく」は「〜するために」です。",
+      "vi": "\"Để tăng doanh số, sẽ bắt đầu quảng cáo mới\". \"~beku\" nghĩa là \"để ~\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「〜するべく」は「〜するために」です。",
+      "vi": "\"~suru beku\" nghĩa là \"để ~\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "よく使う表現",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "全員{ぜんいん}異議{いぎ}なく承認{しょうにん}可決{かけつ}した",
+       "vi": "mọi người thông qua",
+       "icon": "🙌",
+       "atLine": 1
+      },
+      {
+       "jp": "〜について意見{いけん}交換{こうかん}を行{おこな}った",
+       "vi": "mới trao đổi, chưa quyết",
+       "icon": "💬",
+       "atLine": 2
+      },
+      {
+       "jp": "〜については次回{じかい}検討{けんとう}",
+       "vi": "bàn tiếp lần sau",
+       "icon": "🔁",
+       "atLine": 3
+      },
+      {
+       "jp": "〜べく（＝〜するために）",
+       "vi": "để ~",
+       "icon": "🎯",
+       "atLine": 4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 13,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "練習：決定事項にまとめる",
+    [
+     {
+      "$tuple": [
+       "会場{かいじょう}は今回{こんかい}も同{おな}じホテル",
+       "lần này vẫn khách sạn cũ",
+       "🏨",
+       53
+      ]
+     },
+     {
+      "$tuple": [
+       "料理{りょうり}を増{ふ}やすよう伝{つた}える",
+       "dặn tăng đồ ăn",
+       "🍱",
+       53
+      ]
+     },
+     {
+      "$tuple": [
+       "ほかの会場{かいじょう}の資料{しりょう}を集{あつ}める",
+       "tìm địa điểm khác",
+       "🔍",
+       54
+      ]
+     },
+     {
+      "$tuple": [
+       "次回{じかい}検討{けんとう}",
+       "xem xét lần sau",
+       "🔁",
+       54
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "練習：決定事項にまとめる",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "会場{かいじょう}は今回{こんかい}も同{おな}じホテル",
+      "vi": "lần này vẫn khách sạn cũ",
+      "at": 53,
+      "icon": "🏨"
+     },
+     {
+      "jp": "料理{りょうり}を増{ふ}やすよう伝{つた}える",
+      "vi": "dặn tăng đồ ăn",
+      "at": 53,
+      "icon": "🍱"
+     },
+     {
+      "jp": "ほかの会場{かいじょう}の資料{しりょう}を集{あつ}める",
+      "vi": "tìm địa điểm khác",
+      "at": 54,
+      "icon": "🔍"
+     },
+     {
+      "jp": "次回{じかい}検討{けんとう}",
+      "vi": "xem xét lần sau",
+      "at": 54,
+      "icon": "🔁"
+     }
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    48,
+    55,
+    "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 13
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 51,
+    "until_cue": 59,
+    "background": "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "では、練習{れんしゅう}です。忘年会{ぼうねんかい}の会場{かいじょう}を決{き}める会議{かいぎ}の会話{かいわ}を聞{き}いてください。",
+      "vi": "Bây giờ luyện tập. Hãy nghe hội thoại trong cuộc họp chọn nơi tổ chức tiệc cuối năm.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「今回{こんかい}は時間{じかん}がないから、去年{きょねん}と同{おな}じホテルにしよう」。",
+      "vi": "\"Lần này không có thời gian, nên chọn khách sạn giống năm ngoái\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「でも、料理{りょうり}の量{りょう}は増{ふ}やすように伝{つた}えてね」。",
+      "vi": "\"Nhưng nhớ dặn họ tăng lượng đồ ăn nhé\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「それと、来年{らいねん}のために、ほかの会場{かいじょう}も探{さが}して。",
+      "vi": "\"Ngoài ra, để năm sau, hãy tìm thêm địa điểm khác.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "次{つぎ}の会議{かいぎ}までに資料{しりょう}を集{あつ}めておいてね」。",
+      "vi": "Thu thập tài liệu trước cuộc họp sau nhé\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "はなちゃん、決定事項{けっていじこう}は、どう書{か}きますか？",
+      "vi": "Hana, phần điều đã quyết em viết thế nào?",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "一{ひと}つ目{め}、「会場{かいじょう}は今回{こんかい}も同{おな}じホテル。料理{りょうり}を増{ふ}やすよう伝{つた}える」。",
+      "vi": "Một: \"Lần này vẫn chọn khách sạn cũ. Dặn tăng lượng đồ ăn\".",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "二{ふた}つ目{め}、「ほかの会場{かいじょう}の候補{こうほ}について、資料{しりょう}を集{あつ}める。次回{じかい}検討{けんとう}」。",
+      "vi": "Hai: \"Thu thập tài liệu về các địa điểm khác. Xem xét lần sau\".",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "とてもいいです！担当者{たんとうしゃ}の名前{なまえ}と期限{きげん}を足{た}せば、完璧{かんぺき}ですよ。",
+      "vi": "Rất tốt! Thêm tên người phụ trách và hạn chót là hoàn hảo.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "title": "練習：決定事項にまとめる",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "会場{かいじょう}は今回{こんかい}も同{おな}じホテル",
+       "vi": "lần này vẫn khách sạn cũ",
+       "icon": "🏨",
+       "atLine": 6
+      },
+      {
+       "jp": "料理{りょうり}を増{ふ}やすよう伝{つた}える",
+       "vi": "dặn tăng đồ ăn",
+       "icon": "🍱",
+       "atLine": 6
+      },
+      {
+       "jp": "ほかの会場{かいじょう}の資料{しりょう}を集{あつ}める",
+       "vi": "tìm địa điểm khác",
+       "icon": "🔍",
+       "atLine": 7
+      },
+      {
+       "jp": "次回{じかい}検討{けんとう}",
+       "vi": "xem xét lần sau",
+       "icon": "🔁",
+       "atLine": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 15,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalk",
+   "args": [
+    {
+     "$tuple": [
+      "write",
+      "議事録 ＝ 早く・客観的に",
+      0.3
+     ]
+    },
+    {
+     "$tuple": [
+      "write",
+      "誰が・いつまでに",
+      1.8
+     ]
+    }
+   ],
+   "kwargs": {},
+   "result": [
+    {
+     "type": "write",
+     "text": "議事録 ＝ 早く・客観的に",
+     "x": 0.24,
+     "y": 0.2,
+     "size": 0.046,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 0.3
+    },
+    {
+     "type": "write",
+     "text": "誰が・いつまでに",
+     "x": 0.24,
+     "y": 0.37,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 1.8
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    56,
+    57,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "wink.png"
+   ],
+   "kwargs": {
+    "ink": {
+     "$ref": 15
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 60,
+    "until_cue": 61,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "では、クイズです！",
+      "vi": "Bây giờ là câu đố!",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "はな",
+      "text": "やった！がんばります！",
+      "vi": "Yay! Em sẽ cố gắng!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+    "ink": [
+     {
+      "type": "write",
+      "text": "議事録 ＝ 早く・客観的に",
+      "x": 0.24,
+      "y": 0.2,
+      "size": 0.046,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 0.3
+     },
+     {
+      "type": "write",
+      "text": "誰が・いつまでに",
+      "x": 0.24,
+      "y": 0.37,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 1.8
+     }
+    ]
+   }
+  },
+  {
+   "id": 17,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    58,
+    59,
+    "議事録は、いつ作るといいでしょうか？",
+    [
+     "会議の後、できるだけ早く",
+     "一週間後",
+     "次の会議の前"
+    ],
+    0,
+    "会議の後、できるだけ早く作成して配ります。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 62,
+    "until_cue": 63,
+    "title": "Trắc nghiệm",
+    "question": "議事録は、いつ作るといいでしょうか？",
+    "options": [
+     "会議の後、できるだけ早く",
+     "一週間後",
+     "次の会議の前"
+    ],
+    "answer": 0,
+    "think": 5,
+    "delay": 1,
+    "explain": "会議の後、できるだけ早く作成して配ります。"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    60,
+    61,
+    "議事録に、自分の感想を書きますか？",
+    [
+     "書く",
+     "書かない"
+    ],
+    1,
+    "客観的に書き、感想は書きません。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 64,
+    "until_cue": 65,
+    "title": "Trắc nghiệm",
+    "question": "議事録に、自分の感想を書きますか？",
+    "options": [
+     "書く",
+     "書かない"
+    ],
+    "answer": 1,
+    "think": 5,
+    "delay": 1,
+    "explain": "客観的に書き、感想は書きません。"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    62,
+    64,
+    "カタログは、何で数えますか？",
+    [
+     "部",
+     "枚",
+     "冊"
+    ],
+    0,
+    "書類やカタログは「部」で数えます。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 66,
+    "until_cue": 68,
+    "title": "Trắc nghiệm",
+    "question": "カタログは、何で数えますか？",
+    "options": [
+     "部",
+     "枚",
+     "冊"
+    ],
+    "answer": 0,
+    "think": 5,
+    "delay": 1,
+    "explain": "書類やカタログは「部」で数えます。"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    65,
+    68,
+    "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "wink.png"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "vn",
+    "cue": 69,
+    "until_cue": 72,
+    "background": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}のまとめです。議事録{ぎじろく}は、早{はや}く、客観的{きゃっかんてき}に、「誰{だれ}が、いつまでに」を書{か}きましょう。",
+      "vi": "Tóm tắt: biên bản viết sớm, khách quan, ghi rõ \"ai làm, hạn khi nào\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "次{つぎ}は「計画書{けいかくしょ}・提案書{ていあんしょ}」を勉強{べんきょう}するよ。",
+      "vi": "Buổi sau chúng ta học \"bản kế hoạch, đề xuất\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "ありがとうございました！また来週{らいしゅう}！",
+      "vi": "Cảm ơn cô và anh Fumi! Hẹn gặp lại tuần sau!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "それでは、またね。ばいばい！",
+      "vi": "Vậy nhé, hẹn gặp lại. Tạm biệt!",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.save",
+   "args": [
+    {
+     "$ref": 1
+    },
+    [
+     {
+      "$ref": 2
+     },
+     {
+      "$ref": 4
+     },
+     {
+      "$ref": 6
+     },
+     {
+      "$ref": 8
+     },
+     {
+      "$ref": 10
+     },
+     {
+      "$ref": 12
+     },
+     {
+      "$ref": 14
+     },
+     {
+      "$ref": 16
+     },
+     {
+      "$ref": 17
+     },
+     {
+      "$ref": 18
+     },
+     {
+      "$ref": 19
+     },
+     {
+      "$ref": 20
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "$lesson_path": "biz-letter-ch2-bai3.visuals.json"
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "path": "biz-letter-ch2-bai3.visuals.json",
+   "sha256": "1cba521435fd997cbcc31ef86a011b1dff1695ffce2acc01ac018bdd64b54018",
+   "op": 21
+  }
+ ],
+ "raised": null,
+ "complete": true,
+ "issues": []
+}

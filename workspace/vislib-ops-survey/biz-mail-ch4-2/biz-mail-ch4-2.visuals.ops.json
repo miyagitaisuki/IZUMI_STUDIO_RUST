@@ -1,0 +1,1832 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "biz-mail-ch4-2",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "_qcreport.izumi.json",
+   "sha256": "74ced4eeff707d85fb861e923fc7757e961cf5d644ebaf52160e3023727e1a70"
+  },
+  {
+   "path": "_render.izumi.json",
+   "sha256": "dbc8a0698f8b3b21da09f4fb01daf42ea74a4ba18d597904f765adf0fab9f3bd"
+  },
+  {
+   "path": "_scenes.izumi.json",
+   "sha256": "9b0c1a2cbe446d23970ec4661dcb21b684f8868a31c5a9b8620ee957b730520b"
+  },
+  {
+   "path": "_tts.izumi.json",
+   "sha256": "0bbff86221ddb486855f375bebd91faac556d38812d89f75ca667137a03f0629"
+  },
+  {
+   "path": "biz-mail-ch4-2.audio_manifest.json",
+   "sha256": "d4b093b0d8ab4681edf5f409d869a886a8bb19e4707bc684f2801ff2dc72e5e4"
+  },
+  {
+   "path": "biz-mail-ch4-2.audio_queries.json",
+   "sha256": "e1bfd0956a99afc431504ca757bf4fd245acbc0ad6193b062899a806c44a2c3c"
+  },
+  {
+   "path": "biz-mail-ch4-2.description.txt",
+   "sha256": "8c9e860a36c8a786e957f04eae4f3cfa7138aa62da842159e79a2f32b7d93f30"
+  },
+  {
+   "path": "biz-mail-ch4-2.import.txt",
+   "sha256": "dce498041aebc64d8eb7477b5a3c3bda7cbd5792ce421fff8d5ab57b0a06704a"
+  },
+  {
+   "path": "biz-mail-ch4-2.ink-events.json",
+   "sha256": "f0824954476f38994dce30c794c24a150c08b09e4370c2268aa78a841e8d9167"
+  },
+  {
+   "path": "biz-mail-ch4-2.intro.json",
+   "sha256": "14a426d9a25d1f8733cf343b40e1b2230bcf7de1948971d059931511c765121a"
+  },
+  {
+   "path": "biz-mail-ch4-2.markers.json",
+   "sha256": "9f7d4f11caae1acb4f3b877e99753b3386959cada27889efe6674437e67660d7"
+  },
+  {
+   "path": "biz-mail-ch4-2.outro.json",
+   "sha256": "4b47fb4dd88824cc7549436bf354d466cad47ff3a2fb377027cb6353bb0230dc"
+  },
+  {
+   "path": "biz-mail-ch4-2.project.json",
+   "sha256": "52a894c082531721c82b1927fcd0757d3548688a82efd999a6eb93a681ed8646"
+  },
+  {
+   "path": "biz-mail-ch4-2.qc-history.json",
+   "sha256": "fc07dfbf76529b6061b7e6f66a2db859151f2ce055c4a5708d94f469c79a5db3"
+  },
+  {
+   "path": "biz-mail-ch4-2.qc-lines.json",
+   "sha256": "aae38782bc5e63af60e88c89e09e4b2a3893ba2a7b80604f726286fa158402d1"
+  },
+  {
+   "path": "biz-mail-ch4-2.qc-report.json",
+   "sha256": "ec61f9595307ecf94eaf4b743560513e03824e696a63a2a17deeff4d24c2e730"
+  },
+  {
+   "path": "biz-mail-ch4-2.qc.json",
+   "sha256": "0d3c70217012b8937e24635a4229cb1543e8e45534a0cbe558ef3d0a49a4113e"
+  },
+  {
+   "path": "biz-mail-ch4-2.script.txt",
+   "sha256": "02f1b7137d4c593e6286202ef125c8174d4ac2a940a44bbe871a5e388256a26a"
+  },
+  {
+   "path": "biz-mail-ch4-2.script.vi.txt",
+   "sha256": "f0b8e10dcc6e2a63ebde235dfe471ac7ab7e6a6d917f34f26e7c16b00647293d"
+  },
+  {
+   "path": "biz-mail-ch4-2.sfx-events.json",
+   "sha256": "c7f9c9b522badcece2653011f2bebc9b3e9197d0f6b59566f5fd72c82766fd20"
+  },
+  {
+   "path": "biz-mail-ch4-2.short.thumb.json",
+   "sha256": "45e23c78e5015f0f03bd99453bb31f907a305f4f1de4345a7122a6e70675c469"
+  },
+  {
+   "path": "biz-mail-ch4-2.short.thumb.png",
+   "sha256": "6a30a81ad4191461a0d58598b1b0c1f185eaea172b88e58d57698d2d9f823cc4"
+  },
+  {
+   "path": "biz-mail-ch4-2.short.visuals.json",
+   "sha256": "f4959fd7fbd8daefcfcc88f4e5f7db0392f9ce48970754d7e3b1e9a9e3a9a15b"
+  },
+  {
+   "path": "biz-mail-ch4-2.thumb.json",
+   "sha256": "f690fc0a82a008ac18f92489a18d5a340f98b076d31e3fd230146c9311b4e001"
+  },
+  {
+   "path": "biz-mail-ch4-2.thumb.png",
+   "sha256": "4c798e78f8b5b17d99ea0a3e8ca593338808596e48b89c0ca3d756678ade5c82"
+  },
+  {
+   "path": "biz-mail-ch4-2.tts.json",
+   "sha256": "d92c107102a2cb1fa2a5c930fd7dd0c7788abce9a5638e076179cadf0bfcdfb9"
+  },
+  {
+   "path": "biz-mail-ch4-2.visuals.json",
+   "sha256": "5f3b45e86024bfc67296a3722cf0c54bf054782587c945d8d7425ecb7dfd50c9"
+  },
+  {
+   "path": "biz-mail-ch4-2.words.json",
+   "sha256": "06be21c785d9402f9b9dc78f420e19cd3753d2d922ca68526223504766a76bbc"
+  },
+  {
+   "path": "make_visuals.py",
+   "sha256": "5955c5ff592aea7e9afa4f2f105d80268ff3c0683e966a3bae4c289aae6ae273"
+  },
+  {
+   "path": "project.yaml",
+   "sha256": "d77a94dde3df35fa32343deb64ebfbd751688d249a3a41300f6c0cdb1fe12493"
+  },
+  {
+   "path": "storyboard.json",
+   "sha256": "0d7332a9948e065a37b715261883a223bd927eb7cc3e078aba8150d97b9ca0b5"
+  },
+  {
+   "path": "thumbnail.json",
+   "sha256": "47b34a17c1e279391ff2d3c4348be3bd9eb9c36751dcac1999b83b90a4cb2a08"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "biz-mail-ch4-2",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {
+    "outfit": "izumi_teacher",
+    "warn_script": true
+   },
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.intro",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "title": "ビジネスメール ② 文例",
+    "subtitle": "ビジネス日本語 ・ 第4章 ② メールの文例",
+    "text": "「都合{つごう}を教{おし}えて」だけのメール…返事{へんじ}が来{こ}ない！今日{きょう}は連絡{れんらく}・お礼{れい}・お知{し}らせのメールを書{か}きます！",
+    "translation": "Email chỉ ghi “Cho biết lịch rảnh”… chẳng ai trả lời! Hôm nay viết email liên lạc, cảm ơn và thông báo!",
+    "sprite": "worried.png",
+    "video_bg": "video/hooks/16x9/hook_tokyo_morning_commute.mp4",
+    "save": true
+   },
+   "result": {
+    "scene_type": "intro",
+    "avatar": "izumi-vn",
+    "sprite": "izumi-vn/izumi_teacher/O01_worried.png",
+    "video_bg": "video/hooks/16x9/hook_tokyo_morning_commute.mp4",
+    "subtitle": "ビジネス日本語 ・ 第4章 ② メールの文例",
+    "title": "ビジネスメール ② 文例",
+    "text": "「都合{つごう}を教{おし}えて」だけのメール…返事{へんじ}が来{こ}ない！今日{きょう}は連絡{れんらく}・お礼{れい}・お知{し}らせのメールを書{か}きます！",
+    "translation": "Email chỉ ghi “Cho biết lịch rảnh”… chẳng ai trả lời! Hôm nay viết email liên lạc, cảm ơn và thông báo!",
+    "speaker": 1431611904
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.outro",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "title": "次回{じかい}はお詫{わ}びメール！",
+    "subtitle": "ビジネス日本語 ・ 第4章 ② メールの文例",
+    "text": "最後{さいご}まで見{み}てくれてありがとうございました！次{つぎ}はお詫{わ}びのメールです。チャンネル登録{とうろく}もよろしくお願{ねが}いします。",
+    "translation": "Cảm ơn các bạn đã xem đến cuối! Lần sau là email xin lỗi. Nhớ đăng ký kênh giúp cô nhé!",
+    "sprite": "bow.png",
+    "video_bg": "scenes/outro/starry_night_through_window_71661e7e.mp4",
+    "save": true
+   },
+   "result": {
+    "scene_type": "outro",
+    "avatar": "izumi-vn",
+    "sprite": "izumi-vn/izumi_teacher/O01_bow.png",
+    "video_bg": "scenes/outro/starry_night_through_window_71661e7e.mp4",
+    "subtitle": "ビジネス日本語 ・ 第4章 ② メールの文例",
+    "title": "次回{じかい}はお詫{わ}びメール！",
+    "text": "最後{さいご}まで見{み}てくれてありがとうございました！次{つぎ}はお詫{わ}びのメールです。チャンネル登録{とうろく}もよろしくお願{ねが}いします。",
+    "translation": "Cảm ơn các bạn đã xem đến cuối! Lần sau là email xin lỗi. Nhớ đăng ký kênh giúp cô nhé!",
+    "speaker": 1431611904
+   }
+  },
+  {
+   "id": 4,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    0,
+    4
+   ],
+   "kwargs": {
+    "bg": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "sprite": "worried.png",
+    "danmaku": {
+     "$dict": [
+      [
+       2,
+       {
+        "$tuple": [
+         "締{し}め切{き}り",
+         "hạn chót"
+        ]
+       }
+      ],
+      [
+       4,
+       {
+        "$tuple": [
+         "文例{ぶんれい}",
+         "mẫu văn"
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 0,
+    "until_cue": 4,
+    "background": "scenes/background/modern_japanese_office_interior_b299132a.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "先輩{せんぱい}、会議{かいぎ}の日程{にってい}をメールで聞{き}いたのに、返事{へんじ}が全然{ぜんぜん}来{こ}ないんです。",
+      "vi": "Anh ơi, em hỏi lịch họp qua email mà chẳng ai trả lời.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "どれどれ。「来週{らいしゅう}会議{かいぎ}をします。都合{つごう}を教{おし}えてください」だけ？",
+      "vi": "Để anh xem. Chỉ có \"Tuần sau họp. Cho biết lịch rảnh\" thôi à?",
+      "sprite": "cast/fumi/fumi_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "何時{なんじ}から何時{なんじ}までか、いつまでに返事{へんじ}すればいいか、書{か}いてないね。",
+      "vi": "Không ghi họp từ mấy giờ, cũng không ghi hạn trả lời.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png",
+      "danmaku": [
+       {
+        "word": "締{し}め切{き}り",
+        "meaning": "hạn chót",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}は第{だい}四章{よんしょう}の二{に}、ビジネスメールの文例{ぶんれい}です。",
+      "vi": "Hôm nay: Chương 4 phần 2, các mẫu email thương mại.",
+      "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "連絡{れんらく}、お礼{れい}、お知{し}らせ。三{みっ}つのメールを、自分{じぶん}で書{か}けるようになりましょう。",
+      "vi": "Liên lạc, cảm ơn, thông báo: tập tự viết ba loại email này.",
+      "sprite": "izumi-vn/izumi_teacher/O01_worried.png",
+      "danmaku": [
+       {
+        "word": "文例{ぶんれい}",
+        "meaning": "mẫu văn",
+        "lane": 0
+       }
+      ]
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_worried.png"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "メールの共通{きょうつう}ルール",
+    [
+     {
+      "$tuple": [
+       "件名{けんめい}で内容{ないよう}が分{わ}かる",
+       "tiêu đề nói rõ nội dung",
+       "📨",
+       6
+      ]
+     },
+     {
+      "$tuple": [
+       "本文{ほんぶん}は短{みじか}く",
+       "nội dung ngắn gọn",
+       "✂️",
+       7
+      ]
+     },
+     {
+      "$tuple": [
+       "日時{にちじ}・数字{すうじ}ははっきり",
+       "ngày giờ, số liệu rõ ràng",
+       "🔢",
+       7
+      ]
+     },
+     {
+      "$tuple": [
+       "返事{へんじ}がほしい時{とき}は締{し}め切{き}り",
+       "cần trả lời: ghi hạn chót",
+       "⏰",
+       8
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "メールの共通{きょうつう}ルール",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "件名{けんめい}で内容{ないよう}が分{わ}かる",
+      "vi": "tiêu đề nói rõ nội dung",
+      "at": 6,
+      "icon": "📨"
+     },
+     {
+      "jp": "本文{ほんぶん}は短{みじか}く",
+      "vi": "nội dung ngắn gọn",
+      "at": 7,
+      "icon": "✂️"
+     },
+     {
+      "jp": "日時{にちじ}・数字{すうじ}ははっきり",
+      "vi": "ngày giờ, số liệu rõ ràng",
+      "at": 7,
+      "icon": "🔢"
+     },
+     {
+      "jp": "返事{へんじ}がほしい時{とき}は締{し}め切{き}り",
+      "vi": "cần trả lời: ghi hạn chót",
+      "at": 8,
+      "icon": "⏰"
+     }
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    5,
+    9
+   ],
+   "kwargs": {
+    "bg": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 5
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 5,
+    "until_cue": 9,
+    "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "まず、三{みっ}つのメールに共通{きょうつう}するルールです。",
+      "vi": "Trước hết là quy tắc chung của ba loại email.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "件名{けんめい}を見{み}ただけで、何{なん}のメールか分{わ}かるようにします。",
+      "vi": "Nhìn tiêu đề là biết email về việc gì.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "本文{ほんぶん}は短{みじか}く、日時{にちじ}や数字{すうじ}ははっきり書{か}きます。",
+      "vi": "Nội dung ngắn gọn, ngày giờ và con số ghi rõ ràng.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "返事{へんじ}がほしいときは、締{し}め切{き}りを必{かなら}ず入{い}れます。",
+      "vi": "Khi cần trả lời thì nhất định ghi hạn chót.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "件名{けんめい}、短{みじか}く、はっきり、締{し}め切{き}り。覚{おぼ}えました！",
+      "vi": "Tiêu đề, ngắn, rõ ràng, hạn chót. Em nhớ rồi!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "メールの共通{きょうつう}ルール",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "件名{けんめい}で内容{ないよう}が分{わ}かる",
+       "vi": "tiêu đề nói rõ nội dung",
+       "icon": "📨",
+       "atLine": 1
+      },
+      {
+       "jp": "本文{ほんぶん}は短{みじか}く",
+       "vi": "nội dung ngắn gọn",
+       "icon": "✂️",
+       "atLine": 2
+      },
+      {
+       "jp": "日時{にちじ}・数字{すうじ}ははっきり",
+       "vi": "ngày giờ, số liệu rõ ràng",
+       "icon": "🔢",
+       "atLine": 2
+      },
+      {
+       "jp": "返事{へんじ}がほしい時{とき}は締{し}め切{き}り",
+       "vi": "cần trả lời: ghi hạn chót",
+       "icon": "⏰",
+       "atLine": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 7,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:title_card",
+   "args": [
+    "文例{ぶんれい}1　連絡{れんらく}・確認{かくにん}"
+   ],
+   "kwargs": {
+    "subtitle": "打{う}ち合{あ}わせの日程{にってい}を決{き}めるメール"
+   },
+   "result": {
+    "template": "title",
+    "title": "文例{ぶんれい}1　連絡{れんらく}・確認{かくにん}",
+    "subtitle": "打{う}ち合{あ}わせの日程{にってい}を決{き}めるメール"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 7
+    },
+    10,
+    10
+   ],
+   "kwargs": {},
+   "result": {
+    "$ref": 7
+   }
+  },
+  {
+   "id": 9,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:email",
+   "args": [
+    "文例{ぶんれい}1　連絡{れんらく}・確認{かくにん}"
+   ],
+   "kwargs": {
+    "to": "kankeisha@aoba-foods.example.jp",
+    "subject": "秋{あき}の新商品{しんしょうひん}説明会{せつめいかい}　準備会議{じゅんびかいぎ}の日程{にってい}について",
+    "body": [
+     {
+      "$tuple": [
+       "A",
+       "関係者{かんけいしゃ}各位{かくい}",
+       "sky",
+       13
+      ]
+     },
+     {
+      "$tuple": [
+       "B",
+       "いつもお世話{せわ}になっております。",
+       "mint",
+       13
+      ]
+     },
+     {
+      "$tuple": [
+       "C",
+       "準備会議{じゅんびかいぎ}を来週中{らいしゅうちゅう}に一時間{いちじかん}ほど開{ひら}きたいと考{かんが}えております。",
+       "sun",
+       14
+      ]
+     },
+     {
+      "$tuple": [
+       "D",
+       "ご都合{つごう}の悪{わる}い時間帯{じかんたい}をお知{し}らせいただけますでしょうか。",
+       "sun",
+       15
+      ]
+     },
+     {
+      "$tuple": [
+       "E",
+       "お忙{いそが}しいところ恐{おそ}れ入{い}りますが、水曜日{すいようび}17時{じ}までにご返信{へんしん}ください。",
+       "pink",
+       17
+      ]
+     },
+     {
+      "$tuple": [
+       "F",
+       "取{と}り急{いそ}ぎ用件{ようけん}のみにて失礼{しつれい}いたします。",
+       "mint",
+       19
+      ]
+     }
+    ],
+    "window_title": "新規{しんき}メール — あおば食品{しょくひん} 森田{もりた}",
+    "signature": [
+     "あおば食品株式会社{しょくひんかぶしきがいしゃ}　営業企画部{えいぎょうきかくぶ}　森田{もりた}"
+    ],
+    "badges": {
+     "subject": "① 件名",
+     "body": "② 本文",
+     "signature": "③ 署名"
+    }
+   },
+   "result": {
+    "template": "email",
+    "title": "文例{ぶんれい}1　連絡{れんらく}・確認{かくにん}",
+    "windowTitle": "新規{しんき}メール — あおば食品{しょくひん} 森田{もりた}",
+    "to": "kankeisha@aoba-foods.example.jp",
+    "subject": "秋{あき}の新商品{しんしょうひん}説明会{せつめいかい}　準備会議{じゅんびかいぎ}の日程{にってい}について",
+    "body": [
+     {
+      "tag": "A",
+      "text": "関係者{かんけいしゃ}各位{かくい}",
+      "tone": "sky",
+      "atLine": 13
+     },
+     {
+      "tag": "B",
+      "text": "いつもお世話{せわ}になっております。",
+      "tone": "mint",
+      "atLine": 13
+     },
+     {
+      "tag": "C",
+      "text": "準備会議{じゅんびかいぎ}を来週中{らいしゅうちゅう}に一時間{いちじかん}ほど開{ひら}きたいと考{かんが}えております。",
+      "tone": "sun",
+      "atLine": 14
+     },
+     {
+      "tag": "D",
+      "text": "ご都合{つごう}の悪{わる}い時間帯{じかんたい}をお知{し}らせいただけますでしょうか。",
+      "tone": "sun",
+      "atLine": 15
+     },
+     {
+      "tag": "E",
+      "text": "お忙{いそが}しいところ恐{おそ}れ入{い}りますが、水曜日{すいようび}17時{じ}までにご返信{へんしん}ください。",
+      "tone": "pink",
+      "atLine": 17
+     },
+     {
+      "tag": "F",
+      "text": "取{と}り急{いそ}ぎ用件{ようけん}のみにて失礼{しつれい}いたします。",
+      "tone": "mint",
+      "atLine": 19
+     }
+    ],
+    "signature": [
+     "あおば食品株式会社{しょくひんかぶしきがいしゃ}　営業企画部{えいぎょうきかくぶ}　森田{もりた}"
+    ],
+    "badges": {
+     "subject": "① 件名",
+     "body": "② 本文",
+     "signature": "③ 署名"
+    }
+   }
+  },
+  {
+   "id": 10,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 9
+    },
+    11,
+    20
+   ],
+   "kwargs": {},
+   "result": {
+    "$ref": 9
+   }
+  },
+  {
+   "id": 11,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalk",
+   "args": [
+    {
+     "$tuple": [
+      "write",
+      "日程変更のお願い",
+      0.4
+     ]
+    },
+    {
+     "$tuple": [
+      "write",
+      "理由とお詫び",
+      2.2
+     ]
+    },
+    {
+     "$tuple": [
+      "write",
+      "恐縮ですが",
+      4.0
+     ]
+    }
+   ],
+   "kwargs": {},
+   "result": [
+    {
+     "type": "write",
+     "text": "日程変更のお願い",
+     "x": 0.24,
+     "y": 0.2,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 0.4
+    },
+    {
+     "type": "write",
+     "text": "理由とお詫び",
+     "x": 0.24,
+     "y": 0.37,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 2.2
+    },
+    {
+     "type": "write",
+     "text": "恐縮ですが",
+     "x": 0.24,
+     "y": 0.54,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 4.0
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    21,
+    23
+   ],
+   "kwargs": {
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "wink.png",
+    "ink": {
+     "$ref": 11
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 21,
+    "until_cue": 23,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "バリエーションです。決{き}まった日程{にってい}を変{か}えてもらうときは？",
+      "vi": "Biến thể: khi muốn đổi lịch đã chốt thì sao?",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「こちらの都合{つごう}で大変{たいへん}申{もう}し訳{わけ}ございません」と、まず理由{りゆう}とお詫{わ}び。",
+      "vi": "Trước hết là lý do và lời xin lỗi: \"Rất xin lỗi vì lý do phía chúng tôi\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「ご迷惑{めいわく}をおかけして恐縮{きょうしゅく}ですが」と、相手{あいて}の手間{てま}にも気{き}を配{くば}ります。",
+      "vi": "Quan tâm cả công sức của đối phương: \"Thật ngại vì làm phiền\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+    "ink": [
+     {
+      "type": "write",
+      "text": "日程変更のお願い",
+      "x": 0.24,
+      "y": 0.2,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 0.4
+     },
+     {
+      "type": "write",
+      "text": "理由とお詫び",
+      "x": 0.24,
+      "y": 0.37,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 2.2
+     },
+     {
+      "type": "write",
+      "text": "恐縮ですが",
+      "x": 0.24,
+      "y": 0.54,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 4.0
+     }
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:title_card",
+   "args": [
+    "文例{ぶんれい}2　お礼{れい}のメール"
+   ],
+   "kwargs": {
+    "subtitle": "試作品{しさくひん}を送{おく}ってもらったとき"
+   },
+   "result": {
+    "template": "title",
+    "title": "文例{ぶんれい}2　お礼{れい}のメール",
+    "subtitle": "試作品{しさくひん}を送{おく}ってもらったとき"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 13
+    },
+    24,
+    24
+   ],
+   "kwargs": {},
+   "result": {
+    "$ref": 13
+   }
+  },
+  {
+   "id": 15,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:image_scene",
+   "args": [
+    "試作品{しさくひん}ノートが届{とど}いた",
+    [
+     {
+      "$tuple": [
+       "imeji-images/img_1a215882833ce46594d.png",
+       "試作品{しさくひん}二冊{にさつ}が到着{とうちゃく}"
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "image",
+    "title": "試作品{しさくひん}ノートが届{とど}いた",
+    "images": [
+     {
+      "src": "imeji-images/img_1a215882833ce46594d.png",
+      "caption": "試作品{しさくひん}二冊{にさつ}が到着{とうちゃく}"
+     }
+    ]
+   }
+  },
+  {
+   "id": 16,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 15
+    },
+    25,
+    25
+   ],
+   "kwargs": {},
+   "result": {
+    "$ref": 15
+   }
+  },
+  {
+   "id": 17,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:email",
+   "args": [
+    "文例{ぶんれい}2　お礼{れい}"
+   ],
+   "kwargs": {
+    "to": "kawaguchi@midori-bungu.example.jp",
+    "subject": "ノート試作品{しさくひん}ご送付{そうふ}の御礼{おんれい}",
+    "body": [
+     {
+      "$tuple": [
+       "A",
+       "みどり文具株式会社{ぶんぐかぶしきがいしゃ}　営業部{えいぎょうぶ}　川口様{かわぐちさま}",
+       "sky",
+       26
+      ]
+     },
+     {
+      "$tuple": [
+       "B",
+       "いつもお世話{せわ}になっております。さくら商会{しょうかい}の中村{なかむら}です。",
+       "mint",
+       26
+      ]
+     },
+     {
+      "$tuple": [
+       "C",
+       "ご依頼{いらい}いたしました試作品{しさくひん}二冊{にさつ}、本日{ほんじつ}確{たし}かに受{う}け取{と}りました。",
+       "sun",
+       27
+      ]
+     },
+     {
+      "$tuple": [
+       "D",
+       "お忙{いそが}しいところ早々{そうそう}にお送{おく}りいただき、ありがとうございました。",
+       "pink",
+       29
+      ]
+     },
+     {
+      "$tuple": [
+       "E",
+       "今後{こんご}、試作品{しさくひん}をもとに社内{しゃない}で検討{けんとう}してまいります。",
+       "sky",
+       31
+      ]
+     },
+     {
+      "$tuple": [
+       "F",
+       "以上{いじょう}、取{と}り急{いそ}ぎお礼{れい}まで。",
+       "mint",
+       32
+      ]
+     }
+    ],
+    "window_title": "新規{しんき}メール — さくら商会{しょうかい} 中村{なかむら}",
+    "signature": [
+     "さくら商会株式会社{しょうかいかぶしきがいしゃ}　購買部{こうばいぶ}　中村{なかむら}"
+    ],
+    "badges": {
+     "subject": "① 件名",
+     "body": "② 本文"
+    }
+   },
+   "result": {
+    "template": "email",
+    "title": "文例{ぶんれい}2　お礼{れい}",
+    "windowTitle": "新規{しんき}メール — さくら商会{しょうかい} 中村{なかむら}",
+    "to": "kawaguchi@midori-bungu.example.jp",
+    "subject": "ノート試作品{しさくひん}ご送付{そうふ}の御礼{おんれい}",
+    "body": [
+     {
+      "tag": "A",
+      "text": "みどり文具株式会社{ぶんぐかぶしきがいしゃ}　営業部{えいぎょうぶ}　川口様{かわぐちさま}",
+      "tone": "sky",
+      "atLine": 26
+     },
+     {
+      "tag": "B",
+      "text": "いつもお世話{せわ}になっております。さくら商会{しょうかい}の中村{なかむら}です。",
+      "tone": "mint",
+      "atLine": 26
+     },
+     {
+      "tag": "C",
+      "text": "ご依頼{いらい}いたしました試作品{しさくひん}二冊{にさつ}、本日{ほんじつ}確{たし}かに受{う}け取{と}りました。",
+      "tone": "sun",
+      "atLine": 27
+     },
+     {
+      "tag": "D",
+      "text": "お忙{いそが}しいところ早々{そうそう}にお送{おく}りいただき、ありがとうございました。",
+      "tone": "pink",
+      "atLine": 29
+     },
+     {
+      "tag": "E",
+      "text": "今後{こんご}、試作品{しさくひん}をもとに社内{しゃない}で検討{けんとう}してまいります。",
+      "tone": "sky",
+      "atLine": 31
+     },
+     {
+      "tag": "F",
+      "text": "以上{いじょう}、取{と}り急{いそ}ぎお礼{れい}まで。",
+      "tone": "mint",
+      "atLine": 32
+     }
+    ],
+    "signature": [
+     "さくら商会株式会社{しょうかいかぶしきがいしゃ}　購買部{こうばいぶ}　中村{なかむら}"
+    ],
+    "badges": {
+     "subject": "① 件名",
+     "body": "② 本文"
+    }
+   }
+  },
+  {
+   "id": 18,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 17
+    },
+    26,
+    32
+   ],
+   "kwargs": {},
+   "result": {
+    "$ref": 17
+   }
+  },
+  {
+   "id": 19,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:title_card",
+   "args": [
+    "文例{ぶんれい}3　お知{し}らせのメール"
+   ],
+   "kwargs": {
+    "subtitle": "新{あたら}しい商品{しょうひん}・講座{こうざ}の案内{あんない}"
+   },
+   "result": {
+    "template": "title",
+    "title": "文例{ぶんれい}3　お知{し}らせのメール",
+    "subtitle": "新{あたら}しい商品{しょうひん}・講座{こうざ}の案内{あんない}"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 19
+    },
+    33,
+    33
+   ],
+   "kwargs": {},
+   "result": {
+    "$ref": 19
+   }
+  },
+  {
+   "id": 21,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    34,
+    34
+   ],
+   "kwargs": {
+    "bg": "video/broll/16x9/broll_cafe_study.mp4",
+    "sprite": "explaining.png",
+    "danmaku": {
+     "$dict": [
+      [
+       34,
+       {
+        "$tuple": [
+         "開講{かいこう}",
+         "khai giảng"
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 34,
+    "until_cue": 34,
+    "background": "video/broll/16x9/broll_cafe_study.mp4",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ひかり出版{しゅっぱん}が、オンライン講座{こうざ}「はじめてのビジネスメール」を始{はじ}めました。",
+      "vi": "Hikari Shuppan mở khóa học online \"Email thương mại cho người mới\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "danmaku": [
+       {
+        "word": "開講{かいこう}",
+        "meaning": "khai giảng",
+        "lane": 0
+       }
+      ]
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:email",
+   "args": [
+    "文例{ぶんれい}3　お知{し}らせ"
+   ],
+   "kwargs": {
+    "to": "kyomu@nihongo-school.example.jp",
+    "subject": "オンライン講座{こうざ}「はじめてのビジネスメール」開講{かいこう}のお知{し}らせ",
+    "body": [
+     {
+      "$tuple": [
+       "A",
+       "日本語学校{にほんごがっこう}　ご担当者様{たんとうしゃさま}",
+       "sky",
+       35
+      ]
+     },
+     {
+      "$tuple": [
+       "B",
+       "平素{へいそ}よりご愛顧{あいこ}いただきありがとうございます。",
+       "mint",
+       36
+      ]
+     },
+     {
+      "$tuple": [
+       "C",
+       "このたび弊社{へいしゃ}では、オンライン講座{こうざ}を開講{かいこう}いたしました。",
+       "sun",
+       37
+      ]
+     },
+     {
+      "$tuple": [
+       "D",
+       "詳{くわ}しくは弊社{へいしゃ}ウェブサイトをぜひご覧{らん}ください。",
+       "sky",
+       37
+      ]
+     },
+     {
+      "$tuple": [
+       "E",
+       "ご質問{しつもん}は、弊社{へいしゃ}広報部{こうほうぶ}までお気軽{きがる}にお尋{たず}ねください。",
+       "pink",
+       37
+      ]
+     }
+    ],
+    "window_title": "新規{しんき}メール — ひかり出版{しゅっぱん} 広報部{こうほうぶ}",
+    "signature": [
+     "ひかり出版{しゅっぱん}　広報部{こうほうぶ}　TEL: 03-XXXX-XXXX"
+    ],
+    "badges": {
+     "subject": "① 件名",
+     "body": "② 本文",
+     "signature": "③ 連絡先"
+    }
+   },
+   "result": {
+    "template": "email",
+    "title": "文例{ぶんれい}3　お知{し}らせ",
+    "windowTitle": "新規{しんき}メール — ひかり出版{しゅっぱん} 広報部{こうほうぶ}",
+    "to": "kyomu@nihongo-school.example.jp",
+    "subject": "オンライン講座{こうざ}「はじめてのビジネスメール」開講{かいこう}のお知{し}らせ",
+    "body": [
+     {
+      "tag": "A",
+      "text": "日本語学校{にほんごがっこう}　ご担当者様{たんとうしゃさま}",
+      "tone": "sky",
+      "atLine": 35
+     },
+     {
+      "tag": "B",
+      "text": "平素{へいそ}よりご愛顧{あいこ}いただきありがとうございます。",
+      "tone": "mint",
+      "atLine": 36
+     },
+     {
+      "tag": "C",
+      "text": "このたび弊社{へいしゃ}では、オンライン講座{こうざ}を開講{かいこう}いたしました。",
+      "tone": "sun",
+      "atLine": 37
+     },
+     {
+      "tag": "D",
+      "text": "詳{くわ}しくは弊社{へいしゃ}ウェブサイトをぜひご覧{らん}ください。",
+      "tone": "sky",
+      "atLine": 37
+     },
+     {
+      "tag": "E",
+      "text": "ご質問{しつもん}は、弊社{へいしゃ}広報部{こうほうぶ}までお気軽{きがる}にお尋{たず}ねください。",
+      "tone": "pink",
+      "atLine": 37
+     }
+    ],
+    "signature": [
+     "ひかり出版{しゅっぱん}　広報部{こうほうぶ}　TEL: 03-XXXX-XXXX"
+    ],
+    "badges": {
+     "subject": "① 件名",
+     "body": "② 本文",
+     "signature": "③ 連絡先"
+    }
+   }
+  },
+  {
+   "id": 23,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 22
+    },
+    35,
+    37
+   ],
+   "kwargs": {},
+   "result": {
+    "$ref": 22
+   }
+  },
+  {
+   "id": 24,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "お知{し}らせのコツ",
+    [
+     {
+      "$tuple": [
+       "押{お}しが強{つよ}すぎない",
+       "đừng ép quá",
+       "🙅",
+       39
+      ]
+     },
+     {
+      "$tuple": [
+       "詳{くわ}しくはウェブサイトへ",
+       "chi tiết: dẫn sang web",
+       "🌐",
+       40
+      ]
+     },
+     {
+      "$tuple": [
+       "問{と}い合{あ}わせ先{さき}を必{かなら}ず書{か}く",
+       "luôn ghi nơi liên hệ",
+       "☎️",
+       41
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "お知{し}らせのコツ",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "押{お}しが強{つよ}すぎない",
+      "vi": "đừng ép quá",
+      "at": 39,
+      "icon": "🙅"
+     },
+     {
+      "jp": "詳{くわ}しくはウェブサイトへ",
+      "vi": "chi tiết: dẫn sang web",
+      "at": 40,
+      "icon": "🌐"
+     },
+     {
+      "jp": "問{と}い合{あ}わせ先{さき}を必{かなら}ず書{か}く",
+      "vi": "luôn ghi nơi liên hệ",
+      "at": 41,
+      "icon": "☎️"
+     }
+    ]
+   }
+  },
+  {
+   "id": 25,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    38,
+    41
+   ],
+   "kwargs": {
+    "bg": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 24
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 38,
+    "until_cue": 41,
+    "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "たくさん宣伝{せんでん}したほうが、売{う}れますよね？",
+      "vi": "Quảng cáo thật nhiều thì bán được hơn nhỉ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "押{お}しが強{つよ}すぎると、印象{いんしょう}が悪{わる}くなるよ。",
+      "vi": "Ép quá thì gây ấn tượng xấu đấy.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "詳{くわ}しくはウェブサイトへ。そして、問{と}い合{あ}わせ先{さき}を必{かなら}ず書{か}きます。",
+      "vi": "Chi tiết thì dẫn sang trang web, và nhất định ghi nơi liên hệ.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「ご質問{しつもん}は、弊社{へいしゃ}広報部{こうほうぶ}までお気軽{きがる}にお尋{たず}ねください」。",
+      "vi": "\"Mọi câu hỏi xin cứ thoải mái liên hệ phòng PR của chúng tôi\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "title": "お知{し}らせのコツ",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "押{お}しが強{つよ}すぎない",
+       "vi": "đừng ép quá",
+       "icon": "🙅",
+       "atLine": 1
+      },
+      {
+       "jp": "詳{くわ}しくはウェブサイトへ",
+       "vi": "chi tiết: dẫn sang web",
+       "icon": "🌐",
+       "atLine": 2
+      },
+      {
+       "jp": "問{と}い合{あ}わせ先{さき}を必{かなら}ず書{か}く",
+       "vi": "luôn ghi nơi liên hệ",
+       "icon": "☎️",
+       "atLine": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 26,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:compare",
+   "args": [
+    "普通{ふつう}の言{い}い方{かた}とメール",
+    "普通{ふつう}",
+    [
+     "都合{つごう}を教{おし}えて",
+     "もらいました",
+     "見{み}てね"
+    ],
+    "メール",
+    [
+     "ご都合{つごう}をお知{し}らせいただけますでしょうか",
+     "確{たし}かに受{う}け取{と}りました",
+     "ぜひご覧{らん}ください"
+    ]
+   ],
+   "kwargs": {
+    "left_tone": "pink",
+    "right_tone": "mint"
+   },
+   "result": {
+    "template": "compare",
+    "title": "普通{ふつう}の言{い}い方{かた}とメール",
+    "left": {
+     "title": "普通{ふつう}",
+     "items": [
+      "都合{つごう}を教{おし}えて",
+      "もらいました",
+      "見{み}てね"
+     ],
+     "tone": "pink"
+    },
+    "right": {
+     "title": "メール",
+     "items": [
+      "ご都合{つごう}をお知{し}らせいただけますでしょうか",
+      "確{たし}かに受{う}け取{と}りました",
+      "ぜひご覧{らん}ください"
+     ],
+     "tone": "mint"
+    }
+   }
+  },
+  {
+   "id": 27,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 26
+    },
+    42,
+    44
+   ],
+   "kwargs": {},
+   "result": {
+    "$ref": 26
+   }
+  },
+  {
+   "id": 28,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    45,
+    46
+   ],
+   "kwargs": {
+    "question": "返事がほしいメールに、必ず書くのは？",
+    "options": [
+     "自分の趣味",
+     "締め切り（曜日と時間）",
+     "長いあいさつ"
+    ],
+    "answer": 1,
+    "explain": "返事がほしいときは、締め切りを曜日と時間まで書きます。",
+    "think": 5
+   },
+   "result": {
+    "template": "practice",
+    "cue": 45,
+    "until_cue": 46,
+    "title": "Trắc nghiệm",
+    "question": "返事がほしいメールに、必ず書くのは？",
+    "options": [
+     "自分の趣味",
+     "締め切り（曜日と時間）",
+     "長いあいさつ"
+    ],
+    "answer": 1,
+    "think": 5,
+    "delay": 1,
+    "explain": "返事がほしいときは、締め切りを曜日と時間まで書きます。"
+   }
+  },
+  {
+   "id": 29,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:drills",
+   "args": [
+    "クイズ：メールのお礼{れい}",
+    [
+     {
+      "$tuple": [
+       "サンプル、もらいました",
+       "本日{ほんじつ}確{たし}かに受{う}け取{と}りました",
+       48
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "mode": "quiz"
+   },
+   "result": {
+    "title": "クイズ：メールのお礼{れい}",
+    "drills": [
+     {
+      "prompt": "サンプル、もらいました",
+      "answer": "本日{ほんじつ}確{たし}かに受{う}け取{と}りました",
+      "word": "サンプル、もらいました",
+      "tail": "本日{ほんじつ}確{たし}かに受{う}け取{と}りました",
+      "mode": "quiz",
+      "at": 48
+     }
+    ],
+    "mode": "quiz"
+   }
+  },
+  {
+   "id": 30,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    47,
+    48
+   ],
+   "kwargs": {
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 29
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 47,
+    "until_cue": 48,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "次{つぎ}の問題{もんだい}。サンプルが届{とど}いたときのお礼{れい}、いちばん丁寧{ていねい}なのは？",
+      "vi": "Câu tiếp: cảm ơn khi nhận hàng mẫu, câu nào lịch sự nhất?",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "答{こた}えは「本日{ほんじつ}確{たし}かに受{う}け取{と}りました」です。",
+      "vi": "Đáp án: \"Hôm nay đã nhận đủ\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "title": "クイズ：メールのお礼{れい}",
+     "drills": [
+      {
+       "prompt": "サンプル、もらいました",
+       "answer": "本日{ほんじつ}確{たし}かに受{う}け取{と}りました",
+       "word": "サンプル、もらいました",
+       "tail": "本日{ほんじつ}確{たし}かに受{う}け取{と}りました",
+       "mode": "quiz",
+       "atLine": 1
+      }
+     ],
+     "mode": "quiz"
+    }
+   }
+  },
+  {
+   "id": 31,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "今日{きょう}のまとめ",
+    [
+     {
+      "$tuple": [
+       "件名{けんめい}で内容{ないよう}が分{わ}かる",
+       "tiêu đề rõ nội dung",
+       "📨",
+       49
+      ]
+     },
+     {
+      "$tuple": [
+       "連絡{れんらく}は締{し}め切{き}り",
+       "liên lạc: có hạn chót",
+       "⏰",
+       50
+      ]
+     },
+     {
+      "$tuple": [
+       "お礼{れい}は素早{すばや}く",
+       "cảm ơn: thật nhanh",
+       "🙏",
+       50
+      ]
+     },
+     {
+      "$tuple": [
+       "お知{し}らせは問{と}い合{あ}わせ先{さき}",
+       "thông báo: nơi liên hệ",
+       "☎️",
+       50
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "今日{きょう}のまとめ",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "件名{けんめい}で内容{ないよう}が分{わ}かる",
+      "vi": "tiêu đề rõ nội dung",
+      "at": 49,
+      "icon": "📨"
+     },
+     {
+      "jp": "連絡{れんらく}は締{し}め切{き}り",
+      "vi": "liên lạc: có hạn chót",
+      "at": 50,
+      "icon": "⏰"
+     },
+     {
+      "jp": "お礼{れい}は素早{すばや}く",
+      "vi": "cảm ơn: thật nhanh",
+      "at": 50,
+      "icon": "🙏"
+     },
+     {
+      "jp": "お知{し}らせは問{と}い合{あ}わせ先{さき}",
+      "vi": "thông báo: nơi liên hệ",
+      "at": 50,
+      "icon": "☎️"
+     }
+    ]
+   }
+  },
+  {
+   "id": 32,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    49,
+    50
+   ],
+   "kwargs": {
+    "bg": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 31
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 49,
+    "until_cue": 50,
+    "background": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}のまとめです。件名{けんめい}で内容{ないよう}が分{わ}かるようにします。",
+      "vi": "Tổng kết: tiêu đề phải cho biết nội dung.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "連絡{れんらく}は締{し}め切{き}り、お礼{れい}は素早{すばや}く、お知{し}らせは問{と}い合{あ}わせ先{さき}。",
+      "vi": "Liên lạc có hạn chót, cảm ơn thật nhanh, thông báo có nơi liên hệ.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "今日{きょう}のまとめ",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "件名{けんめい}で内容{ないよう}が分{わ}かる",
+       "vi": "tiêu đề rõ nội dung",
+       "icon": "📨",
+       "atLine": 0
+      },
+      {
+       "jp": "連絡{れんらく}は締{し}め切{き}り",
+       "vi": "liên lạc: có hạn chót",
+       "icon": "⏰",
+       "atLine": 1
+      },
+      {
+       "jp": "お礼{れい}は素早{すばや}く",
+       "vi": "cảm ơn: thật nhanh",
+       "icon": "🙏",
+       "atLine": 1
+      },
+      {
+       "jp": "お知{し}らせは問{と}い合{あ}わせ先{さき}",
+       "vi": "thông báo: nơi liên hệ",
+       "icon": "☎️",
+       "atLine": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 33,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    51,
+    52
+   ],
+   "kwargs": {
+    "bg": "video/broll/16x9/broll_train_station_platform.mp4",
+    "sprite": "clap.png",
+    "danmaku": {
+     "$dict": [
+      [
+       52,
+       {
+        "$tuple": [
+         "お詫{わ}び",
+         "lời xin lỗi"
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 51,
+    "until_cue": 52,
+    "background": "video/broll/16x9/broll_train_station_platform.mp4",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "これで、明日{あした}から自信{じしん}を持{も}ってメールが書{か}けます！",
+      "vi": "Từ mai em tự tin viết email rồi!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "次{つぎ}は、もっと難{むずか}しいお詫{わ}びのメールだよ。",
+      "vi": "Lần sau là email xin lỗi, khó hơn nhé.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png",
+      "danmaku": [
+       {
+        "word": "お詫{わ}び",
+        "meaning": "lời xin lỗi",
+        "lane": 0
+       }
+      ]
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_clap.png"
+   }
+  },
+  {
+   "id": 34,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.save",
+   "args": [
+    {
+     "$ref": 1
+    },
+    [
+     {
+      "$ref": 4
+     },
+     {
+      "$ref": 6
+     },
+     {
+      "$ref": 7
+     },
+     {
+      "$ref": 9
+     },
+     {
+      "$ref": 12
+     },
+     {
+      "$ref": 13
+     },
+     {
+      "$ref": 15
+     },
+     {
+      "$ref": 17
+     },
+     {
+      "$ref": 19
+     },
+     {
+      "$ref": 21
+     },
+     {
+      "$ref": 22
+     },
+     {
+      "$ref": 25
+     },
+     {
+      "$ref": 26
+     },
+     {
+      "$ref": 28
+     },
+     {
+      "$ref": 30
+     },
+     {
+      "$ref": 32
+     },
+     {
+      "$ref": 33
+     }
+    ]
+   ],
+   "kwargs": {
+    "check": true,
+    "strict": true
+   },
+   "raises": "ValueError"
+  }
+ ],
+ "outputs": [],
+ "raised": "ValueError",
+ "complete": true,
+ "issues": []
+}

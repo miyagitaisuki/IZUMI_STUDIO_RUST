@@ -1,0 +1,16 @@
+GATE: 02-clippy
+CMD: /c/Users/miyag/.cargo/bin/cargo clippy --workspace --all-targets -- -D warnings
+START_UTC: 2026-12-11T08:28:04Z
+    Checking izumi-vislib v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-vislib)
+    Checking izumi-gate v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-gate)
+    Checking izumi-db v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-db)
+   Compiling opencut-render v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\crates\render)
+    Checking opencut-cli v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\apps\cli)
+    Checking izumi-mcp v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-mcp)
+    Checking izumi-pipeline v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-pipeline)
+    Checking izumi-cli v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.89s
+END_UTC: 2026-12-11T08:28:14Z
+EXIT: 0
+ELAPSED_MS: 10181
+STATUS: PASS

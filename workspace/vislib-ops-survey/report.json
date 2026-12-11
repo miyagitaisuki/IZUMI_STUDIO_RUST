@@ -1,0 +1,415 @@
+{
+  "lessons_root": "D:\\AI\\izumi-studio\\apps\\opencut\\lessons",
+  "total": 38,
+  "counts": {
+    "OK": 13,
+    "RAISED": 10,
+    "NO_SCRIPT": 15
+  },
+  "rows": [
+    {
+      "lesson": "biz-letter-ch1",
+      "status": "OK",
+      "plain_rc": 0,
+      "rec_rc": 0,
+      "ops": 25,
+      "raised": null,
+      "outputs": [
+        "biz-letter-ch1.visuals.json"
+      ],
+      "matches_old_file": {
+        "biz-letter-ch1.visuals.json": false
+      },
+      "problems": [],
+      "stderr_tail": "e Vietnamese (put Japanese terms in 「」): '日時、場所、議題をはっきり書くことが大事です。'\n[vislib warn] scenes[17] (practice): explain should be Vietnamese (put Japanese terms in 「」): '一つの文書の中で文体を統一します。'\n[vislib warn] scenes[18] (practice): explain should be Vietnamese (put Japanese terms in 「」): '正確さと礼儀が大切です。誤字も許されません。'\n"
+    },
+    {
+      "lesson": "biz-letter-ch1-bai2",
+      "status": "OK",
+      "plain_rc": 0,
+      "rec_rc": 0,
+      "ops": 22,
+      "raised": null,
+      "outputs": [
+        "biz-letter-ch1-bai2.visuals.json"
+      ],
+      "matches_old_file": {
+        "biz-letter-ch1-bai2.visuals.json": false
+      },
+      "problems": [],
+      "stderr_tail": "e (put Japanese terms in 「」): '会社や団体には「御中」を付けます。'\n[vislib warn] scenes[10] (practice): explain should be Vietnamese (put Japanese terms in 「」): '拝啓と敬具がセットで使われる一般的な組み合わせです。'\n[vislib warn] scenes[11] (practice): explain should be Vietnamese (put Japanese terms in 「」): '「貴社」は相手の会社を敬う言葉です。自分の会社には「弊社」を'\n"
+    },
+    {
+      "lesson": "biz-letter-ch1-bai3",
+      "status": "OK",
+      "plain_rc": 0,
+      "rec_rc": 0,
+      "ops": 21,
+      "raised": null,
+      "outputs": [
+        "biz-letter-ch1-bai3.visuals.json"
+      ],
+      "matches_old_file": {
+        "biz-letter-ch1-bai3.visuals.json": false
+      },
+      "problems": [],
+      "stderr_tail": "in should be Vietnamese (put Japanese terms in 「」): '和封筒は縦書きです。'\n[vislib warn] scenes[10] (practice): explain should be Vietnamese (put Japanese terms in 「」): '封筒を閉じた後、特に縦書きの手紙のときに書きます。'\n[vislib warn] scenes[11] (practice): explain should be Vietnamese (put Japanese terms in 「」): '郵便番号の枠の右端にそろえます。'\n"
+    },
+    {
+      "lesson": "biz-letter-ch1-bai4",
+      "status": "OK",
+      "plain_rc": 0,
+      "rec_rc": 0,
+      "ops": 25,
+      "raised": null,
+      "outputs": [
+        "biz-letter-ch1-bai4.visuals.json"
+      ],
+      "matches_old_file": {
+        "biz-letter-ch1-bai4.visuals.json": false
+      },
+      "problems": [],
+      "stderr_tail": " should be Vietnamese (put Japanese terms in 「」): '期限を日にちで書きます。'\n[vislib warn] scenes[14] (practice): explain should be Vietnamese (put Japanese terms in 「」): '「〜です」とはっきり言い切ります。'\n[vislib warn] scenes[15] (practice): explain should be Vietnamese (put Japanese terms in 「」): '自分の会社は「弊社」、相手の会社は「貴社」です。'\n"
+    },
+    {
+      "lesson": "biz-letter-ch1-bai5",
+      "status": "OK",
+      "plain_rc": 0,
+      "rec_rc": 0,
+      "ops": 25,
+      "raised": null,
+      "outputs": [
+        "biz-letter-ch1-bai5.visuals.json"
+      ],
+      "matches_old_file": {
+        "biz-letter-ch1-bai5.visuals.json": false
+      },
+      "problems": [],
+      "stderr_tail": " explain should be Vietnamese (put Japanese terms in 「」): '「昨日（さくじつ）」です。'\n[vislib warn] scenes[13] (practice): explain should be Vietnamese (put Japanese terms in 「」): '相手の意見は「ご高見」です。'\n[vislib warn] scenes[14] (practice): explain should be Vietnamese (put Japanese terms in 「」): '自分が見るときは「拝見します」です。'\n"
+    },
+    {
+      "lesson": "biz-letter-ch2-bai1",
+      "status": "OK",
+      "plain_rc": 0,
+      "rec_rc": 0,
+      "ops": 21,
+      "raised": null,
+      "outputs": [
+        "biz-letter-ch2-bai1.visuals.json"
+      ],
+      "matches_old_file": {
+        "biz-letter-ch2-bai1.visuals.json": false
+      },
+      "problems": [],
+      "stderr_tail": "めの文書です。'\n[vislib warn] scenes[9] (practice): explain should be Vietnamese (put Japanese terms in 「」): '社内文書なので必要ありません。'\n[vislib warn] scenes[10] (practice): explain should be Vietnamese (put Japanese terms in 「」): '数字のデータを効果的に使います。'\n[vislib warn] scenes[11] (vn): lines[0].vi is long (87 > 82 chars)\n"
+    },
+    {
+      "lesson": "biz-letter-ch2-bai2",
+      "status": "OK",
+      "plain_rc": 0,
+      "rec_rc": 0,
+      "ops": 21,
+      "raised": null,
+      "outputs": [
+        "biz-letter-ch2-bai2.visuals.json"
+      ],
+      "matches_old_file": {
+        "biz-letter-ch2-bai2.visuals.json": false
+      },
+      "problems": [],
+      "stderr_tail": " explain should be Vietnamese (put Japanese terms in 「」): '自分の意見は「所感」に書きます。'\n[vislib warn] scenes[9] (practice): explain should be Vietnamese (put Japanese terms in 「」): '「にて」は「で」と同じ意味です。'\n[vislib warn] scenes[10] (practice): explain should be Vietnamese (put Japanese terms in 「」): '記の中は普通の形で書きます。'\n"
+    },
+    {
+      "lesson": "biz-letter-ch2-bai3",
+      "status": "OK",
+      "plain_rc": 0,
+      "rec_rc": 0,
+      "ops": 21,
+      "raised": null,
+      "outputs": [
+        "biz-letter-ch2-bai3.visuals.json"
+      ],
+      "matches_old_file": {
+        "biz-letter-ch2-bai3.visuals.json": false
+      },
+      "problems": [],
+      "stderr_tail": " should be Vietnamese (put Japanese terms in 「」): '会議の後、できるだけ早く作成して配ります。'\n[vislib warn] scenes[9] (practice): explain should be Vietnamese (put Japanese terms in 「」): '客観的に書き、感想は書きません。'\n[vislib warn] scenes[10] (practice): explain should be Vietnamese (put Japanese terms in 「」): '書類やカタログは「部」で数えます。'\n"
+    },
+    {
+      "lesson": "biz-letter-ch2-bai4",
+      "status": "OK",
+      "plain_rc": 0,
+      "rec_rc": 0,
+      "ops": 41,
+      "raised": null,
+      "outputs": [
+        "biz-letter-ch2-bai4.visuals.json"
+      ],
+      "matches_old_file": {
+        "biz-letter-ch2-bai4.visuals.json": false
+      },
+      "problems": [],
+      "stderr_tail": "namese (put Japanese terms in 「」): '「いたす」は二番目の動詞だけに使うのが自然です。'\n[vislib warn] scenes[11] (vn): board.title should be Vietnamese (put Japanese terms in 「」): 'クイズ ② 社内提案書のあいさつ文'\n[vislib warn] scenes[12] (practice): explain should be Vietnamese (put Japanese terms in 「」): '現状分析・問題点・行動予定・効果予測・費用を具体化します。'\n"
+    },
+    {
+      "lesson": "biz-letter-ch2-bai5",
+      "status": "OK",
+      "plain_rc": 0,
+      "rec_rc": 0,
+      "ops": 44,
+      "raised": null,
+      "outputs": [
+        "biz-letter-ch2-bai5.visuals.json"
+      ],
+      "matches_old_file": {
+        "biz-letter-ch2-bai5.visuals.json": false
+      },
+      "problems": [],
+      "stderr_tail": "amese (put Japanese terms in 「」): '始末書では「ミス・失敗」に動詞「犯す」を使うのが一般的です。'\n[vislib warn] scenes[13] (title): title should be Vietnamese (put Japanese terms in 「」): '第2章 社内文書 コンプリート！'\n[vislib warn] scenes[13] (title): subtitle should be Vietnamese (put Japanese terms in 「」): '稟議書・報告書・議事録・企画提案書・始末書 → 次は第3章 '\n"
+    },
+    {
+      "lesson": "biz-letter-ch3-bai1",
+      "status": "RAISED",
+      "plain_rc": 1,
+      "rec_rc": 1,
+      "ops": 29,
+      "raised": "ValueError",
+      "outputs": [
+        "biz-letter-ch3-bai1.visuals.json"
+      ],
+      "matches_old_file": {
+        "biz-letter-ch3-bai1.visuals.json": false
+      },
+      "problems": [],
+      "stderr_tail": "^^^^^^^^^^^^\n    )\n    ^\n  File \"D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\vislib\\builder.py\", line 546, in short\n    raise ValueError(f\"short(): opening VN span ({a}..{b}) must end before grammar cue {grammar['cue']}\")\nValueError: short(): opening VN span (19..23) must end before grammar cue 20\n"
+    },
+    {
+      "lesson": "biz-letter-ch3-bai2",
+      "status": "RAISED",
+      "plain_rc": 1,
+      "rec_rc": 1,
+      "ops": 29,
+      "raised": "ValueError",
+      "outputs": [
+        "biz-letter-ch3-bai2.visuals.json"
+      ],
+      "matches_old_file": {
+        "biz-letter-ch3-bai2.visuals.json": false
+      },
+      "problems": [],
+      "stderr_tail": "^^^^^^^^^^^^\n    )\n    ^\n  File \"D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\vislib\\builder.py\", line 546, in short\n    raise ValueError(f\"short(): opening VN span ({a}..{b}) must end before grammar cue {grammar['cue']}\")\nValueError: short(): opening VN span (19..24) must end before grammar cue 19\n"
+    },
+    {
+      "lesson": "biz-letter-ch3-bai3",
+      "status": "RAISED",
+      "plain_rc": 1,
+      "rec_rc": 1,
+      "ops": 29,
+      "raised": "ValueError",
+      "outputs": [
+        "biz-letter-ch3-bai3.visuals.json"
+      ],
+      "matches_old_file": {
+        "biz-letter-ch3-bai3.visuals.json": false
+      },
+      "problems": [],
+      "stderr_tail": "^^^^^^^^^^^^\n    )\n    ^\n  File \"D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\vislib\\builder.py\", line 546, in short\n    raise ValueError(f\"short(): opening VN span ({a}..{b}) must end before grammar cue {grammar['cue']}\")\nValueError: short(): opening VN span (18..25) must end before grammar cue 18\n"
+    },
+    {
+      "lesson": "biz-letter-ch3-bai4",
+      "status": "RAISED",
+      "plain_rc": 1,
+      "rec_rc": 1,
+      "ops": 29,
+      "raised": "ValueError",
+      "outputs": [
+        "biz-letter-ch3-bai4.visuals.json"
+      ],
+      "matches_old_file": {
+        "biz-letter-ch3-bai4.visuals.json": false
+      },
+      "problems": [],
+      "stderr_tail": "^^^^^^^^^^^^\n    )\n    ^\n  File \"D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\vislib\\builder.py\", line 546, in short\n    raise ValueError(f\"short(): opening VN span ({a}..{b}) must end before grammar cue {grammar['cue']}\")\nValueError: short(): opening VN span (19..23) must end before grammar cue 19\n"
+    },
+    {
+      "lesson": "biz-letter-ch3-bai5",
+      "status": "RAISED",
+      "plain_rc": 1,
+      "rec_rc": 1,
+      "ops": 29,
+      "raised": "ValueError",
+      "outputs": [
+        "biz-letter-ch3-bai5.visuals.json"
+      ],
+      "matches_old_file": {
+        "biz-letter-ch3-bai5.visuals.json": false
+      },
+      "problems": [],
+      "stderr_tail": "^^^^^^^^^^^^\n    )\n    ^\n  File \"D:\\AI\\izumi-studio-rust\\apps\\opencut\\scripts\\vislib\\builder.py\", line 546, in short\n    raise ValueError(f\"short(): opening VN span ({a}..{b}) must end before grammar cue {grammar['cue']}\")\nValueError: short(): opening VN span (33..39) must end before grammar cue 33\n"
+    },
+    {
+      "lesson": "biz-mail-ch4-1",
+      "status": "NO_SCRIPT"
+    },
+    {
+      "lesson": "biz-mail-ch4-2",
+      "status": "RAISED",
+      "plain_rc": 1,
+      "rec_rc": 1,
+      "ops": 34,
+      "raised": "ValueError",
+      "outputs": [],
+      "matches_old_file": {},
+      "problems": [],
+      "stderr_tail": "izumi-studio-rust\\apps\\opencut\\scripts\\vislib\\builder.py\", line 494, in check\n    raise ValueError(f\"vislib guardrail failed with {len(errors)} error(s): {errors[0]}\")\nValueError: vislib guardrail failed with 1 error(s): scenes[6] (image): picture not found: imeji-images/img_1a215882833ce46594d.png\n"
+    },
+    {
+      "lesson": "channel-intro-vn",
+      "status": "NO_SCRIPT"
+    },
+    {
+      "lesson": "jobtest-minna05",
+      "status": "NO_SCRIPT"
+    },
+    {
+      "lesson": "minna-12",
+      "status": "RAISED",
+      "plain_rc": 1,
+      "rec_rc": 1,
+      "ops": 183,
+      "raised": "AttributeError",
+      "outputs": [
+        "minna-12.outro.json"
+      ],
+      "matches_old_file": {
+        "minna-12.outro.json": false
+      },
+      "problems": [],
+      "stderr_tail": "Traceback (most recent call last):\n  File \"C:\\Users\\miyag\\AppData\\Local\\Temp\\vislib-survey-1gib6f2x\\minna-12\\plain\\minna-12\\make_visuals.py\", line 594, in <module>\n    overlay=OVERLAY.BOKEH_WARM,\n            ^^^^^^^^^^^^^^^^^^\nAttributeError: type object 'OVERLAY' has no attribute 'BOKEH_WARM'\n"
+    },
+    {
+      "lesson": "minna-13",
+      "status": "NO_SCRIPT"
+    },
+    {
+      "lesson": "minna-14",
+      "status": "NO_SCRIPT"
+    },
+    {
+      "lesson": "minna-15",
+      "status": "NO_SCRIPT"
+    },
+    {
+      "lesson": "Minna-15-short-1",
+      "status": "NO_SCRIPT"
+    },
+    {
+      "lesson": "minna-16",
+      "status": "NO_SCRIPT"
+    },
+    {
+      "lesson": "minna-17",
+      "status": "NO_SCRIPT"
+    },
+    {
+      "lesson": "minna-18",
+      "status": "NO_SCRIPT"
+    },
+    {
+      "lesson": "minna-19",
+      "status": "RAISED",
+      "plain_rc": 1,
+      "rec_rc": 1,
+      "ops": 83,
+      "raised": "AttributeError",
+      "outputs": [
+        "minna-19.outro.json"
+      ],
+      "matches_old_file": {
+        "minna-19.outro.json": false
+      },
+      "problems": [],
+      "stderr_tail": "Traceback (most recent call last):\n  File \"C:\\Users\\miyag\\AppData\\Local\\Temp\\vislib-survey-1gib6f2x\\minna-19\\plain\\minna-19\\make_visuals.py\", line 460, in <module>\n    overlay=OVERLAY.BOKEH_WARM,\n            ^^^^^^^^^^^^^^^^^^\nAttributeError: type object 'OVERLAY' has no attribute 'BOKEH_WARM'\n"
+    },
+    {
+      "lesson": "minna-20",
+      "status": "RAISED",
+      "plain_rc": 1,
+      "rec_rc": 1,
+      "ops": 14,
+      "raised": "AttributeError",
+      "outputs": [],
+      "matches_old_file": {},
+      "problems": [],
+      "stderr_tail": "ost recent call last):\n  File \"C:\\Users\\miyag\\AppData\\Local\\Temp\\vislib-survey-1gib6f2x\\minna-20\\plain\\minna-20\\make_visuals.py\", line 95, in <module>\n    overlay=OVERLAY.SUNBEAM_DIAGONAL,\n            ^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: type object 'OVERLAY' has no attribute 'SUNBEAM_DIAGONAL'\n"
+    },
+    {
+      "lesson": "minna-test",
+      "status": "NO_SCRIPT"
+    },
+    {
+      "lesson": "ptc-demo",
+      "status": "NO_SCRIPT"
+    },
+    {
+      "lesson": "ptc-vi",
+      "status": "NO_SCRIPT"
+    },
+    {
+      "lesson": "try-n2-1-8",
+      "status": "OK",
+      "plain_rc": 0,
+      "rec_rc": 0,
+      "ops": 84,
+      "raised": null,
+      "outputs": [],
+      "matches_old_file": {},
+      "problems": [],
+      "stderr_tail": "[0].vi is long (84 > 82 chars)\n[vislib warn] scenes[44] (vn): lines[1].vi is long (88 > 82 chars)\n[vislib warn] scenes[44] (vn): lines[2].vi is long (92 > 82 chars)\n[vislib warn] scenes[44] (vn): lines[3].vi is long (93 > 82 chars)\n[vislib warn] scenes[45] (vn): lines[10].vi is long (85 > 82 chars)\n"
+    },
+    {
+      "lesson": "try-n2-43-47",
+      "status": "OK",
+      "plain_rc": 0,
+      "rec_rc": 0,
+      "ops": 124,
+      "raised": null,
+      "outputs": [],
+      "matches_old_file": {},
+      "problems": [],
+      "stderr_tail": "[vislib warn] scenes[23] (dialogue): dialogue has 8 lines (>5 may crowd)\n"
+    },
+    {
+      "lesson": "try-n2-48-52",
+      "status": "RAISED",
+      "plain_rc": 1,
+      "rec_rc": 1,
+      "ops": 12,
+      "raised": "AttributeError",
+      "outputs": [],
+      "matches_old_file": {},
+      "problems": [],
+      "stderr_tail": "nt call last):\n  File \"C:\\Users\\miyag\\AppData\\Local\\Temp\\vislib-survey-1gib6f2x\\try-n2-48-52\\plain\\try-n2-48-52\\make_visuals.py\", line 87, in <module>\n    overlay=OVERLAY.SUNBEAM_DIAGONAL,\n            ^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: type object 'OVERLAY' has no attribute 'SUNBEAM_DIAGONAL'\n"
+    },
+    {
+      "lesson": "try-n2-53-59",
+      "status": "NO_SCRIPT"
+    },
+    {
+      "lesson": "try-n2-61-65",
+      "status": "NO_SCRIPT"
+    },
+    {
+      "lesson": "try-n2-96-99",
+      "status": "OK",
+      "plain_rc": 0,
+      "rec_rc": 0,
+      "ops": 64,
+      "raised": null,
+      "outputs": [],
+      "matches_old_file": {},
+      "problems": [],
+      "stderr_tail": "s 10 lines (>5 may crowd)\n[vislib warn] scenes[25] (vn): board.rows[2].vi should be Vietnamese (put Japanese terms in 「」): 'Bắt buộc V-た / rối bời đan xen'\n[vislib warn] scenes[25] (vn): board.rows[0].vi is long (36 > 30 chars)\n[vislib warn] scenes[25] (vn): board.rows[1].vi is long (34 > 30 chars)\n"
+    }
+  ]
+}

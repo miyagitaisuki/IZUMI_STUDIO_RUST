@@ -1,0 +1,50 @@
+{
+  "job_id": "450ee49d-2f61-4e25-93bb-c55be1dd2c85",
+  "total_duration_ms": 31844,
+  "ranked_stages": [
+    {
+      "stage": "blender shot_01_typhoon_hook",
+      "phase": "video",
+      "duration_ms": 15351,
+      "share_pct": 48.2,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "blender shot_02_news_desk",
+      "phase": "video",
+      "duration_ms": 14399,
+      "share_pct": 45.2,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "imeji assets",
+      "phase": "image",
+      "duration_ms": 2048,
+      "share_pct": 6.4,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "vislib_toml",
+      "phase": "script",
+      "duration_ms": 46,
+      "share_pct": 0.1,
+      "status": "failed",
+      "is_bottleneck": false
+    }
+  ],
+  "queue_wait_ms": 0,
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "cache_saved_ms": 0,
+  "ffmpeg_total_ms": 0,
+  "ffmpeg_output_bytes": 0,
+  "gpu_peak_mb": 1274,
+  "ram_peak_mb": 10856,
+  "waste_ratio_pct": 0.0,
+  "recommendations": [
+    "Uu tien toi uu buoc 'blender shot_01_typhoon_hook' (chiem 48.2% tong thoi gian, 15.4s)."
+  ]
+}

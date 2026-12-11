@@ -1,0 +1,8 @@
+GATE: 02-clippy
+CMD: cargo clippy --workspace --all-targets -- -D warnings
+START_UTC: 2026-12-10T18:43:13Z
+env: ‘-u’: No such file or directory
+END_UTC: 2026-12-10T18:43:13Z
+EXIT: 127
+ELAPSED_MS: 108
+STATUS: FAIL

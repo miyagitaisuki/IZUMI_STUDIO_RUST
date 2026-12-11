@@ -1,0 +1,29 @@
+GATE: 04-doc
+CMD: env RUSTDOCFLAGS=-D warnings /c/Users/miyag/.cargo/bin/cargo doc --workspace --no-deps
+START_UTC: 2026-12-10T18:49:37Z
+    Checking izumi-gate v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-gate)
+    Checking opencut-render v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\crates\render)
+ Documenting opencut-render v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\crates\render)
+ Documenting izumi-gate v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-gate)
+ Documenting opencut-cli v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\apps\cli)
+    Checking izumi-mcp v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-mcp)
+    Checking izumi-pipeline v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-pipeline)
+ Documenting izumi-mcp v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-mcp)
+ Documenting izumi-pipeline v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-pipeline)
+ Documenting izumi-cli v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-cli)
+error: unresolved link to `0,255`
+   --> apps\opencut\crates\render\src\bin\sprite_prescale.rs:136:88
+    |
+136 | /// Unpremultiply RGBA8: rgb = rgb * 255 / alpha (alpha>0), else (0,0,0,0). Clamp RGB [0,255].
+    |                                                                                        ^^^^^ no item named `0,255` in scope
+    |
+    = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+    = note: `-D rustdoc::broken-intra-doc-links` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(rustdoc::broken_intra_doc_links)]`
+
+error: could not document `opencut-render`
+warning: build failed, waiting for other jobs to finish...
+END_UTC: 2026-12-10T18:49:50Z
+EXIT: 101
+ELAPSED_MS: 12975
+STATUS: FAIL

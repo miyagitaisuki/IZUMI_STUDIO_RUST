@@ -1,0 +1,9 @@
+GATE: 05-deny
+CMD: /c/Users/miyag/.cargo/bin/cargo deny check
+START_UTC: 2026-12-10T18:49:50Z
+2026-12-10 18:49:50 [ERROR] failed to reset https://github.com/RustSec/advisory-db: failed to spawn git
+2026-12-10 18:49:50 [ERROR] failed to fetch advisory database https://github.com/RustSec/advisory-db with cli: failed to fetch latest changes: failed to spawn git: Access is denied. (os error 5)
+END_UTC: 2026-12-10T18:49:51Z
+EXIT: 1
+ELAPSED_MS: 1396
+STATUS: FAIL

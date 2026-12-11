@@ -1,0 +1,1281 @@
+GATE: 03-test
+CMD: /c/Users/miyag/.cargo/bin/cargo test --workspace
+START_UTC: 2026-12-11T08:49:21Z
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.63s
+     Running unittests src\main.rs (target\debug\deps\izumi-de94c59977c4b72e.exe)
+
+running 33 tests
+test doctor::tests::overall_is_fail_when_required_fails ... ok
+test doctor::gpu::tests::parses_valid_nvidia_smi_output ... ok
+test doctor::tests::overall_is_warn_when_optional_warns ... ok
+test doctor::tests::overall_is_ok_when_all_ok ... ok
+test doctor::tools::tests::optional_tool_failure_maps_to_warn ... ok
+test doctor::tools::tests::parses_node_major_version ... ok
+test doctor::gpu::tests::rejects_empty_or_malformed_output ... ok
+test gate_cmd::tests::location_formats_all_shapes_without_allocating_for_borrowed_cases ... ok
+test gate_cmd::tests::location_handles_empty_file_name ... ok
+test parity_cmd::tests::empty_optional_fields_skip_without_panicking ... ok
+test parity_cmd::tests::exceeding_tolerance_and_hash_diff_fail ... ok
+test parity_cmd::tests::format_human_renders_summary_and_status ... ok
+test parity_cmd::tests::within_tolerance_duration_lufs_peak_passes ... ok
+test parity_cmd::tests::nan_loudness_and_missing_frame_fail_safely ... ok
+test parity_cmd::tests::identical_metrics_pass_all_checks ... ok
+test parity_cmd::tests::large_frame_sample_list_scales_cleanly ... ok
+test step3_cmd::tests::qc_report_json_flag_defaults_false_and_parses_true ... ok
+test parity_cmd::tests::load_metrics_returns_err_on_missing_or_invalid_file ... ok
+test step4_cmd::tests::infer_opencut_repo_dir_extracts_parent_of_lessons ... ok
+test doctor::services::tests::probes_textts_health_capabilities_and_aivis_flag ... ok
+test doctor::services::tests::probes_imeji_v2_health_version_and_capabilities ... ok
+test step4_cmd::tests::parse_build_stage_accepts_all_full_preview ... ok
+test step4_cmd::tests::strip_win_verbatim_removes_extended_prefix ... ok
+test step4_cmd::tests::find_repo_root_walks_up_from_lesson_dir ... ok
+test step4_cmd::tests::offline_quality_gate_blocks_fail_and_scopes_override_to_run_id ... ok
+test quality_cmd::tests::load_preview_frames_falls_back_to_preview_dir_images_without_manifest ... ok
+test doctor::tools::tests::subprocess_timeout_triggers_cleanly ... ok
+test quality_cmd::tests::promote_anchor_rejects_zero_max_kb_and_handles_same_target_safely ... ok
+test quality_cmd::tests::promote_anchor_blocks_overridden_run_without_force_human_approved ... ok
+test quality_cmd::tests::promote_anchor_enforces_size_limit_count_limit_and_writes_sha256 ... ok
+test quality_cmd::tests::handover_exports_scores_and_overrides_idempotently ... ok
+test doctor::tools::tests::check_all_includes_required_release_tools ... ok
+test doctor::services::tests::detects_open_and_closed_tcp_ports ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+     Running tests\arch_guard.rs (target\debug\deps\arch_guard-0927827f481947f7.exe)
+
+running 2 tests
+test detects_layer_violation_and_cycle ... ok
+test workspace_architecture_layers_are_valid ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\doctor_cli.rs (target\debug\deps\doctor_cli-72ec83ae5708cff5.exe)
+
+running 2 tests
+test doctor_json_outputs_valid_report ... ok
+test doctor_fails_with_exit_code_1_when_root_missing ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+
+     Running unittests src\lib.rs (target\debug\deps\izumi_db-ad26a94144dcde6b.exe)
+
+running 12 tests
+test quality::tests::migrates_legacy_quality_scores_table_without_override_reason ... ok
+test quality::tests::rejects_invalid_quality_score_inputs_fail_closed ... ok
+test quality::tests::latest_target_lookup_and_run_scoped_override ... ok
+test scene_clip_tests::put_touch_delete_and_totals_only_count_scene_rows ... ok
+test tests::job_lifecycle_and_scene_cache_work ... ok
+test scene_cache_timing_tests::put_scene_cache_timed_persists_render_duration_ms ... ok
+test tests::job_steps_records_start_finish_and_rerun ... ok
+test tests::write_tx_rolls_back_on_error ... ok
+test quality::tests::records_scores_and_computes_version_isolated_median_baseline ... ok
+test factory::tests::record_factory_render_inserts_lesson_events_and_render_cache ... ok
+test factory::tests::record_factory_render_updates_existing_lesson_and_preserves_blank_title ... ok
+test scene_clip_tests::migrating_old_table_keeps_imeji_and_blender_rows ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running unittests src\lib.rs (target\debug\deps\izumi_gate-36528c490e1530bc.exe)
+
+running 41 tests
+test jp_text::tests::lesson_number_rule ... ok
+test asset_extract::tests::normalizes_asset_ids_consistently ... ok
+test hash::tests::bom_and_crlf_produce_identical_sha256 ... ok
+test storyboard::constants_drift_tests::level_presets_match_python ... ok
+test presets::tests::default_presets_contains_all_16_entries ... ok
+test storyboard::constants_drift_tests::list_constants_match_python ... ok
+test storyboard::tests::accent_missing_lottie_dir_blocks_fail_closed ... ok
+test storyboard::tests::deprecated_and_bokeh_overlays_are_rejected ... ok
+test storyboard::tests::accent_checked_against_lottie_list ... ok
+test storyboard::tests::hardcoded_time_and_missing_anchor_are_rejected ... ok
+test storyboard::tests::factory_lane_rules_apply_only_to_factory ... ok
+test storyboard::tests::invalid_inherited_aspect_and_empty_profile_are_rejected ... ok
+test storyboard::tests::no_accent_needs_no_lottie_dir ... ok
+test storyboard::tests::plan_style_fallback_is_not_detected_as_storyboard ... ok
+test storyboard::tests::single_scene_and_duplicate_ids_are_rejected ... ok
+test storyboard::constants_drift_tests::scalar_constants_match_python ... ok
+test storyboard::tests::unknown_component_and_bad_source_are_rejected ... ok
+test storyboard::tests::valid_minimal_passes ... ok
+test storyboard::tests::warns_when_quiz_is_first_or_indoor_has_outdoor_particles ... ok
+test asset_extract::tests::legacy_lesson_with_director_plan_is_exempt ... ok
+test tsc::tests::normalize_removes_parent_segments ... ok
+test tsc::tests::truncate_counts_chars_not_bytes ... ok
+test tsc::tests::intro_dir_is_found_from_nested_lesson ... ok
+test storyboard::tests::load_accent_names_none_when_no_lottie_dir_above_lesson ... ok
+test jp_text::tests::furigana_helpers ... ok
+test tsx_approval::tests::corrupt_approval_file_is_blocked ... ok
+test tsx_approval::tests::adding_or_renaming_a_tsx_breaks_approval ... ok
+test tsx_approval::tests::no_tsx_needs_no_approval ... ok
+test tsx_approval::tests::crlf_and_lf_have_the_same_digest ... ok
+test storyboard::tests::n2_does_not_require_furigana ... ok
+test storyboard::tests::storyboard_fields_override_project_defaults ... ok
+test storyboard::tests::inherits_level_aspect_and_profile_from_project_defaults ... ok
+test storyboard::tests::bare_lesson_number_is_rejected ... ok
+test asset_extract::tests::extracts_enforce_lesson_and_catches_layer2_missing_and_min_res ... ok
+test storyboard::tests::text_length_and_furigana_by_level ... ok
+test jp_text::tests::vietnamese_vs_japanese ... ok
+test tsx_ast::custom_scene_shell_guard_tests::custom_kit_import_is_still_allowed ... ok
+test tsx_ast::custom_scene_shell_guard_tests::default_named_namespace_and_side_effect_imports_of_custom_scene_shell_are_blocked ... ok
+test tsx_approval::tests::approved_tsx_passes_until_edited ... ok
+test tsx_approval::tests::tsx_without_approval_file_is_blocked ... ok
+test asset_extract::tests::maps_imeji_manifest_images_onto_contract_file_names ... ok
+
+test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\approve_tsx.rs (target\debug\deps\approve_tsx-42a4746634b27e61.exe)
+
+running 4 tests
+test lesson_without_tsx_has_nothing_to_approve ... ok
+test blocked_tsx_cannot_be_approved ... ok
+test write_creates_approval_that_gate_accepts ... ok
+test prepare_lists_tsx_sorted_with_digest_and_writes_nothing ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s
+
+     Running tests\furigana_parse_ruby.rs (target\debug\deps\furigana_parse_ruby-91905987350ed798.exe)
+
+running 3 tests
+test raw_furigana_string_without_helper_is_blocked ... ok
+test parse_ruby_helper_renders_raw_furigana_data_without_warning ... ok
+test raw_furigana_in_jsx_without_helper_is_blocked ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\gate_tests.rs (target\debug\deps\gate_tests-e05117f0ed8dfb57.exe)
+
+running 20 tests
+test coder_gate_handles_empty_lesson_without_nan ... ok
+test director_gate_parses_director_plan_yaml_with_bom_and_flow_sequences ... ok
+test director_gate_checks_creative_lane_and_cue_coverage ... ok
+test director_gate_accepts_storyboard_json_fallback ... ok
+test short_cue_order_validates_strict_bounds ... ok
+test director_gate_reports_invalid_director_plan_yaml_without_panicking ... ok
+test clean_storyboard_with_clean_plan_passes ... ok
+test director_gate_checks_project_yaml_speed_against_series ... ok
+test director_gate_infers_aspect_from_project_yaml_resolution ... ok
+test tsx_ast_reports_syntax_errors_without_panicking ... ok
+test coder_gate_validates_overlays_and_hash_parity ... ok
+test director_gate_inherits_invalid_aspect_from_project_yaml ... ok
+test storyboard_with_zero_scenes_is_reported_not_silently_passed ... ok
+test storyboard_and_plan_violations_are_combined ... ok
+test tsx_ast_allows_ruby_text_and_sketch_kit_without_false_positives ... ok
+test tsx_ast_catches_syntax_unsafe_apis_and_leaked_furigana ... ok
+test director_plan_file_does_not_disable_storyboard_rules ... ok
+test director_gate_accepts_real_project_yaml_samples ... ok
+test director_gate_storyboard_level_overrides_project_yaml ... ok
+test director_gate_inherits_level_n2_from_project_yaml_for_storyboard ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\parity_coder.rs (target\debug\deps\parity_coder-9168da08144ea78d.exe)
+
+running 3 tests
+test coder_parity_includes_pass_fail_and_strict_warning_cases ... ok
+test coder_golden_covers_at_least_20_cases_and_matches_dirs ... ok
+test coder_parity_cases_match_golden ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\parity_dir_warnings.rs (target\debug\deps\parity_dir_warnings-28443ad4b4b8ea08.exe)
+
+running 1 test
+test dir_warning_codes_match_python_golden_for_every_dir_case ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\parity_python.rs (target\debug\deps\parity_python-a3773845219c59a1.exe)
+
+running 4 tests
+test agreeing_cases_include_a_pass_and_a_fail ... ok
+test every_python_failure_has_an_error_message_in_golden ... ok
+test golden_covers_exactly_the_case_directories ... ok
+test known_divergences_are_listed_and_ratcheted ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests\properties.rs (target\debug\deps\properties-7a01dde6cb849494.exe)
+
+running 7 tests
+test short_order_matches_independent_oracle ... ok
+test short_order_handles_extreme_values ... ok
+test strip_bom_removes_at_most_one_leading_bom ... ok
+test hash_ignores_bom_and_crlf ... ok
+test normalize_lf_never_leaves_crlf ... ok
+test tsx_checker_never_panics_on_arbitrary_source ... ok
+test director_gate_never_panics_on_arbitrary_plan_files ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+     Running tests\quality_engine.rs (target\debug\deps\quality_engine-de4598ba888822d8.exe)
+
+running 8 tests
+test asset_contract_catches_dropped_assets_across_all_four_layers ... ok
+test personal_memory_pet_allows_zero_blender_and_zero_ai_images ... ok
+test japanese_lesson_catches_lazy_ai_across_all_four_asset_layers ... ok
+test ratio_clamping_and_zero_scene_budget_guard ... ok
+test scorecard_enforces_pillar_fail_floor_and_advisory_mode ... ok
+test loads_all_four_builtin_rubric_profiles ... ok
+test disk_override_and_fail_closed_validation ... ok
+test coder_gate_accepts_visuals_toml_and_rejects_invalid_overlay ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\repo_arch.rs (target\debug\deps\repo_arch-0b89f1d57af80a32.exe)
+
+running 10 tests
+test scanner_ignores_strings_comments_and_relative_imports ... ok
+test scanner_handles_import_prefixed_modules_and_lazy_imports ... ok
+test scanner_tells_guarded_imports_from_top_level_ones ... ok
+test rules_catch_what_they_forbid ... ok
+test drive_pack_check_reports_a_stale_copy ... ok
+test drive_pack_matches_its_sources ... ok
+test apps_have_no_stray_http_client ... ok
+test hub_tools_and_blender_cli_use_only_the_standard_library ... ok
+test opencut_scripts_import_third_party_modules_lazily ... ok
+test dependencies_point_the_right_way ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests\schema_bridge.rs (target\debug\deps\schema_bridge-b526b0bc987b6289.exe)
+
+running 6 tests
+test schema_text_matches_expected_shape ... ok
+test rust_rejects_wrong_types_the_schema_rejects ... ok
+test base_storyboard_is_accepted_by_schema_and_rust ... ok
+test rust_is_never_looser_than_schema_on_parity_cases ... ok
+test rust_never_accepts_top_level_mutations_the_schema_rejects ... ok
+test rust_never_accepts_scene_field_mutations_the_schema_rejects ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+     Running tests\snapshots.rs (target\debug\deps\snapshots-3714a73f9946d721.exe)
+
+running 8 tests
+test director_project_yaml_speed_mismatch_is_warning ... ok
+test director_empty_lesson_dir ... ok
+test tsx_violations_for_syntax_error ... ok
+test coder_empty_lesson_dir ... ok
+test tsx_violations_for_unsafe_and_leaked_furigana_source ... ok
+test coder_unknown_overlay_and_unsafe_tsx ... ok
+test director_invalid_lane_on_plan_and_scene ... ok
+test director_cue_coverage_and_short_order ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running unittests src\lib.rs (target\debug\deps\izumi_hub-e26e5442edea5e84.exe)
+
+running 6 tests
+test gpu::tests::rejects_invalid_vram_csv ... ok
+test registry::tests::extract_version_key_orders_semver_dirs ... ok
+test registry::tests::glob_match_supports_wildcards ... ok
+test gpu::tests::parses_nvidia_smi_vram_csv ... ok
+test contracts::tests::izumi_bin_words_are_checked_against_the_rust_cli ... ok
+test state::tests::the_system_probe_tells_a_running_process_from_an_exited_one ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\capacity_pipeline.rs (target\debug\deps\capacity_pipeline-6a1ddca177e8ce5f.exe)
+
+running 4 tests
+test test_falls_back_and_remembers ... ok
+test test_prefers_summary_api ... ok
+test test_capacity_report ... ok
+test test_single_flight_and_adaptive_ttl ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
+     Running tests\commands.rs (target\debug\deps\commands-302f70ae329c4374.exe)
+
+running 3 tests
+test from_openapi_names_params_body ... ok
+test catalog_denies_publish_validates_args_and_persists_cache ... ok
+test cli_run_maps_arguments_and_paths ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests\contracts.rs (target\debug\deps\contracts-78d74bd75d4009fb.exe)
+
+running 9 tests
+test missing_mcp_file_is_fail ... ok
+test project_mcp_json_builds_full_and_profile ... ok
+test no_contract_drift_on_real_monorepo ... ok
+test registry_drift_is_fail ... ok
+test quick_mode_skips_code_scan ... ok
+test matching_code_is_ok ... ok
+test allows_izumi_hub_url_and_ignores_docstrings ... ok
+test still_flags_real_hardcoded_port_in_code ... ok
+test hardcoded_address_and_unknown_env ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\doctor_repos.rs (target\debug\deps\doctor_repos-dadd0ceed7125589.exe)
+
+running 3 tests
+warning: in the working copy of 'server.py', LF will be replaced by CRLF the next time Git touches it
+test doctor_flags_missing_entry_file ... ok
+test doctor_reports_and_hides_secrets ... ok
+test repos_status_reports_branch_dirty_and_last_commit ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+
+     Running tests\hub_api.rs (target\debug\deps\hub_api-beba381ac816db03.exe)
+
+running 8 tests
+test insufficient_vram_returns_503_and_restores_idle ... ok
+test health_and_force_release_work ... ok
+test acquiring_conflict_returns_409_while_probe_runs ... ok
+test force_release_during_acquiring_preempts_stale_commit ... ok
+test acquire_conflict_heartbeat_and_release_flow ... ok
+test lease_expires_via_clock_and_validates_inputs ... ok
+test lease_of_a_running_process_or_without_a_pid_stays ... ok
+test lease_of_an_exited_process_is_freed ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\lessons.rs (target\debug\deps\lessons-02ca37cd81334a08.exe)
+
+running 10 tests
+test test_imeji_group ... ok
+test test_group_member_disabled_is_skipped ... ok
+test test_dry_run_moves_nothing ... ok
+test test_plan ... ok
+test test_archive_inside_lessons_is_refused ... ok
+test test_relocate_handles_empty_root_and_unicode_safely ... ok
+test test_relocate_sqlite ... ok
+test test_relocate_sqlite_skips_without_rowid_table ... ok
+test test_relocate ... ok
+test test_archive_and_restore ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests\logpump.rs (target\debug\deps\logpump-bb46bda0cc878227.exe)
+
+running 4 tests
+test logpump_missing_program_returns_127_and_logs_error ... ok
+test writer_rotates_and_keeps_n ... ok
+test tail_reads_from_end_and_previous_file ... ok
+test logpump_end_to_end_and_exit_code ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests\machine.rs (target\debug\deps\machine-31e84c6a0f195a0f.exe)
+
+running 20 tests
+test test_lessons_sqlite_connect_uses_timeout ... ok
+test test_run_install_cmd_blocks_shell_injection ... ok
+test test_run_install_cmd_handles_quoted_windows_path ... ok
+test test_auto_detects_mono_paths ... ok
+test test_bad_layout ... ok
+test test_default_data_includes_realesrgan ... ok
+test test_cli_env_and_link_status ... ok
+test test_git_repos_skip_subfolders ... ok
+test test_mono_uses_root_bun_install ... ok
+test test_layout_specific_links ... ok
+test test_real_dir_is_left_alone ... ok
+test test_secret_status_never_returns_values ... ok
+test test_data_report_sizes ... ok
+test test_workspace_layout_override ... ok
+test test_default_links_unified_skills_junction_and_real_dir_guard ... ok
+test test_wrong_link_is_repointed_without_touching_data ... ok
+test test_status_before_and_after ... ok
+test test_seed_move_source_wins_and_keeps_backup ... ok
+test test_seed_copies_without_overwrite ... ok
+test test_doctor_has_links_and_secrets_groups ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+
+     Running tests\mcp_gateway.rs (target\debug\deps\mcp_gateway-60608584b8e9446c.exe)
+
+running 8 tests
+test test_default_profiles_exist ... ok
+test test_unknown_profile ... ok
+test test_stdio_protocol ... ok
+test test_denied_and_unknown ... ok
+test test_aggregates_namespaces_and_filters ... ok
+test test_hub_tool ... ok
+test test_profiles_filter_tools ... ok
+test test_call_autostarts_daemon ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.70s
+
+     Running tests\parity_spec.rs (target\debug\deps\parity_spec-8d67e0bfa89b242c.exe)
+
+running 4 tests
+test bo_cases_are_only_the_qwen_ones_dropped_by_q5 ... ok
+test all_non_dropped_hub_cases_are_ported ... ok
+test every_case_has_a_known_target_and_state ... ok
+test spec_covers_all_106_python_hub_tests ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\registry.rs (target\debug\deps\registry-14de9e56e27d286a.exe)
+
+running 12 tests
+test public_name_matches_python_gateway ... ok
+test dependents_tracks_direct_and_transitive_edges ... ok
+test publish_denied_by_default ... ok
+test repo_detection_is_case_insensitive ... ok
+test service_override_is_deep_merged ... ok
+test start_order_puts_dependencies_first ... ok
+test with_group_and_mcp_profiles_work ... ok
+test repo_override_relative_to_workspace ... ok
+test repo_venv_python_is_preferred ... ok
+test placeholders_and_service_urls_in_env ... ok
+test mono_layout_auto_detects_studio_and_strips_js_installs ... ok
+test invalid_configs_are_rejected ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\server.rs (target\debug\deps\server-a29581a7310fc576.exe)
+
+running 9 tests
+test test_refuses_public_bind_without_token ... ok
+test test_mcp_config_shape ... ok
+test test_csrf_and_host_guards ... ok
+test test_dashboard_and_health ... ok
+test test_management_endpoints ... ok
+test test_proxy_rejects_crlf_injection ... ok
+test test_errors ... ok
+test test_token_required ... ok
+test test_lifecycle_overview_and_proxy ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.51s
+
+     Running tests\supervisor.rs (target\debug\deps\supervisor-779aeba1aab4322f.exe)
+
+running 8 tests
+test watchdog_respects_stopped_and_enforces_backoff_limit ... ok
+test external_service_is_never_spawned ... ok
+test missing_repo_returns_missing ... ok
+test running_service_log_rotates ... ok
+test stop_service_started_by_another_live_process ... ok
+test crash_reports_log_tail_and_soft_dependency ... ok
+test stop_only_leaves_dependents_running ... ok
+test up_status_down ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.15s
+
+     Running unittests src\lib.rs (target\debug\deps\izumi_mcp-5a911687583a6045.exe)
+
+running 6 tests
+test tests::serve_lines_empty_input_produces_no_output ... ok
+test tests::calls_db_list_jobs_and_handles_errors ... ok
+test tests::handles_initialize_notification_and_tools_list ... ok
+test tests::serve_lines_survives_invalid_input_and_keeps_serving ... ok
+test tests::serve_lines_single_request_gets_one_reply_and_notification_none ... ok
+test tests::serve_lines_large_input_keeps_order ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src\lib.rs (target\debug\deps\izumi_media-3408303f46789934.exe)
+
+running 43 tests
+test mix::tests::music_filter_matches_python_default ... ok
+test mix::tests::duck_filter_matches_python_default ... ok
+test ffmpeg_telemetry_tests::infer_ffmpeg_output_path_skips_flags_and_stdout ... ok
+test mix::tests::delay_suffix_rounds_to_milliseconds ... ok
+test ffmpeg_telemetry_tests::format_ffmpeg_command_truncates_safely ... ok
+test mix::tests::float_formatting_follows_python_repr ... ok
+test qc::tests::fails_on_loudness_drift_and_clipping_with_reasons ... ok
+test brand::tests::nvenc_replaces_only_the_video_encoder ... ok
+test qc::tests::rejects_missing_or_non_numeric_measurements ... ok
+test qc::tests::passes_when_within_tolerance_and_below_peak_limit ... ok
+test qc::tests::parses_loudnorm_json_from_noisy_stderr ... ok
+test brand::tests::missing_brand_asset_is_reported_by_path ... ok
+test qc_report::tests::kana_cer_and_mora_thresholds_match_python ... ok
+test qc_report::tests::reading_and_surface_strip_ruby_annotations ... ok
+test tests::builds_contact_sheet_args_with_fps_mode_vfr ... ok
+test tests::builds_loudnorm_and_duck_args ... ok
+test tests::parses_ffprobe_duration_output ... ok
+test tests::computes_six_contact_sheet_timestamps ... ok
+test units::tests::checked_add_reports_overflow_instead_of_wrapping ... ok
+test units::tests::frames_to_seconds_is_exact_for_whole_frames ... ok
+test units::tests::rejects_invalid_fps_and_negative_or_nan_seconds ... ok
+test units::tests::seconds_to_frames_rounds_to_nearest_half_up ... ok
+test video_encoder::tests::cuda_decode_only_for_nvenc ... ok
+test video_encoder::tests::final_nvenc_uses_cq25 ... ok
+test video_encoder::tests::parses_encoder_listing ... ok
+test units::tests::round_trip_is_stable_on_frame_grid ... ok
+test video_encoder::tests::x264_matches_brand_video_params ... ok
+test video_encoder::tests::preview_args_match_the_approved_preset ... ok
+test video_qc::tests::freeze_until_eof_without_end_line_fails ... ok
+test video_qc::tests::good_video_passes_with_summary_values ... ok
+test video_qc::tests::only_black_gaps_away_from_both_ends_fail ... ok
+test video_qc::tests::probe_without_video_stream_is_an_error ... ok
+test video_qc::tests::long_freeze_in_middle_fails ... ok
+test video_qc::tests::report_sits_next_to_the_video ... ok
+test video_qc::tests::short_edge_freeze_does_not_fail ... ok
+test video_qc::tests::wrong_size_silent_and_long_short_all_fail ... ok
+test video_encoder::tests::missing_ffmpeg_means_no_nvenc ... ok
+test qc_report::tests::missing_words_without_transcribe_fails_closed_as_unchecked ... ok
+test qc_report::tests::whisper_python_prefers_explicit_then_env_then_venv ... ok
+test qc_report::tests::invalid_cer_threshold_and_malformed_dom_fail_closed ... ok
+test qc_report::tests::dom_layout_errors_fail_and_missing_dom_is_unchecked ... ok
+test qc_report::tests::pron_matching_passes_on_matching_kana_and_flags_mismatch ... ok
+test qc_report::tests::circuit_breaker_opens_on_oscillation ... ok
+
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\brand_golden.rs (target\debug\deps\brand_golden-09f3dd40aa5ef03c.exe)
+
+running 2 tests
+test constants_match_expected_brand_spec ... ok
+test brand_args_match_python_golden ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\mix_golden.rs (target\debug\deps\mix_golden-252dcaa24199eb77.exe)
+
+running 1 test
+test mix_args_match_python_golden ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src\lib.rs (target\debug\deps\izumi_pipeline-933ebc2e9c0f1a5b.exe)
+
+running 142 tests
+test blender::single_shot_tests::batch_lease_ttl_stays_within_hub_limits ... ok
+test assets2b::tests::widescreen_prompt_defaults_to_background_preset ... ok
+test canary::tests::evaluate_canary_drift_enforces_warn_3_and_fail_5_thresholds ... ok
+test assets2b::tests::only_empty_visual_slots_are_pending ... ok
+test clients::tests::a_lease_request_names_the_calling_process ... ok
+test assets2b::tests::cache_key_changes_with_every_parameter ... ok
+test imeji::tests::defaults_match_python_client ... ok
+test imeji::tests::optional_fields_are_not_sent_when_unset ... ok
+test imeji::tests::sfx_request_fields_match_server_schema ... ok
+test imeji::tests::image_request_fields_match_server_schema ... ok
+test imeji::tests::validate_rejects_what_server_would_reject ... ok
+test layout_report::schema_drift_tests::schema_required_fields_match_struct ... ok
+test layout_report::tests::parses_v1_report_and_ignores_unknown_fields ... ok
+test layout_report::tests::rejects_broken_json ... ok
+test canary::tests::freeze_rejects_empty_frames_and_invalid_name ... ok
+test layout_report::tests::rejects_missing_error_count ... ok
+test layout_report::tests::golden_from_lesson_ts_parses_and_is_clean ... ok
+test layout_report::schema_drift_tests::golden_keys_are_declared_in_schema ... ok
+test layout_report::tests::rejects_missing_version ... ok
+test layout_report::tests::rejects_unknown_version ... ok
+test imeji_start::tests::running_service_is_left_alone ... ok
+test imeji_start::tests::stopped_service_is_started_through_the_hub ... ok
+test assets2b::tests::cached_asset_is_reused_only_when_file_exists ... ok
+test orchestrator::preview_gate_tests::absent_layout_report_fails_gate ... ok
+test assets2b::tests::docs_section_is_replaced_not_duplicated ... ok
+test assets2b::tests::approval_detects_edit_after_approval ... ok
+test canary::tests::freeze_and_discover_canary_cases_roundtrip_and_filter ... ok
+test orchestrator::preview_gate_tests::missing_preview_dir_fails_gate ... ok
+test orchestrator::preview_gate_tests::override_reason_bypasses_missing_preview ... ok
+test orchestrator::preview_gate_tests::changed_or_added_input_makes_preview_stale ... ok
+test orchestrator::preview_gate_tests::dom_audit_errors_block_the_gate ... ok
+test orchestrator::preview_gate_tests::missing_manifest_or_stamp_fails_gate ... ok
+test orchestrator::render_lease_tests::blender_shot_always_owns_lease ... ok
+test orchestrator::render_lease_tests::native_render_off_keeps_subprocess_lease ... ok
+test orchestrator::render_lease_tests::native_render_on_opencut_step_owns_lease ... ok
+test orchestrator::render_lease_tests::other_native_steps_keep_subprocess_lease ... ok
+test orchestrator::preview_gate_tests::zero_byte_png_fails_gate ... ok
+test orchestrator::preview_gate_tests::manifest_with_existing_frames_passes_gate ... ok
+test orchestrator::preview_gate_tests::valid_jpeg_preview_frames_pass_gate ... ok
+test orchestrator::run_build_error_tests::empty_lesson_dir_fails_gate_and_creates_no_job ... ok
+test orchestrator::preview_gate_tests::valid_png_and_clean_layout_report_pass ... ok
+test orchestrator::preview_gate_tests::manifest_frame_missing_or_empty_blocks_gate ... ok
+test orchestrator::run_build_error_tests::missing_bundle_file_is_schema_io_error_and_no_job ... ok
+test orchestrator::preview_gate_tests::missing_summary_or_error_count_fails_closed ... ok
+test plan::tests::diff_against_golden_detects_mismatches ... ok
+test orchestrator::run_build_error_tests::invalid_bundle_json_is_schema_error_and_no_job ... ok
+test orchestrator::run_build_error_tests::build_dir_write_failure_marks_job_failed_not_stuck_building ... ok
+test plan::tests::blender_shots_attach_native_step ... ok
+test plan::tests::scenes_gets_two_hours_unless_overridden ... ok
+test plan::tests::slice_from_starts_at_requested_step_case_insensitive ... ok
+test plan::tests::validates_good_plan_and_rejects_empty_or_duplicate ... ok
+test preview_manifest::tests::parses_optional_settled_frame_metadata_v1 ... ok
+test preview_manifest::tests::parses_shape_written_by_lesson_ts ... ok
+test preview_manifest::tests::parses_v1_manifest ... ok
+test preview_manifest::tests::rejects_unknown_version_and_missing_version ... ok
+test plan::tests::build_lesson_plan_handles_micro_lesson_and_short ... ok
+test preview_manifest::tests::missing_or_empty_frame_fails ... ok
+test preview_manifest::tests::verifies_existing_non_empty_frames ... ok
+test orchestrator::run_build_error_tests::hub_http_500_on_lease_marks_job_failed ... ok
+test plan::tests::combined_audit_preview_merges_dom_audit_and_preview_into_one_step ... ok
+test orchestrator::preview_gate_tests::unsupported_version_or_bad_json_fails_closed ... ok
+test plan::tests::micro_lesson_is_locked_by_project_yaml_and_fails_closed ... ok
+test preview_stamp::tests::generated_outputs_are_not_inputs ... ok
+test quality_gate::telemetry_usage_tests::estimate_gemini_cost_usd_includes_thoughts_and_ignores_unknown ... ok
+test quality_gate::telemetry_usage_tests::extract_gemini_usage_is_fail_safe_for_missing_and_partial_fields ... ok
+test qbank::tests::build_qbank_script_rejects_empty_and_pause_only ... ok
+test qbank::tests::qbank_client_fetches_question_and_chapter_with_limit ... ok
+test quality_gate::telemetry_usage_tests::extract_http_critic_usage_handles_absent_and_present_usage ... ok
+test quality_gate::tests::adaptive_preview_limit_and_inline_cap_match_phase_3_5_spec ... ok
+test qbank::tests::add_question_markers_appends_and_sorts ... ok
+test quality_gate::tests::gemini_prompt_includes_media_richness_budget_from_rubric ... ok
+test preview_stamp::tests::stamp_round_trips_and_removal_is_idempotent ... ok
+test qbank::tests::build_qbank_script_aligns_translations_and_inserts_pauses ... ok
+test runner::tests::render_step_fails_closed_when_native_render_feature_is_off ... ok
+test runner::tests::native_render_tail_writes_qc_and_skips_python_when_eligible ... ok
+test runner::tests::sanitize_log_name_strips_path_separators_and_handles_empty ... ok
+test blender::single_shot_tests::run_one_shot_hits_cache_without_spawning_python ... ok
+test runner::tests::validate_render_probe_rejects_empty_silent_and_drifted_video ... ok
+test runner::tests::verify_rendered_paths_checks_existence_and_canonical_match ... ok
+test scene_cache::canonical::tests::floats_follow_python_repr ... ok
+test scene_cache::canonical::tests::keys_are_sorted_and_compact ... ok
+test scene_cache::fingerprint::tests::fingerprint_changes_on_rename ... ok
+test runner::tests::sync_custom_scenes_copies_tsx_and_writes_registry ... ok
+test scene_cache::plan::tests::partition_covers_all_frames_without_gaps ... ok
+test qbank::tests::write_qbank_manifest_single_and_multi_question ... ok
+test preview_stamp::tests::every_listed_input_changes_the_digest ... ok
+test scene_cache::fingerprint::tests::fingerprint_changes_when_source_or_remotion_changes ... ok
+test scene_cache::store::tests::cleanup_removes_only_temp_files ... ok
+test scene_cache::plan_file::tests::write_then_read_round_trips_and_leaves_no_temp_file ... ok
+test scene_cache::timeline::tests::body_range_prefers_longest_audio_then_cue_span ... ok
+test scene_cache::timeline::tests::keyword_prefers_longest_kanji_run_then_first_sentence ... ok
+test scene_cache::timeline::tests::partition_uses_round_half_up ... ok
+test scenes_stage::tests::add_chapter_markers_replaces_default_intro_and_sorts ... ok
+test scenes_stage::tests::apply_readings_longest_first_replaces_correctly ... ok
+test scene_cache::store::tests::put_has_and_empty_source_rejected ... ok
+test scenes_stage::tests::engine_kana_norm_matches_particles_and_long_vowels ... ok
+test scene_cache::plan_file::tests::rejects_wrong_schema_bad_gap_and_stale_fingerprint ... ok
+test scenes_stage::tests::find_opencut_resolves_target_profile_binary ... ok
+test short::tests::make_short_errors_when_lesson_ts_missing ... ok
+test short::tests::parse_render_cache_handles_camel_case_float_and_int_bool ... ok
+test short::tests::pick_short_prefers_practice_and_falls_back_when_over_limit ... ok
+test telemetry::events::tests::parse_prefixed_line_accepts_valid_event_and_ignores_noise ... ok
+test telemetry::events::tests::phase_for_step_maps_core_pipeline_labels ... ok
+test telemetry::events::tests::redact_text_masks_secrets_and_handles_utf8_truncation ... ok
+test telemetry::report::tests::resolve_latest_job_dir_rejects_traversal_and_empty_job_id ... ok
+test telemetry::report::tests::write_job_summary_files_generates_all_five_outputs_and_skips_corrupt_lines ... ok
+test telemetry::resources::tests::parse_nvidia_smi_line_handles_valid_and_invalid_inputs ... ok
+test scenes_stage::tests::run_engine_qc_teaches_readings_and_sets_retry ... ok
+test telemetry::tests::sink_redacts_secrets_in_every_text_field ... ok
+test scene_cache::store::tests::prune_lru_respects_protected_keys_and_budget ... ok
+test tests::dry_run_orchestrator_records_job_in_db ... ok
+test telemetry::tests::sink_writes_concurrent_events_without_corrupt_lines ... ok
+test tests::validates_scene_bundle_and_catches_errors ... ok
+test runner::tests::native_render_tail_falls_back_on_short_factory_or_qbank_questions ... ok
+test thumbnail::tests::business_spec_resolves_chapter_and_background ... ok
+test tests::exports_typescript_bindings ... ok
+test thumbnail::tests::try_n2_spec_extracts_chapter_range_and_jp_lines ... ok
+test tts_stage::tests::load_qc_line_cache_ignores_malformed_entries ... ok
+test thumbnail::tests::try_n2_spec_respects_storyboard_thumbnail_override ... ok
+test tts_stage::tests::parse_lesson_script_strips_bookmarks_converts_ruby_and_tracks_chapters ... ok
+test tts_stage::tests::unannotated_lines_catches_only_kanji_without_ruby ... ok
+test tts_stage::tests::word_candidates_joins_kanji_and_okurigana_but_skips_particles ... ok
+test video_encode::tests::explicit_x264_policy_ignores_gpu ... ok
+test video_encode::tests::final_with_lease_picks_nvenc_cq25_and_cuda_decode ... ok
+test video_encode::tests::hub_offline_busy_or_error_fall_back_to_x264 ... ok
+test video_encode::tests::no_nvenc_gives_x264_without_asking_the_hub ... ok
+test tts_stage::tests::parse_lesson_script_strips_utf8_bom ... ok
+test video_encode::tests::preview_with_lease_picks_nvenc_cq19_and_cuda_decode ... ok
+test video_encode::tests::without_nvenc_falls_back_to_x264_and_drops_the_lease ... ok
+test vislib_toml::tests::error_event_reads_scene_index_and_id ... ok
+test vislib_toml::tests::sha256_hex_matches_known_vector ... ok
+test thumbnail::tests::minna_spec_extracts_formula_bridge_and_drills ... ok
+test runner::tests::run_step_executes_and_writes_log_file ... ok
+test telemetry::resources::tests::resource_sampler_emits_and_stops_cleanly ... ok
+test runner::tests::run_step_enforces_timeout_and_returns_timed_out_error ... ok
+test runner::tests::run_step_timeout_kills_grandchild_holding_pipes ... ok
+test lease_guard::tests::guard_explicit_release_marks_released ... ok
+test lease_guard::tests::offline_hub_falls_back_cleanly_without_error ... ok
+test runner::tests::failing_blender_shot_keeps_child_output_in_step_log_and_runs_in_step_cwd ... ok
+test video_encode::tests::offline_hub_gives_x264_for_both_stages ... ok
+test imeji_start::tests::no_hub_and_no_launcher_is_an_error ... ok
+test scenes_stage::tests::run_engine_qc_skips_when_aivis_unreachable ... ok
+
+test result: ok. 142 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.75s
+
+     Running tests\assets2b_parity.rs (target\debug\deps\assets2b_parity-04e392169132f003.exe)
+
+running 1 test
+test assets2b_matches_python_golden_on_every_case ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.36s
+
+     Running tests\blender_key_parity.rs (target\debug\deps\blender_key_parity-7e2689526607c009.exe)
+
+running 1 test
+test shot_key_matches_python_golden_on_every_case ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\blender_shots.rs (target\debug\deps\blender_shots-51112361800a79e4.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\job_steps.rs (target\debug\deps\job_steps-cbe951bf5075093d.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\mock_services.rs (target\debug\deps\mock_services-bff03e2f8e5af4f0.exe)
+
+running 7 tests
+test aivis_invalid_audio_query_json_is_an_error_not_silently_empty ... ok
+test aivis_audio_query_error_is_reported_with_its_endpoint ... ok
+test aivis_synthesis_error_is_reported_with_its_endpoint ... ok
+test aivis_success_sends_speaker_and_speed_and_returns_wav ... ok
+test lease_guard_drop_releases_lease_on_hub ... ok
+test lease_guard_explicit_release_is_sent_once_then_drop_is_silent ... ok
+test aivis_unreachable_service_is_http_error ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.05s
+
+     Running tests\native_gate.rs (target\debug\deps\native_gate-38be32fdc33d0f4c.exe)
+
+running 4 tests
+test native_step_uses_native_izumi_gate_metadata ... ok
+test plain_steps_serialize_without_native_field ... ok
+test native_gate_passes_on_valid_fixture ... ok
+test native_gate_fails_like_python_exit_1 ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\plan_parity.rs (target\debug\deps\plan_parity-034f8acbe10c99d9.exe)
+
+running 2 tests
+test try_n2_96_99_preview_plan_uses_vislib_toml_without_render ... ok
+test try_n2_96_99_full_plan_uses_vislib_toml_and_native_render ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\quality_gate.rs (target\debug\deps\quality_gate-e496b8d697245e07.exe)
+
+running 8 tests
+test select_even_preview_frames_samples_start_middle_and_end ... ok
+test empty_pillars_fails_closed_and_advisory_technical_fail_short_circuits ... ok
+test critic_http_error_fails_closed_to_pending_human_review ... ok
+test critic_score_exceeding_weight_or_missing_pillar_fails_closed ... ok
+test built_in_gemini_hydrogen_critic_sends_key_and_parses_scorecard ... ok
+test tier1_enforce_failure_short_circuits_without_calling_critic ... ok
+test releases_gpu_lease_before_critic_and_persists_pass_with_baseline ... ok
+test built_in_gemini_critic_http_error_fails_closed_to_pending_review ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+
+     Running tests\scene_cache_parity.rs (target\debug\deps\scene_cache_parity-63b988b69fc19419.exe)
+
+running 4 tests
+test canonical_floats_match_python ... ok
+test scene_hashes_match_python ... ok
+test plans_match_python_for_benchmark_lessons ... ok
+test editing_one_scene_rerenders_only_that_scene_within_target ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\scene_plan_parity.rs (target\debug\deps\scene_plan_parity-e438b308ccd5b165.exe)
+
+running 1 test
+test timeline_and_plan_match_typescript_on_real_lessons ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\service_clients_mock.rs (target\debug\deps\service_clients_mock-5ab2097302231655.exe)
+
+running 13 tests
+test imeji_invalid_request_is_blocked_before_sending ... ok
+test imeji_unload_post_is_not_retried ... ok
+test imeji_asset_meta_reads_relpath_with_meta_query ... ok
+test textts_get_404_is_not_retried ... ok
+test imeji_generate_image_sends_contract_body_and_reads_completed ... ok
+test imeji_sfx_returns_job_id_when_queued ... ok
+test textts_get_invalid_json_is_not_retried ... ok
+test imeji_generate_image_posts_once_even_on_503 ... ok
+test imeji_get_job_recovers_after_502 ... ok
+test textts_get_recovers_after_two_transient_503s ... ok
+test textts_get_gives_up_after_three_calls_and_reports_status ... ok
+test textts_get_timeout_is_retried_then_reported ... ok
+test textts_unreachable_is_http_error_after_retries ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.18s
+
+     Running tests\textts_dialogue.rs (target\debug\deps\textts_dialogue-7ad278434f41a95d.exe)
+
+running 10 tests
+test literal_values_match_server ... ok
+test response_keys_match_server_result ... ok
+test request_fields_match_server_pydantic_models ... ok
+test pitch_out_of_range_is_rejected_without_sending ... ok
+test bgm_layer_db_out_of_range_is_rejected_without_sending ... ok
+test lesson_posts_flattened_body_and_parses_counts ... ok
+test lesson_server_422_is_status_error ... ok
+test dialogue_missing_timeline_is_invalid_response ... ok
+test dialogue_posts_server_defaults_and_parses_response ... ok
+test bgm_list_serializes_names_and_layers_like_pydantic ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\textts_mock.rs (target\debug\deps\textts_mock-c9a3df569a295f4a.exe)
+
+running 5 tests
+test health_parses_typed_fields_and_ignores_extra_fields ... ok
+test health_missing_required_field_is_invalid_response ... ok
+test speakers_returns_voice_options ... ok
+test speakers_503_when_aivis_is_down_is_status_error ... ok
+test unreachable_textts_is_http_error ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.67s
+
+     Running tests\textts_write.rs (target\debug\deps\textts_write-cd0d67cdb03d2541.exe)
+
+running 9 tests
+test write_routes_exist_in_server ... ok
+test request_field_names_match_server_pydantic_models ... ok
+test check_audio_threshold_out_of_range_without_sending ... ok
+test assemble_rejects_pause_over_limit_without_sending ... ok
+test assemble_rejects_empty_segments_without_sending ... ok
+test check_audio_posts_threshold_and_parses_suspicious ... ok
+test assemble_posts_server_shape_and_parses_response ... ok
+test assemble_missing_marks_is_invalid_response ... ok
+test assemble_server_422_is_status_error_with_body ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\tts_key_parity.rs (target\debug\deps\tts_key_parity-2b14f61c913b172a.exe)
+
+running 1 test
+test tts_key_matches_python_golden_on_every_case ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\tts_stage.rs (target\debug\deps\tts_stage-d6fb6d7aa0c1834d.exe)
+
+running 7 tests
+test invalid_body_is_rejected_before_network ... ok
+test unavailable_readings_stops_before_posting ... ok
+test missing_download_url_is_reported ... ok
+test render_then_cache_hit_without_posting_again ... ok
+test changed_script_rerenders ... ok
+test changed_readings_rerender_because_key_changes ... ok
+test textts_error_stops_without_cache_and_next_run_renders ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.11s
+
+     Running tests\vislib_toml_native.rs (target\debug\deps\vislib_toml_native-fa9071949649ee85.exe)
+
+running 5 tests
+test toml_choice_without_file_is_an_error ... ok
+test toml_only_lesson_uses_native_step_and_skips_make_visuals ... ok
+test rejected_toml_writes_json_log_and_no_visuals ... ok
+test vislib_toml_runs_after_blender_shots_and_imeji_assets ... ok
+test synth_01_fixture_is_blocked_by_missing_assets_and_writes_nothing ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src\lib.rs (target\debug\deps\izumi_sync-97b981cf1349a044.exe)
+
+running 1 test
+test tests::pack_and_verify_detects_tampering_and_bad_segments ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\backup_quota.rs (target\debug\deps\backup_quota-82da5ebdc9786963.exe)
+
+running 6 tests
+test course_and_kind_classification_matches_python ... ok
+test quota_upload_units_follow_cost_table ... ok
+test schedule_slots_skip_taken_times ... ok
+test resumable_upload_rejects_corrupted_remote_checksum ... ok
+test quota_ledger_books_until_limit_refunds_and_resets_next_pacific_day ... ok
+test resumable_backup_uploads_in_chunks_verifies_hash_and_skips_duplicates ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\publish.rs (target\debug\deps\publish-42b07f44dba2139a.exe)
+
+running 5 tests
+test publish_gate_refuses_without_qc_and_human_signoff ... ok
+test facebook_schedule_and_caption_formatting_match_python ... ok
+test empty_video_file_is_rejected_before_network ... ok
+test description_chapters_duration_targets_and_tokens_match_python ... ok
+test youtube_and_facebook_gated_uploads_work_and_block_unapproved ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\lib.rs (target\debug\deps\izumi_vislib-4e357682c9567800.exe)
+
+running 74 tests
+test asset_index::tests::splitext_matches_python ... ok
+test boards::tests::signatures_cover_every_function_but_chalk ... ok
+test asset_index::tests::compact_groups_by_folder_in_first_seen_order ... ok
+test asset_index::tests::newest_orders_ties_descending ... ok
+test boards::tests::bind_errors_are_type_errors ... ok
+test asset_index::tests::missing_folder_is_empty ... ok
+test boards::tests::compare_splits_string_items ... ok
+test asset_index::tests::only_listed_groups_prune ... ok
+test boards::tests::unknown_function_is_unsupported ... ok
+test effects_menu::tests::accent_menu_marks_unknown ... ok
+test effects_menu::tests::effect_warnings_contain_ceiling_warnings ... ok
+test effects_menu::tests::empty_storyboard_has_no_warning ... ok
+test effects_menu::tests::overlay_menu_covers_every_kind ... ok
+test effects_menu::tests::kinds_filters_unknown_and_non_str ... ok
+test guardrails::tests::bare_lesson_number_scanner_matches_python_regex ... ok
+test guardrails::tests::pascal_identifier_allows_trailing_newline_like_python ... ok
+test presets::tests::outfits_without_dir_is_base_only ... ok
+test presets::tests::splitext_matches_posixpath ... ok
+test presets::tests::outfits_appends_extra_izumi_dirs_sorted ... ok
+test presets::tests::strip_braces_keeps_unclosed ... ok
+test profiles::tests::lane_needs_dict_with_factory ... ok
+test profiles::tests::unknown_profile_is_checked_before_level ... ok
+test py::fmt::tests::str_repr_picks_quote_and_escapes ... ok
+test py::fmt::tests::tuple_repr_has_trailing_comma_for_one_item ... ok
+test py::seq::tests::float_parsing_like_python ... ok
+test py::fmt::tests::float_repr_matches_python_forms ... ok
+test py::seq::tests::index_kinds ... ok
+test py::seq::tests::iter_str_and_dict ... ok
+test py::seq::tests::unpack_counts ... ok
+test py::seq::tests::update_pairs_and_errors ... ok
+test py::text::tests::prefix_counts_code_points ... ok
+test py::text::tests::split_drops_empty_parts ... ok
+test py::text::tests::strip_handles_information_separators_like_python ... ok
+test py::value::tests::parse_keeps_order_and_number_form ... ok
+test py::value::tests::parse_rejects_int_beyond_i64 ... ok
+test py::value::tests::py_eq_mixes_bool_int_float ... ok
+test py::value::tests::serialize_round_trip_keeps_order ... ok
+test boards::tests::chalk_rejects_forbidden_ink ... ok
+test boards::tests::chalk_lays_out_lines ... ok
+test py::value::tests::untag_turns_tuple_marker_into_tuple ... ok
+test timelock::interp::tests::interpolates_between_knots_and_rounds ... ok
+test timelock::interp::tests::mismatched_lengths_fall_back_to_default_knots ... ok
+test timelock::manifest::tests::by_old_maps_to_first_and_last_new_cue ... ok
+test timelock::manifest::tests::resolves_by_id_line_and_lowercase ... ok
+test timelock::manifest::tests::reversed_span_is_value_error_with_python_message ... ok
+test timelock::tests::duration_clamps_at_zero ... ok
+test timelock::text::tests::katakana_maps_hiragana_block_only ... ok
+test timelock::tracker::tests::empty_tracker_raises_value_error ... ok
+test timelock::manifest::tests::non_ascii_digit_in_uid_is_unsupported ... ok
+test timelock::script::tests::bom_is_stripped_before_parsing ... ok
+test timelock::script::tests::invalid_utf8_file_is_value_error_not_lossy ... ok
+test timepoint::tests::from_py_rejects_unknown_and_missing ... ok
+test timepoint::tests::from_py_round_trips_fields ... ok
+test timepoint::tests::relative_to_clamps_negative_and_nan ... ok
+test timepoint::tests::to_dict_minimal_has_three_keys ... ok
+test validate::tests::bad_aspect_is_reported_with_json_value ... ok
+test validate::tests::chart_highlight_is_index_into_items ... ok
+test validate::tests::empty_and_single_element_lists_are_handled ... ok
+test validate::tests::empty_scenes_warns_and_has_no_errors ... ok
+test validate::tests::grammar_needs_two_parts_and_valid_join ... ok
+test validate::tests::unknown_key_is_warning_not_error ... ok
+test validate::tests::until_cue_before_cue_is_error ... ok
+test validate::tests::vn_board_marks_must_target_known_ids ... ok
+test validate::tests::vn_hidden_sprite_only_fails_when_present_but_blank ... ok
+test asset_index::tests::scan_skips_the_prescaled_sprite_cache ... ok
+test timelock::text::tests::reading_uses_kana_of_ruby ... ok
+test timelock::text::tests::bookmarks_counted_in_code_points ... ok
+test timelock::manifest::tests::word_index_out_of_range_falls_back_to_utterance_start ... ok
+test timelock::tests::words_split_on_punctuation_and_python_whitespace ... ok
+test timelock::tracker::tests::point_at_text_falls_back_to_first_utterance_unresolved ... ok
+test timelock::tracker::tests::missing_bookmark_message_is_repr_of_python_message ... ok
+test timelock::text::tests::clean_drops_ruby_reading_and_tags ... ok
+test guardrails::tests::regexes_compile ... ok
+test boards::tests::large_input_does_not_overflow ... ok
+
+test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\builder_golden.rs (target\debug\deps\builder_golden-109cef4a381f4ed5.exe)
+
+running 1 test
+test builder_cases_match_python_golden ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\core_constants.rs (target\debug\deps\core_constants-39bfd1ec2938637b.exe)
+
+running 6 tests
+test accents_of_missing_dir_is_error ... ok
+test asset_index_constants_match_python ... ok
+test profiles_constants_match_python ... ok
+test effects_menu_constants_match_python ... ok
+test guardrails_constants_match_python ... ok
+test presets_constants_match_python ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\core_golden.rs (target\debug\deps\core_golden-517900fca686deb4.exe)
+
+running 10 tests
+test timepoint_golden ... ok
+test profiles_golden ... ok
+test presets_golden ... ok
+test effects_menu_golden ... ok
+test py_golden ... ok
+test asset_index_golden ... ok
+test boards_golden_covers_every_function_and_crash_kind ... ok
+test boards_golden ... ok
+test guardrails_golden_has_crash_cases ... ok
+test guardrails_golden ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+     Running tests\core_props.rs (target\debug\deps\core_props-252fb3e8ce9dd73e.exe)
+
+running 11 tests
+test round3_is_within_half_milli ... ok
+test float_repr_round_trips ... ok
+test strip_leaves_no_python_whitespace_at_edges ... ok
+test effect_warnings_start_with_ceiling ... ok
+test timepoint_json_round_trip ... ok
+test word_count_never_exceeds_char_count ... ok
+test scan_group_unique_stems_and_sorted ... ok
+test validate_visuals_never_panics ... ok
+test text_rules_never_panic ... ok
+test boards_never_panic ... ok
+test chalk_layout_invariants ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+
+     Running tests\enrichment_golden.rs (target\debug\deps\enrichment_golden-38056b75c1167078.exe)
+
+running 1 test
+test enrichment_golden_matches_python ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running tests\enrichment_props.rs (target\debug\deps\enrichment_props-7bfeb130bb6231fe.exe)
+
+running 1 test
+test enrich_scene_invariants ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\golden_fixtures.rs (target\debug\deps\golden_fixtures-6c10dba6e2c09b80.exe)
+
+running 4 tests
+test whole_lesson_corpus_parses ... ignored, cần IZUMI_LESSONS_DIR trỏ tới kho bài thật
+test golden_covers_exactly_the_fixture_files ... ok
+test every_fixture_parses_with_no_unknown_keys ... ok
+test validate_ts_errors_are_subset_of_rust_errors ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\layout_golden.rs (target\debug\deps\layout_golden-b29d1d708dca035e.exe)
+
+running 2 tests
+test constants_match_python ... ok
+test layout_golden ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+     Running tests\layout_props.rs (target\debug\deps\layout_props-e6ae49c29fdcd69f.exe)
+
+running 2 tests
+test cue_slices_are_contiguous_without_overlap ... ok
+test compare_never_panics_and_scale_is_a_step ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests\ops_fixtures.rs (target\debug\deps\ops_fixtures-0ef93990105b5407.exe)
+
+running 9 tests
+test real_lessons_ops_are_structurally_valid ... ignored, cần IZUMI_OPS_GOLDEN_DIR trỏ tới thư mục báo cáo khảo sát
+test unknown_key_is_rejected_by_the_parser ... ok
+test unknown_kind_is_rejected_by_the_parser ... ok
+test output_must_point_to_a_call_and_hash_must_be_sha256 ... ok
+test raised_call_with_result_is_reported ... ok
+test forward_ref_and_bad_ids_are_reported ... ok
+test raising_fixture_records_the_error_on_its_call ... ok
+test fixtures_exist_and_cover_every_op_kind ... ok
+test every_fixture_is_structurally_valid_and_complete ... ok
+
+test result: ok. 8 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\timelock_golden.rs (target\debug\deps\timelock_golden-68b3cd4594ced731.exe)
+
+running 1 test
+test timelock_golden ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests\vislib_ops_replay.rs (target\debug\deps\vislib_ops_replay-cc76f1e623721666.exe)
+
+running 3 tests
+test synth_05_raises_replays_same_exception_kind ... ok
+test tampered_output_hash_is_reported_as_mismatch ... ok
+test all_golden_cases_replay_byte_exact ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests\visuals_toml_gate.rs (target\debug\deps\visuals_toml_gate-caa3be24fa01939c.exe)
+
+running 4 tests
+test translation_error_blocks_the_gate ... ok
+test handwritten_synth_03_passes_the_gate ... ok
+test handwritten_synth_04_is_blocked_only_by_the_python_parts_rule ... ok
+test handwritten_synth_01_and_biz_mail_pass_the_gate ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\visuals_toml_golden.rs (target\debug\deps\visuals_toml_golden-97cbd2b1450a372d.exe)
+
+running 4 tests
+test every_board_function_is_accepted_and_unknown_is_rejected ... ok
+test bad_visuals_toml_is_rejected_with_prefix ... ok
+test scene_id_and_overlay_are_accepted_on_builtin_calls ... ok
+test handwritten_visuals_toml_matches_python_expected_bytes ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src\main.rs (target\debug\deps\opencut-914640911e21f86d.exe)
+
+running 6 tests
+test env::tests::textts_url_must_be_http_host_port ... ok
+test mcp::tests::resolve_izumi_bin_prefers_non_empty_env ... ok
+test mcp::tests::build_qc_args_uses_native_cli_and_dom_report ... ok
+test mcp::tests::resolve_dom_report_falls_back_to_stills_dir_and_parent ... ok
+test batch::tests::folder_collects_only_project_files_sorted ... ok
+test batch::tests::manifest_accepts_list_and_wrapped_forms ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\opencut_media-a695252898faefb5.exe)
+
+running 1 test
+test decode::tests::fit_keeps_aspect_and_never_upscales ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\decode.rs (target\debug\deps\decode-78dce82cd4c4d990.exe)
+
+running 2 tests
+test reports_missing_files ... ok
+test probes_decodes_and_seeks ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\encoder_choice.rs (target\debug\deps\encoder_choice-56e1135404faa629.exe)
+
+running 3 tests
+test nvenc_options_are_the_approved_preset ... ok
+test x264_request_is_x264_or_a_clear_missing_encoder_error ... ok
+test nvenc_request_falls_back_when_no_gpu_and_names_the_encoder_used ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running tests\h264_switch.rs (target\debug\deps\h264_switch-7f4306cd9baa8146.exe)
+
+running 1 test
+test switch_is_on_by_default_and_gates_h264 ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\lib.rs (target\debug\deps\opencut_project-cc882224d328979e.exe)
+
+running 15 tests
+test mascot::tests::pose_at_finds_the_current_and_previous ... ok
+test tests::parses_colors ... ok
+test mascot::tests::timeline_has_a_pose_per_cue_and_strips_furigana ... ok
+test tests::reports_problems ... ok
+test subtitles::tests::skips_unreadable_blocks ... ok
+test mascot::tests::never_repeats_and_skips_missing_poses ... ok
+test ruby::tests::reads_all_three_notations ... ok
+test mascot::tests::picks_by_what_is_said ... ok
+test tests::intro_and_outro_move_the_lesson ... ok
+test ruby::tests::leaves_other_brackets_alone ... ok
+test tests::round_trips_and_defaults ... ok
+test subtitles::tests::parses_and_writes ... ok
+test textts::tests::parses_textts_scripts_with_textts_ids ... ok
+test textts::tests::imports_lines_roles_scenes_and_slides ... ok
+test textts::tests::subtitles_take_the_scripts_furigana ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\lib.rs (target\debug\deps\opencut_render-642491e9e4cb101c.exe)
+
+running 4 tests
+test caption::tests::readings_stay_with_their_kanji_and_punctuation_with_its_word ... ok
+test tests::blits_with_alpha_and_clipping ... ok
+test tests::places_contain_and_cover ... ok
+test caption::tests::draws_a_cue_when_a_font_is_there ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src\bin\sprite_prescale.rs (target\debug\deps\sprite_prescale-9c996758e5f24aa6.exe)
+
+running 7 tests
+test tests::decontaminate_edges_adopts_nearby_brown_and_keeps_alpha ... ok
+test tests::decontaminate_edges_leaves_opaque_untouched ... ok
+test tests::aspect_ratio_exact_1432x2000_to_800 ... ok
+test tests::decontaminate_edges_no_opaque_neighbour_leaves_untouched ... ok
+test tests::alpha_zero_stays_black_transparent ... ok
+test tests::unpremultiply_clamps_to_255 ... ok
+test tests::premultiply_opaque_unchanged ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\render.rs (target\debug\deps\render-0b772cfee7691035.exe)
+
+running 2 tests
+test refuses_invalid_projects ... ok
+test renders_slides_audio_and_sidecars ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+
+   Doc-tests izumi_db
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests izumi_gate
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests izumi_hub
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests izumi_mcp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests izumi_media
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests izumi_pipeline
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests izumi_sync
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests izumi_vislib
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests opencut_media
+
+running 1 test
+test apps\opencut\crates\media\src\lib.rs - (line 7) - compile ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.60s; merged doctests compilation took 0.53s
+   Doc-tests opencut_project
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests opencut_render
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+END_UTC: 2026-12-11T08:50:53Z
+EXIT: 0
+ELAPSED_MS: 91382
+STATUS: PASS

@@ -1,0 +1,76 @@
+GATE: 02-clippy
+CMD: /c/Users/miyag/.cargo/bin/cargo clippy --workspace --all-targets -- -D warnings
+START_UTC: 2026-12-10T18:44:32Z
+    Checking izumi-gate v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-gate)
+   Compiling opencut-media v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\crates\media)
+    Checking izumi-db v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-db)
+   Compiling opencut-render v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\crates\render)
+   Compiling opencut-cli v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\apps\cli)
+    Checking izumi-pipeline v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-pipeline)
+    Checking izumi-mcp v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-mcp)
+error[E0432]: unresolved import `izumi_db::factory`
+ --> crates\izumi-pipeline\src\short.rs:9:15
+  |
+9 | use izumi_db::factory::{
+  |               ^^^^^^^ could not find `factory` in `izumi_db`
+
+error[E0609]: no field `render_duration_ms` on type `izumi_db::SceneCacheEntry`
+   --> crates\izumi-pipeline\src\blender.rs:324:46
+    |
+324 |                         saved_ms_est = entry.render_duration_ms.max(0) as u64,
+    |                                              ^^^^^^^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `cache_key`, `lesson_code`, `scene_hash`, `output_path`, `updated_at`
+
+error[E0599]: no method named `put_scene_cache_timed` found for reference `&izumi_db::IzumiDb` in the current scope
+   --> crates\izumi-pipeline\src\blender.rs:357:12
+    |
+357 |         db.put_scene_cache_timed(
+    |         ---^^^^^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `put_scene_cache` with a similar name, but with different arguments
+   --> crates\izumi-db\src\lib.rs:320:4
+
+error[E0599]: no method named `put_scene_cache_timed` found for reference `&izumi_db::IzumiDb` in the current scope
+   --> crates\izumi-pipeline\src\tts.rs:183:8
+    |
+183 |     db.put_scene_cache_timed(
+    |     ---^^^^^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `put_scene_cache` with a similar name, but with different arguments
+   --> crates\izumi-db\src\lib.rs:320:4
+
+error[E0609]: no field `render_duration_ms` on type `izumi_db::SceneCacheEntry`
+   --> crates\izumi-pipeline\src\assets2b.rs:798:30
+    |
+798 |         saved_ms_est = entry.render_duration_ms.max(0) as u64,
+    |                              ^^^^^^^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `cache_key`, `lesson_code`, `scene_hash`, `output_path`, `updated_at`
+
+error[E0599]: no method named `put_scene_cache_timed` found for reference `&izumi_db::IzumiDb` in the current scope
+   --> crates\izumi-pipeline\src\assets2b.rs:827:8
+    |
+827 |     db.put_scene_cache_timed(key, lesson_id, asset_id, disk_path, render_duration_ms)?;
+    |        ^^^^^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `put_scene_cache` with a similar name, but with different arguments
+   --> crates\izumi-db\src\lib.rs:320:4
+
+error[E0609]: no field `render_duration_ms` on type `izumi_db::SceneCacheEntry`
+   --> crates\izumi-pipeline\src\tts.rs:232:32
+    |
+232 |         .map(|val| (val, entry.render_duration_ms)))
+    |                                ^^^^^^^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `cache_key`, `lesson_code`, `scene_hash`, `output_path`, `updated_at`
+
+Some errors have detailed explanations: E0432, E0599, E0609.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `izumi-pipeline` (lib) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `izumi-pipeline` (lib test) due to 7 previous errors
+END_UTC: 2026-12-10T18:44:40Z
+EXIT: 101
+ELAPSED_MS: 8125
+STATUS: FAIL

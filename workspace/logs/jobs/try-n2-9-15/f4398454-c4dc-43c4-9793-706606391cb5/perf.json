@@ -1,0 +1,106 @@
+{
+  "job_id": "f4398454-c4dc-43c4-9793-706606391cb5",
+  "total_duration_ms": 439304,
+  "ranked_stages": [
+    {
+      "stage": "tts",
+      "phase": "voice",
+      "duration_ms": 398089,
+      "share_pct": 90.6,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "intro render",
+      "phase": "render",
+      "duration_ms": 19135,
+      "share_pct": 4.4,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "outro render",
+      "phase": "render",
+      "duration_ms": 15124,
+      "share_pct": 3.4,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "intro voice",
+      "phase": "voice",
+      "duration_ms": 2356,
+      "share_pct": 0.5,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "brand intro",
+      "phase": "export",
+      "duration_ms": 2213,
+      "share_pct": 0.5,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "outro voice",
+      "phase": "voice",
+      "duration_ms": 2100,
+      "share_pct": 0.5,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "scenes",
+      "phase": "timeline",
+      "duration_ms": 238,
+      "share_pct": 0.1,
+      "status": "failed",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "vislib_toml",
+      "phase": "script",
+      "duration_ms": 33,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "imeji assets",
+      "phase": "image",
+      "duration_ms": 9,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "blender shot_01_office_farewell",
+      "phase": "video",
+      "duration_ms": 4,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "blender shot_02_business_desk",
+      "phase": "video",
+      "duration_ms": 3,
+      "share_pct": 0.0,
+      "status": "done",
+      "is_bottleneck": false
+    }
+  ],
+  "queue_wait_ms": 0,
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "cache_saved_ms": 0,
+  "ffmpeg_total_ms": 0,
+  "ffmpeg_output_bytes": 0,
+  "gpu_peak_mb": 1457,
+  "ram_peak_mb": 12975,
+  "waste_ratio_pct": 0.0,
+  "recommendations": [
+    "Uu tien toi uu buoc 'tts' (chiem 90.6% tong thoi gian, 398.1s)."
+  ]
+}

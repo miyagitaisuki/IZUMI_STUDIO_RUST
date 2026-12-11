@@ -1,0 +1,5 @@
+{"elapsed_ms":0,"job_id":"7e79f02b-26b1-4a9d-82e6-d818d80c1c97","kind":"job_timeline","lesson":"try-n2-1-8","phase":"job_start","status":"started","ts_ms":1796860882100}
+{"duration_ms":31,"exit_code":0,"finish_ts_ms":1796860882133,"job_id":"7e79f02b-26b1-4a9d-82e6-d818d80c1c97","kind":"stage_perf","phase":"script","stage":"vislib_toml","start_ts_ms":1796860882100,"status":"done","ts_ms":1796860882133}
+{"cpu_pct":7.634300231933594,"disk_written_mb":0,"gpu_util_pct":2,"job_id":"7e79f02b-26b1-4a9d-82e6-d818d80c1c97","kind":"resource","ram_used_mb":8290,"stage":"tts","ts_ms":1796860887326,"vram_used_mb":1334}
+{"duration_ms":8245,"exit_code":null,"finish_ts_ms":1796860890380,"job_id":"7e79f02b-26b1-4a9d-82e6-d818d80c1c97","kind":"stage_perf","phase":"voice","stage":"tts","start_ts_ms":1796860882134,"status":"failed","ts_ms":1796860890380}
+{"elapsed_ms":8285,"job_id":"7e79f02b-26b1-4a9d-82e6-d818d80c1c97","kind":"job_timeline","lesson":"try-n2-1-8","phase":"failed","status":"failed","ts_ms":1796860890385}

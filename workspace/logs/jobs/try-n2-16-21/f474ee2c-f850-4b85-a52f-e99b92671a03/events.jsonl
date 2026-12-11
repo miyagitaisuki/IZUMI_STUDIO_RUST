@@ -1,0 +1,6 @@
+{"elapsed_ms":0,"job_id":"f474ee2c-f850-4b85-a52f-e99b92671a03","kind":"job_timeline","lesson":"try-n2-16-21","phase":"job_start","status":"started","ts_ms":1796907044101}
+{"duration_ms":16,"exit_code":0,"finish_ts_ms":1796907044122,"job_id":"f474ee2c-f850-4b85-a52f-e99b92671a03","kind":"stage_perf","phase":"image","stage":"imeji assets","start_ts_ms":1796907044104,"status":"done","ts_ms":1796907044122}
+{"duration_ms":22,"exit_code":0,"finish_ts_ms":1796907044147,"job_id":"f474ee2c-f850-4b85-a52f-e99b92671a03","kind":"stage_perf","phase":"video","stage":"blender shot_01_farewell_stage","start_ts_ms":1796907044123,"status":"done","ts_ms":1796907044147}
+{"duration_ms":21,"exit_code":0,"finish_ts_ms":1796907044171,"job_id":"f474ee2c-f850-4b85-a52f-e99b92671a03","kind":"stage_perf","phase":"video","stage":"blender shot_02_farewell_toast","start_ts_ms":1796907044149,"status":"done","ts_ms":1796907044171}
+{"duration_ms":16,"exit_code":1,"finish_ts_ms":1796907044188,"job_id":"f474ee2c-f850-4b85-a52f-e99b92671a03","kind":"stage_perf","phase":"script","stage":"vislib_toml","start_ts_ms":1796907044172,"status":"failed","ts_ms":1796907044188}
+{"elapsed_ms":282,"job_id":"f474ee2c-f850-4b85-a52f-e99b92671a03","kind":"job_timeline","lesson":"try-n2-16-21","phase":"failed","status":"failed","ts_ms":1796907044384}

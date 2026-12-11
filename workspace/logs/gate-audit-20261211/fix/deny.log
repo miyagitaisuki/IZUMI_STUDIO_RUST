@@ -1,0 +1,1560 @@
+warning[license-not-encountered]: license was not encountered
+   ┌─ D:\AI\izumi-studio-rust\deny.toml:23:6
+   │
+23 │     "BSD-2-Clause",
+   │      ━━━━━━━━━━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ D:\AI\izumi-studio-rust\deny.toml:28:6
+   │
+28 │     "CC0-1.0",
+   │      ━━━━━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ D:\AI\izumi-studio-rust\deny.toml:31:6
+   │
+31 │     "MPL-2.0",
+   │      ━━━━━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ D:\AI\izumi-studio-rust\deny.toml:33:6
+   │
+33 │     "OpenSSL",
+   │      ━━━━━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ D:\AI\izumi-studio-rust\deny.toml:30:6
+   │
+30 │     "Unicode-DFS-2016",
+   │      ━━━━━━━━━━━━━━━━ unmatched license allowance
+
+warning[duplicate]: found 2 duplicate entries for crate 'base64'
+   ┌─ D:\AI\izumi-studio-rust/Cargo.lock:22:1
+   │  
+22 │ ╭ base64 0.22.1 registry+https://github.com/rust-lang/crates.io-index
+23 │ │ base64 0.23.1 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰───────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ base64 v0.22.1
+     ├── opencut-cli v0.1.0
+     └── reqwest v0.12.28
+         ├── izumi-cli v0.1.0
+         ├── izumi-pipeline v0.1.0
+         │   └── izumi-cli v0.1.0 (*)
+         └── izumi-sync v0.1.0
+             └── izumi-cli v0.1.0 (*)
+   ├ base64 v0.23.1
+     ├── hyper-util v0.1.21
+     │   ├── axum v0.8.9
+     │   │   ├── izumi-hub v0.1.0
+     │   │   │   └── izumi-cli v0.1.0
+     │   │   ├── (dev) izumi-pipeline v0.1.0
+     │   │   │   └── izumi-cli v0.1.0 (*)
+     │   │   └── (dev) izumi-sync v0.1.0
+     │   │       └── izumi-cli v0.1.0 (*)
+     │   ├── hyper-rustls v0.27.10
+     │   │   └── reqwest v0.12.28
+     │   │       ├── izumi-cli v0.1.0 (*)
+     │   │       ├── izumi-pipeline v0.1.0 (*)
+     │   │       └── izumi-sync v0.1.0 (*)
+     │   └── reqwest v0.12.28 (*)
+     ├── rmcp v3.12.1
+     │   └── opencut-cli v0.1.0
+     └── serde-saphyr v2.2.0
+         └── izumi-gate v0.1.0
+             ├── izumi-cli v0.1.0 (*)
+             ├── izumi-mcp v0.1.0
+             │   └── izumi-cli v0.1.0 (*)
+             └── izumi-pipeline v0.1.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'bitflags'
+   ┌─ D:\AI\izumi-studio-rust/Cargo.lock:29:1
+   │  
+29 │ ╭ bitflags 1.3.2 registry+https://github.com/rust-lang/crates.io-index
+30 │ │ bitflags 2.13.2 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰─────────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ bitflags v1.3.2
+     └── ebur128 v0.1.11
+         └── (dev) opencut-render v0.1.0
+             └── opencut-cli v0.1.0
+   ├ bitflags v2.13.2
+     ├── bindgen v0.73.2
+     │   └── (build) ffmpeg-sys-next v9.1.1
+     │       └── ffmpeg-next v9.1.0
+     │           └── opencut-media v0.1.0
+     │               ├── opencut-cli v0.1.0
+     │               └── opencut-render v0.1.0
+     │                   └── opencut-cli v0.1.0 (*)
+     ├── ffmpeg-next v9.1.0 (*)
+     ├── oxc_ast v0.160.0
+     │   ├── oxc v0.160.0
+     │   │   └── izumi-gate v0.1.0
+     │   │       ├── izumi-cli v0.1.0
+     │   │       ├── izumi-mcp v0.1.0
+     │   │       │   └── izumi-cli v0.1.0 (*)
+     │   │       └── izumi-pipeline v0.1.0
+     │   │           └── izumi-cli v0.1.0 (*)
+     │   ├── oxc_ast_visit v0.160.0
+     │   │   └── oxc v0.160.0 (*)
+     │   ├── oxc_ecmascript v0.160.0
+     │   │   └── oxc_parser v0.160.0
+     │   │       └── oxc v0.160.0 (*)
+     │   └── oxc_parser v0.160.0 (*)
+     ├── oxc_parser v0.160.0 (*)
+     ├── oxc_regular_expression v0.160.0
+     │   ├── oxc v0.160.0 (*)
+     │   ├── oxc_ast v0.160.0 (*)
+     │   └── oxc_parser v0.160.0 (*)
+     ├── oxc_syntax v0.160.0
+     │   ├── oxc v0.160.0 (*)
+     │   ├── oxc_ast v0.160.0 (*)
+     │   ├── oxc_ast_visit v0.160.0 (*)
+     │   ├── oxc_ecmascript v0.160.0 (*)
+     │   └── oxc_parser v0.160.0 (*)
+     ├── png v0.18.1
+     │   ├── image v0.25.10
+     │   │   └── opencut-render v0.1.0 (*)
+     │   └── opencut-media v0.1.0 (*)
+     ├── proptest v1.12.0
+     │   ├── (dev) izumi-gate v0.1.0 (*)
+     │   └── (dev) izumi-vislib v0.1.0
+     │       ├── izumi-cli v0.1.0 (*)
+     │       └── izumi-pipeline v0.1.0 (*)
+     ├── redox_syscall v0.5.18
+     │   └── parking_lot_core v0.9.12
+     │       └── parking_lot v0.12.5
+     │           └── referencing v0.64.1
+     │               └── jsonschema v0.64.1
+     │                   └── (dev) izumi-gate v0.1.0 (*)
+     ├── rusqlite v0.43.0
+     │   ├── izumi-db v0.1.0
+     │   │   ├── izumi-cli v0.1.0 (*)
+     │   │   ├── izumi-mcp v0.1.0 (*)
+     │   │   └── izumi-pipeline v0.1.0 (*)
+     │   └── izumi-hub v0.1.0
+     │       └── izumi-cli v0.1.0 (*)
+     ├── rustix v1.1.6
+     │   └── tempfile v3.27.0
+     │       ├── insta v1.49.0
+     │       │   └── (dev) izumi-gate v0.1.0 (*)
+     │       ├── proptest v1.12.0 (*)
+     │       └── rusty-fork v0.3.1
+     │           └── proptest v1.12.0 (*)
+     └── tower-http v0.6.11
+         └── reqwest v0.12.28
+             ├── izumi-cli v0.1.0 (*)
+             ├── izumi-pipeline v0.1.0 (*)
+             └── izumi-sync v0.1.0
+                 └── izumi-cli v0.1.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'block-buffer'
+   ┌─ D:\AI\izumi-studio-rust/Cargo.lock:31:1
+   │  
+31 │ ╭ block-buffer 0.10.4 registry+https://github.com/rust-lang/crates.io-index
+32 │ │ block-buffer 0.12.1 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰─────────────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ block-buffer v0.10.4
+     └── digest v0.10.7
+         └── sha2 v0.10.9
+             ├── izumi-cli v0.1.0
+             ├── izumi-gate v0.1.0
+             │   ├── izumi-cli v0.1.0 (*)
+             │   ├── izumi-mcp v0.1.0
+             │   │   └── izumi-cli v0.1.0 (*)
+             │   └── izumi-pipeline v0.1.0
+             │       └── izumi-cli v0.1.0 (*)
+             ├── izumi-media v0.1.0
+             │   ├── izumi-cli v0.1.0 (*)
+             │   └── izumi-pipeline v0.1.0 (*)
+             ├── izumi-pipeline v0.1.0 (*)
+             ├── izumi-sync v0.1.0
+             │   └── izumi-cli v0.1.0 (*)
+             └── izumi-vislib v0.1.0
+                 ├── izumi-cli v0.1.0 (*)
+                 └── izumi-pipeline v0.1.0 (*)
+   ├ block-buffer v0.12.1
+     └── digest v0.11.3
+         └── sha2 v0.11.3
+             └── rmcp v3.12.1
+                 └── opencut-cli v0.1.0
+
+warning[duplicate]: found 2 duplicate entries for crate 'cpufeatures'
+   ┌─ D:\AI\izumi-studio-rust/Cargo.lock:57:1
+   │  
+57 │ ╭ cpufeatures 0.2.17 registry+https://github.com/rust-lang/crates.io-index
+58 │ │ cpufeatures 0.3.1 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰───────────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ cpufeatures v0.2.17
+     └── sha2 v0.10.9
+         ├── izumi-cli v0.1.0
+         ├── izumi-gate v0.1.0
+         │   ├── izumi-cli v0.1.0 (*)
+         │   ├── izumi-mcp v0.1.0
+         │   │   └── izumi-cli v0.1.0 (*)
+         │   └── izumi-pipeline v0.1.0
+         │       └── izumi-cli v0.1.0 (*)
+         ├── izumi-media v0.1.0
+         │   ├── izumi-cli v0.1.0 (*)
+         │   └── izumi-pipeline v0.1.0 (*)
+         ├── izumi-pipeline v0.1.0 (*)
+         ├── izumi-sync v0.1.0
+         │   └── izumi-cli v0.1.0 (*)
+         └── izumi-vislib v0.1.0
+             ├── izumi-cli v0.1.0 (*)
+             └── izumi-pipeline v0.1.0 (*)
+   ├ cpufeatures v0.3.1
+     ├── chacha20 v0.10.2
+     │   └── proptest v1.12.0
+     │       ├── (dev) izumi-gate v0.1.0
+     │       │   ├── izumi-cli v0.1.0
+     │       │   ├── izumi-mcp v0.1.0
+     │       │   │   └── izumi-cli v0.1.0 (*)
+     │       │   └── izumi-pipeline v0.1.0
+     │       │       └── izumi-cli v0.1.0 (*)
+     │       └── (dev) izumi-vislib v0.1.0
+     │           ├── izumi-cli v0.1.0 (*)
+     │           └── izumi-pipeline v0.1.0 (*)
+     └── sha2 v0.11.3
+         └── rmcp v3.12.1
+             └── opencut-cli v0.1.0
+
+warning[duplicate]: found 2 duplicate entries for crate 'crypto-common'
+   ┌─ D:\AI\izumi-studio-rust/Cargo.lock:60:1
+   │  
+60 │ ╭ crypto-common 0.1.7 registry+https://github.com/rust-lang/crates.io-index
+61 │ │ crypto-common 0.2.2 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰─────────────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ crypto-common v0.1.7
+     └── digest v0.10.7
+         └── sha2 v0.10.9
+             ├── izumi-cli v0.1.0
+             ├── izumi-gate v0.1.0
+             │   ├── izumi-cli v0.1.0 (*)
+             │   ├── izumi-mcp v0.1.0
+             │   │   └── izumi-cli v0.1.0 (*)
+             │   └── izumi-pipeline v0.1.0
+             │       └── izumi-cli v0.1.0 (*)
+             ├── izumi-media v0.1.0
+             │   ├── izumi-cli v0.1.0 (*)
+             │   └── izumi-pipeline v0.1.0 (*)
+             ├── izumi-pipeline v0.1.0 (*)
+             ├── izumi-sync v0.1.0
+             │   └── izumi-cli v0.1.0 (*)
+             └── izumi-vislib v0.1.0
+                 ├── izumi-cli v0.1.0 (*)
+                 └── izumi-pipeline v0.1.0 (*)
+   ├ crypto-common v0.2.2
+     └── digest v0.11.3
+         └── sha2 v0.11.3
+             └── rmcp v3.12.1
+                 └── opencut-cli v0.1.0
+
+warning[duplicate]: found 2 duplicate entries for crate 'digest'
+   ┌─ D:\AI\izumi-studio-rust/Cargo.lock:68:1
+   │  
+68 │ ╭ digest 0.10.7 registry+https://github.com/rust-lang/crates.io-index
+69 │ │ digest 0.11.3 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰───────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ digest v0.10.7
+     └── sha2 v0.10.9
+         ├── izumi-cli v0.1.0
+         ├── izumi-gate v0.1.0
+         │   ├── izumi-cli v0.1.0 (*)
+         │   ├── izumi-mcp v0.1.0
+         │   │   └── izumi-cli v0.1.0 (*)
+         │   └── izumi-pipeline v0.1.0
+         │       └── izumi-cli v0.1.0 (*)
+         ├── izumi-media v0.1.0
+         │   ├── izumi-cli v0.1.0 (*)
+         │   └── izumi-pipeline v0.1.0 (*)
+         ├── izumi-pipeline v0.1.0 (*)
+         ├── izumi-sync v0.1.0
+         │   └── izumi-cli v0.1.0 (*)
+         └── izumi-vislib v0.1.0
+             ├── izumi-cli v0.1.0 (*)
+             └── izumi-pipeline v0.1.0 (*)
+   ├ digest v0.11.3
+     └── sha2 v0.11.3
+         └── rmcp v3.12.1
+             └── opencut-cli v0.1.0
+
+warning[duplicate]: found 2 duplicate entries for crate 'getrandom'
+    ┌─ D:\AI\izumi-studio-rust/Cargo.lock:102:1
+    │  
+102 │ ╭ getrandom 0.2.17 registry+https://github.com/rust-lang/crates.io-index
+103 │ │ getrandom 0.3.4 registry+https://github.com/rust-lang/crates.io-index
+104 │ │ getrandom 0.4.3 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ getrandom v0.2.17
+      └── ring v0.17.14
+          ├── rustls v0.23.47
+          │   ├── hyper-rustls v0.27.10
+          │   │   └── reqwest v0.12.28
+          │   │       ├── izumi-cli v0.1.0
+          │   │       ├── izumi-pipeline v0.1.0
+          │   │       │   └── izumi-cli v0.1.0 (*)
+          │   │       └── izumi-sync v0.1.0
+          │   │           └── izumi-cli v0.1.0 (*)
+          │   ├── reqwest v0.12.28 (*)
+          │   └── tokio-rustls v0.26.6
+          │       ├── hyper-rustls v0.27.10 (*)
+          │       └── reqwest v0.12.28 (*)
+          └── rustls-webpki v0.103.17
+              └── rustls v0.23.47 (*)
+    ├ getrandom v0.4.3
+      ├── ahash v0.8.15
+      │   ├── jsonschema v0.64.1
+      │   │   └── (dev) izumi-gate v0.1.0
+      │   │       ├── izumi-cli v0.1.0
+      │   │       ├── izumi-mcp v0.1.0
+      │   │       │   └── izumi-cli v0.1.0 (*)
+      │   │       └── izumi-pipeline v0.1.0
+      │   │           └── izumi-cli v0.1.0 (*)
+      │   ├── jsonschema-value v0.64.1
+      │   │   └── jsonschema v0.64.1 (*)
+      │   └── referencing v0.64.1
+      │       └── jsonschema v0.64.1 (*)
+      ├── rand v0.10.4
+      │   └── proptest v1.12.0
+      │       ├── (dev) izumi-gate v0.1.0 (*)
+      │       └── (dev) izumi-vislib v0.1.0
+      │           ├── izumi-cli v0.1.0 (*)
+      │           └── izumi-pipeline v0.1.0 (*)
+      ├── tempfile v3.27.0
+      │   ├── insta v1.49.0
+      │   │   └── (dev) izumi-gate v0.1.0 (*)
+      │   ├── proptest v1.12.0 (*)
+      │   └── rusty-fork v0.3.1
+      │       └── proptest v1.12.0 (*)
+      └── uuid v1.29.3
+          ├── izumi-hub v0.1.0
+          │   └── izumi-cli v0.1.0 (*)
+          ├── izumi-pipeline v0.1.0 (*)
+          └── rmcp v3.12.1
+              └── opencut-cli v0.1.0
+
+warning[duplicate]: found 2 duplicate entries for crate 'miniz_oxide'
+    ┌─ D:\AI\izumi-studio-rust/Cargo.lock:173:1
+    │  
+173 │ ╭ miniz_oxide 0.8.9 registry+https://github.com/rust-lang/crates.io-index
+174 │ │ miniz_oxide 0.9.1 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰───────────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ miniz_oxide v0.8.9
+      └── png v0.18.1
+          ├── image v0.25.10
+          │   └── opencut-render v0.1.0
+          │       └── opencut-cli v0.1.0
+          └── opencut-media v0.1.0
+              ├── opencut-cli v0.1.0 (*)
+              └── opencut-render v0.1.0 (*)
+    ├ miniz_oxide v0.9.1
+      └── flate2 v1.1.11
+          └── png v0.18.1
+              ├── image v0.25.10
+              │   └── opencut-render v0.1.0
+              │       └── opencut-cli v0.1.0
+              └── opencut-media v0.1.0
+                  ├── opencut-cli v0.1.0 (*)
+                  └── opencut-render v0.1.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'sha2'
+    ┌─ D:\AI\izumi-studio-rust/Cargo.lock:278:1
+    │  
+278 │ ╭ sha2 0.10.9 registry+https://github.com/rust-lang/crates.io-index
+279 │ │ sha2 0.11.3 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ sha2 v0.10.9
+      ├── izumi-cli v0.1.0
+      ├── izumi-gate v0.1.0
+      │   ├── izumi-cli v0.1.0 (*)
+      │   ├── izumi-mcp v0.1.0
+      │   │   └── izumi-cli v0.1.0 (*)
+      │   └── izumi-pipeline v0.1.0
+      │       └── izumi-cli v0.1.0 (*)
+      ├── izumi-media v0.1.0
+      │   ├── izumi-cli v0.1.0 (*)
+      │   └── izumi-pipeline v0.1.0 (*)
+      ├── izumi-pipeline v0.1.0 (*)
+      ├── izumi-sync v0.1.0
+      │   └── izumi-cli v0.1.0 (*)
+      └── izumi-vislib v0.1.0
+          ├── izumi-cli v0.1.0 (*)
+          └── izumi-pipeline v0.1.0 (*)
+    ├ sha2 v0.11.3
+      └── rmcp v3.12.1
+          └── opencut-cli v0.1.0
+
+warning[duplicate]: found 2 duplicate entries for crate 'syn'
+    ┌─ D:\AI\izumi-studio-rust/Cargo.lock:299:1
+    │  
+299 │ ╭ syn 2.0.119 registry+https://github.com/rust-lang/crates.io-index
+300 │ │ syn 3.0.10 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ syn v2.0.119
+      ├── phf_macros v0.14.0
+      │   └── phf v0.14.0
+      │       ├── oxc_ast_macros v0.160.0
+      │       │   ├── oxc_ast v0.160.0
+      │       │   │   ├── oxc v0.160.0
+      │       │   │   │   └── izumi-gate v0.1.0
+      │       │   │   │       ├── izumi-cli v0.1.0
+      │       │   │   │       ├── izumi-mcp v0.1.0
+      │       │   │   │       │   └── izumi-cli v0.1.0 (*)
+      │       │   │   │       └── izumi-pipeline v0.1.0
+      │       │   │   │           └── izumi-cli v0.1.0 (*)
+      │       │   │   ├── oxc_ast_visit v0.160.0
+      │       │   │   │   └── oxc v0.160.0 (*)
+      │       │   │   ├── oxc_ecmascript v0.160.0
+      │       │   │   │   └── oxc_parser v0.160.0
+      │       │   │   │       └── oxc v0.160.0 (*)
+      │       │   │   └── oxc_parser v0.160.0 (*)
+      │       │   ├── oxc_regular_expression v0.160.0
+      │       │   │   ├── oxc v0.160.0 (*)
+      │       │   │   ├── oxc_ast v0.160.0 (*)
+      │       │   │   └── oxc_parser v0.160.0 (*)
+      │       │   ├── oxc_span v0.160.0
+      │       │   │   ├── oxc v0.160.0 (*)
+      │       │   │   ├── oxc_ast v0.160.0 (*)
+      │       │   │   ├── oxc_ast_visit v0.160.0 (*)
+      │       │   │   ├── oxc_diagnostics v0.160.0
+      │       │   │   │   ├── oxc v0.160.0 (*)
+      │       │   │   │   ├── oxc_ast v0.160.0 (*)
+      │       │   │   │   ├── oxc_parser v0.160.0 (*)
+      │       │   │   │   └── oxc_regular_expression v0.160.0 (*)
+      │       │   │   ├── oxc_ecmascript v0.160.0 (*)
+      │       │   │   ├── oxc_parser v0.160.0 (*)
+      │       │   │   ├── oxc_regular_expression v0.160.0 (*)
+      │       │   │   ├── oxc_str v0.160.0
+      │       │   │   │   ├── oxc v0.160.0 (*)
+      │       │   │   │   ├── oxc_ast v0.160.0 (*)
+      │       │   │   │   ├── oxc_ecmascript v0.160.0 (*)
+      │       │   │   │   ├── oxc_parser v0.160.0 (*)
+      │       │   │   │   ├── oxc_regular_expression v0.160.0 (*)
+      │       │   │   │   └── oxc_syntax v0.160.0
+      │       │   │   │       ├── oxc v0.160.0 (*)
+      │       │   │   │       ├── oxc_ast v0.160.0 (*)
+      │       │   │   │       ├── oxc_ast_visit v0.160.0 (*)
+      │       │   │   │       ├── oxc_ecmascript v0.160.0 (*)
+      │       │   │   │       └── oxc_parser v0.160.0 (*)
+      │       │   │   └── oxc_syntax v0.160.0 (*)
+      │       │   └── oxc_syntax v0.160.0 (*)
+      │       ├── oxc_regular_expression v0.160.0 (*)
+      │       └── oxc_syntax v0.160.0 (*)
+      ├── strum_macros v0.28.0
+      │   └── strum v0.28.0
+      │       └── jsonschema v0.64.1
+      │           └── (dev) izumi-gate v0.1.0 (*)
+      ├── tracing-attributes v0.1.31
+      │   └── tracing v0.1.44
+      │       ├── axum v0.8.9
+      │       │   ├── izumi-hub v0.1.0
+      │       │   │   └── izumi-cli v0.1.0 (*)
+      │       │   ├── (dev) izumi-pipeline v0.1.0 (*)
+      │       │   └── (dev) izumi-sync v0.1.0
+      │       │       └── izumi-cli v0.1.0 (*)
+      │       ├── axum-core v0.5.6
+      │       │   └── axum v0.8.9 (*)
+      │       ├── hyper-util v0.1.21
+      │       │   ├── axum v0.8.9 (*)
+      │       │   ├── hyper-rustls v0.27.10
+      │       │   │   └── reqwest v0.12.28
+      │       │   │       ├── izumi-cli v0.1.0 (*)
+      │       │   │       ├── izumi-pipeline v0.1.0 (*)
+      │       │   │       └── izumi-sync v0.1.0 (*)
+      │       │   └── reqwest v0.12.28 (*)
+      │       ├── izumi-hub v0.1.0 (*)
+      │       ├── izumi-media v0.1.0
+      │       │   ├── izumi-cli v0.1.0 (*)
+      │       │   └── izumi-pipeline v0.1.0 (*)
+      │       ├── izumi-pipeline v0.1.0 (*)
+      │       ├── izumi-sync v0.1.0 (*)
+      │       ├── rmcp v3.12.1
+      │       │   └── opencut-cli v0.1.0
+      │       ├── tower v0.5.3
+      │       │   ├── axum v0.8.9 (*)
+      │       │   ├── (dev) izumi-hub v0.1.0 (*)
+      │       │   ├── reqwest v0.12.28 (*)
+      │       │   └── tower-http v0.6.11
+      │       │       └── reqwest v0.12.28 (*)
+      │       └── tracing-subscriber v0.3.23
+      │           └── izumi-cli v0.1.0 (*)
+      ├── ts-rs-macros v10.1.0
+      │   └── ts-rs v10.1.0
+      │       ├── izumi-pipeline v0.1.0 (*)
+      │       └── izumi-vislib v0.1.0
+      │           ├── izumi-cli v0.1.0 (*)
+      │           └── izumi-pipeline v0.1.0 (*)
+      ├── windows-implement v0.57.0
+      │   └── windows-core v0.57.0
+      │       └── windows v0.57.0
+      │           └── sysinfo v0.33.1
+      │               ├── izumi-hub v0.1.0 (*)
+      │               └── izumi-pipeline v0.1.0 (*)
+      ├── windows-implement v0.60.2
+      │   └── windows-core v0.62.2
+      │       └── iana-time-zone v0.1.65
+      │           └── chrono v0.4.45
+      │               ├── izumi-cli v0.1.0 (*)
+      │               ├── izumi-db v0.1.0
+      │               │   ├── izumi-cli v0.1.0 (*)
+      │               │   ├── izumi-mcp v0.1.0 (*)
+      │               │   └── izumi-pipeline v0.1.0 (*)
+      │               ├── izumi-hub v0.1.0 (*)
+      │               ├── izumi-sync v0.1.0 (*)
+      │               ├── rmcp v3.12.1 (*)
+      │               └── schemars v1.2.3
+      │                   └── rmcp v3.12.1 (*)
+      ├── windows-interface v0.57.0
+      │   └── windows-core v0.57.0 (*)
+      └── windows-interface v0.59.3
+          └── windows-core v0.62.2 (*)
+    ├ syn v3.0.10
+      ├── async-trait v0.1.92
+      │   └── izumi-hub v0.1.0
+      │       └── izumi-cli v0.1.0
+      ├── bindgen v0.73.2
+      │   └── (build) ffmpeg-sys-next v9.1.1
+      │       └── ffmpeg-next v9.1.0
+      │           └── opencut-media v0.1.0
+      │               ├── opencut-cli v0.1.0
+      │               └── opencut-render v0.1.0
+      │                   └── opencut-cli v0.1.0 (*)
+      ├── clap_derive v4.6.9
+      │   └── clap v4.6.10
+      │       ├── izumi-cli v0.1.0 (*)
+      │       ├── opencut-cli v0.1.0 (*)
+      │       └── opencut-render v0.1.0 (*)
+      ├── darling_core v0.24.1
+      │   ├── darling v0.24.1
+      │   │   └── rmcp-macros v3.12.1
+      │   │       └── rmcp v3.12.1
+      │   │           └── opencut-cli v0.1.0 (*)
+      │   └── darling_macro v0.24.1
+      │       └── darling v0.24.1 (*)
+      ├── darling_macro v0.24.1 (*)
+      ├── displaydoc v0.2.7
+      │   ├── icu_collections v2.4.0
+      │   │   ├── icu_normalizer v2.4.0
+      │   │   │   └── idna_adapter v1.2.2
+      │   │   │       └── idna v1.1.0
+      │   │   │           └── url v2.5.9
+      │   │   │               ├── reqwest v0.12.28
+      │   │   │               │   ├── izumi-cli v0.1.0 (*)
+      │   │   │               │   ├── izumi-pipeline v0.1.0
+      │   │   │               │   │   └── izumi-cli v0.1.0 (*)
+      │   │   │               │   └── izumi-sync v0.1.0
+      │   │   │               │       └── izumi-cli v0.1.0 (*)
+      │   │   │               └── tower-http v0.6.11
+      │   │   │                   └── reqwest v0.12.28 (*)
+      │   │   ├── icu_properties v2.4.0
+      │   │   │   └── idna_adapter v1.2.2 (*)
+      │   │   └── icu_segmenter v2.4.0
+      │   │       └── textwrap v0.16.4
+      │   │           └── oxc_diagnostics v0.160.0
+      │   │               ├── oxc v0.160.0
+      │   │               │   └── izumi-gate v0.1.0
+      │   │               │       ├── izumi-cli v0.1.0 (*)
+      │   │               │       ├── izumi-mcp v0.1.0
+      │   │               │       │   └── izumi-cli v0.1.0 (*)
+      │   │               │       └── izumi-pipeline v0.1.0 (*)
+      │   │               ├── oxc_ast v0.160.0
+      │   │               │   ├── oxc v0.160.0 (*)
+      │   │               │   ├── oxc_ast_visit v0.160.0
+      │   │               │   │   └── oxc v0.160.0 (*)
+      │   │               │   ├── oxc_ecmascript v0.160.0
+      │   │               │   │   └── oxc_parser v0.160.0
+      │   │               │   │       └── oxc v0.160.0 (*)
+      │   │               │   └── oxc_parser v0.160.0 (*)
+      │   │               ├── oxc_parser v0.160.0 (*)
+      │   │               └── oxc_regular_expression v0.160.0
+      │   │                   ├── oxc v0.160.0 (*)
+      │   │                   ├── oxc_ast v0.160.0 (*)
+      │   │                   └── oxc_parser v0.160.0 (*)
+      │   ├── icu_locale_core v2.4.0
+      │   │   ├── icu_locale_fallback v2.4.0
+      │   │   │   └── icu_segmenter v2.4.0 (*)
+      │   │   ├── icu_properties v2.4.0 (*)
+      │   │   └── icu_provider v2.4.0
+      │   │       ├── icu_locale_fallback v2.4.0 (*)
+      │   │       ├── icu_normalizer v2.4.0 (*)
+      │   │       ├── icu_properties v2.4.0 (*)
+      │   │       └── icu_segmenter v2.4.0 (*)
+      │   ├── icu_properties v2.4.0 (*)
+      │   ├── icu_provider v2.4.0 (*)
+      │   ├── tinystr v0.8.5
+      │   │   ├── icu_locale_core v2.4.0 (*)
+      │   │   └── icu_locale_fallback v2.4.0 (*)
+      │   └── zerotrie v0.2.5
+      │       ├── icu_properties v2.4.0 (*)
+      │       ├── icu_provider v2.4.0 (*)
+      │       └── icu_segmenter v2.4.0 (*)
+      ├── futures-macro v0.3.34
+      │   └── futures-util v0.3.34
+      │       ├── axum v0.8.9
+      │       │   ├── izumi-hub v0.1.0 (*)
+      │       │   ├── (dev) izumi-pipeline v0.1.0 (*)
+      │       │   └── (dev) izumi-sync v0.1.0 (*)
+      │       ├── futures v0.3.34
+      │       │   └── rmcp v3.12.1 (*)
+      │       ├── futures-executor v0.3.34
+      │       │   └── futures v0.3.34 (*)
+      │       ├── hyper-util v0.1.21
+      │       │   ├── axum v0.8.9 (*)
+      │       │   ├── hyper-rustls v0.27.10
+      │       │   │   └── reqwest v0.12.28 (*)
+      │       │   └── reqwest v0.12.28 (*)
+      │       ├── js-sys v0.3.107
+      │       │   ├── chrono v0.4.45
+      │       │   │   ├── izumi-cli v0.1.0 (*)
+      │       │   │   ├── izumi-db v0.1.0
+      │       │   │   │   ├── izumi-cli v0.1.0 (*)
+      │       │   │   │   ├── izumi-mcp v0.1.0 (*)
+      │       │   │   │   └── izumi-pipeline v0.1.0 (*)
+      │       │   │   ├── izumi-hub v0.1.0 (*)
+      │       │   │   ├── izumi-sync v0.1.0 (*)
+      │       │   │   ├── rmcp v3.12.1 (*)
+      │       │   │   └── schemars v1.2.3
+      │       │   │       └── rmcp v3.12.1 (*)
+      │       │   ├── getrandom v0.3.4
+      │       │   │   ├── jsonschema v0.64.1
+      │       │   │   │   └── (dev) izumi-gate v0.1.0 (*)
+      │       │   │   ├── jsonschema-value v0.64.1
+      │       │   │   │   └── jsonschema v0.64.1 (*)
+      │       │   │   └── referencing v0.64.1
+      │       │   │       └── jsonschema v0.64.1 (*)
+      │       │   ├── getrandom v0.4.3
+      │       │   │   ├── ahash v0.8.15
+      │       │   │   │   ├── jsonschema v0.64.1 (*)
+      │       │   │   │   ├── jsonschema-value v0.64.1 (*)
+      │       │   │   │   └── referencing v0.64.1 (*)
+      │       │   │   ├── rand v0.10.4
+      │       │   │   │   └── proptest v1.12.0
+      │       │   │   │       ├── (dev) izumi-gate v0.1.0 (*)
+      │       │   │   │       └── (dev) izumi-vislib v0.1.0
+      │       │   │   │           ├── izumi-cli v0.1.0 (*)
+      │       │   │   │           └── izumi-pipeline v0.1.0 (*)
+      │       │   │   ├── tempfile v3.27.0
+      │       │   │   │   ├── insta v1.49.0
+      │       │   │   │   │   └── (dev) izumi-gate v0.1.0 (*)
+      │       │   │   │   ├── proptest v1.12.0 (*)
+      │       │   │   │   └── rusty-fork v0.3.1
+      │       │   │   │       └── proptest v1.12.0 (*)
+      │       │   │   └── uuid v1.29.3
+      │       │   │       ├── izumi-hub v0.1.0 (*)
+      │       │   │       ├── izumi-pipeline v0.1.0 (*)
+      │       │   │       └── rmcp v3.12.1 (*)
+      │       │   ├── iana-time-zone v0.1.65
+      │       │   │   └── chrono v0.4.45 (*)
+      │       │   ├── reqwest v0.12.28 (*)
+      │       │   ├── wasm-bindgen-futures v0.4.80
+      │       │   │   └── reqwest v0.12.28 (*)
+      │       │   └── web-sys v0.3.107
+      │       │       └── reqwest v0.12.28 (*)
+      │       ├── tower v0.5.3
+      │       │   ├── axum v0.8.9 (*)
+      │       │   ├── (dev) izumi-hub v0.1.0 (*)
+      │       │   ├── reqwest v0.12.28 (*)
+      │       │   └── tower-http v0.6.11 (*)
+      │       └── tower-http v0.6.11 (*)
+      ├── oxc_ast_macros v0.160.0
+      │   ├── oxc_ast v0.160.0 (*)
+      │   ├── oxc_regular_expression v0.160.0 (*)
+      │   ├── oxc_span v0.160.0
+      │   │   ├── oxc v0.160.0 (*)
+      │   │   ├── oxc_ast v0.160.0 (*)
+      │   │   ├── oxc_ast_visit v0.160.0 (*)
+      │   │   ├── oxc_diagnostics v0.160.0 (*)
+      │   │   ├── oxc_ecmascript v0.160.0 (*)
+      │   │   ├── oxc_parser v0.160.0 (*)
+      │   │   ├── oxc_regular_expression v0.160.0 (*)
+      │   │   ├── oxc_str v0.160.0
+      │   │   │   ├── oxc v0.160.0 (*)
+      │   │   │   ├── oxc_ast v0.160.0 (*)
+      │   │   │   ├── oxc_ecmascript v0.160.0 (*)
+      │   │   │   ├── oxc_parser v0.160.0 (*)
+      │   │   │   ├── oxc_regular_expression v0.160.0 (*)
+      │   │   │   └── oxc_syntax v0.160.0
+      │   │   │       ├── oxc v0.160.0 (*)
+      │   │   │       ├── oxc_ast v0.160.0 (*)
+      │   │   │       ├── oxc_ast_visit v0.160.0 (*)
+      │   │   │       ├── oxc_ecmascript v0.160.0 (*)
+      │   │   │       └── oxc_parser v0.160.0 (*)
+      │   │   └── oxc_syntax v0.160.0 (*)
+      │   └── oxc_syntax v0.160.0 (*)
+      ├── pest_generator v2.9.7
+      │   └── pest_derive v2.9.7
+      │       └── insta v1.49.0 (*)
+      ├── ref-cast-impl v1.0.27
+      │   └── ref-cast v1.0.27
+      │       ├── fluent-uri v0.4.1
+      │       │   └── referencing v0.64.1 (*)
+      │       └── schemars v1.2.3 (*)
+      ├── rmcp-macros v3.12.1 (*)
+      ├── schemars_derive v1.2.3
+      │   └── schemars v1.2.3 (*)
+      ├── serde_derive v1.0.229
+      │   └── serde v1.0.229
+      │       ├── ahash v0.8.15 (*)
+      │       ├── chrono v0.4.45 (*)
+      │       ├── email_address v0.2.10
+      │       │   └── jsonschema v0.64.1 (*)
+      │       ├── fluent-uri v0.4.1 (*)
+      │       ├── insta v1.49.0 (*)
+      │       ├── izumi-cli v0.1.0 (*)
+      │       ├── izumi-db v0.1.0 (*)
+      │       ├── izumi-gate v0.1.0 (*)
+      │       ├── izumi-hub v0.1.0 (*)
+      │       ├── izumi-mcp v0.1.0 (*)
+      │       ├── izumi-media v0.1.0
+      │       │   ├── izumi-cli v0.1.0 (*)
+      │       │   └── izumi-pipeline v0.1.0 (*)
+      │       ├── izumi-pipeline v0.1.0 (*)
+      │       ├── izumi-sync v0.1.0 (*)
+      │       ├── izumi-vislib v0.1.0 (*)
+      │       ├── jsonschema v0.64.1 (*)
+      │       ├── opencut-cli v0.1.0 (*)
+      │       ├── opencut-media v0.1.0 (*)
+      │       ├── opencut-project v0.1.0
+      │       │   ├── opencut-cli v0.1.0 (*)
+      │       │   └── opencut-render v0.1.0 (*)
+      │       ├── opencut-render v0.1.0 (*)
+      │       ├── oxc_index v5.0.1
+      │       │   └── oxc_syntax v0.160.0 (*)
+      │       ├── reqwest v0.12.28 (*)
+      │       ├── rmcp v3.12.1 (*)
+      │       ├── schemars v1.2.3 (*)
+      │       ├── serde_urlencoded v0.7.1
+      │       │   ├── axum v0.8.9 (*)
+      │       │   └── reqwest v0.12.28 (*)
+      │       └── smallvec v1.16.6
+      │           ├── ebur128 v0.1.11
+      │           │   └── (dev) opencut-render v0.1.0 (*)
+      │           ├── granit-parser v2.2.0
+      │           │   └── serde-saphyr v2.2.0
+      │           │       └── izumi-gate v0.1.0 (*)
+      │           ├── hyper v1.13.0
+      │           │   ├── axum v0.8.9 (*)
+      │           │   ├── hyper-rustls v0.27.10 (*)
+      │           │   ├── hyper-util v0.1.21 (*)
+      │           │   └── reqwest v0.12.28 (*)
+      │           ├── icu_normalizer v2.4.0 (*)
+      │           ├── icu_segmenter v2.4.0 (*)
+      │           ├── idna v1.1.0 (*)
+      │           ├── oxc_diagnostics v0.160.0 (*)
+      │           ├── parking_lot_core v0.9.12
+      │           │   └── parking_lot v0.12.5
+      │           │       └── referencing v0.64.1 (*)
+      │           ├── rusqlite v0.43.0
+      │           │   ├── izumi-db v0.1.0 (*)
+      │           │   └── izumi-hub v0.1.0 (*)
+      │           ├── serde-saphyr v2.2.0 (*)
+      │           └── tracing-subscriber v0.3.23
+      │               └── izumi-cli v0.1.0 (*)
+      ├── serde_derive_internals v0.30.0
+      │   └── schemars_derive v1.2.3 (*)
+      ├── synstructure v0.14.0
+      │   ├── yoke-derive v0.8.4
+      │   │   └── yoke v0.8.4
+      │   │       ├── icu_collections v2.4.0 (*)
+      │   │       ├── icu_provider v2.4.0 (*)
+      │   │       ├── zerotrie v0.2.5 (*)
+      │   │       └── zerovec v0.11.9
+      │   │           ├── icu_collections v2.4.0 (*)
+      │   │           ├── icu_locale_core v2.4.0 (*)
+      │   │           ├── icu_locale_fallback v2.4.0 (*)
+      │   │           ├── icu_normalizer v2.4.0 (*)
+      │   │           ├── icu_properties v2.4.0 (*)
+      │   │           ├── icu_provider v2.4.0 (*)
+      │   │           ├── icu_segmenter v2.4.0 (*)
+      │   │           ├── potential_utf v0.1.6
+      │   │           │   ├── icu_collections v2.4.0 (*)
+      │   │           │   ├── icu_locale_fallback v2.4.0 (*)
+      │   │           │   └── icu_segmenter v2.4.0 (*)
+      │   │           └── tinystr v0.8.5 (*)
+      │   └── zerofrom-derive v0.1.8
+      │       └── zerofrom v0.1.8
+      │           ├── icu_collections v2.4.0 (*)
+      │           ├── icu_provider v2.4.0 (*)
+      │           ├── yoke v0.8.4 (*)
+      │           ├── zerotrie v0.2.5 (*)
+      │           └── zerovec v0.11.9 (*)
+      ├── thiserror-impl v2.0.21
+      │   └── thiserror v2.0.21
+      │       ├── izumi-db v0.1.0 (*)
+      │       ├── izumi-hub v0.1.0 (*)
+      │       ├── izumi-media v0.1.0 (*)
+      │       ├── izumi-pipeline v0.1.0 (*)
+      │       ├── izumi-sync v0.1.0 (*)
+      │       ├── izumi-vislib v0.1.0 (*)
+      │       ├── opencut-media v0.1.0 (*)
+      │       ├── opencut-project v0.1.0 (*)
+      │       ├── opencut-render v0.1.0 (*)
+      │       ├── rmcp v3.12.1 (*)
+      │       ├── rsqlite-vfs v0.2.0
+      │       │   └── sqlite-wasm-rs v0.6.3
+      │       │       └── rusqlite v0.43.0 (*)
+      │       └── ts-rs v10.1.0
+      │           ├── izumi-pipeline v0.1.0 (*)
+      │           └── izumi-vislib v0.1.0 (*)
+      ├── tokio-macros v2.7.2
+      │   └── tokio v1.54.1
+      │       ├── axum v0.8.9 (*)
+      │       ├── hyper v1.13.0 (*)
+      │       ├── hyper-rustls v0.27.10 (*)
+      │       ├── hyper-util v0.1.21 (*)
+      │       ├── izumi-cli v0.1.0 (*)
+      │       ├── izumi-hub v0.1.0 (*)
+      │       ├── izumi-mcp v0.1.0 (*)
+      │       ├── izumi-media v0.1.0 (*)
+      │       ├── izumi-pipeline v0.1.0 (*)
+      │       ├── izumi-sync v0.1.0 (*)
+      │       ├── opencut-cli v0.1.0 (*)
+      │       ├── reqwest v0.12.28 (*)
+      │       ├── rmcp v3.12.1 (*)
+      │       ├── tokio-rustls v0.26.6
+      │       │   ├── hyper-rustls v0.27.10 (*)
+      │       │   └── reqwest v0.12.28 (*)
+      │       ├── tokio-util v0.7.20
+      │       │   └── rmcp v3.12.1 (*)
+      │       ├── tower v0.5.3 (*)
+      │       └── wasm-bindgen-futures v0.4.80 (*)
+      ├── wasm-bindgen-macro-support v0.2.130
+      │   └── wasm-bindgen-macro v0.2.130
+      │       └── wasm-bindgen v0.2.130
+      │           ├── chrono v0.4.45 (*)
+      │           ├── getrandom v0.3.4 (*)
+      │           ├── getrandom v0.4.3 (*)
+      │           ├── iana-time-zone v0.1.65 (*)
+      │           ├── js-sys v0.3.107 (*)
+      │           ├── reqwest v0.12.28 (*)
+      │           ├── wasm-bindgen-futures v0.4.80 (*)
+      │           └── web-sys v0.3.107 (*)
+      ├── yoke-derive v0.8.4 (*)
+      ├── zerofrom-derive v0.1.8 (*)
+      └── zerovec-derive v0.11.7
+          └── zerovec v0.11.9 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'windows-core'
+    ┌─ D:\AI\izumi-studio-rust/Cargo.lock:369:1
+    │  
+369 │ ╭ windows-core 0.57.0 registry+https://github.com/rust-lang/crates.io-index
+370 │ │ windows-core 0.62.2 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ windows-core v0.57.0
+      └── windows v0.57.0
+          └── sysinfo v0.33.1
+              ├── izumi-hub v0.1.0
+              │   └── izumi-cli v0.1.0
+              └── izumi-pipeline v0.1.0
+                  └── izumi-cli v0.1.0 (*)
+    ├ windows-core v0.62.2
+      └── iana-time-zone v0.1.65
+          └── chrono v0.4.45
+              ├── izumi-cli v0.1.0
+              ├── izumi-db v0.1.0
+              │   ├── izumi-cli v0.1.0 (*)
+              │   ├── izumi-mcp v0.1.0
+              │   │   └── izumi-cli v0.1.0 (*)
+              │   └── izumi-pipeline v0.1.0
+              │       └── izumi-cli v0.1.0 (*)
+              ├── izumi-hub v0.1.0
+              │   └── izumi-cli v0.1.0 (*)
+              ├── izumi-sync v0.1.0
+              │   └── izumi-cli v0.1.0 (*)
+              ├── rmcp v3.12.1
+              │   └── opencut-cli v0.1.0
+              └── schemars v1.2.3
+                  └── rmcp v3.12.1 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'windows-implement'
+    ┌─ D:\AI\izumi-studio-rust/Cargo.lock:371:1
+    │  
+371 │ ╭ windows-implement 0.57.0 registry+https://github.com/rust-lang/crates.io-index
+372 │ │ windows-implement 0.60.2 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰──────────────────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ windows-implement v0.57.0
+      └── windows-core v0.57.0
+          └── windows v0.57.0
+              └── sysinfo v0.33.1
+                  ├── izumi-hub v0.1.0
+                  │   └── izumi-cli v0.1.0
+                  └── izumi-pipeline v0.1.0
+                      └── izumi-cli v0.1.0 (*)
+    ├ windows-implement v0.60.2
+      └── windows-core v0.62.2
+          └── iana-time-zone v0.1.65
+              └── chrono v0.4.45
+                  ├── izumi-cli v0.1.0
+                  ├── izumi-db v0.1.0
+                  │   ├── izumi-cli v0.1.0 (*)
+                  │   ├── izumi-mcp v0.1.0
+                  │   │   └── izumi-cli v0.1.0 (*)
+                  │   └── izumi-pipeline v0.1.0
+                  │       └── izumi-cli v0.1.0 (*)
+                  ├── izumi-hub v0.1.0
+                  │   └── izumi-cli v0.1.0 (*)
+                  ├── izumi-sync v0.1.0
+                  │   └── izumi-cli v0.1.0 (*)
+                  ├── rmcp v3.12.1
+                  │   └── opencut-cli v0.1.0
+                  └── schemars v1.2.3
+                      └── rmcp v3.12.1 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'windows-interface'
+    ┌─ D:\AI\izumi-studio-rust/Cargo.lock:373:1
+    │  
+373 │ ╭ windows-interface 0.57.0 registry+https://github.com/rust-lang/crates.io-index
+374 │ │ windows-interface 0.59.3 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰──────────────────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ windows-interface v0.57.0
+      └── windows-core v0.57.0
+          └── windows v0.57.0
+              └── sysinfo v0.33.1
+                  ├── izumi-hub v0.1.0
+                  │   └── izumi-cli v0.1.0
+                  └── izumi-pipeline v0.1.0
+                      └── izumi-cli v0.1.0 (*)
+    ├ windows-interface v0.59.3
+      └── windows-core v0.62.2
+          └── iana-time-zone v0.1.65
+              └── chrono v0.4.45
+                  ├── izumi-cli v0.1.0
+                  ├── izumi-db v0.1.0
+                  │   ├── izumi-cli v0.1.0 (*)
+                  │   ├── izumi-mcp v0.1.0
+                  │   │   └── izumi-cli v0.1.0 (*)
+                  │   └── izumi-pipeline v0.1.0
+                  │       └── izumi-cli v0.1.0 (*)
+                  ├── izumi-hub v0.1.0
+                  │   └── izumi-cli v0.1.0 (*)
+                  ├── izumi-sync v0.1.0
+                  │   └── izumi-cli v0.1.0 (*)
+                  ├── rmcp v3.12.1
+                  │   └── opencut-cli v0.1.0
+                  └── schemars v1.2.3
+                      └── rmcp v3.12.1 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'windows-result'
+    ┌─ D:\AI\izumi-studio-rust/Cargo.lock:376:1
+    │  
+376 │ ╭ windows-result 0.1.2 registry+https://github.com/rust-lang/crates.io-index
+377 │ │ windows-result 0.4.1 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰──────────────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ windows-result v0.1.2
+      └── windows-core v0.57.0
+          └── windows v0.57.0
+              └── sysinfo v0.33.1
+                  ├── izumi-hub v0.1.0
+                  │   └── izumi-cli v0.1.0
+                  └── izumi-pipeline v0.1.0
+                      └── izumi-cli v0.1.0 (*)
+    ├ windows-result v0.4.1
+      └── windows-core v0.62.2
+          └── iana-time-zone v0.1.65
+              └── chrono v0.4.45
+                  ├── izumi-cli v0.1.0
+                  ├── izumi-db v0.1.0
+                  │   ├── izumi-cli v0.1.0 (*)
+                  │   ├── izumi-mcp v0.1.0
+                  │   │   └── izumi-cli v0.1.0 (*)
+                  │   └── izumi-pipeline v0.1.0
+                  │       └── izumi-cli v0.1.0 (*)
+                  ├── izumi-hub v0.1.0
+                  │   └── izumi-cli v0.1.0 (*)
+                  ├── izumi-sync v0.1.0
+                  │   └── izumi-cli v0.1.0 (*)
+                  ├── rmcp v3.12.1
+                  │   └── opencut-cli v0.1.0
+                  └── schemars v1.2.3
+                      └── rmcp v3.12.1 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'windows-sys'
+    ┌─ D:\AI\izumi-studio-rust/Cargo.lock:379:1
+    │  
+379 │ ╭ windows-sys 0.52.0 registry+https://github.com/rust-lang/crates.io-index
+380 │ │ windows-sys 0.61.2 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰────────────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ windows-sys v0.52.0
+      └── ring v0.17.14
+          ├── rustls v0.23.47
+          │   ├── hyper-rustls v0.27.10
+          │   │   └── reqwest v0.12.28
+          │   │       ├── izumi-cli v0.1.0
+          │   │       ├── izumi-pipeline v0.1.0
+          │   │       │   └── izumi-cli v0.1.0 (*)
+          │   │       └── izumi-sync v0.1.0
+          │   │           └── izumi-cli v0.1.0 (*)
+          │   ├── reqwest v0.12.28 (*)
+          │   └── tokio-rustls v0.26.6
+          │       ├── hyper-rustls v0.27.10 (*)
+          │       └── reqwest v0.12.28 (*)
+          └── rustls-webpki v0.103.17
+              └── rustls v0.23.47 (*)
+    ├ windows-sys v0.61.2
+      ├── anstyle-query v1.1.5
+      │   └── anstream v1.0.0
+      │       └── clap_builder v4.6.10
+      │           └── clap v4.6.10
+      │               ├── izumi-cli v0.1.0
+      │               ├── opencut-cli v0.1.0
+      │               └── opencut-render v0.1.0
+      │                   └── opencut-cli v0.1.0 (*)
+      ├── anstyle-wincon v3.0.11
+      │   └── anstream v1.0.0 (*)
+      ├── console v0.16.6
+      │   └── insta v1.49.0
+      │       └── (dev) izumi-gate v0.1.0
+      │           ├── izumi-cli v0.1.0 (*)
+      │           ├── izumi-mcp v0.1.0
+      │           │   └── izumi-cli v0.1.0 (*)
+      │           └── izumi-pipeline v0.1.0
+      │               └── izumi-cli v0.1.0 (*)
+      ├── errno v0.3.15
+      │   ├── rustix v1.1.6
+      │   │   └── tempfile v3.27.0
+      │   │       ├── insta v1.49.0 (*)
+      │   │       ├── proptest v1.12.0
+      │   │       │   ├── (dev) izumi-gate v0.1.0 (*)
+      │   │       │   └── (dev) izumi-vislib v0.1.0
+      │   │       │       ├── izumi-cli v0.1.0 (*)
+      │   │       │       └── izumi-pipeline v0.1.0 (*)
+      │   │       └── rusty-fork v0.3.1
+      │   │           └── proptest v1.12.0 (*)
+      │   └── signal-hook-registry v1.4.8
+      │       └── tokio v1.54.1
+      │           ├── axum v0.8.9
+      │           │   ├── izumi-hub v0.1.0
+      │           │   │   └── izumi-cli v0.1.0 (*)
+      │           │   ├── (dev) izumi-pipeline v0.1.0 (*)
+      │           │   └── (dev) izumi-sync v0.1.0
+      │           │       └── izumi-cli v0.1.0 (*)
+      │           ├── hyper v1.13.0
+      │           │   ├── axum v0.8.9 (*)
+      │           │   ├── hyper-rustls v0.27.10
+      │           │   │   └── reqwest v0.12.28
+      │           │   │       ├── izumi-cli v0.1.0 (*)
+      │           │   │       ├── izumi-pipeline v0.1.0 (*)
+      │           │   │       └── izumi-sync v0.1.0 (*)
+      │           │   ├── hyper-util v0.1.21
+      │           │   │   ├── axum v0.8.9 (*)
+      │           │   │   ├── hyper-rustls v0.27.10 (*)
+      │           │   │   └── reqwest v0.12.28 (*)
+      │           │   └── reqwest v0.12.28 (*)
+      │           ├── hyper-rustls v0.27.10 (*)
+      │           ├── hyper-util v0.1.21 (*)
+      │           ├── izumi-cli v0.1.0 (*)
+      │           ├── izumi-hub v0.1.0 (*)
+      │           ├── izumi-mcp v0.1.0 (*)
+      │           ├── izumi-media v0.1.0
+      │           │   ├── izumi-cli v0.1.0 (*)
+      │           │   └── izumi-pipeline v0.1.0 (*)
+      │           ├── izumi-pipeline v0.1.0 (*)
+      │           ├── izumi-sync v0.1.0 (*)
+      │           ├── opencut-cli v0.1.0 (*)
+      │           ├── reqwest v0.12.28 (*)
+      │           ├── rmcp v3.12.1
+      │           │   └── opencut-cli v0.1.0 (*)
+      │           ├── tokio-rustls v0.26.6
+      │           │   ├── hyper-rustls v0.27.10 (*)
+      │           │   └── reqwest v0.12.28 (*)
+      │           ├── tokio-util v0.7.20
+      │           │   └── rmcp v3.12.1 (*)
+      │           ├── tower v0.5.3
+      │           │   ├── axum v0.8.9 (*)
+      │           │   ├── (dev) izumi-hub v0.1.0 (*)
+      │           │   ├── reqwest v0.12.28 (*)
+      │           │   └── tower-http v0.6.11
+      │           │       └── reqwest v0.12.28 (*)
+      │           └── wasm-bindgen-futures v0.4.80
+      │               └── reqwest v0.12.28 (*)
+      ├── mio v1.2.5
+      │   └── tokio v1.54.1 (*)
+      ├── nu-ansi-term v0.50.3
+      │   └── tracing-subscriber v0.3.23
+      │       └── izumi-cli v0.1.0 (*)
+      ├── rustix v1.1.6 (*)
+      ├── socket2 v0.6.5
+      │   ├── hyper-util v0.1.21 (*)
+      │   └── tokio v1.54.1 (*)
+      ├── stacker v0.1.25
+      │   └── pest_stack_guard v1.0.1
+      │       └── pest v2.9.7
+      │           ├── insta v1.49.0 (*)
+      │           ├── pest_derive v2.9.7
+      │           │   └── insta v1.49.0 (*)
+      │           ├── pest_generator v2.9.7
+      │           │   └── pest_derive v2.9.7 (*)
+      │           └── pest_meta v2.9.7
+      │               └── pest_generator v2.9.7 (*)
+      ├── tempfile v3.27.0 (*)
+      ├── tokio v1.54.1 (*)
+      └── winapi-util v0.1.11
+          ├── same-file v1.0.6
+          │   └── walkdir v2.5.1
+          │       ├── izumi-gate v0.1.0 (*)
+          │       ├── izumi-sync v0.1.0 (*)
+          │       └── izumi-vislib v0.1.0 (*)
+          ├── termcolor v1.4.1
+          │   └── ts-rs-macros v10.1.0
+          │       └── ts-rs v10.1.0
+          │           ├── izumi-pipeline v0.1.0 (*)
+          │           └── izumi-vislib v0.1.0 (*)
+          └── walkdir v2.5.1 (*)
+
+warning[yanked]: detected yanked crate (try `cargo update -p serde`)
+    ┌─ D:\AI\izumi-studio-rust/Cargo.lock:270:1
+    │
+270 │ serde 1.0.229 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ yanked version
+    │
+    ├ serde v1.0.229
+      ├── ahash v0.8.15
+      │   ├── jsonschema v0.64.1
+      │   │   └── (dev) izumi-gate v0.1.0
+      │   │       ├── izumi-cli v0.1.0
+      │   │       ├── izumi-mcp v0.1.0
+      │   │       │   └── izumi-cli v0.1.0 (*)
+      │   │       └── izumi-pipeline v0.1.0
+      │   │           └── izumi-cli v0.1.0 (*)
+      │   ├── jsonschema-value v0.64.1
+      │   │   └── jsonschema v0.64.1 (*)
+      │   └── referencing v0.64.1
+      │       └── jsonschema v0.64.1 (*)
+      ├── chrono v0.4.45
+      │   ├── izumi-cli v0.1.0 (*)
+      │   ├── izumi-db v0.1.0
+      │   │   ├── izumi-cli v0.1.0 (*)
+      │   │   ├── izumi-mcp v0.1.0 (*)
+      │   │   └── izumi-pipeline v0.1.0 (*)
+      │   ├── izumi-hub v0.1.0
+      │   │   └── izumi-cli v0.1.0 (*)
+      │   ├── izumi-sync v0.1.0
+      │   │   └── izumi-cli v0.1.0 (*)
+      │   ├── rmcp v3.12.1
+      │   │   └── opencut-cli v0.1.0
+      │   └── schemars v1.2.3
+      │       └── rmcp v3.12.1 (*)
+      ├── email_address v0.2.10
+      │   └── jsonschema v0.64.1 (*)
+      ├── fluent-uri v0.4.1
+      │   └── referencing v0.64.1 (*)
+      ├── insta v1.49.0
+      │   └── (dev) izumi-gate v0.1.0 (*)
+      ├── izumi-cli v0.1.0 (*)
+      ├── izumi-db v0.1.0 (*)
+      ├── izumi-gate v0.1.0 (*)
+      ├── izumi-hub v0.1.0 (*)
+      ├── izumi-mcp v0.1.0 (*)
+      ├── izumi-media v0.1.0
+      │   ├── izumi-cli v0.1.0 (*)
+      │   └── izumi-pipeline v0.1.0 (*)
+      ├── izumi-pipeline v0.1.0 (*)
+      ├── izumi-sync v0.1.0 (*)
+      ├── izumi-vislib v0.1.0
+      │   ├── izumi-cli v0.1.0 (*)
+      │   └── izumi-pipeline v0.1.0 (*)
+      ├── jsonschema v0.64.1 (*)
+      ├── opencut-cli v0.1.0 (*)
+      ├── opencut-media v0.1.0
+      │   ├── opencut-cli v0.1.0 (*)
+      │   └── opencut-render v0.1.0
+      │       └── opencut-cli v0.1.0 (*)
+      ├── opencut-project v0.1.0
+      │   ├── opencut-cli v0.1.0 (*)
+      │   └── opencut-render v0.1.0 (*)
+      ├── opencut-render v0.1.0 (*)
+      ├── oxc_index v5.0.1
+      │   └── oxc_syntax v0.160.0
+      │       ├── oxc v0.160.0
+      │       │   └── izumi-gate v0.1.0 (*)
+      │       ├── oxc_ast v0.160.0
+      │       │   ├── oxc v0.160.0 (*)
+      │       │   ├── oxc_ast_visit v0.160.0
+      │       │   │   └── oxc v0.160.0 (*)
+      │       │   ├── oxc_ecmascript v0.160.0
+      │       │   │   └── oxc_parser v0.160.0
+      │       │   │       └── oxc v0.160.0 (*)
+      │       │   └── oxc_parser v0.160.0 (*)
+      │       ├── oxc_ast_visit v0.160.0 (*)
+      │       ├── oxc_ecmascript v0.160.0 (*)
+      │       └── oxc_parser v0.160.0 (*)
+      ├── reqwest v0.12.28
+      │   ├── izumi-cli v0.1.0 (*)
+      │   ├── izumi-pipeline v0.1.0 (*)
+      │   └── izumi-sync v0.1.0 (*)
+      ├── rmcp v3.12.1 (*)
+      ├── schemars v1.2.3 (*)
+      ├── serde_urlencoded v0.7.1
+      │   ├── axum v0.8.9
+      │   │   ├── izumi-hub v0.1.0 (*)
+      │   │   ├── (dev) izumi-pipeline v0.1.0 (*)
+      │   │   └── (dev) izumi-sync v0.1.0 (*)
+      │   └── reqwest v0.12.28 (*)
+      └── smallvec v1.16.6
+          ├── ebur128 v0.1.11
+          │   └── (dev) opencut-render v0.1.0 (*)
+          ├── granit-parser v2.2.0
+          │   └── serde-saphyr v2.2.0
+          │       └── izumi-gate v0.1.0 (*)
+          ├── hyper v1.13.0
+          │   ├── axum v0.8.9 (*)
+          │   ├── hyper-rustls v0.27.10
+          │   │   └── reqwest v0.12.28 (*)
+          │   ├── hyper-util v0.1.21
+          │   │   ├── axum v0.8.9 (*)
+          │   │   ├── hyper-rustls v0.27.10 (*)
+          │   │   └── reqwest v0.12.28 (*)
+          │   └── reqwest v0.12.28 (*)
+          ├── icu_normalizer v2.4.0
+          │   └── idna_adapter v1.2.2
+          │       └── idna v1.1.0
+          │           └── url v2.5.9
+          │               ├── reqwest v0.12.28 (*)
+          │               └── tower-http v0.6.11
+          │                   └── reqwest v0.12.28 (*)
+          ├── icu_segmenter v2.4.0
+          │   └── textwrap v0.16.4
+          │       └── oxc_diagnostics v0.160.0
+          │           ├── oxc v0.160.0 (*)
+          │           ├── oxc_ast v0.160.0 (*)
+          │           ├── oxc_parser v0.160.0 (*)
+          │           └── oxc_regular_expression v0.160.0
+          │               ├── oxc v0.160.0 (*)
+          │               ├── oxc_ast v0.160.0 (*)
+          │               └── oxc_parser v0.160.0 (*)
+          ├── idna v1.1.0 (*)
+          ├── oxc_diagnostics v0.160.0 (*)
+          ├── parking_lot_core v0.9.12
+          │   └── parking_lot v0.12.5
+          │       └── referencing v0.64.1 (*)
+          ├── rusqlite v0.43.0
+          │   ├── izumi-db v0.1.0 (*)
+          │   └── izumi-hub v0.1.0 (*)
+          ├── serde-saphyr v2.2.0 (*)
+          └── tracing-subscriber v0.3.23
+              └── izumi-cli v0.1.0 (*)
+
+warning[yanked]: detected yanked crate (`cargo update -p serde_core` will most likely not work)
+    ┌─ D:\AI\izumi-studio-rust/Cargo.lock:272:1
+    │
+272 │ serde_core 1.0.229 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ yanked version
+    │
+    ├ 1 dependent has version requirements that preclude updating:
+    ├ serde = 1.0.229
+    ├   - serde_core = '=1.0.229'
+    ├ serde_core v1.0.229
+      ├── axum v0.8.9
+      │   ├── izumi-hub v0.1.0
+      │   │   └── izumi-cli v0.1.0
+      │   ├── (dev) izumi-pipeline v0.1.0
+      │   │   └── izumi-cli v0.1.0 (*)
+      │   └── (dev) izumi-sync v0.1.0
+      │       └── izumi-cli v0.1.0 (*)
+      ├── indexmap v2.14.2
+      │   ├── rmcp v3.12.1
+      │   │   └── opencut-cli v0.1.0
+      │   └── toml_edit v0.25.21+spec-1.1.0
+      │       ├── izumi-gate v0.1.0
+      │       │   ├── izumi-cli v0.1.0 (*)
+      │       │   ├── izumi-mcp v0.1.0
+      │       │   │   └── izumi-cli v0.1.0 (*)
+      │       │   └── izumi-pipeline v0.1.0 (*)
+      │       └── izumi-vislib v0.1.0
+      │           ├── izumi-cli v0.1.0 (*)
+      │           └── izumi-pipeline v0.1.0 (*)
+      ├── serde v1.0.229
+      │   ├── ahash v0.8.15
+      │   │   ├── jsonschema v0.64.1
+      │   │   │   └── (dev) izumi-gate v0.1.0 (*)
+      │   │   ├── jsonschema-value v0.64.1
+      │   │   │   └── jsonschema v0.64.1 (*)
+      │   │   └── referencing v0.64.1
+      │   │       └── jsonschema v0.64.1 (*)
+      │   ├── chrono v0.4.45
+      │   │   ├── izumi-cli v0.1.0 (*)
+      │   │   ├── izumi-db v0.1.0
+      │   │   │   ├── izumi-cli v0.1.0 (*)
+      │   │   │   ├── izumi-mcp v0.1.0 (*)
+      │   │   │   └── izumi-pipeline v0.1.0 (*)
+      │   │   ├── izumi-hub v0.1.0 (*)
+      │   │   ├── izumi-sync v0.1.0 (*)
+      │   │   ├── rmcp v3.12.1 (*)
+      │   │   └── schemars v1.2.3
+      │   │       └── rmcp v3.12.1 (*)
+      │   ├── email_address v0.2.10
+      │   │   └── jsonschema v0.64.1 (*)
+      │   ├── fluent-uri v0.4.1
+      │   │   └── referencing v0.64.1 (*)
+      │   ├── insta v1.49.0
+      │   │   └── (dev) izumi-gate v0.1.0 (*)
+      │   ├── izumi-cli v0.1.0 (*)
+      │   ├── izumi-db v0.1.0 (*)
+      │   ├── izumi-gate v0.1.0 (*)
+      │   ├── izumi-hub v0.1.0 (*)
+      │   ├── izumi-mcp v0.1.0 (*)
+      │   ├── izumi-media v0.1.0
+      │   │   ├── izumi-cli v0.1.0 (*)
+      │   │   └── izumi-pipeline v0.1.0 (*)
+      │   ├── izumi-pipeline v0.1.0 (*)
+      │   ├── izumi-sync v0.1.0 (*)
+      │   ├── izumi-vislib v0.1.0 (*)
+      │   ├── jsonschema v0.64.1 (*)
+      │   ├── opencut-cli v0.1.0 (*)
+      │   ├── opencut-media v0.1.0
+      │   │   ├── opencut-cli v0.1.0 (*)
+      │   │   └── opencut-render v0.1.0
+      │   │       └── opencut-cli v0.1.0 (*)
+      │   ├── opencut-project v0.1.0
+      │   │   ├── opencut-cli v0.1.0 (*)
+      │   │   └── opencut-render v0.1.0 (*)
+      │   ├── opencut-render v0.1.0 (*)
+      │   ├── oxc_index v5.0.1
+      │   │   └── oxc_syntax v0.160.0
+      │   │       ├── oxc v0.160.0
+      │   │       │   └── izumi-gate v0.1.0 (*)
+      │   │       ├── oxc_ast v0.160.0
+      │   │       │   ├── oxc v0.160.0 (*)
+      │   │       │   ├── oxc_ast_visit v0.160.0
+      │   │       │   │   └── oxc v0.160.0 (*)
+      │   │       │   ├── oxc_ecmascript v0.160.0
+      │   │       │   │   └── oxc_parser v0.160.0
+      │   │       │   │       └── oxc v0.160.0 (*)
+      │   │       │   └── oxc_parser v0.160.0 (*)
+      │   │       ├── oxc_ast_visit v0.160.0 (*)
+      │   │       ├── oxc_ecmascript v0.160.0 (*)
+      │   │       └── oxc_parser v0.160.0 (*)
+      │   ├── reqwest v0.12.28
+      │   │   ├── izumi-cli v0.1.0 (*)
+      │   │   ├── izumi-pipeline v0.1.0 (*)
+      │   │   └── izumi-sync v0.1.0 (*)
+      │   ├── rmcp v3.12.1 (*)
+      │   ├── schemars v1.2.3 (*)
+      │   ├── serde_urlencoded v0.7.1
+      │   │   ├── axum v0.8.9 (*)
+      │   │   └── reqwest v0.12.28 (*)
+      │   └── smallvec v1.16.6
+      │       ├── ebur128 v0.1.11
+      │       │   └── (dev) opencut-render v0.1.0 (*)
+      │       ├── granit-parser v2.2.0
+      │       │   └── serde-saphyr v2.2.0
+      │       │       └── izumi-gate v0.1.0 (*)
+      │       ├── hyper v1.13.0
+      │       │   ├── axum v0.8.9 (*)
+      │       │   ├── hyper-rustls v0.27.10
+      │       │   │   └── reqwest v0.12.28 (*)
+      │       │   ├── hyper-util v0.1.21
+      │       │   │   ├── axum v0.8.9 (*)
+      │       │   │   ├── hyper-rustls v0.27.10 (*)
+      │       │   │   └── reqwest v0.12.28 (*)
+      │       │   └── reqwest v0.12.28 (*)
+      │       ├── icu_normalizer v2.4.0
+      │       │   └── idna_adapter v1.2.2
+      │       │       └── idna v1.1.0
+      │       │           └── url v2.5.9
+      │       │               ├── reqwest v0.12.28 (*)
+      │       │               └── tower-http v0.6.11
+      │       │                   └── reqwest v0.12.28 (*)
+      │       ├── icu_segmenter v2.4.0
+      │       │   └── textwrap v0.16.4
+      │       │       └── oxc_diagnostics v0.160.0
+      │       │           ├── oxc v0.160.0 (*)
+      │       │           ├── oxc_ast v0.160.0 (*)
+      │       │           ├── oxc_parser v0.160.0 (*)
+      │       │           └── oxc_regular_expression v0.160.0
+      │       │               ├── oxc v0.160.0 (*)
+      │       │               ├── oxc_ast v0.160.0 (*)
+      │       │               └── oxc_parser v0.160.0 (*)
+      │       ├── idna v1.1.0 (*)
+      │       ├── oxc_diagnostics v0.160.0 (*)
+      │       ├── parking_lot_core v0.9.12
+      │       │   └── parking_lot v0.12.5
+      │       │       └── referencing v0.64.1 (*)
+      │       ├── rusqlite v0.43.0
+      │       │   ├── izumi-db v0.1.0 (*)
+      │       │   └── izumi-hub v0.1.0 (*)
+      │       ├── serde-saphyr v2.2.0 (*)
+      │       └── tracing-subscriber v0.3.23
+      │           └── izumi-cli v0.1.0 (*)
+      ├── serde-saphyr v2.2.0 (*)
+      ├── serde_json v1.0.157
+      │   ├── axum v0.8.9 (*)
+      │   ├── izumi-cli v0.1.0 (*)
+      │   ├── izumi-gate v0.1.0 (*)
+      │   ├── izumi-hub v0.1.0 (*)
+      │   ├── izumi-mcp v0.1.0 (*)
+      │   ├── izumi-media v0.1.0 (*)
+      │   ├── izumi-pipeline v0.1.0 (*)
+      │   ├── izumi-sync v0.1.0 (*)
+      │   ├── izumi-vislib v0.1.0 (*)
+      │   ├── jsonschema v0.64.1 (*)
+      │   ├── jsonschema-value v0.64.1 (*)
+      │   ├── opencut-cli v0.1.0 (*)
+      │   ├── opencut-media v0.1.0 (*)
+      │   ├── opencut-project v0.1.0 (*)
+      │   ├── opencut-render v0.1.0 (*)
+      │   ├── referencing v0.64.1 (*)
+      │   ├── reqwest v0.12.28 (*)
+      │   ├── rmcp v3.12.1 (*)
+      │   ├── rmcp-macros v3.12.1
+      │   │   └── rmcp v3.12.1 (*)
+      │   ├── schemars v1.2.3 (*)
+      │   └── ts-rs v10.1.0
+      │       ├── izumi-pipeline v0.1.0 (*)
+      │       └── izumi-vislib v0.1.0 (*)
+      ├── serde_path_to_error v0.1.20
+      │   └── axum v0.8.9 (*)
+      └── uuid v1.29.3
+          ├── izumi-hub v0.1.0 (*)
+          ├── izumi-pipeline v0.1.0 (*)
+          └── rmcp v3.12.1 (*)
+
+warning[yanked]: detected yanked crate (try `cargo update -p serde_derive`)
+    ┌─ D:\AI\izumi-studio-rust/Cargo.lock:273:1
+    │
+273 │ serde_derive 1.0.229 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ yanked version
+    │
+    ├ serde_derive v1.0.229
+      └── serde v1.0.229
+          ├── ahash v0.8.15
+          │   ├── jsonschema v0.64.1
+          │   │   └── (dev) izumi-gate v0.1.0
+          │   │       ├── izumi-cli v0.1.0
+          │   │       ├── izumi-mcp v0.1.0
+          │   │       │   └── izumi-cli v0.1.0 (*)
+          │   │       └── izumi-pipeline v0.1.0
+          │   │           └── izumi-cli v0.1.0 (*)
+          │   ├── jsonschema-value v0.64.1
+          │   │   └── jsonschema v0.64.1 (*)
+          │   └── referencing v0.64.1
+          │       └── jsonschema v0.64.1 (*)
+          ├── chrono v0.4.45
+          │   ├── izumi-cli v0.1.0 (*)
+          │   ├── izumi-db v0.1.0
+          │   │   ├── izumi-cli v0.1.0 (*)
+          │   │   ├── izumi-mcp v0.1.0 (*)
+          │   │   └── izumi-pipeline v0.1.0 (*)
+          │   ├── izumi-hub v0.1.0
+          │   │   └── izumi-cli v0.1.0 (*)
+          │   ├── izumi-sync v0.1.0
+          │   │   └── izumi-cli v0.1.0 (*)
+          │   ├── rmcp v3.12.1
+          │   │   └── opencut-cli v0.1.0
+          │   └── schemars v1.2.3
+          │       └── rmcp v3.12.1 (*)
+          ├── email_address v0.2.10
+          │   └── jsonschema v0.64.1 (*)
+          ├── fluent-uri v0.4.1
+          │   └── referencing v0.64.1 (*)
+          ├── insta v1.49.0
+          │   └── (dev) izumi-gate v0.1.0 (*)
+          ├── izumi-cli v0.1.0 (*)
+          ├── izumi-db v0.1.0 (*)
+          ├── izumi-gate v0.1.0 (*)
+          ├── izumi-hub v0.1.0 (*)
+          ├── izumi-mcp v0.1.0 (*)
+          ├── izumi-media v0.1.0
+          │   ├── izumi-cli v0.1.0 (*)
+          │   └── izumi-pipeline v0.1.0 (*)
+          ├── izumi-pipeline v0.1.0 (*)
+          ├── izumi-sync v0.1.0 (*)
+          ├── izumi-vislib v0.1.0
+          │   ├── izumi-cli v0.1.0 (*)
+          │   └── izumi-pipeline v0.1.0 (*)
+          ├── jsonschema v0.64.1 (*)
+          ├── opencut-cli v0.1.0 (*)
+          ├── opencut-media v0.1.0
+          │   ├── opencut-cli v0.1.0 (*)
+          │   └── opencut-render v0.1.0
+          │       └── opencut-cli v0.1.0 (*)
+          ├── opencut-project v0.1.0
+          │   ├── opencut-cli v0.1.0 (*)
+          │   └── opencut-render v0.1.0 (*)
+          ├── opencut-render v0.1.0 (*)
+          ├── oxc_index v5.0.1
+          │   └── oxc_syntax v0.160.0
+          │       ├── oxc v0.160.0
+          │       │   └── izumi-gate v0.1.0 (*)
+          │       ├── oxc_ast v0.160.0
+          │       │   ├── oxc v0.160.0 (*)
+          │       │   ├── oxc_ast_visit v0.160.0
+          │       │   │   └── oxc v0.160.0 (*)
+          │       │   ├── oxc_ecmascript v0.160.0
+          │       │   │   └── oxc_parser v0.160.0
+          │       │   │       └── oxc v0.160.0 (*)
+          │       │   └── oxc_parser v0.160.0 (*)
+          │       ├── oxc_ast_visit v0.160.0 (*)
+          │       ├── oxc_ecmascript v0.160.0 (*)
+          │       └── oxc_parser v0.160.0 (*)
+          ├── reqwest v0.12.28
+          │   ├── izumi-cli v0.1.0 (*)
+          │   ├── izumi-pipeline v0.1.0 (*)
+          │   └── izumi-sync v0.1.0 (*)
+          ├── rmcp v3.12.1 (*)
+          ├── schemars v1.2.3 (*)
+          ├── serde_urlencoded v0.7.1
+          │   ├── axum v0.8.9
+          │   │   ├── izumi-hub v0.1.0 (*)
+          │   │   ├── (dev) izumi-pipeline v0.1.0 (*)
+          │   │   └── (dev) izumi-sync v0.1.0 (*)
+          │   └── reqwest v0.12.28 (*)
+          └── smallvec v1.16.6
+              ├── ebur128 v0.1.11
+              │   └── (dev) opencut-render v0.1.0 (*)
+              ├── granit-parser v2.2.0
+              │   └── serde-saphyr v2.2.0
+              │       └── izumi-gate v0.1.0 (*)
+              ├── hyper v1.13.0
+              │   ├── axum v0.8.9 (*)
+              │   ├── hyper-rustls v0.27.10
+              │   │   └── reqwest v0.12.28 (*)
+              │   ├── hyper-util v0.1.21
+              │   │   ├── axum v0.8.9 (*)
+              │   │   ├── hyper-rustls v0.27.10 (*)
+              │   │   └── reqwest v0.12.28 (*)
+              │   └── reqwest v0.12.28 (*)
+              ├── icu_normalizer v2.4.0
+              │   └── idna_adapter v1.2.2
+              │       └── idna v1.1.0
+              │           └── url v2.5.9
+              │               ├── reqwest v0.12.28 (*)
+              │               └── tower-http v0.6.11
+              │                   └── reqwest v0.12.28 (*)
+              ├── icu_segmenter v2.4.0
+              │   └── textwrap v0.16.4
+              │       └── oxc_diagnostics v0.160.0
+              │           ├── oxc v0.160.0 (*)
+              │           ├── oxc_ast v0.160.0 (*)
+              │           ├── oxc_parser v0.160.0 (*)
+              │           └── oxc_regular_expression v0.160.0
+              │               ├── oxc v0.160.0 (*)
+              │               ├── oxc_ast v0.160.0 (*)
+              │               └── oxc_parser v0.160.0 (*)
+              ├── idna v1.1.0 (*)
+              ├── oxc_diagnostics v0.160.0 (*)
+              ├── parking_lot_core v0.9.12
+              │   └── parking_lot v0.12.5
+              │       └── referencing v0.64.1 (*)
+              ├── rusqlite v0.43.0
+              │   ├── izumi-db v0.1.0 (*)
+              │   └── izumi-hub v0.1.0 (*)
+              ├── serde-saphyr v2.2.0 (*)
+              └── tracing-subscriber v0.3.23
+                  └── izumi-cli v0.1.0 (*)
+
+advisories ok, bans ok, licenses ok, sources ok

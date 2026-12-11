@@ -1,0 +1,48 @@
+{
+  "job_id": "a0177c6d-f36d-4e5a-8086-e72b9df0df40",
+  "total_duration_ms": 70,
+  "ranked_stages": [
+    {
+      "stage": "blender shot_01_farewell_stage",
+      "phase": "video",
+      "duration_ms": 21,
+      "share_pct": 30.0,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "blender shot_02_farewell_toast",
+      "phase": "video",
+      "duration_ms": 19,
+      "share_pct": 27.1,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "imeji assets",
+      "phase": "image",
+      "duration_ms": 18,
+      "share_pct": 25.7,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "vislib_toml",
+      "phase": "script",
+      "duration_ms": 12,
+      "share_pct": 17.1,
+      "status": "failed",
+      "is_bottleneck": false
+    }
+  ],
+  "queue_wait_ms": 0,
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "cache_saved_ms": 0,
+  "ffmpeg_total_ms": 0,
+  "ffmpeg_output_bytes": 0,
+  "gpu_peak_mb": null,
+  "ram_peak_mb": null,
+  "waste_ratio_pct": 0.0,
+  "recommendations": []
+}

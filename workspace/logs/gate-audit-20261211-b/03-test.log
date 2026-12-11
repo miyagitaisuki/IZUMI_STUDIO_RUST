@@ -1,0 +1,69 @@
+GATE: 03-test
+CMD: /c/Users/miyag/.cargo/bin/cargo test --workspace
+START_UTC: 2026-12-11T08:28:14Z
+   Compiling izumi-vislib v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-vislib)
+   Compiling izumi-gate v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-gate)
+   Compiling izumi-db v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-db)
+   Compiling opencut-media v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\crates\media)
+   Compiling opencut-render v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\crates\render)
+   Compiling opencut-cli v0.1.0 (D:\AI\izumi-studio-rust\apps\opencut\apps\cli)
+   Compiling izumi-pipeline v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-pipeline)
+   Compiling izumi-mcp v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-mcp)
+   Compiling izumi-cli v0.1.0 (D:\AI\izumi-studio-rust\crates\izumi-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5m 27s
+     Running unittests src\main.rs (target\debug\deps\izumi-de94c59977c4b72e.exe)
+
+running 33 tests
+test doctor::tools::tests::optional_tool_failure_maps_to_warn ... ok
+test doctor::tests::overall_is_ok_when_all_ok ... ok
+test doctor::tests::overall_is_fail_when_required_fails ... ok
+test doctor::tests::overall_is_warn_when_optional_warns ... ok
+test doctor::gpu::tests::rejects_empty_or_malformed_output ... ok
+test doctor::tools::tests::parses_node_major_version ... ok
+test doctor::gpu::tests::parses_valid_nvidia_smi_output ... ok
+test gate_cmd::tests::location_formats_all_shapes_without_allocating_for_borrowed_cases ... ok
+test gate_cmd::tests::location_handles_empty_file_name ... ok
+test parity_cmd::tests::empty_optional_fields_skip_without_panicking ... ok
+test parity_cmd::tests::identical_metrics_pass_all_checks ... ok
+test parity_cmd::tests::exceeding_tolerance_and_hash_diff_fail ... ok
+test parity_cmd::tests::format_human_renders_summary_and_status ... ok
+test parity_cmd::tests::nan_loudness_and_missing_frame_fail_safely ... ok
+test parity_cmd::tests::within_tolerance_duration_lufs_peak_passes ... ok
+test parity_cmd::tests::large_frame_sample_list_scales_cleanly ... ok
+test step3_cmd::tests::qc_report_json_flag_defaults_false_and_parses_true ... ok
+test doctor::tools::tests::subprocess_timeout_triggers_cleanly ... FAILED
+test step4_cmd::tests::infer_opencut_repo_dir_extracts_parent_of_lessons ... ok
+test doctor::services::tests::probes_imeji_v2_health_version_and_capabilities ... ok
+test doctor::services::tests::probes_textts_health_capabilities_and_aivis_flag ... ok
+test step4_cmd::tests::parse_build_stage_accepts_all_full_preview ... ok
+test step4_cmd::tests::strip_win_verbatim_removes_extended_prefix ... ok
+test parity_cmd::tests::load_metrics_returns_err_on_missing_or_invalid_file ... ok
+test step4_cmd::tests::find_repo_root_walks_up_from_lesson_dir ... ok
+test step4_cmd::tests::offline_quality_gate_blocks_fail_and_scopes_override_to_run_id ... ok
+test quality_cmd::tests::load_preview_frames_falls_back_to_preview_dir_images_without_manifest ... ok
+test quality_cmd::tests::promote_anchor_rejects_zero_max_kb_and_handles_same_target_safely ... ok
+test quality_cmd::tests::promote_anchor_blocks_overridden_run_without_force_human_approved ... ok
+test quality_cmd::tests::handover_exports_scores_and_overrides_idempotently ... ok
+test quality_cmd::tests::promote_anchor_enforces_size_limit_count_limit_and_writes_sha256 ... ok
+test doctor::tools::tests::check_all_includes_required_release_tools ... ok
+test doctor::services::tests::detects_open_and_closed_tcp_ports ... ok
+
+failures:
+
+---- doctor::tools::tests::subprocess_timeout_triggers_cleanly stdout ----
+
+thread 'doctor::tools::tests::subprocess_timeout_triggers_cleanly' (6632) panicked at crates\izumi-cli\src\doctor\tools.rs:145:9:
+expected command to time out
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    doctor::tools::tests::subprocess_timeout_triggers_cleanly
+
+test result: FAILED. 32 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+
+error: test failed, to rerun pass `-p izumi-cli --bin izumi`
+END_UTC: 2026-12-11T08:33:43Z
+EXIT: 101
+ELAPSED_MS: 328886
+STATUS: FAIL

@@ -1,0 +1,366 @@
+diff --git a/README.md b/README.md
+index f898ebb..07dfd59 100644
+--- a/README.md
++++ b/README.md
+@@ -134,3 +134,4 @@ Cập nhật 2026-12-03 (sau lượt kiểm tra): các mục 1, 2, 4, 5 dưới
+ * **2026-12-08 (nhánh `feat/ch8-assets2b-callers`, `6994ac5`):** Chặng 8 · bước 2 (phần 2): `assets2b` tự bật IMEJI (Hub, rồi script `deploy/`), thêm `resolve_visuals` (`izumi pipeline assets2b --visuals`), bước `imeji assets` chạy trong tiến trình; catalog, `character_pv`, `promo/build`, `lesson_jobs`, `measure_ducking` gọi `izumi` qua `scripts/izumi_bin.py`; `izumi contracts` kiểm các lệnh này với mã clap; vá feature `tokio/fs` của `izumi-media`. CI: ba test `capacity_pipeline` của `izumi-hub` chạy lần lượt vì dùng chung cache toàn cục. Phép kiểm contract bản Rust (`izumi-hub`) cũng hiểu `izumi_bin.py`.
+ * **2026-12-08 (PR #116, nhánh `feat/ch8-native-thumbnail`):** Chặng 8 · bước 2–3: tách `crates/izumi-media/tests/brand_golden.rs` khỏi `brand_intro.py`; thêm `crates/izumi-pipeline/src/thumbnail.rs` (`build_thumbnail_spec` + `render_thumbnail` chuẩn hóa đường dẫn Windows và diệt cây tiến trình khi timeout) và nối `NativeStep::Thumbnail` cho bước `16. thumbnail` trong `plan.rs`/`runner.rs` (giữ `push_step` để `plan_parity` xanh).
+ * **2026-12-08 (PR #117, nhánh `fix/ci-services-speed`):** Ch Guard CI services: job `textts & IMEJI service tests (uv.lock)` chỉ chạy khi diff chạm `services/` (cờ `services` trong `.github/scripts/ci_changes.sh`); thêm `timeout-minutes: 15` cho job, `enable-cache: true` + `cache-dependency-glob: "services/*/uv.lock"` trên `astral-sh/setup-uv@v6`; thay bước "Install ffmpeg" bằng lệnh có `timeout-minutes: 3`, `DEBIAN_FRONTEND=noninteractive`, các tuỳ chọn `Acquire::http::Timeout=15` / `https::Timeout=15` / `Retries=3` và kiểm tra `command -v ffmpeg` trước khi cài. Commit `75d05d5`. Kiểm chứng: `git diff --stat` chỉ 2 file, `bash -n`, YAML `timeout-minutes == 15`, smoke-test `ci_changes.sh` 4 kịch bản (`services=false/true/true/true`), CI run `python-js-ci` (48098522030) `success` (~2 phút 15 giây vs 30–40 phút trước).
++* **2026-12-08 (PR #118A, nhánh `feat/ch8-video-qc-freeze-sidecar`):** Chặng 8 · bước 3a: bổ sung `freezedetect` (`FREEZE_MIN_S = 8.0`, `FREEZE_NOISE = "-60dB"`, chạy chung 1 lượt decode FFmpeg với `blackdetect`, hỗ trợ đóng băng tới EOF và lọc biên 1s) trong `crates/izumi-media/src/video_qc.rs` (+3 unit test); thêm sidecar ML mỏng `apps/opencut/scripts/whisper_sidecar.py` chỉ giải mã PyAV >= 17 và xuất JSON word timestamps (mã thoát `2` thiếu file, `42` thiếu `faster-whisper`, không chứa logic chấm điểm/điều phối).
+diff --git a/apps/opencut/scripts/whisper_sidecar.py b/apps/opencut/scripts/whisper_sidecar.py
+new file mode 100644
+index 0000000..06499be
+--- /dev/null
++++ b/apps/opencut/scripts/whisper_sidecar.py
+@@ -0,0 +1,142 @@
++"""Thin faster-whisper ML sidecar: transcribe audio to JSON word timestamps.
++
++No CER scoring, matching, or orchestration lives here; Rust (`izumi-media`) owns QC.
++Exit codes:
++  0  - success, JSON list on stdout: [{"text": str, "start": float, "end": float}]
++  2  - invalid arguments or audio file not found
++  42 - faster-whisper (or PyAV/numpy) is not installed in this Python environment
++"""
++
++from __future__ import annotations
++
++import argparse
++import json
++import os
++import sys
++from pathlib import Path
++
++DEFAULT_WHISPER_MODEL = os.environ.get("OPENCUT_WHISPER_MODEL", "large-v3-turbo")
++DEFAULT_WHISPER_COMPUTE = os.environ.get("OPENCUT_WHISPER_COMPUTE", "int8")
++DEFAULT_WHISPER_DEVICE = os.environ.get("OPENCUT_WHISPER_DEVICE", "cpu")
++DEFAULT_LANGUAGE = "ja"
++
++
++def _configure_utf8_stdio() -> None:
++    """Force UTF-8 on piped stdio (Windows defaults piped stdout to cp1252)."""
++    for stream in (sys.stdout, sys.stderr):
++        reconfigure = getattr(stream, "reconfigure", None)
++        if callable(reconfigure):
++            reconfigure(encoding="utf-8", errors="replace")
++
++
++def _decode_audio(path: Path, sr: int = 16000):
++    """Decode audio via PyAV directly so PyAV >= 17 works with faster-whisper."""
++    import av
++    import numpy as np
++
++    chunks = []
++    with av.open(str(path), mode="r") as container:
++        if not container.streams.audio:
++            return np.zeros(0, dtype=np.float32)
++        resampler = av.audio.resampler.AudioResampler(
++            format="s16", layout="mono", rate=sr
++        )
++        for frame in container.decode(audio=0):
++            for out in resampler.resample(frame):
++                chunks.append(out.to_ndarray().reshape(-1))
++        for out in resampler.resample(None):
++            chunks.append(out.to_ndarray().reshape(-1))
++    if not chunks:
++        return np.zeros(0, dtype=np.float32)
++    return np.concatenate(chunks).astype(np.float32) / 32768.0
++
++
++def transcribe_file(
++    audio_path: Path,
++    *,
++    model_name: str,
++    compute_type: str,
++    device: str,
++    language: str,
++) -> list[dict]:
++    """Run faster-whisper and return word-level (or segment fallback) JSON records."""
++    try:
++        from faster_whisper import WhisperModel
++    except ImportError as exc:
++        sys.stderr.write(f"MISSING_FASTER_WHISPER: {exc}\n")
++        raise SystemExit(42) from exc
++
++    try:
++        audio = _decode_audio(audio_path)
++    except ImportError as exc:
++        sys.stderr.write(f"MISSING_FASTER_WHISPER: {exc}\n")
++        raise SystemExit(42) from exc
++
++    if len(audio) == 0:
++        return []
++
++    model = WhisperModel(model_name, device=device, compute_type=compute_type)
++    segments, _info = model.transcribe(
++        audio,
++        language=language,
++        word_timestamps=True,
++        vad_filter=True,
++    )
++    words: list[dict] = []
++    for seg in segments:
++        if seg.words:
++            for word in seg.words:
++                txt = (word.word or "").strip()
++                if txt:
++                    words.append(
++                        {
++                            "text": txt,
++                            "start": round(float(word.start), 3),
++                            "end": round(float(word.end), 3),
++                        }
++                    )
++        else:
++            txt = (seg.text or "").strip()
++            if txt:
++                words.append(
++                    {
++                        "text": txt,
++                        "start": round(float(seg.start), 3),
++                        "end": round(float(seg.end), 3),
++                    }
++                )
++    return words
++
++
++def build_parser() -> argparse.ArgumentParser:
++    parser = argparse.ArgumentParser(
++        description="Thin faster-whisper sidecar returning JSON word timestamps."
++    )
++    parser.add_argument("--audio", required=True, help="Path to audio/video file")
++    parser.add_argument("--model", default=DEFAULT_WHISPER_MODEL)
++    parser.add_argument("--compute-type", default=DEFAULT_WHISPER_COMPUTE)
++    parser.add_argument("--device", default=DEFAULT_WHISPER_DEVICE)
++    parser.add_argument("--language", default=DEFAULT_LANGUAGE)
++    return parser
++
++
++def main(argv: list[str] | None = None) -> int:
++    _configure_utf8_stdio()
++    args = build_parser().parse_args(argv)
++    audio_path = Path(args.audio)
++    if not audio_path.is_file():
++        sys.stderr.write(f"AUDIO_NOT_FOUND: {audio_path}\n")
++        return 2
++    words = transcribe_file(
++        audio_path,
++        model_name=args.model,
++        compute_type=args.compute_type,
++        device=args.device,
++        language=args.language,
++    )
++    sys.stdout.write(json.dumps(words, ensure_ascii=False) + "\n")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/crates/izumi-media/src/video_qc.rs b/crates/izumi-media/src/video_qc.rs
+index 0fe6405..cc1a2c7 100644
+--- a/crates/izumi-media/src/video_qc.rs
++++ b/crates/izumi-media/src/video_qc.rs
+@@ -1,4 +1,4 @@
+-//! Kiểm file video cuối: khung, codec, âm lượng, khung đen (`lesson_qc.py video`).
++//! Kiểm file video cuối: khung, codec, âm lượng, khung đen, khung đứng yên (`lesson_qc.py video`).
+ 
+ use std::collections::BTreeMap;
+ use std::path::{Path, PathBuf};
+@@ -15,6 +15,12 @@ const BLACK_PIX_TH: &str = "0.1";
+ /// Fade đen ở đầu/cuối video là cố ý.
+ const BLACK_EDGE_S: f64 = 1.0;
+ const SHORT_MAX_S: f64 = 60.0;
++/// Khung hình đứng yên từ 8 s trở lên báo hiệu render kẹt hoặc thiếu hoạt ảnh.
++const FREEZE_MIN_S: f64 = 8.0;
++/// Ngưỡng nhiễu FFmpeg `freezedetect`.
++const FREEZE_NOISE: &str = "-60dB";
++/// Bỏ qua đoạn tĩnh nằm ở biên đầu/cuối video (intro/outro).
++const FREEZE_EDGE_S: f64 = 1.0;
+ 
+ #[derive(Debug, Clone, Copy, PartialEq, Serialize)]
+ pub struct BlackSegment {
+@@ -23,6 +29,13 @@ pub struct BlackSegment {
+     pub duration_s: f64,
+ }
+ 
++#[derive(Debug, Clone, Copy, PartialEq, Serialize)]
++pub struct FreezeSegment {
++    pub start_s: f64,
++    pub end_s: f64,
++    pub duration_s: f64,
++}
++
+ #[derive(Debug, Clone, PartialEq, Serialize)]
+ pub struct Measured {
+     pub width: u64,
+@@ -32,6 +45,7 @@ pub struct Measured {
+     pub lufs: Option<f64>,
+     pub true_peak_dbfs: Option<f64>,
+     pub black_segments: Vec<BlackSegment>,
++    pub freeze_segments: Vec<FreezeSegment>,
+ }
+ 
+ /// Nội dung `<video>.qc-video.json`.
+@@ -109,12 +123,49 @@ fn black_segments(log: &str, duration: f64) -> Vec<BlackSegment> {
+         .collect()
+ }
+ 
++/// Đoạn khung hình đứng yên >= `FREEZE_MIN_S` nằm trong phần thân video (bỏ biên đầu/cuối).
++fn freeze_segments(log: &str, duration: f64) -> Vec<FreezeSegment> {
++    let field = |line: &str, key: &str| -> Option<f64> {
++        let rest = line.split_once(key)?.1;
++        let val: f64 = rest.split_whitespace().next()?.parse().ok()?;
++        val.is_finite().then_some(val)
++    };
++    let mut raw: Vec<(f64, f64)> = Vec::new();
++    let mut open_start: Option<f64> = None;
++    for line in log.lines() {
++        if let Some(start) = field(line, "freeze_start:") {
++            open_start = Some(start);
++        }
++        if let Some((start, end)) = field(line, "freeze_end:")
++            .and_then(|end| open_start.take().map(|start| (start, end)))
++        {
++            raw.push((start, end));
++        }
++    }
++    if let Some(start) = open_start.filter(|s| duration.is_finite() && duration > *s) {
++        raw.push((start, duration));
++    }
++    let inner_end = (duration - FREEZE_EDGE_S).max(FREEZE_EDGE_S);
++    raw.into_iter()
++        .filter(|(start, end)| {
++            let clamped_start = start.max(FREEZE_EDGE_S);
++            let clamped_end = end.min(inner_end);
++            clamped_end - clamped_start >= FREEZE_MIN_S
++        })
++        .map(|(start, end)| FreezeSegment {
++            start_s: round2(start),
++            end_s: round2(end),
++            duration_s: round2(end - start),
++        })
++        .collect()
++}
++
+ /// Chấm từ kết quả `ffprobe -show_streams -show_format` và hai log ffmpeg.
+ fn grade(
+     file: &str,
+     probe: &Value,
+     loudness_log: &str,
+-    black_log: &str,
++    video_filter_log: &str,
+     spec: VideoSpec,
+ ) -> Result<VideoQcReport, MediaError> {
+     let invalid = |reason: &str| MediaError::InvalidProbe(format!("{file}: {reason}"));
+@@ -136,7 +187,8 @@ fn grade(
+         .ok_or_else(|| invalid("no duration"))?;
+     let lufs = last_measure(loudness_log, "I:", "LUFS");
+     let peak = last_measure(loudness_log, "Peak:", "dBFS");
+-    let blacks = black_segments(black_log, duration);
++    let blacks = black_segments(video_filter_log, duration);
++    let freezes = freeze_segments(video_filter_log, duration);
+ 
+     let mut checks = BTreeMap::from([
+         (
+@@ -157,6 +209,10 @@ fn grade(
+             format!("no black frames >= {BLACK_MIN_S} s"),
+             blacks.is_empty(),
+         ),
++        (
++            format!("no frozen frames >= {FREEZE_MIN_S} s"),
++            freezes.is_empty(),
++        ),
+     ]);
+     if let Some(max) = spec.max_seconds {
+         checks.insert(format!("shorter than {max} s"), duration < max);
+@@ -177,6 +233,7 @@ fn grade(
+             lufs,
+             true_peak_dbfs: peak,
+             black_segments: blacks,
++            freeze_segments: freezes,
+         },
+         checks,
+     })
+@@ -206,13 +263,15 @@ pub async fn check_video(
+     let input = video.display().to_string();
+     let probe = crate::probe_streams(video, timeout_ms).await?;
+     let loudness = crate::ffmpeg_log(&input, &["-af", "ebur128=peak=true"], timeout_ms).await?;
+-    let filter = format!("blackdetect=d={BLACK_MIN_S}:pix_th={BLACK_PIX_TH}");
+-    let black = crate::ffmpeg_log(&input, &["-vf", &filter, "-an"], timeout_ms).await?;
++    let black_f = format!("blackdetect=d={BLACK_MIN_S}:pix_th={BLACK_PIX_TH}");
++    let freeze_f = format!("freezedetect=n={FREEZE_NOISE}:d={FREEZE_MIN_S}");
++    let filter = format!("{black_f},{freeze_f}");
++    let video_log = crate::ffmpeg_log(&input, &["-vf", &filter, "-an"], timeout_ms).await?;
+     let name = video
+         .file_name()
+         .map(|n| n.to_string_lossy().into_owned())
+         .unwrap_or(input);
+-    let report = grade(&name, &probe, &loudness, &black, spec)?;
++    let report = grade(&name, &probe, &loudness, &video_log, spec)?;
+     let body = serde_json::to_string_pretty(&report)
+         .map_err(|e| MediaError::InvalidProbe(e.to_string()))?;
+     tokio::fs::write(report_path, body + "\n")
+@@ -293,6 +352,64 @@ mod tests {
+         assert!(grade("x.mp4", &empty, LOUD, "", VideoSpec::lesson(false)).is_err());
+     }
+ 
++    #[test]
++    fn long_freeze_in_middle_fails() {
++        let log = "[freezedetect @ 0x1] lavfi.freezedetect.freeze_start: 10.0
++                   [freezedetect @ 0x1] lavfi.freezedetect.freeze_duration: 9.5
++                   [freezedetect @ 0x1] lavfi.freezedetect.freeze_end: 19.5
++";
++        let report = grade(
++            "a.mp4",
++            &probe(1920, "30.0"),
++            LOUD,
++            log,
++            VideoSpec::lesson(false),
++        )
++        .expect("grade");
++        assert!(!report.passed());
++        assert_eq!(report.measured.freeze_segments.len(), 1);
++        assert_eq!(report.measured.freeze_segments[0].start_s, 10.0);
++        assert_eq!(report.measured.freeze_segments[0].end_s, 19.5);
++        assert_eq!(report.measured.freeze_segments[0].duration_s, 9.5);
++        assert_eq!(report.checks.get("no frozen frames >= 8 s"), Some(&false));
++    }
++
++    #[test]
++    fn freeze_until_eof_without_end_line_fails() {
++        let log = "[freezedetect @ 0x1] lavfi.freezedetect.freeze_start: 10.0
++";
++        let report = grade(
++            "a.mp4",
++            &probe(1920, "25.0"),
++            LOUD,
++            log,
++            VideoSpec::lesson(false),
++        )
++        .expect("grade");
++        assert!(!report.passed());
++        assert_eq!(report.measured.freeze_segments.len(), 1);
++        assert_eq!(report.measured.freeze_segments[0].end_s, 25.0);
++        assert_eq!(report.measured.freeze_segments[0].duration_s, 15.0);
++    }
++
++    #[test]
++    fn short_edge_freeze_does_not_fail() {
++        let log = "[freezedetect @ 0x1] lavfi.freezedetect.freeze_start: 0.0
++                   [freezedetect @ 0x1] lavfi.freezedetect.freeze_end: 8.5
++";
++        let report = grade(
++            "a.mp4",
++            &probe(1920, "30.0"),
++            LOUD,
++            log,
++            VideoSpec::lesson(false),
++        )
++        .expect("grade");
++        assert!(report.passed());
++        assert!(report.measured.freeze_segments.is_empty());
++        assert_eq!(report.checks.get("no frozen frames >= 8 s"), Some(&true));
++    }
++
+     #[test]
+     fn report_sits_next_to_the_video() {
+         assert_eq!(

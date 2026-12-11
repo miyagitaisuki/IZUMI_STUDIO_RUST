@@ -1,0 +1,8 @@
+{"elapsed_ms":0,"job_id":"72872344-26c5-4b89-9dd7-54489f1b4fbd","kind":"job_timeline","lesson":"try-n2-1-8","phase":"job_start","status":"started","ts_ms":1796834783092}
+{"duration_ms":23,"exit_code":0,"finish_ts_ms":1796834783118,"job_id":"72872344-26c5-4b89-9dd7-54489f1b4fbd","kind":"stage_perf","phase":"image","stage":"imeji assets","start_ts_ms":1796834783093,"status":"done","ts_ms":1796834783118}
+{"duration_ms":8,"exit_code":0,"finish_ts_ms":1796834783129,"job_id":"72872344-26c5-4b89-9dd7-54489f1b4fbd","kind":"stage_perf","phase":"video","stage":"blender shot_01_hook_recruitment","start_ts_ms":1796834783119,"status":"done","ts_ms":1796834783129}
+{"duration_ms":6,"exit_code":0,"finish_ts_ms":1796834783137,"job_id":"72872344-26c5-4b89-9dd7-54489f1b4fbd","kind":"stage_perf","phase":"video","stage":"blender shot_02_grammar_focus","start_ts_ms":1796834783129,"status":"done","ts_ms":1796834783137}
+{"duration_ms":36,"exit_code":0,"finish_ts_ms":1796834783176,"job_id":"72872344-26c5-4b89-9dd7-54489f1b4fbd","kind":"stage_perf","phase":"script","stage":"vislib_toml","start_ts_ms":1796834783138,"status":"done","ts_ms":1796834783176}
+{"cpu_pct":29.52190399169922,"disk_written_mb":0,"gpu_util_pct":0,"job_id":"72872344-26c5-4b89-9dd7-54489f1b4fbd","kind":"resource","ram_used_mb":10226,"stage":"tts","ts_ms":1796834788401,"vram_used_mb":1484}
+{"duration_ms":8020,"exit_code":null,"finish_ts_ms":1796834791198,"job_id":"72872344-26c5-4b89-9dd7-54489f1b4fbd","kind":"stage_perf","phase":"voice","stage":"tts","start_ts_ms":1796834783177,"status":"failed","ts_ms":1796834791198}
+{"elapsed_ms":8110,"job_id":"72872344-26c5-4b89-9dd7-54489f1b4fbd","kind":"job_timeline","lesson":"try-n2-1-8","phase":"failed","status":"failed","ts_ms":1796834791203}

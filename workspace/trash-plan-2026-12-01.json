@@ -1,0 +1,93 @@
+[
+ {
+  "path": "/03_MAU-CODER/THUONG-MAI-biz-mail-ch4-2/biz-mail-ch4-2.script.vi.txt",
+  "id": "13gHidjmqPzShRE4ZoWeXR6K-Thb4kp81",
+  "modified": "2026-12-01T07:09:26.959Z",
+  "keep_id": "1zH9zWZLr8jierUFjvvdKKxl_c56QlZJR",
+  "keep_modified": "2026-12-05T09:52:03.870Z"
+ },
+ {
+  "path": "/03_MAU-CODER/THUONG-MAI-biz-mail-ch4-2/filtered_api_docs.md",
+  "id": "11mGvKA7RqmIjdETMwtgY15a74hVZ4h05",
+  "modified": "2026-12-01T07:09:31.361Z",
+  "keep_id": "1JqORAsb6llYo_qWOOfN-zyTykmDfuRto",
+  "keep_modified": "2026-12-05T09:52:08.309Z"
+ },
+ {
+  "path": "/03_MAU-CODER/THUONG-MAI-biz-mail-ch4-2/make_visuals.py",
+  "id": "1cTBg0JjfjjFB7IQxhWH__-rj60jNwroa",
+  "modified": "2026-12-01T07:09:35.687Z",
+  "keep_id": "1DFE9_2xiC6hjr5ZMmHIB3tDlyO9MsrAZ",
+  "keep_modified": "2026-12-05T09:52:12.609Z"
+ },
+ {
+  "path": "/03_MAU-CODER/THUONG-MAI-biz-mail-ch4-2/project.yaml",
+  "id": "1SIstK7T9v7-TaM6uzVfiLUZEy82e_EF1",
+  "modified": "2026-12-01T07:09:40.620Z",
+  "keep_id": "103-_45mFzWEl-b-rNExFJp9Z-6FJ2H9A",
+  "keep_modified": "2026-12-05T09:52:16.592Z"
+ },
+ {
+  "path": "/03_MAU-CODER/THUONG-MAI-biz-mail-ch4-2/storyboard.json",
+  "id": "1YseyXT5t2V3GXHXEpPtynJnVb05j81zc",
+  "modified": "2026-12-01T07:09:45.037Z",
+  "keep_id": "1ijqv4_dRPsQcpS-L_BhQ5Q8cuUlHqZxF",
+  "keep_modified": "2026-12-05T09:52:20.707Z"
+ },
+ {
+  "path": "/03_MAU-CODER/TRY-N2-try-n2-48-52/filtered_api_docs.md",
+  "id": "17pLEyEHvw-HE8heJCP9H8SL-R3Q8zEi8",
+  "modified": "2026-12-01T07:10:10.701Z",
+  "keep_id": "15s9i-urCau7WZ0fn2gQ1RfNimUFB_tyE",
+  "keep_modified": "2026-12-05T09:52:25.804Z"
+ },
+ {
+  "path": "/03_MAU-CODER/TRY-N2-try-n2-48-52/make_visuals.py",
+  "id": "1JpRwwDs8xexAQvUlAq8kHgBnrPpikRAW",
+  "modified": "2026-12-01T07:10:15.234Z",
+  "keep_id": "1URMkhW0AUaDvmifL1T6vmedc1-oh9DyE",
+  "keep_modified": "2026-12-05T09:52:30.202Z"
+ },
+ {
+  "path": "/03_MAU-CODER/TRY-N2-try-n2-48-52/project.yaml",
+  "id": "118i35L-l9AVOM8vaaGciB0vyfzKpOrO4",
+  "modified": "2026-12-01T07:10:19.266Z",
+  "keep_id": "1eqs7po6y3gb7DEsK36FhdbYqoFeCTJ8R",
+  "keep_modified": "2026-12-05T09:52:34.294Z"
+ },
+ {
+  "path": "/03_MAU-CODER/TRY-N2-try-n2-48-52/storyboard.json",
+  "id": "1jDAmyqYyQV4wlfzJ0POC4T6ww4qeEnm6",
+  "modified": "2026-12-01T07:10:23.490Z",
+  "keep_id": "1MSroEKaJUrkOKfC1tVhlg0K-jPal8U_y",
+  "keep_modified": "2026-12-05T09:52:38.295Z"
+ },
+ {
+  "path": "/03_MAU-CODER/TRY-N2-try-n2-48-52/try-n2-48-52.script.vi.txt",
+  "id": "1J3VfhBdn-DCidyY_iqftwo011Zk4FuLa",
+  "modified": "2026-12-01T07:10:27.762Z",
+  "keep_id": "1eWhEvp7nY71XMgqmrgcbrmBWOck1n-NI",
+  "keep_modified": "2026-12-05T09:52:42.528Z"
+ },
+ {
+  "path": "/05_BAI-MOI/TRY-N2/try-n2-1-8/_archive_factory/make_visuals.py",
+  "id": "1FA9_6KGuGcvgw_1UTA3ZqNl-KIr_lOkT",
+  "modified": "2026-12-01T07:25:39.654Z",
+  "keep_id": "15WaXqHWLnvkeBxjRRtwkTlCPQrlvMvIG",
+  "keep_modified": "2026-12-01T07:45:51.473Z"
+ },
+ {
+  "path": "/05_BAI-MOI/TRY-N2/try-n2-1-8/_archive_factory/storyboard.json",
+  "id": "1dLfhilbGxhvFS-vUn0iBHkCshp1OftDX",
+  "modified": "2026-12-01T07:25:39.571Z",
+  "keep_id": "1AlwJQGuVhkNS_U9haX_nl9XU_MXUKFGF",
+  "keep_modified": "2026-12-01T07:45:56.911Z"
+ },
+ {
+  "path": "/05_BAI-MOI/TRY-N2/try-n2-66-72/_archive_factory/make_visuals.py",
+  "id": "1H30McAPnrCKcLB-uzxkDH-CZKXBp0cIx",
+  "modified": "2026-12-01T03:01:26.236Z",
+  "keep_id": "1Boq68p7RdjMiEsdsgF1ldSGesV2D11_q",
+  "keep_modified": "2026-12-01T07:26:14.420Z"
+ }
+]

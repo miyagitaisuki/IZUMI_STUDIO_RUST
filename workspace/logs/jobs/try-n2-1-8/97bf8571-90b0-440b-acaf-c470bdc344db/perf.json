@@ -1,0 +1,42 @@
+{
+  "job_id": "97bf8571-90b0-440b-acaf-c470bdc344db",
+  "total_duration_ms": 29329,
+  "ranked_stages": [
+    {
+      "stage": "blender shot_01_hook_recruitment",
+      "phase": "video",
+      "duration_ms": 15499,
+      "share_pct": 52.8,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "blender shot_02_grammar_focus",
+      "phase": "video",
+      "duration_ms": 13821,
+      "share_pct": 47.1,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "vislib_toml",
+      "phase": "script",
+      "duration_ms": 9,
+      "share_pct": 0.0,
+      "status": "failed",
+      "is_bottleneck": false
+    }
+  ],
+  "queue_wait_ms": 0,
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "cache_saved_ms": 0,
+  "ffmpeg_total_ms": 0,
+  "ffmpeg_output_bytes": 0,
+  "gpu_peak_mb": 1820,
+  "ram_peak_mb": 9240,
+  "waste_ratio_pct": 0.0,
+  "recommendations": [
+    "Uu tien toi uu buoc 'blender shot_01_hook_recruitment' (chiem 52.8% tong thoi gian, 15.5s)."
+  ]
+}

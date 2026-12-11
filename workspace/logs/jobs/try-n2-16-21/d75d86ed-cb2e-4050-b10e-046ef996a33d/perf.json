@@ -1,0 +1,114 @@
+{
+  "job_id": "d75d86ed-cb2e-4050-b10e-046ef996a33d",
+  "total_duration_ms": 1540766,
+  "ranked_stages": [
+    {
+      "stage": "scenes",
+      "phase": "timeline",
+      "duration_ms": 844843,
+      "share_pct": 54.8,
+      "status": "done",
+      "is_bottleneck": true
+    },
+    {
+      "stage": "render",
+      "phase": "render",
+      "duration_ms": 374389,
+      "share_pct": 24.3,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "corner logo",
+      "phase": "export",
+      "duration_ms": 86641,
+      "share_pct": 5.6,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "mix",
+      "phase": "export",
+      "duration_ms": 76364,
+      "share_pct": 5.0,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "qc video",
+      "phase": "qc",
+      "duration_ms": 49079,
+      "share_pct": 3.2,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "preview",
+      "phase": "qc",
+      "duration_ms": 37473,
+      "share_pct": 2.4,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "dom audit",
+      "phase": "qc",
+      "duration_ms": 32784,
+      "share_pct": 2.1,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "short render",
+      "phase": "render",
+      "duration_ms": 27015,
+      "share_pct": 1.8,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "short logo",
+      "phase": "export",
+      "duration_ms": 4472,
+      "share_pct": 0.3,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "thumbnail",
+      "phase": "image",
+      "duration_ms": 3591,
+      "share_pct": 0.2,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "short mix",
+      "phase": "export",
+      "duration_ms": 2097,
+      "share_pct": 0.1,
+      "status": "done",
+      "is_bottleneck": false
+    },
+    {
+      "stage": "short qc",
+      "phase": "qc",
+      "duration_ms": 2018,
+      "share_pct": 0.1,
+      "status": "done",
+      "is_bottleneck": false
+    }
+  ],
+  "queue_wait_ms": 0,
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "cache_saved_ms": 0,
+  "ffmpeg_total_ms": 398163,
+  "ffmpeg_output_bytes": 377968060,
+  "gpu_peak_mb": 5961,
+  "ram_peak_mb": 11459,
+  "waste_ratio_pct": 0.0,
+  "recommendations": [
+    "Uu tien toi uu buoc 'scenes' (chiem 54.8% tong thoi gian, 844.8s)."
+  ]
+}

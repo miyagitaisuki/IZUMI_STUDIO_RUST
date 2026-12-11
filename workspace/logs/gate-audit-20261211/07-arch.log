@@ -1,0 +1,8 @@
+GATE: 07-arch
+CMD: /c/Python315/python tools/test_architecture.py
+START_UTC: 2026-12-10T18:49:52Z
+C:\Python315\python.exe: can't open file 'D:\\AI\\izumi-studio-rust\\tools\\test_architecture.py': [Errno 2] No such file or directory
+END_UTC: 2026-12-10T18:49:52Z
+EXIT: 2
+ELAPSED_MS: 134
+STATUS: FAIL

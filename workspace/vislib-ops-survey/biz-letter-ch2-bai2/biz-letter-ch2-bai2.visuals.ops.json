@@ -1,0 +1,2293 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "biz-letter-ch2-bai2",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "_render.log",
+   "sha256": "987165e70cee0f2cadb9e96c054a26a0ef34f379fc79a3be601af854aea93331"
+  },
+  {
+   "path": "_scenes.log",
+   "sha256": "3ff4bb8dcba7d3c82b119ee85b0dd98cb44c8b5907c42984651a281dcce5e5b1"
+  },
+  {
+   "path": "_short.log",
+   "sha256": "f25569b0e1189db6dda0d11d5f72ffb602e8874db38031d0211e00a364ef556f"
+  },
+  {
+   "path": "_tts.log",
+   "sha256": "f77e8e4fa32344d80c4cf843a11dfabd5f1cc95232aaf9c2f41beecd9ce67e89"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.description.txt",
+   "sha256": "813d00311761e02f42a4c8810f7535e15bf73db57920f88bf574a4d8ddb8ea3c"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.import.txt",
+   "sha256": "dfb48f71be44e2725941cdc8248faa05721ef844fbd60d484b9a4dadf7221d96"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.ink-events.json",
+   "sha256": "35d6ac5dd87c57214ca13dcbe823a0ce10d801221dbc1598c23ab09609762ccf"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.intro.json",
+   "sha256": "077bb4d8681593d8c24947e6339faa71bed940338a83e522076c9c78fa356623"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.markers.json",
+   "sha256": "478db06116a9f164f45ebfb526907cfe1d6ad65d8030b31a523159f0e024bff0"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.outro.json",
+   "sha256": "87bec1541824d821b20308f56e84eae7ce4c2944b071540a06e027551cc946c4"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.project.json",
+   "sha256": "670a0e32f3d35576c446bf10acc388e2addaf35f5f68d8ad39613a39e4fe3ae8"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.qc-lines.json",
+   "sha256": "34011cc707969fb01af24a1de3cdc281c6b1f2a122ce67a4c332a2fa0fb856df"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.qc.json",
+   "sha256": "5c06662b1b7810e4112ebdb31aa66ac985f200172a1d67e695627de3ba6cdabb"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.script.before-split.vi.txt",
+   "sha256": "5c1bb7929906cc7e2383c91c59115082d6ab3307a7a304c53bf61a0265d10a0a"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.script.txt",
+   "sha256": "c3e956fe965088f9151d3c5a28397add8acd0d1c512298a6de72e1b096a96c1f"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.script.vi.txt",
+   "sha256": "7256e49ba52848f89f8575d2ff030b207c8778b03b5fde28966c8156bb98f33b"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.sfx-events.json",
+   "sha256": "6fb3f1bec05775ca1c44a8fe588188076df2f283ddb673497eafa24db665fe51"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.short.description.txt",
+   "sha256": "c3cb10efb4b8d2250611ef919f8846b537d19fd1af4aab4ba50950bb75d10bd2"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.short.thumb.json",
+   "sha256": "a928f79ffc562cd2055c3d9c8c6f5091ebfe111b8009a1311623cc8b060c5229"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.short.thumb.json.izumi-old",
+   "sha256": "741722e8d37d62b250cbc217db65304b2d23fbebdedef10a5f77fcb1fecd0903"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.short.thumb.png",
+   "sha256": "c0ce43b6a1d57e9c225825d66bda68f05f5a52cf4fade4d5bc8481fa5b7333e5"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.short.thumb.png.izumi-old",
+   "sha256": "a6d40ef56f4871abed3e189a2b2608071202f9c92380a20f9fd0da861d612549"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.short.visuals.json",
+   "sha256": "b9d6c97d8246064dbf85246f7a55e7e28137e1c0f1bc11fea203e6edd807605b"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.thumb.json",
+   "sha256": "162f55f7fed95931db2192e54a893af17b85ba7227be4c03d5ba73a1d10e6ca9"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.thumb.json.izumi-old",
+   "sha256": "741722e8d37d62b250cbc217db65304b2d23fbebdedef10a5f77fcb1fecd0903"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.thumb.png",
+   "sha256": "40c9de9c7331b32bc5a1cf419667ec022702bbd757c7dadea893a9355d050b08"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.thumb.png.izumi-old",
+   "sha256": "a49ff0ac524e78b3e0bb1c8241098238409891646b0b9c2b4b9bc82c85c165d1"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.tts.json",
+   "sha256": "90357ffaafecd888f01663c30ec6ad9da5a73cf3e33bcd8d45a04f5888a1708a"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.visuals.json",
+   "sha256": "93ee59337fe6e6dbb37d99c0ca0b4abbe8ddffd5a427d03c27b332ebc0d2f5aa"
+  },
+  {
+   "path": "biz-letter-ch2-bai2.words.json",
+   "sha256": "748d778d3c0334e2c271198d1ac58ccde75ef0047ec3daf9ee031b862fc40ba4"
+  },
+  {
+   "path": "make_visuals.old.py",
+   "sha256": "9ac1584091107098cdc2ac10f8d0b1e6522eefec4141c55569bd022482a67efc"
+  },
+  {
+   "path": "make_visuals.py",
+   "sha256": "7d4961abdd4a3f74ff97f35742a7b955262f16410af1393fc9fa98ef217de29f"
+  },
+  {
+   "path": "splits.json",
+   "sha256": "b8d52dc8aa20e6a056357c967c95447dd9feb6e3e818e98cb2b9183e8c918cc6"
+  },
+  {
+   "path": "thumbnail.json",
+   "sha256": "f875b93bd4d4a2ced4fb709a3f960f1ed7417346c565aa2c519c8ae92ef3755e"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "biz-letter-ch2-bai2",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    0,
+    5,
+    "video/broll/16x9/broll_train_station_platform.mp4",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "danmaku": {
+     "$dict": [
+      [
+       3,
+       {
+        "$tuple": [
+         "報告書{ほうこくしょ}",
+         "báo cáo"
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 0,
+    "until_cue": 5,
+    "background": "video/broll/16x9/broll_train_station_platform.mp4",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "みなさん、こんにちは！いずみ先生{せんせい}です。今日{きょう}は「報告書{ほうこくしょ}」を勉強{べんきょう}します。",
+      "vi": "Xin chào các bạn! Cô là Izumi. Hôm nay chúng ta học \"báo cáo\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "はなちゃん、先週{せんしゅう}の大阪{おおさか}出張{しゅっちょう}、どうだった？",
+      "vi": "Hana, chuyến công tác Osaka tuần trước thế nào?",
+      "sprite": "cast/fumi/fumi_office/O01_thinking.png"
+     },
+     {
+      "who": "はな",
+      "text": "楽{たの}しかったです！たこ焼{や}きもおいしかったです！",
+      "vi": "Vui lắm ạ! Takoyaki cũng ngon nữa!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "それで、報告書{ほうこくしょ}は出{だ}した？",
+      "vi": "Thế em đã nộp báo cáo chưa?",
+      "sprite": "cast/fumi/fumi_office/O01_thinking.png",
+      "danmaku": [
+       {
+        "word": "報告書{ほうこくしょ}",
+        "meaning": "báo cáo",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "はな",
+      "text": "えっ、報告書{ほうこくしょ}…？「楽{たの}しかった」だけじゃ、だめですよね…。",
+      "vi": "Hả, báo cáo...? Chỉ viết \"vui lắm\" là không được nhỉ...",
+      "sprite": "cast/hana/hana_office/O01_surprised.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}は、成果{せいか}がしっかり伝{つた}わる報告書{ほうこくしょ}の書{か}き方{かた}を見{み}ていきましょう。",
+      "vi": "Hôm nay mình xem cách viết báo cáo truyền đạt rõ thành quả nhé.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "報告書とは",
+    [
+     {
+      "$tuple": [
+       "仕事{しごと}の結果{けっか}や経過{けいか}を上司{じょうし}に報告{ほうこく}",
+       "báo cáo cho cấp trên",
+       "📋",
+       6
+      ]
+     },
+     {
+      "$tuple": [
+       "業務{ぎょうむ}・調査{ちょうさ}・出張{しゅっちょう}・会議{かいぎ}など",
+       "nhiều loại",
+       "🗂️",
+       7
+      ]
+     },
+     {
+      "$tuple": [
+       "定期{ていき}：日報{にっぽう}・月報{げっぽう}",
+       "định kỳ",
+       "📅",
+       8
+      ]
+     },
+     {
+      "$tuple": [
+       "不定期{ふていき}：出張報告書{しゅっちょうほうこくしょ}など",
+       "khi cần",
+       "🧳",
+       9
+      ]
+     },
+     {
+      "$tuple": [
+       "結果{けっか}は客観的{きゃっかんてき}、意見{いけん}は「所感{しょかん}」",
+       "tách sự thật và ý kiến",
+       "⚖️",
+       11
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "報告書とは",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "仕事{しごと}の結果{けっか}や経過{けいか}を上司{じょうし}に報告{ほうこく}",
+      "vi": "báo cáo cho cấp trên",
+      "at": 6,
+      "icon": "📋"
+     },
+     {
+      "jp": "業務{ぎょうむ}・調査{ちょうさ}・出張{しゅっちょう}・会議{かいぎ}など",
+      "vi": "nhiều loại",
+      "at": 7,
+      "icon": "🗂️"
+     },
+     {
+      "jp": "定期{ていき}：日報{にっぽう}・月報{げっぽう}",
+      "vi": "định kỳ",
+      "at": 8,
+      "icon": "📅"
+     },
+     {
+      "jp": "不定期{ふていき}：出張報告書{しゅっちょうほうこくしょ}など",
+      "vi": "khi cần",
+      "at": 9,
+      "icon": "🧳"
+     },
+     {
+      "jp": "結果{けっか}は客観的{きゃっかんてき}、意見{いけん}は「所感{しょかん}」",
+      "vi": "tách sự thật và ý kiến",
+      "at": 11,
+      "icon": "⚖️"
+     }
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    6,
+    12,
+    "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 3
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 6,
+    "until_cue": 12,
+    "background": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "報告書{ほうこくしょ}は、仕事{しごと}の結果{けっか}や経過{けいか}を、上司{じょうし}に報告{ほうこく}する文書{ぶんしょ}です。",
+      "vi": "Báo cáo là văn bản trình bày kết quả, quá trình công việc cho cấp trên.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "毎日{まいにち}の業務{ぎょうむ}、売{う}り上{あ}げ、調査{ちょうさ}、出張{しゅっちょう}、会議{かいぎ}、クレームなど、いろいろあります。",
+      "vi": "Có nhiều loại: công việc hằng ngày, doanh số, khảo sát, công tác, hội họp, khiếu nại...",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "日報{にっぽう}や月報{げっぽう}のように、決{き}まった時{とき}に出{だ}すもの。",
+      "vi": "Có loại nộp định kỳ như báo cáo ngày, báo cáo tháng.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "出張報告書{しゅっちょうほうこくしょ}や調査報告書{ちょうさほうこくしょ}のように、必要{ひつよう}な時{とき}に出{だ}すものもあります。",
+      "vi": "Có loại nộp khi cần như báo cáo công tác, báo cáo khảo sát.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "形{かたち}が会社{かいしゃ}で決{き}まっていることも多{おお}いよ。",
+      "vi": "Nhiều khi mẫu do công ty quy định sẵn.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "大事{だいじ}なポイントは一{ひと}つ。結果{けっか}は客観的{きゃっかんてき}に、自分{じぶん}の意見{いけん}は「所感{しょかん}」として分{わ}けて書{か}きます。",
+      "vi": "Điểm quan trọng: kết quả viết khách quan, ý kiến riêng tách ra phần \"cảm nghĩ\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "事実{じじつ}と気持{きも}ちを、分{わ}けるんですね！",
+      "vi": "Tách sự thật và cảm xúc ra nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "報告書とは",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "仕事{しごと}の結果{けっか}や経過{けいか}を上司{じょうし}に報告{ほうこく}",
+       "vi": "báo cáo cho cấp trên",
+       "icon": "📋",
+       "atLine": 0
+      },
+      {
+       "jp": "業務{ぎょうむ}・調査{ちょうさ}・出張{しゅっちょう}・会議{かいぎ}など",
+       "vi": "nhiều loại",
+       "icon": "🗂️",
+       "atLine": 1
+      },
+      {
+       "jp": "定期{ていき}：日報{にっぽう}・月報{げっぽう}",
+       "vi": "định kỳ",
+       "icon": "📅",
+       "atLine": 2
+      },
+      {
+       "jp": "不定期{ふていき}：出張報告書{しゅっちょうほうこくしょ}など",
+       "vi": "khi cần",
+       "icon": "🧳",
+       "atLine": 3
+      },
+      {
+       "jp": "結果{けっか}は客観的{きゃっかんてき}、意見{いけん}は「所感{しょかん}」",
+       "vi": "tách sự thật và ý kiến",
+       "icon": "⚖️",
+       "atLine": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 5,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:doc",
+   "args": [
+    "報告書{ほうこくしょ}（出張{しゅっちょう}）",
+    [
+     {
+      "$tuple": [
+       null,
+       "報告日{ほうこくび}　20××年{ねん}〇月{がつ}〇日{にち}",
+       {
+        "align": "right",
+        "size": "small"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "to",
+       "営業部長{えいぎょうぶちょう}　殿{どの}"
+      ]
+     },
+     {
+      "$tuple": [
+       "from",
+       "内田{うちだ}　勉{つとむ}",
+       {
+        "align": "right"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "lead",
+       "新{あたら}しいお茶{ちゃ}の販促{はんそく}活動{かつどう}のため、仙台{せんだい}に出張{しゅっちょう}"
+      ]
+     },
+     {
+      "$tuple": [
+       "lead2",
+       "いたしましたので、下記{かき}のとおり報告{ほうこく}いたします。"
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "記{き}",
+       {
+        "align": "center"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "k1",
+       "・出張先{しゅっちょうさき}　宮城県{みやぎけん}仙台市{せんだいし}　・期間{きかん}　〇日{にち}〜〇日{にち}",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "act",
+       "（1）行動報告{こうどうほうこく}",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "nite",
+       "〇月{がつ}〇日{にち}　さくらスーパーにて打{う}ち合{あ}わせ",
+       {
+        "indent": 2
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "seika",
+       "〈成果{せいか}〉試飲{しいん}イベントの約束{やくそく}を取{と}り付{つ}けた",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "shokan",
+       "〈所感{しょかん}〉小{ちい}さいボトルの方{ほう}が売{う}れると思{おも}う",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "cost",
+       "〈費用{ひよう}〉8万円{まんえん}　〈添付資料{てんぷしりょう}〉商品資料{しょうひんしりょう}",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "end",
+       "以上{いじょう}",
+       {
+        "align": "right"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "$tuple": [
+       "to",
+       "読{よ}む人{ひと}",
+       14
+      ]
+     },
+     {
+      "$tuple": [
+       "from",
+       "書{か}く人{ひと}",
+       14
+      ]
+     },
+     {
+      "$tuple": [
+       "lead",
+       "〜のため、出張{しゅっちょう}いたしました",
+       15
+      ]
+     },
+     {
+      "$tuple": [
+       "lead2",
+       "下記{かき}のとおり報告{ほうこく}",
+       16
+      ]
+     },
+     {
+      "$tuple": [
+       "k1",
+       "出張先{しゅっちょうさき}・期間{きかん}・目的{もくてき}",
+       17
+      ]
+     },
+     {
+      "$tuple": [
+       "act",
+       "一日{いちにち}ごとの行動{こうどう}",
+       19
+      ]
+     },
+     {
+      "$tuple": [
+       "nite",
+       "にて＝で",
+       22
+      ]
+     },
+     {
+      "$tuple": [
+       "seika",
+       "成果{せいか}",
+       23
+      ]
+     },
+     {
+      "$tuple": [
+       "shokan",
+       "所感{しょかん}＝自分{じぶん}の意見{いけん}",
+       25
+      ]
+     },
+     {
+      "$tuple": [
+       "end",
+       "費用{ひよう}・添付{てんぷ}→以上{いじょう}",
+       27
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "document": {
+     "kind": "報告書{ほうこくしょ}（出張{しゅっちょう}）",
+     "lines": [
+      {
+       "text": "報告日{ほうこくび}　20××年{ねん}〇月{がつ}〇日{にち}",
+       "align": "right",
+       "size": "small"
+      },
+      {
+       "text": "営業部長{えいぎょうぶちょう}　殿{どの}",
+       "id": "to"
+      },
+      {
+       "text": "内田{うちだ}　勉{つとむ}",
+       "id": "from",
+       "align": "right"
+      },
+      {
+       "text": "新{あたら}しいお茶{ちゃ}の販促{はんそく}活動{かつどう}のため、仙台{せんだい}に出張{しゅっちょう}",
+       "id": "lead"
+      },
+      {
+       "text": "いたしましたので、下記{かき}のとおり報告{ほうこく}いたします。",
+       "id": "lead2"
+      },
+      {
+       "text": "記{き}",
+       "align": "center"
+      },
+      {
+       "text": "・出張先{しゅっちょうさき}　宮城県{みやぎけん}仙台市{せんだいし}　・期間{きかん}　〇日{にち}〜〇日{にち}",
+       "id": "k1",
+       "indent": 1
+      },
+      {
+       "text": "（1）行動報告{こうどうほうこく}",
+       "id": "act",
+       "indent": 1
+      },
+      {
+       "text": "〇月{がつ}〇日{にち}　さくらスーパーにて打{う}ち合{あ}わせ",
+       "id": "nite",
+       "indent": 2
+      },
+      {
+       "text": "〈成果{せいか}〉試飲{しいん}イベントの約束{やくそく}を取{と}り付{つ}けた",
+       "id": "seika",
+       "indent": 1
+      },
+      {
+       "text": "〈所感{しょかん}〉小{ちい}さいボトルの方{ほう}が売{う}れると思{おも}う",
+       "id": "shokan",
+       "indent": 1
+      },
+      {
+       "text": "〈費用{ひよう}〉8万円{まんえん}　〈添付資料{てんぷしりょう}〉商品資料{しょうひんしりょう}",
+       "id": "cost",
+       "indent": 1
+      },
+      {
+       "text": "以上{いじょう}",
+       "id": "end",
+       "align": "right"
+      }
+     ],
+     "marks": [
+      {
+       "target": "to",
+       "label": "読{よ}む人{ひと}",
+       "at": 14
+      },
+      {
+       "target": "from",
+       "label": "書{か}く人{ひと}",
+       "at": 14
+      },
+      {
+       "target": "lead",
+       "label": "〜のため、出張{しゅっちょう}いたしました",
+       "at": 15
+      },
+      {
+       "target": "lead2",
+       "label": "下記{かき}のとおり報告{ほうこく}",
+       "at": 16
+      },
+      {
+       "target": "k1",
+       "label": "出張先{しゅっちょうさき}・期間{きかん}・目的{もくてき}",
+       "at": 17
+      },
+      {
+       "target": "act",
+       "label": "一日{いちにち}ごとの行動{こうどう}",
+       "at": 19
+      },
+      {
+       "target": "nite",
+       "label": "にて＝で",
+       "at": 22
+      },
+      {
+       "target": "seika",
+       "label": "成果{せいか}",
+       "at": 23
+      },
+      {
+       "target": "shokan",
+       "label": "所感{しょかん}＝自分{じぶん}の意見{いけん}",
+       "at": 25
+      },
+      {
+       "target": "end",
+       "label": "費用{ひよう}・添付{てんぷ}→以上{いじょう}",
+       "at": 27
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 6,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    13,
+    27,
+    "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 5
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 13,
+    "until_cue": 28,
+    "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ケース一{いち}は、仙台{せんだい}への出張報告{しゅっちょうほうこく}です。",
+      "vi": "Ví dụ 1 là báo cáo chuyến công tác Sendai.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "左上{ひだりうえ}に読{よ}む人{ひと}、「営業部長殿{えいぎょうぶちょうどの}」。",
+      "vi": "Góc trái là người đọc \"Eigyō buchō-dono\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "右{みぎ}に報告日{ほうこくび}と、書{か}く人{ひと}の名前{なまえ}。",
+      "vi": "Bên phải là ngày báo cáo và tên người viết.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "最初{さいしょ}の文{ぶん}は、「新{あたら}しいお茶{ちゃ}の販促{はんそく}活動{かつどう}のため、仙台{せんだい}に出張{しゅっちょう}いたしました」。",
+      "vi": "Câu đầu: \"Vì hoạt động xúc tiến bán loại trà mới, tôi đã đi công tác Sendai\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "続{つづ}けて「下記{かき}のとおり報告{ほうこく}いたします」。これが決{き}まった形{かたち}だよ。",
+      "vi": "Tiếp theo \"Kaki no tōri hōkoku itashimasu\". Đây là mẫu cố định.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "記{き}の中{なか}には、出張先{しゅっちょうさき}、期間{きかん}、目的{もくてき}を書{か}きます。",
+      "vi": "Trong phần \"ki\" ghi nơi công tác, thời gian, mục đích.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "「出張先{しゅっちょうさき}」は、行{い}った場所{ばしょ}のことですね。",
+      "vi": "\"Shutchōsaki\" là nơi mình đến nhỉ.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "次{つぎ}は「行動報告{こうどうほうこく}」。一日{いちにち}ごとに、何{なに}をしたかを書{か}きます。",
+      "vi": "Tiếp theo là \"báo cáo hoạt động\": ghi mỗi ngày đã làm gì.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「十時{じゅうじ}よりさくらスーパーにて打{う}ち合{あ}わせ」。",
+      "vi": "\"Từ 10 giờ, họp tại siêu thị Sakura\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "「にて」って、何{なん}ですか？",
+      "vi": "\"Nite\" là gì ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「で」と同{おな}じ意味{いみ}だよ。場所{ばしょ}を表{あらわ}す、文書{ぶんしょ}らしい言{い}い方{かた}なんだ。",
+      "vi": "Nghĩa giống \"de\", chỉ địa điểm. Là cách nói đặc trưng của văn bản.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "それから「成果{せいか}」。お店{みせ}で試飲{しいん}イベントを開{ひら}く約束{やくそく}を取{と}り付{つ}けました。",
+      "vi": "Tiếp đến \"thành quả\": đã nhận được lời hứa tổ chức sự kiện uống thử tại cửa hàng.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「約束{やくそく}を取{と}り付{つ}ける」は、相手{あいて}にしっかり確認{かくにん}してもらった、という意味{いみ}です。",
+      "vi": "\"Yakusoku o toritsukeru\" nghĩa là đã được đối phương xác nhận chắc chắn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "最後{さいご}に「所感{しょかん}」。ここに自分{じぶん}の感想{かんそう}や意見{いけん}を書{か}きます。",
+      "vi": "Cuối cùng là \"cảm nghĩ\": ghi cảm tưởng và ý kiến của mình.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「若{わか}いお客様{きゃくさま}には、小{ちい}さいボトルの方{ほう}が売{う}れると思{おも}う」。こういう提案{ていあん}もいいね。",
+      "vi": "\"Với khách trẻ, chai nhỏ chắc bán chạy hơn\". Đề xuất như vậy cũng hay.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "費用{ひよう}と添付資料{てんぷしりょう}を書{か}いて、「以上{いじょう}」で終{お}わります。",
+      "vi": "Ghi chi phí, tài liệu đính kèm, rồi kết thúc bằng \"ijō\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "document": {
+      "kind": "報告書{ほうこくしょ}（出張{しゅっちょう}）",
+      "lines": [
+       {
+        "text": "報告日{ほうこくび}　20××年{ねん}〇月{がつ}〇日{にち}",
+        "align": "right",
+        "size": "small"
+       },
+       {
+        "text": "営業部長{えいぎょうぶちょう}　殿{どの}",
+        "id": "to"
+       },
+       {
+        "text": "内田{うちだ}　勉{つとむ}",
+        "id": "from",
+        "align": "right"
+       },
+       {
+        "text": "新{あたら}しいお茶{ちゃ}の販促{はんそく}活動{かつどう}のため、仙台{せんだい}に出張{しゅっちょう}",
+        "id": "lead"
+       },
+       {
+        "text": "いたしましたので、下記{かき}のとおり報告{ほうこく}いたします。",
+        "id": "lead2"
+       },
+       {
+        "text": "記{き}",
+        "align": "center"
+       },
+       {
+        "text": "・出張先{しゅっちょうさき}　宮城県{みやぎけん}仙台市{せんだいし}　・期間{きかん}　〇日{にち}〜〇日{にち}",
+        "id": "k1",
+        "indent": 1
+       },
+       {
+        "text": "（1）行動報告{こうどうほうこく}",
+        "id": "act",
+        "indent": 1
+       },
+       {
+        "text": "〇月{がつ}〇日{にち}　さくらスーパーにて打{う}ち合{あ}わせ",
+        "id": "nite",
+        "indent": 2
+       },
+       {
+        "text": "〈成果{せいか}〉試飲{しいん}イベントの約束{やくそく}を取{と}り付{つ}けた",
+        "id": "seika",
+        "indent": 1
+       },
+       {
+        "text": "〈所感{しょかん}〉小{ちい}さいボトルの方{ほう}が売{う}れると思{おも}う",
+        "id": "shokan",
+        "indent": 1
+       },
+       {
+        "text": "〈費用{ひよう}〉8万円{まんえん}　〈添付資料{てんぷしりょう}〉商品資料{しょうひんしりょう}",
+        "id": "cost",
+        "indent": 1
+       },
+       {
+        "text": "以上{いじょう}",
+        "id": "end",
+        "align": "right"
+       }
+      ],
+      "marks": [
+       {
+        "target": "to",
+        "label": "読{よ}む人{ひと}",
+        "atLine": 1
+       },
+       {
+        "target": "from",
+        "label": "書{か}く人{ひと}",
+        "atLine": 1
+       },
+       {
+        "target": "lead",
+        "label": "〜のため、出張{しゅっちょう}いたしました",
+        "atLine": 3
+       },
+       {
+        "target": "lead2",
+        "label": "下記{かき}のとおり報告{ほうこく}",
+        "atLine": 4
+       },
+       {
+        "target": "k1",
+        "label": "出張先{しゅっちょうさき}・期間{きかん}・目的{もくてき}",
+        "atLine": 5
+       },
+       {
+        "target": "act",
+        "label": "一日{いちにち}ごとの行動{こうどう}",
+        "atLine": 7
+       },
+       {
+        "target": "nite",
+        "label": "にて＝で",
+        "atLine": 10
+       },
+       {
+        "target": "seika",
+        "label": "成果{せいか}",
+        "atLine": 11
+       },
+       {
+        "target": "shokan",
+        "label": "所感{しょかん}＝自分{じぶん}の意見{いけん}",
+        "atLine": 13
+       },
+       {
+        "target": "end",
+        "label": "費用{ひよう}・添付{てんぷ}→以上{いじょう}",
+        "atLine": 15
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 7,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:doc",
+   "args": [
+    "報告書{ほうこくしょ}（セミナー）",
+    [
+     {
+      "$tuple": [
+       null,
+       "20××年{ねん}〇月{がつ}〇日{にち}",
+       {
+        "align": "right",
+        "size": "small"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "総務部長{そうむぶちょう}殿{どの}"
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "総務部{そうむぶ}　森{もり}　あかり",
+       {
+        "align": "right"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "「伝{つた}わるプレゼン」セミナー受講報告書{じゅこうほうこくしょ}",
+       {
+        "size": "title"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "lead",
+       "この度{たび}、標記{ひょうき}セミナーを受講{じゅこう}いたしましたので、"
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "下記{かき}のとおり報告{ほうこく}します。"
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "記{き}",
+       {
+        "align": "center"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "k1",
+       "1．日時{にちじ}　〇月{がつ}〇日{にち}　10:00〜16:00",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "k1",
+       "2．場所{ばしょ}　新宿{しんじゅく}研修{けんしゅう}センター",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "k1",
+       "3．講師{こうし}　木村{きむら}先生{せんせい}　4．参加人数{さんかにんずう}　25人{にん}",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "k5",
+       "5．内容{ないよう}　別紙{べっし}参照{さんしょう}",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "k6",
+       "6．感想{かんそう}　結論{けつろん}から話{はな}すことを実践{じっせん}したい",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "以上{いじょう}",
+       {
+        "align": "right"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "$tuple": [
+       "lead",
+       "この度{たび}＝今回{こんかい}",
+       30
+      ]
+     },
+     {
+      "$tuple": [
+       "lead",
+       "受講{じゅこう}いたしました",
+       32
+      ]
+     },
+     {
+      "$tuple": [
+       "k1",
+       "日時{にちじ}・場所{ばしょ}・講師{こうし}・人数{にんずう}",
+       33
+      ]
+     },
+     {
+      "$tuple": [
+       "k5",
+       "別紙{べっし}参照{さんしょう}",
+       34
+      ]
+     },
+     {
+      "$tuple": [
+       "k6",
+       "感想{かんそう}：学{まな}び＋今後{こんご}",
+       35
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "document": {
+     "kind": "報告書{ほうこくしょ}（セミナー）",
+     "lines": [
+      {
+       "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+       "align": "right",
+       "size": "small"
+      },
+      {
+       "text": "総務部長{そうむぶちょう}殿{どの}"
+      },
+      {
+       "text": "総務部{そうむぶ}　森{もり}　あかり",
+       "align": "right"
+      },
+      {
+       "text": "「伝{つた}わるプレゼン」セミナー受講報告書{じゅこうほうこくしょ}",
+       "size": "title"
+      },
+      {
+       "text": "この度{たび}、標記{ひょうき}セミナーを受講{じゅこう}いたしましたので、",
+       "id": "lead"
+      },
+      {
+       "text": "下記{かき}のとおり報告{ほうこく}します。"
+      },
+      {
+       "text": "記{き}",
+       "align": "center"
+      },
+      {
+       "text": "1．日時{にちじ}　〇月{がつ}〇日{にち}　10:00〜16:00",
+       "id": "k1",
+       "indent": 1
+      },
+      {
+       "text": "2．場所{ばしょ}　新宿{しんじゅく}研修{けんしゅう}センター",
+       "id": "k1",
+       "indent": 1
+      },
+      {
+       "text": "3．講師{こうし}　木村{きむら}先生{せんせい}　4．参加人数{さんかにんずう}　25人{にん}",
+       "id": "k1",
+       "indent": 1
+      },
+      {
+       "text": "5．内容{ないよう}　別紙{べっし}参照{さんしょう}",
+       "id": "k5",
+       "indent": 1
+      },
+      {
+       "text": "6．感想{かんそう}　結論{けつろん}から話{はな}すことを実践{じっせん}したい",
+       "id": "k6",
+       "indent": 1
+      },
+      {
+       "text": "以上{いじょう}",
+       "align": "right"
+      }
+     ],
+     "marks": [
+      {
+       "target": "lead",
+       "label": "この度{たび}＝今回{こんかい}",
+       "at": 30
+      },
+      {
+       "target": "lead",
+       "label": "受講{じゅこう}いたしました",
+       "at": 32
+      },
+      {
+       "target": "k1",
+       "label": "日時{にちじ}・場所{ばしょ}・講師{こうし}・人数{にんずう}",
+       "at": 33
+      },
+      {
+       "target": "k5",
+       "label": "別紙{べっし}参照{さんしょう}",
+       "at": 34
+      },
+      {
+       "target": "k6",
+       "label": "感想{かんそう}：学{まな}び＋今後{こんご}",
+       "at": 35
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 8,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    28,
+    35,
+    "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 7
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 29,
+    "until_cue": 36,
+    "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ケース二{に}は、セミナーの受講報告書{じゅこうほうこくしょ}です。",
+      "vi": "Ví dụ 2 là báo cáo tham dự hội thảo.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「この度{たび}、標記{ひょうき}セミナーを受講{じゅこう}いたしましたので、下記{かき}のとおり報告{ほうこく}します」。",
+      "vi": "\"Kono tabi, hyōki seminā o jukō itashimashita node, kaki no tōri hōkoku shimasu\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "「この度{たび}」は、「今回{こんかい}」と同{おな}じですか？",
+      "vi": "\"Kono tabi\" giống \"konkai\" ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "そうです。文書{ぶんしょ}や、改{あらた}まったスピーチで使{つか}います。",
+      "vi": "Đúng vậy. Dùng trong văn bản hoặc bài phát biểu trang trọng.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「受講{じゅこう}しました」でもいいけど、「受講{じゅこう}いたしました」の方{ほう}が丁寧{ていねい}だよ。",
+      "vi": "\"Jukō shimashita\" cũng được, nhưng \"jukō itashimashita\" lịch sự hơn.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "記{き}には、日時{にちじ}、場所{ばしょ}、講師{こうし}、参加人数{さんかにんずう}、内容{ないよう}、感想{かんそう}を書{か}きます。",
+      "vi": "Phần \"ki\" ghi thời gian, địa điểm, giảng viên, số người tham dự, nội dung, cảm tưởng.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "内容{ないよう}が長{なが}いときは「別紙{べっし}参照{さんしょう}」。別{べつ}の紙{かみ}に書{か}いて添付{てんぷ}します。",
+      "vi": "Nội dung dài thì ghi \"xem tài liệu riêng\" và đính kèm tờ khác.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "感想{かんそう}には、何{なに}を学{まな}んだか、それを今後{こんご}どう生{い}かすかを書{か}きます。",
+      "vi": "Phần cảm tưởng ghi mình học được gì và sau này áp dụng thế nào.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "document": {
+      "kind": "報告書{ほうこくしょ}（セミナー）",
+      "lines": [
+       {
+        "text": "20××年{ねん}〇月{がつ}〇日{にち}",
+        "align": "right",
+        "size": "small"
+       },
+       {
+        "text": "総務部長{そうむぶちょう}殿{どの}"
+       },
+       {
+        "text": "総務部{そうむぶ}　森{もり}　あかり",
+        "align": "right"
+       },
+       {
+        "text": "「伝{つた}わるプレゼン」セミナー受講報告書{じゅこうほうこくしょ}",
+        "size": "title"
+       },
+       {
+        "text": "この度{たび}、標記{ひょうき}セミナーを受講{じゅこう}いたしましたので、",
+        "id": "lead"
+       },
+       {
+        "text": "下記{かき}のとおり報告{ほうこく}します。"
+       },
+       {
+        "text": "記{き}",
+        "align": "center"
+       },
+       {
+        "text": "1．日時{にちじ}　〇月{がつ}〇日{にち}　10:00〜16:00",
+        "id": "k1",
+        "indent": 1
+       },
+       {
+        "text": "2．場所{ばしょ}　新宿{しんじゅく}研修{けんしゅう}センター",
+        "id": "k1",
+        "indent": 1
+       },
+       {
+        "text": "3．講師{こうし}　木村{きむら}先生{せんせい}　4．参加人数{さんかにんずう}　25人{にん}",
+        "id": "k1",
+        "indent": 1
+       },
+       {
+        "text": "5．内容{ないよう}　別紙{べっし}参照{さんしょう}",
+        "id": "k5",
+        "indent": 1
+       },
+       {
+        "text": "6．感想{かんそう}　結論{けつろん}から話{はな}すことを実践{じっせん}したい",
+        "id": "k6",
+        "indent": 1
+       },
+       {
+        "text": "以上{いじょう}",
+        "align": "right"
+       }
+      ],
+      "marks": [
+       {
+        "target": "lead",
+        "label": "この度{たび}＝今回{こんかい}",
+        "atLine": 2
+       },
+       {
+        "target": "lead",
+        "label": "受講{じゅこう}いたしました",
+        "atLine": 4
+       },
+       {
+        "target": "k1",
+        "label": "日時{にちじ}・場所{ばしょ}・講師{こうし}・人数{にんずう}",
+        "atLine": 5
+       },
+       {
+        "target": "k5",
+        "label": "別紙{べっし}参照{さんしょう}",
+        "atLine": 6
+       },
+       {
+        "target": "k6",
+        "label": "感想{かんそう}：学{まな}び＋今後{こんご}",
+        "atLine": 7
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 9,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "作成のポイント",
+    [
+     {
+      "$tuple": [
+       "一日{いちにち}ごとにまとめる",
+       "theo từng ngày",
+       "🗓️",
+       37
+      ]
+     },
+     {
+      "$tuple": [
+       "成果{せいか}は簡潔{かんけつ}に",
+       "thành quả ngắn gọn",
+       "✂️",
+       38
+      ]
+     },
+     {
+      "$tuple": [
+       "所感{しょかん}に感{かん}じたこと・意見{いけん}",
+       "cảm nghĩ riêng",
+       "💭",
+       39
+      ]
+     },
+     {
+      "$tuple": [
+       "資料{しりょう}は別{べつ}に添付{てんぷ}",
+       "tài liệu đính kèm",
+       "📎",
+       40
+      ]
+     },
+     {
+      "$tuple": [
+       "本文{ほんぶん}はです・ます、記{き}は普通形{ふつうけい}",
+       "văn phong",
+       "✍️",
+       41
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "作成のポイント",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "一日{いちにち}ごとにまとめる",
+      "vi": "theo từng ngày",
+      "at": 37,
+      "icon": "🗓️"
+     },
+     {
+      "jp": "成果{せいか}は簡潔{かんけつ}に",
+      "vi": "thành quả ngắn gọn",
+      "at": 38,
+      "icon": "✂️"
+     },
+     {
+      "jp": "所感{しょかん}に感{かん}じたこと・意見{いけん}",
+      "vi": "cảm nghĩ riêng",
+      "at": 39,
+      "icon": "💭"
+     },
+     {
+      "jp": "資料{しりょう}は別{べつ}に添付{てんぷ}",
+      "vi": "tài liệu đính kèm",
+      "at": 40,
+      "icon": "📎"
+     },
+     {
+      "jp": "本文{ほんぶん}はです・ます、記{き}は普通形{ふつうけい}",
+      "vi": "văn phong",
+      "at": 41,
+      "icon": "✍️"
+     }
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    36,
+    42,
+    "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+    "proud.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 9
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 37,
+    "until_cue": 43,
+    "background": "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "作成{さくせい}のポイントは五{いつ}つです。",
+      "vi": "Có năm điểm khi soạn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "一{ひと}つ目{め}。出張先{しゅっちょうさき}でしたことは、一日{いちにち}ごとにまとめると分{わ}かりやすいです。",
+      "vi": "Một: việc làm ở nơi công tác, tóm theo từng ngày thì dễ hiểu.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "二{ふた}つ目{め}。得{え}た成果{せいか}は、簡潔{かんけつ}にまとめます。",
+      "vi": "Hai: thành quả đạt được tóm tắt ngắn gọn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "三{みっ}つ目{め}。所感{しょかん}には、感{かん}じたことや意見{いけん}を書{か}く。",
+      "vi": "Ba: phần cảm nghĩ ghi điều mình cảm nhận và ý kiến.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "四{よっ}つ目{め}。資料{しりょう}が多{おお}いときは、文書{ぶんしょ}とは別{べつ}に添付{てんぷ}します。",
+      "vi": "Bốn: tài liệu nhiều thì đính kèm riêng.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "五{いつ}つ目{め}。本文{ほんぶん}は「です・ます」、記{き}の中{なか}は普通{ふつう}の形{かたち}で書{か}きます。",
+      "vi": "Năm: thân bài dùng \"desu/masu\", phần \"ki\" dùng thể thường.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "はな",
+      "text": "記{き}の中{なか}は「好調{こうちょう}」「実施{じっし}」みたいに、短{みじか}くていいんですね！",
+      "vi": "Trong phần \"ki\" chỉ cần ngắn như \"kōchō\", \"jisshi\" nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+    "board": {
+     "title": "作成のポイント",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "一日{いちにち}ごとにまとめる",
+       "vi": "theo từng ngày",
+       "icon": "🗓️",
+       "atLine": 1
+      },
+      {
+       "jp": "成果{せいか}は簡潔{かんけつ}に",
+       "vi": "thành quả ngắn gọn",
+       "icon": "✂️",
+       "atLine": 2
+      },
+      {
+       "jp": "所感{しょかん}に感{かん}じたこと・意見{いけん}",
+       "vi": "cảm nghĩ riêng",
+       "icon": "💭",
+       "atLine": 3
+      },
+      {
+       "jp": "資料{しりょう}は別{べつ}に添付{てんぷ}",
+       "vi": "tài liệu đính kèm",
+       "icon": "📎",
+       "atLine": 4
+      },
+      {
+       "jp": "本文{ほんぶん}はです・ます、記{き}は普通形{ふつうけい}",
+       "vi": "văn phong",
+       "icon": "✍️",
+       "atLine": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 11,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "言い換え",
+    [
+     {
+      "$tuple": [
+       "以下{いか}のように報告{ほうこく}いたします",
+       "= 下記のとおり…",
+       "📑",
+       44
+      ]
+     },
+     {
+      "$tuple": [
+       "消費者{しょうひしゃ}動向{どうこう}の調査{ちょうさ}を行{おこな}った",
+       "= 情報を集めた",
+       "🔍",
+       45
+      ]
+     },
+     {
+      "$tuple": [
+       "実用的{じつようてき}でためになるセミナーだった",
+       "= 有意義だった",
+       "🌟",
+       46
+      ]
+     },
+     {
+      "$tuple": [
+       "重要性{じゅうようせい}が認識{にんしき}できた",
+       "= よく分かった",
+       "💡",
+       47
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "言い換え",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "以下{いか}のように報告{ほうこく}いたします",
+      "vi": "= 下記のとおり…",
+      "at": 44,
+      "icon": "📑"
+     },
+     {
+      "jp": "消費者{しょうひしゃ}動向{どうこう}の調査{ちょうさ}を行{おこな}った",
+      "vi": "= 情報を集めた",
+      "at": 45,
+      "icon": "🔍"
+     },
+     {
+      "jp": "実用的{じつようてき}でためになるセミナーだった",
+      "vi": "= 有意義だった",
+      "at": 46,
+      "icon": "🌟"
+     },
+     {
+      "jp": "重要性{じゅうようせい}が認識{にんしき}できた",
+      "vi": "= よく分かった",
+      "at": 47,
+      "icon": "💡"
+     }
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    43,
+    47,
+    "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 11
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 44,
+    "until_cue": 48,
+    "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "言{い}い換{か}えの表現{ひょうげん}も見{み}てみましょう。",
+      "vi": "Cùng xem các cách nói thay thế.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「下記{かき}のとおり報告{ほうこく}いたします」は、「以下{いか}のように報告{ほうこく}いたします」とも言{い}えます。",
+      "vi": "\"Kaki no tōri hōkoku itashimasu\" cũng có thể nói \"Ika no yō ni hōkoku itashimasu\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「情報{じょうほう}を集{あつ}めた」は、「消費者{しょうひしゃ}動向{どうこう}の調査{ちょうさ}を行{おこな}った」と書{か}けます。",
+      "vi": "\"Đã thu thập thông tin\" có thể viết \"Đã tiến hành khảo sát xu hướng người tiêu dùng\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「有意義{ゆういぎ}なセミナーだった」は、「実用的{じつようてき}でためになるセミナーだった」とも言{い}えるよ。",
+      "vi": "\"Hội thảo bổ ích\" cũng có thể nói \"Hội thảo thực tế và có ích\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「よく分{わ}かった」は、「重要性{じゅうようせい}が認識{にんしき}できた」。少{すこ}し硬{かた}くなります。",
+      "vi": "\"Đã hiểu rõ\" thành \"đã nhận thức được tầm quan trọng\". Trang trọng hơn một chút.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "言い換え",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "以下{いか}のように報告{ほうこく}いたします",
+       "vi": "= 下記のとおり…",
+       "icon": "📑",
+       "atLine": 1
+      },
+      {
+       "jp": "消費者{しょうひしゃ}動向{どうこう}の調査{ちょうさ}を行{おこな}った",
+       "vi": "= 情報を集めた",
+       "icon": "🔍",
+       "atLine": 2
+      },
+      {
+       "jp": "実用的{じつようてき}でためになるセミナーだった",
+       "vi": "= 有意義だった",
+       "icon": "🌟",
+       "atLine": 3
+      },
+      {
+       "jp": "重要性{じゅうようせい}が認識{にんしき}できた",
+       "vi": "= よく分かった",
+       "icon": "💡",
+       "atLine": 4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 13,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "練習：研修のメモから感想へ",
+    [
+     {
+      "$tuple": [
+       "電話{でんわ}は三{さん}コール以内{いない}に出{で}る",
+       "ghi chú 1",
+       "📝",
+       49
+      ]
+     },
+     {
+      "$tuple": [
+       "名乗{なの}ってから用件{ようけん}を聞{き}く",
+       "ghi chú 2",
+       "📝",
+       50
+      ]
+     },
+     {
+      "$tuple": [
+       "メモを取{と}って復唱{ふくしょう}する",
+       "ghi chú 3",
+       "📝",
+       50
+      ]
+     },
+     {
+      "$tuple": [
+       "感想{かんそう}：復唱{ふくしょう}が大切{たいせつ}だと分{わ}かった",
+       "điều học được",
+       "💡",
+       52
+      ]
+     },
+     {
+      "$tuple": [
+       "今後{こんご}：いつもメモと復唱{ふくしょう}",
+       "hành động sắp tới",
+       "📞",
+       54
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "練習：研修のメモから感想へ",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "電話{でんわ}は三{さん}コール以内{いない}に出{で}る",
+      "vi": "ghi chú 1",
+      "at": 49,
+      "icon": "📝"
+     },
+     {
+      "jp": "名乗{なの}ってから用件{ようけん}を聞{き}く",
+      "vi": "ghi chú 2",
+      "at": 50,
+      "icon": "📝"
+     },
+     {
+      "jp": "メモを取{と}って復唱{ふくしょう}する",
+      "vi": "ghi chú 3",
+      "at": 50,
+      "icon": "📝"
+     },
+     {
+      "jp": "感想{かんそう}：復唱{ふくしょう}が大切{たいせつ}だと分{わ}かった",
+      "vi": "điều học được",
+      "at": 52,
+      "icon": "💡"
+     },
+     {
+      "jp": "今後{こんご}：いつもメモと復唱{ふくしょう}",
+      "vi": "hành động sắp tới",
+      "at": 54,
+      "icon": "📞"
+     }
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    48,
+    55,
+    "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 13
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 49,
+    "until_cue": 56,
+    "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "では、練習{れんしゅう}です。はなちゃんが「電話応対{でんわおうたい}研修{けんしゅう}」に参加{さんか}しました。",
+      "vi": "Bây giờ luyện tập. Hana đã tham dự \"khóa tập huấn nghe điện thoại\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "メモはこれです。「電話{でんわ}は三{さん}コール以内{いない}に出{で}る」。",
+      "vi": "Ghi chú của em đây: \"Nhấc máy trong vòng 3 hồi chuông\".",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "「名乗{なの}ってから用件{ようけん}を聞{き}く」。「メモを取{と}って復唱{ふくしょう}する」。",
+      "vi": "\"Xưng tên rồi mới hỏi việc\". \"Ghi chú và nhắc lại\".",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "では、このメモから「感想{かんそう}」を作{つく}ってみましょう。",
+      "vi": "Vậy hãy từ ghi chú này viết phần \"cảm tưởng\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "「聞{き}いた内容{ないよう}を復唱{ふくしょう}することが大切{たいせつ}だと分{わ}かった」…。",
+      "vi": "\"Em hiểu rằng nhắc lại nội dung đã nghe là rất quan trọng\"...",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "いいね。それに「今後{こんご}どうするか」を足{た}そう。",
+      "vi": "Tốt đấy. Thêm vào \"sau này sẽ làm gì\" nữa.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "「今後{こんご}は、電話{でんわ}のたびにメモを取{と}って、必{かなら}ず復唱{ふくしょう}したい」！",
+      "vi": "\"Sau này, mỗi lần nghe điện thoại em muốn ghi chú và luôn nhắc lại\"!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "素晴{すば}らしいです。学{まな}んだことと、今後{こんご}の行動{こうどう}がそろいましたね。",
+      "vi": "Tuyệt vời. Đã có đủ điều học được và hành động sắp tới.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "title": "練習：研修のメモから感想へ",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "電話{でんわ}は三{さん}コール以内{いない}に出{で}る",
+       "vi": "ghi chú 1",
+       "icon": "📝",
+       "atLine": 1
+      },
+      {
+       "jp": "名乗{なの}ってから用件{ようけん}を聞{き}く",
+       "vi": "ghi chú 2",
+       "icon": "📝",
+       "atLine": 2
+      },
+      {
+       "jp": "メモを取{と}って復唱{ふくしょう}する",
+       "vi": "ghi chú 3",
+       "icon": "📝",
+       "atLine": 2
+      },
+      {
+       "jp": "感想{かんそう}：復唱{ふくしょう}が大切{たいせつ}だと分{わ}かった",
+       "vi": "điều học được",
+       "icon": "💡",
+       "atLine": 4
+      },
+      {
+       "jp": "今後{こんご}：いつもメモと復唱{ふくしょう}",
+       "vi": "hành động sắp tới",
+       "icon": "📞",
+       "atLine": 6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 15,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalk",
+   "args": [
+    {
+     "$tuple": [
+      "write",
+      "結果：客観的に",
+      0.3
+     ]
+    },
+    {
+     "$tuple": [
+      "write",
+      "意見：所感に",
+      1.6
+     ]
+    }
+   ],
+   "kwargs": {},
+   "result": [
+    {
+     "type": "write",
+     "text": "結果：客観的に",
+     "x": 0.24,
+     "y": 0.2,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 0.3
+    },
+    {
+     "type": "write",
+     "text": "意見：所感に",
+     "x": 0.24,
+     "y": 0.37,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 1.6
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    56,
+    57,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "wink.png"
+   ],
+   "kwargs": {
+    "ink": {
+     "$ref": 15
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 57,
+    "until_cue": 58,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "では、クイズです！",
+      "vi": "Bây giờ là câu đố!",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "はな",
+      "text": "やった！がんばります！",
+      "vi": "Yay! Em sẽ cố gắng!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+    "ink": [
+     {
+      "type": "write",
+      "text": "結果：客観的に",
+      "x": 0.24,
+      "y": 0.2,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 0.3
+     },
+     {
+      "type": "write",
+      "text": "意見：所感に",
+      "x": 0.24,
+      "y": 0.37,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 1.6
+     }
+    ]
+   }
+  },
+  {
+   "id": 17,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    58,
+    59,
+    "報告書で、自分の意見はどこに書きますか？",
+    [
+     "所感",
+     "記",
+     "標題"
+    ],
+    0,
+    "自分の意見は「所感」に書きます。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 59,
+    "until_cue": 60,
+    "title": "Trắc nghiệm",
+    "question": "報告書で、自分の意見はどこに書きますか？",
+    "options": [
+     "所感",
+     "記",
+     "標題"
+    ],
+    "answer": 0,
+    "think": 5,
+    "delay": 1,
+    "explain": "自分の意見は「所感」に書きます。"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    60,
+    61,
+    "「仙台にて打ち合わせ」の「にて」は？",
+    [
+     "で",
+     "に",
+     "から"
+    ],
+    0,
+    "「にて」は「で」と同じ意味です。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 61,
+    "until_cue": 62,
+    "title": "Trắc nghiệm",
+    "question": "「仙台にて打ち合わせ」の「にて」は？",
+    "options": [
+     "で",
+     "に",
+     "から"
+    ],
+    "answer": 0,
+    "think": 5,
+    "delay": 1,
+    "explain": "「にて」は「で」と同じ意味です。"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    62,
+    64,
+    "記の中は、どの形で書きますか？",
+    [
+     "です・ます",
+     "普通の形"
+    ],
+    1,
+    "記の中は普通の形で書きます。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 63,
+    "until_cue": 65,
+    "title": "Trắc nghiệm",
+    "question": "記の中は、どの形で書きますか？",
+    "options": [
+     "です・ます",
+     "普通の形"
+    ],
+    "answer": 1,
+    "think": 5,
+    "delay": 1,
+    "explain": "記の中は普通の形で書きます。"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    65,
+    68,
+    "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "wink.png"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "vn",
+    "cue": 66,
+    "until_cue": 69,
+    "background": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}のまとめです。結果{けっか}は客観的{きゃっかんてき}に、所感{しょかん}は分{わ}けて、成果{せいか}をしっかりアピールしましょう。",
+      "vi": "Tóm tắt: kết quả viết khách quan, cảm nghĩ tách riêng, và thể hiện rõ thành quả.",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "次{つぎ}は、会議{かいぎ}の「議事録{ぎじろく}」を勉強{べんきょう}するよ。",
+      "vi": "Buổi sau chúng ta học \"biên bản cuộc họp\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "ありがとうございました！また来週{らいしゅう}！",
+      "vi": "Cảm ơn cô và anh Fumi! Hẹn gặp lại tuần sau!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "それでは、またね。ばいばい！",
+      "vi": "Vậy nhé, hẹn gặp lại. Tạm biệt!",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.save",
+   "args": [
+    {
+     "$ref": 1
+    },
+    [
+     {
+      "$ref": 2
+     },
+     {
+      "$ref": 4
+     },
+     {
+      "$ref": 6
+     },
+     {
+      "$ref": 8
+     },
+     {
+      "$ref": 10
+     },
+     {
+      "$ref": 12
+     },
+     {
+      "$ref": 14
+     },
+     {
+      "$ref": 16
+     },
+     {
+      "$ref": 17
+     },
+     {
+      "$ref": 18
+     },
+     {
+      "$ref": 19
+     },
+     {
+      "$ref": 20
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "$lesson_path": "biz-letter-ch2-bai2.visuals.json"
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "path": "biz-letter-ch2-bai2.visuals.json",
+   "sha256": "5ec30f08b7505717019326ffecc33cc2dc87f66a215052c8ed94e5f38919b62e",
+   "op": 21
+  }
+ ],
+ "raised": null,
+ "complete": true,
+ "issues": []
+}

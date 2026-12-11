@@ -1,0 +1,2324 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "biz-letter-ch2-bai1",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "_render.log",
+   "sha256": "de376f1242d046ef7bcbd81cf20e84ecce548136a5e62b8f9e9ed774bb9eb264"
+  },
+  {
+   "path": "_scenes.log",
+   "sha256": "be0effcd282883254cbf5669fef4171f299c4a6fd80c8e4c2f911ec97c23fdf5"
+  },
+  {
+   "path": "_sheet2.png",
+   "sha256": "1c2b64e9724903a8f9f904d9df007c91330a68335fd90d38e9b554ca70798b46"
+  },
+  {
+   "path": "_short.log",
+   "sha256": "106f4f01cdc1119ae22786760cd6991ee422eb3bafa5984874cefd9542841c89"
+  },
+  {
+   "path": "_tts.log",
+   "sha256": "da7f3373174d188a0831c5212a12cd250cf67f06c5153088f363d8282b399849"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.description.txt",
+   "sha256": "5445c8ca9df7abae127701faebf7b4d945910ade4a3106528ba560c89c3ef39f"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.import.txt",
+   "sha256": "a797d59e5a136f913639950fb9247a8c2057c79a98a05dd41fb15db5fe8738b3"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.ink-events.json",
+   "sha256": "4fdd1962aad69af1118d978e15963429af5035dbf52b4a073c258fd9a48b2971"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.intro.json",
+   "sha256": "8004f1ae40c4916e36ec393b89be3805554b1297e8c3fc67606c6e873a4c7b69"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.markers.json",
+   "sha256": "2d9a333ec1d49d6315a5ae5b64efca637dca475f1b8e49c0c81f57fca084e886"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.outro.json",
+   "sha256": "0fbc7bc4df682c4b00f4f90193ba7a9bdbb5f0e454092c2f0e3a0270d021af55"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.project.json",
+   "sha256": "60711bb7e49d02d79604a2e490d8bc3867c7c25de9323c8f53baf50f0bf01722"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.qc-lines.json",
+   "sha256": "0f0f03618a10fe9750e61d1661b0514dca64a258b8dd8d654b00cc7256dfc44e"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.qc.json",
+   "sha256": "78eb3b19fa8222545d1ebfd79e4541ceae8fe51d1bc85735124c17f65a00895b"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.script.before-split.vi.txt",
+   "sha256": "191397a52184e5bb7d0bbb21a502eda7d5dc6954e6f06095410fe06b14e47c9b"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.script.txt",
+   "sha256": "3261b90889c18b30c42045e8b1e257550c6363415ae11ec66b1ffd8ea41ee6e7"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.script.vi.txt",
+   "sha256": "b9b4281ec4e00a51516613f89b94f2ca5f15f0983e341acfe7612254e2764633"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.sfx-events.json",
+   "sha256": "eadd2eec1180128952f88be07573b717951ece1736d24bdaf5ea2316dae81fbc"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.short.description.txt",
+   "sha256": "21a43d0f71202c378f35b9dc314856199248a1dc5224088282fdde109e8d4c8f"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.short.thumb.json",
+   "sha256": "db49b03666168c264400a1134ff5f33d32f363a1e8e9c7cad3736860507fea0a"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.short.thumb.json.izumi-old",
+   "sha256": "84e17a1bc738bcba4e1e9eae4246c86f8ad17d010ad06ea974b8f3aa1ab9be33"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.short.thumb.png",
+   "sha256": "eb4401034cde3371f39114bc63df85ae98c1d7881354fe9715990760b1f89397"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.short.thumb.png.izumi-old",
+   "sha256": "7c482887d0f5327c0c94bcf6b001fcaa98a480239676e4f866b4c06e23109eec"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.short.visuals.json",
+   "sha256": "370ec1da7a6a3b975f503cb5f0402e370873f603a51ca16d7b5d398978bb23a6"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.thumb.json",
+   "sha256": "99f6b121df1bc7021b861e2bceca8f64205dd0a99039f83d180979d1db88f5a0"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.thumb.json.izumi-old",
+   "sha256": "84e17a1bc738bcba4e1e9eae4246c86f8ad17d010ad06ea974b8f3aa1ab9be33"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.thumb.png",
+   "sha256": "3a1b3d624d3ba85c155de528dc445dd097dd17632eaee9c243e1304395fc65d5"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.thumb.png.izumi-old",
+   "sha256": "02b6994e6f6571d26fdab2ba337af4cac05af886c8d0951a7f527bbf43d80b0c"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.tts.json",
+   "sha256": "2fa1264501b0bdb5fb5119b22679662391910c016de5bf0026031552df04399b"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.visuals.json",
+   "sha256": "6fa939e913e34172d8bebd046bb4e1684e20ce9a8cbe4146c9b6eecd577373ab"
+  },
+  {
+   "path": "biz-letter-ch2-bai1.words.json",
+   "sha256": "b9ed5dcc7188396bf6857deadf81c5ff83d288f9e281d977e4772828eb0bcf2a"
+  },
+  {
+   "path": "make_visuals.old.py",
+   "sha256": "8c5fccf08c117abf0ddf340c48c9560e96ef308a37311a3d7664e408ac2c8472"
+  },
+  {
+   "path": "make_visuals.py",
+   "sha256": "1ff4555bc2f4d8c42ca1ae00d14005f503fb6adfcfbfaece7f7561c727a947ba"
+  },
+  {
+   "path": "splits.json",
+   "sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97"
+  },
+  {
+   "path": "thumbnail.json",
+   "sha256": "19420cc8ee46d0ba76d27eafbe91cf9651f21c024e1530b82f1cb62a848fb680"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "biz-letter-ch2-bai1",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    0,
+    4,
+    "scenes/background/japanese_office_desk_workstation_f19018e5.webp",
+    "explaining.png"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "vn",
+    "cue": 0,
+    "until_cue": 5,
+    "background": "scenes/background/japanese_office_desk_workstation_f19018e5.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "みなさん、こんにちは！いずみ先生{せんせい}です。",
+      "vi": "Xin chào các bạn! Cô là Izumi.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}から、社内文書{しゃないぶんしょ}の実例{じつれい}を勉強{べんきょう}します。",
+      "vi": "Từ hôm nay chúng ta học các mẫu văn bản nội bộ thực tế.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "先生{せんせい}、会議室{かいぎしつ}のプロジェクター、古{ふる}くて資料{しりょう}が見{み}えにくいんです…。",
+      "vi": "Cô ơi, máy chiếu ở phòng họp cũ quá, khó nhìn tài liệu...",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "新{あたら}しいのがほしいなら、まず「稟議書{りんぎしょ}」を書{か}かないとね。",
+      "vi": "Muốn cái mới thì trước hết phải viết \"ringisho\" đã.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "りんぎしょ…？前{まえ}の授業{じゅぎょう}で名前{なまえ}だけ聞{き}きました！",
+      "vi": "Ringisho...? Em mới nghe tên ở buổi trước thôi!",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}は、その稟議書{りんぎしょ}の書{か}き方{かた}を、実際{じっさい}の例{れい}で見{み}ていきましょう。",
+      "vi": "Hôm nay mình xem cách viết ringisho qua ví dụ thực tế nhé.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "稟議書とは",
+    [
+     {
+      "$tuple": [
+       "決裁権{けっさいけん}のある上司{じょうし}の承認{しょうにん}をもらう",
+       "xin cấp trên phê duyệt",
+       "🖋️",
+       5
+      ]
+     },
+     {
+      "$tuple": [
+       "起案書{きあんしょ}・伺{うかが}い書{しょ}・回議書{かいぎしょ}",
+       "tên gọi khác",
+       "📄",
+       6
+      ]
+     },
+     {
+      "$tuple": [
+       "押印欄{おういんらん}に印{いん}を押{お}す",
+       "ô đóng dấu",
+       "🔴",
+       7
+      ]
+     },
+     {
+      "$tuple": [
+       "上司{じょうし}が順番{じゅんばん}に読{よ}む＝回覧{かいらん}",
+       "lần lượt đọc duyệt",
+       "🔄",
+       8
+      ]
+     },
+     {
+      "$tuple": [
+       "決裁者{けっさいしゃ}の印{いん}で決定{けってい}",
+       "dấu cuối cùng quyết định",
+       "✅",
+       9
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "稟議書とは",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "決裁権{けっさいけん}のある上司{じょうし}の承認{しょうにん}をもらう",
+      "vi": "xin cấp trên phê duyệt",
+      "at": 5,
+      "icon": "🖋️"
+     },
+     {
+      "jp": "起案書{きあんしょ}・伺{うかが}い書{しょ}・回議書{かいぎしょ}",
+      "vi": "tên gọi khác",
+      "at": 6,
+      "icon": "📄"
+     },
+     {
+      "jp": "押印欄{おういんらん}に印{いん}を押{お}す",
+      "vi": "ô đóng dấu",
+      "at": 7,
+      "icon": "🔴"
+     },
+     {
+      "jp": "上司{じょうし}が順番{じゅんばん}に読{よ}む＝回覧{かいらん}",
+      "vi": "lần lượt đọc duyệt",
+      "at": 8,
+      "icon": "🔄"
+     },
+     {
+      "jp": "決裁者{けっさいしゃ}の印{いん}で決定{けってい}",
+      "vi": "dấu cuối cùng quyết định",
+      "at": 9,
+      "icon": "✅"
+     }
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    5,
+    11,
+    "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 3
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 6,
+    "until_cue": 12,
+    "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "稟議書{りんぎしょ}は、決裁権{けっさいけん}のある上司{じょうし}に、承認{しょうにん}をもらうための文書{ぶんしょ}です。",
+      "vi": "Ringisho là văn bản để xin cấp trên có quyền quyết định phê duyệt.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「起案書{きあんしょ}」「伺{うかが}い書{しょ}」「回議書{かいぎしょ}」とも言{い}います。",
+      "vi": "Còn gọi là \"kiansho\", \"ukagaisho\", \"kaigisho\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "書類{しょるい}には、はんこを押{お}す欄{らん}があるんだ。",
+      "vi": "Trên giấy có các ô để đóng dấu.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "上司{じょうし}たちが順番{じゅんばん}に読{よ}んで、印{いん}を押{お}します。これを「回覧{かいらん}」と言{い}います。",
+      "vi": "Các cấp trên lần lượt đọc và đóng dấu. Việc này gọi là \"kairan\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "最後{さいご}に、決裁{けっさい}する人{ひと}が印{いん}を押{お}して、決{き}まります。",
+      "vi": "Cuối cùng, người có quyền quyết định đóng dấu là xong.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "はんこがたくさん並{なら}ぶんですね！",
+      "vi": "Nhiều con dấu xếp hàng nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "一番{いちばん}大切{たいせつ}なのは、「なぜ必要{ひつよう}か」を上司{じょうし}に分{わ}かってもらうことです。",
+      "vi": "Quan trọng nhất là làm cho cấp trên hiểu \"vì sao cần\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "稟議書とは",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "決裁権{けっさいけん}のある上司{じょうし}の承認{しょうにん}をもらう",
+       "vi": "xin cấp trên phê duyệt",
+       "icon": "🖋️",
+       "atLine": 0
+      },
+      {
+       "jp": "起案書{きあんしょ}・伺{うかが}い書{しょ}・回議書{かいぎしょ}",
+       "vi": "tên gọi khác",
+       "icon": "📄",
+       "atLine": 1
+      },
+      {
+       "jp": "押印欄{おういんらん}に印{いん}を押{お}す",
+       "vi": "ô đóng dấu",
+       "icon": "🔴",
+       "atLine": 2
+      },
+      {
+       "jp": "上司{じょうし}が順番{じゅんばん}に読{よ}む＝回覧{かいらん}",
+       "vi": "lần lượt đọc duyệt",
+       "icon": "🔄",
+       "atLine": 3
+      },
+      {
+       "jp": "決裁者{けっさいしゃ}の印{いん}で決定{けってい}",
+       "vi": "dấu cuối cùng quyết định",
+       "icon": "✅",
+       "atLine": 4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 5,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:doc",
+   "args": [
+    "稟議書{りんぎしょ}（ケース1）",
+    [
+     {
+      "$tuple": [
+       "to",
+       "社長{しゃちょう}　殿{どの}"
+      ]
+     },
+     {
+      "$tuple": [
+       "date",
+       "令和{れいわ}〇年{ねん}〇月{がつ}〇日{にち}",
+       {
+        "align": "right",
+        "size": "small"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "kian",
+       "起案者{きあんしゃ}　佐藤{さとう}花子{はなこ}　印{いん}",
+       {
+        "align": "right"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "kno",
+       "起案番号{きあんばんごう}　第{だい}〇〇〇〇号{ごう}",
+       {
+        "align": "right",
+        "size": "small"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "title",
+       "会議室用{かいぎしつよう}プロジェクター購入{こうにゅう}の件{けん}",
+       {
+        "size": "title"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "body",
+       "資料{しりょう}を大{おお}きく映{うつ}し、紙{かみ}の印刷{いんさつ}を減{へ}らすため、"
+      ]
+     },
+     {
+      "$tuple": [
+       "body2",
+       "下記{かき}を購入{こうにゅう}してよろしいかお伺{うかが}いします。"
+      ]
+     },
+     {
+      "$tuple": [
+       "ki",
+       "記{き}",
+       {
+        "align": "center"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "1．品目{ひんもく}　プロジェクター",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "num",
+       "2．価格{かかく}　80,000円{えん}　3．数量{すうりょう}　1台{だい}",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "4．添付資料{てんぷしりょう}　見積書{みつもりしょ}1部{ぶ}",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "end",
+       "以上{いじょう}",
+       {
+        "align": "right"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "$tuple": [
+       "to",
+       "読{よ}む人{ひと}",
+       13
+      ]
+     },
+     {
+      "$tuple": [
+       "kian",
+       "起案者{きあんしゃ}",
+       14
+      ]
+     },
+     {
+      "$tuple": [
+       "kno",
+       "起案番号{きあんばんごう}",
+       15
+      ]
+     },
+     {
+      "$tuple": [
+       "stamps",
+       "押印欄{おういんらん}＝回覧{かいらん}",
+       16
+      ]
+     },
+     {
+      "$tuple": [
+       "decision",
+       "決裁欄{けっさいらん}",
+       19
+      ]
+     },
+     {
+      "$tuple": [
+       "title",
+       "標題{ひょうだい}",
+       21
+      ]
+     },
+     {
+      "$tuple": [
+       "body",
+       "理由{りゆう}",
+       22
+      ]
+     },
+     {
+      "$tuple": [
+       "body2",
+       "お伺{うかが}いします",
+       24
+      ]
+     },
+     {
+      "$tuple": [
+       "ki",
+       "記{き}：詳{くわ}しい内容{ないよう}",
+       26
+      ]
+     },
+     {
+      "$tuple": [
+       "num",
+       "数字{すうじ}ではっきり",
+       27
+      ]
+     },
+     {
+      "$tuple": [
+       "end",
+       "記{き}〜以上{いじょう}はセット",
+       28
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "stamps": [
+     "部長{ぶちょう}",
+     "課長{かちょう}",
+     "総務部{そうむぶ}",
+     "起案者{きあんしゃ}"
+    ],
+    "decision": [
+     "認可{にんか}",
+     "条件付{じょうけんつき}認可{にんか}",
+     "保留{ほりゅう}",
+     "否決{ひけつ}"
+    ]
+   },
+   "result": {
+    "document": {
+     "kind": "稟議書{りんぎしょ}（ケース1）",
+     "lines": [
+      {
+       "text": "社長{しゃちょう}　殿{どの}",
+       "id": "to"
+      },
+      {
+       "text": "令和{れいわ}〇年{ねん}〇月{がつ}〇日{にち}",
+       "id": "date",
+       "align": "right",
+       "size": "small"
+      },
+      {
+       "text": "起案者{きあんしゃ}　佐藤{さとう}花子{はなこ}　印{いん}",
+       "id": "kian",
+       "align": "right"
+      },
+      {
+       "text": "起案番号{きあんばんごう}　第{だい}〇〇〇〇号{ごう}",
+       "id": "kno",
+       "align": "right",
+       "size": "small"
+      },
+      {
+       "text": "会議室用{かいぎしつよう}プロジェクター購入{こうにゅう}の件{けん}",
+       "id": "title",
+       "size": "title"
+      },
+      {
+       "text": "資料{しりょう}を大{おお}きく映{うつ}し、紙{かみ}の印刷{いんさつ}を減{へ}らすため、",
+       "id": "body"
+      },
+      {
+       "text": "下記{かき}を購入{こうにゅう}してよろしいかお伺{うかが}いします。",
+       "id": "body2"
+      },
+      {
+       "text": "記{き}",
+       "id": "ki",
+       "align": "center"
+      },
+      {
+       "text": "1．品目{ひんもく}　プロジェクター",
+       "indent": 1
+      },
+      {
+       "text": "2．価格{かかく}　80,000円{えん}　3．数量{すうりょう}　1台{だい}",
+       "id": "num",
+       "indent": 1
+      },
+      {
+       "text": "4．添付資料{てんぷしりょう}　見積書{みつもりしょ}1部{ぶ}",
+       "indent": 1
+      },
+      {
+       "text": "以上{いじょう}",
+       "id": "end",
+       "align": "right"
+      }
+     ],
+     "marks": [
+      {
+       "target": "to",
+       "label": "読{よ}む人{ひと}",
+       "at": 13
+      },
+      {
+       "target": "kian",
+       "label": "起案者{きあんしゃ}",
+       "at": 14
+      },
+      {
+       "target": "kno",
+       "label": "起案番号{きあんばんごう}",
+       "at": 15
+      },
+      {
+       "target": "stamps",
+       "label": "押印欄{おういんらん}＝回覧{かいらん}",
+       "at": 16
+      },
+      {
+       "target": "decision",
+       "label": "決裁欄{けっさいらん}",
+       "at": 19
+      },
+      {
+       "target": "title",
+       "label": "標題{ひょうだい}",
+       "at": 21
+      },
+      {
+       "target": "body",
+       "label": "理由{りゆう}",
+       "at": 22
+      },
+      {
+       "target": "body2",
+       "label": "お伺{うかが}いします",
+       "at": 24
+      },
+      {
+       "target": "ki",
+       "label": "記{き}：詳{くわ}しい内容{ないよう}",
+       "at": 26
+      },
+      {
+       "target": "num",
+       "label": "数字{すうじ}ではっきり",
+       "at": 27
+      },
+      {
+       "target": "end",
+       "label": "記{き}〜以上{いじょう}はセット",
+       "at": 28
+      }
+     ],
+     "stamps": {
+      "id": "stamps",
+      "labels": [
+       "部長{ぶちょう}",
+       "課長{かちょう}",
+       "総務部{そうむぶ}",
+       "起案者{きあんしゃ}"
+      ]
+     },
+     "decision": {
+      "id": "decision",
+      "labels": [
+       "認可{にんか}",
+       "条件付{じょうけんつき}認可{にんか}",
+       "保留{ほりゅう}",
+       "否決{ひけつ}"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 6,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    12,
+    28,
+    "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 5
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 13,
+    "until_cue": 29,
+    "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ケース一{いち}は、「プロジェクター購入{こうにゅう}」の稟議書{りんぎしょ}です。",
+      "vi": "Ví dụ 1 là tờ trình \"mua máy chiếu\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "左上{ひだりうえ}には、稟議書{りんぎしょ}を読{よ}む人{ひと}。ここでは「社長殿{しゃちょうどの}」です。",
+      "vi": "Góc trên bên trái là người đọc tờ trình. Ở đây là \"Shachō-dono\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "右上{みぎうえ}には、日付{ひづけ}と、書{か}く人{ひと}。「起案者{きあんしゃ}」と言{い}います。",
+      "vi": "Góc trên bên phải là ngày và người viết, gọi là \"kiansha\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "会社{かいしゃ}によっては、「起案番号{きあんばんごう}」という文書番号{ぶんしょばんごう}もあるよ。",
+      "vi": "Tùy công ty còn có số văn bản gọi là \"kian bangō\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "その下{した}に、押印欄{おういんらん}があります。部長{ぶちょう}、課長{かちょう}、総務部{そうむぶ}、経理部{けいりぶ}などです。",
+      "vi": "Bên dưới là các ô đóng dấu: trưởng phòng, trưởng nhóm, phòng tổng vụ, phòng kế toán...",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "回覧{かいらん}する人{ひと}は、稟議書{りんぎしょ}の内容{ないよう}によって変{か}わります。",
+      "vi": "Người đọc duyệt thay đổi tùy nội dung tờ trình.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "左{ひだり}の四{よっ}つの欄{らん}は何{なん}ですか？",
+      "vi": "Bốn ô bên trái là gì ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "決裁{けっさい}の欄{らん}です。「認可{にんか}」「条件付{じょうけんつき}認可{にんか}」「保留{ほりゅう}」「否決{ひけつ}」。",
+      "vi": "Đó là ô quyết định: \"chấp thuận\", \"chấp thuận có điều kiện\", \"bảo lưu\", \"bác bỏ\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "決裁権{けっさいけん}のある上司{じょうし}が、どれか一{ひと}つに印{いん}を押{お}します。",
+      "vi": "Cấp trên có quyền sẽ đóng dấu vào một ô trong số đó.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "標題{ひょうだい}は「会議室用{かいぎしつよう}プロジェクター購入{こうにゅう}の件{けん}」です。",
+      "vi": "Tiêu đề: \"Về việc mua máy chiếu cho phòng họp\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "本文{ほんぶん}では、理由{りゆう}を書{か}きます。資料{しりょう}を大{おお}きく映{うつ}して、会議{かいぎ}を分{わ}かりやすくするため。",
+      "vi": "Phần thân ghi lý do: chiếu tài liệu to để cuộc họp dễ hiểu hơn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "そして、紙{かみ}の印刷{いんさつ}を減{へ}らすためです。",
+      "vi": "Và để giảm việc in giấy.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "最後{さいご}は「購入{こうにゅう}してよろしいかお伺{うかが}いします」で結{むす}ぶんだ。",
+      "vi": "Kết bằng câu \"Kōnyū shite yoroshii ka o-ukagai shimasu\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "「伺{うかが}います」は、敬語{けいご}の授業{じゅぎょう}で習{なら}いました！",
+      "vi": "\"Ukagaimasu\" em học ở buổi kính ngữ rồi!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "その下{した}が「記{き}」です。品目{ひんもく}、価格{かかく}、数量{すうりょう}、管理者{かんりしゃ}、添付資料{てんぷしりょう}。",
+      "vi": "Bên dưới là phần \"ki\": mặt hàng, giá, số lượng, người quản lý, tài liệu đính kèm.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "価格{かかく}は八万円{はちまんえん}、数量{すうりょう}は一台{いちだい}。数字{すうじ}ではっきり書{か}きます。",
+      "vi": "Giá 80.000 yên, số lượng 1 chiếc. Ghi rõ bằng con số.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「記{き}」と「以上{いじょう}」はセットだよ。忘{わす}れないでね。",
+      "vi": "\"Ki\" và \"ijō\" đi thành cặp. Đừng quên nhé.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "document": {
+      "kind": "稟議書{りんぎしょ}（ケース1）",
+      "lines": [
+       {
+        "text": "社長{しゃちょう}　殿{どの}",
+        "id": "to"
+       },
+       {
+        "text": "令和{れいわ}〇年{ねん}〇月{がつ}〇日{にち}",
+        "id": "date",
+        "align": "right",
+        "size": "small"
+       },
+       {
+        "text": "起案者{きあんしゃ}　佐藤{さとう}花子{はなこ}　印{いん}",
+        "id": "kian",
+        "align": "right"
+       },
+       {
+        "text": "起案番号{きあんばんごう}　第{だい}〇〇〇〇号{ごう}",
+        "id": "kno",
+        "align": "right",
+        "size": "small"
+       },
+       {
+        "text": "会議室用{かいぎしつよう}プロジェクター購入{こうにゅう}の件{けん}",
+        "id": "title",
+        "size": "title"
+       },
+       {
+        "text": "資料{しりょう}を大{おお}きく映{うつ}し、紙{かみ}の印刷{いんさつ}を減{へ}らすため、",
+        "id": "body"
+       },
+       {
+        "text": "下記{かき}を購入{こうにゅう}してよろしいかお伺{うかが}いします。",
+        "id": "body2"
+       },
+       {
+        "text": "記{き}",
+        "id": "ki",
+        "align": "center"
+       },
+       {
+        "text": "1．品目{ひんもく}　プロジェクター",
+        "indent": 1
+       },
+       {
+        "text": "2．価格{かかく}　80,000円{えん}　3．数量{すうりょう}　1台{だい}",
+        "id": "num",
+        "indent": 1
+       },
+       {
+        "text": "4．添付資料{てんぷしりょう}　見積書{みつもりしょ}1部{ぶ}",
+        "indent": 1
+       },
+       {
+        "text": "以上{いじょう}",
+        "id": "end",
+        "align": "right"
+       }
+      ],
+      "marks": [
+       {
+        "target": "to",
+        "label": "読{よ}む人{ひと}",
+        "atLine": 1
+       },
+       {
+        "target": "kian",
+        "label": "起案者{きあんしゃ}",
+        "atLine": 2
+       },
+       {
+        "target": "kno",
+        "label": "起案番号{きあんばんごう}",
+        "atLine": 3
+       },
+       {
+        "target": "stamps",
+        "label": "押印欄{おういんらん}＝回覧{かいらん}",
+        "atLine": 4
+       },
+       {
+        "target": "decision",
+        "label": "決裁欄{けっさいらん}",
+        "atLine": 7
+       },
+       {
+        "target": "title",
+        "label": "標題{ひょうだい}",
+        "atLine": 9
+       },
+       {
+        "target": "body",
+        "label": "理由{りゆう}",
+        "atLine": 10
+       },
+       {
+        "target": "body2",
+        "label": "お伺{うかが}いします",
+        "atLine": 12
+       },
+       {
+        "target": "ki",
+        "label": "記{き}：詳{くわ}しい内容{ないよう}",
+        "atLine": 14
+       },
+       {
+        "target": "num",
+        "label": "数字{すうじ}ではっきり",
+        "atLine": 15
+       },
+       {
+        "target": "end",
+        "label": "記{き}〜以上{いじょう}はセット",
+        "atLine": 16
+       }
+      ],
+      "stamps": {
+       "id": "stamps",
+       "labels": [
+        "部長{ぶちょう}",
+        "課長{かちょう}",
+        "総務部{そうむぶ}",
+        "起案者{きあんしゃ}"
+       ]
+      },
+      "decision": {
+       "id": "decision",
+       "labels": [
+        "認可{にんか}",
+        "条件付{じょうけんつき}認可{にんか}",
+        "保留{ほりゅう}",
+        "否決{ひけつ}"
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": 7,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:doc",
+   "args": [
+    "稟議書{りんぎしょ}（ケース2）",
+    [
+     {
+      "$tuple": [
+       null,
+       "〇〇年{ねん}〇月{がつ}末日{まつじつ}決裁{けっさい}",
+       {
+        "align": "right",
+        "size": "small"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "title",
+       "名古屋{なごや}工場{こうじょう}見学{けんがく}について（伺{うかが}い）",
+       {
+        "size": "title"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "body",
+       "標題{ひょうだい}の件{けん}について、ご検討{けんとう}いただきたく"
+      ]
+     },
+     {
+      "$tuple": [
+       "body",
+       "お願{ねが}い申{もう}し上{あ}げます。"
+      ]
+     },
+     {
+      "$tuple": [
+       "reason",
+       "起案理由{きあんりゆう}"
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "新入社員{しんにゅうしゃいん}の75%が工場{こうじょう}を見{み}たことがない。",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "記{き}",
+       {
+        "align": "center"
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "k1",
+       "1．期間{きかん}　〇月{がつ}〇日{にち}（1日{にち}）",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "k1",
+       "2．人数{にんずう}　新入社員{しんにゅうしゃいん}12名{めい}",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "k3",
+       "3．見学先{けんがくさき}　名古屋{なごや}工場{こうじょう}（詳細{しょうさい}は添付資料{てんぷしりょう}参照{さんしょう}）",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       "k4",
+       "4．費用{ひよう}　18万円{まんえん}（交通費{こうつうひ}）",
+       {
+        "indent": 1
+       }
+      ]
+     },
+     {
+      "$tuple": [
+       null,
+       "以上{いじょう}",
+       {
+        "align": "right"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "$tuple": [
+       "title",
+       "（伺{うかが}い）で目的{もくてき}",
+       30
+      ]
+     },
+     {
+      "$tuple": [
+       "body",
+       "ご検討{けんとう}…申{もう}し上{あ}げます",
+       33
+      ]
+     },
+     {
+      "$tuple": [
+       "body",
+       "頭語{とうご}・結語{けつご}は不要{ふよう}",
+       35
+      ]
+     },
+     {
+      "$tuple": [
+       "reason",
+       "起案理由{きあんりゆう}：75%",
+       36
+      ]
+     },
+     {
+      "$tuple": [
+       "k1",
+       "期間{きかん}・人数{にんずう}",
+       38
+      ]
+     },
+     {
+      "$tuple": [
+       "k4",
+       "費用{ひよう}18万円{まんえん}",
+       38
+      ]
+     },
+     {
+      "$tuple": [
+       "k3",
+       "添付資料{てんぷしりょう}参照{さんしょう}",
+       39
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "stamps": [
+     "社長{しゃちょう}",
+     "部長{ぶちょう}",
+     "人事部{じんじぶ}",
+     "起案者{きあんしゃ}"
+    ]
+   },
+   "result": {
+    "document": {
+     "kind": "稟議書{りんぎしょ}（ケース2）",
+     "lines": [
+      {
+       "text": "〇〇年{ねん}〇月{がつ}末日{まつじつ}決裁{けっさい}",
+       "align": "right",
+       "size": "small"
+      },
+      {
+       "text": "名古屋{なごや}工場{こうじょう}見学{けんがく}について（伺{うかが}い）",
+       "id": "title",
+       "size": "title"
+      },
+      {
+       "text": "標題{ひょうだい}の件{けん}について、ご検討{けんとう}いただきたく",
+       "id": "body"
+      },
+      {
+       "text": "お願{ねが}い申{もう}し上{あ}げます。",
+       "id": "body"
+      },
+      {
+       "text": "起案理由{きあんりゆう}",
+       "id": "reason"
+      },
+      {
+       "text": "新入社員{しんにゅうしゃいん}の75%が工場{こうじょう}を見{み}たことがない。",
+       "indent": 1
+      },
+      {
+       "text": "記{き}",
+       "align": "center"
+      },
+      {
+       "text": "1．期間{きかん}　〇月{がつ}〇日{にち}（1日{にち}）",
+       "id": "k1",
+       "indent": 1
+      },
+      {
+       "text": "2．人数{にんずう}　新入社員{しんにゅうしゃいん}12名{めい}",
+       "id": "k1",
+       "indent": 1
+      },
+      {
+       "text": "3．見学先{けんがくさき}　名古屋{なごや}工場{こうじょう}（詳細{しょうさい}は添付資料{てんぷしりょう}参照{さんしょう}）",
+       "id": "k3",
+       "indent": 1
+      },
+      {
+       "text": "4．費用{ひよう}　18万円{まんえん}（交通費{こうつうひ}）",
+       "id": "k4",
+       "indent": 1
+      },
+      {
+       "text": "以上{いじょう}",
+       "align": "right"
+      }
+     ],
+     "marks": [
+      {
+       "target": "title",
+       "label": "（伺{うかが}い）で目的{もくてき}",
+       "at": 30
+      },
+      {
+       "target": "body",
+       "label": "ご検討{けんとう}…申{もう}し上{あ}げます",
+       "at": 33
+      },
+      {
+       "target": "body",
+       "label": "頭語{とうご}・結語{けつご}は不要{ふよう}",
+       "at": 35
+      },
+      {
+       "target": "reason",
+       "label": "起案理由{きあんりゆう}：75%",
+       "at": 36
+      },
+      {
+       "target": "k1",
+       "label": "期間{きかん}・人数{にんずう}",
+       "at": 38
+      },
+      {
+       "target": "k4",
+       "label": "費用{ひよう}18万円{まんえん}",
+       "at": 38
+      },
+      {
+       "target": "k3",
+       "label": "添付資料{てんぷしりょう}参照{さんしょう}",
+       "at": 39
+      }
+     ],
+     "stamps": {
+      "id": "stamps",
+      "labels": [
+       "社長{しゃちょう}",
+       "部長{ぶちょう}",
+       "人事部{じんじぶ}",
+       "起案者{きあんしゃ}"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 8,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    29,
+    39,
+    "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 7
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 30,
+    "until_cue": 40,
+    "background": "scenes/background/modern_office_meeting_room_illus__26bbfe21.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ケース二{に}は、「名古屋{なごや}工場{こうじょう}見学{けんがく}」の稟議書{りんぎしょ}です。",
+      "vi": "Ví dụ 2 là tờ trình \"tham quan nhà máy ở Nagoya\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "標題{ひょうだい}の最後{さいご}に「（伺{うかが}い）」と付{つ}けています。",
+      "vi": "Cuối tiêu đề có thêm \"(ukagai)\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "標題{ひょうだい}だけで目的{もくてき}が分{わ}かりにくいとき、短{みじか}い言葉{ことば}を添{そ}えます。",
+      "vi": "Khi chỉ nhìn tiêu đề khó hiểu mục đích, ta thêm một từ ngắn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「（通達{つうたつ}）」「（依頼{いらい}）」なんかもあるね。",
+      "vi": "Còn có \"(tsūtatsu)\", \"(irai)\" nữa.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "本文{ほんぶん}は「標題{ひょうだい}の件{けん}について、ご検討{けんとう}いただきたくお願{ねが}い申{もう}し上{あ}げます」。",
+      "vi": "Thân bài: \"Hyōdai no ken ni tsuite, go-kentō itadakitaku onegai mōshiagemasu\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "頭語{とうご}や結語{けつご}はないんですか？",
+      "vi": "Không có đầu thư và kết thư ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "社内文書{しゃないぶんしょ}なので、要{い}りません。でも、上司{じょうし}が読{よ}むので失礼{しつれい}にならないように。",
+      "vi": "Văn bản nội bộ nên không cần. Nhưng cấp trên đọc nên đừng thất lễ.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "次{つぎ}に「起案理由{きあんりゆう}」。新入社員{しんにゅうしゃいん}の七十五{ななじゅうご}パーセントが、工場{こうじょう}を見{み}たことがありません。",
+      "vi": "Tiếp theo là \"lý do đề xuất\": 75% nhân viên mới chưa từng thấy nhà máy.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "数字{すうじ}があると、説得力{せっとくりょく}が全然{ぜんぜん}違{ちが}うね。",
+      "vi": "Có con số thì sức thuyết phục khác hẳn.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "記{き}には、期間{きかん}、人数{にんずう}、見学先{けんがくさき}、費用{ひよう}十八万円{じゅうはちまんえん}、添付資料{てんぷしりょう}を書{か}きます。",
+      "vi": "Phần \"ki\" ghi thời gian, số người, nơi tham quan, chi phí 180.000 yên, tài liệu đính kèm.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "詳{くわ}しい計画{けいかく}は「添付資料{てんぷしりょう}参照{さんしょう}のこと」。文書{ぶんしょ}は簡潔{かんけつ}にします。",
+      "vi": "Kế hoạch chi tiết ghi \"xem tài liệu đính kèm\". Văn bản giữ ngắn gọn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "document": {
+      "kind": "稟議書{りんぎしょ}（ケース2）",
+      "lines": [
+       {
+        "text": "〇〇年{ねん}〇月{がつ}末日{まつじつ}決裁{けっさい}",
+        "align": "right",
+        "size": "small"
+       },
+       {
+        "text": "名古屋{なごや}工場{こうじょう}見学{けんがく}について（伺{うかが}い）",
+        "id": "title",
+        "size": "title"
+       },
+       {
+        "text": "標題{ひょうだい}の件{けん}について、ご検討{けんとう}いただきたく",
+        "id": "body"
+       },
+       {
+        "text": "お願{ねが}い申{もう}し上{あ}げます。",
+        "id": "body"
+       },
+       {
+        "text": "起案理由{きあんりゆう}",
+        "id": "reason"
+       },
+       {
+        "text": "新入社員{しんにゅうしゃいん}の75%が工場{こうじょう}を見{み}たことがない。",
+        "indent": 1
+       },
+       {
+        "text": "記{き}",
+        "align": "center"
+       },
+       {
+        "text": "1．期間{きかん}　〇月{がつ}〇日{にち}（1日{にち}）",
+        "id": "k1",
+        "indent": 1
+       },
+       {
+        "text": "2．人数{にんずう}　新入社員{しんにゅうしゃいん}12名{めい}",
+        "id": "k1",
+        "indent": 1
+       },
+       {
+        "text": "3．見学先{けんがくさき}　名古屋{なごや}工場{こうじょう}（詳細{しょうさい}は添付資料{てんぷしりょう}参照{さんしょう}）",
+        "id": "k3",
+        "indent": 1
+       },
+       {
+        "text": "4．費用{ひよう}　18万円{まんえん}（交通費{こうつうひ}）",
+        "id": "k4",
+        "indent": 1
+       },
+       {
+        "text": "以上{いじょう}",
+        "align": "right"
+       }
+      ],
+      "marks": [
+       {
+        "target": "title",
+        "label": "（伺{うかが}い）で目的{もくてき}",
+        "atLine": 1
+       },
+       {
+        "target": "body",
+        "label": "ご検討{けんとう}…申{もう}し上{あ}げます",
+        "atLine": 4
+       },
+       {
+        "target": "body",
+        "label": "頭語{とうご}・結語{けつご}は不要{ふよう}",
+        "atLine": 6
+       },
+       {
+        "target": "reason",
+        "label": "起案理由{きあんりゆう}：75%",
+        "atLine": 7
+       },
+       {
+        "target": "k1",
+        "label": "期間{きかん}・人数{にんずう}",
+        "atLine": 9
+       },
+       {
+        "target": "k4",
+        "label": "費用{ひよう}18万円{まんえん}",
+        "atLine": 9
+       },
+       {
+        "target": "k3",
+        "label": "添付資料{てんぷしりょう}参照{さんしょう}",
+        "atLine": 10
+       }
+      ],
+      "stamps": {
+       "id": "stamps",
+       "labels": [
+        "社長{しゃちょう}",
+        "部長{ぶちょう}",
+        "人事部{じんじぶ}",
+        "起案者{きあんしゃ}"
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": 9,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "作成のポイント",
+    [
+     {
+      "$tuple": [
+       "出{だ}す前{まえ}に上司{じょうし}に確認{かくにん}",
+       "hỏi trước ai duyệt",
+       "☎️",
+       41
+      ]
+     },
+     {
+      "$tuple": [
+       "理由{りゆう}は簡潔{かんけつ}に",
+       "lý do ngắn gọn",
+       "✂️",
+       42
+      ]
+     },
+     {
+      "$tuple": [
+       "数字{すうじ}のデータを使{つか}う",
+       "dùng số liệu",
+       "📊",
+       43
+      ]
+     },
+     {
+      "$tuple": [
+       "成果{せいか}・効果{こうか}を書{か}く",
+       "nêu hiệu quả",
+       "🌟",
+       44
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "作成のポイント",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "出{だ}す前{まえ}に上司{じょうし}に確認{かくにん}",
+      "vi": "hỏi trước ai duyệt",
+      "at": 41,
+      "icon": "☎️"
+     },
+     {
+      "jp": "理由{りゆう}は簡潔{かんけつ}に",
+      "vi": "lý do ngắn gọn",
+      "at": 42,
+      "icon": "✂️"
+     },
+     {
+      "jp": "数字{すうじ}のデータを使{つか}う",
+      "vi": "dùng số liệu",
+      "at": 43,
+      "icon": "📊"
+     },
+     {
+      "jp": "成果{せいか}・効果{こうか}を書{か}く",
+      "vi": "nêu hiệu quả",
+      "at": 44,
+      "icon": "🌟"
+     }
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    40,
+    45,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "proud.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 9
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 41,
+    "until_cue": 46,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "作成{さくせい}のポイントは四{よっ}つです。",
+      "vi": "Có bốn điểm khi soạn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "一{ひと}つ目{め}。誰{だれ}が回覧{かいらん}して、誰{だれ}が決裁{けっさい}するか、出{だ}す前{まえ}に上司{じょうし}に確認{かくにん}します。",
+      "vi": "Một: trước khi nộp, hỏi cấp trên xem ai đọc duyệt, ai quyết định.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "二{ふた}つ目{め}。起案{きあん}の理由{りゆう}は、簡潔{かんけつ}に書{か}きます。",
+      "vi": "Hai: lý do đề xuất viết ngắn gọn.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "三{みっ}つ目{め}。上司{じょうし}を納得{なっとく}させるために、数字{すうじ}のデータを上手{じょうず}に使{つか}う。",
+      "vi": "Ba: dùng số liệu khéo léo để cấp trên thấy hợp lý.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "四{よっ}つ目{め}。実施{じっし}したら、どんな成果{せいか}や効果{こうか}があるかを書{か}きます。",
+      "vi": "Bốn: ghi rõ làm xong sẽ có thành quả, hiệu quả gì.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "はな",
+      "text": "理由{りゆう}、数字{すうじ}、効果{こうか}…。全部{ぜんぶ}そろえば、上司{じょうし}も「いいよ」と言{い}いますね！",
+      "vi": "Lý do, con số, hiệu quả... Đủ cả thì sếp cũng sẽ đồng ý nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+    "board": {
+     "title": "作成のポイント",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "出{だ}す前{まえ}に上司{じょうし}に確認{かくにん}",
+       "vi": "hỏi trước ai duyệt",
+       "icon": "☎️",
+       "atLine": 1
+      },
+      {
+       "jp": "理由{りゆう}は簡潔{かんけつ}に",
+       "vi": "lý do ngắn gọn",
+       "icon": "✂️",
+       "atLine": 2
+      },
+      {
+       "jp": "数字{すうじ}のデータを使{つか}う",
+       "vi": "dùng số liệu",
+       "icon": "📊",
+       "atLine": 3
+      },
+      {
+       "jp": "成果{せいか}・効果{こうか}を書{か}く",
+       "vi": "nêu hiệu quả",
+       "icon": "🌟",
+       "atLine": 4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 11,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "言い換え",
+    [
+     {
+      "$tuple": [
+       "支出{ししゅつ}してよろしいかお伺{うかが}いします",
+       "= 購入してよろしいか…",
+       "💴",
+       47
+      ]
+     },
+     {
+      "$tuple": [
+       "ご決裁{けっさい}のほどよろしくお願{ねが}いいたします",
+       "= ご検討いただきたく…",
+       "🙏",
+       48
+      ]
+     },
+     {
+      "$tuple": [
+       "表記{ひょうき}案件{あんけん}について",
+       "= 標題の件について",
+       "🏷️",
+       49
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "言い換え",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "支出{ししゅつ}してよろしいかお伺{うかが}いします",
+      "vi": "= 購入してよろしいか…",
+      "at": 47,
+      "icon": "💴"
+     },
+     {
+      "jp": "ご決裁{けっさい}のほどよろしくお願{ねが}いいたします",
+      "vi": "= ご検討いただきたく…",
+      "at": 48,
+      "icon": "🙏"
+     },
+     {
+      "jp": "表記{ひょうき}案件{あんけん}について",
+      "vi": "= 標題の件について",
+      "at": 49,
+      "icon": "🏷️"
+     }
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    46,
+    50,
+    "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "explaining.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 11
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 47,
+    "until_cue": 51,
+    "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "よく使{つか}う言{い}い方{かた}を、言{い}い換{か}えてみましょう。",
+      "vi": "Cùng thử đổi cách nói các câu hay dùng.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「購入{こうにゅう}してよろしいかお伺{うかが}いします」は、「支出{ししゅつ}してよろしいかお伺{うかが}いします」とも言{い}えます。",
+      "vi": "\"Kōnyū shite yoroshii ka...\" cũng có thể nói \"Shishutsu shite yoroshii ka o-ukagai shimasu\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「ご検討{けんとう}いただきたくお願{ねが}い申{もう}し上{あ}げます」は、「ご決裁{けっさい}のほどよろしくお願{ねが}いいたします」。",
+      "vi": "\"Go-kentō itadakitaku...\" có thể đổi thành \"Go-kessai no hodo yoroshiku onegai itashimasu\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「標題{ひょうだい}の件{けん}について」は、「表記{ひょうき}案件{あんけん}について」とも書{か}けるよ。",
+      "vi": "\"Hyōdai no ken ni tsuite\" cũng có thể viết \"Hyōki anken ni tsuite\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "言{い}い方{かた}がたくさんあって、選{えら}べるのがいいですね。",
+      "vi": "Có nhiều cách nói để chọn, hay quá.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "言い換え",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "支出{ししゅつ}してよろしいかお伺{うかが}いします",
+       "vi": "= 購入してよろしいか…",
+       "icon": "💴",
+       "atLine": 1
+      },
+      {
+       "jp": "ご決裁{けっさい}のほどよろしくお願{ねが}いいたします",
+       "vi": "= ご検討いただきたく…",
+       "icon": "🙏",
+       "atLine": 2
+      },
+      {
+       "jp": "表記{ひょうき}案件{あんけん}について",
+       "vi": "= 標題の件について",
+       "icon": "🏷️",
+       "atLine": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 13,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "練習：ウォーターサーバー導入",
+    [
+     {
+      "$tuple": [
+       "今{いま}：各自{かくじ}コンビニで購入{こうにゅう}",
+       "hiện trạng",
+       "🏪",
+       52
+      ]
+     },
+     {
+      "$tuple": [
+       "レンタル：月{つき}3千円{せんえん}",
+       "chi phí",
+       "💴",
+       53
+      ]
+     },
+     {
+      "$tuple": [
+       "社員{しゃいん}の8割{わり}が希望{きぼう}",
+       "số liệu khảo sát",
+       "📊",
+       54
+      ]
+     },
+     {
+      "$tuple": [
+       "本文{ほんぶん}：〜導入{どうにゅう}してよろしいかお伺{うかが}いします",
+       "thân bài",
+       "✍️",
+       56
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "練習：ウォーターサーバー導入",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "今{いま}：各自{かくじ}コンビニで購入{こうにゅう}",
+      "vi": "hiện trạng",
+      "at": 52,
+      "icon": "🏪"
+     },
+     {
+      "jp": "レンタル：月{つき}3千円{せんえん}",
+      "vi": "chi phí",
+      "at": 53,
+      "icon": "💴"
+     },
+     {
+      "jp": "社員{しゃいん}の8割{わり}が希望{きぼう}",
+      "vi": "số liệu khảo sát",
+      "at": 54,
+      "icon": "📊"
+     },
+     {
+      "jp": "本文{ほんぶん}：〜導入{どうにゅう}してよろしいかお伺{うかが}いします",
+      "vi": "thân bài",
+      "at": 56,
+      "icon": "✍️"
+     }
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    51,
+    57,
+    "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 13
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 52,
+    "until_cue": 58,
+    "background": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "では、練習{れんしゅう}です。「ウォーターサーバーの導入{どうにゅう}」の稟議書{りんぎしょ}を考{かんが}えましょう。",
+      "vi": "Bây giờ luyện tập: tờ trình \"lắp máy nước uống\".",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "今{いま}は、社員{しゃいん}がそれぞれ、コンビニで飲{の}み物{もの}を買{か}っています。",
+      "vi": "Hiện nay mỗi nhân viên tự mua đồ uống ở cửa hàng tiện lợi.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "レンタルなら、一{いっ}か月{げつ}三千円{さんぜんえん}で使{つか}えるんですよね。",
+      "vi": "Nếu thuê thì chỉ 3.000 yên một tháng nhỉ.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "アンケートでは、社員{しゃいん}の八割{はちわり}が「ほしい」と答{こた}えているよ。",
+      "vi": "Theo khảo sát, 80% nhân viên trả lời là \"muốn có\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "それが「起案理由{きあんりゆう}」になります。では、本文{ほんぶん}はどう書{か}きますか？",
+      "vi": "Đó chính là \"lý do đề xuất\". Vậy thân bài viết thế nào?",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "「健康{けんこう}と節約{せつやく}のため、ウォーターサーバーを導入{どうにゅう}してよろしいかお伺{うかが}いします」。",
+      "vi": "\"Vì sức khỏe và tiết kiệm, xin phép được lắp máy nước uống.\"",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "とてもいいですね！もし、いくら安{やす}くなるかが分{わ}かれば、数字{すうじ}で書{か}きましょう。",
+      "vi": "Rất tốt! Nếu biết rẻ hơn bao nhiêu, hãy ghi bằng con số.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "title": "練習：ウォーターサーバー導入",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "今{いま}：各自{かくじ}コンビニで購入{こうにゅう}",
+       "vi": "hiện trạng",
+       "icon": "🏪",
+       "atLine": 1
+      },
+      {
+       "jp": "レンタル：月{つき}3千円{せんえん}",
+       "vi": "chi phí",
+       "icon": "💴",
+       "atLine": 2
+      },
+      {
+       "jp": "社員{しゃいん}の8割{わり}が希望{きぼう}",
+       "vi": "số liệu khảo sát",
+       "icon": "📊",
+       "atLine": 3
+      },
+      {
+       "jp": "本文{ほんぶん}：〜導入{どうにゅう}してよろしいかお伺{うかが}いします",
+       "vi": "thân bài",
+       "icon": "✍️",
+       "atLine": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 15,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalk",
+   "args": [
+    {
+     "$tuple": [
+      "write",
+      "稟議書 ＝ 理由",
+      0.3
+     ]
+    },
+    {
+     "$tuple": [
+      "write",
+      "＋ 数字 ＋ 効果",
+      1.6
+     ]
+    }
+   ],
+   "kwargs": {},
+   "result": [
+    {
+     "type": "write",
+     "text": "稟議書 ＝ 理由",
+     "x": 0.24,
+     "y": 0.2,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 0.3
+    },
+    {
+     "type": "write",
+     "text": "＋ 数字 ＋ 効果",
+     "x": 0.24,
+     "y": 0.37,
+     "size": 0.062,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 1.6
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    58,
+    59,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "wink.png"
+   ],
+   "kwargs": {
+    "ink": {
+     "$ref": 15
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 59,
+    "until_cue": 60,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "では、クイズです！",
+      "vi": "Bây giờ là câu đố!",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "はな",
+      "text": "やった！がんばります！",
+      "vi": "Yay! Em sẽ cố gắng!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_wink.png",
+    "ink": [
+     {
+      "type": "write",
+      "text": "稟議書 ＝ 理由",
+      "x": 0.24,
+      "y": 0.2,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 0.3
+     },
+     {
+      "type": "write",
+      "text": "＋ 数字 ＋ 効果",
+      "x": 0.24,
+      "y": 0.37,
+      "size": 0.062,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 1.6
+     }
+    ]
+   }
+  },
+  {
+   "id": 17,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    60,
+    61,
+    "稟議書は、何のための文書でしょうか？",
+    [
+     "上司の承認をもらうため",
+     "会議を記録するため",
+     "お客様にお礼を言うため"
+    ],
+    0,
+    "決裁権のある上司の承認をもらうための文書です。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 61,
+    "until_cue": 62,
+    "title": "Trắc nghiệm",
+    "question": "稟議書は、何のための文書でしょうか？",
+    "options": [
+     "上司の承認をもらうため",
+     "会議を記録するため",
+     "お客様にお礼を言うため"
+    ],
+    "answer": 0,
+    "think": 5,
+    "delay": 1,
+    "explain": "決裁権のある上司の承認をもらうための文書です。"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    62,
+    63,
+    "社内の稟議書に、頭語と結語は必要？",
+    [
+     "必要",
+     "必要ない"
+    ],
+    1,
+    "社内文書なので必要ありません。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 63,
+    "until_cue": 64,
+    "title": "Trắc nghiệm",
+    "question": "社内の稟議書に、頭語と結語は必要？",
+    "options": [
+     "必要",
+     "必要ない"
+    ],
+    "answer": 1,
+    "think": 5,
+    "delay": 1,
+    "explain": "社内文書なので必要ありません。"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    64,
+    66,
+    "上司を納得させるために、何を使うといい？",
+    [
+     "数字のデータ",
+     "長い説明",
+     "絵文字"
+    ],
+    0,
+    "数字のデータを効果的に使います。"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "practice",
+    "cue": 65,
+    "until_cue": 67,
+    "title": "Trắc nghiệm",
+    "question": "上司を納得させるために、何を使うといい？",
+    "options": [
+     "数字のデータ",
+     "長い説明",
+     "絵文字"
+    ],
+    "answer": 0,
+    "think": 5,
+    "delay": 1,
+    "explain": "数字のデータを効果的に使います。"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    67,
+    70,
+    "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "wink.png"
+   ],
+   "kwargs": {},
+   "result": {
+    "template": "vn",
+    "cue": 68,
+    "until_cue": 71,
+    "background": "scenes/background/modern_japanese_office_interior___667ad3de.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}のまとめです。稟議書{りんぎしょ}は、理由{りゆう}を簡潔{かんけつ}に、数字{すうじ}と効果{こうか}で上司{じょうし}を納得{なっとく}させましょう。",
+      "vi": "Tóm tắt: tờ trình viết lý do ngắn gọn, dùng con số và hiệu quả để thuyết phục cấp trên.",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "次{つぎ}は「報告書{ほうこくしょ}」の書{か}き方{かた}を勉強{べんきょう}するよ。",
+      "vi": "Buổi sau chúng ta học cách viết \"báo cáo\".",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "ありがとうございました！また来週{らいしゅう}！",
+      "vi": "Cảm ơn cô và anh Fumi! Hẹn gặp lại tuần sau!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "それでは、またね。ばいばい！",
+      "vi": "Vậy nhé, hẹn gặp lại. Tạm biệt!",
+      "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_wink.png"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.save",
+   "args": [
+    {
+     "$ref": 1
+    },
+    [
+     {
+      "$ref": 2
+     },
+     {
+      "$ref": 4
+     },
+     {
+      "$ref": 6
+     },
+     {
+      "$ref": 8
+     },
+     {
+      "$ref": 10
+     },
+     {
+      "$ref": 12
+     },
+     {
+      "$ref": 14
+     },
+     {
+      "$ref": 16
+     },
+     {
+      "$ref": 17
+     },
+     {
+      "$ref": 18
+     },
+     {
+      "$ref": 19
+     },
+     {
+      "$ref": 20
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "$lesson_path": "biz-letter-ch2-bai1.visuals.json"
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "path": "biz-letter-ch2-bai1.visuals.json",
+   "sha256": "3ce70ce219635ce350d36bcda4f585fc27e45895a98e15d0d440ef7443f9f1ed",
+   "op": 21
+  }
+ ],
+ "raised": null,
+ "complete": true,
+ "issues": []
+}

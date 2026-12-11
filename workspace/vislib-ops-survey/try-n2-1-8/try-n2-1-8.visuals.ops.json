@@ -1,0 +1,6522 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "try-n2-1-8",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "handoff.json",
+   "sha256": "26a564e5b16d36596e1ddf5f74b275572b13a30fd5c5f57b875c5ac5e9d4ca9f"
+  },
+  {
+   "path": "layout_report.json",
+   "sha256": "d72e7f43154db8a7e9fefb13c2de88f7482e691c6492b44d1cdc490217f7eeb3"
+  },
+  {
+   "path": "make_visuals.py",
+   "sha256": "0e629ffa6cd0fe611cdbd7f99cd09a67f710a8eb57d7bf87a5c075e6ea262c59"
+  },
+  {
+   "path": "project.yaml",
+   "sha256": "a1da512d1f0590ad75f343f88b301b4713b8298464fdfd07aff6892d6fe86a5f"
+  },
+  {
+   "path": "storyboard.json",
+   "sha256": "2c78eb1f88c790ca2b4c6bae6ff734dac0835c7f0202b7927d6cc826f0b26db5"
+  },
+  {
+   "path": "try-n2-1-8.audio_manifest.json",
+   "sha256": "5b3d6b488765a553829d6592fc952461064f3aa8fa995902f369bb7e665c9457"
+  },
+  {
+   "path": "try-n2-1-8.audio_queries.json",
+   "sha256": "c3f347c19eaf8e8a6f81b4c2a7ea5c25bc383bc7b34629de6d08ece16c65cbad"
+  },
+  {
+   "path": "try-n2-1-8.import.txt",
+   "sha256": "7f6d9c0a4de73b898ebcdab5e94640bcd3ad4e82b6e6937a8d904c8b2ff17df4"
+  },
+  {
+   "path": "try-n2-1-8.ink-events.json",
+   "sha256": "ff67c5f1d2ca9c9555c5699570f620937d7d37b8ed681030f68447c739b5c564"
+  },
+  {
+   "path": "try-n2-1-8.intro.json",
+   "sha256": "b8ec75561c9ae78401e8ae457e77ed0a42aaf2c87dcaf1acb556cf860bbccfc6"
+  },
+  {
+   "path": "try-n2-1-8.markers.json",
+   "sha256": "e9b65f73d4a8d2cb3df3faef98a7ed176f63b32960f1e6f0c47611e9f0b40086"
+  },
+  {
+   "path": "try-n2-1-8.outro.json",
+   "sha256": "19d35223c1581f1fe374f8b5636410f72194e6c48e666f2519dfa141d76922e4"
+  },
+  {
+   "path": "try-n2-1-8.project.json",
+   "sha256": "b0ef44c927987e1b80f7908b237b09e0cf6511a4f52cee405c58c901cf4affff"
+  },
+  {
+   "path": "try-n2-1-8.qc-lines.json",
+   "sha256": "b14adcce8f5b3a847cc1045809e7b7e7da359df752be34a3c36b1a28a705173a"
+  },
+  {
+   "path": "try-n2-1-8.qc.json",
+   "sha256": "b8f5b6da0e066f0676e571dcf878f003510b870cb553c5386d270c79d8af50d8"
+  },
+  {
+   "path": "try-n2-1-8.render-cache.json",
+   "sha256": "0c165242c4594b0190b11103770b226ed97d5be4bab174400f7aec726c21eaba"
+  },
+  {
+   "path": "try-n2-1-8.script.txt",
+   "sha256": "918f8bb6fdc979431a47b80b8deb0a92b14bdd68f51b1faeedaf70284fdea177"
+  },
+  {
+   "path": "try-n2-1-8.script.vi.txt",
+   "sha256": "cca993810eeb6481b90ae446ce7939559d30c09cefe0b7412b65b082b1aefd0a"
+  },
+  {
+   "path": "try-n2-1-8.sfx-events.json",
+   "sha256": "6f2509eb34c385c5349f719710a895a2aa1b93bb5139351b257741c60242ab32"
+  },
+  {
+   "path": "try-n2-1-8.short.visuals.json",
+   "sha256": "707a794fe2834bd071ca5a094975c1262ca02e5237c8977431340dea50f54c88"
+  },
+  {
+   "path": "try-n2-1-8.thumb.json",
+   "sha256": "52688b2d780e0a3e4cab5564decf0dcd8220616a8d0909716977c303d8d53b0b"
+  },
+  {
+   "path": "try-n2-1-8.thumb.png",
+   "sha256": "8a33548e7fb45ca477befc285a9c86bb18ece8ab172e31cb00dad9fcf45cd275"
+  },
+  {
+   "path": "try-n2-1-8.tts.json",
+   "sha256": "e54bd91401372e811111ab45ae62bea4ca7751e6c8592e8e025ad6e04b1fee5c"
+  },
+  {
+   "path": "try-n2-1-8.visuals.json",
+   "sha256": "b71652b5dc9ffcb5a05df4f6020dfa4aa01fba77122dacc5802f33c651a004b9"
+  },
+  {
+   "path": "try-n2-1-8.words.json",
+   "sha256": "6a3a225adc0fced29ab72910cf7cc88d8d3c9186f30c7f4014d1305504a9cfa4"
+  },
+  {
+   "path": "y-tuong.md",
+   "sha256": "5103d39777818692ca36f9c38f5262f36f7710ce80d35093ded7b107bc7e70e3"
+  },
+  {
+   "path": "custom_scenes/ContextSplitCompare.tsx",
+   "sha256": "487777a25adb972af7e03a7b6a51076c76960bb27a75207493d349e33938eb21"
+  },
+  {
+   "path": "custom_scenes/DialogueSpotlight.tsx",
+   "sha256": "e1ba41ddad590334b3a90865c0aabdaed1d875faf1f7d27286754c2021dc5dc6"
+  },
+  {
+   "path": "custom_scenes/GrammarBlueprintCard.tsx",
+   "sha256": "bb20a0ce08e1f2ad2ff072107f934db2d5496fdeec7e7aa3b7a3470d855c8c80"
+  },
+  {
+   "path": "custom_scenes/NoticeBoardCard.tsx",
+   "sha256": "261e93955a0a031a85c24d20c0b7512846578149ec724bb81759a1f64d1fa6c4"
+  },
+  {
+   "path": "custom_scenes/NoticeBoardHero.tsx",
+   "sha256": "3c363b8c76cb99f232a3c6136e9c6ac50e39627eb13d03f9a45d7a82d743f063"
+  },
+  {
+   "path": "custom_scenes/QuizChallengeCard.tsx",
+   "sha256": "570eca90be079919a5c06e9f1642d4923857bab10e75c0dd879764063346a431"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "try-n2-1-8",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {
+    "outfit": "izumi_teacher",
+    "warn_script": true
+   },
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.intro",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "title": "TRY! N2 第{だい}1課{か}（1〜8）",
+    "subtitle": "スタッフ募集{ぼしゅう}のお知{し}らせ｜Ngữ pháp thông báo & quy định N2",
+    "text": "オープンにつき、経験{けいけん}を問{と}わず…お店{みせ}の貼{は}り紙{がみ}や求人{きゅうじん}、スッと読{よ}めますか？",
+    "translation": "'Nhân dịp khai trương, bất kể kinh nghiệm...' — Bạn đã đọc hiểu mượt 8 mẫu ngữ pháp thông báo N2 này chưa?",
+    "sprite": "explaining.png",
+    "video_bg": "scenes/intro/camera_moving_across_study_desk_b0533230.mp4",
+    "save": true
+   },
+   "result": {
+    "scene_type": "intro",
+    "avatar": "izumi-vn",
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "video_bg": "scenes/intro/camera_moving_across_study_desk_b0533230.mp4",
+    "subtitle": "スタッフ募集{ぼしゅう}のお知{し}らせ｜Ngữ pháp thông báo & quy định N2",
+    "title": "TRY! N2 第{だい}1課{か}（1〜8）",
+    "text": "オープンにつき、経験{けいけん}を問{と}わず…お店{みせ}の貼{は}り紙{がみ}や求人{きゅうじん}、スッと読{よ}めますか？",
+    "translation": "'Nhân dịp khai trương, bất kể kinh nghiệm...' — Bạn đã đọc hiểu mượt 8 mẫu ngữ pháp thông báo N2 này chưa?",
+    "speaker": 1431611904
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.outro",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "title": "Ôn tập nối tiếp Bài 2 (9〜15) nhé!",
+    "subtitle": "TRY! N2 Bài 1 (1〜8) hoàn tất",
+    "text": "今日{きょう}の1番{ばん}から8番{ばん}、ぜひ街{まち}の案内板{あんないばん}やニュースで探{さが}してみてくださいね！",
+    "translation": "Hãy thử tìm ngay 8 mẫu ngữ pháp 1 đến 8 hôm nay trên các bảng thông báo và tin tức tại Nhật nhé!",
+    "sprite": "cheer.png",
+    "save": true
+   },
+   "result": {
+    "scene_type": "outro",
+    "avatar": "izumi-vn",
+    "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+    "video_bg": "scenes/background/bg_residential_street_sunset.webp",
+    "subtitle": "TRY! N2 Bài 1 (1〜8) hoàn tất",
+    "title": "Ôn tập nối tiếp Bài 2 (9〜15) nhé!",
+    "text": "今日{きょう}の1番{ばん}から8番{ばん}、ぜひ街{まち}の案内板{あんないばん}やニュースで探{さが}してみてくださいね！",
+    "translation": "Hãy thử tìm ngay 8 mẫu ngữ pháp 1 đến 8 hôm nay trên các bảng thông báo và tin tức tại Nhật nhé!",
+    "speaker": 1431611904
+   }
+  },
+  {
+   "id": 4,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s01_title_hook",
+    "component": "NoticeBoardHero",
+    "span": {
+     "$tuple": [
+      0,
+      1
+     ]
+    },
+    "props": {
+     "badge": "TRY! N2",
+     "lessonLabel": "第{だい}1課{か}（1〜8）",
+     "noticeTitle": "スタッフ募集{ぼしゅう}のお知{し}らせ",
+     "title": "Bài 1 (1〜8): Thông báo tuyển dụng",
+     "subtitle": "Đọc hiểu bảng hiệu, tờ rơi & quy định N2 trong đời sống Nhật Bản",
+     "tags": [
+      {
+       "jp": "オープンにつき",
+       "vi": "Vì khai trương",
+       "tone": "sky"
+      },
+      {
+       "jp": "経験{けいけん}を問{と}わず",
+       "vi": "Bất kể kinh nghiệm",
+       "tone": "sun"
+      },
+      {
+       "jp": "持参{じさん}のこと",
+       "vi": "Phải mang theo",
+       "tone": "mint"
+      }
+     ],
+     "footerNote": "Học 8 mẫu văn viết N2 hay gặp nhất qua 3 tình huống thực tế mỗi mẫu!"
+    },
+    "caption_safe": true,
+    "background": "scenes/background/bg_family_restaurant.webp",
+    "overlay": {
+     "kind": "impact_flash",
+     "color": "#FDE047"
+    },
+    "accent": "badge_sweat"
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s01_title_hook",
+    "lesson_id": "try-n2-1-8",
+    "cue": 0,
+    "until_cue": 1,
+    "custom_component": "NoticeBoardHero",
+    "custom_props": {
+     "badge": "TRY! N2",
+     "lessonLabel": "第{だい}1課{か}（1〜8）",
+     "noticeTitle": "スタッフ募集{ぼしゅう}のお知{し}らせ",
+     "title": "Bài 1 (1〜8): Thông báo tuyển dụng",
+     "subtitle": "Đọc hiểu bảng hiệu, tờ rơi & quy định N2 trong đời sống Nhật Bản",
+     "tags": [
+      {
+       "jp": "オープンにつき",
+       "vi": "Vì khai trương",
+       "tone": "sky"
+      },
+      {
+       "jp": "経験{けいけん}を問{と}わず",
+       "vi": "Bất kể kinh nghiệm",
+       "tone": "sun"
+      },
+      {
+       "jp": "持参{じさん}のこと",
+       "vi": "Phải mang theo",
+       "tone": "mint"
+      }
+     ],
+     "footerNote": "Học 8 mẫu văn viết N2 hay gặp nhất qua 3 tình huống thực tế mỗi mẫu!"
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/bg_family_restaurant.webp",
+    "anchor": {
+     "start_utterance": "u01",
+     "end_utterance": "u02",
+     "cue": 0,
+     "until_cue": 1,
+     "start_s": 2.0,
+     "end_s": 14.507,
+     "duration_s": 12.507,
+     "beats": [
+      0.0,
+      7.585
+     ]
+    },
+    "overlay": {
+     "kind": "impact_flash",
+     "color": "#FDE047"
+    },
+    "accent": "badge_sweat"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Tình huống mở bài: 3 nhân vật",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "「面接{めんせつ}の[[際{さい}に]]履歴書{りれきしょ}持参{じさん}の[[こと]]」も少{すこ}し怖{こわ}くて…。",
+       "Câu cuối trên tờ rơi nghe cũng hơi nghiêm nghị nữa ạ...",
+       2
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "命令{めいれい}じゃなくて丁寧{ていねい}なルール説明{せつめい}だから安心{あんしん}してよ。",
+       "Không phải ra lệnh đâu, chỉ là cách ghi quy định gọn gàng thôi.",
+       3
+      ]
+     },
+     {
+      "$tuple": [
+       "いずみ先生",
+       "今{いま}のチラシに第{だい}1課{か}の重要{じゅうよう}文法{ぶんぽう}が全部{ぜんぶ}入{はい}っていましたね！",
+       "Tờ rơi vừa rồi chứa đủ toàn bộ ngữ pháp trọng tâm Bài 1 đấy!",
+       4
+      ]
+     },
+     {
+      "$tuple": [
+       "いずみ先生",
+       "1番{ばん}〜8番{ばん}、お知{し}らせが読{よ}める8表現{ひょうげん}を3場面{ばめん}ずつ学{まな}びましょう。",
+       "Học 8 mẫu 1〜8 đọc thông báo siêu mượt qua 3 tình huống nhé!",
+       5
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Tình huống mở bài: 3 nhân vật",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "「面接{めんせつ}の[[際{さい}に]]履歴書{りれきしょ}持参{じさん}の[[こと]]」も少{すこ}し怖{こわ}くて…。",
+      "vi": "Câu cuối trên tờ rơi nghe cũng hơi nghiêm nghị nữa ạ...",
+      "at": 2
+     },
+     {
+      "who": "ふみ",
+      "text": "命令{めいれい}じゃなくて丁寧{ていねい}なルール説明{せつめい}だから安心{あんしん}してよ。",
+      "vi": "Không phải ra lệnh đâu, chỉ là cách ghi quy định gọn gàng thôi.",
+      "at": 3
+     },
+     {
+      "who": "いずみ先生",
+      "text": "今{いま}のチラシに第{だい}1課{か}の重要{じゅうよう}文法{ぶんぽう}が全部{ぜんぶ}入{はい}っていましたね！",
+      "vi": "Tờ rơi vừa rồi chứa đủ toàn bộ ngữ pháp trọng tâm Bài 1 đấy!",
+      "at": 4
+     },
+     {
+      "who": "いずみ先生",
+      "text": "1番{ばん}〜8番{ばん}、お知{し}らせが読{よ}める8表現{ひょうげん}を3場面{ばめん}ずつ学{まな}びましょう。",
+      "vi": "Học 8 mẫu 1〜8 đọc thông báo siêu mượt qua 3 tình huống nhé!",
+      "at": 5
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 6,
+   "kind": "prop",
+   "fn": "scripts.vislib.builder:Lesson.audio",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "AudioManifest"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 6
+    },
+    4
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    2,
+    5
+   ],
+   "kwargs": {
+    "bg": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+    "sprite": "happy.png",
+    "board": {
+     "$ref": 5
+    },
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent": "badge_aha",
+    "accent_at": {
+     "$ref": 7
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "template": "vn",
+    "cue": 2,
+    "until_cue": 5,
+    "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "最後{さいご}の「面接{めんせつ}の際{さい}に履歴書{りれきしょ}持参{じさん}のこと」も、少{すこ}し怖{こわ}く感{かん}じちゃって…。",
+      "vi": "Cả câu cuối 「面接の際に履歴書持参のこと」 nghe cũng hơi nghiêm nghị nữa ạ...",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "あはは、命令{めいれい}じゃなくて丁寧{ていねい}なルール説明{せつめい}だから安心{あんしん}していいよ。",
+      "vi": "Haha, không phải ra lệnh đâu, chỉ là cách ghi quy định gọn gàng thôi nên đừng lo.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "ふふ、今{いま}のチラシに第{だい}1課{か}の重要{じゅうよう}文法{ぶんぽう}が全部{ぜんぶ}入{はい}っていましたね！",
+      "vi": "Hihi, tờ rơi vừa rồi chứa đủ toàn bộ ngữ pháp trọng tâm của Bài 1 rồi đấy nhé!",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}は仕事{しごと}や生活{せいかつ}ですぐ使{つか}える8つの表現{ひょうげん}を、実物{じつぶつ}のお知{し}らせと練習{れんしゅう}で身{み}につけましょう。",
+      "vi": "Hôm nay ta cùng học 8 mẫu dùng ngay trong công việc và đời sống qua thông báo thật và bài tập mớm lời nhé!",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+    "board": {
+     "title": "Tình huống mở bài: 3 nhân vật",
+     "kaiwa": [
+      {
+       "who": "はな",
+       "text": "「面接{めんせつ}の[[際{さい}に]]履歴書{りれきしょ}持参{じさん}の[[こと]]」も少{すこ}し怖{こわ}くて…。",
+       "vi": "Câu cuối trên tờ rơi nghe cũng hơi nghiêm nghị nữa ạ...",
+       "atLine": 0
+      },
+      {
+       "who": "ふみ",
+       "text": "命令{めいれい}じゃなくて丁寧{ていねい}なルール説明{せつめい}だから安心{あんしん}してよ。",
+       "vi": "Không phải ra lệnh đâu, chỉ là cách ghi quy định gọn gàng thôi.",
+       "atLine": 1
+      },
+      {
+       "who": "いずみ先生",
+       "text": "今{いま}のチラシに第{だい}1課{か}の重要{じゅうよう}文法{ぶんぽう}が全部{ぜんぶ}入{はい}っていましたね！",
+       "vi": "Tờ rơi vừa rồi chứa đủ toàn bộ ngữ pháp trọng tâm Bài 1 đấy!",
+       "atLine": 2
+      },
+      {
+       "who": "いずみ先生",
+       "text": "1番{ばん}〜8番{ばん}、お知{し}らせが読{よ}める8表現{ひょうげん}を3場面{ばめん}ずつ学{まな}びましょう。",
+       "vi": "Học 8 mẫu 1〜8 đọc thông báo siêu mượt qua 3 tình huống nhé!",
+       "atLine": 3
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_aha",
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent_at": 13.847,
+    "accent_duration": 2.4
+   }
+  },
+  {
+   "id": 9,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s04_doc_01_1",
+    "component": "NoticeBoardCard",
+    "span": {
+     "$tuple": [
+      6,
+      11
+     ]
+    },
+    "props": {
+     "headerJp": "お知{し}らせ",
+     "headerVi": "Mẫu 1 — Biển báo tiệm sách & công viên",
+     "stamp": "案内・掲示",
+     "lines": [
+      {
+       "jp": "お客様{きゃくさま}へ"
+      },
+      {
+       "jp": "店内{てんない}改装工事中{かいそうこうじちゅう}につき、来週{らいしゅう}月曜{げつよう}まで臨時休業{りんじきゅうぎょう}します。",
+       "highlight": true,
+       "viNote": "Vì đang sửa sang cửa hàng nên tạm nghỉ đến thứ Hai tuần sau"
+      },
+      {
+       "jp": "本日{ほんじつ}の朗読会{ろうどくかい}は雨天{うてん}につき、中止{ちゅうし}とさせていただきます。",
+       "highlight": true,
+       "viNote": "Do trời mưa nên xin phép hủy buổi đọc sách ngoài trời hôm nay"
+      }
+     ],
+     "vocabWord": "改装工事{かいそうこうじ}",
+     "vocabMeaning": "Thi công sửa sang lại"
+    },
+    "caption_safe": true,
+    "background": "scenes/background/bg_japanese_bookstore.webp",
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "accent": "badge_exclaim"
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s04_doc_01_1",
+    "lesson_id": "try-n2-1-8",
+    "cue": 6,
+    "until_cue": 11,
+    "custom_component": "NoticeBoardCard",
+    "custom_props": {
+     "headerJp": "お知{し}らせ",
+     "headerVi": "Mẫu 1 — Biển báo tiệm sách & công viên",
+     "stamp": "案内・掲示",
+     "lines": [
+      {
+       "jp": "お客様{きゃくさま}へ"
+      },
+      {
+       "jp": "店内{てんない}改装工事中{かいそうこうじちゅう}につき、来週{らいしゅう}月曜{げつよう}まで臨時休業{りんじきゅうぎょう}します。",
+       "highlight": true,
+       "viNote": "Vì đang sửa sang cửa hàng nên tạm nghỉ đến thứ Hai tuần sau"
+      },
+      {
+       "jp": "本日{ほんじつ}の朗読会{ろうどくかい}は雨天{うてん}につき、中止{ちゅうし}とさせていただきます。",
+       "highlight": true,
+       "viNote": "Do trời mưa nên xin phép hủy buổi đọc sách ngoài trời hôm nay"
+      }
+     ],
+     "vocabWord": "改装工事{かいそうこうじ}",
+     "vocabMeaning": "Thi công sửa sang lại"
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/bg_japanese_bookstore.webp",
+    "anchor": {
+     "start_utterance": "u07",
+     "end_utterance": "u12",
+     "cue": 6,
+     "until_cue": 11,
+     "start_s": 45.359,
+     "end_s": 96.194,
+     "duration_s": 50.835,
+     "beats": [
+      0.0,
+      9.857,
+      18.658,
+      27.668,
+      34.909,
+      41.819
+     ]
+    },
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "accent": "badge_exclaim"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s03_grammar_01",
+    "component": "GrammarBlueprintCard",
+    "span": {
+     "$tuple": [
+      12,
+      14
+     ]
+    },
+    "props": {
+     "patternIndex": 1,
+     "patternTotal": 8,
+     "title": "Mẫu 1: Nêu lý do trên thông báo 「～につき」",
+     "patternBadge": "～につき",
+     "slots": [
+      {
+       "text": "N",
+       "label": "Danh từ lý do",
+       "tone": "pink"
+      },
+      {
+       "text": "につき",
+       "label": "Vì / do...",
+       "tone": "sun"
+      }
+     ],
+     "join": "+",
+     "resultText": "案内{あんない}・掲示{けいじ}",
+     "resultLabel": "Văn viết, biển báo",
+     "note": "Trang trọng hơn 「～ので」; dùng trên biển báo, giấy dán thông báo và tờ rơi.",
+     "registerTag": "Biển báo / Thông báo"
+    },
+    "caption_safe": true,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "overlay": {
+     "kind": "god_ray",
+     "opacity": 0.28
+    },
+    "accent": "badge_sparkle"
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s03_grammar_01",
+    "lesson_id": "try-n2-1-8",
+    "cue": 12,
+    "until_cue": 14,
+    "custom_component": "GrammarBlueprintCard",
+    "custom_props": {
+     "patternIndex": 1,
+     "patternTotal": 8,
+     "title": "Mẫu 1: Nêu lý do trên thông báo 「～につき」",
+     "patternBadge": "～につき",
+     "slots": [
+      {
+       "text": "N",
+       "label": "Danh từ lý do",
+       "tone": "pink"
+      },
+      {
+       "text": "につき",
+       "label": "Vì / do...",
+       "tone": "sun"
+      }
+     ],
+     "join": "+",
+     "resultText": "案内{あんない}・掲示{けいじ}",
+     "resultLabel": "Văn viết, biển báo",
+     "note": "Trang trọng hơn 「～ので」; dùng trên biển báo, giấy dán thông báo và tờ rơi.",
+     "registerTag": "Biển báo / Thông báo"
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "anchor": {
+     "start_utterance": "u13",
+     "end_utterance": "u15",
+     "cue": 12,
+     "until_cue": 14,
+     "start_s": 97.494,
+     "end_s": 120.668,
+     "duration_s": 23.174,
+     "beats": [
+      0.0,
+      8.05,
+      15.681
+     ]
+    },
+    "overlay": {
+     "kind": "god_ray",
+     "opacity": 0.28
+    },
+    "accent": "badge_sparkle"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Mẫu 1 — Tình huống 2: Bảo trì thang máy",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "「点検中{てんけんちゅう}[[につき]]、階段{かいだん}をご利用{りよう}ください」ってあります！",
+       "Trước thang máy dán 'Do đang bảo trì, vui lòng đi thang bộ' kìa!",
+       15
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "本当{ほんとう}だ。5階{かい}まで歩{ある}くしかないね。いい運動{うんどう}になりそう。",
+       "Đúng thật. Đành đi bộ lên tầng 5 thôi, tập thể dục luôn.",
+       16
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "隣{となり}の会議室{かいぎしつ}も「研修中{けんしゅうちゅう}[[につき]]、お静{しず}かに」とありますね。",
+       "Phòng họp bên cạnh cũng ghi 'Do đang tập huấn, xin giữ trật tự'.",
+       17
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "ビルの案内{あんない}は「名詞{めいし}＋[[につき]]」が多いから覚{おぼ}えると便利{べんり}だよ。",
+       "Thông báo tòa nhà hay dùng 「N＋につき」 nên nhớ rất tiện đấy.",
+       18
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Mẫu 1 — Tình huống 2: Bảo trì thang máy",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "「点検中{てんけんちゅう}[[につき]]、階段{かいだん}をご利用{りよう}ください」ってあります！",
+      "vi": "Trước thang máy dán 'Do đang bảo trì, vui lòng đi thang bộ' kìa!",
+      "at": 15
+     },
+     {
+      "who": "ふみ",
+      "text": "本当{ほんとう}だ。5階{かい}まで歩{ある}くしかないね。いい運動{うんどう}になりそう。",
+      "vi": "Đúng thật. Đành đi bộ lên tầng 5 thôi, tập thể dục luôn.",
+      "at": 16
+     },
+     {
+      "who": "はな",
+      "text": "隣{となり}の会議室{かいぎしつ}も「研修中{けんしゅうちゅう}[[につき]]、お静{しず}かに」とありますね。",
+      "vi": "Phòng họp bên cạnh cũng ghi 'Do đang tập huấn, xin giữ trật tự'.",
+      "at": 17
+     },
+     {
+      "who": "ふみ",
+      "text": "ビルの案内{あんない}は「名詞{めいし}＋[[につき]]」が多いから覚{おぼ}えると便利{べんり}だよ。",
+      "vi": "Thông báo tòa nhà hay dùng 「N＋につき」 nên nhớ rất tiện đấy.",
+      "at": 18
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 12,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 6
+    },
+    16
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    15,
+    18
+   ],
+   "kwargs": {
+    "bg": "scenes/background/modern_japanese_office_interior___072c8801.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 11
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       15,
+       {
+        "$tuple": [
+         "点検中{てんけんちゅう}",
+         "Đang kiểm tra, bảo trì"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_thinking",
+    "accent_at": {
+     "$ref": 12
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 15,
+    "until_cue": 18,
+    "background": "scenes/background/modern_japanese_office_interior___072c8801.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "あれ、エレベーターの前{まえ}に「点検中{てんけんちゅう}につき、階段{かいだん}をご利用{りよう}ください」って貼{は}ってあります！",
+      "vi": "Ơ, trước thang máy dán biển 'Do đang bảo trì, xin quý khách vui lòng dùng cầu thang bộ' kìa!",
+      "sprite": "cast/hana/hana_office/O01_happy.png",
+      "danmaku": [
+       {
+        "word": "点検中{てんけんちゅう}",
+        "meaning": "Đang kiểm tra, bảo trì",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "ふみ",
+      "text": "本当{ほんとう}だ。5階{ごかい}まで歩{ある}くしかないね。いい運動{うんどう}になりそうだよ。",
+      "vi": "Đúng thật. Đành đi bộ lên tầng 5 thôi. Chắc sẽ là bài tập thể dục tốt đấy.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "隣{となり}の会議室{かいぎしつ}も「研修中{けんしゅうちゅう}につき、お静{しず}かに」と書{か}いてありますね。",
+      "vi": "Phòng họp bên cạnh cũng ghi 'Do đang tập huấn, xin giữ trật tự' nữa anh nhỉ.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "ビルの案内{あんない}はほとんど「名詞{めいし}＋につき」だから、覚{おぼ}えると仕事{しごと}でもすぐ書{か}けるね。",
+      "vi": "Thông báo trong tòa nhà hầu hết dùng 「Danh từ + につき」 nên nhớ là đi làm viết được ngay đấy.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "Mẫu 1 — Tình huống 2: Bảo trì thang máy",
+     "kaiwa": [
+      {
+       "who": "はな",
+       "text": "「点検中{てんけんちゅう}[[につき]]、階段{かいだん}をご利用{りよう}ください」ってあります！",
+       "vi": "Trước thang máy dán 'Do đang bảo trì, vui lòng đi thang bộ' kìa!",
+       "atLine": 0
+      },
+      {
+       "who": "ふみ",
+       "text": "本当{ほんとう}だ。5階{かい}まで歩{ある}くしかないね。いい運動{うんどう}になりそう。",
+       "vi": "Đúng thật. Đành đi bộ lên tầng 5 thôi, tập thể dục luôn.",
+       "atLine": 1
+      },
+      {
+       "who": "はな",
+       "text": "隣{となり}の会議室{かいぎしつ}も「研修中{けんしゅうちゅう}[[につき]]、お静{しず}かに」とありますね。",
+       "vi": "Phòng họp bên cạnh cũng ghi 'Do đang tập huấn, xin giữ trật tự'.",
+       "atLine": 2
+      },
+      {
+       "who": "ふみ",
+       "text": "ビルの案内{あんない}は「名詞{めいし}＋[[につき]]」が多いから覚{おぼ}えると便利{べんり}だよ。",
+       "vi": "Thông báo tòa nhà hay dùng 「N＋につき」 nên nhớ rất tiện đấy.",
+       "atLine": 3
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_thinking",
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 8.49,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 14,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s06_compare_01_3",
+    "component": "ContextSplitCompare",
+    "span": {
+     "$tuple": [
+      19,
+      22
+     ]
+    },
+    "props": {
+     "title": "Phân biệt 「～につき」 vs 「～ので」",
+     "leftTitle": "「～につき」",
+     "leftBadge": "Thông báo",
+     "leftItems": [
+      {
+       "text": "Chỉ đi với Danh từ trên biển báo, giấy dán",
+       "verdict": "info"
+      },
+      {
+       "text": "工事中{こうじちゅう}につき休業{きゅうぎょう}",
+       "verdict": "ok"
+      },
+      {
+       "text": "風邪{かぜ}につき休{やす}みます",
+       "verdict": "ng"
+      }
+     ],
+     "rightTitle": "「～ので」",
+     "rightBadge": "Hội thoại",
+     "rightItems": [
+      {
+       "text": "Dùng tự nhiên cho lý do cá nhân hằng ngày",
+       "verdict": "info"
+      },
+      {
+       "text": "風邪{かぜ}なので休{やす}みます",
+       "verdict": "ok"
+      },
+      {
+       "text": "Khác nghĩa đơn vị 「{1回|いっかい}につき500円{えん}」",
+       "verdict": "info"
+      }
+     ],
+     "takeaway": "Quy tắc vàng: Lý do cá nhân dùng 「～ので」; thông báo công cộng dùng 「N＋につき」."
+    },
+    "caption_safe": true,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    },
+    "accent": "swap_arrows"
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s06_compare_01_3",
+    "lesson_id": "try-n2-1-8",
+    "cue": 19,
+    "until_cue": 22,
+    "custom_component": "ContextSplitCompare",
+    "custom_props": {
+     "title": "Phân biệt 「～につき」 vs 「～ので」",
+     "leftTitle": "「～につき」",
+     "leftBadge": "Thông báo",
+     "leftItems": [
+      {
+       "text": "Chỉ đi với Danh từ trên biển báo, giấy dán",
+       "verdict": "info"
+      },
+      {
+       "text": "工事中{こうじちゅう}につき休業{きゅうぎょう}",
+       "verdict": "ok"
+      },
+      {
+       "text": "風邪{かぜ}につき休{やす}みます",
+       "verdict": "ng"
+      }
+     ],
+     "rightTitle": "「～ので」",
+     "rightBadge": "Hội thoại",
+     "rightItems": [
+      {
+       "text": "Dùng tự nhiên cho lý do cá nhân hằng ngày",
+       "verdict": "info"
+      },
+      {
+       "text": "風邪{かぜ}なので休{やす}みます",
+       "verdict": "ok"
+      },
+      {
+       "text": "Khác nghĩa đơn vị 「{1回|いっかい}につき500円{えん}」",
+       "verdict": "info"
+      }
+     ],
+     "takeaway": "Quy tắc vàng: Lý do cá nhân dùng 「～ので」; thông báo công cộng dùng 「N＋につき」."
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "anchor": {
+     "start_utterance": "u20",
+     "end_utterance": "u23",
+     "cue": 19,
+     "until_cue": 22,
+     "start_s": 152.493,
+     "end_s": 182.875,
+     "duration_s": 30.382,
+     "beats": [
+      0.0,
+      7.351,
+      14.555,
+      25.719
+     ]
+    },
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    },
+    "accent": "swap_arrows"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    23,
+    25
+   ],
+   "kwargs": {
+    "bg": "scenes/background/japanese_corporate_reception_lob__15d3f439.webp",
+    "sprite": "explaining.png",
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 23,
+    "until_cue": 25,
+    "background": "scenes/background/japanese_corporate_reception_lob__15d3f439.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "続{つづ}いて2番{ばん}。イベントやアルバイト募集{ぼしゅう}で「誰{だれ}でも歓迎{かんげい}！」と伝{つた}えたいこと、ありませんか？",
+      "vi": "Tiếp theo mẫu 2: Khi đăng tin tuyển người hay mời sự kiện, chắc hẳn có lúc các bạn muốn nhấn mạnh 'chào đón tất cả mọi người, không phân biệt ai' đúng không?",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "ありますね、先生{せんせい}！年齢{ねんれい}も経験{けいけん}も関係{かんけい}ないよって、かっこよく書{か}く方法{ほうほう}はありますか？",
+      "vi": "Có ạ cô ơi! Có cách nào viết thật chuyên nghiệp để nói tuổi tác hay kinh nghiệm đều không thành vấn đề không ạ?",
+      "sprite": "cast/fumi/fumi_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "いいポイントですね、ふみさん！まずは実際{じっさい}のボランティア募集{ぼしゅう}のお知{し}らせを聞{き}いてみましょう。",
+      "vi": "Điểm rất hay Fumi! Bây giờ cô chỉ ngay cho các bạn nhé — trước hết cùng xem bản tin tuyển tình nguyện viên chuẩn của Nhật nào!",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    }
+   }
+  },
+  {
+   "id": 16,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 6
+    },
+    26
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    26,
+    28
+   ],
+   "kwargs": {
+    "bg": "scenes/background/japanese_corporate_reception_lob__15d3f439.webp",
+    "sprite": "explaining.png",
+    "bubbles": {
+     "$dict": [
+      [
+       26,
+       {
+        "$tuple": [
+         "年齢{ねんれい}や国籍{こくせき}を問{と}わず",
+         "Tuyển tình nguyện viên bất kể tuổi tác, quốc tịch"
+        ]
+       }
+      ],
+      [
+       27,
+       {
+        "$tuple": [
+         "経験{けいけん}の有無{うむ}を問{と}わず",
+         "Bất kể có kinh nghiệm hay chưa đều chào đón"
+        ]
+       }
+      ],
+      [
+       28,
+       {
+        "$tuple": [
+         "条件{じょうけん}の枠{わく}を外{はず}す",
+         "Mở rộng đối tượng mời gọi rộng rãi"
+        ]
+       }
+      ]
+     ]
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       27,
+       {
+        "$tuple": [
+         "有無{うむ}",
+         "Có hay không có"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_heart",
+    "accent_at": {
+     "$ref": 16
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 26,
+    "until_cue": 28,
+    "background": "scenes/background/japanese_corporate_reception_lob__15d3f439.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "来月{らいげつ}の市民{しみん}まつりでは、年齢{ねんれい}や国籍{こくせき}を問{と}わず、ボランティアを募集{ぼしゅう}しています。",
+      "vi": "Lễ hội công dân tháng sau đang tuyển tình nguyện viên bất kể tuổi tác hay quốc tịch.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "bubble": {
+       "word": "年齢{ねんれい}や国籍{こくせき}を問{と}わず",
+       "meaning": "Tuyển tình nguyện viên bất kể tuổi tác, quốc tịch"
+      }
+     },
+     {
+      "who": "いずみ先生",
+      "text": "経験{けいけん}の有無{うむ}を問{と}わず、笑顔{えがお}で参加{さんか}できる方{かた}ならどなたでも大歓迎{だいかんげい}です。",
+      "vi": "Bất kể có kinh nghiệm hay chưa, ai có thể tham gia với nụ cười đều rất được chào đón.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "danmaku": [
+       {
+        "word": "有無{うむ}",
+        "meaning": "Có hay không có",
+        "lane": 0
+       }
+      ],
+      "bubble": {
+       "word": "経験{けいけん}の有無{うむ}を問{と}わず",
+       "meaning": "Bất kể có kinh nghiệm hay chưa đều chào đón"
+      }
+     },
+     {
+      "who": "いずみ先生",
+      "text": "ほら、「年齢{ねんれい}や国籍{こくせき}を問{と}わず」が入{はい}るだけで、条件{じょうけん}の枠{わく}を外{はず}したオープンな響{ひび}きになりますよね。",
+      "vi": "Thấy không, chỉ cần thêm 「年齢や国籍を問わず」 là câu nghe cởi mở, xóa bỏ mọi rào cản điều kiện ngay!",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "bubble": {
+       "word": "条件{じょうけん}の枠{わく}を外{はず}す",
+       "meaning": "Mở rộng đối tượng mời gọi rộng rãi"
+      }
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "accent": "badge_heart",
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 0.0,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 18,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s07_grammar_02",
+    "component": "GrammarBlueprintCard",
+    "span": {
+     "$tuple": [
+      29,
+      31
+     ]
+    },
+    "props": {
+     "patternIndex": 2,
+     "patternTotal": 8,
+     "title": "Mẫu 2: Không phân biệt, bất kể 「～を問わず」",
+     "patternBadge": "～を問{と}わず",
+     "slots": [
+      {
+       "text": "N",
+       "label": "Phạm vi / loại",
+       "tone": "pink"
+      },
+      {
+       "text": "を問{と}わず",
+       "label": "Bất kể / mọi",
+       "tone": "sun"
+      }
+     ],
+     "join": "+",
+     "resultText": "誰{だれ}でも・いつでも",
+     "resultLabel": "Không giới hạn",
+     "note": "Hay đi với 「年齢・国籍・性別・昼夜・有無」 trong tin tuyển dụng và quảng bá.",
+     "registerTag": "Tuyển dụng / Mời gọi"
+    },
+    "caption_safe": true,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "overlay": {
+     "kind": "god_ray",
+     "opacity": 0.28
+    },
+    "accent": "badge_sparkle"
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s07_grammar_02",
+    "lesson_id": "try-n2-1-8",
+    "cue": 29,
+    "until_cue": 31,
+    "custom_component": "GrammarBlueprintCard",
+    "custom_props": {
+     "patternIndex": 2,
+     "patternTotal": 8,
+     "title": "Mẫu 2: Không phân biệt, bất kể 「～を問わず」",
+     "patternBadge": "～を問{と}わず",
+     "slots": [
+      {
+       "text": "N",
+       "label": "Phạm vi / loại",
+       "tone": "pink"
+      },
+      {
+       "text": "を問{と}わず",
+       "label": "Bất kể / mọi",
+       "tone": "sun"
+      }
+     ],
+     "join": "+",
+     "resultText": "誰{だれ}でも・いつでも",
+     "resultLabel": "Không giới hạn",
+     "note": "Hay đi với 「年齢・国籍・性別・昼夜・有無」 trong tin tuyển dụng và quảng bá.",
+     "registerTag": "Tuyển dụng / Mời gọi"
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "anchor": {
+     "start_utterance": "u30",
+     "end_utterance": "u32",
+     "cue": 29,
+     "until_cue": 31,
+     "start_s": 233.623,
+     "end_s": 256.281,
+     "duration_s": 22.658,
+     "beats": [
+      0.0,
+      7.509,
+      14.864
+     ]
+    },
+    "overlay": {
+     "kind": "god_ray",
+     "opacity": 0.28
+    },
+    "accent": "badge_sparkle"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Mẫu 2 — Tình huống 2: Cửa hàng 24 giờ",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "あのスーパー、昼夜{ちゅうや}[[を問{と}わず]]開{あ}いていて助{たす}かりますね！",
+       "Siêu thị mới kia mở cửa bất kể ngày đêm nên tiện thật đấy anh!",
+       32
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "うん、残業{ざんぎょう}で遅{おそ}くなった日{ひ}でも買{か}い物{もの}できてありがたいよね。",
+       "Ừ, hôm nào tăng ca về muộn vẫn mua sắm được, quý quá luôn.",
+       33
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "アニメグッズがあって、国{くに}の内外{ないがい}[[を問{と}わず]]人気{にんき}だそうですよ。",
+       "Có góc đồ anime nổi tiếng bất kể trong hay ngoài nước đấy ạ.",
+       34
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "季節{きせつ}[[を問{と}わず]]いつも賑{にぎ}わってるもんね。今度{こんど}寄{よ}ってみよう！",
+       "Bất kể mùa nào cũng đông vui nhỉ. Bữa nào mình cùng ghé nhé!",
+       35
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Mẫu 2 — Tình huống 2: Cửa hàng 24 giờ",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "あのスーパー、昼夜{ちゅうや}[[を問{と}わず]]開{あ}いていて助{たす}かりますね！",
+      "vi": "Siêu thị mới kia mở cửa bất kể ngày đêm nên tiện thật đấy anh!",
+      "at": 32
+     },
+     {
+      "who": "ふみ",
+      "text": "うん、残業{ざんぎょう}で遅{おそ}くなった日{ひ}でも買{か}い物{もの}できてありがたいよね。",
+      "vi": "Ừ, hôm nào tăng ca về muộn vẫn mua sắm được, quý quá luôn.",
+      "at": 33
+     },
+     {
+      "who": "はな",
+      "text": "アニメグッズがあって、国{くに}の内外{ないがい}[[を問{と}わず]]人気{にんき}だそうですよ。",
+      "vi": "Có góc đồ anime nổi tiếng bất kể trong hay ngoài nước đấy ạ.",
+      "at": 34
+     },
+     {
+      "who": "ふみ",
+      "text": "季節{きせつ}[[を問{と}わず]]いつも賑{にぎ}わってるもんね。今度{こんど}寄{よ}ってみよう！",
+      "vi": "Bất kể mùa nào cũng đông vui nhỉ. Bữa nào mình cùng ghé nhé!",
+      "at": 35
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 20,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 6
+    },
+    33
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    32,
+    35
+   ],
+   "kwargs": {
+    "bg": "scenes/background/bg_family_restaurant.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 19
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       32,
+       {
+        "$tuple": [
+         "昼夜{ちゅうや}",
+         "Ngày và đêm"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_aha",
+    "accent_at": {
+     "$ref": 20
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 32,
+    "until_cue": 35,
+    "background": "scenes/background/bg_family_restaurant.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "あそこの新{あたら}しいスーパー、昼夜{ちゅうや}を問{と}わず開{あ}いているから助{たす}かりますね！",
+      "vi": "Siêu thị mới chỗ kia mở cửa bất kể ngày đêm nên tiện thật đấy anh nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png",
+      "danmaku": [
+       {
+        "word": "昼夜{ちゅうや}",
+        "meaning": "Ngày và đêm",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "ふみ",
+      "text": "うん、残業{ざんぎょう}で遅{おそ}くなった日{ひ}でも買{か}い物{もの}できてありがたいよね。",
+      "vi": "Ừ, hôm nào tăng ca về muộn vẫn mua sắm được, thật đáng quý.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "しかも日本{にほん}のアニメグッズコーナーがあって、国{くに}の内外{ないがい}を問{と}わず人気{にんき}だそうですよ。",
+      "vi": "Hơn nữa còn có góc đồ anime Nhật, nghe bảo nổi tiếng bất kể trong hay ngoài nước đấy ạ.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "季節{きせつ}を問{と}わずいつも賑{にぎ}わってるもんね。今度{こんど}一緒{いっしょ}に寄{よ}ってみよう！",
+      "vi": "Lúc nào cũng đông vui bất kể mùa nào nhỉ. Bữa nào mình cùng ghé xem nhé!",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "Mẫu 2 — Tình huống 2: Cửa hàng 24 giờ",
+     "kaiwa": [
+      {
+       "who": "はな",
+       "text": "あのスーパー、昼夜{ちゅうや}[[を問{と}わず]]開{あ}いていて助{たす}かりますね！",
+       "vi": "Siêu thị mới kia mở cửa bất kể ngày đêm nên tiện thật đấy anh!",
+       "atLine": 0
+      },
+      {
+       "who": "ふみ",
+       "text": "うん、残業{ざんぎょう}で遅{おそ}くなった日{ひ}でも買{か}い物{もの}できてありがたいよね。",
+       "vi": "Ừ, hôm nào tăng ca về muộn vẫn mua sắm được, quý quá luôn.",
+       "atLine": 1
+      },
+      {
+       "who": "はな",
+       "text": "アニメグッズがあって、国{くに}の内外{ないがい}[[を問{と}わず]]人気{にんき}だそうですよ。",
+       "vi": "Có góc đồ anime nổi tiếng bất kể trong hay ngoài nước đấy ạ.",
+       "atLine": 2
+      },
+      {
+       "who": "ふみ",
+       "text": "季節{きせつ}[[を問{と}わず]]いつも賑{にぎ}わってるもんね。今度{こんど}寄{よ}ってみよう！",
+       "vi": "Bất kể mùa nào cũng đông vui nhỉ. Bữa nào mình cùng ghé nhé!",
+       "atLine": 3
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_aha",
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 6.823,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 22,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalkboard",
+   "args": [
+    "Cụm hay ra thi & 「～は問いません」",
+    "昼夜{ちゅうや}・男女{だんじょ}・国{くに}の内外{ないがい}・有無{うむ}＋[[を問{と}わず]]"
+   ],
+   "kwargs": {
+    "meaning": "Các cặp từ đối lập kinh điển đi với 「を問わず」.",
+    "note": "Cuối câu dùng phủ định lịch sự: 「学歴・経験は問いません」."
+   },
+   "result": {
+    "style": "chalkboard",
+    "title": "Cụm hay ra thi & 「～は問いません」",
+    "formula": "昼夜{ちゅうや}・男女{だんじょ}・国{くに}の内外{ないがい}・有無{うむ}＋[[を問{と}わず]]",
+    "meaning": "Các cặp từ đối lập kinh điển đi với 「を問わず」.",
+    "note": "Cuối câu dùng phủ định lịch sự: 「学歴・経験は問いません」."
+   }
+  },
+  {
+   "id": 23,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 6
+    },
+    37
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    36,
+    39
+   ],
+   "kwargs": {
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 22
+    },
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent": "badge_exclaim",
+    "accent_at": {
+     "$ref": 23
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 36,
+    "until_cue": 39,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ここも要{よう}チェック！「学歴{がくれき}や経験{けいけん}は問{と}いません」のように、文末{ぶんまつ}の否定形{ひていけい}もよく出{で}ます。",
+      "vi": "Nhớ điểm này nhé: mẫu này còn hay đứng cuối câu ở thể phủ định như 「学歴や経験は問いません」.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "逆{ぎゃく}に動詞{どうし}の「行{い}く行{い}かない」は付{つ}かず、必{かなら}ず名詞{めいし}とセットで覚{おぼ}えましょう。",
+      "vi": "Ngược lại nó không đi với động từ kiểu 「行く行かない」, nhớ luôn gắn với danh từ nhé.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "では練習{れんしゅう}です！あなたのサークルで「学年{がくねん}に関係{かんけい}なく参加{さんか}OK」と案内{あんない}するなら、どう言{い}いますか？",
+      "vi": "Giờ bạn thử đặt câu nhé! Nếu câu lạc bộ của bạn muốn báo 'bất kể năm mấy đều tham gia được', bạn sẽ nói sao nào?",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "学年{がくねん}を問{と}わず、どなたでも参加{さんか}できます！すぐ使{つか}えそうですね。",
+      "vi": "「学年を問わず、どなたでも参加できます」! Dùng được ngay luôn cô ạ.",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "style": "chalkboard",
+     "title": "Cụm hay ra thi & 「～は問いません」",
+     "formula": "昼夜{ちゅうや}・男女{だんじょ}・国{くに}の内外{ないがい}・有無{うむ}＋[[を問{と}わず]]",
+     "meaning": "Các cặp từ đối lập kinh điển đi với 「を問わず」.",
+     "note": "Cuối câu dùng phủ định lịch sự: 「学歴・経験は問いません」."
+    },
+    "accent": "badge_exclaim",
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent_at": 8.026,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 25,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s12_doc_03_1",
+    "component": "NoticeBoardCard",
+    "span": {
+     "$tuple": [
+      40,
+      45
+     ]
+    },
+    "props": {
+     "headerJp": "セール案内{あんない}",
+     "headerVi": "Mẫu 3 — Tờ rơi giảm giá khai trương",
+     "stamp": "限定セール",
+     "lines": [
+      {
+       "jp": "本日{ほんじつ}に限{かぎ}り、パン全品{ぜんぴん}20%引{び}き！",
+       "highlight": true,
+       "viNote": "Chỉ duy nhất hôm nay, giảm 20% toàn bộ các loại bánh mì"
+      },
+      {
+       "jp": "初{はじ}めてのお客様{きゃくさま}に限{かぎ}り、先着{せんちゃく}50名様{めいさま}へバッグ進呈{しんてい}。",
+       "highlight": true,
+       "viNote": "Chỉ riêng khách lần đầu: tặng túi cho 50 người đến sớm nhất"
+      }
+     ],
+     "vocabWord": "先着{せんちゃく}",
+     "vocabMeaning": "Ưu tiên người đến trước"
+    },
+    "caption_safe": true,
+    "background": "scenes/background/bg_family_restaurant.webp",
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "accent": "star"
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s12_doc_03_1",
+    "lesson_id": "try-n2-1-8",
+    "cue": 40,
+    "until_cue": 45,
+    "custom_component": "NoticeBoardCard",
+    "custom_props": {
+     "headerJp": "セール案内{あんない}",
+     "headerVi": "Mẫu 3 — Tờ rơi giảm giá khai trương",
+     "stamp": "限定セール",
+     "lines": [
+      {
+       "jp": "本日{ほんじつ}に限{かぎ}り、パン全品{ぜんぴん}20%引{び}き！",
+       "highlight": true,
+       "viNote": "Chỉ duy nhất hôm nay, giảm 20% toàn bộ các loại bánh mì"
+      },
+      {
+       "jp": "初{はじ}めてのお客様{きゃくさま}に限{かぎ}り、先着{せんちゃく}50名様{めいさま}へバッグ進呈{しんてい}。",
+       "highlight": true,
+       "viNote": "Chỉ riêng khách lần đầu: tặng túi cho 50 người đến sớm nhất"
+      }
+     ],
+     "vocabWord": "先着{せんちゃく}",
+     "vocabMeaning": "Ưu tiên người đến trước"
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/bg_family_restaurant.webp",
+    "anchor": {
+     "start_utterance": "u41",
+     "end_utterance": "u46",
+     "cue": 40,
+     "until_cue": 45,
+     "start_s": 316.348,
+     "end_s": 367.972,
+     "duration_s": 51.624,
+     "beats": [
+      0.0,
+      12.008,
+      20.45,
+      28.494,
+      35.805,
+      44.041
+     ]
+    },
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "accent": "star"
+   }
+  },
+  {
+   "id": 26,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s11_grammar_03",
+    "component": "GrammarBlueprintCard",
+    "span": {
+     "$tuple": [
+      46,
+      48
+     ]
+    },
+    "props": {
+     "patternIndex": 3,
+     "patternTotal": 8,
+     "title": "Mẫu 3: Giới hạn phạm vi, thời gian 「～に限り」",
+     "patternBadge": "～に限{かぎ}り",
+     "slots": [
+      {
+       "text": "N",
+       "label": "Đối tượng / hạn",
+       "tone": "pink"
+      },
+      {
+       "text": "に限{かぎ}り／に限{かぎ}る",
+       "label": "Chỉ riêng...",
+       "tone": "sun"
+      }
+     ],
+     "join": "+",
+     "resultText": "限定{げんてい}・特別{とくべつ}",
+     "resultLabel": "Chỉ dành cho",
+     "note": "Cách nói trang trọng của 「だけ」 trong thông báo ưu đãi, khuyến mãi và quy định.",
+     "registerTag": "Ưu đãi / Quy định"
+    },
+    "caption_safe": true,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "overlay": {
+     "kind": "god_ray",
+     "opacity": 0.28
+    },
+    "accent": "badge_sparkle"
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s11_grammar_03",
+    "lesson_id": "try-n2-1-8",
+    "cue": 46,
+    "until_cue": 48,
+    "custom_component": "GrammarBlueprintCard",
+    "custom_props": {
+     "patternIndex": 3,
+     "patternTotal": 8,
+     "title": "Mẫu 3: Giới hạn phạm vi, thời gian 「～に限り」",
+     "patternBadge": "～に限{かぎ}り",
+     "slots": [
+      {
+       "text": "N",
+       "label": "Đối tượng / hạn",
+       "tone": "pink"
+      },
+      {
+       "text": "に限{かぎ}り／に限{かぎ}る",
+       "label": "Chỉ riêng...",
+       "tone": "sun"
+      }
+     ],
+     "join": "+",
+     "resultText": "限定{げんてい}・特別{とくべつ}",
+     "resultLabel": "Chỉ dành cho",
+     "note": "Cách nói trang trọng của 「だけ」 trong thông báo ưu đãi, khuyến mãi và quy định.",
+     "registerTag": "Ưu đãi / Quy định"
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "anchor": {
+     "start_utterance": "u47",
+     "end_utterance": "u49",
+     "cue": 46,
+     "until_cue": 48,
+     "start_s": 369.272,
+     "end_s": 392.081,
+     "duration_s": 22.809,
+     "beats": [
+      0.0,
+      8.009,
+      16.335
+     ]
+    },
+    "overlay": {
+     "kind": "god_ray",
+     "opacity": 0.28
+    },
+    "accent": "badge_sparkle"
+   }
+  },
+  {
+   "id": 27,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Mẫu 3 — Tình huống 2: Tham quan đặt trước",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "お菓子{かし}工場{こうじょう}の見学{けんがく}って、当日{とうじつ}行{い}っても入{はい}れますか？",
+       "Tham quan nhà máy bánh kẹo cứ đến trong ngày có vào được không ạ?",
+       49
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "「見学{けんがく}は事前{じぜん}予約{よやく}された方{かた}[[に限{かぎ}ります]]」ってあったよ。",
+       "Trên web ghi 'Chỉ giới hạn cho người đã đặt lịch trước' đấy.",
+       50
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "「今月末{こんげつまつ}までに予約{よやく}した方{かた}[[に限{かぎ}り]]、試食{ししょく}つき」ですって！",
+       "'Chỉ riêng người đặt trước cuối tháng này được ăn thử' đấy anh!",
+       51
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "それは見逃{みのが}せないね！さっそく今日中{きょうじゅう}に申{もう}し込{こ}もう。",
+       "Thế thì không thể bỏ lỡ! Đăng ký ngay trong hôm nay thôi.",
+       52
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Mẫu 3 — Tình huống 2: Tham quan đặt trước",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "お菓子{かし}工場{こうじょう}の見学{けんがく}って、当日{とうじつ}行{い}っても入{はい}れますか？",
+      "vi": "Tham quan nhà máy bánh kẹo cứ đến trong ngày có vào được không ạ?",
+      "at": 49
+     },
+     {
+      "who": "ふみ",
+      "text": "「見学{けんがく}は事前{じぜん}予約{よやく}された方{かた}[[に限{かぎ}ります]]」ってあったよ。",
+      "vi": "Trên web ghi 'Chỉ giới hạn cho người đã đặt lịch trước' đấy.",
+      "at": 50
+     },
+     {
+      "who": "はな",
+      "text": "「今月末{こんげつまつ}までに予約{よやく}した方{かた}[[に限{かぎ}り]]、試食{ししょく}つき」ですって！",
+      "vi": "'Chỉ riêng người đặt trước cuối tháng này được ăn thử' đấy anh!",
+      "at": 51
+     },
+     {
+      "who": "ふみ",
+      "text": "それは見逃{みのが}せないね！さっそく今日中{きょうじゅう}に申{もう}し込{こ}もう。",
+      "vi": "Thế thì không thể bỏ lỡ! Đăng ký ngay trong hôm nay thôi.",
+      "at": 52
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 28,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 6
+    },
+    49
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 29,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    49,
+    52
+   ],
+   "kwargs": {
+    "bg": "scenes/background/japanese_corporate_reception_lob__15d3f439.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 27
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       50,
+       {
+        "$tuple": [
+         "事前予約{じぜんよやく}",
+         "Đặt lịch hẹn trước"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_question",
+    "accent_at": {
+     "$ref": 28
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 49,
+    "until_cue": 52,
+    "background": "scenes/background/japanese_corporate_reception_lob__15d3f439.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "先輩{せんぱい}、あのお菓子{かし}工場{こうじょう}の見学{けんがく}って、当日{とうじつ}行{い}っても入{はい}れますか？",
+      "vi": "Anh ơi, tham quan nhà máy bánh kẹo kia mình cứ đến thẳng trong ngày có vào được không ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "ホームページを見{み}たら、「見学{けんがく}は事前{じぜん}予約{よやく}された方{かた}に限{かぎ}ります」って書{か}いてあったよ。",
+      "vi": "Anh xem trang web thấy ghi 'Tham quan chỉ giới hạn cho người đã đặt lịch trước' đấy.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png",
+      "danmaku": [
+       {
+        "word": "事前予約{じぜんよやく}",
+        "meaning": "Đặt lịch hẹn trước",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "はな",
+      "text": "あぶない！でも「今月末{こんげつまつ}までに予約{よやく}した方{かた}に限{かぎ}り、試食{ししょく}つき」ですって！",
+      "vi": "May quá! Nhưng mà 'chỉ riêng người đặt trước cuối tháng này được ăn thử' đấy anh!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "おお、それは見逃{みのが}せないね！さっそく今日中{きょうじゅう}に申{もう}し込{こ}もう。",
+      "vi": "Ồ, thế thì không thể bỏ lỡ rồi! Đăng ký ngay trong hôm nay thôi.",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "Mẫu 3 — Tình huống 2: Tham quan đặt trước",
+     "kaiwa": [
+      {
+       "who": "はな",
+       "text": "お菓子{かし}工場{こうじょう}の見学{けんがく}って、当日{とうじつ}行{い}っても入{はい}れますか？",
+       "vi": "Tham quan nhà máy bánh kẹo cứ đến trong ngày có vào được không ạ?",
+       "atLine": 0
+      },
+      {
+       "who": "ふみ",
+       "text": "「見学{けんがく}は事前{じぜん}予約{よやく}された方{かた}[[に限{かぎ}ります]]」ってあったよ。",
+       "vi": "Trên web ghi 'Chỉ giới hạn cho người đã đặt lịch trước' đấy.",
+       "atLine": 1
+      },
+      {
+       "who": "はな",
+       "text": "「今月末{こんげつまつ}までに予約{よやく}した方{かた}[[に限{かぎ}り]]、試食{ししょく}つき」ですって！",
+       "vi": "'Chỉ riêng người đặt trước cuối tháng này được ăn thử' đấy anh!",
+       "atLine": 2
+      },
+      {
+       "who": "ふみ",
+       "text": "それは見逃{みのが}せないね！さっそく今日中{きょうじゅう}に申{もう}し込{こ}もう。",
+       "vi": "Thế thì không thể bỏ lỡ! Đăng ký ngay trong hôm nay thôi.",
+       "atLine": 3
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_question",
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 0.0,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 30,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalkboard",
+   "args": [
+    "Mở rộng quan trọng: 「Nに限って～ない」",
+    "真面目{まじめ}な彼{かれ}[[に限{かぎ}って]]、ミスをするはずがない。"
+   ],
+   "kwargs": {
+    "meaning": "Riêng anh ấy thì không đời nào mắc lỗi đơn giản vậy.",
+    "note": "Tin tưởng tuyệt đối vào N để phủ định mạnh điều xấu, tin đồn."
+   },
+   "result": {
+    "style": "chalkboard",
+    "title": "Mở rộng quan trọng: 「Nに限って～ない」",
+    "formula": "真面目{まじめ}な彼{かれ}[[に限{かぎ}って]]、ミスをするはずがない。",
+    "meaning": "Riêng anh ấy thì không đời nào mắc lỗi đơn giản vậy.",
+    "note": "Tin tưởng tuyệt đối vào N để phủ định mạnh điều xấu, tin đồn."
+   }
+  },
+  {
+   "id": 31,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 6
+    },
+    54
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 32,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    53,
+    56
+   ],
+   "kwargs": {
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 30
+    },
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent": "badge_exclaim",
+    "accent_at": {
+     "$ref": 31
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "template": "vn",
+    "cue": 53,
+    "until_cue": 56,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ここで試験{しけん}の注意点{ちゅういてん}！「真面目{まじめ}な彼{かれ}に限{かぎ}って、ミスをするはずがない」という形{かたち}もあります。",
+      "vi": "Chú ý thêm dạng hay ra thi nhé: 「真面目な彼に限って、ミスをするはずがない」 (riêng anh ấy thì không đời nào...).",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「に限{かぎ}り」は条件{じょうけん}の限定{げんてい}、「に限{かぎ}って～ない」は強{つよ}い信頼{しんらい}の否定{ひてい}、と区別{くべつ}しましょう。",
+      "vi": "Phân biệt rõ: 「に限り」 là giới hạn điều kiện, còn 「に限って～ない」 là tin tưởng tuyệt đối nên bác bỏ điều xấu nhé.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "では実践{じっせん}です！お店{みせ}で「会員{かいいん}さまだけ送料無料{そうりょうむりょう}」と案内{あんない}するなら、どう言{い}いますか？",
+      "vi": "Giờ tới lượt bạn nhé! Nếu cửa hàng muốn báo 'chỉ riêng hội viên được miễn phí giao hàng', bạn nói sao nào?",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "会員{かいいん}さまに限{かぎ}り、送料無料{そうりょうむりょう}です！お店{みせ}のポップに使{つか}えますね！",
+      "vi": "「会員さまに限り、送料無料です」! Dán lên biển khuyến mãi chuẩn luôn cô ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "style": "chalkboard",
+     "title": "Mở rộng quan trọng: 「Nに限って～ない」",
+     "formula": "真面目{まじめ}な彼{かれ}[[に限{かぎ}って]]、ミスをするはずがない。",
+     "meaning": "Riêng anh ấy thì không đời nào mắc lỗi đơn giản vậy.",
+     "note": "Tin tưởng tuyệt đối vào N để phủ định mạnh điều xấu, tin đồn."
+    },
+    "accent": "badge_exclaim",
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent_at": 8.307,
+    "accent_duration": 2.4
+   }
+  },
+  {
+   "id": 33,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    57,
+    59
+   ],
+   "kwargs": {
+    "bg": "scenes/background/bg_family_restaurant.webp",
+    "sprite": "explaining.png",
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 57,
+    "until_cue": 59,
+    "background": "scenes/background/bg_family_restaurant.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "4番{ばん}です。接客{せっきゃく}やビジネスで「お客様{きゃくさま}の予算{よさん}や希望{きぼう}に合{あ}わせて変{か}えます」と伝{つた}えたい場面{ばめん}、多いですよね？",
+      "vi": "Mẫu 4 nhé: Khi tiếp khách hay làm việc, ắt hẳn các bạn rất hay cần nói 'tùy theo ngân sách hay nhu cầu của khách mà mình điều chỉnh' đúng không?",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "本当{ほんとう}に多{おお}いです！いつも「合{あ}わせて」ばかり使{つか}ってしまうんですが、もっとスマートな言{い}い方{かた}はありますか？",
+      "vi": "Đúng thật cô ơi! Em toàn dùng mãi 「合わせて」, có cách nói nào chuyên nghiệp hơn không ạ?",
+      "sprite": "cast/fumi/fumi_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "いいところに目{め}をつけましたね、ふみさん！レストランの丁寧{ていねい}な案内{あんない}を例{れい}に見{み}てみましょう。",
+      "vi": "Tinh ý lắm Fumi! Cô chỉ ngay cho Fumi và các bạn qua lời giới thiệu chuẩn của một nhà hàng Nhật nhé!",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    }
+   }
+  },
+  {
+   "id": 34,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 6
+    },
+    60
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 35,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    60,
+    62
+   ],
+   "kwargs": {
+    "bg": "scenes/background/bg_family_restaurant.webp",
+    "sprite": "explaining.png",
+    "bubbles": {
+     "$dict": [
+      [
+       60,
+       {
+        "$tuple": [
+         "ご予算{よさん}に応{おう}じて",
+         "Tùy theo ngân sách có nhiều thực đơn tiệc mừng"
+        ]
+       }
+      ],
+      [
+       61,
+       {
+        "$tuple": [
+         "人数{にんずう}に応{おう}じた個室{こしつ}",
+         "Phòng riêng tương ứng với số lượng khách"
+        ]
+       }
+      ],
+      [
+       62,
+       {
+        "$tuple": [
+         "「に応{おう}じた＋N」",
+         "Dạng bổ nghĩa đứng trước danh từ"
+        ]
+       }
+      ]
+     ]
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       60,
+       {
+        "$tuple": [
+         "ご予算{よさん}",
+         "Ngân sách (kính ngữ)"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_heart",
+    "accent_at": {
+     "$ref": 34
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 60,
+    "until_cue": 62,
+    "background": "scenes/background/bg_family_restaurant.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "当店{とうてん}では、お客様{きゃくさま}のご予算{よさん}に応{おう}じて、さまざまなお祝{いわ}いコースをご用意{ようい}しています。",
+      "vi": "Tại cửa hàng, tùy theo ngân sách của quý khách mà chúng tôi có nhiều thực đơn tiệc mừng.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "danmaku": [
+       {
+        "word": "ご予算{よさん}",
+        "meaning": "Ngân sách (kính ngữ)",
+        "lane": 0
+       }
+      ],
+      "bubble": {
+       "word": "ご予算{よさん}に応{おう}じて",
+       "meaning": "Tùy theo ngân sách có nhiều thực đơn tiệc mừng"
+      }
+     },
+     {
+      "who": "いずみ先生",
+      "text": "また、ご利用{りよう}人数{にんずう}に応{おう}じた個室{こしつ}もございますので、お気軽{きがる}にご相談{そうだん}ください。",
+      "vi": "Ngoài ra còn có phòng riêng tương ứng với số lượng khách, xin cứ thoải mái trao đổi ạ.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "bubble": {
+       "word": "人数{にんずう}に応{おう}じた個室{こしつ}",
+       "meaning": "Phòng riêng tương ứng với số lượng khách"
+      }
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「ご予算{よさん}に応{おう}じて」「人数{にんずう}に応{おう}じた個室{こしつ}」と言うだけで、プロらしい柔軟{じゅうなん}な対応{たいおう}が伝{つた}わりますね。",
+      "vi": "Chỉ cần nói 「ご予算に応じて」 hay 「人数に応じた個室」 là toát lên ngay phong thái phục vụ linh hoạt, chuyên nghiệp!",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "bubble": {
+       "word": "「に応{おう}じた＋N」",
+       "meaning": "Dạng bổ nghĩa đứng trước danh từ"
+      }
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "accent": "badge_heart",
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 0.0,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 36,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s15_grammar_04",
+    "component": "GrammarBlueprintCard",
+    "span": {
+     "$tuple": [
+      63,
+      65
+     ]
+    },
+    "props": {
+     "patternIndex": 4,
+     "patternTotal": 8,
+     "title": "Mẫu 4: Điều chỉnh phù hợp với 「～に応じて」",
+     "patternBadge": "～に応{おう}じて",
+     "slots": [
+      {
+       "text": "N",
+       "label": "Nhu cầu / mức độ",
+       "tone": "pink"
+      },
+      {
+       "text": "に応{おう}じて",
+       "label": "Tùy theo...",
+       "tone": "sun"
+      }
+     ],
+     "join": "+",
+     "resultText": "変化{へんか}・調整{ちょうせい}",
+     "resultLabel": "Linh hoạt đáp ứng",
+     "note": "Trước danh từ đổi thành 「に応じた＋N」 (ví dụ: 予算に応じたプラン).",
+     "registerTag": "Dịch vụ / Điều chỉnh"
+    },
+    "caption_safe": true,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "overlay": {
+     "kind": "god_ray",
+     "opacity": 0.28
+    },
+    "accent": "badge_sparkle"
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s15_grammar_04",
+    "lesson_id": "try-n2-1-8",
+    "cue": 63,
+    "until_cue": 65,
+    "custom_component": "GrammarBlueprintCard",
+    "custom_props": {
+     "patternIndex": 4,
+     "patternTotal": 8,
+     "title": "Mẫu 4: Điều chỉnh phù hợp với 「～に応じて」",
+     "patternBadge": "～に応{おう}じて",
+     "slots": [
+      {
+       "text": "N",
+       "label": "Nhu cầu / mức độ",
+       "tone": "pink"
+      },
+      {
+       "text": "に応{おう}じて",
+       "label": "Tùy theo...",
+       "tone": "sun"
+      }
+     ],
+     "join": "+",
+     "resultText": "変化{へんか}・調整{ちょうせい}",
+     "resultLabel": "Linh hoạt đáp ứng",
+     "note": "Trước danh từ đổi thành 「に応じた＋N」 (ví dụ: 予算に応じたプラン).",
+     "registerTag": "Dịch vụ / Điều chỉnh"
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "anchor": {
+     "start_utterance": "u64",
+     "end_utterance": "u66",
+     "cue": 63,
+     "until_cue": 65,
+     "start_s": 506.227,
+     "end_s": 531.625,
+     "duration_s": 25.398,
+     "beats": [
+      0.0,
+      9.031,
+      17.638
+     ]
+    },
+    "overlay": {
+     "kind": "god_ray",
+     "opacity": 0.28
+    },
+    "accent": "badge_sparkle"
+   }
+  },
+  {
+   "id": 37,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Mẫu 4 — Tình huống 2: Lương & trang phục",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "「経験{けいけん}年数{ねんすう}[[に応{おう}じ]]、時給{じきゅう}を考慮{こうりょ}します」ってあります！",
+       "Tờ rơi ghi 'Tùy theo số năm kinh nghiệm mà cân nhắc lương giờ'!",
+       66
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "カフェ経験{けいけん}があるはなには有利{ゆうり}だね。時給{じきゅう}アップも狙{ねら}えそう！",
+       "Hana từng làm quán cà phê sẽ có lợi, nhắm tăng lương được luôn!",
+       67
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "面接{めんせつ}では、場所{ばしょ}や場面{ばめん}[[に応{おう}じた]]服装{ふくそう}を心掛{こころが}けます。",
+       "Lúc phỏng vấn em sẽ chú ý mặc trang phục phù hợp hoàn cảnh.",
+       68
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "清潔感{せいけつかん}のあるシャツを選{えら}べば好印象{こういんしょう}間違{まちが}いなしだよ！",
+       "Chọn áo sơ mi gọn gàng sạch sẽ là chắc chắn ghi điểm tuyệt đối!",
+       69
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Mẫu 4 — Tình huống 2: Lương & trang phục",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "「経験{けいけん}年数{ねんすう}[[に応{おう}じ]]、時給{じきゅう}を考慮{こうりょ}します」ってあります！",
+      "vi": "Tờ rơi ghi 'Tùy theo số năm kinh nghiệm mà cân nhắc lương giờ'!",
+      "at": 66
+     },
+     {
+      "who": "ふみ",
+      "text": "カフェ経験{けいけん}があるはなには有利{ゆうり}だね。時給{じきゅう}アップも狙{ねら}えそう！",
+      "vi": "Hana từng làm quán cà phê sẽ có lợi, nhắm tăng lương được luôn!",
+      "at": 67
+     },
+     {
+      "who": "はな",
+      "text": "面接{めんせつ}では、場所{ばしょ}や場面{ばめん}[[に応{おう}じた]]服装{ふくそう}を心掛{こころが}けます。",
+      "vi": "Lúc phỏng vấn em sẽ chú ý mặc trang phục phù hợp hoàn cảnh.",
+      "at": 68
+     },
+     {
+      "who": "ふみ",
+      "text": "清潔感{せいけつかん}のあるシャツを選{えら}べば好印象{こういんしょう}間違{まちが}いなしだよ！",
+      "vi": "Chọn áo sơ mi gọn gàng sạch sẽ là chắc chắn ghi điểm tuyệt đối!",
+      "at": 69
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 38,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 6
+    },
+    67
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 39,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    66,
+    69
+   ],
+   "kwargs": {
+    "bg": "scenes/background/cozy_japanese_cafe_interior_illu__66a2b50f.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 37
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       68,
+       {
+        "$tuple": [
+         "心掛{こころが}ける",
+         "Lưu tâm, chú ý giữ gìn"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_aha",
+    "accent_at": {
+     "$ref": 38
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 66,
+    "until_cue": 69,
+    "background": "scenes/background/cozy_japanese_cafe_interior_illu__66a2b50f.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "チラシに「経験{けいけん}年数{ねんすう}に応{おう}じ、時給{じきゅう}を考慮{こうりょ}します」ってあります！",
+      "vi": "Trên tờ rơi ghi 'Tùy theo số năm kinh nghiệm mà sẽ cân nhắc mức lương giờ' anh ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "おお、カフェ経験{けいけん}があるはなには有利{ゆうり}だね。時給{じきゅう}アップも狙{ねら}えそう！",
+      "vi": "Ồ, vậy Hana từng làm quán cà phê sẽ có lợi đấy. Chắc nhắm tăng lương giờ được luôn!",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     },
+     {
+      "who": "はな",
+      "text": "はい！あと面接{めんせつ}では、場所{ばしょ}や場面{ばめん}に応{おう}じた服装{ふくそう}を心掛{こころが}けます。",
+      "vi": "Vâng! Với lại lúc phỏng vấn em sẽ chú ý mặc trang phục phù hợp hoàn cảnh.",
+      "sprite": "cast/hana/hana_office/O01_happy.png",
+      "danmaku": [
+       {
+        "word": "心掛{こころが}ける",
+        "meaning": "Lưu tâm, chú ý giữ gìn",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "ふみ",
+      "text": "完璧{かんぺき}だね。清潔感{せいけつかん}のあるシャツを選{えら}べば好印象{こういんしょう}間違{まちが}いなしだよ！",
+      "vi": "Chuẩn luôn. Chọn áo sơ mi gọn gàng sạch sẽ là chắc chắn ghi điểm tuyệt đối!",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "Mẫu 4 — Tình huống 2: Lương & trang phục",
+     "kaiwa": [
+      {
+       "who": "はな",
+       "text": "「経験{けいけん}年数{ねんすう}[[に応{おう}じ]]、時給{じきゅう}を考慮{こうりょ}します」ってあります！",
+       "vi": "Tờ rơi ghi 'Tùy theo số năm kinh nghiệm mà cân nhắc lương giờ'!",
+       "atLine": 0
+      },
+      {
+       "who": "ふみ",
+       "text": "カフェ経験{けいけん}があるはなには有利{ゆうり}だね。時給{じきゅう}アップも狙{ねら}えそう！",
+       "vi": "Hana từng làm quán cà phê sẽ có lợi, nhắm tăng lương được luôn!",
+       "atLine": 1
+      },
+      {
+       "who": "はな",
+       "text": "面接{めんせつ}では、場所{ばしょ}や場面{ばめん}[[に応{おう}じた]]服装{ふくそう}を心掛{こころが}けます。",
+       "vi": "Lúc phỏng vấn em sẽ chú ý mặc trang phục phù hợp hoàn cảnh.",
+       "atLine": 2
+      },
+      {
+       "who": "ふみ",
+       "text": "清潔感{せいけつかん}のあるシャツを選{えら}べば好印象{こういんしょう}間違{まちが}いなしだよ！",
+       "vi": "Chọn áo sơ mi gọn gàng sạch sẽ là chắc chắn ghi điểm tuyệt đối!",
+       "atLine": 3
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_aha",
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 6.594,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 40,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s18_compare_04_3",
+    "component": "ContextSplitCompare",
+    "span": {
+     "$tuple": [
+      70,
+      73
+     ]
+    },
+    "props": {
+     "title": "Phân biệt 「～に応じて」 vs 「～によって」",
+     "leftTitle": "「～に応じて」",
+     "leftBadge": "Chủ động chỉnh",
+     "leftItems": [
+      {
+       "text": "Vế sau là hành động chủ động điều chỉnh",
+       "verdict": "info"
+      },
+      {
+       "text": "体力{たいりょく}に応{おう}じて運動量{うんどうりょう}を変{か}える",
+       "verdict": "ok"
+      },
+      {
+       "text": "習慣{しゅうかん}は国{くに}に応{おう}じて違{ちが}う",
+       "verdict": "ng"
+      }
+     ],
+     "rightTitle": "「～によって」",
+     "rightBadge": "Khác tự nhiên",
+     "rightItems": [
+      {
+       "text": "Vế sau thường là 「違う・さまざまだ」",
+       "verdict": "info"
+      },
+      {
+       "text": "習慣{しゅうかん}は国{くに}によって違{ちが}う",
+       "verdict": "ok"
+      },
+      {
+       "text": "Nêu sự khác biệt khách quan vốn có",
+       "verdict": "info"
+      }
+     ],
+     "takeaway": "Mẹo nhớ nhanh: Chủ động thay đổi theo điều kiện dùng 「に応じて」; khác nhau tự nhiên dùng 「によって」."
+    },
+    "caption_safe": true,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    },
+    "accent": "swap_arrows"
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s18_compare_04_3",
+    "lesson_id": "try-n2-1-8",
+    "cue": 70,
+    "until_cue": 73,
+    "custom_component": "ContextSplitCompare",
+    "custom_props": {
+     "title": "Phân biệt 「～に応じて」 vs 「～によって」",
+     "leftTitle": "「～に応じて」",
+     "leftBadge": "Chủ động chỉnh",
+     "leftItems": [
+      {
+       "text": "Vế sau là hành động chủ động điều chỉnh",
+       "verdict": "info"
+      },
+      {
+       "text": "体力{たいりょく}に応{おう}じて運動量{うんどうりょう}を変{か}える",
+       "verdict": "ok"
+      },
+      {
+       "text": "習慣{しゅうかん}は国{くに}に応{おう}じて違{ちが}う",
+       "verdict": "ng"
+      }
+     ],
+     "rightTitle": "「～によって」",
+     "rightBadge": "Khác tự nhiên",
+     "rightItems": [
+      {
+       "text": "Vế sau thường là 「違う・さまざまだ」",
+       "verdict": "info"
+      },
+      {
+       "text": "習慣{しゅうかん}は国{くに}によって違{ちが}う",
+       "verdict": "ok"
+      },
+      {
+       "text": "Nêu sự khác biệt khách quan vốn có",
+       "verdict": "info"
+      }
+     ],
+     "takeaway": "Mẹo nhớ nhanh: Chủ động thay đổi theo điều kiện dùng 「に応じて」; khác nhau tự nhiên dùng 「によって」."
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "anchor": {
+     "start_utterance": "u71",
+     "end_utterance": "u74",
+     "cue": 70,
+     "until_cue": 73,
+     "start_s": 560.242,
+     "end_s": 594.966,
+     "duration_s": 34.724,
+     "beats": [
+      0.0,
+      10.318,
+      18.531,
+      29.883
+     ]
+    },
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    },
+    "accent": "swap_arrows"
+   }
+  },
+  {
+   "id": 41,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s20_doc_05_1",
+    "component": "NoticeBoardCard",
+    "span": {
+     "$tuple": [
+      74,
+      79
+     ]
+    },
+    "props": {
+     "headerJp": "大会{たいかい}・採用{さいよう}案内{あんない}",
+     "headerVi": "Mẫu 5 — Thông báo bất kể mưa nắng",
+     "stamp": "実施案内",
+     "lines": [
+      {
+       "jp": "ウォーキング大会{たいかい}は晴雨{せいう}にかかわらず、予定通{よていどお}り実施{じっし}します。",
+       "highlight": true,
+       "viNote": "Bất kể trời nắng hay mưa, giải đi bộ vẫn diễn ra đúng lịch"
+      },
+      {
+       "jp": "選考{せんこう}結果{けっか}は採否{さいひ}にかかわらず、{1週間|いっしゅうかん}以内{いない}にご連絡{れんらく}します。",
+       "highlight": true,
+       "viNote": "Bất kể đậu hay trượt, kết quả tuyển chọn sẽ báo trong 1 tuần"
+      }
+     ],
+     "vocabWord": "採否{さいひ}",
+     "vocabMeaning": "Đậu hay trượt tuyển dụng"
+    },
+    "caption_safe": true,
+    "background": "scenes/background/rainy_japanese_street_illustration_45b6d544.webp",
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "accent": "badge_exclaim"
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s20_doc_05_1",
+    "lesson_id": "try-n2-1-8",
+    "cue": 74,
+    "until_cue": 79,
+    "custom_component": "NoticeBoardCard",
+    "custom_props": {
+     "headerJp": "大会{たいかい}・採用{さいよう}案内{あんない}",
+     "headerVi": "Mẫu 5 — Thông báo bất kể mưa nắng",
+     "stamp": "実施案内",
+     "lines": [
+      {
+       "jp": "ウォーキング大会{たいかい}は晴雨{せいう}にかかわらず、予定通{よていどお}り実施{じっし}します。",
+       "highlight": true,
+       "viNote": "Bất kể trời nắng hay mưa, giải đi bộ vẫn diễn ra đúng lịch"
+      },
+      {
+       "jp": "選考{せんこう}結果{けっか}は採否{さいひ}にかかわらず、{1週間|いっしゅうかん}以内{いない}にご連絡{れんらく}します。",
+       "highlight": true,
+       "viNote": "Bất kể đậu hay trượt, kết quả tuyển chọn sẽ báo trong 1 tuần"
+      }
+     ],
+     "vocabWord": "採否{さいひ}",
+     "vocabMeaning": "Đậu hay trượt tuyển dụng"
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/rainy_japanese_street_illustration_45b6d544.webp",
+    "anchor": {
+     "start_utterance": "u75",
+     "end_utterance": "u80",
+     "cue": 74,
+     "until_cue": 79,
+     "start_s": 596.466,
+     "end_s": 648.913,
+     "duration_s": 52.447,
+     "beats": [
+      0.0,
+      12.115,
+      21.755,
+      29.556,
+      36.427,
+      44.061
+     ]
+    },
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "accent": "badge_exclaim"
+   }
+  },
+  {
+   "id": 42,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s19_grammar_05",
+    "component": "GrammarBlueprintCard",
+    "span": {
+     "$tuple": [
+      80,
+      82
+     ]
+    },
+    "props": {
+     "patternIndex": 5,
+     "patternTotal": 8,
+     "title": "Mẫu 5: Không liên quan điều kiện 「～にかかわらず」",
+     "patternBadge": "～にかかわらず",
+     "slots": [
+      {
+       "text": "N / Vる・Vない",
+       "label": "Hai vế đối lập",
+       "tone": "pink"
+      },
+      {
+       "text": "にかかわらず",
+       "label": "Bất kể, dù...",
+       "tone": "sun"
+      }
+     ],
+     "join": "+",
+     "resultText": "同{おな}じ結果{けっか}",
+     "resultLabel": "Không thay đổi",
+     "note": "Hay đi với cặp đối lập 「晴雨・大小・多少・好き嫌い・採否」.",
+     "registerTag": "Sự kiện / Quy định"
+    },
+    "caption_safe": true,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "overlay": {
+     "kind": "god_ray",
+     "opacity": 0.28
+    },
+    "accent": "badge_sparkle"
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s19_grammar_05",
+    "lesson_id": "try-n2-1-8",
+    "cue": 80,
+    "until_cue": 82,
+    "custom_component": "GrammarBlueprintCard",
+    "custom_props": {
+     "patternIndex": 5,
+     "patternTotal": 8,
+     "title": "Mẫu 5: Không liên quan điều kiện 「～にかかわらず」",
+     "patternBadge": "～にかかわらず",
+     "slots": [
+      {
+       "text": "N / Vる・Vない",
+       "label": "Hai vế đối lập",
+       "tone": "pink"
+      },
+      {
+       "text": "にかかわらず",
+       "label": "Bất kể, dù...",
+       "tone": "sun"
+      }
+     ],
+     "join": "+",
+     "resultText": "同{おな}じ結果{けっか}",
+     "resultLabel": "Không thay đổi",
+     "note": "Hay đi với cặp đối lập 「晴雨・大小・多少・好き嫌い・採否」.",
+     "registerTag": "Sự kiện / Quy định"
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "anchor": {
+     "start_utterance": "u81",
+     "end_utterance": "u83",
+     "cue": 80,
+     "until_cue": 82,
+     "start_s": 650.213,
+     "end_s": 672.74,
+     "duration_s": 22.527,
+     "beats": [
+      0.0,
+      6.584,
+      16.195
+     ]
+    },
+    "overlay": {
+     "kind": "god_ray",
+     "opacity": 0.28
+    },
+    "accent": "badge_sparkle"
+   }
+  },
+  {
+   "id": 43,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Mẫu 5 — Tình huống 2: Phí phòng & cuộc họp",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "会議室{かいぎしつ}、人数{にんずう}[[にかかわらず]]2時間{じかん}で2000円{えん}なんですね！",
+       "Phòng họp bất kể bao nhiêu người đều 2000 yên cho 2 tiếng ạ!",
+       83
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "5人{にん}でも10人{にん}でも同{おな}じ料金{りょうきん}だから、みんなで使{つか}うとお得{とく}だよ。",
+       "5 người hay 10 người đều cùng giá nên đi đông dùng chung rất hời.",
+       84
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "発言{はつげん}するしない[[にかかわらず]]、全員{ぜんいん}メモを用意{ようい}しましょう。",
+       "Bất kể có phát biểu hay không, cả nhóm cứ chuẩn bị ghi chú nhé.",
+       85
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "準備{じゅんび}しておけば急{きゅう}に意見{いけん}を聞{き}かれても安心{あんしん}だよ。",
+       "Chuẩn bị sẵn thì nhỡ bị hỏi ý kiến bất ngờ cũng yên tâm.",
+       86
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Mẫu 5 — Tình huống 2: Phí phòng & cuộc họp",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "会議室{かいぎしつ}、人数{にんずう}[[にかかわらず]]2時間{じかん}で2000円{えん}なんですね！",
+      "vi": "Phòng họp bất kể bao nhiêu người đều 2000 yên cho 2 tiếng ạ!",
+      "at": 83
+     },
+     {
+      "who": "ふみ",
+      "text": "5人{にん}でも10人{にん}でも同{おな}じ料金{りょうきん}だから、みんなで使{つか}うとお得{とく}だよ。",
+      "vi": "5 người hay 10 người đều cùng giá nên đi đông dùng chung rất hời.",
+      "at": 84
+     },
+     {
+      "who": "はな",
+      "text": "発言{はつげん}するしない[[にかかわらず]]、全員{ぜんいん}メモを用意{ようい}しましょう。",
+      "vi": "Bất kể có phát biểu hay không, cả nhóm cứ chuẩn bị ghi chú nhé.",
+      "at": 85
+     },
+     {
+      "who": "ふみ",
+      "text": "準備{じゅんび}しておけば急{きゅう}に意見{いけん}を聞{き}かれても安心{あんしん}だよ。",
+      "vi": "Chuẩn bị sẵn thì nhỡ bị hỏi ý kiến bất ngờ cũng yên tâm.",
+      "at": 86
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 44,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 6
+    },
+    84
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 45,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    83,
+    86
+   ],
+   "kwargs": {
+    "bg": "scenes/background/modern_japanese_office_interior___072c8801.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 43
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       85,
+       {
+        "$tuple": [
+         "発言{はつげん}",
+         "Phát biểu, nêu ý kiến"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_thinking",
+    "accent_at": {
+     "$ref": 44
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 83,
+    "until_cue": 86,
+    "background": "scenes/background/modern_japanese_office_interior___072c8801.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "この市民{しみん}ホールの会議室{かいぎしつ}、人数{にんずう}にかかわらず2時間{にじかん}で2000円{えん}なんですね！",
+      "vi": "Phòng họp ở hội trường thành phố này bất kể bao nhiêu người đều 2000 yên cho 2 tiếng ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "そう、5人{ごにん}でも10人{じゅうにん}でも同{おな}じ料金{りょうきん}だから、みんなで使{つか}うとお得{とく}だよ。",
+      "vi": "Ừ, 5 người hay 10 người đều cùng giá nên đi đông dùng chung rất hời đấy.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "なるほど！じゃあ会議{かいぎ}で発言{はつげん}するしないにかかわらず、全員{ぜんいん}メモを用意{ようい}しておきましょう。",
+      "vi": "Ra vậy! Thế thì bất kể có phát biểu trong cuộc họp hay không, cả nhóm cứ chuẩn bị ghi chú trước nhé.",
+      "sprite": "cast/hana/hana_office/O01_happy.png",
+      "danmaku": [
+       {
+        "word": "発言{はつげん}",
+        "meaning": "Phát biểu, nêu ý kiến",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "ふみ",
+      "text": "いい心構{こころが}えだね！準備{じゅんび}しておけば急{きゅう}に意見{いけん}を聞{き}かれても安心{あんしん}だよ。",
+      "vi": "Tinh thần tốt đấy! Chuẩn bị sẵn thì nhỡ bị hỏi ý kiến bất ngờ cũng yên tâm.",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "Mẫu 5 — Tình huống 2: Phí phòng & cuộc họp",
+     "kaiwa": [
+      {
+       "who": "はな",
+       "text": "会議室{かいぎしつ}、人数{にんずう}[[にかかわらず]]2時間{じかん}で2000円{えん}なんですね！",
+       "vi": "Phòng họp bất kể bao nhiêu người đều 2000 yên cho 2 tiếng ạ!",
+       "atLine": 0
+      },
+      {
+       "who": "ふみ",
+       "text": "5人{にん}でも10人{にん}でも同{おな}じ料金{りょうきん}だから、みんなで使{つか}うとお得{とく}だよ。",
+       "vi": "5 người hay 10 người đều cùng giá nên đi đông dùng chung rất hời.",
+       "atLine": 1
+      },
+      {
+       "who": "はな",
+       "text": "発言{はつげん}するしない[[にかかわらず]]、全員{ぜんいん}メモを用意{ようい}しましょう。",
+       "vi": "Bất kể có phát biểu hay không, cả nhóm cứ chuẩn bị ghi chú nhé.",
+       "atLine": 2
+      },
+      {
+       "who": "ふみ",
+       "text": "準備{じゅんび}しておけば急{きゅう}に意見{いけん}を聞{き}かれても安心{あんしん}だよ。",
+       "vi": "Chuẩn bị sẵn thì nhỡ bị hỏi ý kiến bất ngờ cũng yên tâm.",
+       "atLine": 3
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_thinking",
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 7.594,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 46,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s22_compare_05_3",
+    "component": "ContextSplitCompare",
+    "span": {
+     "$tuple": [
+      87,
+      90
+     ]
+    },
+    "props": {
+     "title": "Phân biệt 「～にかかわらず」 vs 「～を問わず」",
+     "leftTitle": "「～にかかわらず」",
+     "leftBadge": "N & Động từ",
+     "leftItems": [
+      {
+       "text": "Đi được với cả Danh từ VÀ 「Vる・Vない」",
+       "verdict": "info"
+      },
+      {
+       "text": "行{い}く行{い}かないにかかわらず",
+       "verdict": "ok"
+      },
+      {
+       "text": "Tránh nhầm với 「にもかかわらず」 (mặc dù)",
+       "verdict": "info"
+      }
+     ],
+     "rightTitle": "「～を問わず」",
+     "rightBadge": "Chỉ Danh từ",
+     "rightItems": [
+      {
+       "text": "CHỈ đi với Danh từ, không gắn động từ",
+       "verdict": "info"
+      },
+      {
+       "text": "年齢{ねんれい}を問{と}わず",
+       "verdict": "ok"
+      },
+      {
+       "text": "行{い}く行{い}かないを問{と}わず",
+       "verdict": "ng"
+      }
+     ],
+     "takeaway": "Gặp cặp động từ 「Vる・Vない」 hay tính từ đối lập: chọn ngay 「～にかかわらず」!"
+    },
+    "caption_safe": true,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    },
+    "accent": "swap_arrows"
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s22_compare_05_3",
+    "lesson_id": "try-n2-1-8",
+    "cue": 87,
+    "until_cue": 90,
+    "custom_component": "ContextSplitCompare",
+    "custom_props": {
+     "title": "Phân biệt 「～にかかわらず」 vs 「～を問わず」",
+     "leftTitle": "「～にかかわらず」",
+     "leftBadge": "N & Động từ",
+     "leftItems": [
+      {
+       "text": "Đi được với cả Danh từ VÀ 「Vる・Vない」",
+       "verdict": "info"
+      },
+      {
+       "text": "行{い}く行{い}かないにかかわらず",
+       "verdict": "ok"
+      },
+      {
+       "text": "Tránh nhầm với 「にもかかわらず」 (mặc dù)",
+       "verdict": "info"
+      }
+     ],
+     "rightTitle": "「～を問わず」",
+     "rightBadge": "Chỉ Danh từ",
+     "rightItems": [
+      {
+       "text": "CHỈ đi với Danh từ, không gắn động từ",
+       "verdict": "info"
+      },
+      {
+       "text": "年齢{ねんれい}を問{と}わず",
+       "verdict": "ok"
+      },
+      {
+       "text": "行{い}く行{い}かないを問{と}わず",
+       "verdict": "ng"
+      }
+     ],
+     "takeaway": "Gặp cặp động từ 「Vる・Vない」 hay tính từ đối lập: chọn ngay 「～にかかわらず」!"
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "anchor": {
+     "start_utterance": "u88",
+     "end_utterance": "u91",
+     "cue": 87,
+     "until_cue": 90,
+     "start_s": 704.397,
+     "end_s": 737.988,
+     "duration_s": 33.591,
+     "beats": [
+      0.0,
+      9.142,
+      17.683,
+      27.917
+     ]
+    },
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    },
+    "accent": "swap_arrows"
+   }
+  },
+  {
+   "id": 47,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    91,
+    93
+   ],
+   "kwargs": {
+    "bg": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "sprite": "explaining.png",
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 91,
+    "until_cue": 93,
+    "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "6番{ばん}です。履歴書{りれきしょ}の自己{じこ}PRや会社{かいしゃ}の発表{はっぴょう}で、「～で」だと少{すこ}し幼{おさな}いなと感{かん}じたこと、ありませんか？",
+      "vi": "Mẫu 6 nhé: Khi viết tự giới thiệu trên CV hay thuyết trình trong công ty, ắt hẳn có lúc các bạn thấy dùng mãi trợ từ 「で」 nghe hơi non đúng không?",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     },
+     {
+      "who": "はな",
+      "text": "まさにそうです、先生{せんせい}！エントリーシートをグッと大人{おとな}っぽく見{み}せる表現{ひょうげん}はありませんか？",
+      "vi": "Đúng quá cô ơi! Có cách nào để bài luận ứng tuyển hay báo cáo nghe chững chạc hẳn lên không ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "いい質問{しつもん}ですね、はなさん！まずは大学{だいがく}の公開{こうかい}講座{こうざ}とニュースの文{ぶん}で響{ひび}きを確{たし}かめましょう。",
+      "vi": "Hỏi trúng phóc luôn Hana! Bây giờ cô chỉ cho các bạn ngay qua thông báo hội thảo và câu bản tin chuẩn Nhật nhé!",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    }
+   }
+  },
+  {
+   "id": 48,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 6
+    },
+    94
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 49,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    94,
+    96
+   ],
+   "kwargs": {
+    "bg": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "sprite": "explaining.png",
+    "bubbles": {
+     "$dict": [
+      [
+       94,
+       {
+        "$tuple": [
+         "第{だい}1ホールにおいて開催{かいさい}",
+         "Tổ chức tại hội trường số 1"
+        ]
+       }
+      ],
+      [
+       95,
+       {
+        "$tuple": [
+         "アジア各国{かっこく}においても",
+         "Tại các nước châu Á cũng là vấn đề lớn"
+        ]
+       }
+      ],
+      [
+       96,
+       {
+        "$tuple": [
+         "「においては・においても」",
+         "Thêm trợ từ nghe chuẩn chất bản tin"
+        ]
+       }
+      ]
+     ]
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       95,
+       {
+        "$tuple": [
+         "深刻{しんこく}",
+         "Nghiêm trọng, sâu sắc"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_exclaim",
+    "accent_at": {
+     "$ref": 48
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 94,
+    "until_cue": 96,
+    "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "今年{ことし}の環境{かんきょう}シンポジウムは、市民{しみん}センターの第{だい}1ホールにおいて開催{かいさい}されます。",
+      "vi": "Hội thảo môi trường năm nay sẽ được tổ chức tại hội trường số 1 trung tâm công dân.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "bubble": {
+       "word": "第{だい}1ホールにおいて開催{かいさい}",
+       "meaning": "Tổ chức tại hội trường số 1"
+      }
+     },
+     {
+      "who": "いずみ先生",
+      "text": "現在{げんざい}、日本{にほん}だけでなくアジア各国{かっこく}においても、気候{きこう}変動{へんどう}は深刻{しんこく}な課題{かだい}です。",
+      "vi": "Hiện nay, không chỉ ở Nhật mà tại các nước châu Á, biến đổi khí hậu cũng là vấn đề nghiêm trọng.",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "danmaku": [
+       {
+        "word": "深刻{しんこく}",
+        "meaning": "Nghiêm trọng, sâu sắc",
+        "lane": 0
+       }
+      ],
+      "bubble": {
+       "word": "アジア各国{かっこく}においても",
+       "meaning": "Tại các nước châu Á cũng là vấn đề lớn"
+      }
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「第{だい}1ホールにおいて」「各国{かっこく}においても」に変{か}えるだけで、ニュースや公式{こうしき}文書{ぶんしょ}らしい締{し}まりが出{で}ますよね。",
+      "vi": "Chỉ cần đổi 「で」 sang 「において」「においても」 là câu nghe trang trọng, chuẩn chất bản tin và văn bản chính thức ngay!",
+      "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+      "bubble": {
+       "word": "「においては・においても」",
+       "meaning": "Thêm trợ từ nghe chuẩn chất bản tin"
+      }
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "accent": "badge_exclaim",
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 0.0,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 50,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s23_grammar_06",
+    "component": "GrammarBlueprintCard",
+    "span": {
+     "$tuple": [
+      97,
+      99
+     ]
+    },
+    "props": {
+     "patternIndex": 6,
+     "patternTotal": 8,
+     "title": "Mẫu 6: Địa điểm, thời kỳ, lĩnh vực 「～において」",
+     "patternBadge": "～において",
+     "slots": [
+      {
+       "text": "N",
+       "label": "Nơi / thời đại / lĩnh vực",
+       "tone": "pink"
+      },
+      {
+       "text": "において",
+       "label": "Tại / trong...",
+       "tone": "sun"
+      }
+     ],
+     "join": "+",
+     "resultText": "硬{かた}い「で」",
+     "resultLabel": "Văn viết / bản tin",
+     "note": "Trước danh từ đổi thành 「における＋N」 (ví dụ: 現代社会における課題).",
+     "registerTag": "Tin tức / Phát biểu"
+    },
+    "caption_safe": true,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "overlay": {
+     "kind": "god_ray",
+     "opacity": 0.28
+    },
+    "accent": "badge_sparkle"
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s23_grammar_06",
+    "lesson_id": "try-n2-1-8",
+    "cue": 97,
+    "until_cue": 99,
+    "custom_component": "GrammarBlueprintCard",
+    "custom_props": {
+     "patternIndex": 6,
+     "patternTotal": 8,
+     "title": "Mẫu 6: Địa điểm, thời kỳ, lĩnh vực 「～において」",
+     "patternBadge": "～において",
+     "slots": [
+      {
+       "text": "N",
+       "label": "Nơi / thời đại / lĩnh vực",
+       "tone": "pink"
+      },
+      {
+       "text": "において",
+       "label": "Tại / trong...",
+       "tone": "sun"
+      }
+     ],
+     "join": "+",
+     "resultText": "硬{かた}い「で」",
+     "resultLabel": "Văn viết / bản tin",
+     "note": "Trước danh từ đổi thành 「における＋N」 (ví dụ: 現代社会における課題).",
+     "registerTag": "Tin tức / Phát biểu"
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "anchor": {
+     "start_utterance": "u98",
+     "end_utterance": "u100",
+     "cue": 97,
+     "until_cue": 99,
+     "start_s": 791.556,
+     "end_s": 818.145,
+     "duration_s": 26.589,
+     "beats": [
+      0.0,
+      9.503,
+      19.029
+     ]
+    },
+    "overlay": {
+     "kind": "god_ray",
+     "opacity": 0.28
+    },
+    "accent": "badge_sparkle"
+   }
+  },
+  {
+   "id": 51,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Mẫu 6 — Tình huống 2: Bài luận du học",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "自己{じこ}PRに「日本{にほん}での経験{けいけん}」と書{か}いたんですが、幼{おさな}いですか？",
+       "Trong phần tự giới thiệu em viết 「日本での経験」, có hơi non không ạ?",
+       100
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "「留学{りゅうがく}生活{せいかつ}[[における]]経験{けいけん}」にすると、ぐっと大人{おとな}っぽくなるよ！",
+       "Đổi thành 「留学生活における経験」 nghe chững chạc hẳn lên đấy!",
+       101
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "「人生{じんせい}[[における]]最大{さいだい}の転機{てんき}でした」と続{つづ}けてもいいですか？",
+       "Em viết tiếp 'là bước ngoặt lớn nhất cuộc đời' được không anh?",
+       102
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "名詞{めいし}の前{まえ}は「[[における]]」にすれば、文章{ぶんしょう}全体{ぜんたい}が整{ととの}うよ。",
+       "Trước danh từ dùng 「における」 là cả bài văn trông mượt mà hẳn.",
+       103
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Mẫu 6 — Tình huống 2: Bài luận du học",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "自己{じこ}PRに「日本{にほん}での経験{けいけん}」と書{か}いたんですが、幼{おさな}いですか？",
+      "vi": "Trong phần tự giới thiệu em viết 「日本での経験」, có hơi non không ạ?",
+      "at": 100
+     },
+     {
+      "who": "ふみ",
+      "text": "「留学{りゅうがく}生活{せいかつ}[[における]]経験{けいけん}」にすると、ぐっと大人{おとな}っぽくなるよ！",
+      "vi": "Đổi thành 「留学生活における経験」 nghe chững chạc hẳn lên đấy!",
+      "at": 101
+     },
+     {
+      "who": "はな",
+      "text": "「人生{じんせい}[[における]]最大{さいだい}の転機{てんき}でした」と続{つづ}けてもいいですか？",
+      "vi": "Em viết tiếp 'là bước ngoặt lớn nhất cuộc đời' được không anh?",
+      "at": 102
+     },
+     {
+      "who": "ふみ",
+      "text": "名詞{めいし}の前{まえ}は「[[における]]」にすれば、文章{ぶんしょう}全体{ぜんたい}が整{ととの}うよ。",
+      "vi": "Trước danh từ dùng 「における」 là cả bài văn trông mượt mà hẳn.",
+      "at": 103
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 52,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 6
+    },
+    101
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 53,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    100,
+    103
+   ],
+   "kwargs": {
+    "bg": "scenes/background/school_library_background_illust__32b81220.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 51
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       102,
+       {
+        "$tuple": [
+         "転機{てんき}",
+         "Bước ngoặt cuộc đời"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_heart",
+    "accent_at": {
+     "$ref": 52
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 100,
+    "until_cue": 103,
+    "background": "scenes/background/school_library_background_illust__32b81220.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "先輩{せんぱい}、履歴書{りれきしょ}の自己{じこ}PRに「日本{にほん}での経験{けいけん}」と書{か}いたんですが、少{すこ}し幼{おさな}いですか？",
+      "vi": "Anh ơi, trong phần tự giới thiệu em viết 「日本での経験」, nghe có hơi non không ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "「日本{にほん}での留学{りゅうがく}生活{せいかつ}における経験{けいけん}」にすると、ぐっと大人{おとな}っぽくなるよ！",
+      "vi": "Đổi thành 「日本での留学生活における経験」 thì nghe chững chạc hẳn lên đấy!",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     },
+     {
+      "who": "はな",
+      "text": "わあ、本当{ほんとう}ですね！「人生{じんせい}における最大{さいだい}の転機{てんき}でした」と続{つづ}けてもいいですか？",
+      "vi": "Oa, đúng thật ạ! Em viết tiếp 'đó là bước ngoặt lớn nhất trong cuộc đời' được không anh?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png",
+      "danmaku": [
+       {
+        "word": "転機{てんき}",
+        "meaning": "Bước ngoặt cuộc đời",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "ふみ",
+      "text": "バッチリ！名詞{めいし}の前{まえ}は「における」にすれば、文章{ぶんしょう}全体{ぜんたい}がきれいに整{ととの}うよ。",
+      "vi": "Chuẩn luôn! Trước danh từ dùng 「における」 là cả bài văn trông mượt mà hẳn.",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "Mẫu 6 — Tình huống 2: Bài luận du học",
+     "kaiwa": [
+      {
+       "who": "はな",
+       "text": "自己{じこ}PRに「日本{にほん}での経験{けいけん}」と書{か}いたんですが、幼{おさな}いですか？",
+       "vi": "Trong phần tự giới thiệu em viết 「日本での経験」, có hơi non không ạ?",
+       "atLine": 0
+      },
+      {
+       "who": "ふみ",
+       "text": "「留学{りゅうがく}生活{せいかつ}[[における]]経験{けいけん}」にすると、ぐっと大人{おとな}っぽくなるよ！",
+       "vi": "Đổi thành 「留学生活における経験」 nghe chững chạc hẳn lên đấy!",
+       "atLine": 1
+      },
+      {
+       "who": "はな",
+       "text": "「人生{じんせい}[[における]]最大{さいだい}の転機{てんき}でした」と続{つづ}けてもいいですか？",
+       "vi": "Em viết tiếp 'là bước ngoặt lớn nhất cuộc đời' được không anh?",
+       "atLine": 2
+      },
+      {
+       "who": "ふみ",
+       "text": "名詞{めいし}の前{まえ}は「[[における]]」にすれば、文章{ぶんしょう}全体{ぜんたい}が整{ととの}うよ。",
+       "vi": "Trước danh từ dùng 「における」 là cả bài văn trông mượt mà hẳn.",
+       "atLine": 3
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_heart",
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 8.94,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 54,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalkboard",
+   "args": [
+    "Bẫy 「において」: Không dùng cho việc vặt!",
+    "❌ 教室{きょうしつ}[[において]]友達{ともだち}と昼{ひる}ごはんを食{た}べた"
+   ],
+   "kwargs": {
+    "meaning": "Việc sinh hoạt hằng ngày phải dùng 「教室で」 ⭕",
+    "note": "「N＋において＋V」 vs 「N＋における＋N」: chỉ dùng cho dịp trang trọng, xã hội."
+   },
+   "result": {
+    "style": "chalkboard",
+    "title": "Bẫy 「において」: Không dùng cho việc vặt!",
+    "formula": "❌ 教室{きょうしつ}[[において]]友達{ともだち}と昼{ひる}ごはんを食{た}べた",
+    "meaning": "Việc sinh hoạt hằng ngày phải dùng 「教室で」 ⭕",
+    "note": "「N＋において＋V」 vs 「N＋における＋N」: chỉ dùng cho dịp trang trọng, xã hội."
+   }
+  },
+  {
+   "id": 55,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 6
+    },
+    105
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 56,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    104,
+    107
+   ],
+   "kwargs": {
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 54
+    },
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent": "stamp_ng",
+    "accent_at": {
+     "$ref": 55
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "template": "vn",
+    "cue": 104,
+    "until_cue": 107,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ただしNG例{れい}に注意{ちゅうい}！「教室{きょうしつ}において友達{ともだち}と昼{ひる}ごはんを食{た}べた」とは言{い}いません！",
+      "vi": "Nhưng nhớ tránh lỗi này nhé: tuyệt đối không nói 「教室において友達と昼ごはんを食べた」!",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "身近{みぢか}な日常{にちじょう}動作{どうさ}は「で」、公式{こうしき}行事{ぎょうじ}や社会{しゃかい}テーマ、人生{じんせい}の節目{ふしめ}だけ「において」を使{つか}いましょう。",
+      "vi": "Việc sinh hoạt vặt dùng 「で」, chỉ dùng 「において」 cho sự kiện trang trọng, đề tài xã hội hoặc bước ngoặt lớn thôi.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "さあ練習{れんしゅう}です！履歴書{りれきしょ}で「大学{だいがく}での研究{けんきゅう}」を硬{かた}く格好{かっこう}よく言{い}い換{か}えると、どうなりますか？",
+      "vi": "Giờ tới lượt bạn thử nhé! Viết CV mà muốn nâng cấp cụm 「大学での研究」 nghe thật trang trọng thì đổi thành gì nào?",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "大学{だいがく}における研究{けんきゅう}！これならエントリーシートでも自信{じしん}を持{も}って書{か}けますね！",
+      "vi": "「大学における研究」! Viết vào đơn ứng tuyển nghe tự tin hẳn luôn cô ạ!",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "style": "chalkboard",
+     "title": "Bẫy 「において」: Không dùng cho việc vặt!",
+     "formula": "❌ 教室{きょうしつ}[[において]]友達{ともだち}と昼{ひる}ごはんを食{た}べた",
+     "meaning": "Việc sinh hoạt hằng ngày phải dùng 「教室で」 ⭕",
+     "note": "「N＋において＋V」 vs 「N＋における＋N」: chỉ dùng cho dịp trang trọng, xã hội."
+    },
+    "accent": "stamp_ng",
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent_at": 7.458,
+    "accent_duration": 2.4
+   }
+  },
+  {
+   "id": 57,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s28_doc_07_1",
+    "component": "NoticeBoardCard",
+    "span": {
+     "$tuple": [
+      108,
+      113
+     ]
+    },
+    "props": {
+     "headerJp": "ご利用{りよう}案内{あんない}",
+     "headerVi": "Mẫu 7 — Hướng dẫn an toàn & thủ tục",
+     "stamp": "ご注意",
+     "lines": [
+      {
+       "jp": "お降{お}りの際{さい}は足元{あしもと}にご注意{ちゅうい}ください。",
+       "highlight": true,
+       "viNote": "Khi xuống tàu xin quý khách chú ý bước chân"
+      },
+      {
+       "jp": "カードを紛失{ふんしつ}した際{さい}は、すぐにセンターへご連絡{れんらく}ください。",
+       "highlight": true,
+       "viNote": "Trường hợp làm mất thẻ, vui lòng báo ngay cho trung tâm"
+      }
+     ],
+     "vocabWord": "紛失{ふんしつ}",
+     "vocabMeaning": "Làm mất, thất lạc"
+    },
+    "caption_safe": true,
+    "background": "scenes/background/train_station_platform_illustration_5643beb8.webp",
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "accent": "badge_exclaim"
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s28_doc_07_1",
+    "lesson_id": "try-n2-1-8",
+    "cue": 108,
+    "until_cue": 113,
+    "custom_component": "NoticeBoardCard",
+    "custom_props": {
+     "headerJp": "ご利用{りよう}案内{あんない}",
+     "headerVi": "Mẫu 7 — Hướng dẫn an toàn & thủ tục",
+     "stamp": "ご注意",
+     "lines": [
+      {
+       "jp": "お降{お}りの際{さい}は足元{あしもと}にご注意{ちゅうい}ください。",
+       "highlight": true,
+       "viNote": "Khi xuống tàu xin quý khách chú ý bước chân"
+      },
+      {
+       "jp": "カードを紛失{ふんしつ}した際{さい}は、すぐにセンターへご連絡{れんらく}ください。",
+       "highlight": true,
+       "viNote": "Trường hợp làm mất thẻ, vui lòng báo ngay cho trung tâm"
+      }
+     ],
+     "vocabWord": "紛失{ふんしつ}",
+     "vocabMeaning": "Làm mất, thất lạc"
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/train_station_platform_illustration_5643beb8.webp",
+    "anchor": {
+     "start_utterance": "u109",
+     "end_utterance": "u114",
+     "cue": 108,
+     "until_cue": 113,
+     "start_s": 885.372,
+     "end_s": 933.813,
+     "duration_s": 48.441,
+     "beats": [
+      0.0,
+      11.615,
+      19.791,
+      28.828,
+      34.768,
+      41.039
+     ]
+    },
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "accent": "badge_exclaim"
+   }
+  },
+  {
+   "id": 58,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s27_grammar_07",
+    "component": "GrammarBlueprintCard",
+    "span": {
+     "$tuple": [
+      114,
+      116
+     ]
+    },
+    "props": {
+     "patternIndex": 7,
+     "patternTotal": 8,
+     "title": "Mẫu 7: Khi làm thủ tục, sự kiện 「～際(に)」",
+     "patternBadge": "～際{さい}(に)",
+     "slots": [
+      {
+       "text": "Vる / Vた / Nの",
+       "label": "Hành động / dịp",
+       "tone": "pink"
+      },
+      {
+       "text": "際{さい}(に)",
+       "label": "Khi / dịp...",
+       "tone": "sun"
+      }
+     ],
+     "join": "+",
+     "resultText": "丁寧{ていねい}な「とき」",
+     "resultLabel": "Hướng dẫn / thủ tục",
+     "note": "Vế sau hay đi với 「してください・必要です・お願いします」.",
+     "registerTag": "Thủ tục / Hướng dẫn"
+    },
+    "caption_safe": true,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "overlay": {
+     "kind": "god_ray",
+     "opacity": 0.28
+    },
+    "accent": "badge_sparkle"
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s27_grammar_07",
+    "lesson_id": "try-n2-1-8",
+    "cue": 114,
+    "until_cue": 116,
+    "custom_component": "GrammarBlueprintCard",
+    "custom_props": {
+     "patternIndex": 7,
+     "patternTotal": 8,
+     "title": "Mẫu 7: Khi làm thủ tục, sự kiện 「～際(に)」",
+     "patternBadge": "～際{さい}(に)",
+     "slots": [
+      {
+       "text": "Vる / Vた / Nの",
+       "label": "Hành động / dịp",
+       "tone": "pink"
+      },
+      {
+       "text": "際{さい}(に)",
+       "label": "Khi / dịp...",
+       "tone": "sun"
+      }
+     ],
+     "join": "+",
+     "resultText": "丁寧{ていねい}な「とき」",
+     "resultLabel": "Hướng dẫn / thủ tục",
+     "note": "Vế sau hay đi với 「してください・必要です・お願いします」.",
+     "registerTag": "Thủ tục / Hướng dẫn"
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "anchor": {
+     "start_utterance": "u115",
+     "end_utterance": "u117",
+     "cue": 114,
+     "until_cue": 116,
+     "start_s": 935.113,
+     "end_s": 960.52,
+     "duration_s": 25.407,
+     "beats": [
+      0.0,
+      10.089,
+      18.007
+     ]
+    },
+    "overlay": {
+     "kind": "god_ray",
+     "opacity": 0.28
+    },
+    "accent": "badge_sparkle"
+   }
+  },
+  {
+   "id": 59,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Mẫu 7 — Tình huống 2: Dặn dò phỏng vấn",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "明日{あした}の面接{めんせつ}の[[際{さい}に]]、身分{みぶん}証明書{しょうめいしょ}も要{い}りますか？",
+       "Khi đi phỏng vấn ngày mai có cần mang giấy tờ tùy thân không ạ?",
+       117
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "入館{にゅうかん}手続{てつづ}きの[[際{さい}に]]提示{ていじ}を求{もと}められるから持{も}って行{い}こう。",
+       "Lúc làm thủ tục vào tòa nhà hay hỏi xuất trình nên mang theo nhé.",
+       118
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "目上{めうえ}の人{ひと}と話{はな}す[[際{さい}には]]、姿勢{しせい}にも気{き}をつけます。",
+       "Khi nói chuyện với người bề trên em sẽ chú ý cả tư thế nữa.",
+       119
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "その意気{いき}！落{お}ち着{つ}いて話{はな}せば絶対{ぜったい}うまくいくよ。",
+       "Khí thế lắm! Cứ bình tĩnh nói chuyện là chắc chắn suôn sẻ thôi.",
+       120
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Mẫu 7 — Tình huống 2: Dặn dò phỏng vấn",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "明日{あした}の面接{めんせつ}の[[際{さい}に]]、身分{みぶん}証明書{しょうめいしょ}も要{い}りますか？",
+      "vi": "Khi đi phỏng vấn ngày mai có cần mang giấy tờ tùy thân không ạ?",
+      "at": 117
+     },
+     {
+      "who": "ふみ",
+      "text": "入館{にゅうかん}手続{てつづ}きの[[際{さい}に]]提示{ていじ}を求{もと}められるから持{も}って行{い}こう。",
+      "vi": "Lúc làm thủ tục vào tòa nhà hay hỏi xuất trình nên mang theo nhé.",
+      "at": 118
+     },
+     {
+      "who": "はな",
+      "text": "目上{めうえ}の人{ひと}と話{はな}す[[際{さい}には]]、姿勢{しせい}にも気{き}をつけます。",
+      "vi": "Khi nói chuyện với người bề trên em sẽ chú ý cả tư thế nữa.",
+      "at": 119
+     },
+     {
+      "who": "ふみ",
+      "text": "その意気{いき}！落{お}ち着{つ}いて話{はな}せば絶対{ぜったい}うまくいくよ。",
+      "vi": "Khí thế lắm! Cứ bình tĩnh nói chuyện là chắc chắn suôn sẻ thôi.",
+      "at": 120
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 60,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 6
+    },
+    118
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 61,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    117,
+    120
+   ],
+   "kwargs": {
+    "bg": "scenes/background/train_station_platform_illustration_5643beb8.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 59
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       119,
+       {
+        "$tuple": [
+         "目上{めうえ}",
+         "Người bề trên, cấp trên"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_aha",
+    "accent_at": {
+     "$ref": 60
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 117,
+    "until_cue": 120,
+    "background": "scenes/background/train_station_platform_illustration_5643beb8.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "先輩{せんぱい}、明日{あした}の面接{めんせつ}の際{さい}に、身分{みぶん}証明書{しょうめいしょ}も持{も}って行{い}ったほうがいいですか？",
+      "vi": "Anh ơi, khi đi phỏng vấn ngày mai em có nên mang theo giấy tờ tùy thân không ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "うん、入館{にゅうかん}手続{てつづ}きの際{さい}に提示{ていじ}を求{もと}められることがあるから必{かなら}ず持{も}って行{い}こう。",
+      "vi": "Ừ, lúc làm thủ tục vào tòa nhà có khi người ta yêu cầu xuất trình nên nhất định mang theo nhé.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "わかりました！あと目上{めうえ}の人{ひと}と話{はな}す際{さい}には、言葉{ことば}だけでなく姿勢{しせい}にも気{き}をつけます。",
+      "vi": "Em rõ rồi ạ! Ngoài ra khi nói chuyện với người bề trên, em sẽ chú ý cả tư thế chứ không chỉ lời nói.",
+      "sprite": "cast/hana/hana_office/O01_happy.png",
+      "danmaku": [
+       {
+        "word": "目上{めうえ}",
+        "meaning": "Người bề trên, cấp trên",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "ふみ",
+      "text": "その意気{いき}！落{お}ち着{つ}いて話{はな}せば絶対{ぜったい}うまくいくよ。",
+      "vi": "Khí thế lắm! Cứ bình tĩnh nói chuyện là chắc chắn suôn sẻ thôi.",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "Mẫu 7 — Tình huống 2: Dặn dò phỏng vấn",
+     "kaiwa": [
+      {
+       "who": "はな",
+       "text": "明日{あした}の面接{めんせつ}の[[際{さい}に]]、身分{みぶん}証明書{しょうめいしょ}も要{い}りますか？",
+       "vi": "Khi đi phỏng vấn ngày mai có cần mang giấy tờ tùy thân không ạ?",
+       "atLine": 0
+      },
+      {
+       "who": "ふみ",
+       "text": "入館{にゅうかん}手続{てつづ}きの[[際{さい}に]]提示{ていじ}を求{もと}められるから持{も}って行{い}こう。",
+       "vi": "Lúc làm thủ tục vào tòa nhà hay hỏi xuất trình nên mang theo nhé.",
+       "atLine": 1
+      },
+      {
+       "who": "はな",
+       "text": "目上{めうえ}の人{ひと}と話{はな}す[[際{さい}には]]、姿勢{しせい}にも気{き}をつけます。",
+       "vi": "Khi nói chuyện với người bề trên em sẽ chú ý cả tư thế nữa.",
+       "atLine": 2
+      },
+      {
+       "who": "ふみ",
+       "text": "その意気{いき}！落{お}ち着{つ}いて話{はな}せば絶対{ぜったい}うまくいくよ。",
+       "vi": "Khí thế lắm! Cứ bình tĩnh nói chuyện là chắc chắn suôn sẻ thôi.",
+       "atLine": 3
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_aha",
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 7.936,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 62,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s30_compare_07_3",
+    "component": "ContextSplitCompare",
+    "span": {
+     "$tuple": [
+      121,
+      124
+     ]
+    },
+    "props": {
+     "title": "Plus 「～に際して」 & Bẫy việc lặp lại hằng ngày",
+     "leftTitle": "「～に際して」",
+     "leftBadge": "Dịp trang trọng",
+     "leftItems": [
+      {
+       "text": "Dùng cho thủ tục lớn, lễ nghi, lời xin lỗi",
+       "verdict": "info"
+      },
+      {
+       "text": "提出{ていしゅつ}に際{さい}し期限{きげん}を厳守{げんしゅ}",
+       "verdict": "ok"
+      }
+     ],
+     "rightTitle": "Bẫy thói quen hằng ngày",
+     "rightBadge": "Dễ mất điểm",
+     "rightItems": [
+      {
+       "text": "Không dùng 「際(に)」 cho việc vặt lặp lại mỗi ngày",
+       "verdict": "info"
+      },
+      {
+       "text": "毎日{まいにち}寝{ね}る際{さい}に歯{は}を磨{みが}く",
+       "verdict": "ng"
+      },
+      {
+       "text": "毎日{まいにち}寝{ね}るときに歯{は}を磨{みが}く",
+       "verdict": "ok"
+      }
+     ],
+     "takeaway": "Việc trang trọng/đặc biệt dùng 「際に・に際して」; thói quen hằng ngày dùng 「ときに」."
+    },
+    "caption_safe": true,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    },
+    "accent": "swap_arrows"
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s30_compare_07_3",
+    "lesson_id": "try-n2-1-8",
+    "cue": 121,
+    "until_cue": 124,
+    "custom_component": "ContextSplitCompare",
+    "custom_props": {
+     "title": "Plus 「～に際して」 & Bẫy việc lặp lại hằng ngày",
+     "leftTitle": "「～に際して」",
+     "leftBadge": "Dịp trang trọng",
+     "leftItems": [
+      {
+       "text": "Dùng cho thủ tục lớn, lễ nghi, lời xin lỗi",
+       "verdict": "info"
+      },
+      {
+       "text": "提出{ていしゅつ}に際{さい}し期限{きげん}を厳守{げんしゅ}",
+       "verdict": "ok"
+      }
+     ],
+     "rightTitle": "Bẫy thói quen hằng ngày",
+     "rightBadge": "Dễ mất điểm",
+     "rightItems": [
+      {
+       "text": "Không dùng 「際(に)」 cho việc vặt lặp lại mỗi ngày",
+       "verdict": "info"
+      },
+      {
+       "text": "毎日{まいにち}寝{ね}る際{さい}に歯{は}を磨{みが}く",
+       "verdict": "ng"
+      },
+      {
+       "text": "毎日{まいにち}寝{ね}るときに歯{は}を磨{みが}く",
+       "verdict": "ok"
+      }
+     ],
+     "takeaway": "Việc trang trọng/đặc biệt dùng 「際に・に際して」; thói quen hằng ngày dùng 「ときに」."
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "anchor": {
+     "start_utterance": "u122",
+     "end_utterance": "u125",
+     "cue": 121,
+     "until_cue": 124,
+     "start_s": 991.269,
+     "end_s": 1026.801,
+     "duration_s": 35.532,
+     "beats": [
+      0.0,
+      7.085,
+      18.738,
+      29.366
+     ]
+    },
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    },
+    "accent": "swap_arrows"
+   }
+  },
+  {
+   "id": 63,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s32_doc_08_1",
+    "component": "NoticeBoardCard",
+    "span": {
+     "$tuple": [
+      125,
+      130
+     ]
+    },
+    "props": {
+     "headerJp": "試験{しけん}・寮{りょう}の規則{きそく}",
+     "headerVi": "Mẫu 8 — Nội quy phòng thi & ký túc xá",
+     "stamp": "厳守・規則",
+     "lines": [
+      {
+       "jp": "試験中{しけんちゅう}は携帯{けいたい}の電源{でんげん}を切{き}ること。",
+       "highlight": true,
+       "viNote": "Trong giờ thi phải tắt nguồn điện thoại"
+      },
+      {
+       "jp": "筆記用具{ひっきようぐ}以外{いがい}は机{つくえ}に置{お}かないこと。",
+       "highlight": true,
+       "viNote": "Không được đặt vật dụng ngoài bút thước lên bàn"
+      },
+      {
+       "jp": "ゴミは分別{ぶんべつ}し、夜{よる}11時{じ}以降{いこう}騒{さわ}がないこと。",
+       "highlight": true,
+       "viNote": "Phân loại rác và không gây ồn sau 11 giờ đêm"
+      }
+     ],
+     "vocabWord": "筆記用具{ひっきようぐ}",
+     "vocabMeaning": "Dụng cụ viết (bút, tẩy)"
+    },
+    "caption_safe": true,
+    "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "accent": "badge_exclaim"
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s32_doc_08_1",
+    "lesson_id": "try-n2-1-8",
+    "cue": 125,
+    "until_cue": 130,
+    "custom_component": "NoticeBoardCard",
+    "custom_props": {
+     "headerJp": "試験{しけん}・寮{りょう}の規則{きそく}",
+     "headerVi": "Mẫu 8 — Nội quy phòng thi & ký túc xá",
+     "stamp": "厳守・規則",
+     "lines": [
+      {
+       "jp": "試験中{しけんちゅう}は携帯{けいたい}の電源{でんげん}を切{き}ること。",
+       "highlight": true,
+       "viNote": "Trong giờ thi phải tắt nguồn điện thoại"
+      },
+      {
+       "jp": "筆記用具{ひっきようぐ}以外{いがい}は机{つくえ}に置{お}かないこと。",
+       "highlight": true,
+       "viNote": "Không được đặt vật dụng ngoài bút thước lên bàn"
+      },
+      {
+       "jp": "ゴミは分別{ぶんべつ}し、夜{よる}11時{じ}以降{いこう}騒{さわ}がないこと。",
+       "highlight": true,
+       "viNote": "Phân loại rác và không gây ồn sau 11 giờ đêm"
+      }
+     ],
+     "vocabWord": "筆記用具{ひっきようぐ}",
+     "vocabMeaning": "Dụng cụ viết (bút, tẩy)"
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "anchor": {
+     "start_utterance": "u126",
+     "end_utterance": "u131",
+     "cue": 125,
+     "until_cue": 130,
+     "start_s": 1028.301,
+     "end_s": 1083.683,
+     "duration_s": 55.382,
+     "beats": [
+      0.0,
+      11.812,
+      19.631,
+      29.525,
+      37.618,
+      47.098
+     ]
+    },
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "accent": "badge_exclaim"
+   }
+  },
+  {
+   "id": 64,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s31_grammar_08",
+    "component": "GrammarBlueprintCard",
+    "span": {
+     "$tuple": [
+      131,
+      133
+     ]
+    },
+    "props": {
+     "patternIndex": 8,
+     "patternTotal": 8,
+     "title": "Mẫu 8: Quy tắc, lưu ý trong văn bản 「～こと」",
+     "patternBadge": "～こと",
+     "slots": [
+      {
+       "text": "Vる / Vない / Nの",
+       "label": "Phải làm / cấm",
+       "tone": "pink"
+      },
+      {
+       "text": "こと",
+       "label": "Phải / không được",
+       "tone": "sun"
+      }
+     ],
+     "join": "+",
+     "resultText": "規則{きそく}・注意{ちゅうい}",
+     "resultLabel": "Nội quy, phòng thi",
+     "note": "Chỉ dùng trên giấy thông báo, bảng nội quy; tuyệt đối không nói thẳng với cấp trên.",
+     "registerTag": "Nội quy / Văn bản"
+    },
+    "caption_safe": true,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "overlay": {
+     "kind": "god_ray",
+     "opacity": 0.28
+    },
+    "accent": "badge_sparkle"
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s31_grammar_08",
+    "lesson_id": "try-n2-1-8",
+    "cue": 131,
+    "until_cue": 133,
+    "custom_component": "GrammarBlueprintCard",
+    "custom_props": {
+     "patternIndex": 8,
+     "patternTotal": 8,
+     "title": "Mẫu 8: Quy tắc, lưu ý trong văn bản 「～こと」",
+     "patternBadge": "～こと",
+     "slots": [
+      {
+       "text": "Vる / Vない / Nの",
+       "label": "Phải làm / cấm",
+       "tone": "pink"
+      },
+      {
+       "text": "こと",
+       "label": "Phải / không được",
+       "tone": "sun"
+      }
+     ],
+     "join": "+",
+     "resultText": "規則{きそく}・注意{ちゅうい}",
+     "resultLabel": "Nội quy, phòng thi",
+     "note": "Chỉ dùng trên giấy thông báo, bảng nội quy; tuyệt đối không nói thẳng với cấp trên.",
+     "registerTag": "Nội quy / Văn bản"
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "anchor": {
+     "start_utterance": "u132",
+     "end_utterance": "u134",
+     "cue": 131,
+     "until_cue": 133,
+     "start_s": 1084.983,
+     "end_s": 1109.92,
+     "duration_s": 24.937,
+     "beats": [
+      0.0,
+      9.789,
+      18.737
+     ]
+    },
+    "overlay": {
+     "kind": "god_ray",
+     "opacity": 0.28
+    },
+    "accent": "badge_sparkle"
+   }
+  },
+  {
+   "id": 65,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "Mẫu 8 — Tình huống 2: Hồ sơ & Nの＋こと",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "「黒{くろ}のボールペンを使用{しよう}の[[こと]]」って、「の＋こと」も使{つか}うんですね！",
+       "'Điền hồ sơ dùng bút bi đen' còn dùng cả dạng 「の＋こと」 nữa ạ!",
+       134
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "「持参{じさん}の[[こと]]」「必着{ひっちゃく}の[[こと]]」みたいに短{みじか}くまとめる定番{ていばん}だよ。",
+       "Kiểu 「持参のこと」「必着のこと」 là cách gom danh từ rất gọn đấy.",
+       135
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "消{き}えるペンは使{つか}わない[[こと]]、と赤字{あかじ}で書{か}いてあります！",
+       "Có chữ đỏ ghi 'Không dùng bút tẩy được' nữa! Suýt viết nhầm!",
+       136
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "細{こま}かい注意{ちゅうい}書{が}きまで読{よ}めてえらいね！書類{しょるい}は完璧{かんぺき}だよ。",
+       "Đọc kỹ tới tận lưu ý nhỏ thế là giỏi lắm! Hồ sơ chuẩn rồi đấy.",
+       137
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "reveal": true
+   },
+   "result": {
+    "title": "Mẫu 8 — Tình huống 2: Hồ sơ & Nの＋こと",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "「黒{くろ}のボールペンを使用{しよう}の[[こと]]」って、「の＋こと」も使{つか}うんですね！",
+      "vi": "'Điền hồ sơ dùng bút bi đen' còn dùng cả dạng 「の＋こと」 nữa ạ!",
+      "at": 134
+     },
+     {
+      "who": "ふみ",
+      "text": "「持参{じさん}の[[こと]]」「必着{ひっちゃく}の[[こと]]」みたいに短{みじか}くまとめる定番{ていばん}だよ。",
+      "vi": "Kiểu 「持参のこと」「必着のこと」 là cách gom danh từ rất gọn đấy.",
+      "at": 135
+     },
+     {
+      "who": "はな",
+      "text": "消{き}えるペンは使{つか}わない[[こと]]、と赤字{あかじ}で書{か}いてあります！",
+      "vi": "Có chữ đỏ ghi 'Không dùng bút tẩy được' nữa! Suýt viết nhầm!",
+      "at": 136
+     },
+     {
+      "who": "ふみ",
+      "text": "細{こま}かい注意{ちゅうい}書{が}きまで読{よ}めてえらいね！書類{しょるい}は完璧{かんぺき}だよ。",
+      "vi": "Đọc kỹ tới tận lưu ý nhỏ thế là giỏi lắm! Hồ sơ chuẩn rồi đấy.",
+      "at": 137
+     }
+    ],
+    "reveal": true
+   }
+  },
+  {
+   "id": 66,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 6
+    },
+    135
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 67,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    134,
+    137
+   ],
+   "kwargs": {
+    "bg": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "sprite": "explaining.png",
+    "board": {
+     "$ref": 65
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       135,
+       {
+        "$tuple": [
+         "必着{ひっちゃく}",
+         "Bắt buộc tới trước hạn"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "badge_aha",
+    "accent_at": {
+     "$ref": 66
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 134,
+    "until_cue": 137,
+    "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "先輩{せんぱい}、「履歴書{りれきしょ}の記入{きにゅう}は黒{くろ}のボールペンを使用{しよう}のこと」って、「の＋こと」も使{つか}うんですね！",
+      "vi": "Anh ơi, 'Điền sơ yếu lý lịch phải dùng bút bi đen' còn dùng cả dạng 「の＋こと」 nữa ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "そうそう。「持参{じさん}のこと」「必着{ひっちゃく}のこと」みたいに、名詞{めいし}を短{みじか}くまとめる定番{ていばん}だよ。",
+      "vi": "Đúng rồi. Kiểu 「持参のこと」 hay 「必着のこと」 là cách gom danh từ cực gọn trên giấy tờ đấy.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png",
+      "danmaku": [
+       {
+        "word": "必着{ひっちゃく}",
+        "meaning": "Bắt buộc tới trước hạn",
+        "lane": 0
+       }
+      ]
+     },
+     {
+      "who": "はな",
+      "text": "あ、消{き}えるペンは使{つか}わないこと、と赤字{あかじ}で書{か}いてあります。危{あぶ}なく間違{まちが}えるところでした！",
+      "vi": "Á, có chữ đỏ ghi 'Không dùng bút tẩy được' nữa. Suýt chút nữa thì em viết nhầm rồi!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "細{こま}かい注意{ちゅうい}書{が}きまで読{よ}めてえらいね！これで書類{しょるい}は完璧{かんぺき}だよ。",
+      "vi": "Đọc kỹ tới tận lưu ý nhỏ thế là giỏi lắm! Vậy là hồ sơ chuẩn không cần chỉnh rồi.",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_explaining.png",
+    "board": {
+     "title": "Mẫu 8 — Tình huống 2: Hồ sơ & Nの＋こと",
+     "kaiwa": [
+      {
+       "who": "はな",
+       "text": "「黒{くろ}のボールペンを使用{しよう}の[[こと]]」って、「の＋こと」も使{つか}うんですね！",
+       "vi": "'Điền hồ sơ dùng bút bi đen' còn dùng cả dạng 「の＋こと」 nữa ạ!",
+       "atLine": 0
+      },
+      {
+       "who": "ふみ",
+       "text": "「持参{じさん}の[[こと]]」「必着{ひっちゃく}の[[こと]]」みたいに短{みじか}くまとめる定番{ていばん}だよ。",
+       "vi": "Kiểu 「持参のこと」「必着のこと」 là cách gom danh từ rất gọn đấy.",
+       "atLine": 1
+      },
+      {
+       "who": "はな",
+       "text": "消{き}えるペンは使{つか}わない[[こと]]、と赤字{あかじ}で書{か}いてあります！",
+       "vi": "Có chữ đỏ ghi 'Không dùng bút tẩy được' nữa! Suýt viết nhầm!",
+       "atLine": 2
+      },
+      {
+       "who": "ふみ",
+       "text": "細{こま}かい注意{ちゅうい}書{が}きまで読{よ}めてえらいね！書類{しょるい}は完璧{かんぺき}だよ。",
+       "vi": "Đọc kỹ tới tận lưu ý nhỏ thế là giỏi lắm! Hồ sơ chuẩn rồi đấy.",
+       "atLine": 3
+      }
+     ],
+     "reveal": true
+    },
+    "accent": "badge_aha",
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 8.916,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 68,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalkboard",
+   "args": [
+    "Lưu ý giao tiếp: Tránh nói 「～こと」 với sếp",
+    "❌ 部長{ぶちょう}、明日{あした}までに資料{しりょう}を確認{かくにん}する[[こと]]"
+   ],
+   "kwargs": {
+    "meaning": "Thất lễ! Hãy nói 「ご確認いただけますか」 ⭕",
+    "note": "「V-る / V-ない / Nの + こと」 là chỉ thị từ trên xuống: chỉ dùng trong văn bản."
+   },
+   "result": {
+    "style": "chalkboard",
+    "title": "Lưu ý giao tiếp: Tránh nói 「～こと」 với sếp",
+    "formula": "❌ 部長{ぶちょう}、明日{あした}までに資料{しりょう}を確認{かくにん}する[[こと]]",
+    "meaning": "Thất lễ! Hãy nói 「ご確認いただけますか」 ⭕",
+    "note": "「V-る / V-ない / Nの + こと」 là chỉ thị từ trên xuống: chỉ dùng trong văn bản."
+   }
+  },
+  {
+   "id": 69,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 6
+    },
+    139
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 70,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    138,
+    141
+   ],
+   "kwargs": {
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 68
+    },
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent": "stamp_ng",
+    "accent_at": {
+     "$ref": 69
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "template": "vn",
+    "cue": 138,
+    "until_cue": 141,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ただし口頭{こうとう}マナーに要注意{ようちゅうい}！上司{じょうし}に「部長{ぶちょう}、明日{あした}までに資料{しりょう}を確認{かくにん}すること」と言{い}ったら大変{たいへん}失礼{しつれい}です！",
+      "vi": "Nhưng cực kỳ lưu ý khi nói chuyện nhé: nói thẳng với sếp 「部長、明日までに資料を確認すること」 là vô cùng thất lễ!",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "上{うえ}から下{した}への指示{しじ}の形{かたち}なので、基本{きほん}は文書{ぶんしょ}や掲示物{けいじぶつ}だけで使{つか}いましょう。",
+      "vi": "Vì đây là dạng chỉ thị từ trên xuống nên về cơ bản chỉ dùng trên văn bản và bảng thông báo thôi nhé.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "さあ最後の練習{れんしゅう}です！会議室{かいぎしつ}に「ゴミは持{も}ち帰{かえ}る・部屋{へや}で食{た}べない」と注意{ちゅうい}書{が}きを貼{は}るなら、どう書{か}きますか？",
+      "vi": "Giờ tới lượt bạn thử nhé! Nếu dán bảng lưu ý trong phòng họp 'phải mang rác về, không ăn trong phòng', bạn sẽ viết sao nào?",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "ゴミは持{も}ち帰{かえ}ること。部屋{へや}で食{た}べないこと！これで社内{しゃない}ルールもバッチリ書{か}けます！",
+      "vi": "「ゴミは持ち帰ること。部屋で食べないこと」! Vậy là viết nội quy công ty chuẩn chỉnh luôn ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "style": "chalkboard",
+     "title": "Lưu ý giao tiếp: Tránh nói 「～こと」 với sếp",
+     "formula": "❌ 部長{ぶちょう}、明日{あした}までに資料{しりょう}を確認{かくにん}する[[こと]]",
+     "meaning": "Thất lễ! Hãy nói 「ご確認いただけますか」 ⭕",
+     "note": "「V-る / V-ない / Nの + こと」 là chỉ thị từ trên xuống: chỉ dùng trong văn bản."
+    },
+    "accent": "stamp_ng",
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ],
+    "accent_at": 9.548,
+    "accent_duration": 2.4
+   }
+  },
+  {
+   "id": 71,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    142,
+    142
+   ],
+   "kwargs": {
+    "bg": "scenes/background/cozy_japanese_cafe_interior_illu__66a2b50f.webp",
+    "sprite": "happy.png",
+    "bubbles": {
+     "$dict": [
+      [
+       142,
+       {
+        "$tuple": [
+         "総{そう}まとめ会話{かいわ}",
+         "Hội thoại tổng hợp: Chuẩn bị ứng tuyển"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ]
+   },
+   "result": {
+    "template": "vn",
+    "cue": 142,
+    "until_cue": 142,
+    "background": "scenes/background/cozy_japanese_cafe_interior_illu__66a2b50f.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "では、今{いま}学{まな}んだ8つの表現{ひょうげん}が全部{ぜんぶ}入{はい}った、応募{おうぼ}準備{じゅんび}の会話{かいわ}を聞{き}いてみましょう！",
+      "vi": "Nào, hãy cùng nghe đoạn hội thoại chuẩn bị ứng tuyển lồng trọn vẹn cả 8 mẫu vừa học nhé!",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+      "bubble": {
+       "word": "総{そう}まとめ会話{かいわ}",
+       "meaning": "Hội thoại tổng hợp: Chuẩn bị ứng tuyển"
+      }
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ]
+   }
+  },
+  {
+   "id": 72,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s36_dialogue_summary",
+    "component": "DialogueSpotlight",
+    "span": {
+     "$tuple": [
+      143,
+      152
+     ]
+    },
+    "props": {
+     "title": "Hội thoại tổng hợp: Chuẩn bị ứng tuyển",
+     "subtitle": "10 lượt Fumi – Hana lồng trọn vẹn 8 mẫu ngữ pháp Bài 1 (1〜8)",
+     "lines": [
+      {
+       "speaker": "はな",
+       "role": "hana",
+       "jp": "先輩{せんぱい}！新店舗{しんてんぽ}オープンにつき、カフェのスタッフ募集{ぼしゅう}が出{で}ていました！",
+       "vi": "Anh ơi! Do khai trương chi nhánh mới nên quán cà phê đang đăng tuyển nhân viên ạ!",
+       "grammarTag": "1. ～につき"
+      },
+      {
+       "speaker": "ふみ",
+       "role": "fumi",
+       "jp": "おお、いいね！条件{じょうけん}はどんな感{かん}じ？経験{けいけん}がないと応募{おうぼ}できない？",
+       "vi": "Ồ, hay đấy! Điều kiện thế nào? Không có kinh nghiệm thì có nộp được không?"
+      },
+      {
+       "speaker": "はな",
+       "role": "hana",
+       "jp": "大丈夫{だいじょうぶ}です！年齢{ねんれい}や国籍{こくせき}を問{と}わず、やる気{き}のある方{かた}を歓迎{かんげい}って書{か}いてありました。",
+       "vi": "Ổn ạ! Họ ghi chào đón người nhiệt huyết bất kể tuổi tác hay quốc tịch luôn.",
+       "grammarTag": "2. ～を問わず"
+      },
+      {
+       "speaker": "ふみ",
+       "role": "fumi",
+       "jp": "それは心強{こころづよ}いね。語学{ごがく}の条件{じょうけん}とか、何{なに}か制限{せいげん}はあるの？",
+       "vi": "Nghe yên tâm quá ha. Có yêu cầu ngoại ngữ hay giới hạn gì không em?"
+      },
+      {
+       "speaker": "はな",
+       "role": "hana",
+       "jp": "はい、外国人{がいこくじん}はN2レベル以上{いじょう}の方{かた}に限{かぎ}り応募{おうぼ}可能{かのう}だそうです。私{わたし}、クリアしてます！",
+       "vi": "Vâng, người nước ngoài chỉ riêng trình độ N2 trở lên mới nộp được. Em đạt chuẩn rồi ạ!",
+       "grammarTag": "3. ～に限り"
+      },
+      {
+       "speaker": "ふみ",
+       "role": "fumi",
+       "jp": "すごいじゃないか！お給料{きゅうりょう}やシフトはどうなってる？",
+       "vi": "Giỏi quá còn gì! Thế lương lậu với ca làm thì sao?"
+      },
+      {
+       "speaker": "はな",
+       "role": "hana",
+       "jp": "時給{じきゅう}は経験{けいけん}年数{ねんすう}に応{おう}じて決{き}まるそうです。採用{さいよう}結果{けっか}も採否{さいひ}にかかわらず通知{つうち}が来{く}るって！",
+       "vi": "Lương giờ quyết định tùy theo số năm kinh nghiệm. Kết quả cũng báo bất kể đậu hay trượt!",
+       "grammarTag": "4 & 5. ～に応じて / ～にかかわらず"
+      },
+      {
+       "speaker": "ふみ",
+       "role": "fumi",
+       "jp": "しっかりしたお店{みせ}だね。面接{めんせつ}はどこで行{おこな}われるの？",
+       "vi": "Quán làm việc bài bản thật đấy. Phỏng vấn sẽ tổ chức ở đâu thế?"
+      },
+      {
+       "speaker": "はな",
+       "role": "hana",
+       "jp": "来週{らいしゅう}、駅前{えきまえ}の本店{ほんてん}において行{おこな}われます。面接{めんせつ}の際{さい}には履歴書{りれきしょ}持参{じさん}のこと、でした！",
+       "vi": "Tuần sau diễn ra tại cửa hàng chính trước ga. Khi phỏng vấn phải mang sơ yếu lý lịch ạ!",
+       "grammarTag": "6, 7 & 8. ～において / ～際に / ～こと"
+      },
+      {
+       "speaker": "ふみ",
+       "role": "fumi",
+       "jp": "よし、今日{きょう}これから一緒{いっしょ}に面接{めんせつ}の練習{れんしゅう}をして、絶対{ぜったい}合格{ごうかく}を掴{つか}もう！",
+       "vi": "Được, lát nữa anh em mình cùng tập phỏng vấn để chắc chắn trúng tuyển nhé!"
+      }
+     ]
+    },
+    "caption_safe": true,
+    "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    }
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s36_dialogue_summary",
+    "lesson_id": "try-n2-1-8",
+    "cue": 143,
+    "until_cue": 152,
+    "custom_component": "DialogueSpotlight",
+    "custom_props": {
+     "title": "Hội thoại tổng hợp: Chuẩn bị ứng tuyển",
+     "subtitle": "10 lượt Fumi – Hana lồng trọn vẹn 8 mẫu ngữ pháp Bài 1 (1〜8)",
+     "lines": [
+      {
+       "speaker": "はな",
+       "role": "hana",
+       "jp": "先輩{せんぱい}！新店舗{しんてんぽ}オープンにつき、カフェのスタッフ募集{ぼしゅう}が出{で}ていました！",
+       "vi": "Anh ơi! Do khai trương chi nhánh mới nên quán cà phê đang đăng tuyển nhân viên ạ!",
+       "grammarTag": "1. ～につき"
+      },
+      {
+       "speaker": "ふみ",
+       "role": "fumi",
+       "jp": "おお、いいね！条件{じょうけん}はどんな感{かん}じ？経験{けいけん}がないと応募{おうぼ}できない？",
+       "vi": "Ồ, hay đấy! Điều kiện thế nào? Không có kinh nghiệm thì có nộp được không?"
+      },
+      {
+       "speaker": "はな",
+       "role": "hana",
+       "jp": "大丈夫{だいじょうぶ}です！年齢{ねんれい}や国籍{こくせき}を問{と}わず、やる気{き}のある方{かた}を歓迎{かんげい}って書{か}いてありました。",
+       "vi": "Ổn ạ! Họ ghi chào đón người nhiệt huyết bất kể tuổi tác hay quốc tịch luôn.",
+       "grammarTag": "2. ～を問わず"
+      },
+      {
+       "speaker": "ふみ",
+       "role": "fumi",
+       "jp": "それは心強{こころづよ}いね。語学{ごがく}の条件{じょうけん}とか、何{なに}か制限{せいげん}はあるの？",
+       "vi": "Nghe yên tâm quá ha. Có yêu cầu ngoại ngữ hay giới hạn gì không em?"
+      },
+      {
+       "speaker": "はな",
+       "role": "hana",
+       "jp": "はい、外国人{がいこくじん}はN2レベル以上{いじょう}の方{かた}に限{かぎ}り応募{おうぼ}可能{かのう}だそうです。私{わたし}、クリアしてます！",
+       "vi": "Vâng, người nước ngoài chỉ riêng trình độ N2 trở lên mới nộp được. Em đạt chuẩn rồi ạ!",
+       "grammarTag": "3. ～に限り"
+      },
+      {
+       "speaker": "ふみ",
+       "role": "fumi",
+       "jp": "すごいじゃないか！お給料{きゅうりょう}やシフトはどうなってる？",
+       "vi": "Giỏi quá còn gì! Thế lương lậu với ca làm thì sao?"
+      },
+      {
+       "speaker": "はな",
+       "role": "hana",
+       "jp": "時給{じきゅう}は経験{けいけん}年数{ねんすう}に応{おう}じて決{き}まるそうです。採用{さいよう}結果{けっか}も採否{さいひ}にかかわらず通知{つうち}が来{く}るって！",
+       "vi": "Lương giờ quyết định tùy theo số năm kinh nghiệm. Kết quả cũng báo bất kể đậu hay trượt!",
+       "grammarTag": "4 & 5. ～に応じて / ～にかかわらず"
+      },
+      {
+       "speaker": "ふみ",
+       "role": "fumi",
+       "jp": "しっかりしたお店{みせ}だね。面接{めんせつ}はどこで行{おこな}われるの？",
+       "vi": "Quán làm việc bài bản thật đấy. Phỏng vấn sẽ tổ chức ở đâu thế?"
+      },
+      {
+       "speaker": "はな",
+       "role": "hana",
+       "jp": "来週{らいしゅう}、駅前{えきまえ}の本店{ほんてん}において行{おこな}われます。面接{めんせつ}の際{さい}には履歴書{りれきしょ}持参{じさん}のこと、でした！",
+       "vi": "Tuần sau diễn ra tại cửa hàng chính trước ga. Khi phỏng vấn phải mang sơ yếu lý lịch ạ!",
+       "grammarTag": "6, 7 & 8. ～において / ～際に / ～こと"
+      },
+      {
+       "speaker": "ふみ",
+       "role": "fumi",
+       "jp": "よし、今日{きょう}これから一緒{いっしょ}に面接{めんせつ}の練習{れんしゅう}をして、絶対{ぜったい}合格{ごうかく}を掴{つか}もう！",
+       "vi": "Được, lát nữa anh em mình cùng tập phỏng vấn để chắc chắn trúng tuyển nhé!"
+      }
+     ]
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+    "anchor": {
+     "start_utterance": "u144",
+     "end_utterance": "u153",
+     "cue": 143,
+     "until_cue": 152,
+     "start_s": 1187.76,
+     "end_s": 1260.567,
+     "duration_s": 72.807,
+     "beats": [
+      0.0,
+      6.912,
+      14.16,
+      22.713,
+      29.612,
+      38.721,
+      44.03,
+      52.891,
+      58.897,
+      67.954
+     ]
+    },
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    }
+   }
+  },
+  {
+   "id": 73,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    153,
+    153
+   ],
+   "kwargs": {
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "proud.png",
+    "bubbles": {
+     "$dict": [
+      [
+       153,
+       {
+        "$tuple": [
+         "実力{じつりょく}チェック！",
+         "Kiểm tra nhanh 4 câu chuẩn JLPT N2"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "next_stop_hud",
+     "label": "Next lesson",
+     "opacity": 0.96
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ]
+   },
+   "result": {
+    "template": "vn",
+    "cue": 153,
+    "until_cue": 153,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ここからはJLPT N2形式{けいしき}の4問{よんもん}に挑戦{ちょうせん}！5秒{びょう}以内{いない}に答{こた}えを選{えら}んでみてくださいね。",
+      "vi": "Từ đây hãy thử sức với 4 câu chuẩn đề JLPT N2 nhé! Thử chọn đáp án trong 5 giây nào.",
+      "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+      "bubble": {
+       "word": "実力{じつりょく}チェック！",
+       "meaning": "Kiểm tra nhanh 4 câu chuẩn JLPT N2"
+      }
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_proud.png",
+    "overlay": {
+     "kind": "next_stop_hud",
+     "label": "Next lesson",
+     "opacity": 0.96
+    },
+    "sfx": [
+     {
+      "kind": "whoosh"
+     }
+    ]
+   }
+  },
+  {
+   "id": 74,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s38_quiz_1",
+    "component": "QuizChallengeCard",
+    "span": {
+     "$tuple": [
+      154,
+      155
+     ]
+    },
+    "props": {
+     "questionIndex": 1,
+     "questionTotal": 4,
+     "title": "Trắc nghiệm JLPT N2",
+     "question": "ただいま清掃中{せいそうちゅう}（　）、足元{あしもと}にご注意{ちゅうい}ください。",
+     "options": [
+      "に限{かぎ}り",
+      "につき",
+      "において",
+      "に応{おう}じて"
+     ],
+     "answer": 1,
+     "explain": "Nêu lý do ngắn gọn trên bảng thông báo công cộng: dùng 「N＋につき」."
+    },
+    "caption_safe": true,
+    "background": "scenes/background/school_library_background_illust__32b81220.webp",
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    }
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s38_quiz_1",
+    "lesson_id": "try-n2-1-8",
+    "cue": 154,
+    "until_cue": 155,
+    "custom_component": "QuizChallengeCard",
+    "custom_props": {
+     "questionIndex": 1,
+     "questionTotal": 4,
+     "title": "Trắc nghiệm JLPT N2",
+     "question": "ただいま清掃中{せいそうちゅう}（　）、足元{あしもと}にご注意{ちゅうい}ください。",
+     "options": [
+      "に限{かぎ}り",
+      "につき",
+      "において",
+      "に応{おう}じて"
+     ],
+     "answer": 1,
+     "explain": "Nêu lý do ngắn gọn trên bảng thông báo công cộng: dùng 「N＋につき」."
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/school_library_background_illust__32b81220.webp",
+    "anchor": {
+     "start_utterance": "u155",
+     "end_utterance": "u156",
+     "cue": 154,
+     "until_cue": 155,
+     "start_s": 1271.761,
+     "end_s": 1289.11,
+     "duration_s": 17.349,
+     "beats": [
+      0.0,
+      12.028
+     ]
+    },
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    }
+   }
+  },
+  {
+   "id": 75,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s38_quiz_2",
+    "component": "QuizChallengeCard",
+    "span": {
+     "$tuple": [
+      156,
+      157
+     ]
+    },
+    "props": {
+     "questionIndex": 2,
+     "questionTotal": 4,
+     "title": "Trắc nghiệm JLPT N2",
+     "question": "このスポーツは、世代{せだい}や性別{せいべつ}を（　）誰{だれ}でも楽{たの}しめる。",
+     "options": [
+      "限{かぎ}らず",
+      "応{おう}じず",
+      "問{と}わず",
+      "際{さい}して"
+     ],
+     "answer": 2,
+     "explain": "Đi sau trợ từ 「を」 với nghĩa không phân biệt, bất kể: dùng 「を問わず」."
+    },
+    "caption_safe": true,
+    "background": "scenes/background/school_library_background_illust__32b81220.webp",
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    }
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s38_quiz_2",
+    "lesson_id": "try-n2-1-8",
+    "cue": 156,
+    "until_cue": 157,
+    "custom_component": "QuizChallengeCard",
+    "custom_props": {
+     "questionIndex": 2,
+     "questionTotal": 4,
+     "title": "Trắc nghiệm JLPT N2",
+     "question": "このスポーツは、世代{せだい}や性別{せいべつ}を（　）誰{だれ}でも楽{たの}しめる。",
+     "options": [
+      "限{かぎ}らず",
+      "応{おう}じず",
+      "問{と}わず",
+      "際{さい}して"
+     ],
+     "answer": 2,
+     "explain": "Đi sau trợ từ 「を」 với nghĩa không phân biệt, bất kể: dùng 「を問わず」."
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/school_library_background_illust__32b81220.webp",
+    "anchor": {
+     "start_utterance": "u157",
+     "end_utterance": "u158",
+     "cue": 156,
+     "until_cue": 157,
+     "start_s": 1290.41,
+     "end_s": 1307.824,
+     "duration_s": 17.414,
+     "beats": [
+      0.0,
+      12.182
+     ]
+    },
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    }
+   }
+  },
+  {
+   "id": 76,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s38_quiz_3",
+    "component": "QuizChallengeCard",
+    "span": {
+     "$tuple": [
+      158,
+      159
+     ]
+    },
+    "props": {
+     "questionIndex": 3,
+     "questionTotal": 4,
+     "title": "Trắc nghiệm JLPT N2",
+     "question": "体力{たいりょく}（　）、無理{むり}のないペースで歩{ある}いてください。",
+     "options": [
+      "に限{かぎ}り",
+      "において",
+      "にかかわらず",
+      "に応{おう}じて"
+     ],
+     "answer": 3,
+     "explain": "Điều chỉnh tốc độ đi bộ cho phù hợp với thể lực: dùng 「N＋に応じて」."
+    },
+    "caption_safe": true,
+    "background": "scenes/background/school_library_background_illust__32b81220.webp",
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    }
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s38_quiz_3",
+    "lesson_id": "try-n2-1-8",
+    "cue": 158,
+    "until_cue": 159,
+    "custom_component": "QuizChallengeCard",
+    "custom_props": {
+     "questionIndex": 3,
+     "questionTotal": 4,
+     "title": "Trắc nghiệm JLPT N2",
+     "question": "体力{たいりょく}（　）、無理{むり}のないペースで歩{ある}いてください。",
+     "options": [
+      "に限{かぎ}り",
+      "において",
+      "にかかわらず",
+      "に応{おう}じて"
+     ],
+     "answer": 3,
+     "explain": "Điều chỉnh tốc độ đi bộ cho phù hợp với thể lực: dùng 「N＋に応じて」."
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/school_library_background_illust__32b81220.webp",
+    "anchor": {
+     "start_utterance": "u159",
+     "end_utterance": "u160",
+     "cue": 158,
+     "until_cue": 159,
+     "start_s": 1309.124,
+     "end_s": 1325.607,
+     "duration_s": 16.483,
+     "beats": [
+      0.0,
+      10.9
+     ]
+    },
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    }
+   }
+  },
+  {
+   "id": 77,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.custom_scene",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "id": "s38_quiz_4",
+    "component": "QuizChallengeCard",
+    "span": {
+     "$tuple": [
+      160,
+      161
+     ]
+    },
+    "props": {
+     "questionIndex": 4,
+     "questionTotal": 4,
+     "title": "Trắc nghiệm JLPT N2",
+     "question": "試験中{しけんちゅう}はスマートフォンの電源{でんげん}を切{き}る（　）。",
+     "options": [
+      "こと",
+      "際{さい}",
+      "につき",
+      "限{かぎ}り"
+     ],
+     "answer": 0,
+     "explain": "Nêu quy tắc, nội quy phòng thi ngắn gọn ở cuối câu: dùng 「V-る＋こと」."
+    },
+    "caption_safe": true,
+    "background": "scenes/background/school_library_background_illust__32b81220.webp",
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    }
+   },
+   "result": {
+    "template": "custom_scene",
+    "kind": "custom_scene",
+    "id": "s38_quiz_4",
+    "lesson_id": "try-n2-1-8",
+    "cue": 160,
+    "until_cue": 161,
+    "custom_component": "QuizChallengeCard",
+    "custom_props": {
+     "questionIndex": 4,
+     "questionTotal": 4,
+     "title": "Trắc nghiệm JLPT N2",
+     "question": "試験中{しけんちゅう}はスマートフォンの電源{でんげん}を切{き}る（　）。",
+     "options": [
+      "こと",
+      "際{さい}",
+      "につき",
+      "限{かぎ}り"
+     ],
+     "answer": 0,
+     "explain": "Nêu quy tắc, nội quy phòng thi ngắn gọn ở cuối câu: dùng 「V-る＋こと」."
+    },
+    "caption_safe": true,
+    "allow_static": false,
+    "background": "scenes/background/school_library_background_illust__32b81220.webp",
+    "anchor": {
+     "start_utterance": "u161",
+     "end_utterance": "u162",
+     "cue": 160,
+     "until_cue": 161,
+     "start_s": 1326.907,
+     "end_s": 1344.345,
+     "duration_s": 17.438,
+     "beats": [
+      0.0,
+      11.372
+     ]
+    },
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    }
+   }
+  },
+  {
+   "id": 78,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "3 bẫy dễ mất điểm ở Bài 1 (1〜8)",
+    [
+     {
+      "$tuple": [
+       "「～につき」",
+       "Chỉ thông báo, không nói bạn",
+       "📌",
+       163
+      ]
+     },
+     {
+      "$tuple": [
+       "「～において」",
+       "Không dùng cho sinh hoạt vặt",
+       "🚫",
+       164
+      ]
+     },
+     {
+      "$tuple": [
+       "「～こと」",
+       "Nội quy viết, cấm nói sếp",
+       "⚠️",
+       165
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "3 bẫy dễ mất điểm ở Bài 1 (1〜8)",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "「～につき」",
+      "vi": "Chỉ thông báo, không nói bạn",
+      "at": 163,
+      "icon": "📌"
+     },
+     {
+      "jp": "「～において」",
+      "vi": "Không dùng cho sinh hoạt vặt",
+      "at": 164,
+      "icon": "🚫"
+     },
+     {
+      "jp": "「～こと」",
+      "vi": "Nội quy viết, cấm nói sếp",
+      "at": 165,
+      "icon": "⚠️"
+     }
+    ]
+   }
+  },
+  {
+   "id": 79,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 6
+    },
+    163
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 80,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    162,
+    165
+   ],
+   "kwargs": {
+    "bg": "scenes/background/modern_japanese_office_interior___072c8801.webp",
+    "sprite": "pointing.png",
+    "board": {
+     "$ref": 78
+    },
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent": "stamp_ng",
+    "accent_at": {
+     "$ref": 79
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "template": "vn",
+    "cue": 162,
+    "until_cue": 165,
+    "background": "scenes/background/modern_japanese_office_interior___072c8801.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "最後{さいご}に、第{だい}1課{か}で特{とく}に間違{まちが}えやすい3つのポイントを確認{かくにん}しましょう。",
+      "vi": "Cuối cùng, hãy điểm lại 3 cái bẫy cực dễ mất điểm ở Bài 1 nhé.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "1つ目{め}、「～につき」は貼{は}り紙{がみ}専用{せんよう}！日常{にちじょう}会話{かいわ}の個人的{こじんてき}な理由{りゆう}には使{つか}いません。",
+      "vi": "Thứ nhất, 「～につき」 chuyên dùng cho thông báo! Không dùng cho lý do cá nhân khi nói chuyện.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "2つ目{め}、「～において」は公式{こうしき}の場{ば}や社会{しゃかい}テーマ用{よう}。友達{ともだち}との食事{しょくじ}には「で」を使{つか}います。",
+      "vi": "Thứ hai, 「～において」 dùng cho sự kiện trang trọng hay chủ đề xã hội; đi ăn với bạn thì dùng 「で」.",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "3つ目{め}、「～こと」は規則{きそく}の文末{ぶんまつ}。上司{じょうし}やお客様{きゃくさま}に直接{ちょくせつ}言{い}わないよう注意{ちゅうい}しましょう！",
+      "vi": "Thứ ba, 「～こと」 là văn bản nội quy. Cẩn thận đừng bao giờ nói thẳng với sếp hay khách hàng nhé!",
+      "sprite": "izumi-vn/izumi_teacher/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_pointing.png",
+    "board": {
+     "title": "3 bẫy dễ mất điểm ở Bài 1 (1〜8)",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "「～につき」",
+       "vi": "Chỉ thông báo, không nói bạn",
+       "icon": "📌",
+       "atLine": 1
+      },
+      {
+       "jp": "「～において」",
+       "vi": "Không dùng cho sinh hoạt vặt",
+       "icon": "🚫",
+       "atLine": 2
+      },
+      {
+       "jp": "「～こと」",
+       "vi": "Nội quy viết, cấm nói sếp",
+       "icon": "⚠️",
+       "atLine": 3
+      }
+     ]
+    },
+    "accent": "stamp_ng",
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "sfx": [
+     {
+      "kind": "pop"
+     }
+    ],
+    "accent_at": 6.615,
+    "accent_duration": 2.4
+   }
+  },
+  {
+   "id": 81,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 6
+    },
+    175
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 82,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    166,
+    176
+   ],
+   "kwargs": {
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "clap.png",
+    "bubbles": {
+     "$dict": [
+      [
+       166,
+       {
+        "$tuple": [
+         "会話{かいわ}チャレンジ！",
+         "4 câu đặt câu nhanh chốt Bài 1!"
+        ]
+       }
+      ],
+      [
+       167,
+       {
+        "$tuple": [
+         "問{とい}1：工事中{こうじちゅう}・につき",
+         "Ghép câu thông báo trong 5 giây!"
+        ]
+       }
+      ],
+      [
+       169,
+       {
+        "$tuple": [
+         "問{とい}2：年齢{ねんれい}・を問{と}わず",
+         "Đặt câu với 「参加できる」!"
+        ]
+       }
+      ],
+      [
+       171,
+       {
+        "$tuple": [
+         "問{とい}3：予算{よさん}・に応{おう}じて",
+         "Đặt câu với 「選ぶ」!"
+        ]
+       }
+      ],
+      [
+       173,
+       {
+        "$tuple": [
+         "問{とい}4：お降{お}りの・際{さい}は",
+         "Nối thành câu nhắc nhở hoàn chỉnh!"
+        ]
+       }
+      ],
+      [
+       175,
+       {
+        "$tuple": [
+         "第{だい}1課{か}（1〜8）クリア！",
+         "Hẹn gặp lại ở Bài 2 (9〜15) nhé!"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "luminous_ribbon"
+    },
+    "sfx": [
+     {
+      "kind": "ting"
+     }
+    ],
+    "accent": "confetti_burst",
+    "accent_at": {
+     "$ref": 81
+    },
+    "accent_duration": 2.6
+   },
+   "result": {
+    "template": "vn",
+    "cue": 166,
+    "until_cue": 176,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "それでは仕上{しあ}げの4問{よんもん}、声{こえ}に出{だ}して日本語{にほんご}を作{つく}ってみましょう！",
+      "vi": "Nào, giờ là 4 câu thử thách chốt bài, các bạn hãy đọc to câu tiếng Nhật nhé!",
+      "sprite": "izumi-vn/izumi_teacher/O01_clap.png",
+      "bubble": {
+       "word": "会話{かいわ}チャレンジ！",
+       "meaning": "4 câu đặt câu nhanh chốt Bài 1!"
+      }
+     },
+     {
+      "who": "いずみ先生",
+      "text": "1問{もん}目{め}。「工事中{こうじちゅう}・につき・通行止{つうこうど}め」で案内文{あんないぶん}を作{つく}ってみてください。",
+      "vi": "Câu 1: Hãy ghép câu thông báo với 「工事中・につき・通行止め」 (đang thi công / cấm qua lại).",
+      "sprite": "izumi-vn/izumi_teacher/O01_clap.png",
+      "bubble": {
+       "word": "問{とい}1：工事中{こうじちゅう}・につき",
+       "meaning": "Ghép câu thông báo trong 5 giây!"
+      }
+     },
+     {
+      "who": "はな",
+      "text": "工事中{こうじちゅう}につき、通行止{つうこうど}めです！",
+      "vi": "Vì đang thi công nên cấm qua lại ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "2問{もん}目{め}。「年齢{ねんれい}・を問{と}わず・参加{さんか}できる」で1文{いちぶん}どうぞ！",
+      "vi": "Câu 2: Đặt 1 câu với 「年齢・を問わず・参加できる」 (bất kể tuổi tác đều tham gia được)!",
+      "sprite": "izumi-vn/izumi_teacher/O01_clap.png",
+      "bubble": {
+       "word": "問{とい}2：年齢{ねんれい}・を問{と}わず",
+       "meaning": "Đặt câu với 「参加できる」!"
+      }
+     },
+     {
+      "who": "ふみ",
+      "text": "この大会{たいかい}は、年齢{ねんれい}を問{と}わず参加{さんか}できます！",
+      "vi": "Giải đấu này bất kể tuổi tác đều có thể tham gia!",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "3問{もん}目{め}。「予算{よさん}・に応{おう}じて・選{えら}ぶ」で作{つく}ってみましょう。",
+      "vi": "Câu 3: Thử đặt câu với 「予算・に応じて・選ぶ」 (chọn tùy theo ngân sách) nhé.",
+      "sprite": "izumi-vn/izumi_teacher/O01_clap.png",
+      "bubble": {
+       "word": "問{とい}3：予算{よさん}・に応{おう}じて",
+       "meaning": "Đặt câu với 「選ぶ」!"
+      }
+     },
+     {
+      "who": "はな",
+      "text": "予算{よさん}に応{おう}じて、好{す}きなプランを選{えら}べます！",
+      "vi": "Có thể chọn gói yêu thích tùy theo ngân sách ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "最後{さいご}の4問{もん}目{め}。「お降{お}りの・際{さい}は・ご注意{ちゅうい}ください」をつなげてどうぞ！",
+      "vi": "Câu 4 cuối cùng: Hãy nối thành câu hoàn chỉnh với 「お降りの・際は・ご注意ください」!",
+      "sprite": "izumi-vn/izumi_teacher/O01_clap.png",
+      "bubble": {
+       "word": "問{とい}4：お降{お}りの・際{さい}は",
+       "meaning": "Nối thành câu nhắc nhở hoàn chỉnh!"
+      }
+     },
+     {
+      "who": "ふみ",
+      "text": "お降{お}りの際{さい}は、足元{あしもと}にご注意{ちゅうい}ください！",
+      "vi": "Khi xuống xe, xin quý khách chú ý dưới chân!",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "お見事{みごと}！これで第{だい}1課{か}の1番{ばん}から8番{ばん}、完璧{かんぺき}にマスターできましたね！",
+      "vi": "Xuất sắc! Vậy là các bạn đã nắm chắc trọn bộ mẫu 1 đến 8 của Bài 1 rồi đấy!",
+      "sprite": "izumi-vn/izumi_teacher/O01_clap.png",
+      "bubble": {
+       "word": "第{だい}1課{か}（1〜8）クリア！",
+       "meaning": "Hẹn gặp lại ở Bài 2 (9〜15) nhé!"
+      }
+     },
+     {
+      "who": "いずみ先生",
+      "text": "次{つぎ}の第{だい}2課{か}（9〜15）転任{てんにん}のあいさつも一緒{いっしょ}に頑張{がんば}りましょう。お疲{つか}れ様{さま}でした！",
+      "vi": "Hẹn gặp lại ở Bài 2 (9〜15) 'Chào hỏi khi chuyển công tác' nhé. Các bạn đã vất vả rồi!",
+      "sprite": "izumi-vn/izumi_teacher/O01_clap.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_teacher/O01_clap.png",
+    "accent": "confetti_burst",
+    "overlay": {
+     "kind": "luminous_ribbon"
+    },
+    "sfx": [
+     {
+      "kind": "ting"
+     }
+    ],
+    "accent_at": 65.774,
+    "accent_duration": 2.6
+   }
+  },
+  {
+   "id": 83,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.save",
+   "args": [
+    {
+     "$ref": 1
+    },
+    [
+     {
+      "$ref": 4
+     },
+     {
+      "$ref": 8
+     },
+     {
+      "$ref": 9
+     },
+     {
+      "$ref": 10
+     },
+     {
+      "$ref": 13
+     },
+     {
+      "$ref": 14
+     },
+     {
+      "$ref": 15
+     },
+     {
+      "$ref": 17
+     },
+     {
+      "$ref": 18
+     },
+     {
+      "$ref": 21
+     },
+     {
+      "$ref": 24
+     },
+     {
+      "$ref": 25
+     },
+     {
+      "$ref": 26
+     },
+     {
+      "$ref": 29
+     },
+     {
+      "$ref": 32
+     },
+     {
+      "$ref": 33
+     },
+     {
+      "$ref": 35
+     },
+     {
+      "$ref": 36
+     },
+     {
+      "$ref": 39
+     },
+     {
+      "$ref": 40
+     },
+     {
+      "$ref": 41
+     },
+     {
+      "$ref": 42
+     },
+     {
+      "$ref": 45
+     },
+     {
+      "$ref": 46
+     },
+     {
+      "$ref": 47
+     },
+     {
+      "$ref": 49
+     },
+     {
+      "$ref": 50
+     },
+     {
+      "$ref": 53
+     },
+     {
+      "$ref": 56
+     },
+     {
+      "$ref": 57
+     },
+     {
+      "$ref": 58
+     },
+     {
+      "$ref": 61
+     },
+     {
+      "$ref": 62
+     },
+     {
+      "$ref": 63
+     },
+     {
+      "$ref": 64
+     },
+     {
+      "$ref": 67
+     },
+     {
+      "$ref": 70
+     },
+     {
+      "$ref": 71
+     },
+     {
+      "$ref": 72
+     },
+     {
+      "$ref": 73
+     },
+     {
+      "$ref": 74
+     },
+     {
+      "$ref": 75
+     },
+     {
+      "$ref": 76
+     },
+     {
+      "$ref": 77
+     },
+     {
+      "$ref": 80
+     },
+     {
+      "$ref": 82
+     }
+    ]
+   ],
+   "kwargs": {
+    "check": true,
+    "strict": true
+   },
+   "result": {
+    "$lesson_path": "try-n2-1-8.visuals.json"
+   }
+  },
+  {
+   "id": 84,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:short",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "start": {
+     "$tuple": [
+      125,
+      126
+     ]
+    },
+    "grammar": {
+     "cue": 131,
+     "title": "Mẫu 8: 「～こと」",
+     "parts": [
+      {
+       "$tuple": [
+        "Vる/Vない/Nの",
+        "Phải làm / cấm",
+        "pink"
+       ]
+      },
+      {
+       "$tuple": [
+        "こと",
+        "Phải / cấm...",
+        "sun"
+       ]
+      }
+     ],
+     "join": "+",
+     "result": {
+      "$tuple": [
+       "規則{きそく}・注意{ちゅうい}",
+       "Nội quy, thi"
+      ]
+     },
+     "note": "Chỉ dùng trên bảng nội quy; cấm nói thẳng với cấp trên ❌"
+    },
+    "examples": [
+     {
+      "$tuple": [
+       "⭕ 履歴書{りれきしょ}の記入{きにゅう}は黒{くろ}のボールペンを使用{しよう}の[[こと]]",
+       "Quy định điền hồ sơ chuẩn",
+       134
+      ]
+     },
+     {
+      "$tuple": [
+       "⭕ 消{き}えるペンは使{つか}わない[[こと]]",
+       "Cấm dùng bút tẩy được",
+       136
+      ]
+     }
+    ],
+    "bg": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "sprite": "pointing.png",
+    "examples_title": "Nội quy công ty & hồ sơ: 「～こと」"
+   },
+   "result": 131
+  }
+ ],
+ "outputs": [],
+ "raised": null,
+ "complete": true,
+ "issues": []
+}

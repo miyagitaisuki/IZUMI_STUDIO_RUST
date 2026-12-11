@@ -1,0 +1,5298 @@
+{
+ "schema": "izumi.vislib.ops/1",
+ "recorder": {
+  "vislib_sha256": "e5d9a5086d26e620a12e0f0916f366069db783679dd017dd5ecb15d8ecedfd59",
+  "python": "3.15.2"
+ },
+ "lesson": {
+  "name": "minna-12",
+  "file": "make_visuals.py"
+ },
+ "env": {
+  "OPENCUT_SHORT": null,
+  "IMEJI_BG_DIR": null
+ },
+ "inputs": [
+  {
+   "path": "doi-chieu.md",
+   "sha256": "ed2304b24694db32796098a2df4ba617f4bc9ea187d77513551e169262e5f37b"
+  },
+  {
+   "path": "layout_report.json",
+   "sha256": "84c265541ab08f3d6095fb79b8f396f2ff82ca7db3154e113fa1f5dac176aea1"
+  },
+  {
+   "path": "make_visuals.py",
+   "sha256": "69eccad5869c865b420b51c71e372f5642efefae83d440bdbb714a09f06ece98"
+  },
+  {
+   "path": "minna-12.audio_manifest.json",
+   "sha256": "294dc6775b89076fa5f87793ce980cb28aa826d1d7b3ad65182c0700c55fe8ff"
+  },
+  {
+   "path": "minna-12.audio_queries.json",
+   "sha256": "32f5dda2b4fe53bda135ec91b2c3ab3375ce3c9bc5986606476bd381f307725a"
+  },
+  {
+   "path": "minna-12.description.txt",
+   "sha256": "5ca5a814bc2563c71bd0b0cce2712c6d9d7dafb3fccc1423193ee12745528753"
+  },
+  {
+   "path": "minna-12.import.txt",
+   "sha256": "f594cca77d31a2a790b9632f55991c561cdfe26998ae0fea6c302fd8f6e5d0df"
+  },
+  {
+   "path": "minna-12.ink-events.json",
+   "sha256": "8d66e819dba8544499f8b682c628282d6245ac9b5af786b6329e2164469f00cc"
+  },
+  {
+   "path": "minna-12.intro.json",
+   "sha256": "e6cf27a24e20c3c9d64102cf04a795567e71b83e446c50909dc78d0ab7248abf"
+  },
+  {
+   "path": "minna-12.markers.json",
+   "sha256": "f7b6abf88dfa5512c664415f37bae5026467cf2cdb63c8fba641a215462fe231"
+  },
+  {
+   "path": "minna-12.outro.json",
+   "sha256": "dc0c1636decbaa0adb26796dcb0ac2aa5c666d58c1acbf868b65cd9a15639db0"
+  },
+  {
+   "path": "minna-12.project.json",
+   "sha256": "7f284d58479afca27a2af73ee964665a787a0c527ee3885cce3616c137e46577"
+  },
+  {
+   "path": "minna-12.qc-lines.json",
+   "sha256": "0a6347ca3c5e747746fa646df0792e7d3ca563d6a8805c68a8c20bd57dc8422b"
+  },
+  {
+   "path": "minna-12.qc.json",
+   "sha256": "389d3d5bdb0b68ac70fc8036b7786fea47ea9c87df65717447174ebd07e78761"
+  },
+  {
+   "path": "minna-12.render-cache.json",
+   "sha256": "6d8c9def7f8c320fe23816f3348dd6f4cec3bea9d798b358d8cea953feaca1cc"
+  },
+  {
+   "path": "minna-12.script.txt",
+   "sha256": "360a6589aff5525418403def8d68e60d5cb818fe3a762b54bcea511a898f320d"
+  },
+  {
+   "path": "minna-12.script.vi.txt",
+   "sha256": "7efe0283dff08fb278ebcbf8cbd8c4e8f10312b57c288c233e30f4972770d24a"
+  },
+  {
+   "path": "minna-12.sfx-events.json",
+   "sha256": "08323ee249c50964aeae12429acd571ab1c0a486d22331ecb6c871b4955b3596"
+  },
+  {
+   "path": "minna-12.short.description.txt",
+   "sha256": "619f0dfc90b08bac2300714d6b54738ddd44796e734e2b242e874cf9ce1c7664"
+  },
+  {
+   "path": "minna-12.short.visuals.json",
+   "sha256": "be228062cc4facbf2f72b35a92b15deef9d4a964031980c305201a980831a014"
+  },
+  {
+   "path": "minna-12.thumb.json",
+   "sha256": "e86643a4ce6a6e275811cef02e2d8d444c99a93e3776a92180007b20e554f04f"
+  },
+  {
+   "path": "minna-12.thumb.png",
+   "sha256": "a91133adcfb963cee0edc46d895e63cfcac928793603d70a8626557060ba64fb"
+  },
+  {
+   "path": "minna-12.tts.json",
+   "sha256": "99732afc27ba5177b8354c3b810146577ae668108efa41e71c77f473fa166143"
+  },
+  {
+   "path": "minna-12.visuals.json",
+   "sha256": "0ca2b3d727a33f78646ea2d3f1bf5da43e584f1f6da0c0f9d41003d0e2314336"
+  },
+  {
+   "path": "minna-12.words.json",
+   "sha256": "4031107d7540e4d9813dbf7792c2ad824e5201970d7f8f4e44e84cb64ef70c42"
+  },
+  {
+   "path": "storyboard.json",
+   "sha256": "4d8c07aa78015810907d87e29fe1b437277de75ba660423e5589134e084279d1"
+  },
+  {
+   "path": "y-tuong.md",
+   "sha256": "4198798b24e3eefad7f4c633a01885773c97f14fe479d5c1fb470a07eae8290d"
+  }
+ ],
+ "ops": [
+  {
+   "id": 1,
+   "kind": "ctor",
+   "fn": "scripts.vislib.builder:Lesson",
+   "args": [
+    {
+     "$lesson_file": [
+      "minna-12",
+      "make_visuals.py"
+     ]
+    }
+   ],
+   "kwargs": {
+    "outfit": "izumi_travel",
+    "warn_script": true
+   },
+   "result": {
+    "$opaque": "Lesson"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.intro",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "title": "第12課 きのう寒かった！",
+    "subtitle": "N5 文法・会話",
+    "text": "「きのう寒{さむ}いでした」。これ、どこが間違{まちが}いでしょうか？",
+    "translation": "Nói 'hôm qua lạnh' là 'samui deshita', sai ở chỗ nào nhỉ?",
+    "sprite": "thinking.png",
+    "video_bg": "video/hooks/16x9/hook_tokyo_morning_commute.mp4",
+    "save": true
+   },
+   "result": {
+    "scene_type": "intro",
+    "avatar": "izumi-vn",
+    "sprite": "izumi-vn/izumi_travel/O01_thinking.png",
+    "video_bg": "video/hooks/16x9/hook_tokyo_morning_commute.mp4",
+    "subtitle": "N5 文法・会話",
+    "title": "第12課 きのう寒かった！",
+    "text": "「きのう寒{さむ}いでした」。これ、どこが間違{まちが}いでしょうか？",
+    "translation": "Nói 'hôm qua lạnh' là 'samui deshita', sai ở chỗ nào nhỉ?",
+    "speaker": 1431611904
+   }
+  },
+  {
+   "id": 3,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.outro",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {
+    "title": "また次の授業で！",
+    "subtitle": "復習しよう",
+    "text": "今日{きょう}の表現{ひょうげん}、ぜひ声{こえ}に出{だ}して使{つか}ってみてくださいね！",
+    "translation": "Hãy đọc to và dùng thử các mẫu câu hôm nay trong đời thật nhé!",
+    "sprite": "happy.png",
+    "save": true
+   },
+   "result": {
+    "scene_type": "outro",
+    "avatar": "izumi-vn",
+    "sprite": "izumi-vn/izumi_travel/O01_happy.png",
+    "video_bg": "scenes/background/bg_residential_street_sunset.webp",
+    "subtitle": "復習しよう",
+    "title": "また次の授業で！",
+    "text": "今日{きょう}の表現{ひょうげん}、ぜひ声{こえ}に出{だ}して使{つか}ってみてくださいね！",
+    "translation": "Hãy đọc to và dùng thử các mẫu câu hôm nay trong đời thật nhé!",
+    "speaker": 1431611904
+   }
+  },
+  {
+   "id": 4,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:title_card",
+   "args": [
+    "第{だい}12課{か} 寒{さむ}かった！"
+   ],
+   "kwargs": {
+    "subtitle": "❌「寒{さむ}いでした」→ ⭕ 寒{さむ}かったです",
+    "tone": "pink"
+   },
+   "result": {
+    "template": "title",
+    "title": "第{だい}12課{か} 寒{さむ}かった！",
+    "subtitle": "❌「寒{さむ}いでした」→ ⭕ 寒{さむ}かったです",
+    "tone": "pink"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "patch",
+   "target": {
+    "$ref": 4
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "title",
+      "title": "第{だい}12課{か} 寒{さむ}かった！",
+      "subtitle": "❌「寒{さむ}いでした」→ ⭕ 寒{さむ}かったです",
+      "tone": "pink",
+      "badge": "NG!",
+      "background": "scenes/background/japanese_train_station_platform___837bf4c0.webp"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "surprised.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_surprised.png"
+  },
+  {
+   "id": 7,
+   "kind": "patch",
+   "target": {
+    "$ref": 4
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "title",
+      "title": "第{だい}12課{か} 寒{さむ}かった！",
+      "subtitle": "❌「寒{さむ}いでした」→ ⭕ 寒{さむ}かったです",
+      "tone": "pink",
+      "badge": "NG!",
+      "background": "scenes/background/japanese_train_station_platform___837bf4c0.webp",
+      "sprite": "izumi-vn/izumi_travel/O01_surprised.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "kind": "prop",
+   "fn": "scripts.vislib.builder:Lesson.audio",
+   "args": [
+    {
+     "$ref": 1
+    }
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "AudioManifest"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    0
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 8
+    },
+    0,
+    1
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    0
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:TimePoint.relative_to",
+   "args": [
+    {
+     "$ref": 11
+    },
+    2.0
+   ],
+   "kwargs": {},
+   "result": 0.0
+  },
+  {
+   "id": 13,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 4
+    },
+    0,
+    1
+   ],
+   "kwargs": {
+    "overlay": {
+     "kind": "impact_flash",
+     "color": "#FDE047"
+    },
+    "accent": "badge_sweat",
+    "accent_at": {
+     "$ref": 9
+    },
+    "accent_duration": 2.2,
+    "sfx": [
+     {
+      "kind": "impact_flash_hit",
+      "at_s": 0.0
+     }
+    ]
+   },
+   "result": {
+    "$ref": 4
+   }
+  },
+  {
+   "id": 14,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:kaiwa",
+   "args": [
+    "きのうの感想{かんそう}",
+    [
+     {
+      "$tuple": [
+       "はな",
+       "第{だい}四課{よんか}で「でした」を習{なら}いましたよ。",
+       "Mình học 'deshita' rồi mà.",
+       2
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "形容詞{けいようし}の「い」はルールが違{ちが}うんだ。",
+       "Tính từ đuôi 'i' khác đấy.",
+       3
+      ]
+     },
+     {
+      "$tuple": [
+       "いずみ",
+       "今日{きょう}は過去{かこ}の感想{かんそう}と比{くら}べ方{かた}を学{まな}びます。",
+       "Hôm nay học quá khứ & so sánh.",
+       4
+      ]
+     },
+     {
+      "$tuple": [
+       "いずみ",
+       "二{ふた}人{り}の理想{りそう}の会話{かいわ}を聞{き}いてみましょう。",
+       "Nghe thử đoạn nói đúng nhé.",
+       5
+      ]
+     },
+     {
+      "$tuple": [
+       "ふみ",
+       "はなさん、週末{しゅうまつ}の旅行{りょこう}はどうでしたか。",
+       "Chuyến đi cuối tuần thế nào?",
+       6
+      ]
+     },
+     {
+      "$tuple": [
+       "はな",
+       "とても楽{たの}しかった！町{まち}より静{しず}かでした。",
+       "Vui lắm! Yên tĩnh hơn thành phố.",
+       7
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "きのうの感想{かんそう}",
+    "kaiwa": [
+     {
+      "who": "はな",
+      "text": "第{だい}四課{よんか}で「でした」を習{なら}いましたよ。",
+      "vi": "Mình học 'deshita' rồi mà.",
+      "at": 2
+     },
+     {
+      "who": "ふみ",
+      "text": "形容詞{けいようし}の「い」はルールが違{ちが}うんだ。",
+      "vi": "Tính từ đuôi 'i' khác đấy.",
+      "at": 3
+     },
+     {
+      "who": "いずみ",
+      "text": "今日{きょう}は過去{かこ}の感想{かんそう}と比{くら}べ方{かた}を学{まな}びます。",
+      "vi": "Hôm nay học quá khứ & so sánh.",
+      "at": 4
+     },
+     {
+      "who": "いずみ",
+      "text": "二{ふた}人{り}の理想{りそう}の会話{かいわ}を聞{き}いてみましょう。",
+      "vi": "Nghe thử đoạn nói đúng nhé.",
+      "at": 5
+     },
+     {
+      "who": "ふみ",
+      "text": "はなさん、週末{しゅうまつ}の旅行{りょこう}はどうでしたか。",
+      "vi": "Chuyến đi cuối tuần thế nào?",
+      "at": 6
+     },
+     {
+      "who": "はな",
+      "text": "とても楽{たの}しかった！町{まち}より静{しず}かでした。",
+      "vi": "Vui lắm! Yên tĩnh hơn thành phố.",
+      "at": 7
+     }
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    5
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 8
+    },
+    2,
+    7
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    2
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:TimePoint.relative_to",
+   "args": [
+    {
+     "$ref": 17
+    },
+    13.6
+   ],
+   "kwargs": {},
+   "result": 0.0
+  },
+  {
+   "id": 19,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    2,
+    7,
+    "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+    "smile.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 14
+    },
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "accent": "badge_aha",
+    "accent_at": {
+     "$ref": 15
+    },
+    "accent_duration": 2.4,
+    "sfx": [
+     {
+      "kind": "camera_shutter",
+      "at_s": 0.0
+     }
+    ]
+   },
+   "result": {
+    "template": "vn",
+    "cue": 2,
+    "until_cue": 7,
+    "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "えっ、どうしてですか？第{だい}四課{よんか}で「でした」を習{なら}いましたよ。",
+      "vi": "Ủa sao lại sai ạ? Mình học 'deshita' rồi mà.",
+      "sprite": "cast/hana/hana_office/O01_surprised.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "形容詞{けいようし}の「い」はルールが違{ちが}うんだ。先生{せんせい}に聞{き}こう！",
+      "vi": "Tính từ đuôi 'i' có quy tắc khác đấy. Hỏi cô Izumi nhé!",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "はなさん、惜{お}しいですね。今日{きょう}は過去{かこ}の感想{かんそう}と比{くら}べ方{かた}を学{まな}びます。",
+      "vi": "Hana suýt đúng rồi! Hôm nay ta học kể cảm tưởng quá khứ và so sánh.",
+      "sprite": "izumi-vn/izumi_travel/O01_smile.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "まず、二{ふた}人{り}の理想{りそう}の会話{かいわ}を聞{き}いてみましょう。",
+      "vi": "Trước hết mình nghe thử đoạn nói đúng nhé.",
+      "sprite": "izumi-vn/izumi_travel/O01_smile.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "はなさん、週末{しゅうまつ}の旅行{りょこう}はどうでしたか。",
+      "vi": "Hana ơi, chuyến đi cuối tuần vừa rồi thế nào?",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "とても楽{たの}しかったです。町{まち}より静{しず}かでしたよ。",
+      "vi": "Vui lắm ạ! Mà lại yên tĩnh hơn thành phố nữa.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_travel/O01_smile.png",
+    "board": {
+     "title": "きのうの感想{かんそう}",
+     "kaiwa": [
+      {
+       "who": "はな",
+       "text": "第{だい}四課{よんか}で「でした」を習{なら}いましたよ。",
+       "vi": "Mình học 'deshita' rồi mà.",
+       "atLine": 0
+      },
+      {
+       "who": "ふみ",
+       "text": "形容詞{けいようし}の「い」はルールが違{ちが}うんだ。",
+       "vi": "Tính từ đuôi 'i' khác đấy.",
+       "atLine": 1
+      },
+      {
+       "who": "いずみ",
+       "text": "今日{きょう}は過去{かこ}の感想{かんそう}と比{くら}べ方{かた}を学{まな}びます。",
+       "vi": "Hôm nay học quá khứ & so sánh.",
+       "atLine": 2
+      },
+      {
+       "who": "いずみ",
+       "text": "二{ふた}人{り}の理想{りそう}の会話{かいわ}を聞{き}いてみましょう。",
+       "vi": "Nghe thử đoạn nói đúng nhé.",
+       "atLine": 3
+      },
+      {
+       "who": "ふみ",
+       "text": "はなさん、週末{しゅうまつ}の旅行{りょこう}はどうでしたか。",
+       "vi": "Chuyến đi cuối tuần thế nào?",
+       "atLine": 4
+      },
+      {
+       "who": "はな",
+       "text": "とても楽{たの}しかった！町{まち}より静{しず}かでした。",
+       "vi": "Vui lắm! Yên tĩnh hơn thành phố.",
+       "atLine": 5
+      }
+     ]
+    },
+    "accent": "badge_aha",
+    "overlay": {
+     "kind": "camera_viewfinder",
+     "label": "REC ●"
+    },
+    "sfx": [
+     {
+      "kind": "camera_shutter",
+      "at_s": 0.0
+     }
+    ],
+    "accent_at": 19.816,
+    "accent_duration": 2.4
+   }
+  },
+  {
+   "id": 20,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "smile.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_smile.png"
+  },
+  {
+   "id": 21,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_pointing.png"
+  },
+  {
+   "id": 22,
+   "kind": "patch",
+   "target": {
+    "$ref": 19
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/3/sprite",
+     "value": "izumi-vn/izumi_travel/O01_pointing.png"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    8
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 8
+    },
+    8,
+    11
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    8
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 26,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:TimePoint.relative_to",
+   "args": [
+    {
+     "$ref": 25
+    },
+    50.939
+   ],
+   "kwargs": {},
+   "result": 0.0
+  },
+  {
+   "id": 27,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    8,
+    11,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "smile.png"
+   ],
+   "kwargs": {
+    "bubbles": {
+     "$dict": [
+      [
+       8,
+       {
+        "$tuple": [
+         "第{だい}4課{よんか}：行{い}きました",
+         "Động từ quá khứ (đã học)"
+        ]
+       }
+      ],
+      [
+       10,
+       {
+        "$tuple": [
+         "「寒{さむ}いです」→ 2つのルール",
+         "Hai nhóm biến đổi quá khứ"
+        ]
+       }
+      ],
+      [
+       11,
+       {
+        "$tuple": [
+         "今日{きょう}の言葉{ことば}",
+         "Xem từ vựng ngay nào!"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "accent": "badge_question",
+    "accent_at": {
+     "$ref": 23
+    },
+    "accent_duration": 2.4,
+    "sfx": [
+     {
+      "kind": "whoosh",
+      "at_s": 0.0
+     }
+    ]
+   },
+   "result": {
+    "template": "vn",
+    "cue": 8,
+    "until_cue": 11,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "はな",
+      "text": "先生{せんせい}、第{だい}四課{よんか}は「行{い}きました」でしたよね。",
+      "vi": "Thưa cô, Bài 4 động từ đổi sang 'ikimashita' đúng không ạ?",
+      "sprite": "cast/hana/hana_office/O01_neutral.png",
+      "bubble": {
+       "word": "第{だい}4課{よんか}：行{い}きました",
+       "meaning": "Động từ quá khứ (đã học)"
+      }
+     },
+     {
+      "who": "いずみ先生",
+      "text": "はい。でもそれだけでは楽{たの}しかったか言{い}えませんね。",
+      "vi": "Đúng rồi. Nhưng chỉ vậy thì chưa kể được vui hay lạnh.",
+      "sprite": "izumi-vn/izumi_travel/O01_smile.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "第{だい}八課{はちか}の「寒{さむ}いです」を変{か}えるルールが二{ふた}つあります。",
+      "vi": "Tiếng Nhật chia làm hai nhóm biến đổi quá khứ khác nhau.",
+      "sprite": "izumi-vn/izumi_travel/O01_smile.png",
+      "bubble": {
+       "word": "「寒{さむ}いです」→ 2つのルール",
+       "meaning": "Hai nhóm biến đổi quá khứ"
+      }
+     },
+     {
+      "who": "いずみ先生",
+      "text": "先{さき}に、今日{きょう}使{つか}う大切{たいせつ}な言葉{ことば}を覚{おぼ}えましょう。",
+      "vi": "Trước tiên, cùng xem nhanh các từ vựng dùng ngay hôm nay nhé.",
+      "sprite": "izumi-vn/izumi_travel/O01_smile.png",
+      "bubble": {
+       "word": "今日{きょう}の言葉{ことば}",
+       "meaning": "Xem từ vựng ngay nào!"
+      }
+     }
+    ],
+    "sprite": "izumi-vn/izumi_travel/O01_smile.png",
+    "accent": "badge_question",
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "sfx": [
+     {
+      "kind": "whoosh",
+      "at_s": 0.0
+     }
+    ],
+    "accent_at": 0.0,
+    "accent_duration": 2.4
+   }
+  },
+  {
+   "id": 28,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "smile.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_smile.png"
+  },
+  {
+   "id": 29,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_pointing.png"
+  },
+  {
+   "id": 30,
+   "kind": "patch",
+   "target": {
+    "$ref": 27
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/2/sprite",
+     "value": "izumi-vn/izumi_travel/O01_pointing.png"
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "happy.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_happy.png"
+  },
+  {
+   "id": 32,
+   "kind": "patch",
+   "target": {
+    "$ref": 27
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/3/sprite",
+     "value": "izumi-vn/izumi_travel/O01_happy.png"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "季節{きせつ}と天気{てんき}",
+    [
+     {
+      "$tuple": [
+       "季節{きせつ}",
+       "Mùa",
+       "🗓️",
+       12
+      ]
+     },
+     {
+      "$tuple": [
+       "春{はる}・夏{なつ}",
+       "Xuân / Hạ",
+       "🌸",
+       13
+      ]
+     },
+     {
+      "$tuple": [
+       "秋{あき}・冬{ふゆ}",
+       "Thu / Đông",
+       "🍁",
+       14
+      ]
+     },
+     {
+      "$tuple": [
+       "天気{てんき}",
+       "Thời tiết",
+       "🌤️",
+       15
+      ]
+     },
+     {
+      "$tuple": [
+       "雨{あめ}",
+       "Mưa",
+       "☔",
+       15
+      ]
+     },
+     {
+      "$tuple": [
+       "雪{ゆき}",
+       "Tuyết",
+       "❄️",
+       16
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "季節{きせつ}と天気{てんき}",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "季節{きせつ}",
+      "vi": "Mùa",
+      "at": 12,
+      "icon": "🗓️"
+     },
+     {
+      "jp": "春{はる}・夏{なつ}",
+      "vi": "Xuân / Hạ",
+      "at": 13,
+      "icon": "🌸"
+     },
+     {
+      "jp": "秋{あき}・冬{ふゆ}",
+      "vi": "Thu / Đông",
+      "at": 14,
+      "icon": "🍁"
+     },
+     {
+      "jp": "天気{てんき}",
+      "vi": "Thời tiết",
+      "at": 15,
+      "icon": "🌤️"
+     },
+     {
+      "jp": "雨{あめ}",
+      "vi": "Mưa",
+      "at": 15,
+      "icon": "☔"
+     },
+     {
+      "jp": "雪{ゆき}",
+      "vi": "Tuyết",
+      "at": 16,
+      "icon": "❄️"
+     }
+    ]
+   }
+  },
+  {
+   "id": 34,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    12,
+    16,
+    "scenes/background/rainy_japanese_street_illustration_45b6d544.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 33
+    },
+    "overlay": {
+     "kind": "progress_pill",
+     "total": 6
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 12,
+    "until_cue": 16,
+    "background": "scenes/background/rainy_japanese_street_illustration_45b6d544.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "まず、季節{きせつ}と天気{てんき}の言葉{ことば}です。",
+      "vi": "Đầu tiên là nhóm từ về mùa và thời tiết.",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "季節{きせつ}は、春{はる}・夏{なつ}・秋{あき}・冬{ふゆ}の四{よっ}つです。",
+      "vi": "Mùa (kisetsu) gồm bốn mùa: xuân, hạ, thu, đông.",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "日本{にほん}の秋{あき}はもみじ、冬{ふゆ}は雪{ゆき}がきれいですよ。",
+      "vi": "Ở Nhật mùa thu có lá đỏ, mùa đông có tuyết đẹp lắm.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "今日{きょう}の天気{てんき}はどうですか。雨{あめ}？雪{ゆき}？",
+      "vi": "Thời tiết (tenki) hôm nay thế nào? Mưa (ame) hay tuyết (yuki)?",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "秋{あき}の天気{てんき}がいちばん気持{きも}ちいいですね。",
+      "vi": "Thời tiết mùa thu dễ chịu nhất cô nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_travel/O01_pointing.png",
+    "board": {
+     "title": "季節{きせつ}と天気{てんき}",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "季節{きせつ}",
+       "vi": "Mùa",
+       "icon": "🗓️",
+       "atLine": 0
+      },
+      {
+       "jp": "春{はる}・夏{なつ}",
+       "vi": "Xuân / Hạ",
+       "icon": "🌸",
+       "atLine": 1
+      },
+      {
+       "jp": "秋{あき}・冬{ふゆ}",
+       "vi": "Thu / Đông",
+       "icon": "🍁",
+       "atLine": 2
+      },
+      {
+       "jp": "天気{てんき}",
+       "vi": "Thời tiết",
+       "icon": "🌤️",
+       "atLine": 3
+      },
+      {
+       "jp": "雨{あめ}",
+       "vi": "Mưa",
+       "icon": "☔",
+       "atLine": 3
+      },
+      {
+       "jp": "雪{ゆき}",
+       "vi": "Tuyết",
+       "icon": "❄️",
+       "atLine": 4
+      }
+     ]
+    },
+    "overlay": {
+     "kind": "progress_pill",
+     "total": 6
+    }
+   }
+  },
+  {
+   "id": 35,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_pointing.png"
+  },
+  {
+   "id": 36,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "happy.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_happy.png"
+  },
+  {
+   "id": 37,
+   "kind": "patch",
+   "target": {
+    "$ref": 34
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/1/sprite",
+     "value": "izumi-vn/izumi_travel/O01_happy.png"
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "thinking.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_thinking.png"
+  },
+  {
+   "id": 39,
+   "kind": "patch",
+   "target": {
+    "$ref": 34
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/3/sprite",
+     "value": "izumi-vn/izumi_travel/O01_thinking.png"
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    20
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 41,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 8
+    },
+    17,
+    22
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 42,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    18
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 43,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:TimePoint.relative_to",
+   "args": [
+    {
+     "$ref": 42
+    },
+    101.559
+   ],
+   "kwargs": {},
+   "result": 4.249
+  },
+  {
+   "id": 44,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 8
+    },
+    17,
+    22
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 45,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    19
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 46,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:TimePoint.relative_to",
+   "args": [
+    {
+     "$ref": 45
+    },
+    101.559
+   ],
+   "kwargs": {},
+   "result": 9.873
+  },
+  {
+   "id": 47,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 8
+    },
+    17,
+    22
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 48,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    20
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 49,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:TimePoint.relative_to",
+   "args": [
+    {
+     "$ref": 48
+    },
+    101.559
+   ],
+   "kwargs": {},
+   "result": 14.415
+  },
+  {
+   "id": 50,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 8
+    },
+    17,
+    22
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 51,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    21
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 52,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:TimePoint.relative_to",
+   "args": [
+    {
+     "$ref": 51
+    },
+    101.559
+   ],
+   "kwargs": {},
+   "result": 18.851
+  },
+  {
+   "id": 53,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    17,
+    22,
+    "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "bubbles": {
+     "$dict": [
+      [
+       18,
+       {
+        "$tuple": [
+         "暖{あたた}かい ↔ 涼{すず}しい",
+         "Ấm áp ↔ Mát mẻ"
+        ]
+       }
+      ],
+      [
+       19,
+       {
+        "$tuple": [
+         "甘{あま}い ↔ 辛{から}い？",
+         "Ngọt ↔ ... đọc là gì nhỉ?"
+        ]
+       }
+      ],
+      [
+       20,
+       {
+        "$tuple": [
+         "辛{から}い ＝ からい",
+         "Chú ý: つらい là vất vả!"
+        ]
+       }
+      ],
+      [
+       21,
+       {
+        "$tuple": [
+         "重{おも}い・軽{かる}い / 簡単{かんたん}な",
+         "Nặng・Nhẹ / Đơn giản"
+        ]
+       }
+      ],
+      [
+       22,
+       {
+        "$tuple": [
+         "形容詞{けいようし} OK!",
+         "Vào ngữ pháp nhé!"
+        ]
+       }
+      ]
+     ]
+    },
+    "danmaku": {
+     "$dict": [
+      [
+       18,
+       [
+        {
+         "$tuple": [
+          "暖{あたた}かい",
+          "ấm áp"
+         ]
+        },
+        {
+         "$tuple": [
+          "涼{すず}しい",
+          "mát mẻ"
+         ]
+        }
+       ]
+      ],
+      [
+       19,
+       {
+        "$tuple": [
+         "甘{あま}い",
+         "ngọt"
+        ]
+       }
+      ],
+      [
+       20,
+       {
+        "$tuple": [
+         "辛{から}い (からい)",
+         "cay ≠ つらい (vất vả)"
+        ]
+       }
+      ],
+      [
+       21,
+       [
+        {
+         "$tuple": [
+          "重{おも}い・軽{かる}い",
+          "nặng ・ nhẹ"
+         ]
+        },
+        {
+         "$tuple": [
+          "簡単{かんたん}な",
+          "đơn giản, dễ"
+         ]
+        }
+       ]
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "accent": "badge_exclaim",
+    "accent_at": {
+     "$ref": 40
+    },
+    "accent_duration": 2.4,
+    "sfx": [
+     {
+      "kind": "pop",
+      "at_s": 4.249
+     },
+     {
+      "kind": "pop",
+      "at_s": 9.873
+     },
+     {
+      "kind": "pop",
+      "at_s": 14.415
+     },
+     {
+      "kind": "pop",
+      "at_s": 18.851
+     }
+    ]
+   },
+   "result": {
+    "template": "vn",
+    "cue": 17,
+    "until_cue": 22,
+    "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "次{つぎ}は、感想{かんそう}を言{い}うための形容詞{けいようし}です。",
+      "vi": "Tiếp theo là các tính từ để diễn tả cảm giác.",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "暖{あたた}かい、と、涼{すず}しい。反対{はんたい}ですね。",
+      "vi": "Ấm áp (atatakai) và mát mẻ (suzushii), cặp trái nghĩa nhé.",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png",
+      "danmaku": [
+       {
+        "word": "暖{あたた}かい",
+        "meaning": "ấm áp",
+        "lane": 0
+       },
+       {
+        "word": "涼{すず}しい",
+        "meaning": "mát mẻ",
+        "lane": 1
+       }
+      ],
+      "bubble": {
+       "word": "暖{あたた}かい ↔ 涼{すず}しい",
+       "meaning": "Ấm áp ↔ Mát mẻ"
+      }
+     },
+     {
+      "who": "はな",
+      "text": "甘{あま}い、と、「つらい」ですよね？",
+      "vi": "Ngọt (amai) và 'tsurai' đúng không ạ?",
+      "sprite": "cast/hana/hana_office/O01_thinking.png",
+      "danmaku": [
+       {
+        "word": "甘{あま}い",
+        "meaning": "ngọt",
+        "lane": 0
+       }
+      ],
+      "bubble": {
+       "word": "甘{あま}い ↔ 辛{から}い？",
+       "meaning": "Ngọt ↔ ... đọc là gì nhỉ?"
+      }
+     },
+     {
+      "who": "ふみ",
+      "text": "あぶない！「辛{から}い」は「からい」と読{よ}むんだよ。",
+      "vi": "Nguy hiểm! Chữ cay phải đọc là 'karai' chứ không phải 'tsurai'!",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png",
+      "danmaku": [
+       {
+        "word": "辛{から}い (からい)",
+        "meaning": "cay ≠ つらい (vất vả)",
+        "lane": 0
+       }
+      ],
+      "bubble": {
+       "word": "辛{から}い ＝ からい",
+       "meaning": "Chú ý: つらい là vất vả!"
+      }
+     },
+     {
+      "who": "いずみ先生",
+      "text": "その通{とお}り！「重{おも}い・軽{かる}い」「簡単{かんたん}な」も覚{おぼ}えましょう。",
+      "vi": "Chuẩn luôn! Nhớ thêm nặng-nhẹ (omoi-karui) và đơn giản (kantan na).",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png",
+      "danmaku": [
+       {
+        "word": "重{おも}い・軽{かる}い",
+        "meaning": "nặng ・ nhẹ",
+        "lane": 0
+       },
+       {
+        "word": "簡単{かんたん}な",
+        "meaning": "đơn giản, dễ",
+        "lane": 1
+       }
+      ],
+      "bubble": {
+       "word": "重{おも}い・軽{かる}い / 簡単{かんたん}な",
+       "meaning": "Nặng・Nhẹ / Đơn giản"
+      }
+     },
+     {
+      "who": "いずみ先生",
+      "text": "言葉{ことば}がそろいました。いよいよ文法{ぶんぽう}です。",
+      "vi": "Đủ từ vựng rồi, giờ mình giải quyết lỗi đầu bài nhé!",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png",
+      "bubble": {
+       "word": "形容詞{けいようし} OK!",
+       "meaning": "Vào ngữ pháp nhé!"
+      }
+     }
+    ],
+    "sprite": "izumi-vn/izumi_travel/O01_pointing.png",
+    "accent": "badge_exclaim",
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "sfx": [
+     {
+      "kind": "pop",
+      "at_s": 4.249
+     },
+     {
+      "kind": "pop",
+      "at_s": 9.873
+     },
+     {
+      "kind": "pop",
+      "at_s": 14.415
+     },
+     {
+      "kind": "pop",
+      "at_s": 18.851
+     }
+    ],
+    "accent_at": 14.415,
+    "accent_duration": 2.4
+   }
+  },
+  {
+   "id": 54,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_pointing.png"
+  },
+  {
+   "id": 55,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "smile.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_smile.png"
+  },
+  {
+   "id": 56,
+   "kind": "patch",
+   "target": {
+    "$ref": 53
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/1/sprite",
+     "value": "izumi-vn/izumi_travel/O01_smile.png"
+    }
+   ]
+  },
+  {
+   "id": 57,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "happy.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_happy.png"
+  },
+  {
+   "id": 58,
+   "kind": "patch",
+   "target": {
+    "$ref": 53
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/4/sprite",
+     "value": "izumi-vn/izumi_travel/O01_happy.png"
+    }
+   ]
+  },
+  {
+   "id": 59,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "happy.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_happy.png"
+  },
+  {
+   "id": 60,
+   "kind": "patch",
+   "target": {
+    "$ref": 53
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/5/sprite",
+     "value": "izumi-vn/izumi_travel/O01_happy.png"
+    }
+   ]
+  },
+  {
+   "id": 61,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:compare",
+   "args": [
+    "名詞{めいし}・な形容詞{けいようし}",
+    "現在{げんざい}（〜です）",
+    [
+     "N：雨{あめ}[[です]]",
+     "なA：ひま[[です]]",
+     "❌ [[じゃありません]]"
+    ],
+    "過去{かこ}（〜[[でした]]）",
+    [
+     "N：雨{あめ}[[でした]]",
+     "なA：ひま[[でした]]",
+     "❌ [[じゃありませんでした]]"
+    ]
+   ],
+   "kwargs": {
+    "left_tone": "sky",
+    "right_tone": "sun"
+   },
+   "result": {
+    "template": "compare",
+    "title": "名詞{めいし}・な形容詞{けいようし}",
+    "left": {
+     "title": "現在{げんざい}（〜です）",
+     "items": [
+      "N：雨{あめ}[[です]]",
+      "なA：ひま[[です]]",
+      "❌ [[じゃありません]]"
+     ],
+     "tone": "sky"
+    },
+    "right": {
+     "title": "過去{かこ}（〜[[でした]]）",
+     "items": [
+      "N：雨{あめ}[[でした]]",
+      "なA：ひま[[でした]]",
+      "❌ [[じゃありませんでした]]"
+     ],
+     "tone": "sun"
+    }
+   }
+  },
+  {
+   "id": 62,
+   "kind": "patch",
+   "target": {
+    "$ref": 61
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "compare",
+      "title": "名詞{めいし}・な形容詞{けいようし}",
+      "left": {
+       "title": "現在{げんざい}（〜です）",
+       "items": [
+        "N：雨{あめ}[[です]]",
+        "なA：ひま[[です]]",
+        "❌ [[じゃありません]]"
+       ],
+       "tone": "sky"
+      },
+      "right": {
+       "title": "過去{かこ}（〜[[でした]]）",
+       "items": [
+        "N：雨{あめ}[[でした]]",
+        "なA：ひま[[でした]]",
+        "❌ [[じゃありませんでした]]"
+       ],
+       "tone": "sun"
+      },
+      "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp"
+     }
+    }
+   ]
+  },
+  {
+   "id": 63,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_pointing.png"
+  },
+  {
+   "id": 64,
+   "kind": "patch",
+   "target": {
+    "$ref": 61
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "compare",
+      "title": "名詞{めいし}・な形容詞{けいようし}",
+      "left": {
+       "title": "現在{げんざい}（〜です）",
+       "items": [
+        "N：雨{あめ}[[です]]",
+        "なA：ひま[[です]]",
+        "❌ [[じゃありません]]"
+       ],
+       "tone": "sky"
+      },
+      "right": {
+       "title": "過去{かこ}（〜[[でした]]）",
+       "items": [
+        "N：雨{あめ}[[でした]]",
+        "なA：ひま[[でした]]",
+        "❌ [[じゃありませんでした]]"
+       ],
+       "tone": "sun"
+      },
+      "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 65,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    24
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 66,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 61
+    },
+    23,
+    27
+   ],
+   "kwargs": {
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    },
+    "accent": "swap_arrows",
+    "accent_at": {
+     "$ref": 65
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "$ref": 61
+   }
+  },
+  {
+   "id": 67,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalkboard",
+   "args": [
+    "い形容詞{けいようし}の過去{かこ}",
+    "い → [[かった]]です\n否定{ひてい}：い → [[くなかった]]です"
+   ],
+   "kwargs": {
+    "meaning": "❌ 寒{さむ}いでした → ⭕ 寒{さむ}[[かった]]です",
+    "note": "例外{れいがい}：いい → [[よかった]]です"
+   },
+   "result": {
+    "style": "chalkboard",
+    "title": "い形容詞{けいようし}の過去{かこ}",
+    "formula": "い → [[かった]]です\n否定{ひてい}：い → [[くなかった]]です",
+    "meaning": "❌ 寒{さむ}いでした → ⭕ 寒{さむ}[[かった]]です",
+    "note": "例外{れいがい}：いい → [[よかった]]です"
+   }
+  },
+  {
+   "id": 68,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    31
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 69,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    28,
+    32,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 67
+    },
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    },
+    "accent": "badge_sweat",
+    "accent_at": {
+     "$ref": 68
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "template": "vn",
+    "cue": 28,
+    "until_cue": 32,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "い形容詞{けいようし}の「い」は自分{じぶん}で変身{へんしん}するからです。",
+      "vi": "Vì chữ 'i' ở cuối tính từ đuôi i tự biến hình được đấy.",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "「い」を取{と}って「かった」、否定{ひてい}は「くなかった」です。",
+      "vi": "Bỏ 'i' gắn 'katta', phủ định gắn 'kunakatta' rồi mới thêm desu.",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "じゃあ、「いい」は「いかった」になりますか。",
+      "vi": "Vậy chữ 'ii' (tốt) bỏ 'i' thành 'ikatta' ạ?",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "それ、ひっかけだよ！「いい」だけは「よかった」なんだ。",
+      "vi": "Bẫy đấy! Riêng chữ 'ii' phải đổi thành 'yokatta' mới đúng!",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "ふみさん、よく知{し}っていますね。黒板{こくばん}に書{か}きましょう。",
+      "vi": "Fumi giỏi quá, nhắc chuẩn lắm! Cô viết lên bảng nhé.",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_travel/O01_pointing.png",
+    "board": {
+     "style": "chalkboard",
+     "title": "い形容詞{けいようし}の過去{かこ}",
+     "formula": "い → [[かった]]です\n否定{ひてい}：い → [[くなかった]]です",
+     "meaning": "❌ 寒{さむ}いでした → ⭕ 寒{さむ}[[かった]]です",
+     "note": "例外{れいがい}：いい → [[よかった]]です"
+    },
+    "accent": "badge_sweat",
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    },
+    "accent_at": 14.394,
+    "accent_duration": 2.4
+   }
+  },
+  {
+   "id": 70,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_pointing.png"
+  },
+  {
+   "id": 71,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_pointing.png"
+  },
+  {
+   "id": 72,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "happy.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_happy.png"
+  },
+  {
+   "id": 73,
+   "kind": "patch",
+   "target": {
+    "$ref": 69
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/4/sprite",
+     "value": "izumi-vn/izumi_travel/O01_happy.png"
+    }
+   ]
+  },
+  {
+   "id": 74,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 8
+    },
+    33,
+    36
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 75,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    33
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 76,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:TimePoint.relative_to",
+   "args": [
+    {
+     "$ref": 75
+    },
+    187.053
+   ],
+   "kwargs": {},
+   "result": 0.0
+  },
+  {
+   "id": 77,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 8
+    },
+    33,
+    36
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 78,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    34
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 79,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:TimePoint.relative_to",
+   "args": [
+    {
+     "$ref": 78
+    },
+    187.053
+   ],
+   "kwargs": {},
+   "result": 5.144
+  },
+  {
+   "id": 80,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chalk",
+   "args": [
+    {
+     "$tuple": [
+      "write",
+      "1. 寒い ： 寒かった",
+      0.0
+     ]
+    },
+    {
+     "$tuple": [
+      "write",
+      "2. いい ： よかった",
+      5.144
+     ]
+    }
+   ],
+   "kwargs": {},
+   "result": [
+    {
+     "type": "write",
+     "text": "1. 寒い ： 寒かった",
+     "x": 0.24,
+     "y": 0.2,
+     "size": 0.05,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 0.0
+    },
+    {
+     "type": "write",
+     "text": "2. いい ： よかった",
+     "x": 0.24,
+     "y": 0.37,
+     "size": 0.05,
+     "duration": 1.8,
+     "sound": true,
+     "cue": 5.144
+    }
+   ]
+  },
+  {
+   "id": 81,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    33,
+    36,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "ink": {
+     "$ref": 80
+    },
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 33,
+    "until_cue": 36,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "一{ひと}つ目{め}、寒{さむ}いは「い」を取{と}って、寒{さむ}かった。",
+      "vi": "Thứ nhất: samui bỏ 'i' thành samukatta.",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "二{ふた}つ目{め}、いいは特別{とくべつ}に、よかった、です。",
+      "vi": "Thứ hai: ngoại lệ đặc biệt của 'ii' là 'yokatta' nhé.",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "これで「楽{たの}しかったです」の形{かたち}がばっちりですね。",
+      "vi": "Vậy là mình nắm chắc mẫu 'tanoshikatta desu' rồi.",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "さあ、二人{ふたり}も声{こえ}に出{だ}して練習{れんしゅう}してみましょう。",
+      "vi": "Nào, hai bạn và các bạn xem video cùng luyện phản xạ nhé!",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_travel/O01_pointing.png",
+    "ink": [
+     {
+      "type": "write",
+      "text": "1. 寒い ： 寒かった",
+      "x": 0.24,
+      "y": 0.2,
+      "size": 0.05,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 0.0
+     },
+     {
+      "type": "write",
+      "text": "2. いい ： よかった",
+      "x": 0.24,
+      "y": 0.37,
+      "size": 0.05,
+      "duration": 1.8,
+      "sound": true,
+      "cue": 5.144
+     }
+    ],
+    "overlay": {
+     "kind": "dust_particles",
+     "opacity": 0.35
+    }
+   }
+  },
+  {
+   "id": 82,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_pointing.png"
+  },
+  {
+   "id": 83,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_pointing.png"
+  },
+  {
+   "id": 84,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "happy.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_happy.png"
+  },
+  {
+   "id": 85,
+   "kind": "patch",
+   "target": {
+    "$ref": 81
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/2/sprite",
+     "value": "izumi-vn/izumi_travel/O01_happy.png"
+    }
+   ]
+  },
+  {
+   "id": 86,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "smile.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_smile.png"
+  },
+  {
+   "id": 87,
+   "kind": "patch",
+   "target": {
+    "$ref": 81
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/3/sprite",
+     "value": "izumi-vn/izumi_travel/O01_smile.png"
+    }
+   ]
+  },
+  {
+   "id": 88,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:drills",
+   "args": [
+    "過去{かこ}に変{か}えよう",
+    [
+     {
+      "$tuple": [
+       "雨{あめ}",
+       "→ きのう 雨{あめ}でした",
+       39
+      ]
+     },
+     {
+      "$tuple": [
+       "暇{ひま}",
+       "→ 暇{ひま}じゃありませんでした",
+       41
+      ]
+     },
+     {
+      "$tuple": [
+       "楽{たの}しい",
+       "→ とても 楽{たの}しかったです",
+       43
+      ]
+     },
+     {
+      "$tuple": [
+       "いい",
+       "→ 天気{てんき}が よかったです",
+       45
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "mode": "attach"
+   },
+   "result": {
+    "title": "過去{かこ}に変{か}えよう",
+    "drills": [
+     {
+      "prompt": "雨{あめ}",
+      "answer": "→ きのう 雨{あめ}でした",
+      "word": "雨{あめ}",
+      "tail": "→ きのう 雨{あめ}でした",
+      "mode": "attach",
+      "at": 39
+     },
+     {
+      "prompt": "暇{ひま}",
+      "answer": "→ 暇{ひま}じゃありませんでした",
+      "word": "暇{ひま}",
+      "tail": "→ 暇{ひま}じゃありませんでした",
+      "mode": "attach",
+      "at": 41
+     },
+     {
+      "prompt": "楽{たの}しい",
+      "answer": "→ とても 楽{たの}しかったです",
+      "word": "楽{たの}しい",
+      "tail": "→ とても 楽{たの}しかったです",
+      "mode": "attach",
+      "at": 43
+     },
+     {
+      "prompt": "いい",
+      "answer": "→ 天気{てんき}が よかったです",
+      "word": "いい",
+      "tail": "→ 天気{てんき}が よかったです",
+      "mode": "attach",
+      "at": 45
+     }
+    ],
+    "mode": "attach"
+   }
+  },
+  {
+   "id": 89,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    46
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 90,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    37,
+    46,
+    "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 88
+    },
+    "overlay": {
+     "kind": "progress_pill",
+     "total": 4
+    },
+    "accent": "star",
+    "accent_at": {
+     "$ref": 89
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 37,
+    "until_cue": 46,
+    "background": "scenes/background/japanese_office_desk_workstation_765512d1.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "言葉{ことば}を聞{き}いたら、三秒{さんびょう}で過去{かこ}にしましょう。",
+      "vi": "Nghe từ gốc, nghĩ 3 giây rồi đổi sang quá khứ nhé.",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "雨{あめ}。",
+      "vi": "Mưa.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "きのう雨{あめ}でした。",
+      "vi": "Hôm qua đã mưa.",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "暇{ひま}、否定{ひてい}で。",
+      "vi": "Rảnh rỗi, dạng phủ định.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "暇{ひま}じゃありませんでした。",
+      "vi": "Đã không rảnh.",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "楽{たの}しい。",
+      "vi": "Vui vẻ.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "とても楽{たの}しかったです！",
+      "vi": "Đã rất vui ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "ラスト！いい！",
+      "vi": "Câu cuối! 'Ii' (tốt).",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     },
+     {
+      "who": "はな",
+      "text": "天気{てんき}がよかったです！もう間違{まちが}えません！",
+      "vi": "Thời tiết đã đẹp! Em hết nhầm rồi nhé!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "完璧{かんぺき}です。次{つぎ}は二{ふた}つを比{くら}べる表現{ひょうげん}にいきましょう。",
+      "vi": "Tuyệt vời! Giờ mình sang cách so sánh để lựa chọn nhé.",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_travel/O01_pointing.png",
+    "board": {
+     "title": "過去{かこ}に変{か}えよう",
+     "drills": [
+      {
+       "prompt": "雨{あめ}",
+       "answer": "→ きのう 雨{あめ}でした",
+       "word": "雨{あめ}",
+       "tail": "→ きのう 雨{あめ}でした",
+       "mode": "attach",
+       "atLine": 2
+      },
+      {
+       "prompt": "暇{ひま}",
+       "answer": "→ 暇{ひま}じゃありませんでした",
+       "word": "暇{ひま}",
+       "tail": "→ 暇{ひま}じゃありませんでした",
+       "mode": "attach",
+       "atLine": 4
+      },
+      {
+       "prompt": "楽{たの}しい",
+       "answer": "→ とても 楽{たの}しかったです",
+       "word": "楽{たの}しい",
+       "tail": "→ とても 楽{たの}しかったです",
+       "mode": "attach",
+       "atLine": 6
+      },
+      {
+       "prompt": "いい",
+       "answer": "→ 天気{てんき}が よかったです",
+       "word": "いい",
+       "tail": "→ 天気{てんき}が よかったです",
+       "mode": "attach",
+       "atLine": 8
+      }
+     ],
+     "mode": "attach"
+    },
+    "accent": "star",
+    "overlay": {
+     "kind": "progress_pill",
+     "total": 4
+    },
+    "accent_at": 35.557,
+    "accent_duration": 2.2
+   }
+  },
+  {
+   "id": 91,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_pointing.png"
+  },
+  {
+   "id": 92,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "happy.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_happy.png"
+  },
+  {
+   "id": 93,
+   "kind": "patch",
+   "target": {
+    "$ref": 90
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/2/sprite",
+     "value": "izumi-vn/izumi_travel/O01_happy.png"
+    }
+   ]
+  },
+  {
+   "id": 94,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "happy.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_happy.png"
+  },
+  {
+   "id": 95,
+   "kind": "patch",
+   "target": {
+    "$ref": 90
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/4/sprite",
+     "value": "izumi-vn/izumi_travel/O01_happy.png"
+    }
+   ]
+  },
+  {
+   "id": 96,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "smile.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_smile.png"
+  },
+  {
+   "id": 97,
+   "kind": "patch",
+   "target": {
+    "$ref": 90
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/9/sprite",
+     "value": "izumi-vn/izumi_travel/O01_smile.png"
+    }
+   ]
+  },
+  {
+   "id": 98,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:title_card",
+   "args": [
+    "比{くら}べて選{えら}ぼう"
+   ],
+   "kwargs": {
+    "subtitle": "より・どちらが・いちばん",
+    "tone": "sky"
+   },
+   "result": {
+    "template": "title",
+    "title": "比{くら}べて選{えら}ぼう",
+    "subtitle": "より・どちらが・いちばん",
+    "tone": "sky"
+   }
+  },
+  {
+   "id": 99,
+   "kind": "patch",
+   "target": {
+    "$ref": 98
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "title",
+      "title": "比{くら}べて選{えら}ぼう",
+      "subtitle": "より・どちらが・いちばん",
+      "tone": "sky",
+      "background": "video/broll/16x9/broll_train_station_platform.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "id": 100,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "smile.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_smile.png"
+  },
+  {
+   "id": 101,
+   "kind": "patch",
+   "target": {
+    "$ref": 98
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "title",
+      "title": "比{くら}べて選{えら}ぼう",
+      "subtitle": "より・どちらが・いちばん",
+      "tone": "sky",
+      "background": "video/broll/16x9/broll_train_station_platform.mp4",
+      "sprite": "izumi-vn/izumi_travel/O01_smile.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 102,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 98
+    },
+    47,
+    48
+   ],
+   "kwargs": {
+    "overlay": {
+     "kind": "white_flash"
+    }
+   },
+   "result": {
+    "$ref": 98
+   }
+  },
+  {
+   "id": 103,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:grammar",
+   "args": [
+    "Aは Bより ～です",
+    [
+     {
+      "$tuple": [
+       "A は",
+       "Chủ đề",
+       "pink"
+      ]
+     },
+     {
+      "$tuple": [
+       "B より",
+       "Mốc so sánh",
+       "sky"
+      ]
+     },
+     {
+      "$tuple": [
+       "〜です",
+       "Tính chất",
+       "mint"
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "join": "+",
+    "result": {
+     "$tuple": [
+      "山{やま}は 町{まち}より 涼{すず}しいです",
+      "Núi mát hơn thành phố"
+     ]
+    },
+    "note": "新幹線{しんかんせん}は バスより 速{はや}いです",
+    "background": "scenes/background/japanese_train_station_platform___837bf4c0.webp"
+   },
+   "result": {
+    "template": "grammar",
+    "title": "Aは Bより ～です",
+    "parts": [
+     {
+      "text": "A は",
+      "label": "Chủ đề",
+      "tone": "pink"
+     },
+     {
+      "text": "B より",
+      "label": "Mốc so sánh",
+      "tone": "sky"
+     },
+     {
+      "text": "〜です",
+      "label": "Tính chất",
+      "tone": "mint"
+     }
+    ],
+    "join": "+",
+    "result": {
+     "text": "山{やま}は 町{まち}より 涼{すず}しいです",
+     "label": "Núi mát hơn thành phố"
+    },
+    "note": "新幹線{しんかんせん}は バスより 速{はや}いです",
+    "background": "scenes/background/japanese_train_station_platform___837bf4c0.webp"
+   }
+  },
+  {
+   "id": 104,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_pointing.png"
+  },
+  {
+   "id": 105,
+   "kind": "patch",
+   "target": {
+    "$ref": 103
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "grammar",
+      "title": "Aは Bより ～です",
+      "parts": [
+       {
+        "text": "A は",
+        "label": "Chủ đề",
+        "tone": "pink"
+       },
+       {
+        "text": "B より",
+        "label": "Mốc so sánh",
+        "tone": "sky"
+       },
+       {
+        "text": "〜です",
+        "label": "Tính chất",
+        "tone": "mint"
+       }
+      ],
+      "join": "+",
+      "result": {
+       "text": "山{やま}は 町{まち}より 涼{すず}しいです",
+       "label": "Núi mát hơn thành phố"
+      },
+      "note": "新幹線{しんかんせん}は バスより 速{はや}いです",
+      "background": "scenes/background/japanese_train_station_platform___837bf4c0.webp",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 106,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    52
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 107,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 103
+    },
+    49,
+    52
+   ],
+   "kwargs": {
+    "overlay": {
+     "kind": "progress_pill",
+     "total": 2
+    },
+    "accent": "badge_aha",
+    "accent_at": {
+     "$ref": 106
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "$ref": 103
+   }
+  },
+  {
+   "id": 108,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:compare",
+   "args": [
+    "どちらが・いちばん",
+    "2つ：[[どちら]]が",
+    [
+     "N1 と N2 と [[どちら]]",
+     "N1 のほうが ～",
+     "[[どちらも]] ～"
+    ],
+    "3つ以上{いじょう}：[[一番{いちばん}]]",
+    [
+     "N で 何{なに}・いつ が",
+     "N が [[いちばん]] です"
+    ]
+   ],
+   "kwargs": {
+    "left_tone": "sky",
+    "right_tone": "sun"
+   },
+   "result": {
+    "template": "compare",
+    "title": "どちらが・いちばん",
+    "left": {
+     "title": "2つ：[[どちら]]が",
+     "items": [
+      "N1 と N2 と [[どちら]]",
+      "N1 のほうが ～",
+      "[[どちらも]] ～"
+     ],
+     "tone": "sky"
+    },
+    "right": {
+     "title": "3つ以上{いじょう}：[[一番{いちばん}]]",
+     "items": [
+      "N で 何{なに}・いつ が",
+      "N が [[いちばん]] です"
+     ],
+     "tone": "sun"
+    }
+   }
+  },
+  {
+   "id": 109,
+   "kind": "patch",
+   "target": {
+    "$ref": 108
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "compare",
+      "title": "どちらが・いちばん",
+      "left": {
+       "title": "2つ：[[どちら]]が",
+       "items": [
+        "N1 と N2 と [[どちら]]",
+        "N1 のほうが ～",
+        "[[どちらも]] ～"
+       ],
+       "tone": "sky"
+      },
+      "right": {
+       "title": "3つ以上{いじょう}：[[一番{いちばん}]]",
+       "items": [
+        "N で 何{なに}・いつ が",
+        "N が [[いちばん]] です"
+       ],
+       "tone": "sun"
+      },
+      "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp"
+     }
+    }
+   ]
+  },
+  {
+   "id": 110,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_pointing.png"
+  },
+  {
+   "id": 111,
+   "kind": "patch",
+   "target": {
+    "$ref": 108
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "compare",
+      "title": "どちらが・いちばん",
+      "left": {
+       "title": "2つ：[[どちら]]が",
+       "items": [
+        "N1 と N2 と [[どちら]]",
+        "N1 のほうが ～",
+        "[[どちらも]] ～"
+       ],
+       "tone": "sky"
+      },
+      "right": {
+       "title": "3つ以上{いじょう}：[[一番{いちばん}]]",
+       "items": [
+        "N で 何{なに}・いつ が",
+        "N が [[いちばん]] です"
+       ],
+       "tone": "sun"
+      },
+      "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 112,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    55
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 113,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 108
+    },
+    53,
+    56
+   ],
+   "kwargs": {
+    "overlay": {
+     "kind": "grid_notebook",
+     "opacity": 0.32
+    },
+    "accent": "badge_question",
+    "accent_at": {
+     "$ref": 112
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "$ref": 108
+   }
+  },
+  {
+   "id": 114,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:chart",
+   "args": [
+    "好{す}きな季節{きせつ}",
+    [
+     {
+      "$tuple": [
+       "春{はる}",
+       30,
+       "pink"
+      ]
+     },
+     {
+      "$tuple": [
+       "夏{なつ}",
+       15,
+       "sky"
+      ]
+     },
+     {
+      "$tuple": [
+       "秋{あき}",
+       40,
+       "sun"
+      ]
+     },
+     {
+      "$tuple": [
+       "冬{ふゆ}",
+       15,
+       "mint"
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "kind": "bar",
+    "highlight": 2,
+    "unit": "%"
+   },
+   "result": {
+    "template": "chart",
+    "title": "好{す}きな季節{きせつ}",
+    "kind": "bar",
+    "items": [
+     {
+      "label": "春{はる}",
+      "value": 30,
+      "tone": "pink"
+     },
+     {
+      "label": "夏{なつ}",
+      "value": 15,
+      "tone": "sky"
+     },
+     {
+      "label": "秋{あき}",
+      "value": 40,
+      "tone": "sun"
+     },
+     {
+      "label": "冬{ふゆ}",
+      "value": 15,
+      "tone": "mint"
+     }
+    ],
+    "highlight": 2,
+    "unit": "%"
+   }
+  },
+  {
+   "id": 115,
+   "kind": "patch",
+   "target": {
+    "$ref": 114
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "chart",
+      "title": "好{す}きな季節{きせつ}",
+      "kind": "bar",
+      "items": [
+       {
+        "label": "春{はる}",
+        "value": 30,
+        "tone": "pink"
+       },
+       {
+        "label": "夏{なつ}",
+        "value": 15,
+        "tone": "sky"
+       },
+       {
+        "label": "秋{あき}",
+        "value": 40,
+        "tone": "sun"
+       },
+       {
+        "label": "冬{ふゆ}",
+        "value": 15,
+        "tone": "mint"
+       }
+      ],
+      "highlight": 2,
+      "unit": "%",
+      "background": "scenes/background/shrine_entrance_with_cherry_blos__ea2df22e.webp"
+     }
+    }
+   ]
+  },
+  {
+   "id": 116,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "happy.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_happy.png"
+  },
+  {
+   "id": 117,
+   "kind": "patch",
+   "target": {
+    "$ref": 114
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "chart",
+      "title": "好{す}きな季節{きせつ}",
+      "kind": "bar",
+      "items": [
+       {
+        "label": "春{はる}",
+        "value": 30,
+        "tone": "pink"
+       },
+       {
+        "label": "夏{なつ}",
+        "value": 15,
+        "tone": "sky"
+       },
+       {
+        "label": "秋{あき}",
+        "value": 40,
+        "tone": "sun"
+       },
+       {
+        "label": "冬{ふゆ}",
+        "value": 15,
+        "tone": "mint"
+       }
+      ],
+      "highlight": 2,
+      "unit": "%",
+      "background": "scenes/background/shrine_entrance_with_cherry_blos__ea2df22e.webp",
+      "sprite": "izumi-vn/izumi_travel/O01_happy.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 118,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    59
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 119,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 114
+    },
+    57,
+    60
+   ],
+   "kwargs": {
+    "overlay": {
+     "kind": "washi_paper",
+     "opacity": 0.32
+    },
+    "accent": "star",
+    "accent_at": {
+     "$ref": 118
+    },
+    "accent_duration": 2.2
+   },
+   "result": {
+    "$ref": 114
+   }
+  },
+  {
+   "id": 120,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:drills",
+   "args": [
+    "5秒{ごびょう}で文{ぶん}を作{つく}ろう",
+    [
+     {
+      "$tuple": [
+       "きのう・暑{あつ}い",
+       "きのうは 暑{あつ}かったです",
+       62,
+       63
+      ]
+     },
+     {
+      "$tuple": [
+       "テスト・簡単{かんたん}",
+       "テストは 簡単{かんたん}でした",
+       64,
+       65
+      ]
+     },
+     {
+      "$tuple": [
+       "電車{でんしゃ}・バス・速{はや}い",
+       "電車{でんしゃ}は バスより 速{はや}いです",
+       66,
+       67
+      ]
+     },
+     {
+      "$tuple": [
+       "日本料理{にほんりょうり}・すし",
+       "日本料理{にほんりょうり}で すしが 一番{いちばん} 好{す}きです",
+       68,
+       69
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "mode": "quiz"
+   },
+   "result": {
+    "title": "5秒{ごびょう}で文{ぶん}を作{つく}ろう",
+    "drills": [
+     {
+      "prompt": "きのう・暑{あつ}い",
+      "answer": "きのうは 暑{あつ}かったです",
+      "word": "きのう・暑{あつ}い",
+      "tail": "きのうは 暑{あつ}かったです",
+      "mode": "quiz",
+      "at": 62,
+      "answerAt": 63
+     },
+     {
+      "prompt": "テスト・簡単{かんたん}",
+      "answer": "テストは 簡単{かんたん}でした",
+      "word": "テスト・簡単{かんたん}",
+      "tail": "テストは 簡単{かんたん}でした",
+      "mode": "quiz",
+      "at": 64,
+      "answerAt": 65
+     },
+     {
+      "prompt": "電車{でんしゃ}・バス・速{はや}い",
+      "answer": "電車{でんしゃ}は バスより 速{はや}いです",
+      "word": "電車{でんしゃ}・バス・速{はや}い",
+      "tail": "電車{でんしゃ}は バスより 速{はや}いです",
+      "mode": "quiz",
+      "at": 66,
+      "answerAt": 67
+     },
+     {
+      "prompt": "日本料理{にほんりょうり}・すし",
+      "answer": "日本料理{にほんりょうり}で すしが 一番{いちばん} 好{す}きです",
+      "word": "日本料理{にほんりょうり}・すし",
+      "tail": "日本料理{にほんりょうり}で すしが 一番{いちばん} 好{す}きです",
+      "mode": "quiz",
+      "at": 68,
+      "answerAt": 69
+     }
+    ],
+    "mode": "quiz"
+   }
+  },
+  {
+   "id": 121,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    62
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 122,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    61,
+    70,
+    "scenes/background/japanese_office_desk_workstation_f19018e5.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 120
+    },
+    "overlay": {
+     "kind": "progress_pill",
+     "total": 4
+    },
+    "accent": "timer_ring",
+    "accent_at": {
+     "$ref": 121
+    },
+    "accent_duration": 5.0
+   },
+   "result": {
+    "template": "vn",
+    "cue": 61,
+    "until_cue": 70,
+    "background": "scenes/background/japanese_office_desk_workstation_f19018e5.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ヒントを見{み}て、五秒{ごびょう}で文{ぶん}を作{つく}ってください！",
+      "vi": "Nhìn gợi ý và đặt thành câu hoàn chỉnh trong 5 giây nhé!",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "一問目{いちもんめ}。きのう、暑{あつ}い。",
+      "vi": "Câu 1: hôm qua, nóng.",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "きのうは暑{あつ}かったです！",
+      "vi": "Hôm qua trời đã nóng!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "二問目{にもんめ}。テスト、簡単{かんたん}。",
+      "vi": "Câu 2: bài kiểm tra, dễ.",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "テストは簡単{かんたん}でした。",
+      "vi": "Bài kiểm tra đã dễ.",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "三問目{さんもんめ}。電車{でんしゃ}、バス、速{はや}い。",
+      "vi": "Câu 3: tàu điện, xe buýt, nhanh.",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     },
+     {
+      "who": "はな",
+      "text": "電車{でんしゃ}はバスより速{はや}いです！",
+      "vi": "Tàu điện nhanh hơn xe buýt!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "四問目{よんもんめ}。日本料理{にほんりょうり}、すし、いちばん。",
+      "vi": "Câu 4: món Nhật, sushi, nhất.",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "日本料理{にほんりょうり}ですしが一番{いちばん}好{す}きです！",
+      "vi": "Trong món Nhật, mình thích sushi nhất!",
+      "sprite": "cast/fumi/fumi_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "素晴{すば}らしい！次{つぎ}は会話{かいわ}の三{みっ}つのステップです。",
+      "vi": "Xuất sắc! Giờ mình sang phần Luyện hội thoại 3 bước nhé!",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_travel/O01_pointing.png",
+    "board": {
+     "title": "5秒{ごびょう}で文{ぶん}を作{つく}ろう",
+     "drills": [
+      {
+       "prompt": "きのう・暑{あつ}い",
+       "answer": "きのうは 暑{あつ}かったです",
+       "word": "きのう・暑{あつ}い",
+       "tail": "きのうは 暑{あつ}かったです",
+       "mode": "quiz",
+       "atLine": 1,
+       "answerLine": 2
+      },
+      {
+       "prompt": "テスト・簡単{かんたん}",
+       "answer": "テストは 簡単{かんたん}でした",
+       "word": "テスト・簡単{かんたん}",
+       "tail": "テストは 簡単{かんたん}でした",
+       "mode": "quiz",
+       "atLine": 3,
+       "answerLine": 4
+      },
+      {
+       "prompt": "電車{でんしゃ}・バス・速{はや}い",
+       "answer": "電車{でんしゃ}は バスより 速{はや}いです",
+       "word": "電車{でんしゃ}・バス・速{はや}い",
+       "tail": "電車{でんしゃ}は バスより 速{はや}いです",
+       "mode": "quiz",
+       "atLine": 5,
+       "answerLine": 6
+      },
+      {
+       "prompt": "日本料理{にほんりょうり}・すし",
+       "answer": "日本料理{にほんりょうり}で すしが 一番{いちばん} 好{す}きです",
+       "word": "日本料理{にほんりょうり}・すし",
+       "tail": "日本料理{にほんりょうり}で すしが 一番{いちばん} 好{す}きです",
+       "mode": "quiz",
+       "atLine": 7,
+       "answerLine": 8
+      }
+     ],
+     "mode": "quiz"
+    },
+    "accent": "timer_ring",
+    "overlay": {
+     "kind": "progress_pill",
+     "total": 4
+    },
+    "accent_at": 4.644,
+    "accent_duration": 5.0
+   }
+  },
+  {
+   "id": 123,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_pointing.png"
+  },
+  {
+   "id": 124,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "listening.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_listening.png"
+  },
+  {
+   "id": 125,
+   "kind": "patch",
+   "target": {
+    "$ref": 122
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/1/sprite",
+     "value": "izumi-vn/izumi_travel/O01_listening.png"
+    }
+   ]
+  },
+  {
+   "id": 126,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "listening.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_listening.png"
+  },
+  {
+   "id": 127,
+   "kind": "patch",
+   "target": {
+    "$ref": 122
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/3/sprite",
+     "value": "izumi-vn/izumi_travel/O01_listening.png"
+    }
+   ]
+  },
+  {
+   "id": 128,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "listening.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_listening.png"
+  },
+  {
+   "id": 129,
+   "kind": "patch",
+   "target": {
+    "$ref": 122
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/5/sprite",
+     "value": "izumi-vn/izumi_travel/O01_listening.png"
+    }
+   ]
+  },
+  {
+   "id": 130,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "listening.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_listening.png"
+  },
+  {
+   "id": 131,
+   "kind": "patch",
+   "target": {
+    "$ref": 122
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/7/sprite",
+     "value": "izumi-vn/izumi_travel/O01_listening.png"
+    }
+   ]
+  },
+  {
+   "id": 132,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "happy.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_happy.png"
+  },
+  {
+   "id": 133,
+   "kind": "patch",
+   "target": {
+    "$ref": 122
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/9/sprite",
+     "value": "izumi-vn/izumi_travel/O01_happy.png"
+    }
+   ]
+  },
+  {
+   "id": 134,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    71,
+    71,
+    "video/broll/16x9/broll_cafe_study.mp4",
+    "smile.png"
+   ],
+   "kwargs": {
+    "bubbles": {
+     "$dict": [
+      [
+       71,
+       {
+        "$tuple": [
+         "会話{かいわ}ステップ1：聞{き}こう",
+         "Nghe trọn vẹn hội thoại mẫu"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 71,
+    "until_cue": 71,
+    "background": "video/broll/16x9/broll_cafe_study.mp4",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ステップ一{いち}。まずふみさんとはなさんの会話{かいわ}を通{とお}して聞{き}きましょう。",
+      "vi": "Bước 1: Trước hết, mình cùng nghe trọn vẹn hội thoại giữa Fumi và Hana.",
+      "sprite": "izumi-vn/izumi_travel/O01_smile.png",
+      "bubble": {
+       "word": "会話{かいわ}ステップ1：聞{き}こう",
+       "meaning": "Nghe trọn vẹn hội thoại mẫu"
+      }
+     }
+    ],
+    "sprite": "izumi-vn/izumi_travel/O01_smile.png",
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    }
+   }
+  },
+  {
+   "id": 135,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "smile.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_smile.png"
+  },
+  {
+   "id": 136,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.dialogue",
+   "args": [
+    {
+     "$ref": 1
+    },
+    72,
+    79
+   ],
+   "kwargs": {
+    "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+    "title": "ステップ1：お昼{ひる}の会話{かいわ}",
+    "layout": "bubbles"
+   },
+   "result": {
+    "template": "dialogue",
+    "cue": 72,
+    "until_cue": 79,
+    "lines": [
+     {
+      "who": "ふみ",
+      "text": "はなさん、きのうのラーメン屋{や}はどうでしたか。",
+      "vi": "Hana ơi, quán ramen hôm qua thế nào?",
+      "cue": 72
+     },
+     {
+      "who": "はな",
+      "text": "スープは少{すこ}し辛{から}かったですが、とてもおいしかったです。",
+      "vi": "Nước dùng hơi cay một chút nhưng ngon lắm ạ.",
+      "cue": 73
+     },
+     {
+      "who": "ふみ",
+      "text": "店{みせ}はにぎやかでしたか。",
+      "vi": "Quán có đông vui không?",
+      "cue": 74
+     },
+     {
+      "who": "はな",
+      "text": "いいえ、あまりにぎやかじゃありませんでした。静{しず}かでしたよ。",
+      "vi": "Không, không náo nhiệt lắm đâu ạ. Yên tĩnh lắm.",
+      "cue": 75
+     },
+     {
+      "who": "ふみ",
+      "text": "よかったですね。今日{きょう}はカレーとうどんとどちらがいいですか。",
+      "vi": "Tốt quá rồi. Hôm nay cà ri hay udon, em thích món nào hơn?",
+      "cue": 76
+     },
+     {
+      "who": "はな",
+      "text": "うどんのほうが軽{かる}くていいですね。駅{えき}より安{やす}いですよ。",
+      "vi": "Mì udon nhẹ bụng hơn nên hợp đấy. Lại rẻ hơn gần ga nữa!",
+      "cue": 77
+     },
+     {
+      "who": "ふみ",
+      "text": "日本料理{にほんりょうり}で何{なに}がいちばん好{す}きですか。",
+      "vi": "Trong các món Nhật, Hana thích món gì nhất?",
+      "cue": 78
+     },
+     {
+      "who": "はな",
+      "text": "わたしはてんぷらがいちばん好{す}きです！",
+      "vi": "Em thích tempura nhất ạ!",
+      "cue": 79
+     }
+    ],
+    "layout": "bubbles",
+    "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+    "title": "ステップ1：お昼{ひる}の会話{かいわ}"
+   }
+  },
+  {
+   "id": 137,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 8
+    },
+    72,
+    79
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 138,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    72
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 139,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:TimePoint.relative_to",
+   "args": [
+    {
+     "$ref": 138
+    },
+    407.358
+   ],
+   "kwargs": {},
+   "result": 0.0
+  },
+  {
+   "id": 140,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.conv",
+   "args": [
+    {
+     "$ref": 1
+    },
+    {
+     "$ref": 136
+    },
+    72,
+    79
+   ],
+   "kwargs": {
+    "sfx": [
+     {
+      "kind": "pop",
+      "at_s": 0.0
+     }
+    ]
+   },
+   "result": {
+    "$ref": 136
+   }
+  },
+  {
+   "id": 141,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:drills",
+   "args": [
+    "ステップ2：まねして言{い}おう",
+    [
+     {
+      "$tuple": [
+       "きのうの ラーメン屋{や}",
+       "はどうでしたか。",
+       81
+      ]
+     },
+     {
+      "$tuple": [
+       "スープは 少{すこ}し",
+       "辛{から}かったです。",
+       82
+      ]
+     },
+     {
+      "$tuple": [
+       "うどんのほうが",
+       "軽{かる}くて いいですね。",
+       83
+      ]
+     },
+     {
+      "$tuple": [
+       "てんぷらが",
+       "いちばん 好{す}きです。",
+       84
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "mode": "attach"
+   },
+   "result": {
+    "title": "ステップ2：まねして言{い}おう",
+    "drills": [
+     {
+      "prompt": "きのうの ラーメン屋{や}",
+      "answer": "はどうでしたか。",
+      "word": "きのうの ラーメン屋{や}",
+      "tail": "はどうでしたか。",
+      "mode": "attach",
+      "at": 81
+     },
+     {
+      "prompt": "スープは 少{すこ}し",
+      "answer": "辛{から}かったです。",
+      "word": "スープは 少{すこ}し",
+      "tail": "辛{から}かったです。",
+      "mode": "attach",
+      "at": 82
+     },
+     {
+      "prompt": "うどんのほうが",
+      "answer": "軽{かる}くて いいですね。",
+      "word": "うどんのほうが",
+      "tail": "軽{かる}くて いいですね。",
+      "mode": "attach",
+      "at": 83
+     },
+     {
+      "prompt": "てんぷらが",
+      "answer": "いちばん 好{す}きです。",
+      "word": "てんぷらが",
+      "tail": "いちばん 好{す}きです。",
+      "mode": "attach",
+      "at": 84
+     }
+    ],
+    "mode": "attach"
+   }
+  },
+  {
+   "id": 142,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    81
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 143,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    80,
+    84,
+    "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "pointing.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 141
+    },
+    "overlay": {
+     "kind": "progress_pill",
+     "total": 4
+    },
+    "accent": "mic_speak",
+    "accent_at": {
+     "$ref": 142
+    },
+    "accent_duration": 3.2
+   },
+   "result": {
+    "template": "vn",
+    "cue": 80,
+    "until_cue": 84,
+    "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ステップ二{に}。今度{こんど}は聞{き}いた後{あと}で、声{こえ}に出{だ}してまねしましょう！",
+      "vi": "Bước 2: Bây giờ nghe xong từng câu rồi đọc to nhại theo đúng ngữ điệu nhé!",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "きのうのラーメン屋{や}はどうでしたか。",
+      "vi": "Quán ramen hôm qua thế nào?",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "スープは少{すこ}し辛{から}かったですが、おいしかったです。",
+      "vi": "Nước dùng hơi cay nhưng ngon lắm ạ.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "うどんのほうが軽{かる}くていいですね。",
+      "vi": "Mì udon nhẹ bụng hơn nên hợp đấy.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "てんぷらがいちばん好{す}きです。",
+      "vi": "Em thích tempura nhất ạ.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_travel/O01_pointing.png",
+    "board": {
+     "title": "ステップ2：まねして言{い}おう",
+     "drills": [
+      {
+       "prompt": "きのうの ラーメン屋{や}",
+       "answer": "はどうでしたか。",
+       "word": "きのうの ラーメン屋{や}",
+       "tail": "はどうでしたか。",
+       "mode": "attach",
+       "atLine": 1
+      },
+      {
+       "prompt": "スープは 少{すこ}し",
+       "answer": "辛{から}かったです。",
+       "word": "スープは 少{すこ}し",
+       "tail": "辛{から}かったです。",
+       "mode": "attach",
+       "atLine": 2
+      },
+      {
+       "prompt": "うどんのほうが",
+       "answer": "軽{かる}くて いいですね。",
+       "word": "うどんのほうが",
+       "tail": "軽{かる}くて いいですね。",
+       "mode": "attach",
+       "atLine": 3
+      },
+      {
+       "prompt": "てんぷらが",
+       "answer": "いちばん 好{す}きです。",
+       "word": "てんぷらが",
+       "tail": "いちばん 好{す}きです。",
+       "mode": "attach",
+       "atLine": 4
+      }
+     ],
+     "mode": "attach"
+    },
+    "accent": "mic_speak",
+    "overlay": {
+     "kind": "progress_pill",
+     "total": 4
+    },
+    "accent_at": 6.481,
+    "accent_duration": 3.2
+   }
+  },
+  {
+   "id": 144,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_pointing.png"
+  },
+  {
+   "id": 145,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    85,
+    86,
+    "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "happy.png"
+   ],
+   "kwargs": {
+    "bubbles": {
+     "$dict": [
+      [
+       85,
+       {
+        "$tuple": [
+         "ステップ3：なりきり会話{かいわ}",
+         "Bước 3: Đóng vai thực chiến!"
+        ]
+       }
+      ],
+      [
+       86,
+       {
+        "$tuple": [
+         "あなたは「はなさん」役{やく}",
+         "Trả lời anh Fumi trong 5 giây!"
+        ]
+       }
+      ]
+     ]
+    },
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    }
+   },
+   "result": {
+    "template": "vn",
+    "cue": 85,
+    "until_cue": 86,
+    "background": "scenes/background/modern_office_lounge_illustration_edc3d104.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "リズムが上手{じょうず}ですね。では最後{さいご}のステップ三{さん}です！",
+      "vi": "Nhịp nói hay lắm! Giờ sang Bước 3 thực chiến nhé!",
+      "sprite": "izumi-vn/izumi_travel/O01_happy.png",
+      "bubble": {
+       "word": "ステップ3：なりきり会話{かいわ}",
+       "meaning": "Bước 3: Đóng vai thực chiến!"
+      }
+     },
+     {
+      "who": "いずみ先生",
+      "text": "あなたは「はなさん」役{やく}で、五秒{ごびょう}で答{こた}えてね！",
+      "vi": "Bạn đóng vai Hana, nhìn gợi ý và trả lời anh Fumi trong 5 giây nhé!",
+      "sprite": "izumi-vn/izumi_travel/O01_happy.png",
+      "bubble": {
+       "word": "あなたは「はなさん」役{やく}",
+       "meaning": "Trả lời anh Fumi trong 5 giây!"
+      }
+     }
+    ],
+    "sprite": "izumi-vn/izumi_travel/O01_happy.png",
+    "overlay": {
+     "kind": "line_badge",
+     "label": "文法",
+     "color": "#D63329"
+    }
+   }
+  },
+  {
+   "id": 146,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "happy.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_happy.png"
+  },
+  {
+   "id": 147,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_pointing.png"
+  },
+  {
+   "id": 148,
+   "kind": "patch",
+   "target": {
+    "$ref": 145
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/1/sprite",
+     "value": "izumi-vn/izumi_travel/O01_pointing.png"
+    }
+   ]
+  },
+  {
+   "id": 149,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:drills",
+   "args": [
+    "ステップ3：なりきり会話{かいわ}",
+    [
+     {
+      "$tuple": [
+       "きのう・寒{さむ}い",
+       "寒{さむ}かったです",
+       87,
+       88
+      ]
+     },
+     {
+      "$tuple": [
+       "お茶{ちゃ}とコーヒー・お茶{ちゃ}",
+       "お茶{ちゃ}のほうが いいです",
+       89,
+       90
+      ]
+     },
+     {
+      "$tuple": [
+       "季節{きせつ}・秋{あき}",
+       "秋{あき}が いちばん 好{す}きです",
+       91,
+       92
+      ]
+     }
+    ]
+   ],
+   "kwargs": {
+    "mode": "quiz"
+   },
+   "result": {
+    "title": "ステップ3：なりきり会話{かいわ}",
+    "drills": [
+     {
+      "prompt": "きのう・寒{さむ}い",
+      "answer": "寒{さむ}かったです",
+      "word": "きのう・寒{さむ}い",
+      "tail": "寒{さむ}かったです",
+      "mode": "quiz",
+      "at": 87,
+      "answerAt": 88
+     },
+     {
+      "prompt": "お茶{ちゃ}とコーヒー・お茶{ちゃ}",
+      "answer": "お茶{ちゃ}のほうが いいです",
+      "word": "お茶{ちゃ}とコーヒー・お茶{ちゃ}",
+      "tail": "お茶{ちゃ}のほうが いいです",
+      "mode": "quiz",
+      "at": 89,
+      "answerAt": 90
+     },
+     {
+      "prompt": "季節{きせつ}・秋{あき}",
+      "answer": "秋{あき}が いちばん 好{す}きです",
+      "word": "季節{きせつ}・秋{あき}",
+      "tail": "秋{あき}が いちばん 好{す}きです",
+      "mode": "quiz",
+      "at": 91,
+      "answerAt": 92
+     }
+    ],
+    "mode": "quiz"
+   }
+  },
+  {
+   "id": 150,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    92
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 151,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    87,
+    93,
+    "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+    "listening.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 149
+    },
+    "overlay": {
+     "kind": "progress_pill",
+     "total": 3
+    },
+    "accent": "badge_sparkle",
+    "accent_at": {
+     "$ref": 150
+    },
+    "accent_duration": 2.4
+   },
+   "result": {
+    "template": "vn",
+    "cue": 87,
+    "until_cue": 93,
+    "background": "scenes/background/cozy_japanese_cafe_interior_illu__40279dfc.webp",
+    "lines": [
+     {
+      "who": "ふみ",
+      "text": "きのうの旅行{りょこう}、寒{さむ}かったですか。",
+      "vi": "Chuyến đi hôm qua có lạnh không?",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "はい、とても寒{さむ}かったです。",
+      "vi": "Vâng, lạnh lắm ạ.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "お茶{ちゃ}とコーヒーと、どちらがいいですか。",
+      "vi": "Trà hay cà phê, bạn thích món nào hơn?",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "お茶{ちゃ}のほうがいいです。",
+      "vi": "Tôi thích trà hơn ạ.",
+      "sprite": "cast/hana/hana_office/O01_neutral.png"
+     },
+     {
+      "who": "ふみ",
+      "text": "季節{きせつ}でいつがいちばん好{す}きですか。",
+      "vi": "Trong các mùa, bạn thích mùa nào nhất?",
+      "sprite": "cast/fumi/fumi_office/O01_neutral.png"
+     },
+     {
+      "who": "はな",
+      "text": "秋{あき}がいちばん好{す}きです！",
+      "vi": "Tôi thích mùa thu nhất ạ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "三{みっ}つのステップ、大成功{だいせいこう}ですね！",
+      "vi": "Hoàn thành xuất sắc cả 3 bước hội thoại rồi đấy!",
+      "sprite": "izumi-vn/izumi_travel/O01_listening.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_travel/O01_listening.png",
+    "board": {
+     "title": "ステップ3：なりきり会話{かいわ}",
+     "drills": [
+      {
+       "prompt": "きのう・寒{さむ}い",
+       "answer": "寒{さむ}かったです",
+       "word": "きのう・寒{さむ}い",
+       "tail": "寒{さむ}かったです",
+       "mode": "quiz",
+       "atLine": 0,
+       "answerLine": 1
+      },
+      {
+       "prompt": "お茶{ちゃ}とコーヒー・お茶{ちゃ}",
+       "answer": "お茶{ちゃ}のほうが いいです",
+       "word": "お茶{ちゃ}とコーヒー・お茶{ちゃ}",
+       "tail": "お茶{ちゃ}のほうが いいです",
+       "mode": "quiz",
+       "atLine": 2,
+       "answerLine": 3
+      },
+      {
+       "prompt": "季節{きせつ}・秋{あき}",
+       "answer": "秋{あき}が いちばん 好{す}きです",
+       "word": "季節{きせつ}・秋{あき}",
+       "tail": "秋{あき}が いちばん 好{す}きです",
+       "mode": "quiz",
+       "atLine": 4,
+       "answerLine": 5
+      }
+     ],
+     "mode": "quiz"
+    },
+    "accent": "badge_sparkle",
+    "overlay": {
+     "kind": "progress_pill",
+     "total": 3
+    },
+    "accent_at": 28.518,
+    "accent_duration": 2.4
+   }
+  },
+  {
+   "id": 152,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "happy.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_happy.png"
+  },
+  {
+   "id": 153,
+   "kind": "patch",
+   "target": {
+    "$ref": 151
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/6/sprite",
+     "value": "izumi-vn/izumi_travel/O01_happy.png"
+    }
+   ]
+  },
+  {
+   "id": 154,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 8
+    },
+    94,
+    95
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 155,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    94
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 156,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:TimePoint.relative_to",
+   "args": [
+    {
+     "$ref": 155
+    },
+    528.347
+   ],
+   "kwargs": {},
+   "result": 0.0
+  },
+  {
+   "id": 157,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    94,
+    95,
+    "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "smile.png"
+   ],
+   "kwargs": {
+    "bubbles": {
+     "$dict": [
+      [
+       94,
+       {
+        "$tuple": [
+         "クイズに挑戦{ちょうせん}！",
+         "Thử thách 3 câu trắc nghiệm"
+        ]
+       }
+      ],
+      [
+       95,
+       {
+        "$tuple": [
+         "全問{ぜんもん}正解{せいかい}をめざそう！",
+         "Cẩn thận các bẫy nhé!"
+        ]
+       }
+      ]
+     ]
+    },
+    "sfx": [
+     {
+      "kind": "whoosh",
+      "at_s": 0.0
+     }
+    ]
+   },
+   "result": {
+    "template": "vn",
+    "cue": 94,
+    "until_cue": 95,
+    "background": "scenes/background/japanese_corporate_seminar_class__b111b3da.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "最後{さいご}に三問{さんもん}のクイズで、ひっかけに勝{か}てるか試{ため}しましょう。",
+      "vi": "Cuối cùng mình thử thách 3 câu trắc nghiệm xem có thắng được các bẫy không nhé!",
+      "sprite": "izumi-vn/izumi_travel/O01_smile.png",
+      "bubble": {
+       "word": "クイズに挑戦{ちょうせん}！",
+       "meaning": "Thử thách 3 câu trắc nghiệm"
+      }
+     },
+     {
+      "who": "はな",
+      "text": "今度{こんど}こそ全問{ぜんもん}正解{せいかい}します！",
+      "vi": "Lần này nhất định em sẽ làm đúng hết!",
+      "sprite": "cast/hana/hana_office/O01_happy.png",
+      "bubble": {
+       "word": "全問{ぜんもん}正解{せいかい}をめざそう！",
+       "meaning": "Cẩn thận các bẫy nhé!"
+      }
+     }
+    ],
+    "sprite": "izumi-vn/izumi_travel/O01_smile.png",
+    "sfx": [
+     {
+      "kind": "whoosh",
+      "at_s": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": 158,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "smile.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_smile.png"
+  },
+  {
+   "id": 159,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.utterance",
+   "args": [
+    {
+     "$ref": 8
+    },
+    96
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "Utterance"
+   }
+  },
+  {
+   "id": 160,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    96,
+    97
+   ],
+   "kwargs": {
+    "question": "きのうの コンサートは（　）。",
+    "options": [
+     "たのしいでした",
+     "たのしかったです",
+     "たのしくでした"
+    ],
+    "answer": 1,
+    "explain": "い形容詞{けいようし}は「い」を取{と}って「かった」",
+    "delay": 4.5,
+    "title": "クイズ 1/3",
+    "think": 5
+   },
+   "result": {
+    "template": "practice",
+    "cue": 96,
+    "until_cue": 97,
+    "title": "クイズ 1/3",
+    "question": "きのうの コンサートは（　）。",
+    "options": [
+     "たのしいでした",
+     "たのしかったです",
+     "たのしくでした"
+    ],
+    "answer": 1,
+    "think": 5,
+    "delay": 4.5,
+    "explain": "い形容詞{けいようし}は「い」を取{と}って「かった」"
+   }
+  },
+  {
+   "id": 161,
+   "kind": "patch",
+   "target": {
+    "$ref": 160
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "practice",
+      "cue": 96,
+      "until_cue": 97,
+      "title": "クイズ 1/3",
+      "question": "きのうの コンサートは（　）。",
+      "options": [
+       "たのしいでした",
+       "たのしかったです",
+       "たのしくでした"
+      ],
+      "answer": 1,
+      "think": 5,
+      "delay": 4.5,
+      "explain": "い形容詞{けいようし}は「い」を取{と}って「かった」",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp"
+     }
+    }
+   ]
+  },
+  {
+   "id": 162,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_pointing.png"
+  },
+  {
+   "id": 163,
+   "kind": "patch",
+   "target": {
+    "$ref": 160
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "practice",
+      "cue": 96,
+      "until_cue": 97,
+      "title": "クイズ 1/3",
+      "question": "きのうの コンサートは（　）。",
+      "options": [
+       "たのしいでした",
+       "たのしかったです",
+       "たのしくでした"
+      ],
+      "answer": 1,
+      "think": 5,
+      "delay": 4.5,
+      "explain": "い形容詞{けいようし}は「い」を取{と}って「かった」",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_travel/O01_pointing.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 164,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.utterance",
+   "args": [
+    {
+     "$ref": 8
+    },
+    98
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "Utterance"
+   }
+  },
+  {
+   "id": 165,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    98,
+    99
+   ],
+   "kwargs": {
+    "question": "先週{せんしゅう}の 天気{てんき}は とても（　）。",
+    "options": [
+     "いかったです",
+     "いいでした",
+     "よかったです"
+    ],
+    "answer": 2,
+    "explain": "「いい」の過去{かこ}は「よかった」",
+    "delay": 4.0,
+    "title": "クイズ 2/3",
+    "think": 5
+   },
+   "result": {
+    "template": "practice",
+    "cue": 98,
+    "until_cue": 99,
+    "title": "クイズ 2/3",
+    "question": "先週{せんしゅう}の 天気{てんき}は とても（　）。",
+    "options": [
+     "いかったです",
+     "いいでした",
+     "よかったです"
+    ],
+    "answer": 2,
+    "think": 5,
+    "delay": 4.0,
+    "explain": "「いい」の過去{かこ}は「よかった」"
+   }
+  },
+  {
+   "id": 166,
+   "kind": "patch",
+   "target": {
+    "$ref": 165
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "practice",
+      "cue": 98,
+      "until_cue": 99,
+      "title": "クイズ 2/3",
+      "question": "先週{せんしゅう}の 天気{てんき}は とても（　）。",
+      "options": [
+       "いかったです",
+       "いいでした",
+       "よかったです"
+      ],
+      "answer": 2,
+      "think": 5,
+      "delay": 4.0,
+      "explain": "「いい」の過去{かこ}は「よかった」",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp"
+     }
+    }
+   ]
+  },
+  {
+   "id": 167,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "thinking.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_thinking.png"
+  },
+  {
+   "id": 168,
+   "kind": "patch",
+   "target": {
+    "$ref": 165
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "practice",
+      "cue": 98,
+      "until_cue": 99,
+      "title": "クイズ 2/3",
+      "question": "先週{せんしゅう}の 天気{てんき}は とても（　）。",
+      "options": [
+       "いかったです",
+       "いいでした",
+       "よかったです"
+      ],
+      "answer": 2,
+      "think": 5,
+      "delay": 4.0,
+      "explain": "「いい」の過去{かこ}は「よかった」",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_travel/O01_thinking.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 169,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.utterance",
+   "args": [
+    {
+     "$ref": 8
+    },
+    100
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "Utterance"
+   }
+  },
+  {
+   "id": 170,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.practice",
+   "args": [
+    {
+     "$ref": 1
+    },
+    100,
+    101
+   ],
+   "kwargs": {
+    "question": "スポーツで（　）がいちばん おもしろいですか。",
+    "options": [
+     "どちら",
+     "どれ",
+     "なに"
+    ],
+    "answer": 2,
+    "explain": "3つ以上{いじょう}のグループは「なに」",
+    "delay": 4.5,
+    "title": "クイズ 3/3",
+    "think": 5
+   },
+   "result": {
+    "template": "practice",
+    "cue": 100,
+    "until_cue": 101,
+    "title": "クイズ 3/3",
+    "question": "スポーツで（　）がいちばん おもしろいですか。",
+    "options": [
+     "どちら",
+     "どれ",
+     "なに"
+    ],
+    "answer": 2,
+    "think": 5,
+    "delay": 4.5,
+    "explain": "3つ以上{いじょう}のグループは「なに」"
+   }
+  },
+  {
+   "id": 171,
+   "kind": "patch",
+   "target": {
+    "$ref": 170
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "practice",
+      "cue": 100,
+      "until_cue": 101,
+      "title": "クイズ 3/3",
+      "question": "スポーツで（　）がいちばん おもしろいですか。",
+      "options": [
+       "どちら",
+       "どれ",
+       "なに"
+      ],
+      "answer": 2,
+      "think": 5,
+      "delay": 4.5,
+      "explain": "3つ以上{いじょう}のグループは「なに」",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp"
+     }
+    }
+   ]
+  },
+  {
+   "id": 172,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "happy.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_happy.png"
+  },
+  {
+   "id": 173,
+   "kind": "patch",
+   "target": {
+    "$ref": 170
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": {
+      "template": "practice",
+      "cue": 100,
+      "until_cue": 101,
+      "title": "クイズ 3/3",
+      "question": "スポーツで（　）がいちばん おもしろいですか。",
+      "options": [
+       "どちら",
+       "どれ",
+       "なに"
+      ],
+      "answer": 2,
+      "think": 5,
+      "delay": 4.5,
+      "explain": "3つ以上{いじょう}のグループは「なに」",
+      "background": "scenes/background/empty_classroom_with_sunlight_st__cea25e80.webp",
+      "sprite": "izumi-vn/izumi_travel/O01_happy.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": 174,
+   "kind": "call",
+   "fn": "scripts.vislib.boards:cards",
+   "args": [
+    "日本{にほん}の会話{かいわ}マナー",
+    [
+     {
+      "$tuple": [
+       "天気{てんき}のあいさつ",
+       "Mở chuyện bằng thời tiết",
+       "🌤️",
+       103
+      ]
+     },
+     {
+      "$tuple": [
+       "どちらも いいですね",
+       "Khen cả hai giữ hòa khí",
+       "🤝",
+       104
+      ]
+     }
+    ]
+   ],
+   "kwargs": {},
+   "result": {
+    "title": "日本{にほん}の会話{かいわ}マナー",
+    "style": "cards",
+    "rows": [
+     {
+      "jp": "天気{てんき}のあいさつ",
+      "vi": "Mở chuyện bằng thời tiết",
+      "at": 103,
+      "icon": "🌤️"
+     },
+     {
+      "jp": "どちらも いいですね",
+      "vi": "Khen cả hai giữ hòa khí",
+      "at": 104,
+      "icon": "🤝"
+     }
+    ]
+   }
+  },
+  {
+   "id": 175,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    104
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 176,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.span",
+   "args": [
+    {
+     "$ref": 8
+    },
+    102,
+    105
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimeAnchor"
+   }
+  },
+  {
+   "id": 177,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:AudioManifest.at",
+   "args": [
+    {
+     "$ref": 8
+    },
+    102
+   ],
+   "kwargs": {},
+   "result": {
+    "$opaque": "TimePoint"
+   }
+  },
+  {
+   "id": 178,
+   "kind": "call",
+   "fn": "scripts.vislib.timelock:TimePoint.relative_to",
+   "args": [
+    {
+     "$ref": 177
+    },
+    586.888
+   ],
+   "kwargs": {},
+   "result": 0.0
+  },
+  {
+   "id": 179,
+   "kind": "call",
+   "fn": "scripts.vislib.builder:Lesson.vn",
+   "args": [
+    {
+     "$ref": 1
+    },
+    102,
+    105,
+    "scenes/background/shrine_entrance_with_cherry_blos__ea2df22e.webp",
+    "smile.png"
+   ],
+   "kwargs": {
+    "board": {
+     "$ref": 174
+    },
+    "overlay": {
+     "kind": "luminous_ribbon"
+    },
+    "accent": "badge_heart",
+    "accent_at": {
+     "$ref": 175
+    },
+    "accent_duration": 2.4,
+    "sfx": [
+     {
+      "kind": "ethereal_swell",
+      "at_s": 0.0
+     }
+    ]
+   },
+   "result": {
+    "template": "vn",
+    "cue": 102,
+    "until_cue": 105,
+    "background": "scenes/background/shrine_entrance_with_cherry_blos__ea2df22e.webp",
+    "lines": [
+     {
+      "who": "いずみ先生",
+      "text": "ここで日本{にほん}の会話{かいわ}マナーを二{ふた}つ紹介{しょうかい}します。",
+      "vi": "Cô giới thiệu hai nét văn hóa giao tiếp tinh tế của Nhật nhé.",
+      "sprite": "izumi-vn/izumi_travel/O01_smile.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "一{ひと}つ目{め}は、天気{てんき}のあいさつから会話{かいわ}を始{はじ}めること。",
+      "vi": "Thứ nhất là rất hay mở đầu câu chuyện bằng lời hỏi thăm thời tiết.",
+      "sprite": "izumi-vn/izumi_travel/O01_smile.png"
+     },
+     {
+      "who": "いずみ先生",
+      "text": "二{ふた}つ目{め}は、選{えら}びにくい時{とき}「どちらもいいですね」と言{い}うこと。",
+      "vi": "Thứ hai là khi khó chọn một trong hai, nói 'dochiramo ii desu ne' cho khéo.",
+      "sprite": "izumi-vn/izumi_travel/O01_smile.png"
+     },
+     {
+      "who": "はな",
+      "text": "相手{あいて}を傷{きず}つけない、優{やさ}しい言葉{ことば}ですね！",
+      "vi": "Thật là cách nói dịu dàng không làm phật lòng ai cô nhỉ!",
+      "sprite": "cast/hana/hana_office/O01_happy.png"
+     }
+    ],
+    "sprite": "izumi-vn/izumi_travel/O01_smile.png",
+    "board": {
+     "title": "日本{にほん}の会話{かいわ}マナー",
+     "style": "cards",
+     "rows": [
+      {
+       "jp": "天気{てんき}のあいさつ",
+       "vi": "Mở chuyện bằng thời tiết",
+       "icon": "🌤️",
+       "atLine": 1
+      },
+      {
+       "jp": "どちらも いいですね",
+       "vi": "Khen cả hai giữ hòa khí",
+       "icon": "🤝",
+       "atLine": 2
+      }
+     ]
+    },
+    "accent": "badge_heart",
+    "overlay": {
+     "kind": "luminous_ribbon"
+    },
+    "sfx": [
+     {
+      "kind": "ethereal_swell",
+      "at_s": 0.0
+     }
+    ],
+    "accent_at": 9.653,
+    "accent_duration": 2.4
+   }
+  },
+  {
+   "id": 180,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "smile.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_smile.png"
+  },
+  {
+   "id": 181,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "pointing.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_pointing.png"
+  },
+  {
+   "id": 182,
+   "kind": "patch",
+   "target": {
+    "$ref": 179
+   },
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/lines/1/sprite",
+     "value": "izumi-vn/izumi_travel/O01_pointing.png"
+    }
+   ]
+  },
+  {
+   "id": 183,
+   "kind": "call",
+   "fn": "scripts.vislib.presets:resolve_sprite",
+   "args": [
+    "izumi_travel",
+    "happy.png"
+   ],
+   "kwargs": {},
+   "result": "izumi-vn/izumi_travel/O01_happy.png"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "minna-12.outro.json",
+   "sha256": "aabb699abb478e8b1a1b5044c95b192d50c58c79684cdd1ca354d7e4d91204d4",
+   "op": 3
+  }
+ ],
+ "raised": "AttributeError",
+ "complete": true,
+ "issues": []
+}

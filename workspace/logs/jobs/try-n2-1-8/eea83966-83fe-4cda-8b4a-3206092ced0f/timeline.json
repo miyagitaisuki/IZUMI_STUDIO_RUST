@@ -1,0 +1,59 @@
+{
+  "job_id": "eea83966-83fe-4cda-8b4a-3206092ced0f",
+  "lesson": "try-n2-1-8",
+  "status": "done",
+  "total_duration_ms": 167352,
+  "corrupt_lines": 0,
+  "phases": [
+    {
+      "phase": "job_start",
+      "status": "started",
+      "elapsed_ms": 0,
+      "ts_ms": 1796877846716
+    },
+    {
+      "phase": "completed",
+      "status": "done",
+      "elapsed_ms": 167371,
+      "ts_ms": 1796878014089
+    }
+  ],
+  "stages": [
+    {
+      "stage": "short render",
+      "phase": "render",
+      "start_ts_ms": 1796877846716,
+      "finish_ts_ms": 1796878001882,
+      "duration_ms": 155160,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "short mix",
+      "phase": "export",
+      "start_ts_ms": 1796878001883,
+      "finish_ts_ms": 1796878005068,
+      "duration_ms": 3180,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "short logo",
+      "phase": "export",
+      "start_ts_ms": 1796878005069,
+      "finish_ts_ms": 1796878011375,
+      "duration_ms": 6305,
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "stage": "short qc",
+      "phase": "qc",
+      "start_ts_ms": 1796878011376,
+      "finish_ts_ms": 1796878014085,
+      "duration_ms": 2707,
+      "status": "done",
+      "exit_code": 0
+    }
+  ]
+}
