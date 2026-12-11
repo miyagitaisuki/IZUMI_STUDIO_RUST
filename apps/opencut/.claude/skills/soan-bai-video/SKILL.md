@@ -14,8 +14,8 @@ description: Skill hợp nhất cho xưởng OpenCut IMEJI: (1) Soạn video bà
 Đầu ra trong `lessons/<ten>/` (đã gitignore):
 - `<ten>.script.vi.txt`: kịch bản textts, mỗi câu một dòng `[vai] câu tiếng Nhật // bản dịch Việt`.
 - `<ten>.intro.json` & `<ten>.outro.json`: scene mở đầu & kết bài dùng `avatar: "izumi-vn"`, giọng `1431611904` (không nhắc `QBank` ở outro).
-- `make_visuals.py`: **file Python bắt buộc** import từ "Nhà kho tổng" `scripts/vislib/` (`from scripts.vislib import *`) để sinh `<ten>.visuals.json` (không viết tay `.visuals.json`).
-- `<ten>.visuals.json`: cảnh minh họa sinh từ `make_visuals.py`, `cue` = số thứ tự dòng nói (0 = dòng nói đầu tiên; dòng `[pause=...]` và dòng `#` không tính).
+- `visuals.toml`: **nguồn dựng cảnh duy nhất** (dữ liệu thuần, mẫu ở `docs/VISUALS-TOML-MAU.md`); `izumi pipeline build` sinh `<ten>.visuals.json` từ đây (không viết tay `.visuals.json`).
+- `<ten>.visuals.json`: cảnh minh họa sinh từ `visuals.toml`, `cue` = số thứ tự dòng nói (0 = dòng nói đầu tiên; dòng `[pause=...]` và dòng `#` không tính).
 
 ## 1. Hỏi nhanh (chỉ hỏi phần chưa rõ)
 Hỏi số bài Minna (hoặc chủ đề), cấp độ (mặc định N5 với bài 1–25, N4 với bài 26–50), mục tiêu thời lượng (mặc định **> 8 phút / > 480 s** để mở kiếm tiền YouTube), và có câu hỏi QBank để dùng lại hay không.
@@ -159,8 +159,8 @@ Nếu bạn thấy bài học hữu ích, hãy đăng ký kênh để xem các b
 ## 7. Chuẩn hình ảnh bắt buộc (chốt 2026-11-24)
 
 Áp dụng **bắt buộc** cho mọi video bài giảng mới theo mô hình **"Nhà kho tổng"** `scripts/vislib/` (xem bảng tra cứu tại `scripts/vislib/CATALOG.md`):
-- Mọi bài học mới **bắt buộc** khởi tạo bằng `python -m scripts.vislib init <ten> --outfit <izumi_...>` (hoặc nộp `lessons/<ten>/make_visuals.py` import `from scripts.vislib import *`) và chạy nó để sinh `<ten>.intro.json`, `<ten>.outro.json`, `<ten>.visuals.json` (không viết `.visuals.json` thủ công, không tự chế lại `cards`, `doc`, `chalk`, `BG`...). Hàm `L.save(..., strict=True)` tự kiểm tra Content Guardrail ngay bằng Python.
-- **Khi thiếu bảng biểu hoặc hiệu ứng mới:** phải (1) khai báo & thêm component vào `scripts/vislib/` (`boards.py` / `presets.py` / `builder.py` + `__init__.py`), (2) cập nhật `scripts/vislib/CATALOG.md`, rồi (3) nộp `lessons/<ten>/make_visuals.py` gọi component đó. (`lessons/_vislib.py` chỉ còn là shim tương thích cho các bài cũ.)
+- Mọi bài học mới **bắt buộc** nộp `lessons/<ten>/visuals.toml` (không viết `.visuals.json` thủ công, không tự chế lại `cards`, `doc`, `chalk`, `BG`...), kiểm bằng `izumi gate coder lessons/<ten>` rồi dựng bằng `izumi pipeline build lessons/<ten> --visuals toml`; Content Guardrail chạy trong gate và bước dựng.
+- **Khi thiếu bảng biểu hoặc hiệu ứng mới:** phải (1) thêm component vào `visuals.toml` hoặc `custom_scenes/*.tsx`, (2) cập nhật `scripts/vislib/CATALOG.md`, rồi (3) chạy lại `izumi gate coder lessons/<ten>`.
 
 1. **Khung liệt kê = thẻ to** (`board.style: "cards"`): tối đa 6 thẻ/khung (10 mục thì chia 5+5), mỗi thẻ có `icon` emoji theo nhóm và `atLine` để sáng lần lượt theo câu đang đọc. Chữ tự co để nằm 1 dòng (`fitSize`), nhưng vẫn giữ JP ≤ 23 ký tự, VI ≤ 30.
 2. **Văn bản mẫu = tờ giấy thật** (`board.document`, `doc()`): dùng cho 稟議書, 報告書, 議事録, thông báo… Có `stamps`/`decision` (ô đóng dấu, ô quyết định), các dòng có `id`; `marks` (target, nhãn ngắn, cue) làm phần đang giảng tô vàng + số ①② + chú thích bên phải. Tờ tự thu nhỏ khi nhiều dòng (~16 dòng tối đa, mỗi dòng ≤ 30 ký tự).

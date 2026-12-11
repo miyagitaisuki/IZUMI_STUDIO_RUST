@@ -7,7 +7,12 @@ if (-not (Get-Command gdrive -ErrorAction SilentlyContinue)) {
 }
 $pack = $PSScriptRoot
 $rootId = '1l24TWC0q-xIQ7bRejEO3pDaBRs7HsVHk'
-function DriveLs($id) { (gdrive readonly ls $id --max 200 --json 2>$null | Out-String | ConvertFrom-Json) }
+function DriveLs($id) {
+    $json = gdrive readonly ls $id --max 200 --json 2>$null | Out-String
+    # Liệt kê lỗi mà coi như rỗng thì sẽ tạo trùng file và thư mục: dừng hẳn.
+    if ($LASTEXITCODE -ne 0) { throw "không liệt kê được thư mục Drive $id" }
+    $json | ConvertFrom-Json
+}
 $fail = 0
 function Sync($localDir, $driveId) {
     $remote = @(DriveLs $driveId)
@@ -26,9 +31,13 @@ function Sync($localDir, $driveId) {
         if ($LASTEXITCODE -ne 0) { "FAIL $($f.FullName)"; $script:fail++ }
         Start-Sleep 2
     }
-    foreach ($d in Get-ChildItem $localDir -Directory) {
+    foreach ($d in Get-ChildItem $localDir -Directory | Where-Object { $_.Name -ne '__pycache__' }) {
         $r = $remote | Where-Object { $_.name -eq $d.Name } | Select-Object -First 1
-        if ($r) { Sync $d.FullName $r.id }
+        if (-not $r) {
+            gdrive mutate mkdir $d.Name --parent $driveId 2>&1 | Out-Null
+            $r = @(DriveLs $driveId) | Where-Object { $_.name -eq $d.Name } | Select-Object -First 1
+        }
+        if ($r) { Sync $d.FullName $r.id } else { "FAIL mkdir $($d.FullName)"; $script:fail++ }
     }
 }
 Sync $pack $rootId
