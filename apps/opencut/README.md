@@ -53,7 +53,7 @@ The Rust crates decode with the pinned FFmpeg in `crates/media`; their tasks run
 
 Ghi theo ngày, từ mới đến cũ. Số trong ngoặc là PR hoặc commit. Nguồn đầy đủ: `git log origin/main`.
 
-### 2026-12-11: Chốt skill director/coder và bộ luật video
+### 2026-12-11: Chốt skill director/coder và bộ luật video (`422bb55`)
 
 Skill director/coder tách theo `.claude/skills/` (gộp luật 10/12 của Nagi); cập nhật `.agent/rules`, skill `soan-bai-video` và mẫu trong gói Drive.
 
