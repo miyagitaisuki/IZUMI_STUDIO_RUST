@@ -66,3 +66,6 @@ node_modules/
 # Bản chạy shadow (1.6): copy bài + output render, không commit
 workspace/shadow/
 workspace/canary/
+
+# Video/backup do pipeline sinh ra: không commit (từng gây GH001 380MB)
+workspace/backups/

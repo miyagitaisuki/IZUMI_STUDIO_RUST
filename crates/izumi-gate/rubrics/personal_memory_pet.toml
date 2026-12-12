@@ -36,7 +36,8 @@ weight = 15
 min_score = 12
 
 [critic]
-anchors_dir = "crates/izumi-gate/rubrics/anchors/personal_memory_pet"
+# Chưa có bộ anchor ảnh cho profile này; xem ghi chú ở japanese_lesson_v1.toml.
+anchors_dir = ""
 penalize_irrelevant_assets = false
 penalize_style_clashing = true
 penalize_text_over_subject = true

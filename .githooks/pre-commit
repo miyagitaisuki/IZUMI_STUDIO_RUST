@@ -1,4 +1,13 @@
 #!/bin/sh
 # Block commits that leave an asset half-wired (must stay executable: mode 100755). Enable once per clone: git config core.hooksPath .githooks
-cd "$(git rev-parse --show-toplevel)/apps/opencut" || exit 1
-PYTHONUTF8=1 exec python scripts/test_assets.py
+root=$(git rev-parse --show-toplevel) || exit 1
+# Chặn file >100 MB trước: GitHub từ chối push (GH001) là mất cả lượt push.
+sh "$root/.githooks/check-large-files.sh" || exit 1
+# `apps/opencut/scripts/test_assets.py` không còn trong repo; chỉ chạy khi file tồn tại,
+# thay vì chặn mọi commit bằng lỗi "can't open file".
+if [ -f "$root/apps/opencut/scripts/test_assets.py" ]; then
+    cd "$root/apps/opencut" || exit 1
+    PYTHONUTF8=1 exec python scripts/test_assets.py
+fi
+echo "pre-commit: bỏ qua test_assets.py (không còn trong repo)" >&2
+exit 0

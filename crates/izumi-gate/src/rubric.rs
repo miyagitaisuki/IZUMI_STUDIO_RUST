@@ -322,3 +322,30 @@ fn toml_val_to_json(val: &TomlValue) -> Result<JsonValue, String> {
         TomlValue::Datetime(dt) => Ok(JsonValue::String(dt.value().to_string())),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Rubric không được trỏ vào thư mục anchor không tồn tại: khi đó Blind Critic
+    /// chấm chay nhưng log vẫn báo như có anchor, làm điểm cùng một bài lệch tới 8 điểm
+    /// giữa các lần chấm (79 ↔ 87) và không ai biết vì sao.
+    #[test]
+    fn builtin_profiles_do_not_point_at_missing_anchors() {
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .parent()
+            .and_then(Path::parent)
+            .expect("repo root");
+        for name in builtin_profile_names() {
+            let profile = load_rubric(name, None).expect("nạp profile dựng sẵn");
+            let dir = profile.critic.anchors_dir.trim();
+            if dir.is_empty() {
+                continue;
+            }
+            assert!(
+                repo_root.join(dir).is_dir(),
+                "profile {name} trỏ anchors_dir không tồn tại: {dir}"
+            );
+        }
+    }
+}

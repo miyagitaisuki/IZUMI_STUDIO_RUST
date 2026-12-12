@@ -36,7 +36,11 @@ weight = 20
 min_score = 15
 
 [critic]
-anchors_dir = "crates/izumi-gate/rubrics/anchors/japanese_lesson_v1"
+# Anchor ảnh chưa từng được commit (git ls-files không có crates/izumi-gate/rubrics/anchors/**).
+# Để chuỗi rỗng thay vì trỏ vào thư mục không tồn tại: log sẽ không còn cảnh báo
+# "anchors_dir not found" một cách sai lệch, và ai đọc rubric thấy đúng sự thật là
+# profile này chấm không anchor. Khi có bộ anchor thật thì đặt lại đường dẫn tại đây.
+anchors_dir = ""
 penalize_irrelevant_assets = true
 penalize_style_clashing = true
 penalize_text_over_subject = false
