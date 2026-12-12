@@ -25,6 +25,15 @@ static BOOKMARK: LazyLock<Regex> = LazyLock::new(|| {
     .expect("regex hằng hợp lệ")
 });
 
+/// Ô trống điền từ `（　）`, `( )`, `（）` — AivisSpeech nuốt dấu ngoặc, chỉ để lại
+/// khoảng lặng ~0,1 s nên người nghe tưởng câu đã đủ; thay bằng dấu lặng dài.
+static BLANK: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"[（(][\s\u{3000}]*[）)]").expect("regex hằng hợp lệ"));
+
+/// Dấu lặng thay cho ô trống khi gửi engine (đo thật: nghỉ 0,42–0,70 s thay vì 0,1 s).
+pub const BLANK_PAUSE: &str = "………";
+
+
 /// `_normalize_ruby_syntax`: `{kanji|reading}` thành `kanji{reading}`.
 fn normalize_ruby(text: &str) -> Cow<'_, str> {
     PIPE_RUBY.replace_all(text, |c: &regex::Captures<'_>| {
@@ -49,6 +58,13 @@ pub fn clean_text_for_tts(text: &str) -> String {
 /// `_plain_text`: văn bản bề mặt để đếm ký tự.
 pub fn plain_text(text: &str) -> String {
     clean_text_for_tts(text)
+}
+
+/// Chuỗi thật sự gửi engine đọc: như [`clean_text_for_tts`] nhưng ô trống điền từ
+/// `（　）` đổi thành [`BLANK_PAUSE`] để người học nghe ra chỗ trống.
+pub fn engine_spoken_text(text: &str) -> String {
+    let cleaned = clean_text_for_tts(text);
+    BLANK.replace_all(&cleaned, BLANK_PAUSE).into_owned()
 }
 
 /// `_reading_text`: thay `kanji{reading}` bằng cách đọc, bỏ bookmark và highlight.
@@ -147,5 +163,23 @@ mod tests {
     fn katakana_maps_hiragana_block_only() {
         assert_eq!(to_katakana("ぁあ"), "ァア");
         assert_eq!(to_katakana("漢a"), "漢a");
+    }
+
+    #[test]
+    fn engine_spoken_text_turns_blank_slot_into_pause() {
+        // Ô trống điền từ: engine phải nhận dấu lặng dài, không nhận ngoặc rỗng.
+        assert_eq!(
+            engine_spoken_text("台風{たいふう}の接近{せっきん}に（　）、沿岸部では高波に警戒が必要だ。"),
+            "台風の接近に………、沿岸部では高波に警戒が必要だ。"
+        );
+        for blank in ["( )", "(　)", "（）"] {
+            assert_eq!(
+                engine_spoken_text(&format!("雨が{blank}次第、被害の確認を始めます。")),
+                "雨が………次第、被害の確認を始めます。"
+            );
+        }
+        // Ngoặc có chữ thật và dấu lặng tác giả tự viết phải giữ nguyên.
+        assert_eq!(engine_spoken_text("はい(笑)。"), "はい(笑)。");
+        assert_eq!(engine_spoken_text("そう……ですか"), "そう……ですか");
     }
 }

@@ -7,7 +7,7 @@ from pydub.generators import Sine
 
 from core.builder import DEFAULT_TIMING
 from core.models import LineItem, Project, Role, Timing
-from core.parser import parse_script
+from core.parser import parse_script, to_plain, to_tts_text
 from providers.base import SynthRequest, TTSProvider
 from tts import cache_key, split_sentences, synth_all
 
@@ -23,6 +23,26 @@ def test_parenthesised_furigana_sends_only_kana():
 def test_ordinary_parentheses_are_kept():
     item = LineItem(id="L001", src_line=1, role="1", display="はい(笑)。AI(エーアイ)です", tts_text="", plain="")
     assert item.tts_text == "はい(笑)。AI(エーアイ)です"
+
+
+def test_blank_slot_becomes_audible_pause_for_engine():
+    """Ô trống (　) phải nghe được thành khoảng lặng; phụ đề vẫn giữ nguyên ô trống."""
+    items = parse_script(
+        "[1] 台風{たいふう}の接近{せっきん}に（　）、沿岸部{えんがんぶ}では高波{たかなみ}に警戒{けいかい}が必要{ひつよう}だ。\n"
+    )
+    line = items[0]
+    assert line["tts_text"] == "たいふうのせっきんに………、えんがんぶではたかなみにけいかいがひつようだ。"
+    assert "（　）" in line["plain"]
+    assert "………" not in line["plain"]
+
+
+def test_blank_slot_variants_and_non_blank_parentheses():
+    for blank in ("( )", "(　)", "（）"):
+        assert to_tts_text(f"雨が{blank}次第です") == "雨が………次第です"
+        assert to_plain(f"雨が{blank}次第です") == f"雨が{blank}次第です"
+    # Ngoặc có chữ thật thì không phải ô trống
+    assert to_tts_text("はい(笑)。") == "はい(笑)。"
+
 
 
 def test_split_sentences():

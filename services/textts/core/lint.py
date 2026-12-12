@@ -56,6 +56,16 @@ def lint_jlpt_lines(lines: list[dict], level: str | None = None) -> list[dict]:
                     "message": f"chứa thuật ngữ ngôn ngữ học cấm dùng trong đề JLPT: '{term}'",
                 })
 
+        # `………` là dấu lặng do ô trống `（　）` sinh ra khi gửi engine; viết tay sẽ
+        # lẫn với khoảng lặng của ô trống nên phải dùng ô trống thay thế.
+        if "………" in plain:
+            issues.append({
+                "id": item_id,
+                "level": "warning",
+                "code": "blank_pause_literal",
+                "message": "dấu lặng '………' dành riêng cho ô trống; hãy viết （　） để engine tự chèn",
+            })
+
         # Kiểm tra thẻ {漢字|かな} hoặc {...} bị sót không khớp RUBY_RE
         stripped = RUBY_RE.sub("", display)
         if _STRAY_PIPE_RUBY.search(stripped):

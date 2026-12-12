@@ -19,7 +19,7 @@ use std::time::Duration;
 
 use izumi_db::IzumiDb;
 use izumi_vislib::timelock::{
-    build_audio_manifest_from_timeline, clean_text_for_tts, mora_timings_from_audio_query,
+    build_audio_manifest_from_timeline, engine_spoken_text, mora_timings_from_audio_query,
     moras_from_audio_query, parse_script_lines_for_manifest,
 };
 use izumi_vislib::PyValue;
@@ -239,19 +239,10 @@ fn is_kanji(ch: char) -> bool {
     matches!(ch, '\u{4e00}'..='\u{9fff}' | '々')
 }
 
+/// Chữ Hán chưa chú âm — tách token y như `izumi_media::qc_report::reading`
+/// (`第1問{だいいちもん}` là token đã chú âm, không tố oan).
 fn has_kanji_without_ruby(line: &str) -> bool {
-    let mut chars = line.chars().peekable();
-    while let Some(ch) = chars.next() {
-        if is_kanji(ch) {
-            while chars.peek().copied().is_some_and(is_kanji) {
-                chars.next();
-            }
-            if chars.peek().copied() != Some('{') {
-                return true;
-            }
-        }
-    }
-    false
+    izumi_media::qc_report::has_unannotated_kanji(line)
 }
 
 /// Các dòng thoại có chữ Hán nhưng chưa gắn furigana (`漢字{かな}`).
@@ -745,7 +736,7 @@ async fn fetch_audio_queries(
             Some(PyValue::Str(s)) => s.as_str(),
             _ => "",
         };
-        let mut spoken = clean_text_for_tts(text);
+        let mut spoken = engine_spoken_text(text);
         for &(w, rd) in &keys_desc {
             spoken = spoken.replace(w, rd);
         }

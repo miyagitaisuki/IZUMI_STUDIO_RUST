@@ -109,6 +109,12 @@ def _spoken_number(number: str, base: str, reading: str) -> bool:
 # "第1{だいいち}会議室": chú âm gắn thẳng sau chữ số, không có chữ Hán làm gốc.
 _NUMBER_RUBY = re.compile(r"(第?)([0-9０-９]+)\{([぀-ヿー]+)\}")
 
+# Ô trống điền từ trong câu hỏi: (　) / ( ) / （）. AivisSpeech nuốt dấu ngoặc và
+# chỉ để lại khoảng lặng ~0,1 s nên nghe như câu hoàn chỉnh; đổi thành "………"
+# (đo thật: 0,42–0,70 s) để người học nghe ra chỗ trống cần điền.
+BLANK_RE = re.compile(r"[（(][\s　]*[）)]")
+BLANK_PAUSE = "………"
+
 
 def _number_ruby(m: "re.Match[str]", keep: str) -> str:
     """`keep="reading"` cho chuỗi đọc, `"number"` cho chuỗi hiển thị; chú âm không khớp số thì để nguyên."""
@@ -125,6 +131,7 @@ def _number_ruby(m: "re.Match[str]", keep: str) -> str:
 
 def ruby_to_kana(text: str) -> str:
     """Thay mỗi chú âm bằng kana; bỏ chữ số (và 第) mà phần kana đã đọc, để engine không đọc hai lần."""
+    text = BLANK_RE.sub(BLANK_PAUSE, text)
     text = _NUMBER_RUBY.sub(lambda m: _number_ruby(m, "reading"), text)
     out: list[str] = []
     last = 0

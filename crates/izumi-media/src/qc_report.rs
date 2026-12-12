@@ -191,41 +191,93 @@ fn is_punct_or_space(c: char) -> bool {
         )
 }
 
+/// Chữ số ASCII hoặc full-width.
+fn is_digit(c: char) -> bool {
+    c.is_ascii_digit() || ('０'..='９').contains(&c)
+}
+
+/// Bỏ qua cụm chữ số bắt đầu tại `i`, trả về vị trí sau cụm.
+fn skip_digits(chars: &[char], mut i: usize) -> usize {
+    while i < chars.len() && is_digit(chars[i]) {
+        i += 1;
+    }
+    i
+}
+
+/// Điểm bắt đầu token chú âm tính từ `i`: `漢字`, `3問`, `第1問` — tức chữ số (và `第`)
+/// đứng ngay trước chữ Hán thuộc cùng token, khớp cách `textts` đọc `第1問{だいいちもん}`.
+fn token_start_after_digits(chars: &[char], i: usize) -> usize {
+    let mut j = i;
+    if chars[j] == '第' && chars.get(j + 1).is_some_and(|c| is_digit(*c)) {
+        j += 1;
+    }
+    skip_digits(chars, j)
+}
+
 /// Chuyển chú thích furigana `漢字{かな}` thành phần đọc `かな` (hoặc giữ bề mặt `漢字`).
 fn transform_ruby(text: &str, keep_reading: bool) -> String {
     let chars: Vec<char> = text.chars().collect();
     let mut out = String::with_capacity(text.len());
     let mut i = 0;
     while i < chars.len() {
-        if is_kanji(chars[i]) {
-            let k_start = i;
-            while i < chars.len() && is_kanji(chars[i]) {
-                i += 1;
+        let k_start = token_start_after_digits(&chars, i);
+        if k_start < chars.len() && is_kanji(chars[k_start]) {
+            let mut j = k_start;
+            while j < chars.len() && is_kanji(chars[j]) {
+                j += 1;
             }
-            let k_end = i;
-            let ruby_end = (chars.get(i) == Some(&'{'))
-                .then(|| chars[i + 1..].iter().position(|&c| c == '}'))
+            let k_end = j;
+            let ruby_end = (chars.get(j) == Some(&'{'))
+                .then(|| chars[j + 1..].iter().position(|&c| c == '}'))
                 .flatten()
                 .filter(|&rel| rel > 0)
-                .map(|rel| i + 1 + rel);
+                .map(|rel| j + 1 + rel);
             if let Some(r_end) = ruby_end {
                 let slice = if keep_reading {
-                    &chars[i + 1..r_end]
+                    &chars[j + 1..r_end]
                 } else {
-                    &chars[k_start..k_end]
+                    &chars[i..k_end]
                 };
                 out.extend(slice.iter());
                 i = r_end + 1;
                 continue;
             }
-            out.extend(chars[k_start..k_end].iter());
-        } else {
-            out.push(chars[i]);
-            i += 1;
+            out.extend(chars[i..k_end].iter());
+            i = k_end;
+            continue;
         }
+        out.push(chars[i]);
+        i += 1;
     }
     out
 }
+
+/// Dòng còn chữ Hán nào **chưa** chú âm (`漢字{かな}`) không.
+///
+/// Tách token y như [`transform_ruby`] để không tố oan `第1問{だいいちもん}`: chữ Hán
+/// đứng sau `第`/chữ số vẫn thuộc token đã chú âm.
+#[must_use]
+pub fn has_unannotated_kanji(line: &str) -> bool {
+    let chars: Vec<char> = line.chars().collect();
+    let mut i = 0;
+    while i < chars.len() {
+        let k_start = token_start_after_digits(&chars, i);
+        if k_start < chars.len() && is_kanji(chars[k_start]) {
+            let mut j = k_start;
+            while j < chars.len() && is_kanji(chars[j]) {
+                j += 1;
+            }
+            if chars.get(j) != Some(&'{') {
+                return true;
+            }
+            i = j;
+            continue;
+        }
+        i += 1;
+    }
+    false
+}
+
 
 /// Trích phần đọc furigana (`漢字{かな}` -> `かな`).
 #[must_use]
@@ -1129,6 +1181,29 @@ mod tests {
             surface("友達{ともだち}の結婚式{けっこんしき}"),
             "友達の結婚式"
         );
+    }
+
+    #[test]
+    fn reading_keeps_digits_in_ruby_token() {
+        // `第1問{だいいちもん}`: kana đã đọc cả `第1` nên phần đọc không còn `第1`.
+        assert_eq!(reading("第1問{だいいちもん}。"), "だいいちもん。");
+        assert_eq!(surface("第1問{だいいちもん}。"), "第1問。");
+        assert_eq!(reading("3問{さんもん}です"), "さんもんです");
+        assert_eq!(surface("3問{さんもん}です"), "3問です");
+        // Chữ số không có chú âm vẫn giữ nguyên.
+        assert_eq!(reading("2026年{にせんにじゅうろくねん}"), "にせんにじゅうろくねん");
+        assert_eq!(surface("2026年{にせんにじゅうろくねん}"), "2026年");
+        assert_eq!(reading("30秒"), "30秒");
+    }
+
+    #[test]
+    fn unannotated_kanji_ignores_digit_prefixed_tokens() {
+        assert!(!has_unannotated_kanji(
+            "第1問{だいいちもん}。「台風{たいふう}の接近{せっきん}に（　）、沿岸部{えんがんぶ}だ」。"
+        ));
+        assert!(has_unannotated_kanji("第1問{だいいちもん}。必要な対策"));
+        assert!(has_unannotated_kanji("台風の接近に警戒が必要です"));
+        assert!(!has_unannotated_kanji("これはkanaだけです。"));
     }
 
     #[test]

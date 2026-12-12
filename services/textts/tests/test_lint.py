@@ -30,6 +30,24 @@ def test_clean_project_has_no_errors(tmp_path: Path):
     assert [i for i in lint_project(p, tmp_path) if i["level"] == "error"] == []
 
 
+def test_warns_literal_blank_pause(tmp_path: Path):
+    """`………` viết tay sẽ lẫn với khoảng lặng của ô trống nên phải cảnh báo."""
+    text = "雨が………次第です"
+    p = _project([
+        {"id": "L001", "type": "line", "role": "1", "src_line": 1, "attrs": {},
+         "display": text, "tts_text": text, "plain": text},
+    ])
+    codes = [i["code"] for i in lint_project(p, tmp_path)]
+    assert "blank_pause_literal" in codes
+
+    blank = "雨が（　）次第です"
+    p2 = _project([
+        {"id": "L001", "type": "line", "role": "1", "src_line": 1, "attrs": {},
+         "display": blank, "tts_text": "雨が………次第です", "plain": blank},
+    ])
+    assert "blank_pause_literal" not in [i["code"] for i in lint_project(p2, tmp_path)]
+
+
 def test_kanji_without_reading_is_warning(tmp_path: Path):
     p = _project([
         {"id": "L001", "type": "line", "role": "1", "src_line": 1, "attrs": {},

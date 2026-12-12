@@ -31,7 +31,7 @@ pub use manifest::{
 };
 pub use save::dumps_indent2;
 pub use script::{parse_script_lines_for_manifest, parse_script_text};
-pub use text::{clean_text_for_tts, plain_text, reading_text, strip_bookmarks, to_katakana};
+pub use text::{clean_text_for_tts, engine_spoken_text, plain_text, reading_text, strip_bookmarks, to_katakana};
 pub use tracker::VoiceoverTracker;
 
 /// `_round3(x)`: `round(float(x), 3)`.
