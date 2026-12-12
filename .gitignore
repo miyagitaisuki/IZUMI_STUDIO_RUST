@@ -69,3 +69,8 @@ workspace/canary/
 
 # Video/backup do pipeline sinh ra: không commit (từng gây GH001 380MB)
 workspace/backups/
+
+# DB telemetry SQLite: không commit (từng bị commit đè mất điểm chấm trong ngày)
+workspace/opencut.db
+workspace/opencut.db-shm
+workspace/opencut.db-wal
